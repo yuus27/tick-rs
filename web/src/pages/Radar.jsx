@@ -54,7 +54,7 @@ export default function Radar() {
                     <div className="row" style={{ gap: 14 }}>
                       <span className="icon-tile" style={{ width: 48, height: 48, borderRadius: 14, borderColor: `color-mix(in srgb, ${SKILL_COLORS[r.skill] || '#888'} 45%, var(--line2))` }}><SkillIcon skill={r.skill} size={28} /></span>
                       <div className="col" style={{ gap: 2 }}>
-                        <span className="num" style={{ fontSize: 22 }}>{r.skill} {r.cur} → {r.to}</span>
+                        <span className="hname" style={{ fontSize: 19 }}>{r.skill} {r.cur} → {r.to}</span>
                         <span className="small muted mono">+{r.to - r.cur} level{r.to - r.cur === 1 ? '' : 's'} · {nl(r.xp)} XP</span>
                       </div>
                     </div>

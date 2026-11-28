@@ -70,7 +70,7 @@ export default function Dashboard() {
     <div className="page">
       <header className="row wrap between rise" style={{ alignItems: 'flex-end' }}>
         <div className="col" style={{ gap: 8 }}>
-          <div className="eyebrow"><span className="dot live" /><span>Live · {cfg.label}</span>{p && <span className="dim">stats {ago(p.fetchedAt)} geleden</span>}</div>
+          <div className="eyebrow"><span className="dot live" /><span>{cfg.label}</span><span className="dim">live{p ? ` · stats ${ago(p.fetchedAt)} geleden` : ''}</span></div>
           <h1 className="title">{greeting()}{rsn ? `, ${rsn}` : ''}</h1>
           <p className="sub">{new Date().toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' })} · je account in één oogopslag</p>
         </div>
@@ -97,7 +97,7 @@ export default function Dashboard() {
             <span className="icon-tile" style={{ width: 52, height: 52, borderRadius: 15, animation: 'float 4s ease-in-out infinite' }}><Icon name="history" size={22} style={{ color: 'var(--acc)' }} /></span>
             <div className="col" style={{ gap: 6, minWidth: 0 }}>
               <span className="eyebrow acc">Comeback-modus</span>
-              <span className="num" style={{ fontSize: 22 }}>Je was {awayDays} dagen weg. Dit is er veranderd.</span>
+              <span className="hname" style={{ fontSize: 19 }}>Je was {awayDays} dagen weg. Dit is er veranderd.</span>
               <div className="row wrap" style={{ gap: 8 }}>
                 {(updates.data || []).filter((u) => !prevVisit || new Date(u.date).getTime() > prevVisit).slice(0, 4).map((u) => (
                   <a key={u.title} className="tag acc" href={wikiHref(u.title)}>{u.title.replace(/^Update:/, '')}</a>

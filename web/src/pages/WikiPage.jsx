@@ -30,7 +30,7 @@ export default function WikiPage({ title, anchor }) {
     <div className="page">
       <header className="row wrap between rise" style={{ alignItems: 'flex-end' }}>
         <div className="col" style={{ gap: 8, minWidth: 0 }}>
-          <div className="eyebrow"><a href={href('wiki')} className="row" style={{ gap: 6, color: 'var(--mut)' }}><Icon name="back" size={14} /> Wiki</a><span>·</span><span>{cfg.label}</span></div>
+          <div className="eyebrow"><a href={href('wiki')} className="row" style={{ gap: 6, color: 'var(--mut)' }}><Icon name="back" size={14} /> Wiki</a><span>{cfg.label}</span></div>
           <h1 className="title">{displayTitle}</h1>
         </div>
         <div className="row wrap">

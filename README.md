@@ -144,7 +144,11 @@ Zet *Instellingen → Op je telefoon* aan en scan de QR-code met je telefoon (di
 - **Veilig:** staat standaard uit, alleen bereikbaar in je eigen netwerk en alleen met de koppelcode uit de QR-code. Met *Nieuwe koppelcode* gooi je gekoppelde telefoons eruit. De AI-koppeling en het koppelscherm zelf zijn vanaf de telefoon niet bereikbaar.
 - Vraagt Windows om toegang? Sta tick. toe op **privénetwerken**.
 
+### 👥 Meerdere accounts <sub>vanaf 0.7.0</sub>
+Bewaar per game je main, ironman of alt en wissel met één klik via je naam linksonder. Doelen, sessies, handmatige quests en je stappenplan horen bij een account; je watchlist, flips en portfolio deel je tussen al je accounts. Per account stel je members/F2P en ironman in.
+
 ### En verder
+- **Wat is er nieuw:** na een update laat tick. meteen zien wat er bij is gekomen (terug te vinden in Instellingen).
 - **Dashboard** met je stats, beste flips, doelen en de laatste game-updates.
 - **Doelen** voor skills en quests, opgeknipt in stappen, met een streak.
 - **XP-tracker:** zie per skill hoeveel XP je de laatste 24 uur, 7 en 30 dagen haalde, en hoe lang je nog nodig hebt voor een level, je max of 200M XP. Je tempo komt vanzelf uit je sessies en je XP-geschiedenis (bij RS3 ook uit RuneMetrics); invullen hoeft niet.
@@ -206,7 +210,7 @@ Ga naar **Instellingen → Diagnose**, klik op *Kopieer rapport* en open een [is
 3. Zelf een .exe bouwen: `desktop-bouwen.bat` (komt in `release/`).
 
 ### Nieuwe versie uitbrengen
-Verhoog `version` in `package.json` en push naar `main`. De workflow **Release** bouwt op Windows de installer + portable en publiceert ze met `latest.yml` (voor auto-update) in GitHub Releases. De workflow **Screenshots** ververst de afbeeldingen in deze README (handmatig te starten via Actions).
+Verhoog `version` in `package.json` (en `package-lock.json`), zet wat er nieuw is in `web/src/lib/changelog.js` en push naar `main`. De app leest het versienummer zelf uit `package.json`. De workflow **Release** bouwt op Windows de installer + portable en publiceert ze met `latest.yml` (voor auto-update) in GitHub Releases. De workflow **Screenshots** ververst de afbeeldingen in deze README (handmatig te starten via Actions).
 
 ### Structuur
 ```

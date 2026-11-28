@@ -186,7 +186,7 @@ export default function MapView({ query }) {
   return (
     <div className="page">
       <PageHead
-        eyebrow={<><Icon name="map" size={14} /><span>{cfg.short} · tegels van de wiki, altijd de nieuwste versie</span></>}
+        eyebrow={<><span>{cfg.label}</span><span className="dim">tegels van de wiki, altijd de nieuwste versie</span></>}
         title="Wereldkaart"
         sub="Klik op een quest voor het startpunt en de gids. Elke “Show on map”-link in tick. opent hier."
         right={target && <a className="btn sm" href="#/map"><Icon name="x" size={13} /> Pin weghalen</a>}

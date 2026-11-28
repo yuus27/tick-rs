@@ -27,6 +27,7 @@ import Diaries from './pages/Diaries.jsx';
 import MapView from './pages/MapView.jsx';
 import Pathway from './pages/Pathway.jsx';
 import FirstRun from './components/FirstRun.jsx';
+import WhatsNew from './components/WhatsNew.jsx';
 import { themeOf, INGAME_ACCENT } from './lib/theme.js';
 import LevelWatcher from './components/LevelWatcher.jsx';
 import { MusicEngine } from './components/Music.jsx';
@@ -114,6 +115,7 @@ export default function App() {
         </div>
       </div>
       <FirstRun />
+      <WhatsNew />
       <div className="toasts" aria-live="polite">
         {toasts.map((t) => t.kind === 'milestone' ? (
           <div key={t.id} className="toast milestone" role="status">

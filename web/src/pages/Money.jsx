@@ -56,7 +56,7 @@ export default function Money() {
   return (
     <div className="page">
       <PageHead
-        eyebrow={<><span className="dot live" /><span>Money making guide · {cfg.short}</span><span className="dim">{J.loading ? `requirements per methode checken…` : `${J.checked} methodes gecontroleerd op vereist + aanbevolen + quests`}</span></>}
+        eyebrow={<><span className="dot live" /><span>{cfg.label}</span><span className="dim">money making guide · {J.loading ? `requirements per methode checken…` : `${J.checked} methodes gecontroleerd op vereist + aanbevolen + quests`}</span></>}
         title="Money-making"
         sub="Wat levert het meest op met jóuw stats en quests?"
         right={<div className="seg">{MODES.map(([k, l, t]) => <button key={k} title={t} className={mode === k ? 'on' : ''} onClick={() => setMode(k)}>{l}</button>)}</div>}
@@ -70,7 +70,7 @@ export default function Money() {
             <span style={{ width: 64, height: 64, borderRadius: '50%', background: 'radial-gradient(circle, var(--acc-soft), transparent 70%)', display: 'grid', placeItems: 'center', animation: 'coin 3.2s ease-in-out infinite' }}><img src={wikiFile(game, 'Coins_10000.png')} alt="" referrerPolicy="no-referrer" style={{ height: 44, imageRendering: 'pixelated' }} /></span>
             <div className="col" style={{ gap: 4 }}>
               <span className="eyebrow acc">Beste voor jou nu{best.status === 'stretch' ? ' · iets onder aanbevolen' : ''}</span>
-              <span className="num" style={{ fontSize: 26 }}>{best.name}</span>
+              <span className="hname" style={{ fontSize: 23 }}>{best.name}</span>
               <span className="small muted">{best.category}{best.intensity ? ` · ${best.intensity}` : ''}{best.status === 'stretch' ? ` · aanbevolen: ${best.missRec.map((s) => `${s.skill} ${s.level}`).join(', ')}${best.missRecQuests?.length ? ` · quest: ${best.missRecQuests.join(', ')}` : ''}` : ' · voldoet aan vereist én aanbevolen'}</span>
             </div>
           </div>
@@ -95,7 +95,7 @@ export default function Money() {
               <div className="row between" style={{ alignItems: 'flex-start' }}>
                 <div className="col" style={{ gap: 3, minWidth: 0 }}>
                   <span className="small acc" style={{ fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', fontSize: 11 }}>{m.category}</span>
-                  <span className="num" style={{ fontSize: 17 }}>{m.name}</span>
+                  <span className="hname" style={{ fontSize: 16 }}>{m.name}</span>
                 </div>
                 {hasLv && <span className={`tag ${st.cls}`}>{m.status === 'locked' && <Icon name="lock" size={11} stroke={2.4} />} {st.label}</span>}
               </div>

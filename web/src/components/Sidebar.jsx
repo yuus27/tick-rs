@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { Icon } from './ui.jsx';
 import { href } from '../lib/router.js';
@@ -26,7 +26,18 @@ const NAV = [
 ];
 
 export default function Sidebar({ section }) {
-  const { game, setGame, cfg, rsn, player, levels } = useApp();
+  const { game, setGame, cfg, rsn, player, levels, accounts, switchAccount, settings } = useApp();
+  const [pick, setPick] = useState(false);
+  const meRef = useRef(null);
+  useEffect(() => {
+    if (!pick) return;
+    const off = (e) => { if (meRef.current && !meRef.current.contains(e.target)) setPick(false); };
+    const esc = (e) => e.key === 'Escape' && setPick(false);
+    document.addEventListener('mousedown', off);
+    window.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('mousedown', off); window.removeEventListener('keydown', esc); };
+  }, [pick]);
+  useEffect(() => setPick(false), [game]);
   const [tick, setTick] = useState(() => Math.floor(Date.now() / 600));
   useEffect(() => {
     const t = setInterval(() => setTick(Math.floor(Date.now() / 600)), 600);
@@ -85,15 +96,34 @@ export default function Sidebar({ section }) {
         ))}
       </div>
 
-      <div className="me">
-        <div className="me-row">
-          <span className="avatar">{rsn ? initials(rsn) || 'S' : '?'}</span>
-          <div className="grow col" style={{ gap: 1 }}>
-            <span className="trunc" style={{ fontWeight: 600 }}>{rsn || 'Geen RSN'}</span>
-            <span className="small muted trunc">
-              {p ? `Combat ${combat ?? '–'} · Total ${nl(p.total?.level)}` : rsn ? (player.loading ? 'Laden…' : 'Niet gevonden') : 'Stel in bij Instellingen'}
-            </span>
+      <div className="me" ref={meRef}>
+        {pick && (
+          <div className="acct-pop" role="menu" aria-label="Account kiezen">
+            <div className="nav-title" style={{ padding: '2px 8px 6px' }}>{cfg.short}-accounts</div>
+            {accounts.map((a) => {
+              const on = a.name.toLowerCase() === (rsn || '').toLowerCase();
+              return (
+                <button key={a.name} type="button" role="menuitemradio" aria-checked={on} className={`acct-opt ${on ? 'on' : ''}`} onClick={() => { if (!on) switchAccount(game, a.name); setPick(false); }}>
+                  <span className="avatar sm">{initials(a.name) || '?'}</span>
+                  <span className="grow trunc">{a.name}</span>
+                  {(on ? settings.acct?.[game]?.iron : a.iron) && <span className="tag" style={{ fontSize: 10, padding: '2px 7px' }}>Iron</span>}
+                  {on && <Icon name="check" size={15} />}
+                </button>
+              );
+            })}
+            <a className="acct-opt" href="#/settings" onClick={() => setPick(false)}><span className="avatar sm"><Icon name="plus" size={15} /></span><span className="grow">{accounts.length ? 'Accounts beheren' : 'Account toevoegen'}</span></a>
           </div>
+        )}
+        <div className="me-row">
+          <button type="button" className="me-pick" onClick={() => setPick((x) => !x)} aria-expanded={pick} aria-haspopup="menu" title="Wissel van account">
+            <span className="avatar">{rsn ? initials(rsn) || 'S' : '?'}</span>
+            <span className="grow col" style={{ gap: 1, minWidth: 0, textAlign: 'left' }}>
+              <span className="row" style={{ gap: 6 }}><span className="trunc" style={{ fontWeight: 600 }}>{rsn || 'Geen RSN'}</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" style={{ flex: 'none', color: 'var(--mut)', transform: pick ? 'rotate(180deg)' : 'none', transition: 'transform .2s' }}><path d="M6 9l6 6 6-6" /></svg></span>
+              <span className="small muted trunc">
+                {p ? `Combat ${combat ?? '–'} · Total ${nl(p.total?.level)}` : rsn ? (player.loading ? 'Laden…' : 'Niet gevonden') : 'Stel in bij Instellingen'}
+              </span>
+            </span>
+          </button>
           <a className={`btn sm icon ghost ${section === 'settings' ? 'on' : ''}`} href="#/settings" aria-label="Instellingen"><Icon name="gear" size={17} /></a>
         </div>
         <div className="tickrow"><span>Game tick</span><span>#{nl(tick % 1_000_000)}</span></div>

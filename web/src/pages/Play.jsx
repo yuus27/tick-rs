@@ -116,7 +116,7 @@ export default function Play() {
 
   return (
     <div className="page">
-      <PageHead eyebrow={<><span className="dot live" /><span>Persoonlijk · {cfg.label}</span>{adv.loadingDeep && <span className="dim">quest-voorwaarden, quest-XP en training per level ophalen…</span>}</>} title="Wat zal ik nu doen?" sub="Een plan op basis van je levels, XP, quests, voorwaarden, quest-beloningen en wat je net wel of niet kunt." />
+      <PageHead eyebrow={<><span className="dot live" /><span>{cfg.label}</span><span className="dim">{adv.loadingDeep ? 'quest-voorwaarden, quest-XP en training per level ophalen…' : 'persoonlijk advies'}</span></>} title="Wat zal ik nu doen?" sub="Een plan op basis van je levels, XP, quests, voorwaarden, quest-beloningen en wat je net wel of niet kunt." />
 
       <section className="card rise col" style={{ gap: 18, animationDelay: '.05s' }}>
         <div className="row wrap" style={{ gap: 28, alignItems: 'flex-end' }}>
@@ -174,7 +174,7 @@ export default function Play() {
                     <div className="row wrap between" style={{ gap: 10 }}>
                       <div className="col" style={{ gap: 3, minWidth: 0, flex: '1 1 260px' }}>
                         <span className="mono small dim">{fmtT(b.start)} – {fmtT(b.start + b.mins)} · {b.mins} min · {KIND[b.kind]}{b.gp ? ` · ≈ +${short(b.gp)}` : ''}</span>
-                        <span className="num" style={{ fontSize: 18, textDecoration: isDone ? 'line-through' : 'none' }}>{b.title}</span>
+                        <span className="hname" style={{ fontSize: 16, textDecoration: isDone ? 'line-through' : 'none' }}>{b.title}</span>
                         <span className="small muted">{b.sub}</span>
                         {b.detail && <span className="small dim">{b.detail}</span>}
                       </div>

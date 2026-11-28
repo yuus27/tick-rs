@@ -92,7 +92,10 @@ export async function pathwayNext(game, player, { guide = null, count = 5 } = {}
   const gid = guide && guides.some((g) => g.id === guide) ? guide : settings.pathGuide?.[game] || guides[0]?.id;
   const g = guides.find((x) => x.id === gid);
   if (!g) throw new Error('Geen stappengids voor dit spel.');
-  const manual = ((await storeGet('pathway')) || {})[gid] || {};
+  // Vinkjes per account: "osrs:naam|gids" (oude opslag: alleen de gids)
+  const name = String((game === 'osrs' ? settings.osrsName : settings.rs3Name) || '').trim().toLowerCase();
+  const allManual = (await storeGet('pathway')) || {};
+  const manual = allManual[`${game}:${name}|${gid}`] || allManual[gid] || {};
   const steps = await loadGuide(game, g);
   const j = judgeSteps(steps, { levels: levelsOf(player), questMap: player?.quests || {}, manual });
   const iron = settings.acct?.[game]?.iron ?? player?.ironman ?? false;

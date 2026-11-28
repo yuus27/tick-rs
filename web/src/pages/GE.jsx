@@ -167,7 +167,7 @@ export default function GE({ query }) {
   return (
     <div className="page">
       <PageHead
-        eyebrow={<><span className="dot live" /><span>Live · {cfg.short} · ververst elke minuut</span>{m.updatedAt && <span className="dim">bijgewerkt {ago(m.updatedAt)} geleden</span>}</>}
+        eyebrow={<><span className="dot live" /><span>{cfg.label}</span><span className="dim">live · ververst elke minuut{m.updatedAt ? ` · bijgewerkt ${ago(m.updatedAt)} geleden` : ''}</span></>}
         title="GE-terminal"
         sub={`Marges ná tax (${cfg.taxLabel}), buy limits en realistische winst per 4 uur`}
       />

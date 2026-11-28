@@ -112,7 +112,7 @@ export default function Goals() {
               <a className="row" style={{ gap: 12, color: 'var(--tx)' }} href={r.type === 'skill' ? href('skills', r.skill) : href('quests', r.title)}>
                 <span className="icon-tile" style={{ width: 44, height: 44 }}>{r.type === 'skill' ? <SkillIcon skill={r.skill} size={26} /> : <Icon name="quest" size={20} style={{ color: 'var(--acc)' }} />}</span>
                 <div className="col" style={{ gap: 1 }}>
-                  <span className="num" style={{ fontSize: 18 }}>{r.type === 'skill' ? goalLabel(r).replace(' → ', ' ') : r.title}</span>
+                  <span className="hname" style={{ fontSize: 17 }}>{r.type === 'skill' ? goalLabel(r).replace(' → ', ' ') : r.title}</span>
                   <span className="small muted">{r.type === 'skill' ? (r.cur ? `nu level ${r.cur}` : '–') : r.status === 'done' ? 'voltooid' : r.status === 'started' ? 'bezig' : `${(r.reqs || []).filter((q) => !q.ok).length} skill-reqs open`}</span>
                 </div>
               </a>

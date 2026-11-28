@@ -8,8 +8,8 @@ import { methodDetails } from '../lib/mmg.js';
 import { guideCandidates } from '../lib/games.js';
 import { parseRange } from './SkillGuide.jsx';
 import { Icon, PageHead, delay } from '../components/ui.jsx';
+import { VERSION } from '../lib/changelog.js';
 
-const VERSION = '0.6.1';
 const unwrap = (r) => (r && typeof r === 'object' && 'data' in r ? r.data : r);
 const keysOf = (o) => (o && typeof o === 'object' ? Object.keys(o).slice(0, 8) : []);
 
@@ -175,7 +175,7 @@ export default function Diag() {
   return (
     <div className="page">
       <PageHead
-        eyebrow={<><span>Zelftest · {cfg.label}</span><span className="dim">v{VERSION}</span></>}
+        eyebrow={<><span>{cfg.label}</span><span className="dim">zelftest · tick. {VERSION}</span></>}
         title="Diagnose"
         sub="Test of tick. de echte wiki, prijzen en je account goed uitleest. Kopieer het rapport en plak het in de chat."
         right={<>

@@ -64,7 +64,7 @@ function StepRow({ s, onMark, current }) {
 }
 
 export default function Pathway() {
-  const { game, cfg, rsn, levels, questMap, settings, update, pathway, player } = useApp();
+  const { game, cfg, rsn, levels, questMap, settings, update, pathway, setPathway, player } = useApp();
   const guides = GUIDES[game] || [];
   const gid = settings.pathGuide?.[game] && guides.some((g) => g.id === settings.pathGuide[game]) ? settings.pathGuide[game] : guides[0]?.id;
   const guide = guides.find((g) => g.id === gid);
@@ -99,10 +99,10 @@ export default function Pathway() {
     if (next && openSec == null) setOpenSec(next.page + '|' + next.section);
   }, [next, openSec]);
 
-  const mark = (s, val) => update('pathway', (p) => {
-    const cur = { ...((p || {})[gid] || {}) };
+  const mark = (s, val) => setPathway(gid, (cur0) => {
+    const cur = { ...cur0 };
     if (val == null) delete cur[s.id]; else cur[s.id] = val;
-    return { ...(p || {}), [gid]: cur };
+    return cur;
   });
   const setGuide = (id) => update('settings', (s) => ({ ...s, pathGuide: { ...(s.pathGuide || {}), [game]: id } }));
   const setHideGE = (v) => update('settings', (s) => ({ ...s, pathHideGE: v }));
@@ -113,7 +113,7 @@ export default function Pathway() {
   return (
     <div className="page">
       <PageHead
-        eyebrow={<><Icon name="steps" size={14} /><span>Stappenplan · {cfg.short}</span></>}
+        eyebrow={<><span>{cfg.label}</span><span className="dim">stappenplan</span></>}
         title="Waar sta je in het spel?"
         sub="Een complete route door het spel, stap voor stap van de wiki. tick. vinkt automatisch af wat je account al heeft gedaan."
         right={guides.length > 1 && (
@@ -185,7 +185,7 @@ export default function Pathway() {
               </div>
               <span className="small dim">{guide.about}</span>
               <span className="small dim">Klik op het bolletje van een stap om hem zelf af te vinken.{manualCount ? ` Je hebt ${manualCount} stap${manualCount === 1 ? '' : 'pen'} zelf gezet.` : ''}</span>
-              {manualCount > 0 && <button className="btn sm ghost" style={{ alignSelf: 'flex-start' }} onClick={() => update('pathway', (p) => ({ ...(p || {}), [gid]: {} }))}><Icon name="refresh" size={13} /> Handmatige vinkjes wissen</button>}
+              {manualCount > 0 && <button className="btn sm ghost" style={{ alignSelf: 'flex-start' }} onClick={() => setPathway(gid, () => ({}))}><Icon name="refresh" size={13} /> Handmatige vinkjes wissen</button>}
             </section>
           </div>
 

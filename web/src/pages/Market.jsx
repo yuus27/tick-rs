@@ -120,7 +120,7 @@ export default function Market() {
   return (
     <div className="page">
       <PageHead
-        eyebrow={<><span className="dot live" /><span>Detectie · {cfg.short}</span><span className="dim">baseline: laatste {HOURS} uur · ververst elke 5 min</span></>}
+        eyebrow={<><span className="dot live" /><span>{cfg.label}</span><span className="dim">marktdetectie · baseline: laatste {HOURS} uur · ververst elke 5 min</span></>}
         title="Markt-radar"
         sub="Anomaliedetectie op de Grand Exchange: pumps, dumps, crashes en volumepieken, zoals een SIEM voor de GE"
         right={<button className="btn" onClick={() => setTick((x) => x + 1)}><Icon name="refresh" size={15} /> Nu scannen</button>}

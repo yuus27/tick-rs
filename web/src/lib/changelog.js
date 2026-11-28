@@ -1,0 +1,60 @@
+// Wat er per versie nieuw is. Het venster "Wat is er nieuw" toont na een update alles sinds je vorige versie.
+// to = waar de knop "Bekijk" naartoe gaat.
+export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
+
+export const CHANGELOG = [
+  {
+    v: '0.7.0',
+    title: 'Meerdere accounts en een strakkere app',
+    items: [
+      { icon: 'user', text: 'Meerdere accounts per game: bewaar je main, ironman of alt en wissel met één klik via je naam linksonder.', to: '#/settings' },
+      { icon: 'target', text: 'Doelen, sessies, handmatige quests en je stappenplan horen nu bij een account. Watchlist, flips en portfolio deel je.', to: '#/goals' },
+      { icon: 'spark', text: 'Dit venster: na elke update zie je meteen wat er nieuw is.' },
+      { icon: 'star', text: 'Alle pagina’s gelijkgetrokken: dezelfde tegels, koppen, laadanimaties en lege schermen overal.' },
+    ],
+  },
+  {
+    v: '0.6.1',
+    title: 'Kleine fixes',
+    items: [
+      { icon: 'sword', text: 'PvM: de tegels bovenaan zijn weer netjes opgemaakt.', to: '#/pvm' },
+      { icon: 'shield', text: 'Gear-advisor: pijlen, bolts en javelins tellen alleen bij een passend wapen, en Deadman-items zijn weg.', to: '#/gear' },
+    ],
+  },
+  {
+    v: '0.6.0',
+    title: 'PvM-tracker, Gear-advisor en tick. op je telefoon',
+    items: [
+      { icon: 'sword', text: 'PvM-tracker: kill counts per boss, GP per kill, kills per uur en hoe dry je bent.', to: '#/pvm' },
+      { icon: 'shield', text: 'Gear-advisor: welke upgrade de meeste DPS per GP oplevert (RS3: de beste tier binnen je levels).', to: '#/gear' },
+      { icon: 'route', text: 'Op je telefoon: scan de QR-code in Instellingen en gebruik tick. in de browser van je telefoon.', to: '#/settings' },
+    ],
+  },
+  {
+    v: '0.5.1',
+    title: 'XP-tracker',
+    items: [
+      { icon: 'calc', text: 'XP-tracker: je tempo per skill komt vanzelf uit je sessies en geschiedenis, invullen hoeft niet meer.', to: '#/tools' },
+      { icon: 'target', text: 'Doelen tot 200M XP.', to: '#/goals' },
+    ],
+  },
+  {
+    v: '0.5.0',
+    title: 'In-game thema en RuneScape-muziek',
+    items: [
+      { icon: 'star', text: 'Nieuw in-game thema met echte game-plaatjes: muntenstapels, skillcapes en orbs.' },
+      { icon: 'music', text: 'RuneScape-muziek met de knop in de bovenbalk.' },
+    ],
+  },
+];
+
+const parts = (v) => String(v || '0').split('.').map((x) => parseInt(x, 10) || 0);
+export function cmpVersion(a, b) {
+  const x = parts(a);
+  const y = parts(b);
+  for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0);
+  return 0;
+}
+
+// Alles wat nieuwer is dan `since` en niet nieuwer dan deze versie
+export const changesSince = (since, upto = VERSION) => CHANGELOG.filter((c) => cmpVersion(c.v, since) > 0 && cmpVersion(c.v, upto) <= 0);

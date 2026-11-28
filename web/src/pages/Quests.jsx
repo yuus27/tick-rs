@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { useAsync } from '../lib/api.js';
 import { playerQuestPoints, questList, optimalRoute, questStatus } from '../lib/wiki.js';
-import { Icon, PageHead, SkelRows, Empty, ErrorBox, Ring, delay, CountUp } from '../components/ui.jsx';
+import { Icon, PageHead, Skel, SkelRows, Empty, ErrorBox, Ring, delay, CountUp } from '../components/ui.jsx';
 import { href } from '../lib/router.js';
 import { normTitle } from '../lib/format.js';
 
@@ -90,7 +90,7 @@ export default function Quests() {
   return (
     <div className="page">
       <PageHead
-        eyebrow={<><span>{cfg.pages.main}</span>{!manualQuests ? <span className="tag ok">voortgang via {questSource}</span> : <span className="tag acc">handmatige questlijst · vink af wat je gedaan hebt</span>}</>}
+        eyebrow={<><span>{cfg.label}</span>{!manualQuests ? <span className="tag ok">voortgang via {questSource}</span> : <span className="tag acc">handmatige questlijst · vink af wat je gedaan hebt</span>}</>}
         title="Quests"
         sub="Requirements, quick guides en de meest efficiënte volgorde, afgezet tegen jouw account"
         right={manualQuests && <button className={`btn ${bulk ? '' : 'primary'}`} onClick={() => setBulk((b) => !b)}><Icon name={bulk ? 'x' : 'plus'} size={15} /> {bulk ? 'Sluiten' : 'Snel invullen'}</button>}
@@ -121,7 +121,7 @@ export default function Quests() {
         </div>
         <a className="card hover rise col" style={{ ...delay(2, 0, 0.06), gap: 6, color: 'var(--tx)' }} href={nextIdx >= 0 && routeItems[nextIdx] ? href('quests', routeItems[nextIdx].t) : href('quests')}>
           <span className="small muted">Volgende in de optimale route</span>
-          <span className="num trunc" style={{ fontSize: 21 }}>{nextIdx >= 0 && routeItems[nextIdx] ? routeItems[nextIdx].t : route.loading ? 'Route laden…' : '–'}</span>
+          <span className="hname trunc" style={{ fontSize: 18 }}>{nextIdx >= 0 && routeItems[nextIdx] ? routeItems[nextIdx].t : route.loading ? <Skel h={20} w="80%" /> : '–'}</span>
           <span className="small acc row" style={{ gap: 6 }}>Open guide <Icon name="arrow" size={14} /></span>
         </a>
         <div className="card rise col" style={{ ...delay(3, 0, 0.06), gap: 6 }}>

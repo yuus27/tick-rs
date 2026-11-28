@@ -402,7 +402,7 @@ export default function Gear() {
   const { game, cfg } = useApp();
   return (
     <div className="page col" style={{ gap: 18 }}>
-      <PageHead eyebrow={`${cfg.short} · uitrusting`} title="Gear-advisor" sub={game === 'osrs' ? 'Welke upgrade levert de meeste DPS per GP op' : 'De beste tier binnen je levels en de volgende stap'} />
+      <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">uitrusting</span></>} title="Gear-advisor" sub={game === 'osrs' ? 'Welke upgrade levert de meeste DPS per GP op' : 'De beste tier binnen je levels en de volgende stap'} />
       {game === 'osrs' ? <OsrsGear /> : <Rs3Gear />}
     </div>
   );

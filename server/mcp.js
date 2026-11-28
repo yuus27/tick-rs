@@ -425,7 +425,14 @@ export function setupMcp({ app, DATA_DIR, ROOT, version }) {
         const key = { goals: 'goals', watchlist: 'watchlist', flips: 'journal', sessions: 'sessions' }[a.kind];
         if (!key) throw new Error('Onbekend soort data');
         let data = await local(`/api/store/${key}`);
-        if (key === 'sessions' && data?.history) data = { active: data.active ? { since: new Date(data.active.start).toISOString(), game: data.active.game } : null, history: data.history.slice(-20) };
+        // Alleen wat bij de actieve accounts hoort (tick. kan per game meerdere accounts hebben)
+        const st = (await local('/api/store/settings')) || {};
+        const active = (g) => String((g === 'osrs' ? st.osrsName : st.rs3Name) || '').trim().toLowerCase();
+        if (key === 'goals' && Array.isArray(data)) data = data.filter((x) => !x.owner || x.owner === `${x.game}:${active(x.game)}`);
+        if (key === 'sessions' && data?.history) {
+          const mine = (h) => !h.rsn || String(h.rsn).trim().toLowerCase() === active(h.game);
+          data = { active: data.active && mine(data.active) ? { since: new Date(data.active.startedAt || data.active.start).toISOString(), game: data.active.game } : null, history: data.history.filter(mine).slice(0, 20) };
+        }
         if (key === 'journal' && Array.isArray(data)) data = data.slice(-100);
         return { kind: a.kind, data: data ?? null };
       },

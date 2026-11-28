@@ -28,7 +28,7 @@ export default function Wiki({ query }) {
 
   return (
     <div className="page">
-      <PageHead eyebrow={<><span className="dot live" /> {cfg.pages.main} · live</>} title="Wiki" sub="De complete wiki, in jouw cockpit. Elke link opent hier, niet in je browser." />
+      <PageHead eyebrow={<><span className="dot live" /><span>{cfg.label}</span><span className="dim">{cfg.pages.main} · live</span></>} title="Wiki" sub="De complete wiki, in jouw cockpit. Elke link opent hier, niet in je browser." />
 
       <form onSubmit={submit} className="card rise accent" style={{ animationDelay: '.05s', padding: 16 }}>
         <label className="search-box" style={{ height: 54, borderRadius: 15 }}>

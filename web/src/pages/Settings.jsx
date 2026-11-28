@@ -3,53 +3,104 @@ import { useApp } from '../lib/store.jsx';
 import { playerApi } from '../lib/api.js';
 import { GAMES } from '../lib/games.js';
 import { Icon, PageHead, Toggle } from '../components/ui.jsx';
-import { nl } from '../lib/format.js';
+import { initials, nl } from '../lib/format.js';
 import { virtualOn } from '../lib/vlevels.js';
 import { themeOf } from '../lib/theme.js';
+import { VERSION } from '../lib/changelog.js';
+import { openWhatsNew } from '../components/WhatsNew.jsx';
 
-function RsnField({ g }) {
-  const { settings, update, toast, loadPlayer, game } = useApp();
-  const key = g === 'osrs' ? 'osrsName' : 'rs3Name';
-  const [val, setVal] = useState(settings[key] || '');
-  const [test, setTest] = useState(null);
+const sameName = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
+
+// Accounts per game: wisselen, toevoegen, verwijderen en per account members/ironman
+function AccountsCard({ g }) {
+  const { settings, update, toast, game, accounts: activeList, switchAccount, removeAccount, sessions } = useApp();
   const cfg = GAMES[g];
-  const save = async (e) => {
-    e.preventDefault();
+  const cur = (g === 'osrs' ? settings.osrsName : settings.rs3Name) || '';
+  const stored = settings.accounts?.[g] || [];
+  const list = g === game ? activeList : (cur && !stored.some((a) => sameName(a.name, cur)) ? [...stored, { name: cur }] : stored);
+  const flags = settings.acct?.[g] || {};
+  const [val, setVal] = useState('');
+  const [test, setTest] = useState(null);
+  const [sure, setSure] = useState(null);
+  const setFlags = (patch) => update('settings', (s) => ({
+    ...s,
+    acct: { ...(s.acct || {}), [g]: { ...(s.acct?.[g] || {}), ...patch } },
+    accounts: { ...(s.accounts || {}), [g]: (s.accounts?.[g] || []).map((a) => (sameName(a.name, cur) ? { ...a, ...patch } : a)) },
+  }));
+  const add = async (e, force) => {
+    e?.preventDefault();
     const name = val.trim();
-    if (name && !/^[A-Za-z0-9 _-]{1,12}$/.test(name)) { toast('Een RSN is max. 12 tekens: letters, cijfers, spatie, - of _', 'warn'); return; }
-    update('settings', (s) => ({ ...s, [key]: name }));
-    if (!name) { setTest(null); return; }
-    setTest({ loading: true });
-    try {
-      const d = await playerApi(g, name);
-      setTest({ ok: true, d });
-      toast(`${name} gevonden: total level ${nl(d.total?.level)}`, 'ok');
-      if (g === game) setTimeout(loadPlayer, 50);
-    } catch (err) {
-      setTest({ ok: false, msg: err.message });
+    if (!name) return;
+    if (!/^[A-Za-z0-9 _-]{1,12}$/.test(name)) { toast('Een RSN is max. 12 tekens: letters, cijfers, spatie, - of _', 'warn'); return; }
+    if (list.some((a) => sameName(a.name, name))) { toast(`${name} staat er al in`, 'warn'); return; }
+    if (!force) {
+      setTest({ loading: true });
+      try {
+        const d = await playerApi(g, name);
+        setTest(null);
+        toast(`${name} toegevoegd: total level ${nl(d.total?.level)}`, 'ok');
+      } catch (err) {
+        setTest({ ok: false, msg: err.message, name });
+        return;
+      }
     }
+    if (switchAccount(g, name)) { setVal(''); setTest(null); }
+  };
+  const go = (name) => { if (switchAccount(g, name)) toast(`Gewisseld naar ${name}`, 'ok'); };
+  const del = (name) => {
+    if (sure !== name) { setSure(name); setTimeout(() => setSure((x) => (x === name ? null : x)), 3500); return; }
+    if (sessions?.active && sessions.active.game === g && sameName(sessions.active.rsn, name)) { toast('Stop eerst de lopende sessie van dit account', 'warn'); return; }
+    removeAccount(g, name);
+    setSure(null);
+    toast(`${name} verwijderd. Doelen en sessies blijven bewaard als je hem later weer toevoegt.`, 'info');
   };
   return (
-    <form onSubmit={save} className="card col" style={{ gap: 12, borderColor: `color-mix(in srgb, ${cfg.accent} 30%, var(--line))` }}>
+    <section className="card col" style={{ gap: 12, borderColor: `color-mix(in srgb, ${cfg.accent} 30%, var(--line))` }}>
       <div className="row between">
         <h3 className="h">{cfg.label}</h3>
         <span className="tag" style={{ color: cfg.accent, background: cfg.accentSoft }}>{cfg.short}</span>
       </div>
-      <div className="row">
-        <input className="input" value={val} onChange={(e) => setVal(e.target.value)} placeholder="RSN" maxLength={12} aria-label={`${cfg.short} RSN`} />
-        <button className="btn primary" type="submit">Opslaan & testen</button>
-      </div>
-      {test?.loading && <span className="small muted">Bezig met opzoeken…</span>}
-      {test?.ok && (
-        <div className="row wrap small" style={{ gap: 8 }}>
-          <span className={`tag ${String(test.d.sources.hiscores).startsWith('ok') ? 'ok' : ''}`}>Hiscores: {test.d.sources.hiscores}</span>
-          {test.d.sources.wikisync && <span className={`tag ${test.d.sources.wikisync === 'ok' ? 'ok' : ''}`}>WikiSync: {test.d.sources.wikisync}</span>}
-          {test.d.sources.runemetrics && <span className={`tag ${test.d.sources.runemetrics === 'ok' ? 'ok' : ''}`}>RuneMetrics: {test.d.sources.runemetrics}</span>}
+      {list.length > 0 ? (
+        <div className="col" style={{ gap: 6 }}>
+          {list.map((a) => {
+            const on = sameName(a.name, cur);
+            const f = on ? flags : a;
+            return (
+              <div key={a.name} className={`acct-row ${on ? 'on' : ''}`}>
+                <span className="avatar sm">{initials(a.name) || '?'}</span>
+                <div className="col grow" style={{ gap: 1, minWidth: 0 }}>
+                  <span className="trunc" style={{ fontWeight: 600 }}>{a.name}</span>
+                  <span className="small dim">{[f.iron ? 'Ironman' : null, f.members === false ? 'F2P' : null].filter(Boolean).join(' · ') || 'Main'}</span>
+                </div>
+                {on ? <span className="tag acc">Actief</span> : <button type="button" className="btn sm" onClick={() => go(a.name)}>Wissel</button>}
+                <button type="button" className={`btn sm ${sure === a.name ? '' : 'icon ghost'}`} onClick={() => del(a.name)} aria-label={`${a.name} verwijderen`} title="Verwijderen">{sure === a.name ? 'Zeker?' : <Icon name="trash" size={14} />}</button>
+              </div>
+            );
+          })}
+        </div>
+      ) : <span className="small muted">Nog geen account. Vul hieronder je RSN in.</span>}
+      {cur && (
+        <div className="row wrap" style={{ gap: 8 }}>
+          <span className="small muted">{cur}:</span>
+          <div className="seg" role="group" aria-label="Members of F2P">
+            <button type="button" className={flags.members !== false ? 'on' : ''} onClick={() => setFlags({ members: true })}>Members</button>
+            <button type="button" className={flags.members === false ? 'on' : ''} onClick={() => setFlags({ members: false })}>F2P</button>
+          </div>
+          <button type="button" className={`chip ${flags.iron ? 'on' : ''}`} onClick={() => setFlags({ iron: !flags.iron })} title="Geen GE-flips of koopmethodes in je advies">Ironman</button>
         </div>
       )}
-      {test && test.ok === false && <span className="small down">{test.msg}</span>}
-      <span className="small dim">Quests &amp; voortgang via {cfg.questSourceName}.{g === 'osrs' ? ' Installeer de WikiSync-plugin in RuneLite en log één keer in.' : ' Installeer WikiSync via de Plugin Hub in de RS3-client en log één keer in. Geen data? Dan houdt tick. je quests lokaal bij op de Quests-pagina.'}</span>
-    </form>
+      <form onSubmit={add} className="row">
+        <input className="input" value={val} onChange={(e) => { setVal(e.target.value); setTest(null); }} placeholder={list.length ? 'Nog een account (RSN)' : 'RSN'} maxLength={12} aria-label={`${cfg.short} account toevoegen`} />
+        <button className="btn primary" type="submit" disabled={!val.trim() || test?.loading}>{test?.loading ? 'Zoeken…' : 'Toevoegen'}</button>
+      </form>
+      {test && test.ok === false && (
+        <div className="row wrap" style={{ gap: 10 }}>
+          <span className="small down">{test.msg}</span>
+          <button type="button" className="btn sm ghost" onClick={(e) => add(e, true)}>Toch toevoegen</button>
+        </div>
+      )}
+      <span className="small dim">Doelen, sessies, handmatige quests en je stappenplan horen bij een account. Je watchlist, flips en portfolio deel je tussen al je accounts. Quests en voortgang via {cfg.questSourceName}.{g === 'osrs' ? ' Installeer de WikiSync-plugin in RuneLite en log één keer in.' : ' Installeer WikiSync via de Plugin Hub in de RS3-client en log één keer in.'}</span>
+    </section>
   );
 }
 
@@ -256,10 +307,10 @@ export default function Settings() {
 
   return (
     <div className="page">
-      <PageHead eyebrow={<span>Lokaal opgeslagen in de map data/</span>} title="Instellingen" sub="Je accounts, meldingen en data" />
+      <PageHead eyebrow={<><span>tick.</span><span className="dim">alles staat lokaal op je pc</span></>} title="Instellingen" sub="Je accounts, meldingen en data" />
       <section className="grid g2">
-        <RsnField g="osrs" />
-        <RsnField g="rs3" />
+        <AccountsCard g="osrs" />
+        <AccountsCard g="rs3" />
       </section>
       <section className="grid g2">
         <div className="card col" style={{ gap: 14 }}>
@@ -306,6 +357,12 @@ export default function Settings() {
         <div className="row wrap between">
           <div className="col" style={{ gap: 2 }}><h3 className="h">Diagnose</h3><span className="small muted">Test of tick. de wiki, prijzen en je account goed uitleest.</span></div>
           <a className="btn" href="#/diag"><Icon name="spark" size={15} /> Diagnose openen</a>
+        </div>
+      </section>
+      <section className="card col" style={{ gap: 10 }}>
+        <div className="row wrap between">
+          <div className="col" style={{ gap: 2 }}><h3 className="h">Wat is er nieuw</h3><span className="small muted">Je draait tick. {VERSION}. Bekijk wat de laatste updates hebben toegevoegd.</span></div>
+          <button type="button" className="btn" onClick={openWhatsNew}><Icon name="star" size={15} /> Bekijk de nieuwste dingen</button>
         </div>
       </section>
       <section className="card col" style={{ gap: 8 }}>

@@ -475,3 +475,24 @@ details.path-notes[open] summary { margin-bottom: 6px; }
   .top { justify-content: flex-end; }
   .page { padding: 18px 14px 60px; }
 }
+
+/* ---------- accounts ---------- */
+.me { position: relative; }
+.me-pick { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 4px; margin: -4px; border: 0; border-radius: 12px; background: none; color: var(--tx); cursor: pointer; text-align: left; font: inherit; transition: background .2s; }
+.me-pick:hover { background: color-mix(in srgb, var(--acc) 8%, transparent); }
+.avatar.sm { width: 30px; height: 30px; border-radius: 9px; font-size: 12px; }
+.acct-pop { position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); z-index: 50; display: flex; flex-direction: column; gap: 2px; padding: 8px; border-radius: 14px; background: var(--s2); border: 1px solid var(--line2); box-shadow: 0 22px 50px -18px rgba(0,0,0,.75); animation: pageIn .25s var(--ease) both; }
+.acct-opt { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border: 0; border-radius: 10px; background: none; color: var(--tx); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.acct-opt:hover { background: color-mix(in srgb, var(--acc) 10%, transparent); }
+.acct-opt.on { color: var(--acc); font-weight: 600; }
+.acct-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: var(--bg2); border: 1px solid var(--line); }
+.acct-row.on { border-color: color-mix(in srgb, var(--acc) 45%, var(--line)); }
+@media (max-width: 760px) { .acct-pop { bottom: auto; top: calc(100% + 8px); } }
+
+/* ---------- wat is er nieuw ---------- */
+.whatsnew { width: min(620px, 100%); align-items: stretch; text-align: left; gap: 18px; max-height: calc(100dvh - 48px); overflow-y: auto; }
+.wn-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: var(--s2); border: 1px solid var(--line); font-size: 14px; line-height: 1.45; }
+.wn-item.sm { padding: 6px 10px; font-size: 13px; color: var(--tx2); background: transparent; }
+
+/* Namen (methodes, doelen, blokken) in het koplettertype; het pixel-lettertype is voor getallen */
+.hname { font-family: var(--f-head); font-weight: 600; letter-spacing: -.01em; line-height: 1.25; color: var(--tx); }

@@ -141,7 +141,7 @@ export default function PvM({ boss }) {
   if (game === 'rs3') {
     return (
       <div className="page col" style={{ gap: 18 }}>
-        <PageHead eyebrow="RuneMetrics" title="PvM" sub="Je laatste drops en kills" />
+        <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">RuneMetrics</span></>} title="PvM-tracker" sub="Je laatste drops en kills" />
         <Rs3Log />
       </div>
     );
@@ -149,7 +149,7 @@ export default function PvM({ boss }) {
 
   return (
     <div className="page col" style={{ gap: 18 }}>
-      <PageHead eyebrow={`${cfg.short} · hiscores`} title="PvM-tracker" sub="Je kill counts, hoe snel je ze haalt, wat een kill oplevert en hoe dry je bent" />
+      <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">kill counts uit de hiscores</span></>} title="PvM-tracker" sub="Je kill counts, hoe snel je ze haalt, wat een kill oplevert en hoe dry je bent" />
       {!rsn ? <Empty icon="info" title="Stel je RSN in">Dan haalt tick. je kill counts uit de hiscores.</Empty> : player.loading && !player.data ? <Skel h={220} /> : (
         <>
           <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>

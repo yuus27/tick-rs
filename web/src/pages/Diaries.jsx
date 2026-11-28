@@ -47,7 +47,7 @@ export default function Diaries() {
 
   return (
     <div className="page">
-      <PageHead eyebrow={<><span className="dot live" /><span>Old School · voortgang via WikiSync</span></>} title="Achievement diaries" sub="Welke diary-taken je nu al kunt doen, wat je net mist, en welke tier je als eerste afrondt." />
+      <PageHead eyebrow={<><span className="dot live" /><span>Old School</span><span className="dim">voortgang via WikiSync</span></>} title="Achievement diaries" sub="Welke diary-taken je nu al kunt doen, wat je net mist, en welke tier je als eerste afrondt." />
       {!rsn && <div className="card accent row wrap between"><span>Stel je RSN in om je eigen voortgang te zien.</span><a className="btn primary sm" href="#/settings">RSN instellen</a></div>}
       {rsn && player.data && !progress && <div className="card accent">Geen diary-voortgang ontvangen. Installeer de <b>WikiSync</b>-plugin in RuneLite en log één keer in; tot die tijd ziet tick. alle taken als open.</div>}
       {data.error && <div className="card"><ErrorBox error={data.error} onRetry={data.reload} /></div>}

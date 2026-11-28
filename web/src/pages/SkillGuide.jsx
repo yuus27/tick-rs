@@ -198,7 +198,7 @@ export default function SkillGuide({ skill, query }) {
         <div className="row" style={{ gap: 18, minWidth: 0 }}>
           <span className="icon-tile" style={{ width: 64, height: 64, borderRadius: 18 }}><SkillIcon skill={known} size={40} /></span>
           <div className="col" style={{ gap: 6, minWidth: 0 }}>
-            <div className="eyebrow"><a href={href('skills')} className="row" style={{ gap: 6, color: 'var(--mut)' }}><Icon name="back" size={14} /> Skill guides</a><span>{cfg.short}</span>{isF2P && <span className="tag">F2P-skill</span>}</div>
+            <div className="eyebrow"><a href={href('skills')} className="row" style={{ gap: 6, color: 'var(--mut)' }}><Icon name="back" size={14} /> Skill guides</a><span>{cfg.label}</span>{isF2P && <span className="tag">F2P-skill</span>}</div>
             <h1 className="title">{known} 1–{cap}</h1>
           </div>
         </div>

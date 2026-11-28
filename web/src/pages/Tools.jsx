@@ -307,7 +307,7 @@ export default function Tools() {
   const { cfg } = useApp();
   return (
     <div className="page">
-      <PageHead eyebrow={<span>Officiële XP-tabel · {cfg.short}</span>} title="Calculators" sub="Je XP-tempo en hoe lang je nog nodig hebt (tot 200M), kopen of grinden, hoe dry je bent en wat je overhoudt na tax" />
+      <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">officiële XP-tabel</span></>} title="Calculators" sub="Je XP-tempo en hoe lang je nog nodig hebt (tot 200M), kopen of grinden, hoe dry je bent en wat je overhoudt na tax" />
       <XpCalc />
       <XpOverview />
       <BuyVsGrind />

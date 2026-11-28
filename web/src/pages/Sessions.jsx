@@ -30,9 +30,9 @@ export function useSession() {
 
 function Stat({ label, value, sub, cls }) {
   return (
-    <div className="card col" style={{ gap: 4 }}>
-      <span className="small muted">{label}</span>
-      <span className={`num ${cls || ''}`} style={{ fontSize: 28 }}>{value}</span>
+    <div className="card stat col" style={{ gap: 4 }}>
+      <span className="lbl">{label}</span>
+      <span className={`val num ${cls || ''}`}>{value}</span>
       {sub && <span className="small dim">{sub}</span>}
     </div>
   );

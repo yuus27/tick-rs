@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react';
-import { useApp } from '../lib/store.jsx';
 import { getJSON, useAsync } from '../lib/api.js';
 import { href, navigate } from '../lib/router.js';
 import { nl, short } from '../lib/format.js';
 import { wikiFile } from '../lib/theme.js';
 import { kcGains, sessionKph } from '../lib/xptrack.js';
 import { usePriceBook, priceOf } from '../lib/pricebook.js';
+import { mergeLog, kindOf, dropItem, killTally } from '../lib/advlog.js';
+import { useApp, acctKey } from '../lib/store.jsx';
 import { Icon, PageHead, Empty, Gp, Drawer, CountUp, Skel, delay } from '../components/ui.jsx';
 
 // Hiscore-tellers die geen boss zijn
@@ -103,25 +104,80 @@ function BossDetail({ boss, kc, kills7, kph, onClose }) {
   );
 }
 
+const KIND_NL = { all: 'Alles', drop: 'Drops', kill: 'Kills', level: 'Levels', quest: 'Quests' };
+const KIND_ICON = { drop: 'coins', kill: 'sword', level: 'star', quest: 'quest', other: 'info' };
+const when = (d) => { const t = Date.parse(d); return Number.isFinite(t) ? new Date(t).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : d; };
+
+// RS3: de hiscores tellen geen bosses. tick. bewaart je Adventurer's Log (de API geeft er maar 20) en
+// haalt daar je drops en kills uit.
 function Rs3Log() {
-  const { player, rsn } = useApp();
-  const acts = (player.data?.activities || []).filter((a) => a.text);
-  const drops = acts.filter((a) => /I found|I killed|defeated|drop/i.test(`${a.text} ${a.details || ''}`));
+  const { player, rsn, advlog, game } = useApp();
+  const book = usePriceBook('rs3');
+  const [kind, setKind] = useState('drop');
+  const stored = advlog?.[acctKey(game, rsn)] || [];
+  const log = useMemo(() => mergeLog(stored, player.data?.activities) || stored, [stored, player.data]);
+  const counts = useMemo(() => { const c = { all: log.length }; for (const e of log) { const k = kindOf(e); c[k] = (c[k] || 0) + 1; } return c; }, [log]);
+  const drops = useMemo(() => log.filter((e) => kindOf(e) === 'drop').map((e) => { const item = dropItem(e); return { ...e, item, p: item ? priceOf(book.data, item) : null }; }), [log, book.data]);
+  const dropValue = drops.reduce((a, d) => a + (d.p?.price || 0), 0);
+  const kills = useMemo(() => killTally(log), [log]);
+  const since = log.length ? log[log.length - 1].date : null;
+  const list = kind === 'all' ? log : kind === 'drop' ? drops : log.filter((e) => kindOf(e) === kind);
+  const src = player.data?.sources?.adventurerslog;
+
+  if (!rsn) return <Empty icon="info" title="Stel je RSN in">Dan haalt tick. je drops en kills uit je Adventurer's Log.</Empty>;
+  if (player.loading && !player.data) return <Skel h={220} />;
   return (
-    <section className="card col" style={{ gap: 10 }}>
-      <h2 className="h">Adventurer's log</h2>
-      <span className="small muted">RS3 heeft geen boss-tellers in de hiscores. tick. laat daarom je drops en kills uit RuneMetrics zien.</span>
-      {!acts.length ? <Empty icon="info" title="Geen activiteit">Staat je RuneMetrics-profiel op openbaar? {rsn ? '' : 'Stel eerst je RSN in.'}</Empty> : (
-        <div className="col" style={{ gap: 6 }}>
-          {(drops.length ? drops : acts).slice(0, 20).map((a, i) => (
-            <div key={i} className="list-row rise" style={{ ...delay(i, 0, 0.03), flexDirection: 'column', alignItems: 'flex-start', gap: 2 }}>
-              <span style={{ fontWeight: 600 }}>{a.text}</span>
-              <span className="small dim">{a.date}{a.details ? ` · ${a.details.slice(0, 120)}` : ''}</span>
-            </div>
-          ))}
-        </div>
+    <>
+      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
+        <div className="card stat col rise"><span className="lbl">Drops in je log</span><span className="val num"><CountUp value={counts.drop || 0} /></span><span className="small dim">{dropValue ? <>samen <Gp value={dropValue} size={12} /></> : 'waarde volgt zodra er drops zijn'}</span></div>
+        <div className="card stat col rise" style={{ animationDelay: '.04s' }}><span className="lbl">Boss-kills in je log</span><span className="val num"><CountUp value={kills.reduce((a, k) => a + k.n, 0)} /></span><span className="small dim">{kills.length ? `${kills.length} boss${kills.length === 1 ? '' : 'es'}` : 'nog geen kills gelogd'}</span></div>
+        <div className="card stat col rise" style={{ animationDelay: '.08s' }}><span className="lbl">Bijgehouden sinds</span><span className="val num" style={{ fontSize: 24 }}>{since ? new Date(Date.parse(since)).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' }) : '–'}</span><span className="small dim">{log.length} events bewaard door tick.</span></div>
+      </div>
+      {kills.length > 0 && (
+        <section className="card col" style={{ gap: 8 }}>
+          <h2 className="h">Kills per boss</h2>
+          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 10 }}>
+            {kills.slice(0, 12).map((k, i) => (
+              <div key={k.name} className="list-row rise" style={{ ...delay(i, 0, 0.03), gap: 10 }}>
+                <BossImg game="rs3" boss={k.name} size={36} />
+                <div className="col grow" style={{ gap: 0, minWidth: 0 }}><span className="trunc" style={{ fontWeight: 600 }}>{k.name}</span><span className="small dim">laatst {when(k.last)}</span></div>
+                <span className="num acc" style={{ fontSize: 20 }}>{nl(k.n)}</span>
+              </div>
+            ))}
+          </div>
+        </section>
       )}
-    </section>
+      <section className="card col" style={{ gap: 10 }}>
+        <div className="row between wrap" style={{ gap: 10 }}>
+          <h2 className="h">Adventurer's Log</h2>
+          <div className="seg" role="group" aria-label="Soort">
+            {Object.entries(KIND_NL).map(([k, v]) => <button key={k} type="button" className={kind === k ? 'on' : ''} onClick={() => setKind(k)}>{v}{counts[k] ? ` ${counts[k]}` : ''}</button>)}
+          </div>
+        </div>
+        {src && src !== 'ok' && <span className="small down">De Adventurer's Log gaf geen antwoord ({src}). tick. toont wat het eerder heeft bewaard.</span>}
+        {!list.length ? (
+          <Empty icon="info" title={log.length ? `Nog geen ${KIND_NL[kind].toLowerCase()}` : 'Nog niets in je log'}>
+            Zet in de RS3-instellingen bij <b>RuneMetrics Event Log</b> aan welke events je wilt loggen (zoals drops en boss-kills). Alleen events van daarna komen in je log, en tick. bewaart ze vanaf nu.
+          </Empty>
+        ) : (
+          <div className="col" style={{ gap: 6 }}>
+            {list.slice(0, 60).map((e, i) => (
+              <div key={`${e.date}|${e.text}`} className="list-row" style={{ gap: 10 }}>
+                <span className="icon-tile" style={{ width: 34, height: 34 }}>
+                  {e.item ? <img src={wikiFile('rs3', e.p?.icon || `${e.item}.png`)} alt="" referrerPolicy="no-referrer" style={{ width: 24, height: 24, objectFit: 'contain' }} onError={(ev) => { ev.currentTarget.style.display = 'none'; }} /> : <Icon name={KIND_ICON[kindOf(e)]} size={15} />}
+                </span>
+                <div className="col grow" style={{ gap: 1, minWidth: 0 }}>
+                  <span style={{ fontWeight: 600 }}>{e.text}</span>
+                  <span className="small dim trunc">{when(e.date)}{e.details && e.details !== e.text ? ` · ${e.details}` : ''}</span>
+                </div>
+                {e.p?.price ? <Gp value={e.p.price} size={14} /> : null}
+              </div>
+            ))}
+          </div>
+        )}
+        <span className="small dim">Bron: de Adventurer's Log van Jagex (vervanger van RuneMetrics). Die geeft alleen je laatste 20 events; tick. bewaart ze per account, zodat je log hier steeds langer wordt. Het kan tot 10 minuten duren voor een nieuw event zichtbaar is.</span>
+      </section>
+    </>
   );
 }
 
@@ -141,7 +197,7 @@ export default function PvM({ boss }) {
   if (game === 'rs3') {
     return (
       <div className="page col" style={{ gap: 18 }}>
-        <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">RuneMetrics</span></>} title="PvM-tracker" sub="Je laatste drops en kills" />
+        <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">Adventurer's Log</span></>} title="PvM-tracker" sub="Je drops en boss-kills, bewaard door tick." />
         <Rs3Log />
       </div>
     );

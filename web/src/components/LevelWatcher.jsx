@@ -4,11 +4,22 @@ import { skillMax } from '../lib/games.js';
 import { wikiFile, skillCapeFile } from '../lib/theme.js';
 import { playJingle } from './Music.jsx';
 import { recordSnapshot } from '../lib/xptrack.js';
+import { mergeLog } from '../lib/advlog.js';
+import { acctKey } from '../lib/store.jsx';
 
 // Ziet level-ups tussen twee keer ophalen van je stats en viert ze. Een nieuwe max (99/110/120) krijgt de skillcape.
 export default function LevelWatcher() {
-  const { player, game, rsn, cfg, toast, settings, update, xphist } = useApp();
+  const { player, game, rsn, cfg, toast, settings, update, xphist, advlog } = useApp();
   const p = player.data;
+
+  // RS3: Adventurer's Log-events bewaren (de API geeft er maar 20), zodat je PvM-log langer wordt
+  useEffect(() => {
+    if (game !== 'rs3' || !rsn || !p?.activities?.length) return;
+    const k = acctKey(game, rsn);
+    if (!mergeLog(advlog?.[k], p.activities)) return;
+    update('advlog', (all) => { const next = mergeLog(all?.[k], p.activities); return next ? { ...(all || {}), [k]: next } : all; });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [p, game, rsn]);
 
   useEffect(() => {
     if (!p?.skills?.length || !rsn) return;

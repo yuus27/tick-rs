@@ -117,7 +117,7 @@ export default function Quests() {
         <div className="card rise stat" style={delay(1, 0, 0.06)}>
           <div className="lbl">Quest points</div>
           <div className="val num"><CountUp value={qp} /></div>
-          <div className="small dim">{player.data?.questPoints != null ? 'via RuneMetrics' : 'berekend uit de questlijst'}</div>
+          <div className="small dim">{player.data?.questPoints != null ? 'officieel, via de Adventurer’s Log' : 'berekend uit de questlijst'}</div>
         </div>
         <a className="card hover rise col" style={{ ...delay(2, 0, 0.06), gap: 6, color: 'var(--tx)' }} href={nextIdx >= 0 && routeItems[nextIdx] ? href('quests', routeItems[nextIdx].t) : href('quests')}>
           <span className="small muted">Volgende in de optimale route</span>

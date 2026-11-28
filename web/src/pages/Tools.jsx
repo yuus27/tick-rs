@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { Icon, PageHead, CountUp, delay, SkillIcon, Bar, Gp } from '../components/ui.jsx';
-import { getJSON, useAsync } from '../lib/api.js';
 import { gains, dailyRate, sessionRate, parseXp } from '../lib/xptrack.js';
 import { virtualMax, virtualOn } from '../lib/vlevels.js';
 import { nl, short } from '../lib/format.js';
@@ -24,8 +23,8 @@ function Stepper({ label, value, set, min = 1, max = 99 }) {
   );
 }
 
-// XP-tracker en calculator: je huidige stand komt uit je stats, je tempo uit je eigen sessies, je XP-geschiedenis
-// en (RS3) RuneMetrics. Doelen tot de virtuele max of tot 200M XP.
+// XP-tracker en calculator: je huidige stand komt uit je stats, je tempo uit je eigen sessies en je XP-geschiedenis.
+// Doelen tot de virtuele max of tot 200M XP.
 const dayFmt = (t) => new Date(t).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', year: new Date(t).getFullYear() !== new Date().getFullYear() ? 'numeric' : undefined });
 const hrs = (h) => (h < 1 ? `${Math.max(1, Math.round(h * 60))} min` : `${h.toLocaleString('nl-NL', { maximumFractionDigits: h < 10 ? 1 : 0 })} uur`);
 
@@ -66,23 +65,17 @@ function XpCalc() {
   const sess = sessionRate(sessions, game, skill);
   const day7 = dailyRate(xphist, game, rsn, skill, s?.xp, 7);
   const day30 = dailyRate(xphist, game, rsn, skill, s?.xp, 30);
-  const monthly = useAsync(() => (game === 'rs3' && rsn ? getJSON(`/api/rs3/xpmonthly/${encodeURIComponent(rsn)}/${encodeURIComponent(skill)}`, 3600e3) : Promise.resolve(null)), [game, rsn, skill]);
-  const months = (monthly.data?.months || []).slice(-12);
-  const monthAvg = months.length ? months.reduce((a, m) => a + m.xp, 0) / months.length : null;
   const manual = Number(rate) > 0 ? Number(rate) : null;
   const paces = [
     sess && { k: 'sess', label: 'Jouw sessies', val: `${short(sess.perHour)} XP/u`, eta: need ? `≈ ${hrs(need / sess.perHour)} spelen` : 'gehaald', sub: `${sess.sessions} sessie${sess.sessions === 1 ? '' : 's'}, ${hrs(sess.hours)} gemeten` },
     day7 && day7.perDay > 0 && { k: 'd7', label: `Laatste ${Math.round(day7.days)} dag${Math.round(day7.days) === 1 ? '' : 'en'}`, val: `${short(day7.perDay)} XP/dag`, eta: need ? `klaar rond ${dayFmt(Date.now() + (need / day7.perDay) * 864e5)}` : 'gehaald', sub: 'uit je XP-geschiedenis in tick.' },
     day30 && day30.days > 10 && day30.perDay > 0 && { k: 'd30', label: `Laatste ${Math.round(day30.days)} dagen`, val: `${short(day30.perDay)} XP/dag`, eta: need ? `klaar rond ${dayFmt(Date.now() + (need / day30.perDay) * 864e5)}` : 'gehaald', sub: 'uit je XP-geschiedenis in tick.' },
-    monthAvg > 0 && { k: 'rm', label: 'RuneMetrics, 12 maanden', val: `${short(monthAvg)} XP/maand`, eta: need ? `klaar rond ${dayFmt(Date.now() + (need / monthAvg) * 30.4 * 864e5)}` : 'gehaald', sub: 'gemiddelde per maand' },
     manual && { k: 'man', label: 'Jouw invoer', val: `${short(manual)} XP/u`, eta: need ? `≈ ${hrs(need / manual)} spelen` : 'gehaald', sub: 'XP per uur hieronder' },
   ].filter(Boolean);
 
-  // Grafiekje: XP per maand (RS3) of per dag uit je eigen geschiedenis
+  // Grafiekje: XP per dag uit je eigen geschiedenis (RuneMetrics met XP per maand bestaat niet meer)
   const hist = xphist?.[`${game}:${String(rsn || '').toLowerCase()}`]?.daily || [];
-  const bars = months.length
-    ? months.map((m) => ({ t: m.t, v: m.xp, l: new Date(m.t).toLocaleDateString('nl-NL', { month: 'short' }) }))
-    : hist.slice(-31).map((d, i, a) => ({ t: d.t, v: i ? Math.max(0, (d.xp[skill] ?? 0) - (a[i - 1].xp[skill] ?? 0)) : 0, l: d.d.slice(8) })).slice(1);
+  const bars = hist.slice(-31).map((d, i, a) => ({ t: d.t, v: i ? Math.max(0, (d.xp[skill] ?? 0) - (a[i - 1].xp[skill] ?? 0)) : 0, l: d.d.slice(8) })).slice(1);
   const barMax = Math.max(1, ...bars.map((b) => b.v));
 
   const actions = Number(per) > 0 ? Math.ceil(need / Number(per)) : null;
@@ -98,7 +91,7 @@ function XpCalc() {
       <div className="row wrap between">
         <div className="col" style={{ gap: 2 }}>
           <h2 className="h">XP-tracker</h2>
-          <span className="small muted">Je stand komt uit je stats, je tempo uit je sessies en je XP-geschiedenis{game === 'rs3' ? ' en RuneMetrics' : ''}.</span>
+          <span className="small muted">Je stand komt uit je stats, je tempo uit je sessies en je XP-geschiedenis.</span>
         </div>
         <div className="row" style={{ gap: 8 }}>
           <SkillIcon skill={skill} size={22} />
@@ -151,8 +144,8 @@ function XpCalc() {
 
       {bars.length > 1 && (
         <div className="col" style={{ gap: 6 }}>
-          <span className="eyebrow">{months.length ? 'XP per maand (RuneMetrics)' : 'XP per dag'}</span>
-          <div className="row" style={{ alignItems: 'flex-end', gap: 4, height: 90 }} role="img" aria-label={`${skill}: XP per ${months.length ? 'maand' : 'dag'}`}>
+          <span className="eyebrow">XP per dag</span>
+          <div className="row" style={{ alignItems: 'flex-end', gap: 4, height: 90 }} role="img" aria-label={`${skill}: XP per dag`}>
             {bars.map((b) => (
               <div key={b.t} className="col" style={{ flex: 1, alignItems: 'center', gap: 4, minWidth: 0 }} title={`${b.l}: ${nl(b.v)} XP`}>
                 <div style={{ width: '100%', height: Math.max(2, (b.v / barMax) * 70), borderRadius: 4, background: b.v ? 'var(--acc)' : 'var(--line)', opacity: b.v ? 0.9 : 0.5 }} />

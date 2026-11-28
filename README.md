@@ -129,7 +129,7 @@ tick. ziet eruit als een companion-app van de game zelf: **steen en goud** bij O
 
 - **Je kill counts** per boss uit de hiscores, met hoeveel kills je er deze week en maand bij hebt gedaan.
 - **Per boss:** GP per kill (droptabel van de wiki × live GE-prijzen), kills per uur uit je sessies en hoe dry je bent: per zeldzame drop zie je hoe vaak je hem bij jouw KC gemiddeld al had moeten krijgen en hoe groot die kans was. Met de collection log uit WikiSync ziet tick. ook wat je al hebt.
-- **RS3:** de hiscores tellen geen bosses, dus tick. laat je drops en kills uit je adventurer's log (RuneMetrics) zien.
+- **RS3:** de hiscores tellen geen bosses, dus tick. haalt je drops en boss-kills uit de Adventurer's Log van Jagex (de opvolger van RuneMetrics). Die geeft alleen je laatste 20 events; tick. bewaart ze per account, zodat je log steeds langer wordt.
 
 ### 🛡️ Gear-advisor <sub>vanaf 0.6.0</sub>
 <img src="docs/screenshots/gear-advisor.jpg" alt="Gear-advisor: de beste upgrade per GP" width="100%">
@@ -151,7 +151,7 @@ Bewaar per game je main, ironman of alt en wissel met één klik via je naam lin
 - **Wat is er nieuw:** na een update laat tick. meteen zien wat er bij is gekomen (terug te vinden in Instellingen).
 - **Dashboard** met je stats, beste flips, doelen en de laatste game-updates.
 - **Doelen** voor skills en quests, opgeknipt in stappen, met een streak.
-- **XP-tracker:** zie per skill hoeveel XP je de laatste 24 uur, 7 en 30 dagen haalde, en hoe lang je nog nodig hebt voor een level, je max of 200M XP. Je tempo komt vanzelf uit je sessies en je XP-geschiedenis (bij RS3 ook uit RuneMetrics); invullen hoeft niet.
+- **XP-tracker:** zie per skill hoeveel XP je de laatste 24 uur, 7 en 30 dagen haalde, en hoe lang je nog nodig hebt voor een level, je max of 200M XP. Je tempo komt vanzelf uit je sessies en je XP-geschiedenis; invullen hoeft niet.
 - **Calculators:** *kopen of grinden* (in uren van jóuw tijd), drop-kansen, GE-tax, combat level.
 - **Altijd bovenop** (Ctrl+Shift+T): handig op een tweede scherm naast de game.
 

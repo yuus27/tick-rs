@@ -285,7 +285,7 @@ export function myQuestPoints(list, questMap) {
     .reduce((a, q) => a + (q.qp || 0), 0);
 }
 
-// RuneMetrics (RS3) geeft je echte QP; anders rekenen we het uit de questlijst
+// De Adventurer's Log (RS3) geeft je echte QP; anders rekenen we het uit de questlijst
 export function playerQuestPoints(player, list, questMap) {
   const qp = player?.data?.questPoints ?? player?.questPoints;
   return qp != null ? qp : myQuestPoints(list, questMap);

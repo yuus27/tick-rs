@@ -4,6 +4,16 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.7.2',
+    title: 'RS3 zonder RuneMetrics',
+    items: [
+      { icon: 'sword', text: 'RuneMetrics is gestopt. RS3-PvM gebruikt nu de Adventurer’s Log van Jagex, en tick. bewaart je events zelf zodat je log langer wordt dan de laatste 20.', to: '#/pvm' },
+      { icon: 'coins', text: 'Drops krijgen hun GE-waarde erbij, en kills worden per boss opgeteld.', to: '#/pvm' },
+      { icon: 'quest', text: 'Quest points voor RS3 komen nu officieel uit het spel.', to: '#/quests' },
+      { icon: 'calc', text: 'XP per maand bestaat niet meer bij Jagex; de XP-tracker rekent met je sessies en je eigen geschiedenis.', to: '#/tools' },
+    ],
+  },
+  {
     v: '0.7.1',
     title: 'Money-making opgeruimd',
     items: [

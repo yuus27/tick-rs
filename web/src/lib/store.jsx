@@ -58,6 +58,7 @@ const DEFAULTS = {
   pathway: {},
   xphist: {},
   gear: {},
+  advlog: {},
   paper: { osrs: { cash: 10000000, positions: [], trades: [] }, rs3: { cash: 100000000, positions: [], trades: [] } },
 };
 

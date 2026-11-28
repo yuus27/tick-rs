@@ -367,22 +367,11 @@ async function osrsHiscores(enc) {
   return { ok: true, value: { skills, activities: [] }, via: 'CSV-terugval' };
 }
 
-// RS3: XP per maand (laatste 12 maanden) uit RuneMetrics, per skill. Geeft je tempo zonder dat je iets bijhoudt.
-const RM_SKILL_ID = ['Attack', 'Defence', 'Strength', 'Constitution', 'Ranged', 'Prayer', 'Magic', 'Cooking', 'Woodcutting', 'Fletching', 'Fishing', 'Firemaking', 'Crafting', 'Smithing', 'Mining', 'Herblore', 'Agility', 'Thieving', 'Slayer', 'Farming', 'Runecrafting', 'Hunter', 'Construction', 'Summoning', 'Dungeoneering', 'Divination', 'Invention', 'Archaeology', 'Necromancy'];
-app.get('/api/rs3/xpmonthly/:name/:skill', wrap(async (req, res) => {
-  const name = String(req.params.name || '').trim();
-  if (!NAME_RE.test(name)) throw new UpstreamError(400, 'Ongeldige RSN');
-  const id = RM_SKILL_ID.indexOf(req.params.skill);
-  if (id < 0) throw new UpstreamError(400, 'Onbekende skill');
-  const j = await fetchCached(`https://apps.runescape.com/runemetrics/xp-monthly?searchName=${encodeURIComponent(name)}&skillid=${id}`, 3600e3);
-  const m = (j?.monthlyXpGain || [])[0];
-  if (!m) throw new UpstreamError(404, 'Geen maanddata (profiel privé?)');
-  res.json({
-    skill: req.params.skill,
-    totalXp: m.totalXp ?? null,
-    months: (m.monthData || []).map((d) => ({ t: d.timestamp, xp: d.xpGain ?? 0 })).filter((d) => d.t).sort((a, b) => a.t - b.t),
-  });
-}));
+// RS3: RuneMetrics (en daarmee XP per maand) is op 10 november 2026 offline gegaan. De opvolger is de
+// Adventurer's Log-API van Jagex: playerEvents (laatste 20 events) en playerData (skills + quests).
+const ADVLOG = 'https://secure.runescape.com/m=adventurers-log/api/v1';
+const RS3_DATA_SKILL = { hitpoints: 'Constitution', constitution: 'Constitution', runecraft: 'Runecrafting', runecrafting: 'Runecrafting' };
+const capWord = (k) => RS3_DATA_SKILL[k] || k.charAt(0).toUpperCase() + k.slice(1);
 
 app.get('/api/:game/player/:name', wrap(async (req, res) => {
   const game = req.params.game;
@@ -427,12 +416,12 @@ app.get('/api/:game/player/:name', wrap(async (req, res) => {
     const [hs, sync, rm, rq] = await Promise.all([
       settle(fetchCached(`https://secure.runescape.com/m=hiscore/index_lite.ws?player=${enc}`, 120e3, 'text')),
       settle(fetchCached(`https://sync.runescape.wiki/runescape/player/${enc}/STANDARD`, 120e3)),
-      settle(fetchCached(`https://apps.runescape.com/runemetrics/profile/profile?user=${enc}&activities=20`, 120e3)),
-      settle(fetchCached(`https://apps.runescape.com/runemetrics/quests?user=${enc}`, 300e3)),
+      settle(fetchCached(`${ADVLOG}/playerEvents/${enc}`, 120e3)),
+      settle(fetchCached(`${ADVLOG}/playerData/${enc}?includeQuests=true&includeSkills=true`, 300e3)),
     ]);
     out.sources.hiscores = hs.ok ? 'ok' : (hs.status === 404 ? 'niet gevonden' : `fout: ${hs.error || 'onbekend'}${hs.status ? ` (${hs.status})` : ''}`);
     out.sources.wikisync = sync.ok && sync.value?.quests ? 'ok' : (sync.status === 400 || sync.status === 404 ? 'geen WikiSync-data' : 'fout');
-    out.sources.runemetrics = rm.ok && !rm.value.error ? 'ok' : 'offline';
+    out.sources.adventurerslog = rm.ok && Array.isArray(rm.value?.events) ? 'ok' : (rm.status === 404 ? 'niet gevonden' : 'fout');
     if (hs.ok) {
       const lines = hs.value.trim().split('\n');
       RS3_SKILLS.forEach((sk, i) => {
@@ -443,16 +432,14 @@ app.get('/api/:game/player/:name', wrap(async (req, res) => {
         else out.skills.push(row);
       });
     }
-    if (rm.ok && !rm.value.error) {
-      const v = rm.value;
-      out.combat = v.combatlevel;
-      out.activities = (v.activities || []).map((a) => ({ date: a.date, text: a.text, details: a.details }));
-      if (!out.skills.length && Array.isArray(v.skillvalues)) {
-        for (const s of v.skillvalues) {
-          const nm = RS3_SKILLS[s.id + 1];
-          if (nm) out.skills.push({ name: nm, level: s.level, xp: Math.floor(s.xp / 10), rank: s.rank });
-        }
-        out.total = { level: v.totalskill, xp: v.totalxp, rank: null };
+    if (rm.ok && Array.isArray(rm.value?.events)) {
+      out.activities = rm.value.events.map((a) => ({ type: a.type || '', date: a.date, text: a.text, details: a.details }));
+    }
+    // Hiscores plat? Dan de skills uit de Adventurer's Log (fine_xp = XP × 10)
+    if (!out.skills.length && rq.ok && rq.value?.skills && typeof rq.value.skills === 'object') {
+      for (const [k, v] of Object.entries(rq.value.skills)) {
+        const nm = capWord(k);
+        if (RS3_SKILLS.includes(nm) && nm !== 'Overall') out.skills.push({ name: nm, level: v.level, xp: Math.floor((v.fine_xp || 0) / 10), rank: null });
       }
     }
     if (sync.ok && sync.value?.quests) {
@@ -469,12 +456,16 @@ app.get('/api/:game/player/:name', wrap(async (req, res) => {
       if (!out.skills.length && v.levels) {
         for (const [n, lvl] of Object.entries(v.levels)) out.skills.push({ name: n, level: lvl, xp: null, rank: null });
       }
-    } else if (rq.ok && Array.isArray(rq.value.quests)) {
+    } else if (rq.ok && rq.value?.quests && typeof rq.value.quests === 'object') {
       out.quests = {};
-      for (const q of rq.value.quests) out.quests[q.title] = q.status === 'COMPLETED' ? 'done' : q.status === 'STARTED' ? 'started' : 'none';
-      out.questSource = 'RuneMetrics';
-      out.questPoints = rq.value.quests.filter((q) => q.status === 'COMPLETED').reduce((a, q) => a + (q.questPoints || 0), 0);
+      for (const q of Object.values(rq.value.quests)) {
+        if (!q?.title) continue;
+        out.quests[RS3_QUEST_FIX[q.title] || q.title] = q.status === 'COMPLETED' ? 'done' : q.status === 'STARTED' ? 'started' : 'none';
+      }
+      out.questSource = "Adventurer's Log";
     }
+    // Officiële quest points (in-game berekening) als de Adventurer's Log die geeft
+    if (rq.ok && Number.isFinite(rq.value?.qp)) out.questPoints = rq.value.qp;
   }
   if (!out.total && out.skills.length) out.total = { level: out.skills.reduce((a, s) => a + (s.level || 0), 0), xp: null, rank: null };
   if (!out.skills.length && !out.quests) throw new UpstreamError(404, 'Speler niet gevonden in hiscores of sync-bronnen');
@@ -482,7 +473,7 @@ app.get('/api/:game/player/:name', wrap(async (req, res) => {
 }));
 
 // ---------- lokale opslag ----------
-const STORE_KEYS = new Set(['settings', 'watchlist', 'journal', 'goals', 'history', 'quests', 'sessions', 'portfolio', 'paper', 'pathway', 'xphist', 'gear']);
+const STORE_KEYS = new Set(['settings', 'watchlist', 'journal', 'goals', 'history', 'quests', 'sessions', 'portfolio', 'paper', 'pathway', 'xphist', 'gear', 'advlog']);
 let writeChain = Promise.resolve();
 
 app.get('/api/store/:key', wrap(async (req, res) => {

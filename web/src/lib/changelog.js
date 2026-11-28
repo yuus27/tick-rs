@@ -4,6 +4,14 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.7.1',
+    title: 'Money-making opgeruimd',
+    items: [
+      { icon: 'coins', text: 'Categorieën staan er niet meer dubbel in (zoals "Combat/High" en "Combat/high").', to: '#/money' },
+      { icon: 'check', text: 'Methodes zonder eisen tonen "Geen vereisten" in plaats van "None".', to: '#/money' },
+    ],
+  },
+  {
     v: '0.7.0',
     title: 'Meerdere accounts en een strakkere app',
     items: [

@@ -38,6 +38,11 @@ export async function loadMethods(game, cfg) {
   return { methods: methodsFromHtml(game, cfg, p.text), title: hit.title };
 }
 
+// De wiki is niet consequent met hoofdletters ("Combat/High" en "Combat/high"): één schrijfwijze per categorie
+export const normCategory = (c) => String(c || '').replace(/\s+/g, ' ').trim().split('/').map((p) => p.trim()).map((p) => (p ? p[0].toUpperCase() + p.slice(1).toLowerCase() : p)).join('/');
+// "None", "N/A" of een streepje in de eisenkolom betekent: geen eisen
+const NO_REQ = /^(none|n\/a|nothing|-|–|—)$/i;
+
 export function methodsFromHtml(game, cfg, html) {
   const root = toDoc(game, html);
   const out = [];
@@ -81,8 +86,8 @@ export function methodsFromHtml(game, cfg, html) {
           if (/members|p2p|✓|yes/.test(tx)) return true;
           return null;
         })(),
-        reqText: si >= 0 ? cells[si].textContent.trim().slice(0, 140) : '',
-        category: ci >= 0 ? cells[ci].textContent.trim() : t.heading || 'Overig',
+        reqText: (() => { const r = si >= 0 ? cells[si].textContent.trim().slice(0, 140) : ''; return NO_REQ.test(r) ? '' : r; })(),
+        category: normCategory(ci >= 0 ? cells[ci].textContent.trim() : t.heading || 'Overig') || 'Overig',
         intensity: ii >= 0 ? cells[ii].textContent.trim() : '',
       });
     }

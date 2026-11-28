@@ -28,6 +28,7 @@ import MapView from './pages/MapView.jsx';
 import Pathway from './pages/Pathway.jsx';
 import FirstRun from './components/FirstRun.jsx';
 import WhatsNew from './components/WhatsNew.jsx';
+import AiSync from './components/AiSync.jsx';
 import { themeOf, INGAME_ACCENT } from './lib/theme.js';
 import LevelWatcher from './components/LevelWatcher.jsx';
 import { MusicEngine } from './components/Music.jsx';
@@ -67,7 +68,7 @@ function View({ route }) {
 }
 
 export default function App() {
-  const { ready, cfg, game, toasts, settings } = useApp();
+  const { ready, cfg, game, toasts, settings, dismissToast } = useApp();
   const route = useRoute();
   const theme = themeOf(settings);
 
@@ -116,6 +117,7 @@ export default function App() {
       </div>
       <FirstRun />
       <WhatsNew />
+      <AiSync />
       <div className="toasts" aria-live="polite">
         {toasts.map((t) => t.kind === 'milestone' ? (
           <div key={t.id} className="toast milestone" role="status">
@@ -125,8 +127,9 @@ export default function App() {
           </div>
         ) : (
           <div key={t.id} className={`toast ${t.kind}`}>
-            <Icon name={t.kind === 'ok' ? 'check' : t.kind === 'warn' ? 'bell' : 'info'} size={17} style={{ color: t.kind === 'ok' ? 'var(--up)' : t.kind === 'warn' ? 'var(--down)' : 'var(--acc)', marginTop: 2 }} />
-            <span>{t.msg}</span>
+            <Icon name={t.kind === 'ok' ? 'check' : t.kind === 'warn' ? 'bell' : t.kind === 'ai' ? 'spark' : 'info'} size={17} style={{ color: t.kind === 'ok' ? 'var(--up)' : t.kind === 'warn' ? 'var(--down)' : 'var(--acc)', marginTop: 2 }} />
+            <span className="grow">{t.msg}</span>
+            {t.action && <button type="button" className="btn sm" style={{ marginLeft: 8, flex: 'none' }} onClick={() => { dismissToast(t.id); t.action.run(); }}>{t.action.label}</button>}
           </div>
         ))}
       </div>

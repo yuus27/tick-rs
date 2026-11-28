@@ -496,3 +496,4 @@ details.path-notes[open] summary { margin-bottom: 6px; }
 
 /* Namen (methodes, doelen, blokken) in het koplettertype; het pixel-lettertype is voor getallen */
 .hname { font-family: var(--f-head); font-weight: 600; letter-spacing: -.01em; line-height: 1.25; color: var(--tx); }
+.toast.ai { border-color: color-mix(in srgb, var(--acc) 45%, transparent); align-items: center; max-width: 440px; pointer-events: auto; }

@@ -473,8 +473,44 @@ app.get('/api/:game/player/:name', wrap(async (req, res) => {
 }));
 
 // ---------- lokale opslag ----------
-const STORE_KEYS = new Set(['settings', 'watchlist', 'journal', 'goals', 'history', 'quests', 'sessions', 'portfolio', 'paper', 'pathway', 'xphist', 'gear', 'advlog']);
+const STORE_KEYS = new Set(['settings', 'watchlist', 'journal', 'goals', 'history', 'quests', 'sessions', 'portfolio', 'paper', 'pathway', 'xphist', 'gear', 'advlog', 'ailog']);
 let writeChain = Promise.resolve();
+
+// Opslag lezen en aanpassen vanaf de server (de AI-koppeling). Alles gaat via dezelfde rij als de app,
+// zodat twee schrijvers elkaar niet halverwege in de wielen rijden.
+async function storeRead(key) {
+  try { return JSON.parse(await fs.readFile(path.join(DATA_DIR, key + '.json'), 'utf8')); } catch { return null; }
+}
+function storeMutate(key, fn) {
+  if (!STORE_KEYS.has(key)) return Promise.reject(new Error('Onbekende sleutel'));
+  const job = writeChain.then(async () => {
+    const next = await fn(await storeRead(key));
+    if (next === undefined) return undefined;
+    await fs.mkdir(DATA_DIR, { recursive: true });
+    const file = path.join(DATA_DIR, key + '.json');
+    await fs.writeFile(file + '.tmp', JSON.stringify(next, null, 2), 'utf8');
+    await fs.rename(file + '.tmp', file);
+    return next;
+  });
+  writeChain = job.catch(() => {});
+  return job;
+}
+
+// Seintjes naar de open app (Server-Sent Events): "de AI heeft iets toegevoegd". De app past het dan in zijn
+// eigen geheugen toe, zodat zijn volgende opslag het niet overschrijft.
+const listeners = new Set();
+function emit(ev) {
+  const line = `data: ${JSON.stringify(ev)}\n\n`;
+  for (const res of listeners) { try { res.write(line); } catch { /* verbinding weg */ } }
+}
+app.get('/api/events', (req, res) => {
+  res.set({ 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', Connection: 'keep-alive' });
+  res.flushHeaders?.();
+  res.write('retry: 3000\n\n');
+  listeners.add(res);
+  const ping = setInterval(() => { try { res.write(': ping\n\n'); } catch { /* weg */ } }, 25000);
+  req.on('close', () => { clearInterval(ping); listeners.delete(res); });
+});
 
 app.get('/api/store/:key', wrap(async (req, res) => {
   const key = req.params.key;
@@ -524,7 +560,7 @@ app.get('/api/health', (req, res) => res.json({ ok: true, dev: DEV, desktop: !!p
 
 // ---------- AI-koppeling (MCP) ----------
 const PKG_VERSION = (() => { try { return JSON.parse(fss.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version; } catch { return '0'; } })();
-const mcp = setupMcp({ app, DATA_DIR, ROOT, version: PKG_VERSION });
+const mcp = setupMcp({ app, DATA_DIR, ROOT, version: PKG_VERSION, storeRead, storeMutate, emit });
 app.use('/api', (req, res) => res.status(404).json({ error: 'Niet gevonden' }));
 
 // ---------- frontend ----------

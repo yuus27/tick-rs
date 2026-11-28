@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
-import { playerApi } from '../lib/api.js';
+import { playerApi, storeGet } from '../lib/api.js';
 import { GAMES } from '../lib/games.js';
 import { Icon, PageHead, Toggle } from '../components/ui.jsx';
 import { initials, nl } from '../lib/format.js';
@@ -176,6 +176,40 @@ function LanCard() {
   );
 }
 
+// "AI mag toevoegen": doelen, watchlist-items, flips en stappenplan-vinkjes. Nooit verwijderen of overschrijven.
+function AiWrite({ on, busy, set }) {
+  const [log, setLog] = useState([]);
+  useEffect(() => {
+    const load = () => storeGet('ailog').then((l) => setLog(Array.isArray(l) ? l : []), () => {});
+    load();
+    window.addEventListener('tick:ailog', load);
+    return () => window.removeEventListener('tick:ailog', load);
+  }, []);
+  return (
+    <div className="col" style={{ gap: 10, padding: 14, borderRadius: 14, background: 'var(--bg2)', border: '1px solid var(--line)' }}>
+      <div className="row between" style={{ gap: 12 }}>
+        <div className="col" style={{ gap: 2 }}>
+          <b>AI mag toevoegen</b>
+          <span className="small muted">Laat de AI op jouw verzoek een doel, een watchlist-item (met prijsalert), een flip of een afgevinkte stap toevoegen aan je actieve account. De AI kan niets verwijderen of overschrijven. Elke toevoeging zie je meteen in tick., met een knop om hem ongedaan te maken.</span>
+        </div>
+        <Toggle on={on} onChange={(v) => !busy && set({ write: v }, v ? 'De AI mag nu dingen toevoegen' : 'De AI kan weer alleen lezen')} label="AI mag toevoegen" />
+      </div>
+      {log.length > 0 && (
+        <div className="col" style={{ gap: 4 }}>
+          <span className="small dim">Laatst toegevoegd door de AI</span>
+          {log.slice(0, 8).map((e, i) => (
+            <div key={i} className="row small" style={{ gap: 8 }}>
+              <span className="mono dim" style={{ width: 118, flex: 'none', whiteSpace: 'nowrap' }}>{new Date(e.at).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>
+              <span className="tag" style={{ fontSize: 10, padding: '1px 7px' }}>{e.game === 'rs3' ? 'RS3' : 'OSRS'}</span>
+              <span className="trunc">{e.summary}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function McpCard() {
   const { toast } = useApp();
   const [info, setInfo] = useState(null);
@@ -213,10 +247,11 @@ function McpCard() {
       <div className="row wrap between" style={{ gap: 12 }}>
         <div className="col" style={{ gap: 2, maxWidth: 640 }}>
           <h3 className="h">AI-koppeling (MCP)</h3>
-          <span className="small muted">Laat een AI-app zoals Claude Desktop of de ChatGPT-desktopapp je tick.-data lezen: je account, quests, de wiki, GE-prijzen, money-making, diaries en je stappenplan. De AI kan alleen lezen, niets aanpassen, en alleen op deze pc.</span>
+          <span className="small muted">Laat een AI-app zoals Claude Desktop of de ChatGPT-desktopapp je tick.-data lezen: je account, quests, de wiki, GE-prijzen, money-making, diaries en je stappenplan. Werkt alleen op deze pc. Toevoegen zet je hieronder apart aan.</span>
         </div>
         <Toggle on={info.enabled} onChange={(v) => set({ enabled: v }, v ? 'AI-koppeling staat aan' : 'AI-koppeling staat uit')} label="AI-koppeling" />
       </div>
+      {info.enabled && <AiWrite on={info.write} busy={busy} set={set} />}
       {info.enabled && (
         <>
           <div className="row wrap" style={{ gap: 8 }}>

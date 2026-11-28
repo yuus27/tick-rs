@@ -103,7 +103,7 @@ export async function pathwayNext(game, player, { guide = null, count = 5 } = {}
   const done = new Set(['done', 'likely']);
   const open = j.steps.filter((s, i) => i > j.front && !done.has(s.status) && !(hideGE && s.gather));
   const fmt = (s) => ({
-    step: s.n, section: s.section, activity: s.text.length > 600 ? s.text.slice(0, 600) + '…' : s.text,
+    step_id: s.id, step: s.n, section: s.section, activity: s.text.length > 600 ? s.text.slice(0, 600) + '…' : s.text,
     missingQuests: s.qMiss?.length ? s.qMiss : undefined,
     missingLevels: s.lMiss?.length ? s.lMiss.map((l) => `${l.skill} ${l.level} (you: ${l.cur})`) : undefined,
   });

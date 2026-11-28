@@ -111,6 +111,7 @@ export function AppProvider({ children }) {
     setToasts((t) => [...t, { id, msg, ...opts, kind: opts.kind || 'info' }]);
     setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), opts.ms || (opts.kind === 'milestone' ? 7000 : 4200));
   }, []);
+  const dismissToast = useCallback((id) => setToasts((t) => t.filter((x) => x.id !== id)), []);
 
   const game = data.settings.game in GAMES ? data.settings.game : 'osrs';
   const cfg = GAMES[game];
@@ -232,7 +233,7 @@ export function AppProvider({ children }) {
   }, [update]);
 
   const value = {
-    ready, ...data, goals, sessions, pathway, update, toast, toasts,
+    ready, ...data, goals, sessions, pathway, update, toast, toasts, dismissToast,
     game, cfg, rsn, prevVisit,
     setGame: (g) => update('settings', (s) => ({ ...s, game: g })),
     player, levels, loadPlayer, pushHistory,

@@ -4,6 +4,15 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.8.0',
+    title: 'Je AI kan nu ook dingen toevoegen',
+    items: [
+      { icon: 'spark', text: 'Zet "AI mag toevoegen" aan en laat Claude of ChatGPT op jouw verzoek doelen, watchlist-items (met prijsalert), flips en afgevinkte stappen toevoegen.', to: '#/settings' },
+      { icon: 'check', text: 'Elke toevoeging zie je meteen in tick., met een knop om hem ongedaan te maken. De AI kan niets verwijderen of overschrijven.' },
+      { icon: 'book', text: 'In Instellingen staat een logboek van alles wat de AI heeft toegevoegd.', to: '#/settings' },
+    ],
+  },
+  {
     v: '0.7.2',
     title: 'RS3 zonder RuneMetrics',
     items: [

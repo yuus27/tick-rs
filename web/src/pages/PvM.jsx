@@ -153,9 +153,9 @@ export default function PvM({ boss }) {
       {!rsn ? <Empty icon="info" title="Stel je RSN in">Dan haalt tick. je kill counts uit de hiscores.</Empty> : player.loading && !player.data ? <Skel h={220} /> : (
         <>
           <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
-            <div className="card stat rise"><span className="label">Boss-kills totaal</span><span className="val num"><CountUp value={totalKc} /></span><span className="small dim">{bosses.length} bosses</span></div>
-            <div className="card stat rise" style={{ animationDelay: '.04s' }}><span className="label">Kills, 7 dagen</span><span className="val num">{week != null ? `+${nl(week)}` : '–'}</span><span className="small dim">{g7 ? 'uit je geschiedenis in tick.' : 'tick. houdt dit vanaf nu bij'}</span></div>
-            <div className="card stat rise" style={{ animationDelay: '.08s' }}><span className="label">Clues</span><span className="val num">{clues.find((c) => c.tier === 'all')?.n ?? '–'}</span><span className="small dim">{clues.filter((c) => c.tier !== 'all').sort((a, b) => CLUE_ORDER.indexOf(a.tier) - CLUE_ORDER.indexOf(b.tier)).map((c) => `${c.tier} ${c.n}`).join(' · ')}</span></div>
+            <div className="card stat col rise"><span className="lbl">Boss-kills totaal</span><span className="val num"><CountUp value={totalKc} /></span><span className="small dim">{bosses.length} bosses</span></div>
+            <div className="card stat col rise" style={{ animationDelay: '.04s' }}><span className="lbl">Kills, 7 dagen</span><span className="val num">{week != null ? `+${nl(week)}` : '–'}</span><span className="small dim">{g7 ? 'uit je geschiedenis in tick.' : 'tick. houdt dit vanaf nu bij'}</span></div>
+            <div className="card stat col rise" style={{ animationDelay: '.08s' }}><span className="lbl">Clues</span><span className="val num">{clues.find((c) => c.tier === 'all')?.n ?? '–'}</span><span className="small dim">{clues.filter((c) => c.tier !== 'all').sort((a, b) => CLUE_ORDER.indexOf(a.tier) - CLUE_ORDER.indexOf(b.tier)).map((c) => `${c.tier} ${c.n}`).join(' · ')}</span></div>
           </div>
           {!bosses.length ? <Empty icon="sword" title="Nog geen boss-kills">De hiscores tonen een boss pas vanaf een paar kills (meestal 5 of meer).</Empty> : (
             <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 12 }}>

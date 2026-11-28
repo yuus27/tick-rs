@@ -28,6 +28,17 @@ function poweredMax(name, mag) {
   return Math.floor(mag / 3) - 5;
 }
 
+// Welke munitie een afstandswapen gebruikt; null = geen (werpwapens, crystal bow, blowpipe e.d.)
+const NO_AMMO_BOW = /^(Venator bow|Craw's bow|Webweaver bow|Crystal bow|Bow of faerdhinen)/i;
+export function ammoKind(w) {
+  if (!w) return null;
+  const n = w.n;
+  if (w.c === 'Bow') return /^Eclipse atlatl/i.test(n) ? /atlatl dart/i : NO_AMMO_BOW.test(n) ? null : /arrow|brutal/i;
+  if (w.c === 'Crossbow') return /ballista/i.test(n) ? /javelin/i : /bolt/i;
+  return null;
+}
+export const ammoFits = (w, ammo) => { const k = ammoKind(w); return !!(k && ammo && k.test(ammo.n)); };
+
 function hitChance(atk, def) {
   return atk > def ? 1 - (def + 2) / (2 * (atk + 1)) : atk / (2 * (def + 1));
 }
@@ -134,10 +145,10 @@ export function calcDps(style, gear, lv, monster, boosts = {}) {
       es = Math.floor(es * (elite ? 1.125 : 1.1));
       notes.push(elite ? 'Elite void' : 'Void');
     }
-    // Werpwapens (en blowpipe-darts zitten al in het wapen): ammo telt niet mee
+    // Ammo telt alleen mee als hij bij het wapen past (pijlen bij bogen, bolts bij crossbows, javelins bij ballista's)
     let rstr = b[1];
     let ratk = o[4];
-    if (cat === 'Thrown' && gear.ammo) { rstr -= gear.ammo.b[1]; ratk -= gear.ammo.o[4]; }
+    if (gear.ammo && !ammoFits(w, gear.ammo)) { rstr -= gear.ammo.b[1]; ratk -= gear.ammo.o[4]; }
     let mh = Math.floor(0.5 + (es * (rstr + 64)) / 640);
     let ar = ea * (ratk + 64);
     const g = gearMult('ranged');

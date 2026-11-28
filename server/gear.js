@@ -10,7 +10,7 @@ const SKILLS = ['Attack', 'Strength', 'Defence', 'Ranged', 'Magic', 'Prayer', 'H
 function compactEquipment(list) {
   const byName = new Map();
   for (const x of list) {
-    if (!x?.name || !x.slot) continue;
+    if (!x?.name || !x.slot || /Deadman/i.test(x.name)) continue;
     const cur = byName.get(x.name);
     // Liefst de variant zonder versie, dan een bruikbare versie, als laatste een kapotte/lege
     const score = JUNK_VERSION.test(x.version || '') ? 2 : x.version ? 1 : 0;

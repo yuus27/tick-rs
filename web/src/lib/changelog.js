@@ -4,6 +4,13 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.9.1',
+    title: 'Updates zonder installatiescherm',
+    items: [
+      { icon: 'refresh', text: 'Updates installeren voortaan op de achtergrond: geen installatiewizard meer, tick. start daarna vanzelf opnieuw.' },
+    ],
+  },
+  {
     v: '0.9.0',
     title: 'Vermogen, GP-doelen en een flip-dashboard',
     items: [

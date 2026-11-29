@@ -157,6 +157,10 @@ async function checkUpdates(manual = false) {
     }
   }
 }
+// Stil installeren (geen installatiewizard) en tick. daarna vanzelf weer openen.
+// Alleen als tick. "voor alle gebruikers" is geïnstalleerd, vraagt Windows nog om toestemming (UAC).
+const installNow = () => autoUpdater.quitAndInstall(true, true);
+
 function setupUpdater() {
   if (!CAN_UPDATE()) return;
   // Niet via de GitHub-releasespagina (/releases/latest gaf vaak 504), maar rechtstreeks via de
@@ -174,9 +178,9 @@ function setupUpdater() {
     const r = await dialog.showMessageBox(win ?? undefined, {
       type: 'info', buttons: ['Nu herstarten', 'Later'], defaultId: 0, cancelId: 1,
       title: 'tick. update', message: `tick. ${i.version} staat klaar`,
-      detail: 'Herstart nu om bij te werken, of later: dan wordt de update geïnstalleerd zodra je tick. afsluit. Je data blijft bewaard.',
+      detail: 'Herstart nu: tick. werkt zichzelf op de achtergrond bij en opent daarna vanzelf weer. Of later: dan gebeurt het zodra je tick. afsluit. Je data blijft bewaard.',
     });
-    if (r.response === 0) autoUpdater.quitAndInstall();
+    if (r.response === 0) installNow();
   });
   setTimeout(() => checkUpdates(), 6000);
   setInterval(() => checkUpdates(), 4 * 3600e3);
@@ -197,7 +201,7 @@ function trayMenu() {
     { type: 'separator' },
     { label: `Versie ${app.getVersion()}`, enabled: false },
     CAN_UPDATE()
-      ? { label: updLabel(), enabled: upd.status !== 'checking' && upd.status !== 'downloading', click: () => (upd.status === 'ready' ? autoUpdater.quitAndInstall() : checkUpdates(true)) }
+      ? { label: updLabel(), enabled: upd.status !== 'checking' && upd.status !== 'downloading', click: () => (upd.status === 'ready' ? installNow() : checkUpdates(true)) }
       : { label: 'Nieuwste versie op GitHub', click: () => shell.openExternal(RELEASES) },
     { type: 'separator' },
     { label: 'Afsluiten', click: () => app.quit() },
@@ -216,7 +220,7 @@ ipcMain.handle('tick:ontop', () => toggleOnTop());
 ipcMain.handle('tick:ontop:get', () => !!win?.isAlwaysOnTop());
 ipcMain.handle('tick:update:get', () => ({ ...upd, current: app.getVersion(), can: CAN_UPDATE() }));
 ipcMain.handle('tick:update:check', () => checkUpdates(true));
-ipcMain.handle('tick:update:install', () => { if (upd.status === 'ready') autoUpdater.quitAndInstall(); });
+ipcMain.handle('tick:update:install', () => { if (upd.status === 'ready') installNow(); });
 
 app.on('second-instance', show);
 app.on('window-all-closed', () => app.quit());

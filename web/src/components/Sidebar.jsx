@@ -12,6 +12,7 @@ const NAV = [
   { key: 'radar', label: 'Unlock-radar', icon: 'route' },
   { key: 'ge', label: 'GE-terminal', icon: 'chart', badge: 'LIVE' },
   { key: 'market', label: 'Markt-radar', icon: 'bell' },
+  { key: 'wealth', label: 'Vermogen', icon: 'bank' },
   { key: 'quests', label: 'Quests', icon: 'quest' },
   { key: 'skills', label: 'Skill guides', icon: 'skills' },
   { key: 'wiki', label: 'Wiki', icon: 'book' },

@@ -316,8 +316,8 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
       write: true,
       name: 'add_goal',
       title: 'Add a goal',
-      description: 'Add a goal to the user\'s tick. goals for the active account: a skill goal (skill + level, or skill + xp up to 200M) or a quest goal (quest title). Only when the user asks for it. Fails if writing is switched off in tick.',
-      inputSchema: { type: 'object', properties: { game: GAME_ENUM, type: { type: 'string', enum: ['skill', 'quest'] }, skill: { type: 'string', description: 'Skill name, e.g. "Mining".' }, level: { type: 'integer', minimum: 2, maximum: 150 }, xp: { type: 'integer', minimum: 1, maximum: 200000000, description: 'Target XP instead of a level (e.g. 13034431 for 99, 200000000 for 200M).' }, quest: { type: 'string', description: 'Exact quest title, e.g. "Song of the Elves".' } }, required: ['type'], additionalProperties: false },
+      description: 'Add a goal to the user\'s tick. goals for the active account: a skill goal (skill + level, or skill + xp up to 200M), a quest goal (quest title), a GP goal (net worth amount, e.g. 1000000000 for 1B) or an item goal (save up for a GE item, e.g. "Twisted bow"; the target follows the live price). Progress of GP and item goals comes from the user\'s Vermogen page in tick. Only when the user asks for it. Fails if writing is switched off in tick.',
+      inputSchema: { type: 'object', properties: { game: GAME_ENUM, type: { type: 'string', enum: ['skill', 'quest', 'gp', 'item'] }, amount: { type: 'integer', minimum: 1000, maximum: 1000000000000, description: 'For type gp: target net worth in gp.' }, item: { type: 'string', description: 'For type item: the GE item to save up for.' }, skill: { type: 'string', description: 'Skill name, e.g. "Mining".' }, level: { type: 'integer', minimum: 2, maximum: 150 }, xp: { type: 'integer', minimum: 1, maximum: 200000000, description: 'Target XP instead of a level (e.g. 13034431 for 99, 200000000 for 200M).' }, quest: { type: 'string', description: 'Exact quest title, e.g. "Song of the Elves".' } }, required: ['type'], additionalProperties: false },
       async run(a) {
         canWrite();
         const game = await gameOf(a);
@@ -338,6 +338,12 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
           let lvlOf = level;
           if (!lvlOf) { lvlOf = 1; while (lvlOf < cap && xpFor(lvlOf + 1) <= targetXp) lvlOf++; }
           goal = { id: newId(), type: 'skill', game, skill, level: lvlOf, ...(targetXp ? { targetXp } : {}), startXp: cur?.xp ?? 0, createdAt: Date.now(), owner: key, by: 'ai' };
+        } else if (a.type === 'gp') {
+          if (!a.amount) throw new Error('Geef het bedrag (amount) in gp, bv. 1000000000 voor 1B.');
+          goal = { id: newId(), type: 'gp', game, amount: clampInt(a.amount, 1000, 1e12, 1e9), createdAt: Date.now(), owner: key, by: 'ai' };
+        } else if (a.type === 'item') {
+          const it = await findItem(game, a.item || '');
+          goal = { id: newId(), type: 'item', game, itemId: it.id, name: it.name, createdAt: Date.now(), owner: key, by: 'ai' };
         } else {
           const title = String(a.quest || '').trim();
           if (!title) throw new Error('Geef de titel van de quest.');
@@ -346,11 +352,11 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
         let dupe = null;
         await storeMutate('goals', (list) => {
           const arr = Array.isArray(list) ? list : [];
-          dupe = arr.find((g) => g.owner === key && g.type === goal.type && (goal.type === 'quest' ? g.title?.toLowerCase() === goal.title.toLowerCase() : g.skill === goal.skill && g.level === goal.level));
+          dupe = arr.find((g) => g.owner === key && g.type === goal.type && (goal.type === 'quest' ? g.title?.toLowerCase() === goal.title.toLowerCase() : goal.type === 'gp' ? g.amount === goal.amount : goal.type === 'item' ? g.itemId === goal.itemId : g.skill === goal.skill && g.level === goal.level));
           return dupe ? undefined : [...arr, goal];
         });
         if (dupe) return { ok: true, note: 'Dit doel bestond al; er is niets toegevoegd.' };
-        const summary = goal.type === 'skill' ? `doel ${goal.skill} → ${goal.targetXp ? `${Math.round(goal.targetXp / 1e6 * 10) / 10}M XP` : `level ${goal.level}`}` : `questdoel ${goal.title}`;
+        const summary = goal.type === 'skill' ? `doel ${goal.skill} → ${goal.targetXp ? `${Math.round(goal.targetXp / 1e6 * 10) / 10}M XP` : `level ${goal.level}`}` : goal.type === 'gp' ? `GP-doel: ${gp(goal.amount)} vermogen` : goal.type === 'item' ? `GP-doel: koop ${goal.name}` : `questdoel ${goal.title}`;
         await announce({ key: 'goals', game, summary, value: goal });
         return { ok: true, added: summary, note: 'The user sees it in tick. under Doelen and can undo it there.' };
       },

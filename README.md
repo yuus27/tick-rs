@@ -113,7 +113,7 @@ Klik op *Start sessie* als je gaat spelen. Na afloop zie je wat het opleverde: X
 Koppel je eigen AI-app aan tick. Een AI zoals **Claude Desktop** kan dan je tick.-data lezen en daarmee antwoorden geven die kloppen voor jouw account, in plaats van RuneScape-feiten te verzinnen. Voorbeeldvragen: *"Wat is mijn volgende stap?"*, *"Welke money-makers kan ik met mijn stats doen?"* of *"Welke diary-taken kan ik nu halen?"*.
 
 - **9 functies om te lezen:** je account (levels, XP, quests, diaries), quests per status, de wiki doorzoeken en lezen, live GE-prijzen, money-making voor jouw stats, diary-taken en je stappenplan.
-- **4 functies om toe te voegen** <sub>vanaf 0.8.0</sub>: een doel, een watchlist-item met prijsalert, een flip in je journaal of een afgevinkte stap in je stappenplan. Bijvoorbeeld *"Zet de items voor Song of the Elves op mijn watchlist"* of *"Maak een doel van 99 Mining"*. Dit staat los aan te zetten (*AI mag toevoegen*, standaard uit). De AI kan niets verwijderen of overschrijven; elke toevoeging zie je meteen in tick. met *Ongedaan maken*, en in Instellingen staat een logboek.
+- **4 functies om toe te voegen** <sub>vanaf 0.8.0</sub>: een doel (ook een GP-doel), een watchlist-item met prijsalert, een flip in je journaal of een afgevinkte stap in je stappenplan. Bijvoorbeeld *"Zet de items voor Song of the Elves op mijn watchlist"* of *"Maak een doel van 99 Mining"*. Dit staat los aan te zetten (*AI mag toevoegen*, standaard uit). De AI kan niets verwijderen of overschrijven; elke toevoeging zie je meteen in tick. met *Ongedaan maken*, en in Instellingen staat een logboek.
 - **Eén klik:** *Instellingen → AI-koppeling → Koppel aan Claude Desktop*. tick. vindt zelf waar Claude zijn instellingen bewaart (ook bij nieuwere versies) en maakt eerst een back-up. Andere AI-apps koppel je met de configuratie die tick. laat zien, via stdio of via een URL met sleutel.
 - **Veilig:** staat standaard uit, werkt alleen op je eigen pc (127.0.0.1) en vereist een geheime sleutel. Zonder *AI mag toevoegen* kan de AI alleen lezen. tick. hoeft niet open te staan: de AI-app start tick. zo nodig op de achtergrond.
 
@@ -144,6 +144,14 @@ tick. ziet eruit als een companion-app van de game zelf: **steen en goud** bij O
 Zet *Instellingen → Op je telefoon* aan en scan de QR-code met je telefoon (die moet op hetzelfde wifi-netwerk zitten). tick. opent dan in de browser van je telefoon, met een eigen telefoonweergave. Handig als je pc de game draait en je even iets wilt opzoeken.
 - **Veilig:** staat standaard uit, alleen bereikbaar in je eigen netwerk en alleen met de koppelcode uit de QR-code. Met *Nieuwe koppelcode* gooi je gekoppelde telefoons eruit. De AI-koppeling en het koppelscherm zelf zijn vanaf de telefoon niet bereikbaar.
 - Vraagt Windows om toegang? Sta tick. toe op **privénetwerken**.
+
+### 💰 Vermogen en GP-doelen <sub>vanaf 0.9.0</sub>
+- **Vermogen per account:** vul één keer je cash in; elke flip die je daarna logt telt er vanzelf bij. Voeg bezittingen toe (bijv. je Twisted bow) en tick. waardeert ze live op de GE.
+- **Elke dag een stand:** een grafiek van je vermogen, en per week of maand waar je groei vandaan kwam: flips, prijsveranderingen van je bezittingen, of spelen (bossen, skillen, drops).
+- **GP-doelen:** *"1B vermogen"* of *"Koop een Twisted bow"* (loopt mee met de live prijs, met de prijsverandering van deze week), met een verwachte datum op basis van je eigen groeitempo. Ook de AI kan ze toevoegen.
+- **Flip-dashboard:** winst per dag, week en maand, je beste en slechtste items, hoe vaak je winst maakt en hoeveel GE-tax je in totaal betaald hebt.
+
+Jagex geeft je bank nergens vrij, dus je cash vul je zelf in. Dat is één veld, en tick. doet de rest.
 
 ### 👥 Meerdere accounts <sub>vanaf 0.7.0</sub>
 Bewaar per game je main, ironman of alt en wissel met één klik via je naam linksonder. Doelen, sessies, handmatige quests en je stappenplan horen bij een account; je watchlist, flips en portfolio deel je tussen al je accounts. Per account stel je members/F2P en ironman in.

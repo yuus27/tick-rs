@@ -15,6 +15,7 @@ import WikiPage from './pages/WikiPage.jsx';
 import Money from './pages/Money.jsx';
 import PvM from './pages/PvM.jsx';
 import Gear from './pages/Gear.jsx';
+import Wealth from './pages/Wealth.jsx';
 import Goals from './pages/Goals.jsx';
 import Tools from './pages/Tools.jsx';
 import Settings from './pages/Settings.jsx';
@@ -29,6 +30,7 @@ import Pathway from './pages/Pathway.jsx';
 import FirstRun from './components/FirstRun.jsx';
 import WhatsNew from './components/WhatsNew.jsx';
 import AiSync from './components/AiSync.jsx';
+import WealthWatcher from './components/WealthWatcher.jsx';
 import { themeOf, INGAME_ACCENT } from './lib/theme.js';
 import LevelWatcher from './components/LevelWatcher.jsx';
 import { MusicEngine } from './components/Music.jsx';
@@ -55,6 +57,7 @@ function View({ route }) {
     case 'money': return <Money />;
     case 'pvm': return <PvM boss={b} />;
     case 'gear': return <Gear />;
+    case 'wealth': return <Wealth />;
     case 'goals': return <Goals />;
     case 'tools': return <Tools />;
     case 'settings': return <Settings />;
@@ -118,6 +121,7 @@ export default function App() {
       <FirstRun />
       <WhatsNew />
       <AiSync />
+      <WealthWatcher />
       <div className="toasts" aria-live="polite">
         {toasts.map((t) => t.kind === 'milestone' ? (
           <div key={t.id} className="toast milestone" role="status">

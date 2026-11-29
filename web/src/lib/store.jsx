@@ -59,6 +59,7 @@ const DEFAULTS = {
   xphist: {},
   gear: {},
   advlog: {},
+  wealth: {},
   paper: { osrs: { cash: 10000000, positions: [], trades: [] }, rs3: { cash: 100000000, positions: [], trades: [] } },
 };
 
@@ -95,6 +96,10 @@ export function AppProvider({ children }) {
     setData((d) => {
       let value = typeof fn === 'function' ? fn(d[key]) : fn;
       // Nieuwe doelen horen bij het account dat op dat moment actief is
+      // Flips horen bij het account dat ze logt (voor je vermogen); het journaal zelf blijft gedeeld
+      if (key === 'journal' && Array.isArray(value)) {
+        value = value.map((x) => (x.owner || !x.game || !nameOf(d.settings, x.game) ? x : { ...x, owner: acctKey(x.game, nameOf(d.settings, x.game)) }));
+      }
       if (key === 'goals' && Array.isArray(value)) {
         value = value.map((x) => (x.owner || !nameOf(d.settings, x.game) ? x : { ...x, owner: acctKey(x.game, nameOf(d.settings, x.game)) }));
       }

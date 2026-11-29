@@ -4,6 +4,16 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.9.0',
+    title: 'Vermogen, GP-doelen en een flip-dashboard',
+    items: [
+      { icon: 'bank', text: 'Nieuwe pagina Vermogen: vul je cash in, voeg bezittingen toe, en tick. telt je flips erbij en bewaart elke dag een stand.', to: '#/wealth' },
+      { icon: 'chart', text: 'Zie waar je groei vandaan komt: flips, prijzen van je bezittingen of gewoon spelen.', to: '#/wealth' },
+      { icon: 'target', text: 'GP-doelen: "1B vermogen" of "Koop een Twisted bow", met een verwachte datum op basis van je eigen tempo.', to: '#/goals' },
+      { icon: 'book', text: 'Flip-dashboard: winst per dag, je beste en slechtste items, winstpercentage en betaalde GE-tax.', to: '#/wealth' },
+    ],
+  },
+  {
     v: '0.8.0',
     title: 'Je AI kan nu ook dingen toevoegen',
     items: [

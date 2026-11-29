@@ -12,6 +12,9 @@ import { nl, short, ago, greeting } from '../lib/format.js';
 import { osrsCombat, rs3Combat, xpFor } from '../lib/xp.js';
 import { SKILL_COLORS, skillMax } from '../lib/games.js';
 import { skillView, virtualOn } from '../lib/vlevels.js';
+import { usePriceBook } from '../lib/pricebook.js';
+import { wealthNow } from '../lib/wealth.js';
+import { acctKey } from '../lib/store.jsx';
 
 function Onboarding() {
   const { cfg, game, update, toast } = useApp();
@@ -38,7 +41,7 @@ function Onboarding() {
 }
 
 export default function Dashboard() {
-  const { game, cfg, rsn, player, levels, prevVisit, goals, history, settings, questMap, manualQuests } = useApp();
+  const { game, cfg, rsn, player, levels, prevVisit, goals, history, settings, questMap, manualQuests, wealth, journal } = useApp();
   const p = player.data;
   const updates = useAsync(() => recentUpdates(game, 6), [game]);
   const m = useMarket(game);
@@ -50,6 +53,10 @@ export default function Dashboard() {
   const qDone = p?.quests || (manualQuests && Object.keys(questMap).length) ? Object.values(questMap).filter((v) => v === 'done').length : null;
   const qTotal = p?.quests ? Object.keys(p.quests).length : null;
   const myGoals = (goals || []).filter((g) => g.game === game).slice(0, 4);
+  const hasGp = myGoals.some((g) => g.type === 'gp' || g.type === 'item');
+  const book = usePriceBook(hasGp ? game : null);
+  const wkey = rsn ? acctKey(game, rsn) : null;
+  const wnow = useMemo(() => (hasGp && wealth?.[wkey]?.cash != null && book.data ? wealthNow(wealth[wkey], journal, game, wkey, settings, book.data) : null), [hasGp, wealth, wkey, book.data, journal, game, settings]);
   const skills = p?.skills || [];
   const virtual = virtualOn(settings, game);
   const views = useMemo(() => Object.fromEntries(skills.map((s) => [s.name, skillView(game, s, virtual)])), [skills, game, virtual]);
@@ -159,16 +166,20 @@ export default function Dashboard() {
                 const start = g.startXp ?? 0;
                 prog = s?.xp != null ? Math.max(0, Math.min(1, (s.xp - start) / Math.max(1, goalTargetXp(g) - start))) : 0;
                 label = goalLabel(g);
+              } else if (g.type === 'gp' || g.type === 'item') {
+                const target = g.type === 'gp' ? g.amount : book.data?.byId?.[g.itemId]?.price;
+                prog = target && wnow ? Math.max(0, Math.min(1, (g.type === 'item' ? wnow.cashNow : wnow.total) / target)) : 0;
+                label = g.type === 'gp' ? `${short(g.amount)} vermogen` : `Koop ${g.name}`;
               } else {
                 const reqs = g.skills || [];
                 const ok = reqs.filter((r) => (levels[r.skill] ?? 1) >= r.level).length;
                 prog = reqs.length ? ok / reqs.length : 0;
-                if (Object.entries(questMap).some(([k, v]) => k.toLowerCase() === g.title.toLowerCase() && v === 'done')) prog = 1;
+                if (Object.entries(questMap).some(([k, v]) => k.toLowerCase() === String(g.title || '').toLowerCase() && v === 'done')) prog = 1;
                 label = g.title;
               }
               return (
-                <a key={g.id} href={g.type === 'skill' ? href('skills', g.skill) : href('quests', g.title)} className="list-row rise" style={{ ...delay(i, 0.35, 0.06), flexDirection: 'column', alignItems: 'stretch', gap: 8 }}>
-                  <div className="row between"><span className="row" style={{ gap: 10, fontWeight: 600 }}>{g.type === 'skill' ? <SkillIcon skill={g.skill} size={18} /> : <Icon name="quest" size={16} style={{ color: 'var(--acc)' }} />}{label}</span><span className="mono small acc">{Math.round(prog * 100)}%</span></div>
+                <a key={g.id} href={g.type === 'skill' ? href('skills', g.skill) : g.type === 'gp' || g.type === 'item' ? href('wealth') : href('quests', g.title)} className="list-row rise" style={{ ...delay(i, 0.35, 0.06), flexDirection: 'column', alignItems: 'stretch', gap: 8 }}>
+                  <div className="row between"><span className="row" style={{ gap: 10, fontWeight: 600 }}>{g.type === 'skill' ? <SkillIcon skill={g.skill} size={18} /> : <Icon name={g.type === 'gp' || g.type === 'item' ? 'coins' : 'quest'} size={16} style={{ color: 'var(--acc)' }} />}{label}</span><span className="mono small acc">{Math.round(prog * 100)}%</span></div>
                   <Bar value={prog} />
                 </a>
               );

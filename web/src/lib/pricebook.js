@@ -21,7 +21,7 @@ export async function loadPriceBook(game) {
 }
 
 export function usePriceBook(game) {
-  return useAsync(() => loadPriceBook(game), [game]);
+  return useAsync(() => loadPriceBook(game), [game], { enabled: !!game });
 }
 
 // Prijs van een droppend item (ook "(noted)" en varianten met haakjes)

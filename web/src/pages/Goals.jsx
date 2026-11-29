@@ -78,7 +78,7 @@ export default function Goals() {
       return { ...g, prog, left, done: left === 0, cur: s?.level };
     }
     if (g.type === 'gp' || g.type === 'item') {
-      const price = g.type === 'item' ? book.data?.byId?.[g.itemId]?.price ?? null : null;
+      const price = g.type === 'item' ? book.data?.byId?.[g.itemId]?.buy ?? book.data?.byId?.[g.itemId]?.price ?? null : null;
       const target = g.type === 'gp' ? g.amount : price;
       // Vermogensdoel: alles wat je hebt. Item kopen: alleen je cash (je Tbow verkopen voor een Masori telt niet).
       const have = wnow ? (g.type === 'item' ? wnow.cashNow : wnow.total) : null;

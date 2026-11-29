@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
-import { useAsync } from '../lib/api.js';
+import { useAsync, getJSON } from '../lib/api.js';
 import { useMarket, buildItems, timeseries, RANGES } from '../lib/market.js';
 import { Icon, PageHead, SkelRows, ErrorBox, Empty, ItemIcon, Drawer, AreaChart, CountUp, Gp, delay } from '../components/ui.jsx';
 import { nl, short, pct, ago } from '../lib/format.js';
@@ -25,6 +25,7 @@ export function ItemDrawer({ item, onClose, natureLow }) {
   const [range, setRange] = useState(ranges[1][0]);
   useEffect(() => setRange(ranges[1][0]), [item?.id, game]);
   const ts = useAsync(() => timeseries(game, item.id, range), [game, item?.id, range], { enabled: !!item });
+  const guide = useAsync(() => getJSON(`/api/${game}/guide/${item.id}`, 30 * 60e3), [game, item?.id], { enabled: !!item });
   const list = watchlist?.[game] || [];
   const watched = item && list.some((w) => w.id === item.id);
   const w = item && list.find((x) => x.id === item.id);
@@ -66,7 +67,13 @@ export function ItemDrawer({ item, onClose, natureLow }) {
       <div className="row wrap" style={{ gap: 26 }}>
         <div className="col" style={{ gap: 2 }}><span className="small muted">Instant buy (verkoop hier)</span><span className="num" style={{ fontSize: 26 }}>{nl(item.high)}</span><span className="small dim">{ago(item.highTime)} geleden</span></div>
         <div className="col" style={{ gap: 2 }}><span className="small muted">Instant sell (koop hier)</span><span className="num" style={{ fontSize: 26 }}>{nl(item.low)}</span><span className="small dim">{ago(item.lowTime)} geleden</span></div>
+        {guide.data?.price != null && (
+          <div className="col" style={{ gap: 2 }} title="De prijs die de GE in-game laat zien. Jagex rekent die één keer per dag uit, dus hij loopt achter op de echte handel.">
+            <span className="small muted">Gidsprijs in-game</span><span className="num dim" style={{ fontSize: 26 }}>{nl(guide.data.price)}</span><span className="small dim">daggemiddelde van Jagex</span>
+          </div>
+        )}
       </div>
+      <span className="small dim" style={{ marginTop: -6 }}>Live = de laatste echte handel (via RuneLite-spelers). Verkoop je meteen, dan krijg je ongeveer de instant sell, min {game === 'osrs' ? '2%' : 'de'} tax.</span>
 
       <div className="col" style={{ gap: 10 }}>
         <div className="seg" style={{ alignSelf: 'flex-start' }}>{ranges.map(([k, l]) => <button key={k} className={range === k ? 'on' : ''} onClick={() => setRange(k)}>{l}</button>)}</div>

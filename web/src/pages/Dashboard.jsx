@@ -167,7 +167,7 @@ export default function Dashboard() {
                 prog = s?.xp != null ? Math.max(0, Math.min(1, (s.xp - start) / Math.max(1, goalTargetXp(g) - start))) : 0;
                 label = goalLabel(g);
               } else if (g.type === 'gp' || g.type === 'item') {
-                const target = g.type === 'gp' ? g.amount : book.data?.byId?.[g.itemId]?.price;
+                const target = g.type === 'gp' ? g.amount : book.data?.byId?.[g.itemId]?.buy ?? book.data?.byId?.[g.itemId]?.price;
                 prog = target && wnow ? Math.max(0, Math.min(1, (g.type === 'item' ? wnow.cashNow : wnow.total) / target)) : 0;
                 label = g.type === 'gp' ? `${short(g.amount)} vermogen` : `Koop ${g.name}`;
               } else {

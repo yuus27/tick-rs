@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useApp, acctKey } from '../lib/store.jsx';
 import { href } from '../lib/router.js';
 import { nl, short, ago } from '../lib/format.js';
-import { usePriceBook } from '../lib/pricebook.js';
-import { wealthNow, growth, ratePerDay, flipStats, parseGp, dayKey } from '../lib/wealth.js';
-import { Icon, PageHead, Empty, Gp, ItemIcon, Skel, CountUp, delay } from '../components/ui.jsx';
+import { usePriceBook, sellValue, isStale } from '../lib/pricebook.js';
+import { getJSON } from '../lib/api.js';
+import { wealthNow, growth, ratePerDay, flipStats, parseGp, dayKey, adjSince, applyAdj, removeAdj } from '../lib/wealth.js';
+import { Icon, PageHead, Empty, Gp, ItemIcon, Skel, CountUp, Toggle, delay } from '../components/ui.jsx';
 
 const signed = (v) => `${v >= 0 ? '+' : '−'}${short(Math.abs(v))}`;
 
@@ -86,8 +87,8 @@ function FlipDashboard() {
         <span>{s.winRate != null ? `${Math.round(s.winRate * 100)}% met winst` : ''}</span>
         <span>GE-tax betaald: <b style={{ color: 'var(--tx)' }}>{short(s.taxPaid)}</b></span>
       </div>
-      <div className="grid g2" style={{ gap: 14 }}>
-        <div className="col" style={{ gap: 6 }}>
+      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 14 }}>
+        <div className="col" style={{ gap: 6, minWidth: 0 }}>
           <span className="small dim">Beste items</span>
           {s.best.length ? s.best.map((it, i) => (
             <div key={it.name} className="list-row rise" style={{ ...delay(i, 0, 0.03), gap: 10 }}>
@@ -98,7 +99,7 @@ function FlipDashboard() {
             </div>
           )) : <span className="small dim">Nog geen winstgevende flips.</span>}
         </div>
-        <div className="col" style={{ gap: 6 }}>
+        <div className="col" style={{ gap: 6, minWidth: 0 }}>
           <span className="small dim">Verliezers</span>
           {s.worst.length ? s.worst.map((it) => (
             <div key={it.name} className="list-row" style={{ gap: 10 }}>
@@ -114,7 +115,23 @@ function FlipDashboard() {
   );
 }
 
+// Officiële gidsprijs van Jagex (wat de GE in-game laat zien), om te vergelijken
+function useGuide(game, ids) {
+  const [g, setG] = useState({});
+  const key = ids.join(',');
+  useEffect(() => {
+    let off = false;
+    for (const id of ids.slice(0, 30)) {
+      getJSON(`/api/${game}/guide/${id}`, 30 * 60e3).then((r) => { if (!off && r?.price != null) setG((x) => ({ ...x, [id]: r.price })); }).catch(() => {});
+    }
+    return () => { off = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [game, key]);
+  return g;
+}
+
 function Holdings({ w, book, save }) {
+  const { game, settings } = useApp();
   const [name, setName] = useState('');
   const [qty, setQty] = useState('1');
   const list = w.holdings || [];
@@ -133,9 +150,15 @@ function Holdings({ w, book, save }) {
     setName(''); setQty('1');
   };
   const setQ = (id, n) => save((cur) => ({ ...cur, holdings: (cur.holdings || []).map((x) => (x.id === id ? { ...x, qty: n } : x)).filter((x) => x.qty > 0) }));
+  const guide = useGuide(game, list.map((h) => h.id));
   return (
     <section className="card col" style={{ gap: 12 }}>
-      <div className="col" style={{ gap: 2 }}><h2 className="h">Bezittingen</h2><span className="small muted">Items die je bewaart (bijv. gear of een investering). tick. waardeert ze live op de GE.</span></div>
+      <div className="col" style={{ gap: 2 }}>
+        <h2 className="h">Bezittingen</h2>
+        <span className="small muted">{book?.daily
+          ? 'Items die je bewaart (bijv. gear of een investering). Voor RS3 bestaan geen live prijzen: tick. gebruikt de dagprijs van Jagex.'
+          : 'Items die je bewaart (bijv. gear of een investering). tick. telt ze tegen wat je krijgt als je ze nu verkoopt: de laatste instant sell, min 2% tax.'}</span>
+      </div>
       <form onSubmit={add} className="row wrap" style={{ gap: 8 }}>
         <input className="input grow" list="wealth-items" placeholder="Item, bv. Twisted bow" value={name} onChange={(e) => setName(e.target.value)} aria-label="Item" style={{ minWidth: 200 }} />
         <datalist id="wealth-items">{options.map((o) => <option key={o.id} value={o.name} />)}</datalist>
@@ -145,13 +168,18 @@ function Holdings({ w, book, save }) {
       {list.length > 0 && (
         <div className="col" style={{ gap: 6 }}>
           {list.map((h) => {
-            const p = book?.byId?.[h.id]?.price;
+            const row = book?.byId?.[h.id];
+            const p = sellValue(row, game, settings);
+            const old = !book?.daily && isStale(row);
             return (
               <div key={h.id} className="list-row" style={{ gap: 10 }}>
-                <ItemIcon item={book?.byId?.[h.id] || { name: h.name, icon: `${h.name}.png` }} size={26} />
+                <ItemIcon item={row || { name: h.name, icon: `${h.name}.png` }} size={26} />
                 <div className="col grow" style={{ gap: 0, minWidth: 0 }}>
                   <span className="trunc" style={{ fontWeight: 600 }}>{h.name}</span>
-                  <span className="small dim">{p != null ? `${short(p)} per stuk` : 'geen GE-prijs'}</span>
+                  <span className="small dim wrap-txt">
+                    {p == null ? 'geen GE-prijs' : book?.daily ? `${short(p)} per stuk (dagprijs)` : <>{short(p)} per stuk na tax · <span className={old ? 'warn-txt' : ''} title={old ? 'Lang niet verhandeld: de echte prijs kan anders zijn' : undefined}>{old && <Icon name="info" size={12} style={{ verticalAlign: '-2px' }} />} verkocht {ago(row.sellT)} geleden</span>{row.buy != null && <> · kopen {short(row.buy)}</>}</>}
+                    {!book?.daily && guide[h.id] != null && <> · gids in-game {short(guide[h.id])}</>}
+                  </span>
                 </div>
                 <input className="input mono" style={{ width: 90, height: 32 }} value={h.qty} onChange={(e) => { const n = parseGp(e.target.value); if (n != null) setQ(h.id, n); }} aria-label={`Aantal ${h.name}`} />
                 <span style={{ minWidth: 90, textAlign: 'right' }}>{p != null ? <Gp value={p * h.qty} size={14} /> : '–'}</span>
@@ -165,12 +193,100 @@ function Holdings({ w, book, save }) {
   );
 }
 
+const SRC = { ge: ['coins', 'GE'], hand: ['plus', 'Zelf'], ai: ['spark', 'AI'] };
+
+// Losse cash-wijzigingen sinds je laatste invoer: GE-sync, wat je zelf invulde, en wat de AI deed
+function CashChanges({ w, save, toast }) {
+  const list = adjSince(w).slice().reverse();
+  if (!list.length) return null;
+  const remove = (a) => {
+    save((cur) => removeAdj(cur, [a.id]));
+    toast('Wijziging verwijderd', { kind: 'ok', action: { label: 'Terugzetten', run: () => save((cur) => applyAdj(cur, [a]) || cur) } });
+  };
+  return (
+    <section className="card col" style={{ gap: 10 }}>
+      <div className="col" style={{ gap: 2 }}><h2 className="h">Cash-wijzigingen</h2><span className="small muted">Sinds je je cash {ago(w.cashAt)} geleden invulde. Klopt er iets niet, haal het dan weg.</span></div>
+      <div className="col" style={{ gap: 6 }}>
+        {list.slice(0, 25).map((a, i) => {
+          const [ic0, lbl] = SRC[a.src] || SRC.hand;
+          const ic = a.src === 'hand' && a.amt < 0 ? 'minus' : ic0;
+          return (
+            <div key={a.id} className="list-row rise" style={{ ...delay(i, 0, 0.02), gap: 10 }}>
+              {a.itemId ? <ItemIcon item={{ name: a.name, icon: `${a.name}.png` }} size={26} /> : <span className="icon-tile" style={{ width: 30, height: 30 }}><Icon name={ic} size={14} /></span>}
+              <div className="col grow" style={{ gap: 0, minWidth: 0 }}>
+                <span className="trunc" style={{ fontWeight: 600 }}>{a.src === 'ge' ? `${a.side === 'sell' ? 'Verkocht' : 'Gekocht'}: ${nl(a.qty)}× ${a.name}` : a.note || (a.amt > 0 ? 'Ontvangen' : 'Uitgegeven')}</span>
+                <span className="small dim">{lbl} · {ago(a.t)} geleden{a.hold ? ` · bezittingen ${a.hold > 0 ? '+' : ''}${nl(a.hold)}` : ''}</span>
+              </div>
+              <span className={a.amt >= 0 ? 'up' : 'down'} style={{ fontWeight: 700 }}>{signed(a.amt)}</span>
+              <button type="button" className="btn sm icon ghost" onClick={() => remove(a)} aria-label="Wijziging verwijderen"><Icon name="x" size={14} /></button>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+// Automatisch meetellen via Flipping Utilities (alleen OSRS: de plugin draait in RuneLite)
+function GeSyncCard({ w, rsn, save }) {
+  const [st, setSt] = useState(null);
+  const on = !!w.ge?.on;
+  useEffect(() => {
+    let off = false;
+    const load = () => getJSON('/api/gesync/status', 0).then((r) => { if (!off) setSt(r); }).catch(() => {});
+    load();
+    // Net aangezet: meteen een ronde laten draaien, zodat de status klopt
+    if (on) fetch('/api/gesync/run', { method: 'POST', headers: { 'X-Tick': '1' } }).then(load).catch(() => {});
+    const t = setInterval(load, 15000);
+    return () => { off = true; clearInterval(t); };
+  }, [on]);
+  const mine = st?.accounts?.[`osrs:${String(rsn).toLowerCase()}`];
+  const files = st?.files || [];
+  const match = files.find((f) => f.name.toLowerCase().replace(/[\s_-]+/g, ' ') === String(rsn).toLowerCase().replace(/[\s_-]+/g, ' '));
+  const pick = w.ge?.file || match?.file || '';
+  const toggle = (v) => save((cur) => ({ ...cur, ge: v ? { on: true, since: Date.now(), file: cur.ge?.file || (match ? null : files.length === 1 ? files[0].file : null) } : { ...(cur.ge || {}), on: false } }));
+  const setFile = (f) => save((cur) => ({ ...cur, ge: { ...(cur.ge || {}), file: f || null, since: cur.ge?.on ? Date.now() : cur.ge?.since } }));
+  const ready = !!(match || w.ge?.file);
+  return (
+    <section className="card col" style={{ gap: 10 }}>
+      <div className="row between" style={{ gap: 10 }}>
+        <div className="col" style={{ gap: 2 }}><h2 className="h">GE-sync</h2><span className="small muted">Elke aan- en verkoop telt vanzelf mee</span></div>
+        <Toggle on={on} onChange={toggle} label="GE-sync" />
+      </div>
+      <span className="small muted">tick. kan je bank niet zien, maar de RuneLite-plugin <b style={{ color: 'var(--tx)' }}>Flipping Utilities</b> houdt elke GE-transactie bij. Met GE-sync aan telt tick. die vanzelf bij je cash (verkopen na tax), en past je bezittingen aan als je een item verkoopt dat erin staat.</span>
+      {!st ? null : !st.found ? (
+        <span className="small warn-txt"><Icon name="info" size={13} style={{ verticalAlign: '-2px' }} /> Flipping Utilities niet gevonden. Installeer hem in RuneLite (Plugin Hub) en log één keer in.</span>
+      ) : (
+        <>
+          {(!match || w.ge?.file) && files.length > 0 && (
+            <label className="col small" style={{ gap: 4 }}>
+              <span className="muted">Welk Flipping Utilities-account hoort bij {rsn}?</span>
+              <select className="input" value={pick} onChange={(e) => setFile(e.target.value)}>
+                <option value="">{match ? `${match.name} (zelfde naam)` : 'Kies een account'}</option>
+                {files.map((f) => <option key={f.file} value={f.file}>{f.name}</option>)}
+              </select>
+            </label>
+          )}
+          {on && (
+            <span className="small dim">
+              {mine?.error ? <span className="warn-txt">{mine.error}</span> : mine?.file ? <>Volgt <b style={{ color: 'var(--tx)' }}>{mine.file.replace(/\.json$/i, '')}</b> · aan sinds {ago(w.ge.since)} geleden{mine.last ? ` · laatste transactie ${ago(mine.last)} geleden` : ''}</> : ready ? 'Wordt zo opgepakt…' : 'Kies hierboven het account.'}
+            </span>
+          )}
+          {on && <span className="small dim">Flips uit je journaal tellen nu niet meer los mee: die handel ziet GE-sync al.</span>}
+        </>
+      )}
+    </section>
+  );
+}
+
 export default function Wealth() {
   const { game, cfg, rsn, wealth, journal, settings, update, toast } = useApp();
   const key = rsn ? acctKey(game, rsn) : null;
   const w = key ? wealth?.[key] : null;
   const book = usePriceBook(game);
   const [val, setVal] = useState('');
+  const [delta, setDelta] = useState('');
+  const [note, setNote] = useState('');
   const [range, setRange] = useState(30);
   const [per, setPer] = useState(7);
 
@@ -182,6 +298,19 @@ export default function Wealth() {
     save((cur) => ({ ...cur, cash: v, cashAt: Date.now() }));
     setVal('');
     toast(`Cash bijgewerkt: ${short(v)}`, 'ok');
+  };
+
+  const addDelta = (sign) => (e) => {
+    e?.preventDefault?.();
+    const raw = delta.trim();
+    const neg = sign < 0 || /^[-−]/.test(raw);
+    const v = parseGp(raw.replace(/^[+\-−]/, ''));
+    if (!v) { toast('Vul een bedrag in, bv. 45k of 12m', 'warn'); return; }
+    const amt = neg ? -v : v;
+    const a = { id: 'h' + Date.now().toString(36), t: Date.now(), at: Date.now(), src: 'hand', amt, note: note.trim().slice(0, 80) || null };
+    save((cur) => applyAdj(cur, [a]) || cur);
+    setDelta(''); setNote('');
+    toast(`${signed(amt)} cash${a.note ? ` (${a.note})` : ''}`, { kind: 'ok', action: { label: 'Ongedaan maken', run: () => save((cur) => removeAdj(cur, [a.id])) } });
   };
 
   const now = useMemo(() => (w && book.data ? wealthNow(w, journal, game, key, settings, book.data) : null), [w, book.data, journal, game, key, settings]);
@@ -212,8 +341,8 @@ export default function Wealth() {
         <>
           <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 12 }}>
             <div className="card stat col rise accent"><span className="lbl">Vermogen</span><span className="val num"><Gp value={now.total} size={26} /></span><span className="small dim">cash + bezittingen</span></div>
-            <div className="card stat col rise" style={{ animationDelay: '.04s' }}><span className="lbl">Cash</span><span className="val num"><CountUp value={now.cashNow} format={short} /></span><span className="small dim">{now.flipCount ? `${signed(now.flipsSince)} uit ${now.flipCount} flip${now.flipCount === 1 ? '' : 's'} sinds je invoer` : `ingevuld ${ago(w.cashAt)} geleden`}</span></div>
-            <div className="card stat col rise" style={{ animationDelay: '.08s' }}><span className="lbl">Bezittingen</span><span className="val num"><CountUp value={now.items} format={short} /></span><span className="small dim">{(w.holdings || []).length ? `${w.holdings.length} item${w.holdings.length === 1 ? '' : 's'}, live geprijsd` : 'nog niets toegevoegd'}</span></div>
+            <div className="card stat col rise" style={{ animationDelay: '.04s' }}><span className="lbl">Cash</span><span className="val num"><CountUp value={now.cashNow} format={short} /></span><span className="small dim">{now.flipCount || now.adjCount ? `${signed(now.flipsSince + now.adjTotal)} uit ${[now.flipCount && `${now.flipCount} flip${now.flipCount === 1 ? '' : 's'}`, now.adjCount && `${now.adjCount} wijziging${now.adjCount === 1 ? '' : 'en'}`].filter(Boolean).join(' en ')} sinds je invoer` : `ingevuld ${ago(w.cashAt)} geleden`}</span></div>
+            <div className="card stat col rise" style={{ animationDelay: '.08s' }}><span className="lbl">Bezittingen</span><span className="val num"><CountUp value={now.items} format={short} /></span><span className="small dim">{(w.holdings || []).length ? `${w.holdings.length} item${w.holdings.length === 1 ? '' : 's'}, ${book.data?.daily ? 'tegen de dagprijs' : 'tegen verkoopwaarde nu'}` : 'nog niets toegevoegd'}</span></div>
             <div className="card stat col rise" style={{ animationDelay: '.12s' }}><span className="lbl">Laatste 7 dagen</span><span className={`val num ${g7 ? (g7.delta >= 0 ? 'up' : 'down') : ''}`}>{g7 ? signed(g7.delta) : '–'}</span><span className="small dim">{g7 ? `≈ ${signed(g7.perDay)} per dag` : 'tick. meet vanaf vandaag'}</span></div>
           </div>
 
@@ -235,6 +364,18 @@ export default function Wealth() {
                 <button className="btn primary" type="submit">Opslaan</button>
               </form>
               <span className="small dim">Laatst ingevuld: {short(w.cash)}, {ago(w.cashAt)} geleden.</span>
+              <div className="divider" />
+              <span className="small muted">Of tel er iets bij of af, bv. een verkoop of een aankoop:</span>
+              <form onSubmit={addDelta(1)} className="col" style={{ gap: 8 }}>
+                <div className="row" style={{ gap: 8 }}>
+                  <input className="input mono" style={{ width: 120 }} value={delta} onChange={(e) => setDelta(e.target.value)} placeholder="bv. 45k" aria-label="Bedrag" />
+                  <input className="input grow" style={{ minWidth: 0 }} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Waarvoor (optioneel)" aria-label="Omschrijving" maxLength={80} />
+                </div>
+                <div className="row" style={{ gap: 8 }}>
+                  <button className="btn sm grow" type="submit"><Icon name="plus" size={14} /> Ontvangen</button>
+                  <button className="btn sm grow" type="button" onClick={addDelta(-1)}><Icon name="minus" size={14} /> Uitgegeven</button>
+                </div>
+              </form>
               {rate != null && <span className="small">Tempo: <b className={rate >= 0 ? 'up' : 'down'}>{signed(rate)}</b> per dag (laatste 30 dagen)</span>}
             </section>
           </div>
@@ -246,7 +387,7 @@ export default function Wealth() {
             </div>
             {!g ? <span className="small dim">Kom morgen terug: dan kan tick. je eerste dag vergelijken.</span> : (
               <div className="col" style={{ gap: 8 }}>
-                {[['book', 'Flips', g.flips, 'winst uit je flip-journaal'], ['chart', 'Prijzen van je bezittingen', g.prices, 'je items werden meer of minder waard'], ['sword', 'Spelen', g.rest, 'bossen, skillen, drops en uitgaven (de rest van je cash-verandering)']].map(([ic, l, v, sub]) => (
+                {[['book', 'Flips', g.flips, 'winst uit je flip-journaal'], ...(w.ge?.on || g.ge ? [['coins', 'GE-handel', g.ge, 'aan- en verkopen via GE-sync (netto)']] : []), ['chart', 'Prijzen van je bezittingen', g.prices, 'je items werden meer of minder waard'], ['sword', 'Spelen', g.rest, 'bossen, skillen, drops, uitgaven en wat je zelf bijtelde']].map(([ic, l, v, sub]) => (
                   <div key={l} className="list-row" style={{ gap: 12 }}>
                     <span className="icon-tile" style={{ width: 36, height: 36 }}><Icon name={ic} size={16} /></span>
                     <div className="col grow" style={{ gap: 0 }}><span style={{ fontWeight: 600 }}>{l}</span><span className="small dim">{sub}</span></div>
@@ -257,6 +398,11 @@ export default function Wealth() {
               </div>
             )}
           </section>
+
+          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: 16, alignItems: 'start' }}>
+            {game === 'osrs' && <GeSyncCard w={w} rsn={rsn} save={save} />}
+            <CashChanges w={w} save={save} toast={toast} />
+          </div>
 
           <Holdings w={w} book={book.data} save={save} />
         </>

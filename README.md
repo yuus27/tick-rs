@@ -146,7 +146,8 @@ Zet *Instellingen → Op je telefoon* aan en scan de QR-code met je telefoon (di
 - Vraagt Windows om toegang? Sta tick. toe op **privénetwerken**.
 
 ### 💰 Vermogen en GP-doelen <sub>vanaf 0.9.0</sub>
-- **Vermogen per account:** vul één keer je cash in; elke flip die je daarna logt telt er vanzelf bij. Voeg bezittingen toe (bijv. je Twisted bow) en tick. waardeert ze live op de GE.
+- **Vermogen per account:** vul één keer je cash in; elke flip die je daarna logt telt er vanzelf bij. Voeg bezittingen toe (bijv. je Twisted bow); tick. telt ze tegen wat je nu echt krijgt bij verkoop (instant sell min tax), met hoe oud die prijs is en de gidsprijs uit de GE ernaast.
+- **GE-sync** <sub>vanaf 0.9.2</sub>**:** met de RuneLite-plugin **Flipping Utilities** telt elke GE-aan- en verkoop vanzelf mee in je cash (en in je bezittingen). Losse bedragen tel je er met één knop bij of af; elke wijziging kun je weer weghalen.
 - **Elke dag een stand:** een grafiek van je vermogen, en per week of maand waar je groei vandaan kwam: flips, prijsveranderingen van je bezittingen, of spelen (bossen, skillen, drops).
 - **GP-doelen:** *"1B vermogen"* of *"Koop een Twisted bow"* (loopt mee met de live prijs, met de prijsverandering van deze week), met een verwachte datum op basis van je eigen groeitempo. Ook de AI kan ze toevoegen.
 - **Flip-dashboard:** winst per dag, week en maand, je beste en slechtste items, hoe vaak je winst maakt en hoeveel GE-tax je in totaal betaald hebt.

@@ -75,12 +75,32 @@ async function forward(msg) {
   }
 }
 
+// Na een update van tick. (nieuwe versie of andere tools) seinen we de AI-app dat de lijst met tools veranderd is,
+// zodat hij die opnieuw ophaalt zonder dat je de AI-app hoeft te herstarten.
+let ready = false;
+let seen = null;
+async function watchTools() {
+  if (!ready) return;
+  const i = info();
+  if (!i?.port) return;
+  try {
+    const r = await fetch(`http://127.0.0.1:${i.port}/api/health`, { signal: AbortSignal.timeout(2000) });
+    const h = await r.json();
+    const fp = `${h.version || ''}|${h.tools || ''}`;
+    if (seen && fp !== seen) { log(`tick. is bijgewerkt (${h.version}); tools opnieuw aangeboden`); send({ jsonrpc: '2.0', method: 'notifications/tools/list_changed' }); }
+    seen = fp;
+  } catch { /* tick. even weg (bv. tijdens een update) */ }
+}
+setInterval(watchTools, 20000).unref();
+
 const rl = readline.createInterface({ input: process.stdin });
 rl.on('line', (line) => {
   if (!line.trim()) return;
   let msg;
   try { msg = JSON.parse(line); } catch { send({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }); return; }
-  if (Array.isArray(msg)) msg.forEach(forward); else forward(msg);
+  const list = Array.isArray(msg) ? msg : [msg];
+  if (list.some((m) => m?.method === 'notifications/initialized' || m?.method === 'tools/list')) { if (!ready) { ready = true; setTimeout(watchTools, 3000); } }
+  list.forEach(forward);
 });
 rl.on('close', () => setTimeout(() => process.exit(0), 200));
 log(`klaar (data: ${DATA_DIR})`);

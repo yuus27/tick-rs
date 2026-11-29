@@ -13,6 +13,7 @@ import fss from 'node:fs';
 import { setupMcp } from './mcp.js';
 import { setupLan } from './lan.js';
 import { setupGear } from './gear.js';
+import { setupGeSync } from './gesync.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -117,6 +118,19 @@ app.get('/api/:game/prices/:ep', wrap(async (req, res) => {
   const ttl = timestamp !== undefined ? 24 * 3600e3 : PRICE_TTL[ep];
   const data = await fetchCached(`${g.prices}/${ep}${qs ? '?' + qs : ''}`, ttl);
   res.set('Cache-Control', 'no-store').json(data);
+}));
+
+// Officiële GE-gidsprijs van Jagex (wat de GE in-game laat zien): een daggemiddelde, dus traag, maar handig om te vergelijken
+const ITEMDB = { osrs: 'https://secure.runescape.com/m=itemdb_oldschool', rs3: 'https://secure.runescape.com/m=itemdb_rs' };
+app.get('/api/:game/guide/:id', wrap(async (req, res) => {
+  gameOf(req);
+  const id = req.params.id;
+  if (!/^\d{1,7}$/.test(id)) throw new UpstreamError(400, 'id ongeldig');
+  const data = await fetchCached(`${ITEMDB[req.params.game]}/api/graph/${id}.json`, 30 * 60e3);
+  const daily = data?.daily || {};
+  const ts = Object.keys(daily).map(Number).filter(Number.isFinite).sort((a, b) => a - b);
+  const last = ts[ts.length - 1];
+  res.set('Cache-Control', 'no-store').json({ id: Number(id), price: last != null ? daily[last] : null, t: last ?? null, prev: ts.length > 1 ? daily[ts[ts.length - 2]] : null });
 }));
 
 // ---------- wiki (MediaWiki API, alleen lezen) ----------
@@ -556,11 +570,12 @@ app.get('/api/import/flipping', wrap(async (req, res) => {
   res.json({ dir, files });
 }));
 
-app.get('/api/health', (req, res) => res.json({ ok: true, dev: DEV, desktop: !!process.env.TICK_DESKTOP }));
+app.get('/api/health', (req, res) => res.json({ ok: true, dev: DEV, desktop: !!process.env.TICK_DESKTOP, version: PKG_VERSION, tools: mcp?.toolsHash?.() || null }));
 
 // ---------- AI-koppeling (MCP) ----------
 const PKG_VERSION = (() => { try { return JSON.parse(fss.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version; } catch { return '0'; } })();
 const mcp = setupMcp({ app, DATA_DIR, ROOT, version: PKG_VERSION, storeRead, storeMutate, emit });
+setupGeSync({ app, storeRead, storeMutate, emit, dataDir: DATA_DIR, mapping: () => fetchCached(`${GAMES.osrs.prices}/mapping`, PRICE_TTL.mapping) });
 app.use('/api', (req, res) => res.status(404).json({ error: 'Niet gevonden' }));
 
 // ---------- frontend ----------

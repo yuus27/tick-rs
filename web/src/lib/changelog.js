@@ -4,6 +4,16 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.9.2',
+    title: 'GE-sync en eerlijkere prijzen',
+    items: [
+      { icon: 'coins', text: 'GE-sync: met de RuneLite-plugin Flipping Utilities telt elke GE-aan- en verkoop vanzelf mee in je cash. Zet hem aan op Vermogen.', to: '#/wealth' },
+      { icon: 'plus', text: 'Snel iets bijtellen of aftrekken ("45k ontvangen"), met een overzicht van alle cash-wijzigingen die je ook weer kunt weghalen.', to: '#/wealth' },
+      { icon: 'chart', text: 'Bezittingen tellen nu tegen wat je echt krijgt als je verkoopt (instant sell min tax), met hoe oud die prijs is en de gidsprijs uit de GE ernaast.', to: '#/wealth' },
+      { icon: 'spark', text: 'Je AI kan je cash en bezittingen bijwerken ("ik heb net 45k verdiend"), en ziet nieuwe tools na een update vanzelf.' },
+    ],
+  },
+  {
     v: '0.9.1',
     title: 'Updates zonder installatiescherm',
     items: [

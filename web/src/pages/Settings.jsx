@@ -176,7 +176,7 @@ function LanCard() {
   );
 }
 
-// "AI mag toevoegen": doelen, watchlist-items, flips en stappenplan-vinkjes. Nooit verwijderen of overschrijven.
+// "AI mag toevoegen": doelen, watchlist-items, flips, stappenplan-vinkjes en je cash/bezittingen. Alles is ongedaan te maken.
 function AiWrite({ on, busy, set }) {
   const [log, setLog] = useState([]);
   useEffect(() => {
@@ -190,7 +190,7 @@ function AiWrite({ on, busy, set }) {
       <div className="row between" style={{ gap: 12 }}>
         <div className="col" style={{ gap: 2 }}>
           <b>AI mag toevoegen</b>
-          <span className="small muted">Laat de AI op jouw verzoek een doel, een watchlist-item (met prijsalert), een flip of een afgevinkte stap toevoegen aan je actieve account. De AI kan niets verwijderen of overschrijven. Elke toevoeging zie je meteen in tick., met een knop om hem ongedaan te maken.</span>
+          <span className="small muted">Laat de AI op jouw verzoek een doel, een watchlist-item (met prijsalert), een flip of een afgevinkte stap toevoegen aan je actieve account, en je cash en bezittingen bijwerken ("ik heb net 45k verdiend"). Elke wijziging zie je meteen in tick., met een knop om hem ongedaan te maken.</span>
         </div>
         <Toggle on={on} onChange={(v) => !busy && set({ write: v }, v ? 'De AI mag nu dingen toevoegen' : 'De AI kan weer alleen lezen')} label="AI mag toevoegen" />
       </div>

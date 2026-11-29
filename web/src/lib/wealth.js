@@ -1,6 +1,7 @@
-// Vermogen per account: cash (zelf ingevuld, flips daarna tellen automatisch mee) + bezittingen tegen live
-// GE-prijzen. Elke dag één stand, zodat we groei kunnen laten zien en uitsplitsen.
+// Vermogen per account: cash (zelf ingevuld; flips, GE-sync en losse cash-wijzigingen daarna tellen mee) +
+// bezittingen tegen wat ze nu opleveren op de GE. Elke dag één stand, zodat we groei kunnen laten zien en uitsplitsen.
 import { flipProfit } from './session.js';
+import { sellValue } from './pricebook.js';
 
 const DAY = 864e5;
 export const dayKey = (t = Date.now()) => new Date(t).toLocaleDateString('sv-SE'); // JJJJ-MM-DD, lokale tijd
@@ -19,25 +20,32 @@ export function parseGp(s) {
   return Number.isFinite(v) ? Math.round(v) : null;
 }
 
-// Huidige stand van één account
+// Flips tellen mee in je cash, behalve als de GE-sync aan staat: die ziet die handel dan al
+const flipCounts = (w, j) => !(w?.ge?.on && (j.at || 0) >= (w.ge.since || 0));
+// Cash-wijzigingen (GE-sync, handmatig, AI) na je laatste invoer
+export const adjSince = (w, from = w?.cashAt || 0) => (w?.adj || []).filter((a) => (a.t || 0) > from);
+
+// Huidige stand van één account. Bezittingen tellen tegen wat je krijgt als je ze nu verkoopt (instant sell min tax).
 export function wealthNow(w, journal, game, owner, settings, book) {
   if (!w) return null;
   const cash = w.cash || 0;
-  const flips = (journal || []).filter((j) => owns(j, game, owner) && (j.at || 0) > (w.cashAt || 0));
+  const flips = (journal || []).filter((j) => owns(j, game, owner) && (j.at || 0) > (w.cashAt || 0) && flipCounts(w, j));
   const flipsSince = flips.reduce((a, j) => a + flipProfit(game, j, settings), 0);
+  const adj = adjSince(w);
+  const adjTotal = adj.reduce((a, x) => a + (x.amt || 0), 0);
   const px = {};
   const q = {};
   let items = 0;
   let unpriced = 0;
   for (const h of w.holdings || []) {
-    const p = book?.byId?.[h.id]?.price;
+    const p = sellValue(book?.byId?.[h.id], game, settings);
     q[h.id] = h.qty;
     if (p == null) { unpriced++; continue; }
     px[h.id] = p;
     items += p * h.qty;
   }
-  const cashNow = cash + flipsSince;
-  return { cash, flipsSince, flipCount: flips.length, cashNow, items, total: cashNow + items, px, q, unpriced };
+  const cashNow = cash + flipsSince + adjTotal;
+  return { cash, flipsSince, flipCount: flips.length, adjTotal, adjCount: adj.length, cashNow, items, total: cashNow + items, px, q, unpriced };
 }
 
 // Stand van vandaag bijwerken (één per dag); geeft null als er niets verandert
@@ -66,7 +74,8 @@ export function growth(w, now, journal, game, owner, settings, days, t = Date.no
   const then = standAt(w?.hist, days, t);
   if (!then || !now || then.d === dayKey(t)) return null;
   const span = Math.max(1, (t - then.t) / DAY);
-  const flips = (journal || []).filter((j) => owns(j, game, owner) && (j.at || 0) > then.t).reduce((a, j) => a + flipProfit(game, j, settings), 0);
+  const flips = (journal || []).filter((j) => owns(j, game, owner) && (j.at || 0) > then.t && flipCounts(w, j)).reduce((a, j) => a + flipProfit(game, j, settings), 0);
+  const ge = (w?.adj || []).filter((a) => a.src === 'ge' && (a.t || 0) > then.t && (a.t || 0) > (w.cashAt || 0)).reduce((a, x) => a + (x.amt || 0), 0);
   let prices = 0;
   for (const [id, qty] of Object.entries(then.q || {})) {
     const p0 = then.px?.[id];
@@ -74,7 +83,7 @@ export function growth(w, now, journal, game, owner, settings, days, t = Date.no
     if (p0 != null && p1 != null) prices += Math.min(qty, now.q?.[id] ?? 0) * (p1 - p0);
   }
   const delta = now.total - then.total;
-  return { since: then.t, span, delta, flips, prices, rest: delta - flips - prices, perDay: delta / span, perDayPlayed: (delta - prices) / span };
+  return { since: then.t, span, delta, flips, ge, prices, rest: delta - flips - ge - prices, perDay: delta / span, perDayPlayed: (delta - prices) / span };
 }
 
 // Groeitempo per dag voor verwachte datums: liefst over de laatste 30 dagen, minstens 2 dagen geschiedenis
@@ -128,4 +137,33 @@ export function flipStats(journal, game, settings, t = Date.now()) {
     worst: items.filter((x) => x.profit < 0).slice(-3).reverse(),
     days,
   };
+}
+
+// Eén of meer cash-wijzigingen toepassen (dubbele id's tellen niet), met wat er met je bezittingen gebeurt.
+// Dezelfde vorm als op de server (server/gesync.js).
+export function applyAdj(w, list) {
+  const have = new Set((w.adj || []).map((a) => a.id));
+  const fresh = (list || []).filter((a) => a && !have.has(a.id));
+  if (!fresh.length) return null;
+  let holdings = [...(w.holdings || [])];
+  for (const a of fresh) {
+    if (!a.hold) continue;
+    holdings = holdings.map((h) => (h.id === a.itemId ? { ...h, qty: Math.max(0, h.qty + a.hold) } : h)).filter((h) => h.qty > 0);
+  }
+  return { ...w, holdings, adj: [...(w.adj || []), ...fresh].slice(-500) };
+}
+
+// Ongedaan maken: de wijziging weg, en wat er met je bezittingen gebeurde terugdraaien
+export function removeAdj(w, ids) {
+  const set = new Set(ids);
+  const gone = (w.adj || []).filter((a) => set.has(a.id));
+  if (!gone.length) return w;
+  let holdings = [...(w.holdings || [])];
+  for (const a of gone) {
+    if (!a.hold) continue;
+    const i = holdings.findIndex((h) => h.id === a.itemId);
+    if (i >= 0) holdings[i] = { ...holdings[i], qty: holdings[i].qty - a.hold };
+    else if (a.hold < 0) holdings.push({ id: a.itemId, name: a.name, qty: -a.hold });
+  }
+  return { ...w, holdings: holdings.filter((h) => h.qty > 0), adj: (w.adj || []).filter((a) => !set.has(a.id)) };
 }

@@ -4,6 +4,15 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.10.0',
+    title: 'Progressie: zie hoe ver je gekomen bent',
+    items: [
+      { icon: 'chart', text: 'Nieuwe pagina Progressie, in RuneScape-stijl: je XP, levels, quests en speeltijd van vandaag, deze week of deze maand, eerlijk vergeleken met hetzelfde moment ervoor.', to: '#/progress' },
+      { icon: 'star', text: 'Records: je beste dag, week en maand sinds tick. meet, en je langste reeks dagen met XP.', to: '#/progress' },
+      { icon: 'skills', text: 'Zie per skill waar je groei zit, en of je voor of achter loopt op de vorige periode.', to: '#/progress' },
+    ],
+  },
+  {
     v: '0.9.2',
     title: 'GE-sync en eerlijkere prijzen',
     items: [

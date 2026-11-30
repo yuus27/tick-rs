@@ -1,0 +1,215 @@
+// Progressie: hoeveel je nu doet tegenover de dag, week of maand ervoor.
+// Alles komt uit de XP-momentopnames die tick. al bijhoudt (xptrack.js: per uur de laatste 2 dagen, per dag ruim een jaar),
+// je sessies (speeltijd, quests) en voor RS3 het Adventurer's Log (quests).
+import { levelFor } from './xp.js';
+import { skillMax } from './games.js';
+import { xpMap } from './xptrack.js';
+import { kindOf } from './advlog.js';
+
+const DAY = 864e5;
+const keyOf = (game, rsn) => `${game}:${String(rsn || '').toLowerCase()}`;
+const sumXp = (m) => (m ? Object.values(m).reduce((a, v) => a + (v || 0), 0) : null);
+
+// Alle momentopnames op volgorde (dag en uur door elkaar), plus "nu" als laatste
+export function timeline(hist, game, rsn, skills, now = Date.now()) {
+  const h = hist?.[keyOf(game, rsn)];
+  const seen = new Set();
+  const all = [...(h?.daily || []), ...(h?.hourly || [])]
+    .filter((s) => s && s.t && s.xp && !seen.has(s.t) && seen.add(s.t))
+    .sort((a, b) => a.t - b.t)
+    .map((s) => ({ t: s.t, xp: s.xp }));
+  const cur = xpMap(skills);
+  if (Object.keys(cur).length) all.push({ t: now, xp: cur });
+  return all;
+}
+
+// Je XP op moment T: de laatste meting op of vóór T
+export function xpAt(tl, T) {
+  let lo = 0;
+  let hi = tl.length - 1;
+  let hit = null;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (tl[mid].t <= T) { hit = tl[mid]; lo = mid + 1; } else hi = mid - 1;
+  }
+  return hit;
+}
+
+// Winst tussen a en b. Als er vóór a nog niets gemeten is, telt vanaf de eerste meting binnen de periode.
+export function gainBetween(tl, a, b) {
+  const end = xpAt(tl, b);
+  if (!end) return null;
+  let start = xpAt(tl, a);
+  let partial = false;
+  if (!start) {
+    start = tl.find((s) => s.t > a && s.t <= b) || null;
+    partial = true;
+    if (!start) return null;
+  }
+  const per = {};
+  let total = 0;
+  for (const [n, v] of Object.entries(end.xp)) {
+    const g = start.xp[n] != null ? Math.max(0, v - start.xp[n]) : 0;
+    if (g) per[n] = g;
+    total += g;
+  }
+  return { per, total, from: start.xp, to: end.xp, partial };
+}
+
+export function levelsBetween(game, from, to) {
+  if (!from || !to) return 0;
+  let n = 0;
+  for (const [s, v] of Object.entries(to)) {
+    if (from[s] == null) continue;
+    n += Math.max(0, levelFor(v, s, skillMax(game, s)) - levelFor(from[s], s, skillMax(game, s)));
+  }
+  return n;
+}
+
+// ---------- periodes ----------
+const startOfDay = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+const addDays = (t, n) => { const d = new Date(t); d.setDate(d.getDate() + n); return d.getTime(); };
+const startOfWeek = (t) => { const d = new Date(startOfDay(t)); const wd = (d.getDay() + 6) % 7; return addDays(d.getTime(), -wd); };
+const startOfMonth = (t) => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), 1).getTime(); };
+const addMonths = (t, n) => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth() + n, 1).getTime(); };
+const addHours = (t, n) => { const d = new Date(t); d.setHours(d.getHours() + n); return d.getTime(); };
+
+const DAYS = ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'];
+const MONTHS = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+const dm = (t) => { const d = new Date(t); return `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`; };
+
+// Begin, grenzen en namen per periode. Grenzen van de vorige periode lopen gelijk op (zelfde uur, dag of week erin).
+export function periodOf(kind, now = Date.now()) {
+  if (kind === 'day') {
+    const cur = startOfDay(now);
+    const prev = addDays(cur, -1);
+    const edges = (s) => Array.from({ length: 13 }, (_, i) => addHours(s, i * 2));
+    return { kind, cur, prev, curEdges: edges(cur), prevEdges: edges(prev), labels: Array.from({ length: 12 }, (_, i) => String(i * 2)), ticks: ['0:00', '6:00', '12:00', '18:00', '24:00'],
+      curName: 'Vandaag', prevName: 'Gisteren', vsShort: 'gisteren', full: 'gisteren totaal', inPrev: 'gisteren', noun: 'dag', kicker: 'VANDAAG TEGEN GISTEREN', barsTitle: 'XP per 2 uur' };
+  }
+  if (kind === 'month') {
+    const cur = startOfMonth(now);
+    const prev = addMonths(cur, -1);
+    const next = addMonths(cur, 1);
+    const edges = (s, e) => [s, addDays(s, 7), addDays(s, 14), addDays(s, 21), addDays(s, 28), e].filter((x, i, a) => i === 0 || x > a[i - 1]);
+    const mc = MONTHS[new Date(cur).getMonth()];
+    const mp = MONTHS[new Date(prev).getMonth()];
+    return { kind, cur, prev, curEdges: edges(cur, next), prevEdges: edges(prev, cur), labels: ['wk 1', 'wk 2', 'wk 3', 'wk 4', 'rest'], ticks: ['1', '8', '15', '22', '29'],
+      curName: mc[0].toUpperCase() + mc.slice(1), prevName: mp[0].toUpperCase() + mp.slice(1), vsShort: mp, full: `heel ${mp}`, inPrev: `in ${mp}`, noun: 'maand', kicker: `${mc.toUpperCase()} TEGEN ${mp.toUpperCase()}`, barsTitle: 'XP per week' };
+  }
+  const cur = startOfWeek(now);
+  const prev = addDays(cur, -7);
+  const edges = (s) => Array.from({ length: 8 }, (_, i) => addDays(s, i));
+  return { kind: 'week', cur, prev, curEdges: edges(cur), prevEdges: edges(prev), labels: DAYS, ticks: DAYS,
+    curName: 'Deze week', prevName: 'Vorige week', vsShort: 'vorige week', full: 'hele vorige week', inPrev: 'vorige week', noun: 'week', kicker: 'DEZE WEEK TEGEN VORIGE WEEK', barsTitle: 'XP per dag',
+    range: `${dm(cur)} t/m ${dm(addDays(cur, 6))}` };
+}
+
+// Quests die je in een periode afrondde: RS3 uit het Adventurer's Log, anders uit je sessies
+export function questsBetween(game, log, sessions, a, b) {
+  if (game === 'rs3' && log?.length) {
+    return log.filter((e) => kindOf(e) === 'quest' && /^Quest complete/i.test(e.text || '') && Date.parse(e.date) >= a && Date.parse(e.date) < b).length;
+  }
+  let n = 0;
+  for (const h of sessions || []) if ((h.end || 0) >= a && (h.end || 0) < b) n += (h.quests || []).length;
+  return n;
+}
+
+// Speeltijd uit je sessies (het deel dat in de periode valt)
+export function playtimeBetween(sessions, a, b) {
+  let ms = 0;
+  for (const h of sessions || []) {
+    const s = Math.max(a, h.start || 0);
+    const e = Math.min(b, h.end || 0);
+    if (e > s) ms += e - s;
+  }
+  return ms;
+}
+
+export function compare(kind, { tl, game, log, sessions, now = Date.now() }) {
+  const P = periodOf(kind, now);
+  const elapsed = now - P.cur;
+  const cur = gainBetween(tl, P.cur, now);
+  const prev = gainBetween(tl, P.prev, P.cur);
+  const mid = Math.min(P.cur, P.prev + elapsed);
+  const prevSoFar = gainBetween(tl, P.prev, mid);
+  const bucket = (edges, stop) => edges.slice(0, -1).map((a, i) => {
+    const b = edges[i + 1];
+    if (a >= stop) return null;
+    const g = gainBetween(tl, a, Math.min(b, stop));
+    return g ? g.total : null;
+  });
+  const curB = bucket(P.curEdges, now);
+  const prevB = bucket(P.prevEdges, P.cur);
+  const skills = new Set([...Object.keys(cur?.per || {}), ...Object.keys(prev?.per || {})]);
+  const perSkill = [...skills].map((s) => ({ skill: s, cur: cur?.per?.[s] || 0, prev: prev?.per?.[s] || 0 })).sort((x, y) => y.cur - x.cur || y.prev - x.prev);
+  return {
+    P,
+    cur: cur?.total ?? null,
+    prev: prev?.total ?? null,
+    prevSoFar: prevSoFar?.total ?? null,
+    partialPrev: !!prev?.partial,
+    // per onderdeel: nu, de vorige periode tot hetzelfde moment, en de hele vorige periode
+    levels: { cur: levelsBetween(game, cur?.from, cur?.to), soFar: levelsBetween(game, prevSoFar?.from, prevSoFar?.to), prev: levelsBetween(game, prev?.from, prev?.to) },
+    quests: { cur: questsBetween(game, log, sessions, P.cur, now + 1), soFar: questsBetween(game, log, sessions, P.prev, mid), prev: questsBetween(game, log, sessions, P.prev, P.cur) },
+    play: { cur: playtimeBetween(sessions, P.cur, now), soFar: playtimeBetween(sessions, P.prev, mid), prev: playtimeBetween(sessions, P.prev, P.cur) },
+    curB,
+    prevB,
+    perSkill,
+  };
+}
+
+// ---------- records ----------
+// Beste dag, week en maand sinds tick. meet, en je langste en huidige reeks dagen met XP
+export function records(tl, now = Date.now()) {
+  if (tl.length < 2) return null;
+  const first = tl[0].t;
+  const best = (startFn, stepFn) => {
+    let s = startFn(first);
+    let top = null;
+    while (s <= now) {
+      const e = stepFn(s);
+      const g = xpAt(tl, s) ? gainBetween(tl, s, Math.min(e, now)) : null;
+      if (g && g.total > 0 && (!top || g.total > top.total)) top = { total: g.total, start: s, end: e };
+      s = e;
+    }
+    return top;
+  };
+  const day = best(startOfDay, (s) => addDays(s, 1));
+  const week = best(startOfWeek, (s) => addDays(s, 7));
+  const month = best(startOfMonth, (s) => addMonths(s, 1));
+  // Reeksen: dagen met meer XP aan het eind dan aan het begin
+  let longest = 0;
+  let run = 0;
+  let current = 0;
+  for (let s = addDays(startOfDay(first), 1); s <= now; s = addDays(s, 1)) {
+    const g = gainBetween(tl, s, Math.min(addDays(s, 1), now));
+    if (g && g.total > 0) { run += 1; longest = Math.max(longest, run); } else if (s < startOfDay(now)) run = 0;
+    current = run;
+  }
+  return { day, week, month, longest, current, since: first };
+}
+
+// Een zin over hoe het ging. Een periode loopt nog, dus we vergelijken eerlijk: met hetzelfde moment in de vorige periode.
+export function story(c, rec) {
+  const { P } = c;
+  const K = (v) => (v >= 1e6 ? `${(v / 1e6).toFixed(1).replace('.', ',')}M` : v >= 1e3 ? `${(v / 1e3).toFixed(1).replace('.', ',')}K` : String(Math.round(v)));
+  const top = c.perSkill[0];
+  const topTxt = top && top.cur > 0 ? ` De meeste XP ging naar ${top.skill} (${K(top.cur)}).` : '';
+  const isBest = rec?.[P.kind] && c.cur > 0 && rec[P.kind].start === P.cur;
+  const nowTxt = P.kind === 'day' ? 'vandaag' : P.kind === 'week' ? 'deze week' : 'deze maand';
+  const atTxt = P.kind === 'day' ? 'Gisteren rond deze tijd' : `Op dit moment ${P.vsShort}`;
+  if (!c.cur) {
+    if (c.prev) return { headline: `Nog niets gedaan ${nowTxt}`, text: `${P.prevName} werd het ${K(c.prev)} XP${c.prevSoFar ? `, en rond dit moment stond je al op ${K(c.prevSoFar)}` : ''}. Tijd om in te loggen.` };
+    return { headline: 'Nog geen XP gemeten', text: 'Zodra je speelt en tick. je stats ophaalt, zie je hier hoe het gaat.' };
+  }
+  if (c.prev == null) return { headline: `${K(c.cur)} XP ${nowTxt}`, text: `Over ${P.vsShort} heeft tick. nog geen meting, dus er valt nog niet te vergelijken.${topTxt}` };
+  const rest = c.prev - c.cur;
+  if (isBest) return { headline: `Je beste ${P.noun} sinds tick. meet`, text: `${K(c.cur)} XP ${nowTxt}${c.prev ? `, tegen ${K(c.prev)} ${P.inPrev}` : ''}.${topTxt}` };
+  if (c.prev && c.cur >= c.prev) return { headline: `Je hebt ${P.vsShort} al ingehaald`, text: `${K(c.cur)} XP ${nowTxt}, ${P.inPrev} werd het ${K(c.prev)}. Alles wat je nu doet is winst.${topTxt}` };
+  const so = c.prevSoFar ?? 0;
+  const goal = c.prev ? ` ${P.prevName} eindigde op ${K(c.prev)}: nog ${K(rest)} om dat te verslaan.` : '';
+  if (c.cur > so * 1.05) return { headline: `Je loopt voor op ${P.vsShort}`, text: `${atTxt} had je ${K(so)}, nu ${K(c.cur)}.${goal}${topTxt}` };
+  if (c.cur >= so * 0.95) return { headline: `Gelijk op met ${P.vsShort}`, text: `${atTxt} had je ook ${K(so)}.${goal}${topTxt}` };
+  return { headline: `Je loopt achter op ${P.vsShort}`, text: `${atTxt} had je al ${K(so)}, nu ${K(c.cur)}.${goal}${topTxt}` };
+}

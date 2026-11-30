@@ -16,6 +16,7 @@ import Money from './pages/Money.jsx';
 import PvM from './pages/PvM.jsx';
 import Gear from './pages/Gear.jsx';
 import Wealth from './pages/Wealth.jsx';
+import Progress from './pages/Progress.jsx';
 import Goals from './pages/Goals.jsx';
 import Tools from './pages/Tools.jsx';
 import Settings from './pages/Settings.jsx';
@@ -58,6 +59,7 @@ function View({ route }) {
     case 'pvm': return <PvM boss={b} />;
     case 'gear': return <Gear />;
     case 'wealth': return <Wealth />;
+    case 'progress': return <Progress />;
     case 'goals': return <Goals />;
     case 'tools': return <Tools />;
     case 'settings': return <Settings />;

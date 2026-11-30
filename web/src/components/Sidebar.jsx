@@ -7,6 +7,7 @@ import { osrsCombat, rs3Combat } from '../lib/xp.js';
 
 const NAV = [
   { key: '', label: 'Dashboard', icon: 'home' },
+  { key: 'progress', label: 'Progressie', icon: 'chart' },
   { key: 'play', label: 'Nu spelen', icon: 'spark' },
   { key: 'path', label: 'Stappenplan', icon: 'steps' },
   { key: 'radar', label: 'Unlock-radar', icon: 'route' },

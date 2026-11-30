@@ -7,7 +7,7 @@ import { MusicButton } from './Music.jsx';
 import { href, navigate, wikiHref } from '../lib/router.js';
 
 const PAGES = [
-  ['Dashboard', ''], ['Nu spelen', 'play'], ['Stappenplan', 'path'], ['Kaart', 'map'], ['Diaries', 'diaries'], ['Sessies', 'sessions'], ['Unlock-radar', 'radar'], ['GE-terminal', 'ge'], ['Markt-radar', 'market'], ['Vermogen', 'wealth'], ['Quests', 'quests'], ['Skill guides', 'skills'], ['Wiki', 'wiki'], ['Money-making', 'money'], ['PvM-tracker', 'pvm'], ['Gear-advisor', 'gear'], ['Doelen', 'goals'], ['Calculators', 'tools'], ['Instellingen', 'settings'], ['Diagnose', 'diag'],
+  ['Dashboard', ''], ['Progressie', 'progress'], ['Nu spelen', 'play'], ['Stappenplan', 'path'], ['Kaart', 'map'], ['Diaries', 'diaries'], ['Sessies', 'sessions'], ['Unlock-radar', 'radar'], ['GE-terminal', 'ge'], ['Markt-radar', 'market'], ['Vermogen', 'wealth'], ['Quests', 'quests'], ['Skill guides', 'skills'], ['Wiki', 'wiki'], ['Money-making', 'money'], ['PvM-tracker', 'pvm'], ['Gear-advisor', 'gear'], ['Doelen', 'goals'], ['Calculators', 'tools'], ['Instellingen', 'settings'], ['Diagnose', 'diag'],
 ];
 
 export default function Topbar() {

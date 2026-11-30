@@ -502,3 +502,51 @@ details.path-notes[open] summary { margin-bottom: 6px; }
 .warn-txt { color: #F5C26B; }
 .wrap-txt { white-space: normal; overflow-wrap: anywhere; }
 .divider { height: 1px; background: var(--line); margin: 4px 0; }
+
+/* 0.10.0: Progressie, in RuneScape-stijl (stenen panelen, perkament, gele cijfers) */
+.rsp { --rsp-tx: #E8DCC4; --rsp-mut: #B5A68A; --rsp-up: #7CF07C; --rsp-down: #FF8A7A; }
+.rsp-panel { background: linear-gradient(180deg, #3b3328 0%, #2a241c 100%); border: 2px solid #0d0a07; border-radius: 6px; box-shadow: inset 0 0 0 1px #5e503d, inset 0 2px 0 #74634a, 0 10px 24px -10px rgba(0,0,0,.6); color: var(--rsp-tx); overflow: hidden; }
+.rsp-mut { color: var(--rsp-mut); }
+.rsp-title { padding: 12px 18px; border-bottom: 2px solid #0d0a07; background: linear-gradient(#4a3f30, #3a3126); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.rsp-title h2 { margin: 0; font-family: 'RuneScape Bold', var(--f-head); font-weight: 400; font-size: 21px; color: #FF981F; text-shadow: 1px 1px 0 #000; letter-spacing: .01em; }
+.rsp-tile { padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+.rsp-lbl { font-size: 11.5px; letter-spacing: .12em; font-weight: 700; color: #FF981F; }
+.rsp-big { font-family: 'RuneScape', var(--f-head); font-size: 40px; line-height: 1; color: #FFFF00; text-shadow: 2px 2px 0 #000; font-variant-numeric: tabular-nums; }
+.rsp-num { font-family: 'RuneScape', var(--f-head); font-size: 19px; color: #FFFF00; text-shadow: 1px 1px 0 #000; text-align: right; white-space: nowrap; }
+.rsp-delta { font-size: 12.5px; font-weight: 700; padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
+.rsp-delta.up { background: #14361a; color: var(--rsp-up); }
+.rsp-delta.down { background: #3a1512; color: var(--rsp-down); }
+.rsp-seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 6px; background: linear-gradient(180deg, #3b3328, #2a241c); border: 2px solid #0d0a07; box-shadow: inset 0 0 0 1px #5e503d; }
+.rsp-seg button { min-height: 40px; padding: 0 18px; border-radius: 4px; border: 1px solid transparent; background: none; color: #B5A68A; font-weight: 700; font-size: 13px; cursor: pointer; transition: color .2s, background .2s; }
+.rsp-seg button:hover { color: #F4E3B5; }
+.rsp-seg button.on { background: linear-gradient(#6b4f1f, #4a3613); border-color: #8a6a2c; color: #FFFF00; }
+.rsp-scroll { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; justify-content: space-between; padding: 22px 28px; border-radius: 6px; color: #3B2A14; background: linear-gradient(180deg, #EBDCB4, #DCC898); border: 2px solid #0d0a07; box-shadow: inset 0 0 0 3px #B8975A, inset 0 0 40px rgba(120,80,30,.25), 0 10px 24px -10px rgba(0,0,0,.6); }
+.rsp-kicker { font-size: 11.5px; letter-spacing: .16em; font-weight: 700; color: #7A4A12; }
+.rsp-headline { margin: 0; font-family: 'RuneScape Bold', var(--f-head); font-weight: 400; font-size: 30px; line-height: 1.1; color: #4A2A08; }
+.rsp-mult { display: flex; align-items: center; gap: 10px; padding: 12px 20px; border: 2px solid #B8975A; border-radius: 6px; background: rgba(255,248,225,.55); font-size: 13.5px; font-weight: 600; color: #4A3720; max-width: 260px; }
+.rsp-multv { font-family: 'RuneScape', var(--f-head); font-size: 52px; line-height: 1; }
+.rsp-chart { width: 100%; height: auto; display: block; }
+.rsp-axis { font-size: 12px; color: #8a7c64; }
+.rsp-legend { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--rsp-mut); }
+.rsp-legend i { width: 18px; height: 3px; background: #FFC83D; }
+.rsp-legend i.prev { height: 0; background: none; border-top: 2px dashed #8a7c64; }
+.rsp-bars { height: 190px; display: flex; align-items: flex-end; gap: 6px; border-bottom: 1px solid #4a3f30; }
+.rsp-barcol { flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 3px; }
+.rsp-barcol i { width: 42%; max-width: 18px; border-radius: 2px 2px 0 0; transition: height .5s var(--ease); }
+.rsp-barcol i.prev { background: #5e5446; }
+.rsp-barcol i.cur { background: linear-gradient(#FFE27A, #C98A12); box-shadow: inset 0 0 0 1px rgba(0,0,0,.5); }
+.rsp-srow { display: grid; grid-template-columns: minmax(0, 130px) minmax(0, 1fr) 62px 64px; gap: 12px; align-items: center; }
+.rsp-track { display: block; height: 9px; background: #0d0a07; border-radius: 2px; overflow: hidden; }
+.rsp-track.thin { height: 5px; }
+.rsp-track i { display: block; height: 100%; transition: width .5s var(--ease); }
+.rsp-track i.cur { background: linear-gradient(90deg, #C98A12, #FFE27A); }
+.rsp-track i.prev { background: #5e5446; }
+.rsp-rec { display: flex; gap: 12px; align-items: center; padding: 10px 4px; border-bottom: 1px solid #3a3126; }
+.rsp-rec:last-child { border-bottom: 0; }
+.rsp-new { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; color: var(--rsp-up); }
+@media (max-width: 760px) {
+  .rsp-srow { grid-template-columns: minmax(0, 104px) minmax(0, 1fr) 52px 54px; gap: 8px; }
+  .rsp-scroll { padding: 18px; }
+  .rsp-headline { font-size: 24px; }
+  .rsp-big { font-size: 34px; }
+}

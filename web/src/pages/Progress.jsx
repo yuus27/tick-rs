@@ -1,0 +1,227 @@
+import { useMemo, useState } from 'react';
+import { useApp, acctKey } from '../lib/store.jsx';
+import { short, nl } from '../lib/format.js';
+import { timeline, compare, records, story } from '../lib/progress.js';
+import { PageHead, Empty, Skel, SkillIcon, Icon, delay } from '../components/ui.jsx';
+
+const K = (v) => (v == null ? '–' : short(v));
+const dur = (ms) => {
+  if (!ms) return '0m';
+  const m = Math.round(ms / 60e3);
+  return m >= 60 ? `${Math.floor(m / 60)}u ${String(m % 60).padStart(2, '0')}m` : `${m}m`;
+};
+const MONTHS = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+const dm = (t) => { const d = new Date(t); return `${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+const DAYS = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+
+// Verschil als badge: +34%, −12%, nieuw of =
+function Delta({ cur, prev }) {
+  if (cur == null) return null;
+  let txt;
+  let up = cur >= (prev || 0);
+  if (!prev) { txt = cur ? 'nieuw' : '='; up = true; } else txt = `${cur >= prev ? '+' : '−'}${Math.abs(Math.round(((cur - prev) / prev) * 100))}%`;
+  if (prev && cur === prev) txt = '=';
+  return <span className={`rsp-delta ${up ? 'up' : 'down'}`}>{txt}</span>;
+}
+
+// Verschil met hetzelfde moment in de vorige periode; daaronder ook hoe die hele periode eindigde
+function Tile({ label, cur, soFar, prev, fmt = nl, at, full, vs, i, note }) {
+  return (
+    <div className="rsp-panel rsp-tile rise" style={delay(i, 0.04)}>
+      <span className="rsp-lbl">{label}</span>
+      <div className="row between" style={{ alignItems: 'baseline', gap: 10 }}>
+        <span className="rsp-big">{cur == null ? '–' : fmt(cur)}</span>
+        {prev != null && <Delta cur={cur} prev={soFar} />}
+      </div>
+      <span className="small rsp-mut">{prev == null ? `${vs}: nog geen meting` : `${at}: ${fmt(soFar ?? 0)} · ${full}: ${fmt(prev)}`}{note ? ` · ${note}` : ''}</span>
+    </div>
+  );
+}
+
+// Lijn van nu tegenover een stippellijn van de vorige periode, opgeteld
+function CumChart({ c }) {
+  const cum = (arr) => { let t = 0; let seen = false; return arr.map((v) => { if (v == null) return null; seen = true; t += v; return seen ? t : null; }); };
+  const cu = cum(c.curB);
+  const pr = cum(c.prevB);
+  const n = c.curB.length;
+  const mx = Math.max(1, ...cu.filter((v) => v != null), ...pr.filter((v) => v != null)) * 1.08;
+  const X = (i) => 8 + ((i + 1) * 624) / n;
+  const Y = (v) => 232 - (v / mx) * 212;
+  const path = (arr) => {
+    const pts = [[8, 232], ...arr.map((v, i) => (v == null ? null : [X(i), Y(v)]))];
+    let d = '';
+    let pen = false;
+    for (const p of pts) { if (!p) { pen = false; continue; } d += `${pen ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)} `; pen = true; }
+    return d.trim();
+  };
+  const lastI = cu.reduce((a, v, i) => (v != null ? i : a), -1);
+  const dCur = path(cu);
+  const area = lastI >= 0 ? `${dCur} L${X(lastI).toFixed(1)} 232 Z` : '';
+  return (
+    <svg viewBox="0 0 640 240" className="rsp-chart" role="img" aria-label={`XP opgebouwd: ${K(c.cur)} tegen ${K(c.prev)}`}>
+      {[232, 162, 92].map((y) => <line key={y} x1="8" y1={y} x2="632" y2={y} stroke={y === 232 ? '#4a3f30' : '#2f281f'} />)}
+      {pr.some((v) => v != null) && <path d={path(pr)} fill="none" stroke="#8a7c64" strokeWidth="2.5" strokeDasharray="6 6" />}
+      {area && <path d={area} fill="rgba(255,200,61,.16)" />}
+      {lastI >= 0 && <path d={dCur} fill="none" stroke="#FFC83D" strokeWidth="3.5" strokeLinejoin="round" />}
+      {lastI >= 0 && <circle cx={X(lastI)} cy={Y(cu[lastI])} r="6" fill="#FFFF00" stroke="#000" strokeWidth="2" />}
+    </svg>
+  );
+}
+
+function Bars({ c }) {
+  const mx = Math.max(1, ...c.curB.filter((v) => v != null), ...c.prevB.filter((v) => v != null));
+  const h = (v) => `${v == null ? 0 : Math.max(v > 0 ? 2 : 0, (v / mx) * 100)}%`;
+  return (
+    <div className="col" style={{ gap: 8 }}>
+      <div className="rsp-bars">
+        {c.curB.map((v, i) => (
+          <div key={i} className="rsp-barcol" title={`${c.P.labels[i]}: ${K(v)} tegen ${K(c.prevB[i])}`}>
+            <i className="prev" style={{ height: h(c.prevB[i]) }} />
+            <i className="cur" style={{ height: h(v) }} />
+          </div>
+        ))}
+      </div>
+      <div className="row" style={{ gap: 6 }}>{c.P.labels.slice(0, c.curB.length).map((l) => <span key={l} className="rsp-axis" style={{ flex: 1, textAlign: 'center' }}>{l}</span>)}</div>
+    </div>
+  );
+}
+
+function SkillRows({ rows }) {
+  const list = rows.filter((r) => r.cur || r.prev);
+  if (!list.length) return <span className="small rsp-mut">Nog geen XP gezien in deze twee periodes.</span>;
+  const top = list.slice(0, 7);
+  const rest = list.slice(7);
+  if (rest.length) top.push({ skill: `Overige (${rest.length})`, cur: rest.reduce((a, r) => a + r.cur, 0), prev: rest.reduce((a, r) => a + r.prev, 0), other: true });
+  const mx = Math.max(1, ...top.map((r) => Math.max(r.cur, r.prev)));
+  return (
+    <div className="col" style={{ gap: 10 }}>
+      {top.map((r, i) => (
+        <div key={r.skill} className="rsp-srow rise" style={delay(i, 0, 0.03)}>
+          <span className="row" style={{ gap: 8, minWidth: 0 }}>{!r.other && <SkillIcon skill={r.skill} size={18} />}<span className="trunc" style={{ fontWeight: 600, fontSize: 13 }}>{r.skill}</span></span>
+          <span className="col" style={{ gap: 3 }}>
+            <span className="rsp-track"><i className="cur" style={{ width: `${(r.cur / mx) * 100}%` }} /></span>
+            <span className="rsp-track thin"><i className="prev" style={{ width: `${(r.prev / mx) * 100}%` }} /></span>
+          </span>
+          <span className="rsp-num">{K(r.cur)}</span>
+          <span style={{ textAlign: 'right' }}><Delta cur={r.cur} prev={r.prev} /></span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Records({ rec, c }) {
+  const rows = [];
+  if (rec?.day) rows.push({ what: 'Beste dag', when: `${DAYS[new Date(rec.day.start).getDay()]} ${dm(rec.day.start)}`, val: K(rec.day.total), isNew: c.P.kind === 'day' && rec.day.start === c.P.cur });
+  if (rec?.week) rows.push({ what: 'Beste week', when: `${dm(rec.week.start)} t/m ${dm(rec.week.end - 864e5)}`, val: K(rec.week.total), isNew: c.P.kind === 'week' && rec.week.start === c.P.cur });
+  if (rec?.month) { const d = new Date(rec.month.start); rows.push({ what: 'Beste maand', when: `${['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'][d.getMonth()]} ${d.getFullYear()}`, val: K(rec.month.total), isNew: c.P.kind === 'month' && rec.month.start === c.P.cur }); }
+  if (rec) rows.push({ what: 'Langste reeks', when: rec.current ? `nu ${rec.current} dag${rec.current === 1 ? '' : 'en'} op rij` : 'dagen op rij met XP', val: nl(rec.longest), plain: true });
+  if (!rows.length) return <span className="small rsp-mut">Records verschijnen zodra tick. een paar dagen heeft gemeten.</span>;
+  return (
+    <div className="col">
+      {rows.map((r) => (
+        <div key={r.what} className="rsp-rec">
+          <Icon name={r.plain ? 'clock' : 'star'} size={18} style={{ color: r.plain ? 'var(--rsp-mut)' : '#FFC83D', flex: 'none' }} />
+          <div className="col grow" style={{ gap: 1, minWidth: 0 }}><span style={{ fontWeight: 600 }}>{r.what}</span><span className="small rsp-mut">{r.when}</span></div>
+          <div className="col" style={{ alignItems: 'flex-end', gap: 1 }}><span className="rsp-num">{r.val}</span>{r.isNew && <span className="rsp-new">NIEUW RECORD</span>}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default function Progress() {
+  const { game, cfg, player, rsn, xphist, sessions, advlog } = useApp();
+  const [kind, setKind] = useState('week');
+  const skills = player.data?.skills;
+  // Na het wisselen van account of spel heel even niet rekenen met de stats van de vorige
+  const fresh = !!skills?.length && skills.every((s) => s.name === 'Overall' || cfg.skills.includes(s.name));
+  const tl = useMemo(() => (fresh ? timeline(xphist, game, rsn, skills) : []), [xphist, game, rsn, skills, fresh]);
+  const hist = useMemo(() => [...(sessions?.history || []), ...(sessions?.active ? [{ ...sessions.active, end: Date.now() }] : [])].filter((h) => h.game === game), [sessions, game]);
+  const log = advlog?.[acctKey(game, rsn)] || null;
+  const c = useMemo(() => (tl.length ? compare(kind, { tl, game, log: Array.isArray(log) ? log : null, sessions: hist }) : null), [tl, kind, game, log, hist]);
+  const rec = useMemo(() => records(tl), [tl]);
+  const s = c ? story(c, rec) : null;
+  // Het grote getal: tegen heel de vorige periode als je die al voorbij bent, anders tegen hetzelfde moment
+  const beat = c && c.prev > 0 && c.cur >= c.prev;
+  const ratio = !c || !c.cur ? null : beat ? c.cur / c.prev : c.prevSoFar > 0 ? c.cur / c.prevSoFar : null;
+  const atLbl = c?.P.kind === 'day' ? 'Gisteren rond nu' : `${c?.P.prevName} tot nu`;
+  const ahead = c && c.prevSoFar != null && c.cur != null ? c.cur - c.prevSoFar : null;
+
+  return (
+    <div className="page col rsp" style={{ gap: 20 }}>
+      <PageHead
+        eyebrow={<><span>{cfg.label}</span><span className="dim">{rsn ? `progressie van ${rsn}` : 'progressie'}</span></>}
+        title="Hoe ver ben je gekomen?"
+        sub={c ? `${c.P.curName}${c.P.range ? ` (${c.P.range})` : ''}, vergeleken met ${c.P.vsShort}` : 'Je XP, levels en quests, vergeleken met de dag, week of maand ervoor'}
+        right={<div className="rsp-seg" role="group" aria-label="Periode">{[['day', 'Dag'], ['week', 'Week'], ['month', 'Maand']].map(([k, l]) => <button key={k} type="button" aria-pressed={kind === k} className={kind === k ? 'on' : ''} onClick={() => setKind(k)}>{l}</button>)}</div>}
+      />
+
+      {!rsn ? <Empty icon="info" title="Stel je RSN in">Dan meet tick. je XP en zie je hier hoe je vooruitgaat.</Empty>
+        : player.loading && !player.data ? <Skel h={320} />
+        : !c ? <Empty icon="chart" title="tick. meet vanaf nu">Elke keer dat tick. je stats ophaalt, bewaart het een meting. Morgen zie je hier je eerste vergelijking.</Empty>
+        : (
+          <>
+            <section className="rsp-scroll rise">
+              <div className="col grow" style={{ gap: 6, minWidth: 0, flex: '1 1 380px' }}>
+                <span className="rsp-kicker">{c.P.kicker}</span>
+                <h2 className="rsp-headline">{s.headline}</h2>
+                <p style={{ margin: 0, lineHeight: 1.55 }}>{s.text}</p>
+              </div>
+              {ratio != null && c.cur > 0 && (
+                <div className="rsp-mult">
+                  <span className="rsp-multv" style={{ color: ratio >= 1 ? '#1F6A1F' : '#8A2A12' }}>{ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1).replace('.', ',')}×</span>
+                  <span>zoveel XP als {beat ? `heel ${c.P.vsShort}` : `${c.P.vsShort} op dit moment`}</span>
+                </div>
+              )}
+            </section>
+
+            <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 165px), 1fr))', gap: 14 }}>
+              <Tile i={0} label="XP VERDIEND" cur={c.cur} soFar={c.prevSoFar} prev={c.prev} fmt={K} at={atLbl} full={c.P.full} vs={c.P.prevName} note={c.partialPrev ? 'deels gemeten' : null} />
+              <Tile i={1} label="LEVELS OMHOOG" cur={c.levels.cur} soFar={c.levels.soFar} prev={c.prev == null ? null : c.levels.prev} at={atLbl} full={c.P.full} vs={c.P.prevName} />
+              <Tile i={2} label="QUESTS" cur={c.quests.cur} soFar={c.quests.soFar} prev={c.quests.prev} at={atLbl} full={c.P.full} vs={c.P.prevName} note={game === 'rs3' && Array.isArray(log) && log.length ? null : 'uit je sessies'} />
+              <Tile i={3} label="SPEELTIJD" cur={c.play.cur} soFar={c.play.soFar} prev={c.play.prev} fmt={dur} at={atLbl} full={c.P.full} vs={c.P.prevName} note="uit je sessies" />
+            </div>
+
+            <div className="row wrap" style={{ gap: 20, alignItems: 'stretch' }}>
+              <section className="rsp-panel col rise" style={{ flex: '999 1 600px', minWidth: 0 }}>
+                <div className="rsp-title">
+                  <h2>XP opgebouwd</h2>
+                  <div className="row" style={{ gap: 14 }}>
+                    <span className="rsp-legend"><i className="cur" />{c.P.curName}</span>
+                    <span className="rsp-legend"><i className="prev" />{c.P.prevName}</span>
+                  </div>
+                </div>
+                <div className="col" style={{ padding: '14px 18px 14px', gap: 6 }}>
+                  <CumChart c={c} />
+                  <div className="row between rsp-axis" style={{ padding: '0 2px' }}>{c.P.ticks.map((t) => <span key={t}>{t}</span>)}</div>
+                  {ahead != null && c.prev != null && (
+                    <span style={{ paddingTop: 6 }}>
+                      <b style={{ color: ahead >= 0 ? 'var(--rsp-up)' : 'var(--rsp-down)' }}>{ahead >= 0 ? '+' : '−'}{K(Math.abs(ahead))}</b>{' '}
+                      {ahead >= 0 ? 'voor' : 'achter'} op {c.P.vsShort} op hetzelfde moment
+                    </span>
+                  )}
+                </div>
+              </section>
+              <section className="rsp-panel col rise" style={{ flex: '1 1 320px', minWidth: 0, animationDelay: '.05s' }}>
+                <div className="rsp-title"><h2>Records</h2>{rec && <span className="small rsp-mut">sinds {dm(rec.since)}</span>}</div>
+                <div style={{ padding: '6px 14px 12px' }}><Records rec={rec} c={c} /></div>
+              </section>
+            </div>
+
+            <div className="row wrap" style={{ gap: 20, alignItems: 'stretch' }}>
+              <section className="rsp-panel col rise" style={{ flex: '1 1 480px', minWidth: 0 }}>
+                <div className="rsp-title"><h2>{c.P.barsTitle}</h2><span className="small rsp-mut">goud = nu, grijs = ervoor</span></div>
+                <div style={{ padding: '16px 18px 14px' }}><Bars c={c} /></div>
+              </section>
+              <section className="rsp-panel col rise" style={{ flex: '1 1 480px', minWidth: 0, animationDelay: '.05s' }}>
+                <div className="rsp-title"><h2>Waar zit de groei</h2><span className="small rsp-mut">XP per skill, nu tegen ervoor</span></div>
+                <div style={{ padding: '16px 18px' }}><SkillRows rows={c.perSkill} /></div>
+              </section>
+            </div>
+            <span className="small dim">tick. meet je XP elke keer dat het je stats ophaalt. Dagen waarop tick. dicht was, tellen mee bij de eerstvolgende meting.</span>
+          </>
+        )}
+    </div>
+  );
+}

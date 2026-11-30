@@ -145,6 +145,11 @@ Zet *Instellingen → Op je telefoon* aan en scan de QR-code met je telefoon (di
 - **Veilig:** staat standaard uit, alleen bereikbaar in je eigen netwerk en alleen met de koppelcode uit de QR-code. Met *Nieuwe koppelcode* gooi je gekoppelde telefoons eruit. De AI-koppeling en het koppelscherm zelf zijn vanaf de telefoon niet bereikbaar.
 - Vraagt Windows om toegang? Sta tick. toe op **privénetwerken**.
 
+### 📈 Progressie <sub>vanaf 0.10.0</sub>
+- **Nu tegen ervoor:** je XP, levels, quests en speeltijd van vandaag, deze week of deze maand, eerlijk vergeleken met hetzelfde moment in de dag, week of maand ervoor, plus hoe die hele periode eindigde.
+- **In RuneScape-stijl:** stenen panelen en perkament, een lijn van je opgebouwde XP tegenover de vorige periode, staafjes per dag en per skill waar je groei zit.
+- **Records:** je beste dag, week en maand sinds tick. meet, en je langste reeks dagen met XP. Alles komt uit de XP-metingen die tick. toch al bijhoudt.
+
 ### 💰 Vermogen en GP-doelen <sub>vanaf 0.9.0</sub>
 - **Vermogen per account:** vul één keer je cash in; elke flip die je daarna logt telt er vanzelf bij. Voeg bezittingen toe (bijv. je Twisted bow); tick. telt ze tegen wat je nu echt krijgt bij verkoop (instant sell min tax), met hoe oud die prijs is en de gidsprijs uit de GE ernaast.
 - **GE-sync** <sub>vanaf 0.9.2</sub>**:** met de RuneLite-plugin **Flipping Utilities** telt elke GE-aan- en verkoop vanzelf mee in je cash (en in je bezittingen). Losse bedragen tel je er met één knop bij of af; elke wijziging kun je weer weghalen.

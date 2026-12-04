@@ -4,6 +4,13 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.11.1',
+    title: 'tick.-advies ook offline',
+    items: [
+      { icon: 'check', text: 'De trainingsadviezen zitten nu ook in de app zelf, zodat de tab "tick. advies" werkt als je (nog) niet online bent geweest. Nieuwere adviezen komen nog steeds vanzelf binnen via GitHub.', to: '#/skills' },
+    ],
+  },
+  {
     v: '0.11.0',
     title: 'tick.-advies: de beste training voor jouw level',
     items: [

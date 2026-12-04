@@ -217,6 +217,16 @@ function createTray() {
 }
 
 ipcMain.handle('tick:ontop', () => toggleOnTop());
+// Back-ups: een map kiezen (bijvoorbeeld in OneDrive) en de back-upmap openen
+ipcMain.handle('tick:pickFolder', async () => {
+  const r = await dialog.showOpenDialog(win, { title: 'Kies een map voor je back-ups', properties: ['openDirectory', 'createDirectory'] });
+  return r.canceled ? null : r.filePaths[0] || null;
+});
+ipcMain.handle('tick:openBackups', async (_e, which) => {
+  const dir = which && typeof which === 'string' && path.isAbsolute(which) ? which : path.join(process.env.TICK_DATA_DIR, 'backups');
+  await fs.mkdir(dir, { recursive: true }).catch(() => {});
+  return shell.openPath(dir);
+});
 ipcMain.handle('tick:ontop:get', () => !!win?.isAlwaysOnTop());
 ipcMain.handle('tick:update:get', () => ({ ...upd, current: app.getVersion(), can: CAN_UPDATE() }));
 ipcMain.handle('tick:update:check', () => checkUpdates(true));

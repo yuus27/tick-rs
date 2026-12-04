@@ -285,7 +285,7 @@ function Journal({ byId }) {
         {game === 'osrs' && <button className="btn sm" onClick={() => setImp(true)}><Icon name="refresh" size={14} /> Importeer uit Flipping Utilities</button>}
       </div>
       <FUImport open={imp} onClose={() => setImp(false)} />
-      <form onSubmit={add} className="grid" style={{ gridTemplateColumns: 'minmax(180px,2fr) repeat(3, minmax(100px,1fr)) auto', gap: 10, marginBottom: 14 }}>
+      <form onSubmit={add} className="grid ge-logform" style={{ gridTemplateColumns: 'minmax(180px,2fr) repeat(3, minmax(100px,1fr)) auto', gap: 10, marginBottom: 14 }}>
         <input className="input" list="ge-items" placeholder="Item" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} aria-label="Item" />
         <datalist id="ge-items">{Object.values(byId).slice(0, 4000).map((i) => <option key={i.id} value={i.name} />)}</datalist>
         <input className="input mono" type="number" placeholder="Aantal" value={form.qty} onChange={(e) => setForm({ ...form, qty: e.target.value })} aria-label="Aantal" />

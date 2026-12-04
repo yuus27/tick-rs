@@ -1,0 +1,253 @@
+// Testkit: vervangt global fetch door vaste testdata, zodat de server zonder internet getest kan worden.
+// Gebruik: node --import ./tests/mock.mjs server/index.js   (zie tests/e2e.mjs en .github/workflows/check.yml)
+const now = Math.floor(Date.now() / 1000);
+const items = [
+  { id: 4151, name: 'Abyssal whip', limit: 70, members: true, highalch: 72000, value: 120001, icon: 'Abyssal whip.png', examine: 'A weapon from the abyss.' },
+  { id: 536, name: 'Dragon bones', limit: 7500, members: true, highalch: 0, value: 1, icon: 'Dragon bones.png', examine: 'These would feed a dogfish for months!' },
+  { id: 561, name: 'Nature rune', limit: 18000, members: false, highalch: 108, value: 180, icon: 'Nature rune.png', examine: 'Used for alchemy spells.' },
+  { id: 20997, name: 'Twisted bow', limit: 8, members: true, highalch: 720000, value: 1200000, icon: 'Twisted bow.png', examine: 'A mystical bow.' },
+  { id: 2434, name: 'Prayer potion(4)', limit: 2000, members: true, highalch: 228, value: 380, icon: 'Prayer potion(4).png', examine: '4 doses.' },
+];
+const latest = { 4151: { high: 1352000, highTime: now - 60, low: 1310000, lowTime: now - 120 }, 536: { high: 2498, highTime: now - 30, low: 2410, lowTime: now - 40 }, 561: { high: 112, highTime: now - 10, low: 109, lowTime: now - 12 }, 20997: { high: 1418000000, highTime: now - 600, low: 1402000000, lowTime: now - 30000 }, 2434: { high: 10180, highTime: now - 50, low: 9880, lowTime: now - 70 } };
+const hour = { 4151: { avgHighPrice: 1350000, highPriceVolume: 220, avgLowPrice: 1312000, lowPriceVolume: 200 }, 536: { highPriceVolume: 11000, lowPriceVolume: 10000 }, 561: { highPriceVolume: 90000, lowPriceVolume: 80000 }, 20997: { highPriceVolume: 3, lowPriceVolume: 2 }, 2434: { highPriceVolume: 3000, lowPriceVolume: 3400 } };
+const ts = Array.from({ length: 120 }, (_, i) => ({ timestamp: now - (120 - i) * 3600, avgHighPrice: 1340000 + Math.round(Math.sin(i / 7) * 15000 + i * 80), avgLowPrice: 1300000 + Math.round(Math.sin(i / 7) * 14000 + i * 70), highPriceVolume: 20, lowPriceVolume: 18 }));
+
+const questHtml = `<div class="mw-parser-output"><p><b>Recipe for Disaster/Freeing Sir Amik Varze</b> is a quest.</p>
+<table class="questdetails plainlinks"><tbody>
+<tr><th class="questdetails-header">Start point</th><td class="questdetails-info"><a href="/w/Lumbridge_Castle" title="Lumbridge Castle">Lumbridge Castle</a> dining room.</td></tr>
+<tr><th class="questdetails-header">Official difficulty</th><td class="questdetails-info">Experienced</td></tr>
+<tr><th class="questdetails-header">Description</th><td class="questdetails-info">Save Sir Amik Varze from the Culinaromancer's freeze.</td></tr>
+<tr><th class="questdetails-header">Official length</th><td class="questdetails-info">Medium</td></tr>
+<tr><th class="questdetails-header">Requirements</th><td class="questdetails-info"><ul>
+<li><span class="scp" data-skill="Cooking" data-level="70"><a href="/w/Cooking" title="Cooking"><img alt="Cooking icon.png" src="/images/Cooking_icon.png" width="21" height="21"></a> 70</span> <a href="/w/Cooking" title="Cooking">Cooking</a></li>
+<li><a href="/w/Mining" title="Mining"><img alt="Mining icon.png" src="/images/Mining_icon.png" width="21" height="21"></a> 50 <a href="/w/Mining" title="Mining">Mining</a> (boostable)</li>
+<li>Completion of the following quests:<ul><li><a href="/w/Heroes%27_Quest" title="Heroes' Quest">Heroes' Quest</a></li><li><a href="/w/Legends%27_Quest" title="Legends' Quest">Legends' Quest</a></li></ul></li></ul></td></tr>
+<tr><th class="questdetails-header">Items required</th><td class="questdetails-info"><a href="/w/Rune_axe" title="Rune axe">Rune axe</a><br><a href="/w/Raw_chicken" title="Raw chicken">Raw chicken</a></td></tr>
+<tr><th class="questdetails-header">Recommended</th><td class="questdetails-info">Antifire potion</td></tr>
+<tr><th class="questdetails-header">Enemies to defeat</th><td class="questdetails-info">Black dragon (level 227)</td></tr>
+</tbody></table>
+<h2><span class="mw-headline" id="Walkthrough">Walkthrough</span></h2><p>Talk to the <a href="/w/Lumbridge_Guide" title="Lumbridge Guide">Lumbridge Guide</a>. See <a href="#Rewards">rewards</a>.</p>
+<table class="wikitable"><tr><th>Step</th><th>Action</th></tr><tr><td>1</td><td>Enter the dining room</td></tr></table>
+<h2><span class="mw-headline" id="Rewards">Rewards</span></h2><p>4,000 Cooking experience.</p></div>`;
+
+const guideHtml = `<div class="mw-parser-output"><p>This guide covers efficient <a href="/w/Mining" title="Mining">Mining</a> training.</p>
+<h2 id="Levels_1–15">Levels 1–15: Copper and tin</h2><p>Mine copper and tin in Varrock.</p>
+<h2 id="Levels_15–30">Levels 15–30: Iron</h2><p>Power-mine iron.</p>
+<h2 id="Levels_30–72">Levels 30–72: Motherlode Mine</h2><p>AFK.</p>
+<h2 id="Levels_72–99">Levels 72–99: Granite</h2><p>Fastest.</p></div>`;
+const guideSections = [
+  { toclevel: 1, line: 'Levels 1–15: Copper and tin', anchor: 'Levels_1–15', index: '1' },
+  { toclevel: 1, line: 'Levels 15–30: Iron', anchor: 'Levels_15–30', index: '2' },
+  { toclevel: 1, line: 'Levels 30–72: Motherlode Mine', anchor: 'Levels_30–72', index: '3' },
+  { toclevel: 1, line: 'Levels 72–99: Granite', anchor: 'Levels_72–99', index: '4' },
+];
+
+const questListHtml = `<div class="mw-parser-output"><h2>Free-to-play quests</h2><table class="wikitable"><tr><th>#</th><th>Name</th><th>Difficulty</th><th>Length</th><th>QP</th><th>Series</th></tr>
+<tr><td>1</td><td><a href="/w/Cook%27s_Assistant" title="Cook's Assistant">Cook's Assistant</a></td><td>Novice</td><td>Very Short</td><td>1</td><td></td></tr>
+<tr><td>2</td><td><a href="/w/Dragon_Slayer_I" title="Dragon Slayer I">Dragon Slayer I</a></td><td>Experienced</td><td>Long</td><td>2</td><td>Dragonkin</td></tr></table>
+<h2>Members' quests</h2><table class="wikitable"><tr><th>#</th><th>Name</th><th>Difficulty</th><th>Length</th><th>QP</th><th>Series</th></tr>
+<tr><td>1</td><td><a href="/w/Heroes%27_Quest" title="Heroes' Quest">Heroes' Quest</a></td><td>Experienced</td><td>Long</td><td>1</td><td></td></tr>
+<tr><td>2</td><td><a href="/w/Recipe_for_Disaster" title="Recipe for Disaster">Recipe for Disaster</a></td><td>Special</td><td>Very Long</td><td>10</td><td></td></tr>
+<tr><td>3</td><td><a href="/w/Legends%27_Quest" title="Legends' Quest">Legends' Quest</a></td><td>Master</td><td>Very Long</td><td>4</td><td></td></tr></table></div>`;
+const optimalHtml = `<div class="mw-parser-output"><ol><li><a href="/w/Cook%27s_Assistant" title="Cook's Assistant">Cook's Assistant</a></li><li><a href="/w/Recipe_for_Disaster/Another_Cook%27s_Quest" title="Recipe for Disaster/Another Cook's Quest">RFD: Another Cook's Quest</a></li><li><a href="/w/Dragon_Slayer_I" title="Dragon Slayer I">Dragon Slayer I</a></li><li><a href="/w/Heroes%27_Quest" title="Heroes' Quest">Heroes' Quest</a></li><li><a href="/w/Recipe_for_Disaster/Freeing_Sir_Amik_Varze" title="Recipe for Disaster/Freeing Sir Amik Varze">RFD: Sir Amik</a></li><li><a href="/w/Legends%27_Quest" title="Legends' Quest">Legends' Quest</a></li></ol></div>`;
+const sc = (s, l) => `<span class="scp" data-skill="${s}" data-level="${l}"><a href="/w/${s}" title="${s}"><img alt="${s} icon.png" src="/images/${s}_icon.png"></a> ${l}</span>`;
+const moneyHtml = `<div class="mw-parser-output"><h2>Hourly profit table</h2><table class="wikitable"><tr><th>Method</th><th>Hourly profit</th><th>Skills</th><th>Category</th><th>Intensity</th><th>Members</th></tr>
+<tr><td><a href="/w/Money_making_guide/Killing_Vorkath" title="Money making guide/Killing Vorkath">Killing Vorkath</a></td><td>3,212,000</td><td>${sc('Ranged','90+')} , ${sc('Defence','85+')} , ${sc('Hitpoints','90+')} recommended; ${sc('Prayer','70+')} recommended</td><td>Combat/High</td><td>High</td><td>✓</td></tr>
+<tr><td><a href="/w/Money_making_guide/Killing_brutal_black_dragons" title="Money making guide/Killing brutal black dragons">Killing brutal black dragons</a></td><td>1,350,000</td><td>${sc('Ranged','77+')} , ${sc('Defence','70+')} recommended</td><td>Combat/Mid</td><td>Moderate</td><td>✓</td></tr>
+<tr><td><a href="/w/Money_making_guide/Killing_Barrows" title="Money making guide/Killing Barrows">Barrows</a></td><td>1,600,000</td><td>${sc('Magic','70')} ; ${sc('Prayer','43+')} , ${sc('Defence','70+')} recommended</td><td>Combat/Mid</td><td>Moderate</td><td>✓</td></tr>
+<tr><td><a href="/w/Money_making_guide/Farming_herbs" title="Money making guide/Farming herbs">Herb runs (ranarr)</a></td><td>420,000</td><td>${sc('Farming','32')}</td><td>Recurring/Farming</td><td>Low</td><td>✓</td></tr>
+<tr><td><a href="/w/Money_making_guide/Birdhouse_runs" title="Money making guide/Birdhouse runs">Birdhouse runs</a></td><td>260,000</td><td>${sc('Hunter','5')}</td><td>Recurring</td><td>Low</td><td>✓</td></tr>
+<tr><td><a href="/w/Money_making_guide/Tanning_hides" title="Money making guide/Tanning hides">Tanning hides</a></td><td>310,000</td><td></td><td>Processing</td><td>Very low</td><td>✓</td></tr>
+<tr><td><a href="/w/Money_making_guide/Killing_Zulrah" title="Money making guide/Killing Zulrah">Killing Zulrah</a></td><td>2,400,000</td><td>${sc('Ranged','85+')} , ${sc('Magic','85+')} recommended</td><td>Combat/High</td><td>High</td><td>✓</td></tr>
+<tr><td><a href="/w/Money_making_guide/Making_cannonballs" title="Money making guide/Making cannonballs">Making cannonballs</a></td><td>160,500</td><td>${sc('Smithing','35')}</td><td>Processing</td><td>Low</td><td>✓</td></tr></table></div>`;
+const questXpHtml = `<div class="mw-parser-output"><table class="wikitable"><tr><th>Quest</th><th>Reward</th></tr>
+<tr><td><a href="/w/Doric%27s_Quest" title="Doric's Quest">Doric's Quest</a></td><td>1,300 Mining experience</td></tr>
+<tr><td><a href="/w/Dwarf_Cannon" title="Dwarf Cannon">Dwarf Cannon</a></td><td>750 Crafting</td></tr>
+<tr><td><a href="/w/The_Dig_Site" title="The Dig Site">The Dig Site</a></td><td>15,300 Mining experience</td></tr></table></div>`;
+
+const reqHtml = `<div class="mw-parser-output"><h2>Cooking</h2><table class="wikitable"><tr><th>Level</th><th>Quest</th></tr><tr><td>70</td><td><a href="/w/Recipe_for_Disaster/Freeing_Sir_Amik_Varze" title="Recipe for Disaster/Freeing Sir Amik Varze">RFD Sir Amik</a></td></tr><tr><td>53</td><td><a href="/w/Heroes%27_Quest" title="Heroes' Quest">Heroes' Quest</a></td></tr></table>
+<h2>Mining</h2><table class="wikitable"><tr><th>Level</th><th>Quest</th></tr><tr><td>50</td><td><a href="/w/Recipe_for_Disaster/Freeing_Sir_Amik_Varze" title="Recipe for Disaster/Freeing Sir Amik Varze">RFD Sir Amik</a></td></tr><tr><td>50</td><td><a href="/w/Heroes%27_Quest" title="Heroes' Quest">Heroes' Quest</a></td></tr></table>
+<h2>Agility</h2><table class="wikitable"><tr><th>Level</th><th>Quest</th></tr><tr><td>50</td><td><a href="/w/Legends%27_Quest" title="Legends' Quest">Legends' Quest</a></td></tr></table></div>`;
+const mmgV = (req, quests, rec) => `<div class="mw-parser-output"><table class="wikitable"><tr><th colspan="2">Requirements</th></tr><tr><th>Skills</th><td>${req}</td></tr><tr><th>Quests</th><td>${quests}</td></tr><tr><th colspan="2">Recommendations</th></tr><tr><th>Skills</th><td>${rec}</td></tr></table><h2 id="Details">Details</h2><p>Uitleg.</p></div>`;
+const scp = (s, l) => `<span class="scp" data-skill="${s}" data-level="${l}"><img alt="${s} icon.png" src="/images/${s}_icon.png"> ${l}</span>`;
+
+const mk = (s, l, imp = '') => `<span class="mmg-req mmg-skill" data-mmg-skill="${s}" data-mmg-level="${l}" data-mmg-imp="${imp}">${l}&nbsp;<a href="/w/X" title="${s}">${s}</a></span>`;
+const rs3Money = `<div class="mw-parser-output"><table class="mmg-table wikitable sortable"><tr><th>Return on investmentInput valueOutput valueExperienceSkill level requirementsQuest requirementsItem requirementsOther requirementsCategoryIntensityMembershipMethod</th><th>Hourly profit</th><th>Skills required</th><th>Quests required</th><th>Experience</th><th>Category</th><th>Intensity</th><th>Members</th></tr>
+<tr><td><a href="/w/Money_making_guide/Killing_Amascut" title="Money making guide/Killing Amascut">Killing Amascut (2000 Enrage)</a></td><td>171,366,000</td><td><ul><li><span class="mmg-req mmg-req-or" data-mmg-imp="recommended">${mk('attack',99)}, ${mk('ranged',99)}, ${mk('magic',99)}, or ${mk('necromancy',99)} recommended</span></li><li>${mk('defence',99,'recommended')}</li><li>${mk('herblore',106,'recommended')}</li></ul></td><td><span class="mmg-req mmg-quest" data-mmg-quest="Eclipse of the Heart" data-mmg-imp="">Eclipse of the Heart</span></td><td><span class="skillreq" data-skill="Attack" data-level="5000">5000</span></td><td>Combat/High</td><td>High</td><td>✓</td></tr>
+<tr><td><a href="/w/Money_making_guide/Killing_Zemouregal" title="Money making guide/Killing Zemouregal">Killing Zemouregal &amp; Vorkath</a></td><td>153,623,000</td><td><ul><li>${mk('combat',115,'recommended')}</li></ul></td><td>None</td><td></td><td>Combat/High</td><td>High</td><td>✓</td></tr>
+<tr><td><a href="/w/Money_making_guide/Killing_wolves" title="Money making guide/Killing wolves">Killing adolescent white wolves</a></td><td>1,247,000</td><td><ul><li><span class="mmg-req mmg-req-or" data-mmg-imp="recommended">${mk('attack',30)}, ${mk('ranged',30)}, or ${mk('magic',30)} recommended</span></li></ul></td><td>None</td><td></td><td>Combat/Low</td><td>Low</td><td>✓</td></tr>
+<tr><td><a href="/w/Money_making_guide/Killing_guards" title="Money making guide/Killing guards">Killing guards</a></td><td>1,470,000</td><td>${mk('combat',60,'recommended')}</td><td>None</td><td></td><td>Combat/Low</td><td>Low</td><td>✓</td></tr>
+<tr><td><a href="/w/Money_making_guide/Rockertunities" title="Money making guide/Rockertunities">Mining near (Defence 62)</a></td><td>2,000,000</td><td>${mk('defence',62,'recommended')}, ${mk('ranged',60,'recommended')}</td><td><span class="mmg-req mmg-quest" data-mmg-quest="Plague's End" data-mmg-imp="recommended">Plague's End</span></td><td></td><td>Skilling</td><td>Low</td><td>✓</td></tr>
+<tr><td><a href="/w/Money_making_guide/Charging" title="Money making guide/Charging">Charging adrenaline crystals</a></td><td>20,664,000</td><td>${mk('herblore',93)}</td><td></td><td></td><td>Processing</td><td></td><td>✓</td></tr>
+<tr><td><a href="/w/Money_making_guide/Oak" title="Money making guide/Oak">Cutting oak logs</a></td><td>1,261,000</td><td>${mk('woodcutting',15)}</td><td></td><td></td><td>Gathering</td><td>Low</td><td>✓</td></tr>
+</table></div>`;
+
+const pages = {
+  'Money making guide/Killing Vorkath': { html: `<div class="mw-parser-output"><p>may refer to:</p><ul><li><a href="/w/Money_making_guide/Killing_Vorkath_(Toxic_blowpipe)" title="Money making guide/Killing Vorkath (Toxic blowpipe)">TBP</a></li><li><a href="/w/Money_making_guide/Killing_Vorkath_(Dragon_hunter_lance)" title="Money making guide/Killing Vorkath (Dragon hunter lance)">DHL</a></li></ul></div>`, sections: [] },
+  'Money making guide/Killing Vorkath (Toxic blowpipe)': { html: `<div class="mw-parser-output"><table class="wikitable"><tr><th colspan="2">Requirements</th></tr><tr><th>Skills</th><td><ul><li>${sc('Ranged','90+')} , ${sc('Hitpoints','90+')} recommended</li><li>${sc('Defence','80+')} recommended</li></ul></td></tr><tr><th>Items</th><td>Toxic blowpipe</td></tr><tr><th>Quest</th><td><a href="/w/Dragon_Slayer_II" title="Dragon Slayer II">Dragon Slayer II</a></td></tr><tr><th>Other</th><td><ul><li>${sc('Construction','82+')} for an Ornate rejuvenation pool</li></ul></td></tr></table></div>`, sections: [] },
+  'Money making guide/Killing Vorkath (Dragon hunter lance)': { html: `<div class="mw-parser-output"><table class="wikitable"><tr><th colspan="2">Requirements</th></tr><tr><th>Skills</th><td><ul><li>${sc('Attack','90+')} , ${sc('Strength','')} , ${sc('Hitpoints','')} recommended</li><li>${sc('Defence','85+')} recommended</li></ul></td></tr><tr><th>Quest</th><td><a href="/w/Dragon_Slayer_II" title="Dragon Slayer II">Dragon Slayer II</a></td></tr></table></div>`, sections: [] },
+  'Money making guide/Making cannonballs': { html: `<div class="mw-parser-output"><table class="wikitable"><tr><th>Skills</th><td>${sc('Smithing','35')}</td></tr><tr><th>Quest</th><td><a href="/w/Dwarf_Cannon" title="Dwarf Cannon">Dwarf Cannon</a></td></tr></table></div>`, sections: [] },
+  'Money making guide/Killing brutal black dragons': { html: `<div class="mw-parser-output"><table class="wikitable"><tr><th>Skills</th><td><ul><li>${sc('Ranged','77+')} recommended</li><li>${sc('Defence','70+')} recommended</li><li>${sc('Firemaking','35')} (required for Barbarian training)</li></ul></td></tr><tr><th>Quest</th><td>None</td></tr></table></div>`, sections: [] },
+  'Recipe for Disaster/Freeing Sir Amik Varze': { html: questHtml, sections: [{ toclevel: 1, line: 'Walkthrough', anchor: 'Walkthrough', index: '1' }, { toclevel: 1, line: 'Rewards', anchor: 'Rewards', index: '2' }] },
+  'Pay-to-play Mining training': { html: guideHtml, sections: guideSections },
+  'Quests/List': { html: questListHtml, sections: [] },
+  'User:JustThespian/BRUHsailer/Chapter1': { html: '<div class="mw-parser-output"><h2>1.1: Tutorial island up to and including Wintertodt</h2><table class="wikitable"><tr><th>Step</th><th>Activity</th><th>Notes</th></tr><tr><td>1</td><td>Talk to the Duke to start Rune Mysteries, burn logs to 15 firemaking.</td><td>GP stack: 25 gp</td></tr><tr><td>2</td><td>Do Cook\'s Assistant and Sheep Shearer (go on Herblore until Song of the Elves).</td><td>GP: 0</td></tr><tr><td>3</td><td>Grab a knife and 24 logs from the shop.</td><td>Items: knife</td></tr><tr><td>4</td><td>Complete Dragon Slayer I and train Attack to level 40.</td><td>-</td></tr><tr><td>5</td><td>Do Waterfall Quest.</td><td>-</td></tr></table><h2>1.2: Some fishing and thieving</h2><table class="wikitable"><tr><th>Step</th><th>Activity</th><th>Notes</th></tr><tr><td>6</td><td>Fish to 30 fishing at Barbarian Village.</td><td>-</td></tr><tr><td>7</td><td>Complete Legends\' Quest.</td><td>-</td></tr></table></div>', sections: [] },
+  'User:JustThespian/BRUHsailer/Chapter2': { html: '<div class="mw-parser-output"><h2>2.1: Quests and combat</h2><table class="wikitable"><tr><th>Step</th><th>Activity</th><th>Notes</th></tr><tr><td>8</td><td>Do Monkey Madness I.</td><td>-</td></tr></table></div>', sections: [] },
+  'User:JustThespian/BRUHsailer/Chapter3': { html: '<div class="mw-parser-output"><h2>3.1: Slayer</h2><table class="wikitable"><tr><th>Step</th><th>Activity</th><th>Notes</th></tr><tr><td>9</td><td>Train Slayer to level 85.</td><td>-</td></tr></table></div>', sections: [] },
+  'User:JustThespian/IronPathway': { html: '<div class="mw-parser-output"><h2>Early</h2><table class="wikitable"><tr><th>Step</th><th>Activity</th><th>Notes</th></tr><tr><td>1</td><td>Do Cook\'s Assistant.</td><td>-</td></tr></table></div>', sections: [] },
+  'Lumbridge': { html: '<div class="mw-parser-output"><a class="mw-kartographer-map" style="background-image:url(https://maps.runescape.wiki/osrs/versions/2026-11-18_a/tiles/rendered/0/2/0_48_52.png)" data-lat="3218" data-lon="3222" data-mapid="0" data-plane="0" data-zoom="2"></a><p>Town. <a class="mw-kartographer-maplink" data-mw-kartographer="" data-zoom="2" data-lat="3216" data-lon="3208" data-mapid="-1" data-plane="0"><b>Show on map</b></a></p></div>', sections: [] },
+  'Optimal quest guide': { html: optimalHtml, sections: [] },
+  'Money making guide': { html: moneyHtml, sections: [] },
+  'Quest experience rewards': { html: questXpHtml, sections: [] },
+};
+const exists = new Set(Object.keys(pages));
+
+function wiki(u) {
+  const a = u.searchParams.get('action');
+  if (a === 'opensearch') { const s = u.searchParams.get('search'); return [s, ['Abyssal whip', 'Abyssal demon', 'Recipe for Disaster/Freeing Sir Amik Varze'], [], []]; }
+  if (a === 'query' && u.searchParams.get('list') === 'search') {
+    const sr = u.searchParams.get('srsearch');
+    if (sr.startsWith('prefix:Update:')) return { query: { search: [{ title: 'Update:Sailing Rewards', timestamp: new Date().toISOString() }, { title: 'Update:GE Improvements', timestamp: '2026-06-15T10:00:00Z' }] } };
+    return { query: { search: [{ title: 'Abyssal whip', snippet: 'The <span>abyssal</span> whip is a one-handed weapon', size: 1000 }] } };
+  }
+  if (a === 'query' && u.searchParams.get('list') === 'categorymembers') {
+    const cat = u.searchParams.get('cmtitle');
+    return { query: { categorymembers: cat === 'Category:Quests' ? [{ title: "Cook's Assistant" }, { title: 'Dragon Slayer I' }, { title: "Legends' Quest" }, { title: 'Waterfall Quest' }, { title: 'Quests' }] : [{ title: 'Lair of Tarn Razorlor' }] } };
+  }
+  if (a === 'query' && u.searchParams.get('prop') === 'revisions') {
+    const W = { "Cook's Assistant": "|start = Talk to the [[Cook (Lumbridge)|Cook]] in the kitchen of [[Lumbridge Castle]].\n|startmap = 3208,3214\n", 'Dragon Slayer I': "|start = Talk to the [[Guildmaster]] in the [[Champions' Guild]].\n|startmap = 3190,3360\n", "Legends' Quest": "|start = Talk to the [[Legends Guild Guard]].\n|startmap = 2729,3348\n", 'Waterfall Quest': "|start = Talk to [[Almera]].\n|startmap = 2521,3495,plane:1\n", 'Lair of Tarn Razorlor': "|start = Enter the dungeon\n|startmap = 3424,9629\n" };
+    return { query: { pages: u.searchParams.get('titles').split('|').map((t) => ({ title: t, revisions: [{ slots: { main: { content: W[t] || 'geen quest' } } }] })) } };
+  }
+  if (a === 'query') {
+    const titles = u.searchParams.get('titles').split('|');
+    return { query: { pages: titles.map((t) => (exists.has(t) ? { title: t, pageid: 1 } : { title: t, missing: true })) } };
+  }
+  if (a === 'parse') {
+    const t = u.searchParams.get('page');
+    const p = (u.host === 'runescape.wiki' && t === 'Money making guide' ? { html: rs3Money, sections: [] } : null) || pages[t] || { html: `<div class="mw-parser-output"><p>Generic page about <b>${t}</b>. <a href="/w/Abyssal_whip" title="Abyssal whip">whip</a></p><table class="infobox"><tr><th>Released</th><td>2005</td></tr></table><h2 id="Uses">Uses</h2><p>Many uses.</p></div>`, sections: [{ toclevel: 1, line: 'Uses', anchor: 'Uses', index: '1' }] };
+    return { parse: { title: t, displaytitle: t, text: p.html, sections: p.sections } };
+  }
+  return { error: { info: 'unknown' } };
+}
+
+const skills = ['Overall', 'Attack', 'Defence', 'Strength', 'Hitpoints', 'Ranged', 'Prayer', 'Magic', 'Cooking', 'Woodcutting', 'Fletching', 'Fishing', 'Firemaking', 'Crafting', 'Smithing', 'Mining', 'Herblore', 'Agility', 'Thieving', 'Slayer', 'Farming', 'Runecraft', 'Hunter', 'Construction', 'Sailing'];
+const lv = { Attack: 75, Defence: 70, Strength: 80, Hitpoints: 79, Ranged: 78, Prayer: 52, Magic: 75, Cooking: 76, Woodcutting: 71, Fletching: 70, Fishing: 72, Firemaking: 70, Crafting: 66, Smithing: 60, Mining: 44, Herblore: 62, Agility: 60, Thieving: 47, Slayer: 68, Farming: 65, Runecraft: 50, Hunter: 63, Construction: 55, Sailing: 34 };
+const xpOf = (l) => { let p = 0; for (let i = 1; i < l; i++) p += Math.floor(i + 300 * Math.pow(2, i / 7)); return Math.floor(p / 4) + 1234; };
+
+
+// ---- PvM / gear fixtures ----
+import __fs from 'node:fs';
+const __FIX = new URL('./fixtures/', import.meta.url);
+const __E = JSON.parse(__fs.readFileSync(new URL('dps-equipment.json', __FIX), 'utf8'));
+const __GEAR = { 'Abyssal whip': 0, 'Abyssal tentacle': 1050000, 'Dragon scimitar': 59000, 'Rune scimitar': 15000, 'Amulet of fury': 2400000, 'Amulet of glory': 11000, 'Fire cape': 0, 'Dragon defender': 0, 'Rune defender': 0,
+  'Bandos chestplate': 18000000, 'Bandos tassets': 26000000, 'Fighter torso': 0, 'Rune platelegs': 38000, 'Barrows gloves': 0, 'Dragon boots': 290000, 'Berserker ring': 2100000, 'Helm of neitiznot': 0, 'Neitiznot faceguard': 32000000,
+  'Magic shortbow': 1200, 'Rune crossbow': 9000, 'Toxic blowpipe': 4600000, 'Twisted bow': 1418000000, "Black d'hide body": 7500, "Black d'hide chaps": 4900, 'Armadyl chestplate': 21000000, 'Armadyl chainskirt': 22000000, "Ava's accumulator": 0, 'Amulet of torture': 9000000,
+  'Necklace of anguish': 7800000, 'Rune arrow': 60, 'Amethyst arrow': 300, 'Dragon arrow': 1300, 'Archer helm': 30000, 'Masori mask': 3900000, 'Masori body': 38000000, 'Masori chaps': 26000000, 'Mystic robe top': 60000, 'Mystic robe bottom': 40000,
+  'Trident of the swamp': 120000000, 'Occult necklace': 650000, "Ahrim's robetop": 1100000, "Ahrim's robeskirt": 1300000, 'Mystic smoke staff': 45000, 'Tome of fire': 450000, 'Ancestral robe top': 120000000, 'Seers ring (i)': 0, "Mage's book": 0 };
+let __nextFake = 900000;
+for (const [n, price] of Object.entries(__GEAR)) {
+  const e = __E.find((x) => x.name === n);
+  const id = e ? e.id : __nextFake++;
+  if (items.some((x) => x.id === id)) continue;
+  items.push({ id, name: n, limit: 8, members: true, highalch: 1, value: 1, icon: `${n}.png`, examine: '' });
+  if (price) latest[id] = { high: Math.round(price * 1.01), highTime: now - 60, low: Math.round(price * 0.99), lowTime: now - 90 };
+}
+const __RS3 = [['Noxious scythe', 90, '2h weapon', 'melee', 'Halberd', 2011.5, 9800000000], ['Zaros godsword', 92, '2h weapon', 'melee', '', 2120, 40000000], ['Dragon 2h sword', 60, '2h weapon', 'melee', '', 1100, 90000],
+  ['Abyssal vine whip', 82, 'main hand weapon', 'melee', '', 1100, 900000], ['Drygore longsword', 90, 'main hand weapon', 'melee', '', 1250, 33000000], ['Drygore longsword (off-hand)', 90, 'off-hand weapon', 'melee', '', 625, 30000000], ['Ascension crossbow', 90, 'main hand weapon', 'ranged', '', 1250, 200000000],
+  ['Torva helm', 80, 'head', 'melee', 'Power armour', 0, 55000000], ['Bandos helmet', 70, 'head', 'melee', 'Power armour', 0, 1600000], ['Torva platebody', 80, 'torso', 'melee', 'Power armour', 0, 70000000], ['Bandos chestplate', 70, 'torso', 'melee', 'Power armour', 0, 4000000], ['Rune platebody', 50, 'torso', 'melee', 'Tank armour', 0, 38000], ['Malevolent cuirass', 90, 'torso', 'melee', 'Power armour', 0, 0]];
+for (const r of __RS3) { if (!r[6] || items.some((x) => x.name === r[0])) continue; const id = __nextFake++; items.push({ id, name: r[0], limit: 2, members: true, highalch: 1, value: 1, icon: `${r[0]}.png`, examine: '' }); latest[id] = { high: r[6], highTime: now - 60, low: r[6], lowTime: now - 60 }; }
+for (const [n, p] of [['Tanzanite fang', 1300000], ['Magic fang', 1250000], ['Serpentine visage', 1900000], ["Zulrah's scales", 160], ['Onyx bolt tips', 9000], ['Jar of swamp', 120000], ['Pet snakeling', 0]]) { const id = __nextFake++; items.push({ id, name: n, limit: 8, members: true, highalch: 1, value: 1, icon: `${n}.png`, examine: '' }); if (p) latest[id] = { high: p, highTime: now - 60, low: p, lowTime: now - 60 }; }
+const __bucket = (u) => {
+  const q = u.searchParams.get('query') || '';
+  if (q.includes("'dropsline'")) {
+    const d = (item, r, lo, hi = lo) => ({ item_name: item, page_name: 'Zulrah', drop_json: JSON.stringify({ 'Dropped item': item, Rarity: r, 'Quantity Low': lo, 'Quantity High': hi, Rolls: 2, 'Dropped from': 'Zulrah' }) });
+    return { bucket: q.includes("'Zulrah'") ? [d("Zulrah's scales", 'Always', 100, 299), d('Tanzanite fang', '1/1,024', 1), d('Magic fang', '1/1,024', 1), d('Serpentine visage', '1/1,024', 1), d('Onyx bolt tips', '1/12.8', 10, 15), d('Jar of swamp', '1/3,000', 1), d('Pet snakeling', '1/4,000', 1)] : [] };
+  }
+  if (q.includes("'recommended_equipment'")) {
+    if (!q.includes('where')) return { bucket: [{ page_name: 'Zulrah/Strategies' }, { page_name: 'Vorkath/Strategies' }, { page_name: 'Slayer training' }] };
+    const L = (...a) => a.map((n) => `<span class="plink-template">[[File:${n}.png|link=${n}]]</span>[[${n}|${n}]]`).join(' / ');
+    if (!q.includes('Zulrah/Strategies')) return { bucket: [] };
+    return { bucket: [{ page_name: 'Zulrah/Strategies', json: JSON.stringify({ 'Recommended Equipment': { weapon: [L('Twisted bow'), L('Toxic blowpipe'), L('Magic shortbow')], body: [L('Masori body'), L('Armadyl chestplate'), L("Black d'hide body")], neck: [L('Necklace of anguish'), L('Amulet of fury')] }, style: 'Ranged' }) },
+      { page_name: 'Zulrah/Strategies', json: JSON.stringify({ 'Recommended Equipment': { weapon: [L('Trident of the swamp'), L('Mystic smoke staff')], neck: [L('Occult necklace')] }, style: 'Magic' }) }] };
+  }
+  if (q.includes("'infobox_bonuses'") && u.host === 'runescape.wiki') {
+    return { bucket: __RS3.map((r) => ({ page_name: r[0], equipment_tier: r[1], equipment_slot: r[2], combat_class: r[3], equipment_type: r[4] || undefined, weapon_damage: String(r[5]) })) };
+  }
+  return { bucket: [] };
+};
+const __wt = { 'Twisted bow': "The twisted bow is a rare reward from the [[Chambers of Xeric]] that requires a [[Ranged]] level of 85 to wield.", 'Masori body': 'Part of the [[Masori armour]] set, the body requires level 80 [[Ranged]] and [[Defence]] to equip.', 'Armadyl chestplate': 'It requires 70 [[Ranged]] and 70 [[Defence]] to wear.', 'Toxic blowpipe': 'It requires level 75 [[Ranged]] to wield.' };
+
+const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json' } });
+const __realFetch = globalThis.fetch;
+globalThis.fetch = async (input, init) => {
+  { const u0 = new URL(typeof input === 'string' ? input : input.url); if (u0.hostname === '127.0.0.1' || u0.hostname === 'localhost') return __realFetch(input, init); }
+  const u = new URL(typeof input === 'string' ? input : input.url);
+  if (u.host === 'prices.runescape.wiki') {
+    const ep = u.pathname.split('/').pop();
+    if (ep === 'mapping') return json(items);
+    if (ep === 'latest') { for (const v of Object.values(latest)) { v.high += Math.round((Math.random() - .5) * v.high * 0.002); } return json({ data: latest }); }
+    if (ep === '1h') {
+      const ts = Number(u.searchParams.get('timestamp') || 0);
+      if (!ts) return json({ data: hour, timestamp: now });
+      const nowH = Math.floor(Date.now() / 3600000) * 3600;
+      const i = Math.round((nowH - ts) / 3600);
+      const base = { 4151: 1330000, 536: 2450, 561: 110, 20997: 1410000000, 2434: 10000 };
+      const bv = { 4151: 420, 536: 21000, 561: 170000, 20997: 5, 2434: 6400 };
+      const d = {};
+      for (const id of Object.keys(base)) {
+        let p = base[id] * (1 + Math.sin(i * 1.7 + +id) * 0.01);
+        let v = bv[id] * (1 + Math.cos(i * 1.3 + +id) * 0.15);
+        if (i === 1 && id === '536') { p *= 1.18; v *= 8; }
+        if (i === 1 && id === '4151') { p *= 0.88; v *= 4; }
+        if (i === 1 && id === '2434') { v *= 5; }
+        d[id] = { avgHighPrice: Math.round(p * 1.01), avgLowPrice: Math.round(p * 0.99), highPriceVolume: Math.round(v / 2), lowPriceVolume: Math.round(v / 2) };
+      }
+      return json({ data: d, timestamp: ts });
+    }
+    if (ep === 'timeseries') return json({ data: ts });
+  }
+  if (u.host === 'secure.runescape.com' && /itemdb_(oldschool|rs)\/api\/graph\/(\d+)\.json/.test(u.pathname)) {
+    const id = Number(u.pathname.match(/graph\/(\d+)/)[1]);
+    const base = { 4151: 1295000, 20997: 1395000000, 536: 2390 }[id] || 1000;
+    const daily = {}; for (let i = 5; i >= 0; i--) daily[String(Math.floor(Date.now() / 864e5 - i) * 864e5)] = base + i * 1000;
+    return json({ daily, average: daily });
+  }
+  if (u.host === 'secure.runescape.com' && u.pathname.includes('/api/v1/playerEvents/')) {
+    const d = (h) => new Date(Date.now() - h * 3600e3).toISOString();
+    return json({ name: 'Speler', events: [
+      { type: 'rs_plog_item_drop', date: d(1), text: 'I found a Noxious scythe.', details: 'I killed Araxxor, and it dropped a Noxious scythe.' },
+      { type: 'rs_plog_npc_defeat', date: d(1.2), text: 'I killed 5 Araxxor.', details: 'I killed 5 Araxxor.' },
+      { type: 'rs_plog_npc_defeat', date: d(5), text: 'I defeated Vorago.', details: 'I defeated Vorago.' },
+      { type: 'rs_plog_levelup_count', date: d(6), text: 'Levelled up Necromancy.', details: 'I levelled my Necromancy skill, I am now level 104.' },
+      { type: 'rs_plog_quest', date: d(30), text: 'Quest complete: Plague\'s End', details: 'I completed the quest Plague\'s End.' },
+    ] });
+  }
+  if (u.host === 'secure.runescape.com' && u.pathname.includes('/api/v1/playerData/')) {
+    return json({ name: 'Speler', qp: 412, qp_max: 455, quests: { 1: { title: "Cook's Assistant", difficulty: 0, members: false, qp: 1, eligible: true, status: 'COMPLETED' }, 2: { title: 'Dragon Slayer', difficulty: 1, members: false, qp: 2, eligible: true, status: 'NOT_STARTED' } }, skills: { attack: { fine_xp: 1045000000, level: 120 } } });
+  }
+  if (u.host === 'apps.runescape.com' && u.pathname.includes('xp-monthly')) return json({ monthlyXpGain: [{ skillId: Number(u.searchParams.get('skillid')), totalXp: 104300000, averageXpGain: 2500000, totalGain: 30000000, monthData: Array.from({ length: 12 }, (_, i) => ({ xpGain: 1000000 + i * 250000 + (i % 3) * 400000, timestamp: Date.UTC(2025, 11 + i, 1), rank: 1000 })) }] });
+  if (u.host === 'maps.runescape.wiki' && u.pathname.endsWith('basemaps.json') && process.env.MOCK_BM404 && u.pathname.includes('2026-11-18_a')) return new Response('nf', { status: 404 });
+  if (u.host === 'maps.runescape.wiki' && u.pathname.endsWith('basemaps.json') && process.env.MOCK_BM404 && !u.pathname.includes('2026-11-1')) return new Response('nf', { status: 404 });
+  if (u.host === 'maps.runescape.wiki' && u.pathname.endsWith('basemaps.json')) return json([{ mapId: -1, name: 'Full Map', bounds: [[896, 1152], [4288, 12672]], center: [2496, 3328] }, { mapId: 0, name: 'Gielinor Surface', bounds: [[896, 1984], [4096, 4288]], center: [2496, 3328] }, { mapId: 20, name: 'Taverley Underground', bounds: [[2560, 9536], [3072, 10112]], center: [2880, 9800] }, { mapId: 2, name: 'Ardougne Underground', bounds: [[2432, 9536], [2816, 9920]], center: [2575, 9694] }]);
+  if (u.host === 'raw.githubusercontent.com' && u.pathname.includes('osrs-dps-calc')) return new Response(__fs.readFileSync(new URL('dps-' + u.pathname.split('/').pop(), __FIX)), { status: 200 });
+  // Trainingsadvies: in tests altijd de versie uit de repo gebruiken
+  if (u.host === 'raw.githubusercontent.com' && u.pathname.includes('/data/training/')) return new Response('nf', { status: 404 });
+  if (u.host.endsWith('runescape.wiki') && u.pathname === '/api.php' && u.searchParams.get('action') === 'bucket') return json(__bucket(u));
+  if (u.host.endsWith('runescape.wiki') && u.pathname === '/api.php' && u.searchParams.get('prop') === 'wikitext') { const t = u.searchParams.get('page'); return json({ parse: { title: t, wikitext: { '*': __wt[t] || 'Een item.' } } }); }
+  if (u.host.endsWith('runescape.wiki') && u.pathname === '/api.php') return json(wiki(u));
+  if (u.pathname.includes('m=hiscore/index_lite.ws')) { // RS3CSV
+    const names = ['Overall', 'Attack', 'Defence', 'Strength', 'Constitution', 'Ranged', 'Prayer', 'Magic', 'Cooking', 'Woodcutting', 'Fletching', 'Fishing', 'Firemaking', 'Crafting', 'Smithing', 'Mining', 'Herblore', 'Agility', 'Thieving', 'Slayer', 'Farming', 'Runecrafting', 'Hunter', 'Construction', 'Summoning', 'Dungeoneering', 'Divination', 'Invention', 'Archaeology', 'Necromancy'];
+    const set = { Attack: [120, 104500000], Strength: [120, 200000000], Defence: [99, 52000000], Constitution: [99, 13100000], Invention: [120, 80700000], Dungeoneering: [120, 200000000], Fishing: [99, 13034500], Mining: [110, 38800000], Necromancy: [104, 21400000] };
+    const rows = names.map((n) => n === 'Overall' ? '1,2950,1500000000' : `100,${(set[n] || [85, 3300000])[0]},${(set[n] || [85, 3300000])[1]}`);
+    return new Response(rows.join('\n'), { status: 200 });
+  }
+  if (u.pathname.includes('index_lite.json') && process.env.MOCK_HS_FAIL) return json({ error: 'blocked' }, 403);
+  if (u.pathname.includes('index_lite.ws') && u.pathname.includes('oldschool') ) return new Response(Array.from({ length: 25 }, (_, i) => `-1,${i === 0 ? 500 : 20 + i},${i === 0 ? 99999 : 5000 + i}`).join('\n'), { status: 200 });
+  if (u.pathname.includes('index_lite.json')) {
+    const s = skills.map((n, i) => n === 'Overall' ? { id: 0, name: n, rank: 81234, level: Object.values(lv).reduce((a, b) => a + b, 0), xp: 41730000 } : { id: i, name: n, rank: 100000 + i, level: lv[n], xp: xpOf(lv[n]) });
+    return json({ skills: s, activities: [{ id: 1, name: 'Zulrah', rank: 5000, score: 142 }, { id: 2, name: 'Vorkath', rank: 9000, score: 61 }, { id: 4, name: 'Clue Scrolls (all)', rank: 1, score: 87 }, { id: 5, name: 'Clue Scrolls (hard)', rank: 1, score: 40 }, { id: 3, name: 'Barrows Chests', rank: 30000, score: 210 }] });
+  }
+  if (u.host === 'sync.runescape.wiki' && u.pathname.startsWith('/runescape/')) return json({ username: 'Sensei', timestamp: new Date().toISOString(), quests: { 'Cook\'s Assistant': 2, 'Demon Slayer': 2, 'Waterfall Quest': 2, 'Flashback': 2, 'Plague\'s End': 0 }, levels: { Attack: 40, Strength: 30, Defence: 57, Constitution: 53, Ranged: 57, Prayer: 55, Magic: 5, Summoning: 1 }, ach: ['2','3'], league_tasks: [], im: false });
+  if (u.host === 'sync.runescape.wiki') return json({ username: 'Sensei', timestamp: new Date().toISOString(), quests: { "Cook's Assistant": 2, 'Dragon Slayer I': 2, "Heroes' Quest": 2, "Legends' Quest": 0, 'Recipe for Disaster - Another Cook\'s Quest': 2 }, levels: lv });
+  return json({ error: 'not mocked' }, 404);
+};

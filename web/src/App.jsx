@@ -1,33 +1,10 @@
-import { Component, useEffect } from 'react';
+import { Component, Suspense, lazy, useEffect } from 'react';
 import { useApp } from './lib/store.jsx';
 import { useRoute } from './lib/router.js';
 import Sidebar from './components/Sidebar.jsx';
 import Topbar from './components/Topbar.jsx';
-import { Icon, ErrorBox } from './components/ui.jsx';
+import { Icon, ErrorBox, Skel } from './components/ui.jsx';
 import Dashboard from './pages/Dashboard.jsx';
-import GE from './pages/GE.jsx';
-import Quests from './pages/Quests.jsx';
-import QuestDetail from './pages/QuestDetail.jsx';
-import Skills from './pages/Skills.jsx';
-import SkillGuide from './pages/SkillGuide.jsx';
-import Wiki from './pages/Wiki.jsx';
-import WikiPage from './pages/WikiPage.jsx';
-import Money from './pages/Money.jsx';
-import PvM from './pages/PvM.jsx';
-import Gear from './pages/Gear.jsx';
-import Wealth from './pages/Wealth.jsx';
-import Progress from './pages/Progress.jsx';
-import Goals from './pages/Goals.jsx';
-import Tools from './pages/Tools.jsx';
-import Settings from './pages/Settings.jsx';
-import Play from './pages/Play.jsx';
-import Radar from './pages/Radar.jsx';
-import Market from './pages/Market.jsx';
-import Diag from './pages/Diag.jsx';
-import Sessions from './pages/Sessions.jsx';
-import Diaries from './pages/Diaries.jsx';
-import MapView from './pages/MapView.jsx';
-import Pathway from './pages/Pathway.jsx';
 import FirstRun from './components/FirstRun.jsx';
 import WhatsNew from './components/WhatsNew.jsx';
 import AiSync from './components/AiSync.jsx';
@@ -36,6 +13,69 @@ import { themeOf, INGAME_ACCENT } from './lib/theme.js';
 import LevelWatcher from './components/LevelWatcher.jsx';
 import { MusicEngine } from './components/Music.jsx';
 import Watcher from './components/Watcher.jsx';
+
+// Pagina's laden pas als je ze opent (Dashboard direct, de rest los). Na het opstarten laden we ze stil vooruit.
+const reloadOnce = (e) => {
+  if (!sessionStorage.getItem('tick:chunk-reload')) { sessionStorage.setItem('tick:chunk-reload', '1'); window.location.reload(); }
+  throw e;
+};
+const PAGES = {
+  GE: () => import('./pages/GE.jsx').catch(reloadOnce),
+  Quests: () => import('./pages/Quests.jsx').catch(reloadOnce),
+  QuestDetail: () => import('./pages/QuestDetail.jsx').catch(reloadOnce),
+  Skills: () => import('./pages/Skills.jsx').catch(reloadOnce),
+  SkillGuide: () => import('./pages/SkillGuide.jsx').catch(reloadOnce),
+  Wiki: () => import('./pages/Wiki.jsx').catch(reloadOnce),
+  WikiPage: () => import('./pages/WikiPage.jsx').catch(reloadOnce),
+  Money: () => import('./pages/Money.jsx').catch(reloadOnce),
+  PvM: () => import('./pages/PvM.jsx').catch(reloadOnce),
+  Gear: () => import('./pages/Gear.jsx').catch(reloadOnce),
+  Wealth: () => import('./pages/Wealth.jsx').catch(reloadOnce),
+  Progress: () => import('./pages/Progress.jsx').catch(reloadOnce),
+  Goals: () => import('./pages/Goals.jsx').catch(reloadOnce),
+  Tools: () => import('./pages/Tools.jsx').catch(reloadOnce),
+  Settings: () => import('./pages/Settings.jsx').catch(reloadOnce),
+  Play: () => import('./pages/Play.jsx').catch(reloadOnce),
+  Radar: () => import('./pages/Radar.jsx').catch(reloadOnce),
+  Market: () => import('./pages/Market.jsx').catch(reloadOnce),
+  Diag: () => import('./pages/Diag.jsx').catch(reloadOnce),
+  Sessions: () => import('./pages/Sessions.jsx').catch(reloadOnce),
+  Diaries: () => import('./pages/Diaries.jsx').catch(reloadOnce),
+  MapView: () => import('./pages/MapView.jsx').catch(reloadOnce),
+  Pathway: () => import('./pages/Pathway.jsx').catch(reloadOnce),
+};
+const GE = lazy(PAGES.GE);
+const Quests = lazy(PAGES.Quests);
+const QuestDetail = lazy(PAGES.QuestDetail);
+const Skills = lazy(PAGES.Skills);
+const SkillGuide = lazy(PAGES.SkillGuide);
+const Wiki = lazy(PAGES.Wiki);
+const WikiPage = lazy(PAGES.WikiPage);
+const Money = lazy(PAGES.Money);
+const PvM = lazy(PAGES.PvM);
+const Gear = lazy(PAGES.Gear);
+const Wealth = lazy(PAGES.Wealth);
+const Progress = lazy(PAGES.Progress);
+const Goals = lazy(PAGES.Goals);
+const Tools = lazy(PAGES.Tools);
+const Settings = lazy(PAGES.Settings);
+const Play = lazy(PAGES.Play);
+const Radar = lazy(PAGES.Radar);
+const Market = lazy(PAGES.Market);
+const Diag = lazy(PAGES.Diag);
+const Sessions = lazy(PAGES.Sessions);
+const Diaries = lazy(PAGES.Diaries);
+const MapView = lazy(PAGES.MapView);
+const Pathway = lazy(PAGES.Pathway);
+
+function prefetchPages() {
+  const run = () => Object.values(PAGES).forEach((load, i) => setTimeout(() => load().catch(() => {}), i * 120));
+  if ('requestIdleCallback' in window) window.requestIdleCallback(run, { timeout: 6000 }); else setTimeout(run, 3000);
+}
+
+function PageLoading() {
+  return <div className="page col" style={{ gap: 18 }} aria-busy="true"><Skel h={64} /><Skel h={220} /><Skel h={160} /></div>;
+}
 
 class Boundary extends Component {
   constructor(p) { super(p); this.state = { err: null }; }
@@ -90,6 +130,7 @@ export default function App() {
   }, [cfg, game, theme]);
 
   useEffect(() => { window.scrollTo({ top: 0 }); }, [route.path]);
+  useEffect(() => { if (ready) prefetchPages(); }, [ready]);
 
   if (!ready) {
     return (
@@ -115,7 +156,9 @@ export default function App() {
           <Topbar />
           <Boundary k={route.path + game}>
             <div key={route.path + '|' + game} className="page-enter">
-              <View route={route} />
+              <Suspense fallback={<PageLoading />}>
+                <View route={route} />
+              </Suspense>
             </div>
           </Boundary>
         </div>

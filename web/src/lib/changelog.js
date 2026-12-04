@@ -4,6 +4,16 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.12.0',
+    title: 'Sneller, zuiniger en je data veilig',
+    items: [
+      { icon: 'bolt', text: 'tick. start sneller: schermen worden pas geladen als je ze opent. In de achtergrond gebruikt de app ongeveer twee derde minder rekenkracht, en prijzen en status worden niet meer ververst als het venster verborgen is.' },
+      { icon: 'check', text: 'Je data staat nu in één database in plaats van losse bestanden. Dat is sneller en veiliger. Overzetten gebeurt vanzelf bij de eerste start; je hoeft niets te doen, en er blijft een kopie van je oude bestanden bewaard.' },
+      { icon: 'folder', text: 'Nieuw: back-up en herstel. tick. maakt elke dag een back-up en bewaart de laatste 7. Kies desgewenst een eigen map (bijvoorbeeld OneDrive), zet met één klik een oudere versie terug, of neem alles mee naar een nieuwe pc via Exporteren en Importeren.', to: '#/settings' },
+      { icon: 'info', text: 'Op de telefoon passen de GE-terminal, Tools, het stappenplan en quest-pagina\'s nu netjes op je scherm.' },
+    ],
+  },
+  {
     v: '0.11.1',
     title: 'tick.-advies ook offline',
     items: [

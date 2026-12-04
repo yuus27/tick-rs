@@ -1,4 +1,4 @@
-# Snelle controle bij elke push: bouwt de frontend en checkt of de server/Electron-code geldig is.
+# Controle bij elke push: bouwt de app, draait de tests en loopt elke pagina langs in een echte browser.
 name: Check
 
 on:
@@ -15,9 +15,24 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
       - run: npm ci
       - run: npm run build
       - run: node --check server/index.js && node --check electron/main.mjs
       - run: node scripts/build-training.mjs --check
+      - name: Unit-tests (opslag, back-ups)
+        run: npm test
+      - name: Browser installeren
+        run: npx playwright install --with-deps chromium
+      - name: Testserver starten
+        run: |
+          mkdir -p /tmp/tick-data /tmp/tick-fu
+          PORT=5177 TICK_DATA_DIR=/tmp/tick-data TICK_FU_DIR=/tmp/tick-fu nohup node --import ./tests/mock.mjs server/index.js > /tmp/tick-server.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:5177/api/health && exit 0; sleep 1; done
+          cat /tmp/tick-server.log; exit 1
+      - name: Alle pagina's (OSRS + RS3, desktop + mobiel)
+        run: npm run test:e2e
+      - name: Serverlog bij fouten
+        if: failure()
+        run: cat /tmp/tick-server.log || true

@@ -28,6 +28,7 @@ const P = {
   check: 'M5 12l5 5 9-10',
   lock: 'M6 11h12v10H6z M8 11V7a4 4 0 0 1 8 0v4',
   bolt: 'M13 2L4 14h7l-1 8 9-12h-7z',
+  folder: 'M3 6h6l2 2h10v11H3z',
   flag: 'M5 21V4 M5 4h11l-2 4 2 4H5',
   copy: 'M9 9h11v11H9z M5 15H4V4h11v1',
   clock: 'M12 7v5l3 2 M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18',

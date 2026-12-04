@@ -237,7 +237,7 @@ function GeSyncCard({ w, rsn, save }) {
     load();
     // Net aangezet: meteen een ronde laten draaien, zodat de status klopt
     if (on) fetch('/api/gesync/run', { method: 'POST', headers: { 'X-Tick': '1' } }).then(load).catch(() => {});
-    const t = setInterval(load, 15000);
+    const t = setInterval(() => { if (!document.hidden) load(); }, 15000);
     return () => { off = true; clearInterval(t); };
   }, [on]);
   const mine = st?.accounts?.[`osrs:${String(rsn).toLowerCase()}`];

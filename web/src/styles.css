@@ -41,11 +41,11 @@ img { max-width: 100%; }
 
 /* ---------- ambient achtergrond ---------- */
 .ambient { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-.ambient .orb { position: absolute; width: 720px; height: 720px; border-radius: 50%; filter: blur(120px); opacity: .07; background: var(--acc); transition: background 1.2s var(--ease); }
+.ambient .orb { position: absolute; width: 720px; height: 720px; border-radius: 50%; filter: blur(120px); opacity: .07; background: var(--acc); transition: background 1.2s var(--ease); will-change: transform; }
 .ambient .orb.a { top: -320px; right: -180px; animation: drift 26s ease-in-out infinite; }
 .ambient .orb.b { bottom: -380px; left: 10%; opacity: .04; background: var(--blue); animation: drift 32s ease-in-out infinite reverse; }
 .ambient .grain { position: absolute; inset: 0; opacity: .035; background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 3px 3px; mix-blend-mode: overlay; }
-@keyframes drift { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-60px, 40px) scale(1.08); } }
+@keyframes drift { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(-60px, 40px, 0); } }
 
 /* ---------- layout ---------- */
 .shell { position: relative; z-index: 1; display: flex; min-height: 100%; }
@@ -66,8 +66,11 @@ img { max-width: 100%; }
 /* ---------- sidebar ---------- */
 .brand { display: flex; align-items: center; gap: 12px; padding: 2px 8px; color: var(--tx); }
 .brand-mark { width: 36px; height: 36px; border-radius: 11px; background: var(--acc); display: grid; place-items: center; transition: background .6s var(--ease); box-shadow: 0 10px 30px -10px var(--acc); }
-.brand-mark i { width: 10px; height: 10px; border-radius: 50%; background: var(--acc-ink); animation: tick .6s infinite; }
-@keyframes tick { 0% { box-shadow: 0 0 0 0 rgba(0,0,0,.35); transform: scale(1); } 20% { transform: scale(1.25); } 100% { box-shadow: 0 0 0 7px rgba(0,0,0,0); transform: scale(1); } }
+.brand-mark i { position: relative; width: 10px; height: 10px; border-radius: 50%; background: var(--acc-ink); animation: tick .6s infinite; will-change: transform; }
+/* De ring om de tick-stip: alleen transform en opacity, zodat de grafische kaart het doet en er niets opnieuw getekend hoeft */
+.brand-mark i::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: rgba(0,0,0,.35); animation: tickring .6s infinite; will-change: transform, opacity; }
+@keyframes tick { 0%, 100% { transform: scale(1); } 20% { transform: scale(1.25); } }
+@keyframes tickring { from { transform: scale(1); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
 .brand-name { font-family: var(--f-head); font-size: 25px; font-weight: 700; letter-spacing: -.035em; }
 .brand-name b { color: var(--acc); transition: color .6s; }
 
@@ -121,9 +124,9 @@ img { max-width: 100%; }
 @keyframes draw { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
 
 .grid { display: grid; gap: 16px; }
-.g2 { grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); }
-.g3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-.g4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+.g4 { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
 .row { display: flex; align-items: center; gap: 12px; }
 .row.wrap { flex-wrap: wrap; }
 .between { justify-content: space-between; }
@@ -146,8 +149,9 @@ h3.h { margin: 0; font-family: var(--f-head); font-size: 16px; font-weight: 600;
 .trunc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--up); flex: none; }
-.dot.live { animation: live 1.8s infinite; }
-@keyframes live { 0% { box-shadow: 0 0 0 0 rgba(74,222,154,.6); } 80%, 100% { box-shadow: 0 0 0 8px rgba(74,222,154,0); } }
+.dot.live { position: relative; }
+.dot.live::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: rgba(74,222,154,.6); animation: live 1.8s infinite; will-change: transform, opacity; }
+@keyframes live { 0% { transform: scale(1); opacity: 1; } 80%, 100% { transform: scale(3.3); opacity: 0; } }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line2); background: var(--s2); color: var(--tx); font-weight: 600; font-size: 14px; cursor: pointer; transition: transform .18s var(--ease), background .2s, border-color .2s, box-shadow .3s; white-space: nowrap; }
 .btn:hover { transform: translateY(-1px); border-color: #3A4250; filter: none; }
@@ -169,7 +173,7 @@ h3.h { margin: 0; font-family: var(--f-head); font-size: 16px; font-weight: 600;
 .seg button { height: 32px; padding: 0 12px; border: 0; border-radius: 9px; background: none; color: var(--mut); font-size: 13px; font-weight: 600; cursor: pointer; transition: background .2s, color .2s; }
 .seg button.on { background: var(--s3); color: var(--tx); box-shadow: inset 0 0 0 1px var(--line2); }
 
-.tag { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--s3); color: var(--tx2); white-space: nowrap; }
+.tag { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--s3); color: var(--tx2); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .tag.ok { background: rgba(74,222,154,.1); color: var(--up); }
 .tag.no { background: rgba(255,138,101,.11); color: var(--down); }
 .tag.acc { background: var(--acc-soft); color: var(--acc); }
@@ -570,3 +574,21 @@ details.path-notes[open] summary { margin-bottom: 6px; }
 .tr-tip svg { color: var(--acc); flex: none; }
 .tr-report textarea { resize: vertical; min-height: 70px; font: inherit; }
 .tag.warn { background: rgba(245,194,107,.1); color: #F5C26B; }
+
+/* 0.12.0: back-ups */
+.bk-stat { gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--s2); border: 1px solid var(--line); min-width: 0; }
+.bk-stat b { font-size: 15px; }
+
+/* 0.12.0: minder beweging als je systeem daarom vraagt; de tick-teller isoleren */
+.tickrow > span:last-child { contain: layout paint; display: inline-block; min-width: 9ch; text-align: right; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) {
+  .ambient .orb, .brand-mark i, .brand-mark i::after, .dot.live::after, .empty .ico { animation: none !important; }
+}
+
+/* Mobiel: niets breder dan het scherm */
+.btn { max-width: 100%; }
+.btn .btn-txt { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+@media (max-width: 760px) {
+  .ge-logform { grid-template-columns: 1fr 1fr !important; }
+  .ge-logform > :first-child { grid-column: 1 / -1; }
+}

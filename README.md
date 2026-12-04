@@ -164,6 +164,9 @@ Zet *Instellingen → Op je telefoon* aan en scan de QR-code met je telefoon (di
 
 Jagex geeft je bank nergens vrij, dus je cash vul je zelf in. Dat is één veld, en tick. doet de rest.
 
+### 💾 Back-up en herstel <sub>vanaf 0.12.0</sub>
+Al je data staat in één database op je pc. tick. maakt elke dag automatisch een back-up en bewaart de laatste 7; kies desgewenst ook een eigen map, bijvoorbeeld in OneDrive. Een oudere versie zet je met één klik terug (tick. maakt eerst nog een kopie van nu), en via **Exporteren** en **Importeren** verhuis je alles naar een nieuwe pc. Te vinden in **Instellingen → Back-up en herstel**.
+
 ### 👥 Meerdere accounts <sub>vanaf 0.7.0</sub>
 Bewaar per game je main, ironman of alt en wissel met één klik via je naam linksonder. Doelen, sessies, handmatige quests en je stappenplan horen bij een account; je watchlist, flips en portfolio deel je tussen al je accounts. Per account stel je members/F2P en ironman in.
 
@@ -211,7 +214,7 @@ De data komt inderdaad van de wiki en de game. Wat tick. toevoegt, is de **combi
 tick. leest alleen openbare data en verandert niets aan je game of client. Het is geen plugin en geen bot.
 
 **Wat gebeurt er met mijn data?**
-Alles blijft op je eigen pc (`%APPDATA%\tick\data`). Er is geen account, geen server van ons en geen tracking. tick. draait een kleine lokale server op `127.0.0.1` die alleen praat met een vaste lijst bronnen: de wiki's, de wiki-prijzen-API, de officiële hiscores, WikiSync en de open DPS-data van de wiki (osrs-dps-calc op GitHub). Alleen als je *Op je telefoon* aanzet, is tick. ook bereikbaar in je eigen netwerk, en dan alleen met de koppelcode. De kaarttegels komen rechtstreeks van de wikikaart (maps.runescape.wiki).
+Alles blijft op je eigen pc, in één database (`%APPDATA%\tick\data\tick.db`), met dagelijkse back-ups in de map `backups` ernaast. Er is geen account, geen server van ons en geen tracking. tick. draait een kleine lokale server op `127.0.0.1` die alleen praat met een vaste lijst bronnen: de wiki's, de wiki-prijzen-API, de officiële hiscores, WikiSync en de open DPS-data van de wiki (osrs-dps-calc op GitHub). Alleen als je *Op je telefoon* aanzet, is tick. ook bereikbaar in je eigen netwerk, en dan alleen met de koppelcode. De kaarttegels komen rechtstreeks van de wikikaart (maps.runescape.wiki).
 
 **Werkt het op Mac of Linux?**
 De kant-en-klare app is er (nog) alleen voor Windows. Vanaf de broncode draait tick. overal waar Node.js draait (zie hieronder).
@@ -225,7 +228,7 @@ Ga naar **Instellingen → Diagnose**, klik op *Kopieer rapport* en open een [is
 <summary><b>Voor ontwikkelaars</b></summary>
 
 ### Zelf draaien vanuit de broncode
-1. Installeer **Node.js LTS** (https://nodejs.org).
+1. Installeer **Node.js 22 of nieuwer** (https://nodejs.org).
 2. `start-tick.bat` (browserversie op `http://localhost:5177`) of `desktop-testen.bat` (desktopvenster). Hot reload: `npm run dev`.
 3. Zelf een .exe bouwen: `desktop-bouwen.bat` (komt in `release/`).
 
@@ -235,6 +238,8 @@ Verhoog `version` in `package.json` (en `package-lock.json`), zet wat er nieuw i
 ### Structuur
 ```
 server/index.js     lokale server: allowlist-proxy, cache, opslag
+server/db.js        opslag in SQLite (node:sqlite), automatisch overzetten vanaf JSON
+server/backup.js    automatische back-ups, terugzetten, exporteren en importeren
 server/lan.js       telefoon-ingang: LAN-poort met koppelcode en QR
 server/gear.js      DPS-data, aanbevolen uitrusting en itemvereisten van de wiki
 electron/           desktop-app: venster, tray, auto-update
@@ -247,7 +252,11 @@ web/src/lib         games.js (OSRS/RS3-verschillen), wiki.js (parsen), intel.js 
   electron/mcp-bridge.cjs  brug tussen een AI-app (stdio) en tick.
 web/src/pages       alle schermen
 docs/               screenshot-script
+tests/              unit-tests, paginatest (Playwright) en de testserver met vaste data
 ```
+
+### Tests
+`npm test` draait de unit-tests (opslag, overzetten naar SQLite, back-ups). `npm run test:e2e` loopt elke pagina langs voor OSRS en RS3, op desktop en mobiel, tegen een testserver met vaste data (`node --import ./tests/mock.mjs server/index.js`, zie `tests/`). Beide draaien bij elke push in de workflow **Check**.
 
 ### Diagnose
 `#/diag` test alle wiki-uitlezing, prijzen en je account en maakt een rapport om te kopiëren.

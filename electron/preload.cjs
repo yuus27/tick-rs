@@ -5,6 +5,8 @@ contextBridge.exposeInMainWorld('tick', {
   desktop: true,
   toggleOnTop: () => ipcRenderer.invoke('tick:ontop'),
   isOnTop: () => ipcRenderer.invoke('tick:ontop:get'),
+  pickFolder: () => ipcRenderer.invoke('tick:pickFolder'),
+  openBackups: (dir) => ipcRenderer.invoke('tick:openBackups', dir),
   update: {
     get: () => ipcRenderer.invoke('tick:update:get'),
     check: () => ipcRenderer.invoke('tick:update:check'),

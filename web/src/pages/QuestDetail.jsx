@@ -176,8 +176,8 @@ export default function QuestDetail({ title }) {
 
           {(prev || next) && (
             <div className="row wrap between rise">
-              {prev ? <a className="btn ghost" href={href('quests', prev)}><Icon name="back" size={15} /> {prev}</a> : <span />}
-              {next && <a className="btn" href={href('quests', next)}>Volgende in route: {next} <Icon name="arrow" size={15} /></a>}
+              {prev ? <a className="btn ghost" href={href('quests', prev)}><Icon name="back" size={15} /> <span className="btn-txt">{prev}</span></a> : <span />}
+              {next && <a className="btn" href={href('quests', next)}><span className="btn-txt">Volgende in route: {next}</span> <Icon name="arrow" size={15} /></a>}
             </div>
           )}
 

@@ -86,7 +86,7 @@ export default function Sessions() {
   const { game, cfg, player, questMap, journal, sessions, settings, update, toast } = useApp();
   const { active, start, stop, refresh, rsn } = useSession();
   const [now, setNow] = useState(Date.now());
-  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 15000); return () => clearInterval(t); }, []);
+  useEffect(() => { const t = setInterval(() => { if (!document.hidden) setNow(Date.now()); }, 15000); return () => clearInterval(t); }, []);
   const live = useMemo(() => (active && player.data ? diff(game, active.snap, snapshot(game, player.data, questMap, journal), questMap, journal, settings) : null), [active, player.data, questMap, journal, settings, game]);
   const hist = (sessions?.history || []).filter((h) => h.game === game);
   const totals = useMemo(() => {

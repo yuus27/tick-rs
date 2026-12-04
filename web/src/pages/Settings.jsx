@@ -8,6 +8,7 @@ import { virtualOn } from '../lib/vlevels.js';
 import { themeOf } from '../lib/theme.js';
 import { VERSION } from '../lib/changelog.js';
 import { openWhatsNew } from '../components/WhatsNew.jsx';
+import BackupCard from '../components/BackupCard.jsx';
 
 const sameName = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
 
@@ -386,6 +387,7 @@ export default function Settings() {
         </div>
       </section>
       {window.tick?.desktop && <UpdateCard />}
+      <BackupCard />
       <LanCard />
       <McpCard />
       <section className="card col" style={{ gap: 10 }}>

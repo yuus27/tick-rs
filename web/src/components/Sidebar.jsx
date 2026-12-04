@@ -40,11 +40,6 @@ export default function Sidebar({ section }) {
     return () => { document.removeEventListener('mousedown', off); window.removeEventListener('keydown', esc); };
   }, [pick]);
   useEffect(() => setPick(false), [game]);
-  const [tick, setTick] = useState(() => Math.floor(Date.now() / 600));
-  useEffect(() => {
-    const t = setInterval(() => setTick(Math.floor(Date.now() / 600)), 600);
-    return () => clearInterval(t);
-  }, []);
   // Op de telefoon klapt het menu in; na het kiezen van een pagina gaat het weer dicht
   const [menu, setMenu] = useState(false);
   useEffect(() => { setMenu(false); }, [section]);
@@ -128,8 +123,26 @@ export default function Sidebar({ section }) {
           </button>
           <a className={`btn sm icon ghost ${section === 'settings' ? 'on' : ''}`} href="#/settings" aria-label="Instellingen"><Icon name="gear" size={17} /></a>
         </div>
-        <div className="tickrow"><span>Game tick</span><span>#{nl(tick % 1_000_000)}</span></div>
+        <div className="tickrow"><span>Game tick</span><TickCount /></div>
       </div>
     </aside>
   );
+}
+
+// De game-tick-teller: past alleen zijn eigen tekst aan (zonder React), dus de sidebar hoeft niet elke 0,6 s
+// opnieuw te tekenen. Staat het venster op de achtergrond, dan stopt hij helemaal.
+function TickCount() {
+  const ref = useRef(null);
+  useEffect(() => {
+    let t = null;
+    const fmt = new Intl.NumberFormat('nl-NL');
+    const paint = () => { if (ref.current) ref.current.textContent = `#${fmt.format(Math.floor(Date.now() / 600) % 1_000_000)}`; };
+    const start = () => { if (t || document.hidden) return; paint(); t = setInterval(paint, 600); };
+    const stop = () => { clearInterval(t); t = null; };
+    const vis = () => (document.hidden ? stop() : start());
+    start();
+    document.addEventListener('visibilitychange', vis);
+    return () => { stop(); document.removeEventListener('visibilitychange', vis); };
+  }, []);
+  return <span ref={ref} />;
 }

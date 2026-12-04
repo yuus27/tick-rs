@@ -15,6 +15,8 @@ import { setupLan } from './lan.js';
 import { setupGear } from './gear.js';
 import { setupGeSync } from './gesync.js';
 import { setupTraining } from './training.js';
+import { openStore } from './db.js';
+import { setupBackup } from './backup.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -80,7 +82,7 @@ async function fetchCached(url, ttlMs, kind = 'json') {
 
 const app = express();
 app.disable('x-powered-by');
-app.use(express.json({ limit: '2mb' }));
+app.use(express.json({ limit: '25mb' }));
 
 // Alleen verzoeken van deze machine accepteren (extra laag naast de 127.0.0.1-binding)
 app.use('/api', (req, res, next) => {
@@ -490,21 +492,23 @@ app.get('/api/:game/player/:name', wrap(async (req, res) => {
 // ---------- lokale opslag ----------
 const STORE_KEYS = new Set(['settings', 'watchlist', 'journal', 'goals', 'history', 'quests', 'sessions', 'portfolio', 'paper', 'pathway', 'xphist', 'gear', 'advlog', 'ailog', 'wealth']);
 let writeChain = Promise.resolve();
+// Opslag: SQLite (tick.db) als het kan, anders JSON-bestanden. Wordt bij het starten geopend en zet oude data over.
+let STORE = null;
+const storeReady = openStore({ dir: DATA_DIR, keys: [...STORE_KEYS] }).then((st) => (STORE = st));
+const store = async () => STORE || storeReady;
 
-// Opslag lezen en aanpassen vanaf de server (de AI-koppeling). Alles gaat via dezelfde rij als de app,
+// Opslag lezen en aanpassen vanaf de server (de AI-koppeling, GE-sync). Alles gaat via dezelfde rij als de app,
 // zodat twee schrijvers elkaar niet halverwege in de wielen rijden.
 async function storeRead(key) {
-  try { return JSON.parse(await fs.readFile(path.join(DATA_DIR, key + '.json'), 'utf8')); } catch { return null; }
+  return (await store()).read(key);
 }
 function storeMutate(key, fn) {
   if (!STORE_KEYS.has(key)) return Promise.reject(new Error('Onbekende sleutel'));
   const job = writeChain.then(async () => {
-    const next = await fn(await storeRead(key));
+    const st = await store();
+    const next = await fn(await st.read(key));
     if (next === undefined) return undefined;
-    await fs.mkdir(DATA_DIR, { recursive: true });
-    const file = path.join(DATA_DIR, key + '.json');
-    await fs.writeFile(file + '.tmp', JSON.stringify(next, null, 2), 'utf8');
-    await fs.rename(file + '.tmp', file);
+    await st.write(key, next);
     return next;
   });
   writeChain = job.catch(() => {});
@@ -530,28 +534,21 @@ app.get('/api/events', (req, res) => {
 app.get('/api/store/:key', wrap(async (req, res) => {
   const key = req.params.key;
   if (!STORE_KEYS.has(key)) throw new UpstreamError(400, 'Onbekende sleutel');
-  try {
-    const txt = await fs.readFile(path.join(DATA_DIR, key + '.json'), 'utf8');
-    res.json(JSON.parse(txt));
-  } catch {
-    res.json(null);
-  }
+  await writeChain; // eerst lopende schrijfacties afmaken
+  res.json(await (await store()).read(key));
 }));
 
 app.put('/api/store/:key', wrap(async (req, res) => {
   const key = req.params.key;
   if (!STORE_KEYS.has(key)) throw new UpstreamError(400, 'Onbekende sleutel');
-  const body = JSON.stringify(req.body ?? null, null, 2);
-  writeChain = writeChain.then(async () => {
-    await fs.mkdir(DATA_DIR, { recursive: true });
-    const file = path.join(DATA_DIR, key + '.json');
-    const tmp = file + '.tmp';
-    await fs.writeFile(tmp, body, 'utf8');
-    await fs.rename(tmp, file);
-  });
-  await writeChain;
+  const value = req.body ?? null;
+  const job = writeChain.then(async () => (await store()).write(key, value));
+  writeChain = job.catch(() => {});
+  await job;
   res.json({ ok: true });
 }));
+
+setupBackup({ app, wrap, UpstreamError, dataDir: DATA_DIR, store, getStore: () => STORE, setStore: (s) => { STORE = s; }, keys: [...STORE_KEYS], queue: (fn) => { const j = writeChain.then(fn); writeChain = j.catch(() => {}); return j; } });
 
 // ---------- Flipping Utilities (RuneLite) ----------
 // Leest alleen de vaste map ~/.runelite/flipping; geen andere paden.
@@ -602,6 +599,7 @@ async function mountFrontend() {
 
 // Start de server; probeert de volgende poort als deze bezet is.
 export async function startServer({ port = PORT, tries = 10 } = {}) {
+  await storeReady;
   await mountFrontend();
   for (let p = port; p < port + tries; p++) {
     const server = await new Promise((resolve, reject) => {

@@ -1,0 +1,88 @@
+// Rooktest voor tick.: loopt alle pagina's langs voor OSRS en RS3, op desktop en mobiel, tegen de testserver
+// (node --import ./tests/mock.mjs server/index.js). Faalt bij JavaScript-fouten, foutschermen, horizontaal
+// scrollen op mobiel en kapotte kern-API's.
+//   TICK_URL=http://localhost:5177 node tests/e2e.mjs
+import { chromium } from 'playwright';
+
+const BASE = process.env.TICK_URL || 'http://localhost:5177';
+const ROUTES = ['', 'progress', 'play', 'path', 'radar', 'ge', 'market', 'wealth', 'quests', "quests/Cook's Assistant", 'skills', 'skills/Mining', 'skills/Attack', 'wiki', 'wiki/Abyssal whip', 'map', 'money', 'pvm', 'gear', 'diaries', 'goals', 'sessions', 'tools', 'settings', 'diag'];
+const SKIP = { rs3: ['diaries', 'gear'], osrs: [] };
+const failures = [];
+const fail = (where, msg) => { failures.push(`${where}: ${msg}`); console.log(`  ✗ ${where}: ${msg}`); };
+
+async function api(path, opts = {}) {
+  const r = await fetch(BASE + path, { ...opts, headers: { 'X-Tick': '1', 'Content-Type': 'application/json', ...(opts.headers || {}) } });
+  return { status: r.status, body: await r.json().catch(() => null) };
+}
+const put = (key, value) => api(`/api/store/${key}`, { method: 'PUT', body: JSON.stringify(value) });
+
+async function seed(game) {
+  await put('settings', { game, osrsName: 'Speler', rs3Name: 'Speler', accounts: { osrs: [{ name: 'Speler' }], rs3: [{ name: 'Speler' }] }, seenVersion: '99.0.0', onboarded: true, notify: false });
+}
+
+async function apiChecks() {
+  console.log('API');
+  const h = await api('/api/health');
+  if (h.status !== 200 || !h.body?.ok) fail('/api/health', `status ${h.status}`);
+  const t = await api('/api/rs3/training');
+  if (t.status !== 200 || Object.keys(t.body?.skills || {}).length < 29) fail('/api/rs3/training', `status ${t.status}, ${Object.keys(t.body?.skills || {}).length} skills`);
+  const w = await put('goals', [{ id: 'e2e', type: 'skill', game: 'rs3', skill: 'Attack', level: 70 }]);
+  const r = await api('/api/store/goals');
+  if (w.status !== 200 || r.body?.[0]?.id !== 'e2e') fail('/api/store', 'schrijven en teruglezen klopt niet');
+  await put('goals', []);
+  const b = await api('/api/backup');
+  if (b.status !== 200) fail('/api/backup', `status ${b.status}`);
+  else console.log(`  opslag: ${b.body.storage.kind}`);
+}
+
+async function pages(browser, game, mobile) {
+  const where = `${game}${mobile ? ' mobiel' : ''}`;
+  console.log(`Pagina's: ${where}`);
+  await seed(game);
+  const ctx = await browser.newContext(mobile ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1440, height: 1000 } });
+  const pg = await ctx.newPage();
+  // Geen echte afbeeldingen of externe verzoeken in de test
+  await pg.route('**/*', (route) => {
+    const u = route.request().url();
+    if (u.includes('/images/') || !u.startsWith(BASE)) return route.fulfill({ status: 404, body: '' });
+    return route.continue();
+  });
+  let current = '';
+  pg.on('pageerror', (e) => fail(`${where} #/${current}`, `JS-fout: ${String(e.message || e).slice(0, 200)}`));
+  pg.on('console', (m) => {
+    if (m.type() !== 'error') return;
+    const t = m.text();
+    if (/Failed to load resource|404|net::ERR/i.test(t)) return;
+    fail(`${where} #/${current}`, `console: ${t.slice(0, 200)}`);
+  });
+  for (const r of ROUTES) {
+    if (SKIP[game].includes(r)) continue;
+    current = r;
+    await pg.goto(`${BASE}/#/${r}`);
+    try { await pg.waitForSelector('.page', { timeout: 15000 }); } catch { fail(`${where} #/${r}`, 'pagina laadt niet'); continue; }
+    await pg.waitForTimeout(1200);
+    const crashed = await pg.locator('.page > .card:only-child', { hasText: 'Dat lukte niet' }).count().catch(() => 0);
+    if (crashed) fail(`${where} #/${r}`, 'foutscherm zichtbaar');
+    if (mobile) {
+      const sw = await pg.evaluate(() => document.documentElement.scrollWidth);
+      if (sw > 392) fail(`${where} #/${r}`, `horizontaal scrollen (${sw}px breed)`);
+    }
+  }
+  await ctx.close();
+}
+
+const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH, args: ['--no-sandbox'] } : {});
+try {
+  await apiChecks();
+  for (const game of ['osrs', 'rs3']) {
+    await pages(browser, game, false);
+    await pages(browser, game, true);
+  }
+} finally {
+  await browser.close();
+}
+if (failures.length) {
+  console.log(`\n${failures.length} probleem/problemen gevonden`);
+  process.exit(1);
+}
+console.log('\n✓ Alles in orde');

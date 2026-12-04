@@ -43,8 +43,11 @@ export function useMarket(game, { poll = 60_000 } = {}) {
       }
     };
     load(true);
-    const t = setInterval(() => load(false), poll);
-    return () => { alive = false; clearInterval(t); };
+    // Venster op de achtergrond (of tick. in de tray): niet verversen; bij terugkomen meteen bijwerken
+    const t = setInterval(() => { if (!document.hidden) load(false); }, poll);
+    const vis = () => { if (!document.hidden) load(false); };
+    document.addEventListener('visibilitychange', vis);
+    return () => { alive = false; clearInterval(t); document.removeEventListener('visibilitychange', vis); };
   }, [game, poll]);
 
   return { ...state, flash };

@@ -126,7 +126,7 @@ export default function Topbar() {
 function SessionPill() {
   const { active, start, rsn } = useSession();
   const [, force] = useState(0);
-  useEffect(() => { if (!active) return; const t = setInterval(() => force((x) => x + 1), 30000); return () => clearInterval(t); }, [active]);
+  useEffect(() => { if (!active) return; const t = setInterval(() => { if (!document.hidden) force((x) => x + 1); }, 30000); return () => clearInterval(t); }, [active]);
   if (!rsn) return null;
   if (!active) return <button className="btn sm ghost" onClick={start} aria-label="Start sessie" title="Start een sessie: tick. meet je XP, levels, quests en GE-winst"><Icon name="clock" size={14} /> <span className="hide-sm">Start sessie</span></button>;
   const m = Math.round((Date.now() - active.startedAt) / 60000);

@@ -1,0 +1,225 @@
+{
+ "skill": "Agility",
+ "checked": "2026-12-04",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "gnome",
+   "from": 1,
+   "to": 25,
+   "kind": "best",
+   "title": "Gnome Stronghold Course",
+   "where": "Gnome Stronghold",
+   "why": "Je kunt hier niet falen: rustig de eerste levels.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    13000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Agility training"
+    }
+   ]
+  },
+  {
+   "id": "skull",
+   "from": 25,
+   "to": 35,
+   "kind": "best",
+   "title": "Werewolf Skullball, dan Penguin Course",
+   "where": "Canifis, Penguin-gebied",
+   "why": "Sneller dan de standaardcourses in deze fase.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    20000,
+    40000
+   ],
+   "req": {
+    "quests": [
+     "Creature of Fenkenstrain",
+     "Cold War"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Agility training"
+    }
+   ]
+  },
+  {
+   "id": "barb",
+   "from": 35,
+   "to": 52,
+   "kind": "best",
+   "title": "Barbarian Outpost, dan Ape Atoll",
+   "where": "Barbarian Outpost, Ape Atoll",
+   "why": "Barbarian vraagt de Bar Crawl-miniquest, Ape Atoll een ninja monkey greegree.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    42000,
+    49000
+   ],
+   "req": {
+    "quests": [
+     "Alfred Grimhand's Barcrawl"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Agility training"
+    }
+   ]
+  },
+  {
+   "id": "wildy",
+   "from": 52,
+   "to": 65,
+   "kind": "best",
+   "title": "Wilderness Course, dan Bandos' Throne Room",
+   "where": "Wilderness, God Wars Dungeon",
+   "why": "Neem eten mee voor de Wilderness. Bandos' Throne Room vraagt 60 Ranged, Strength en Agility.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    51000,
+    60000
+   ],
+   "src": [
+    {
+     "wiki": "Pay-to-play Agility training"
+    }
+   ]
+  },
+  {
+   "id": "oasis",
+   "from": 65,
+   "to": 77,
+   "kind": "best",
+   "title": "Het's Oasis, dan Advanced Anachronia",
+   "where": "Menaphos, Anachronia",
+   "why": "Rond 70–80K XP per uur.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    70000,
+    78000
+   ],
+   "src": [
+    {
+     "wiki": "Pay-to-play Agility training"
+    }
+   ]
+  },
+  {
+   "id": "hefin",
+   "from": 77,
+   "to": 80,
+   "kind": "best",
+   "title": "Hefin Course",
+   "where": "Prifddinas",
+   "why": "Je kunt niet falen: ruim 100K XP per uur.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    102000
+   ],
+   "req": {
+    "quests": [
+     "Plague's End"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Agility training"
+    }
+   ]
+  },
+  {
+   "id": "moths_a",
+   "from": 80,
+   "to": 85,
+   "kind": "best",
+   "title": "Spirit moths (Havenhythe)",
+   "where": "Havenhythe",
+   "why": "Nieuw in 2026: rond 150K XP per uur.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    150000
+   ],
+   "req": {
+    "skills": {
+     "Hunter": 85
+    }
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Agility training"
+    }
+   ]
+  },
+  {
+   "id": "anach",
+   "from": 85,
+   "to": 120,
+   "kind": "best",
+   "title": "Anachronia-rondje (hele eiland)",
+   "where": "Anachronia",
+   "why": "Rond 210K XP per uur. Een summer pie of god banner overbrugt 80 naar 85.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    210000
+   ],
+   "src": [
+    {
+     "wiki": "Pay-to-play Agility training"
+    }
+   ]
+  },
+  {
+   "id": "throne",
+   "from": 65,
+   "to": 99,
+   "kind": "afk",
+   "title": "Empty Throne Room",
+   "where": "Empty Throne Room",
+   "why": "De AFK-optie: lage XP, maar het loopt vanzelf door.",
+   "effort": "afk",
+   "iron": true,
+   "src": [
+    {
+     "wiki": "Pay-to-play Agility training"
+    }
+   ]
+  },
+  {
+   "id": "colossi_a",
+   "from": 77,
+   "to": 120,
+   "kind": "alt",
+   "title": "Colossi memories (Divination)",
+   "where": "Havenhythe",
+   "why": "Geeft naast Divination ook Agility-XP.",
+   "effort": "actief",
+   "iron": true,
+   "req": {
+    "skills": {
+     "Divination": 77
+    }
+   },
+   "src": [
+    {
+     "wiki": "Update:Havenhythe Part II: Journey into the East!"
+    }
+   ]
+  }
+ ]
+}

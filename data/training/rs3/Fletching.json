@@ -1,0 +1,147 @@
+{
+ "skill": "Fletching",
+ "checked": "2026-12-04",
+ "status": "te controleren",
+ "methods": [
+  {
+   "id": "shafts",
+   "from": 1,
+   "to": 50,
+   "kind": "best",
+   "title": "Headless arrows en bogen stringen",
+   "where": "Overal",
+   "why": "Stringen is sneller en winstgevender dan bogen uit logs snijden.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Fletching training"
+    }
+   ]
+  },
+  {
+   "id": "string",
+   "from": 50,
+   "to": 65,
+   "kind": "best",
+   "title": "Bogen stringen (maple/yew)",
+   "where": "Bij een bank",
+   "why": "Winstgevend en simpel tot 65.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Fletching training"
+    }
+   ]
+  },
+  {
+   "id": "totems",
+   "from": 65,
+   "to": 110,
+   "kind": "best",
+   "title": "Totems bouwen (Fenmoor)",
+   "where": "Fenmoor, Havenhythe",
+   "why": "Nieuw in 2026 en volgens Jagex een goede, goedkope manier om Fletching te trainen. Traint ook Woodcutting: op 105 rond 400K Fletching- en 380K Woodcutting-XP per uur.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    150000,
+    400000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "skills": {
+     "Woodcutting": 65
+    },
+    "quests": [
+     "Heralds of Crimson"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Fletching training"
+    },
+    {
+     "wiki": "Update:Havenhythe Part II: Journey into the East!"
+    }
+   ]
+  },
+  {
+   "id": "magiclb",
+   "from": 50,
+   "to": 99,
+   "kind": "cheap",
+   "title": "Magic longbows stringen",
+   "where": "Bij een bank",
+   "why": "Langzaam, maar je verdient er flink aan.",
+   "effort": "afk",
+   "iron": true,
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Fletching training"
+    }
+   ]
+  },
+  {
+   "id": "iaia",
+   "from": 75,
+   "to": 99,
+   "kind": "alt",
+   "title": "Dream of Iaia",
+   "where": "Ook bij Extinction",
+   "why": "350K XP per uur basis, flink sneller dan bogen.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    350000
+   ],
+   "req": {
+    "quests": [
+     "Extinction"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Fletching training"
+    }
+   ]
+  },
+  {
+   "id": "eternal_f",
+   "from": 99,
+   "to": 110,
+   "kind": "alt",
+   "title": "Eternal magic shortbows of primal crossbows (Mk. 5)",
+   "where": "Bij een bank",
+   "why": "Vanaf 99 rond 210K XP per uur en winstgevend.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    208000,
+    216000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Fletching training"
+    }
+   ]
+  }
+ ],
+ "notes": "De mid-game rebalance van 2026 heeft Fletching opnieuw ingedeeld; de wiki is nog niet overal bijgewerkt."
+}

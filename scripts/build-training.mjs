@@ -49,7 +49,7 @@ function validate(game, s, file) {
 
 for (const game of Object.keys(SKILLS)) {
   const dir = path.join(DIR, game);
-  if (!fs.existsSync(dir)) continue;
+  if (!fs.existsSync(dir)) { err(game, `map ${path.relative(ROOT, dir)} ontbreekt (staat hij in .gitignore?)`); continue; }
   const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
   const skills = {};
   for (const f of files) {

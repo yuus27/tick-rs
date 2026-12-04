@@ -1,0 +1,142 @@
+{
+ "skill": "Herblore",
+ "checked": "2026-12-04",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "quests_h",
+   "from": 1,
+   "to": 19,
+   "kind": "best",
+   "title": "Quests eerst",
+   "where": "Druidic Ritual, Jungle Potion, Recruitment Drive, The Dig Site",
+   "why": "Samen brengen deze quests je van 1 naar 19.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Herblore training"
+    }
+   ]
+  },
+  {
+   "id": "cheap_h",
+   "from": 19,
+   "to": 38,
+   "kind": "best",
+   "title": "Strength- en energy potions",
+   "where": "Bij een bank",
+   "why": "Goedkope potions voor de vroege levels. Tar maken is per uur het snelst vanaf 19.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Herblore training"
+    }
+   ]
+  },
+  {
+   "id": "prayer_h",
+   "from": 38,
+   "to": 63,
+   "kind": "best",
+   "title": "Prayer potions, dan super strength",
+   "where": "Bij een bank",
+   "why": "Prayer potions leveren vaak zelfs iets op.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "profit",
+    "consumes": []
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Herblore training"
+    }
+   ]
+  },
+  {
+   "id": "restore",
+   "from": 63,
+   "to": 81,
+   "kind": "best",
+   "title": "Super restores, dan super ranging",
+   "where": "Bij een bank",
+   "why": "Rond quitte: weinig verlies per XP.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Herblore training"
+    }
+   ]
+  },
+  {
+   "id": "brews",
+   "from": 81,
+   "to": 88,
+   "kind": "best",
+   "title": "Saradomin brews",
+   "where": "Bij een bank",
+   "why": "Licht winstgevend en veel gevraagd.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Herblore training"
+    }
+   ]
+  },
+  {
+   "id": "extreme",
+   "from": 88,
+   "to": 99,
+   "kind": "best",
+   "title": "Extreme potions, overloads vanaf 96",
+   "where": "Bij een bank",
+   "why": "De beste potion voor je level. Overloads naar 99 zijn duur: reken op honderden miljoenen aan ingrediënten.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Herblore training"
+    }
+   ]
+  },
+  {
+   "id": "bombs",
+   "from": 99,
+   "to": 120,
+   "kind": "best",
+   "title": "Bombs en powerbursts",
+   "where": "Bij een bank",
+   "why": "Poison (99), sticky (101), vulnerability (107) en tenslotte powerbursts of feats (118).",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Herblore training"
+    }
+   ]
+  }
+ ],
+ "notes": "Portable wells bestaan sinds de late-game rebalance (november 2026) niet meer."
+}

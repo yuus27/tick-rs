@@ -1,0 +1,131 @@
+{
+ "skill": "Farming",
+ "checked": "2026-12-04",
+ "status": "te controleren",
+ "methods": [
+  {
+   "id": "manure",
+   "from": 1,
+   "to": 7,
+   "kind": "best",
+   "title": "Manure mound",
+   "where": "Diverse plekken",
+   "why": "Simpel en voor de eerste levels genoeg.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    3750
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Farming training"
+    }
+   ]
+  },
+  {
+   "id": "seedicide",
+   "from": 7,
+   "to": 86,
+   "kind": "best",
+   "title": "Seedicide",
+   "where": "Diverse plekken",
+   "why": "De snelste actieve methode: tot ongeveer 250K XP per uur rond 74.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    20000,
+    250000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Farming training"
+    }
+   ]
+  },
+  {
+   "id": "oasis_f",
+   "from": 30,
+   "to": 86,
+   "kind": "alt",
+   "title": "Het's Oasis",
+   "where": "Menaphos",
+   "why": "Een alternatief met 15–100K XP per uur.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    15000,
+    100000
+   ],
+   "src": [
+    {
+     "wiki": "Pay-to-play Farming training"
+    }
+   ]
+  },
+  {
+   "id": "treeruns",
+   "from": 15,
+   "to": 120,
+   "kind": "afk",
+   "title": "Tree runs en Player-owned farm",
+   "where": "Diverse patches, Manor Farm, Anachronia Dinosaur Farm",
+   "why": "Korte runs tussendoor geven veel XP voor weinig tijd. Je dieren groeien vanzelf terwijl je iets anders doet.",
+   "effort": "afk",
+   "iron": true,
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Farming training"
+    }
+   ]
+  },
+  {
+   "id": "forage1",
+   "from": 86,
+   "to": 107,
+   "kind": "best",
+   "title": "Foragen: rumberry bushes, dan mushroom clusters",
+   "where": "Diverse plekken",
+   "why": "Rond 30K (86+) en 50K (94+) XP per uur.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    30000,
+    50000
+   ],
+   "src": [
+    {
+     "wiki": "Pay-to-play Farming training"
+    }
+   ]
+  },
+  {
+   "id": "newtrees",
+   "from": 107,
+   "to": 120,
+   "kind": "best",
+   "title": "Guarana, tombshrooms, carambola",
+   "where": "Diverse patches",
+   "why": "De hoogste Farming-gewassen op 107, 109 en 113.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Farming training"
+    }
+   ]
+  }
+ ],
+ "notes": "Havenhythe (2026) voegde nieuwe patches en zaden toe; de meta-scout checkt die nog."
+}

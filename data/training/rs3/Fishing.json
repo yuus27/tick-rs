@@ -1,0 +1,178 @@
+{
+ "skill": "Fishing",
+ "checked": "2026-12-04",
+ "status": "te controleren",
+ "methods": [
+  {
+   "id": "cray",
+   "from": 1,
+   "to": 20,
+   "kind": "best",
+   "title": "Crayfish",
+   "where": "Oost van de kerk in Lumbridge, of Taverley",
+   "why": "Geen aas nodig, rustig voor de eerste levels.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    11500
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Fishing training"
+    }
+   ]
+  },
+  {
+   "id": "fly",
+   "from": 20,
+   "to": 66,
+   "kind": "best",
+   "title": "Fly fishing (trout/salmon)",
+   "where": "Gunnarsgrunn, River Lum, Shilo Village",
+   "why": "De standaard tot je ghostly sole kunt doen. Barbarian fishing is vanaf 58 even snel.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    17000,
+    57000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Fishing training"
+    }
+   ]
+  },
+  {
+   "id": "sole",
+   "from": 66,
+   "to": 99,
+   "kind": "afk",
+   "title": "Ghostly sole",
+   "where": "Reflection Pool, City of Um",
+   "why": "De beste AFK-optie: tot 100K XP per uur op 99. Met signs of the porter of een fury shark outfit nog langer.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    60000,
+    100000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "quests": [
+     "Necromancy!"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Fishing training"
+    }
+   ]
+  },
+  {
+   "id": "cryst",
+   "from": 70,
+   "to": 93,
+   "kind": "best",
+   "title": "Fly fishing met Crystallise en Light Form",
+   "where": "Diverse plekken",
+   "why": "Actiever, maar tot ongeveer 118K XP per uur.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    80000,
+    118000
+   ],
+   "req": {
+    "quests": [
+     "The Light Within"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Fishing training"
+    }
+   ]
+  },
+  {
+   "id": "croesus",
+   "from": 88,
+   "to": 99,
+   "kind": "best",
+   "title": "Croesus Front",
+   "where": "Senntisten",
+   "why": "120–200K XP per uur met boosts. Rustig en winstgevend dankzij Elder Troves.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    120000,
+    200000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Fishing training"
+    }
+   ]
+  },
+  {
+   "id": "frenzy",
+   "from": 94,
+   "to": 110,
+   "kind": "alt",
+   "title": "Fishing Frenzy",
+   "where": "Deep Sea Fishing-hub",
+   "why": "Ruim 285K XP per uur, maar je moet constant klikken en je krijgt geen vis.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    285000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Fishing training"
+    }
+   ]
+  },
+  {
+   "id": "wobbe",
+   "from": 96,
+   "to": 110,
+   "kind": "cheap",
+   "title": "Wobbegongs",
+   "where": "Uncharted Isles",
+   "why": "Rond 137K XP per uur. Met 96 Cooking maak je er oil van die meer opbrengt.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    137000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "quests": [
+     "The Arc"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Fishing training"
+    }
+   ]
+  }
+ ],
+ "notes": "De wiki-pagina noemt de nieuwe Fenmoor-visplekken (2026) nog niet; die checkt de meta-scout."
+}

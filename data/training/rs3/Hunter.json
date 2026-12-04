@@ -1,0 +1,193 @@
+{
+ "skill": "Hunter",
+ "checked": "2026-12-04",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "quiz",
+   "from": 1,
+   "to": 9,
+   "kind": "best",
+   "title": "Natural history quiz",
+   "where": "Varrock Museum",
+   "why": "Gratis en snel door de eerste levels.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Hunter training"
+    }
+   ]
+  },
+  {
+   "id": "birds",
+   "from": 9,
+   "to": 30,
+   "kind": "best",
+   "title": "Vogels met snares",
+   "where": "Taverley, Rellekka, Feldip Hills",
+   "why": "Crimson swifts, cerulean twitches, dan tropical wagtails.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    6000,
+    40000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Hunter training"
+    }
+   ]
+  },
+  {
+   "id": "jackalope",
+   "from": 32,
+   "to": 50,
+   "kind": "alt",
+   "title": "Jackalopes",
+   "where": "Na Eagle's Peak",
+   "why": "Ruim 100K XP per uur, sneller dan whirligigs in deze fase.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    100000
+   ],
+   "req": {
+    "quests": [
+     "Eagle's Peak"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Hunter training"
+    }
+   ]
+  },
+  {
+   "id": "whirl",
+   "from": 30,
+   "to": 96,
+   "kind": "best",
+   "title": "Whirligigs",
+   "where": "Het's Oasis (bloemen meenemen)",
+   "why": "Gliding (30), swift (50), hasty (70) en speedy (90). Hoe meer je klikt, hoe meer XP.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    50000,
+    670000
+   ],
+   "gp": {
+    "type": "cost",
+    "note": "Bloemen"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Hunter training"
+    }
+   ]
+  },
+  {
+   "id": "bgh",
+   "from": 75,
+   "to": 96,
+   "kind": "alt",
+   "title": "Big Game Hunter",
+   "where": "Anachronia",
+   "why": "De meest winstgevende Hunter-methode, 90–400K XP per uur.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    90000,
+    400000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "skills": {
+     "Slayer": 55
+    }
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Hunter training"
+    }
+   ]
+  },
+  {
+   "id": "moths",
+   "from": 88,
+   "to": 110,
+   "kind": "afk",
+   "title": "Charming moths",
+   "where": "Met de hand vangen",
+   "why": "De AFK-optie: rond 180–240K XP per uur. Butterflies (80–88) zijn het lagere alternatief.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    180000,
+    240000
+   ],
+   "src": [
+    {
+     "wiki": "Pay-to-play Hunter training"
+    }
+   ]
+  },
+  {
+   "id": "hbgh",
+   "from": 96,
+   "to": 110,
+   "kind": "best",
+   "title": "Big Game Hunter in Havenhythe",
+   "where": "Havenhythe",
+   "why": "Nieuw met Hunter 110 (2026): de snelste Hunter-XP, onder meer met giant chinchompas.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    420000,
+    2400000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "skills": {
+     "Slayer": 77
+    }
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Hunter training"
+    }
+   ]
+  },
+  {
+   "id": "birdhouse",
+   "from": 5,
+   "to": 110,
+   "kind": "cheap",
+   "title": "Birdhouse runs",
+   "where": "Havenhythe",
+   "why": "Korte runs tussendoor die meeschalen met je level, met nests en veren als bonus.",
+   "effort": "afk",
+   "iron": true,
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Hunter training"
+    }
+   ]
+  }
+ ],
+ "notes": "De lage XP-rates zijn veranderd door de early-game rebalance van 2026; de wiki werkt ze nog bij."
+}

@@ -1,0 +1,208 @@
+{
+ "skill": "Strength",
+ "checked": "2026-12-04",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "quests",
+   "from": 1,
+   "to": 40,
+   "kind": "best",
+   "title": "Quests eerst",
+   "where": "Waterfall Quest, Tree Gnome Village, Fight Arena (Attack); Scorpion Catcher, Haunted Mine (Strength)",
+   "why": "Deze quests geven zoveel XP dat je de eerste 30 à 40 levels in een paar kwartier overslaat, en je speelt meteen nuttige content vrij.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play melee training"
+    }
+   ]
+  },
+  {
+   "id": "rockcrabs",
+   "from": 1,
+   "to": 40,
+   "kind": "afk",
+   "title": "Rock crabs",
+   "where": "Ten noorden van de Fremennik Province",
+   "why": "Veilig en rustig te grinden: ze doen weinig schade, dus je kunt half-AFK trainen als je de quests al gedaan hebt.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play melee training"
+    }
+   ]
+  },
+  {
+   "id": "abyss",
+   "from": 40,
+   "to": 70,
+   "kind": "best",
+   "title": "Abyssal creatures met een halberd",
+   "where": "Buitenste ring van de Abyss",
+   "why": "Met een halberd en de ability Hurricane raak je meerdere monsters tegelijk. Adamant-gear is al genoeg. Tot je bij de bogolins terecht kunt is dit de snelste melee-XP.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    240000,
+    500000
+   ],
+   "gp": {
+    "type": "profit",
+    "note": "Green charms en ashes"
+   },
+   "req": {
+    "quests": [
+     "Enter the Abyss"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play melee training"
+    },
+    {
+     "wiki": "Abyss/Combat training"
+    }
+   ]
+  },
+  {
+   "id": "mhek",
+   "from": 60,
+   "to": 70,
+   "kind": "alt",
+   "title": "Flesh-hatcher Mhekarnahz",
+   "where": "Instance (entry-level boss)",
+   "why": "Deze boss geeft 50% extra combat-XP per schade. Een sterke actieve optie rond 60–70, en hij dropt waardevolle supplies.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "profit",
+    "note": "Supplies en salvage"
+   },
+   "req": {
+    "skills": {
+     "Dungeoneering": 40
+    }
+   },
+   "src": [
+    {
+     "wiki": "Flesh-hatcher Mhekarnahz"
+    }
+   ]
+  },
+  {
+   "id": "bogolins",
+   "from": 70,
+   "to": 120,
+   "kind": "best",
+   "title": "Sanguine bogolins",
+   "where": "Globin Village, ten zuiden van Fenmoor (Havenhythe)",
+   "why": "Ze geven 50% meer combat-XP dan andere monsters met evenveel life points en zijn altijd agressief. Met een Havensilver-wapen (+2) doe je extra schade en raak je veel vaker. Ze slaan wel hard en het is er vaak druk, dus neem goede sustain mee. Crimson ichor-drops maken het bovendien winstgevend.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    880000,
+    1000000
+   ],
+   "gp": {
+    "type": "profit",
+    "note": "Crimson ichor is goed geld waard"
+   },
+   "req": {
+    "quests": [
+     "Heralds of Crimson"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Sanguine bogolin"
+    },
+    {
+     "wiki": "Pay-to-play melee training"
+    }
+   ]
+  },
+  {
+   "id": "ghouls",
+   "from": 80,
+   "to": 120,
+   "kind": "afk",
+   "title": "Ravenous ghouls",
+   "where": "River of Blood (met blood essence)",
+   "why": "Volledig AFK te doen met Soul Split of Vampyrism en een demon horn necklace. Minder XP dan bogolins, maar je hoeft bijna niets te doen.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    600000,
+    640000
+   ],
+   "gp": {
+    "type": "none",
+    "note": "Slechte drops"
+   },
+   "req": {
+    "quests": [
+     "River of Blood"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play melee training"
+    }
+   ]
+  },
+  {
+   "id": "sophanem",
+   "from": 88,
+   "to": 120,
+   "kind": "alt",
+   "title": "Sophanem Slayer Dungeon",
+   "where": "Sophanem",
+   "why": "Met een scrimshaw of potion of aggression een sterke AFK-plek, rond 500K XP per uur met tier 90-gear.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    500000
+   ],
+   "req": {
+    "skills": {
+     "Slayer": 88
+    }
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play melee training"
+    }
+   ]
+  },
+  {
+   "id": "shattered",
+   "from": 50,
+   "to": 99,
+   "kind": "iron",
+   "title": "Shattered Worlds",
+   "where": "Minigame (Shattered Worlds)",
+   "why": "Veilig, je houdt je loot en je hebt geen dure supplies nodig. Ideaal voor ironmen: train hier rond world 70–80. Vermijd de mutator Feeling Pumped.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Shattered Worlds"
+    }
+   ]
+  }
+ ],
+ "notes": "Attack en Strength train je met dezelfde methodes."
+}

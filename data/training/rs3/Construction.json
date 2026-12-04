@@ -1,0 +1,181 @@
+{
+ "skill": "Construction",
+ "checked": "2026-12-04",
+ "status": "te controleren",
+ "methods": [
+  {
+   "id": "nf",
+   "from": 1,
+   "to": 40,
+   "kind": "best",
+   "title": "New Foundations (quest)",
+   "where": "Fort Forinthry",
+   "why": "Ruim 40K XP: hiermee sla je 1–40 helemaal over.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Construction training"
+    }
+   ]
+  },
+  {
+   "id": "oak",
+   "from": 33,
+   "to": 56,
+   "kind": "best",
+   "title": "Oak larders",
+   "where": "Je huis",
+   "why": "Rond 290K XP per uur.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    288000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Construction training"
+    }
+   ]
+  },
+  {
+   "id": "teak",
+   "from": 56,
+   "to": 72,
+   "kind": "best",
+   "title": "Teak long tables",
+   "where": "Je huis",
+   "why": "Rond 430K XP per uur tegen weinig kosten.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    432000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Construction training"
+    }
+   ]
+  },
+  {
+   "id": "mahog",
+   "from": 72,
+   "to": 80,
+   "kind": "best",
+   "title": "Mahogany long tables",
+   "where": "Je huis",
+   "why": "Rond 670K XP per uur.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    672000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Construction training"
+    }
+   ]
+  },
+  {
+   "id": "cauldron",
+   "from": 80,
+   "to": 106,
+   "kind": "best",
+   "title": "Basic potion cauldrons",
+   "where": "Je huis",
+   "why": "Nieuw in 2026: de hoogste XP (rond 1,57M per uur), maar ook duur. Goedkoper: teak tables tot 99, dan mahogany.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    1570000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Construction training"
+    }
+   ]
+  },
+  {
+   "id": "eternal_c",
+   "from": 106,
+   "to": 120,
+   "kind": "best",
+   "title": "Eternal furniture",
+   "where": "Je huis",
+   "why": "Round tables (106), daarna long tables (110): tot 2,5M XP per uur.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    1870000,
+    2500000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Construction training"
+    }
+   ]
+  },
+  {
+   "id": "contracts",
+   "from": 40,
+   "to": 120,
+   "kind": "cheap",
+   "title": "Construction Contracts",
+   "where": "Diverse plekken",
+   "why": "De goedkoopste XP: bijna gratis met teak planks en mithril nails, maar langzamer.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Construction training"
+    }
+   ]
+  },
+  {
+   "id": "fort",
+   "from": 1,
+   "to": 120,
+   "kind": "afk",
+   "title": "Fort Forinthry bouwen",
+   "where": "Fort Forinthry",
+   "why": "Erg AFK en soms winstgevend als je materialen verkoopt, maar minder XP per uur.",
+   "effort": "afk",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "quests": [
+     "New Foundations"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Construction training"
+    }
+   ]
+  }
+ ],
+ "notes": "De wiki-pagina staat gemarkeerd als mogelijk verouderd na de update van 2026."
+}

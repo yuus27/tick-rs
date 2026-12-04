@@ -1,0 +1,156 @@
+{
+ "skill": "Necromancy",
+ "checked": "2026-12-04",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "quest_n",
+   "from": 1,
+   "to": 5,
+   "kind": "best",
+   "title": "Necromancy! (quest)",
+   "where": "Portaal bij de Draynor lodestone",
+   "why": "Hiermee speel je de skill vrij en kom je direct een paar levels verder.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Necromancy training"
+    }
+   ]
+  },
+  {
+   "id": "rituals_low",
+   "from": 5,
+   "to": 26,
+   "kind": "best",
+   "title": "Lesser communion rituals",
+   "where": "Ritueelplatform, City of Um",
+   "why": "De snelste weg door de eerste levels. Je hebt ongeveer 50 fragile mementos nodig.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "cost",
+    "note": "Rond 280K voor 50 mementos"
+   },
+   "src": [
+    {
+     "wiki": "Necromancy training"
+    }
+   ]
+  },
+  {
+   "id": "kili",
+   "from": 26,
+   "to": 27,
+   "kind": "best",
+   "title": "Kili Row en Rune Mythos",
+   "where": "Quests",
+   "why": "Allebei verplicht voor je verdere Necromancy-voortgang, en Rune Mythos geeft de XP.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Necromancy training"
+    }
+   ]
+  },
+  {
+   "id": "undead",
+   "from": 27,
+   "to": 70,
+   "kind": "best",
+   "title": "Combat tegen undead",
+   "where": "Bijvoorbeeld bloodvelds rond 60",
+   "why": "Necromancy is sterk tegen undead. Upgrade je gear elke 10 levels. Rond 60 haal je bij bloodvelds zo'n 200K XP per uur.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    200000
+   ],
+   "src": [
+    {
+     "wiki": "Necromancy training"
+    }
+   ]
+  },
+  {
+   "id": "bound",
+   "from": 70,
+   "to": 90,
+   "kind": "afk",
+   "title": "Bound skeletons",
+   "where": "Wilderness, ten noorden van Fort Forinthry",
+   "why": "Tot ongeveer 180K XP per uur AFK, en zwak tegen undead-effecten zoals de salve amulet (e). Ze slaan wel hard.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    180000
+   ],
+   "src": [
+    {
+     "wiki": "Necromancy training"
+    }
+   ]
+  },
+  {
+   "id": "bogolins",
+   "from": 70,
+   "to": 120,
+   "kind": "best",
+   "title": "Sanguine bogolins",
+   "where": "Globin Village, ten zuiden van Fenmoor (Havenhythe)",
+   "why": "Ook voor Necromancy de snelste combat-XP vanaf 70: 50% meer XP en altijd agressief. Ze slaan hard, dus zorg voor goede sustain.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    880000,
+    1000000
+   ],
+   "gp": {
+    "type": "profit",
+    "note": "Crimson ichor is goed geld waard"
+   },
+   "req": {
+    "quests": [
+     "Heralds of Crimson"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Sanguine bogolin"
+    },
+    {
+     "wiki": "Pay-to-play melee training"
+    }
+   ]
+  },
+  {
+   "id": "rituals_high",
+   "from": 90,
+   "to": 120,
+   "kind": "alt",
+   "title": "Powerful rituals",
+   "where": "Ritueelplek in Um (of Ungael vanaf 75)",
+   "why": "Volgens de wiki de snelste methode vanaf 90, maar actief en met kosten. Met zes Multiply III-glyphs en een alteration necklace haal je veel meer opbrengst.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Necromancy training"
+    }
+   ]
+  }
+ ],
+ "notes": "Speel bij 70 je T70-gear vrij (tank: Deathwarden, power: Deathdealer). Rituelen vullen ook je well of souls."
+}

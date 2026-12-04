@@ -1,0 +1,133 @@
+{
+ "skill": "Summoning",
+ "checked": "2026-12-04",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "ww",
+   "from": 1,
+   "to": 4,
+   "kind": "best",
+   "title": "Wolf Whistle (quest)",
+   "where": "Taverley",
+   "why": "Speelt Summoning vrij en geeft de eerste levels.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Summoning training"
+    }
+   ]
+  },
+  {
+   "id": "gold1",
+   "from": 4,
+   "to": 22,
+   "kind": "best",
+   "title": "Dreadfowl, dan granite crabs (gold charms)",
+   "where": "Taverley-obelisk",
+   "why": "De goedkoopste pouches voor de eerste levels.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Summoning training"
+    }
+   ]
+  },
+  {
+   "id": "green1",
+   "from": 22,
+   "to": 46,
+   "kind": "best",
+   "title": "Compost mounds, beavers, macaws (green charms)",
+   "where": "Taverley-obelisk",
+   "why": "Gebruik je green charms op de goedkoopste pouch per level.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Summoning training"
+    }
+   ]
+  },
+  {
+   "id": "terror",
+   "from": 46,
+   "to": 66,
+   "kind": "best",
+   "title": "Spirit terrorbirds (gold) of magpies (green)",
+   "where": "Taverley-obelisk",
+   "why": "Terrorbirds zijn de klassieke gold-charm-pouch in deze fase.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    230000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Summoning training"
+    }
+   ]
+  },
+  {
+   "id": "toad",
+   "from": 66,
+   "to": 89,
+   "kind": "best",
+   "title": "Barker toads (gold), vanaf 83 lava titans (blue)",
+   "where": "Taverley-obelisk",
+   "why": "Bewaar je blue charms voor geyser titans vanaf 89.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    230000,
+    420000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Summoning training"
+    }
+   ]
+  },
+  {
+   "id": "geyser",
+   "from": 89,
+   "to": 99,
+   "kind": "best",
+   "title": "Geyser titans (blue charms)",
+   "where": "Taverley-obelisk",
+   "why": "De snelste pouch tot 99. Spaar daar je blue charms voor.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    370000,
+    420000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Summoning training"
+    }
+   ]
+  }
+ ],
+ "notes": "Charms verzamel je bij combat: train Summoning dus vooral als je genoeg charms hebt. Prijzen van pouches wisselen, check de GE."
+}

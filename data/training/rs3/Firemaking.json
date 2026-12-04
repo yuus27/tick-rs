@@ -1,0 +1,119 @@
+{
+ "skill": "Firemaking",
+ "checked": "2026-12-04",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "bonfire",
+   "from": 1,
+   "to": 83,
+   "kind": "best",
+   "title": "Bonfires met de beste log",
+   "where": "Bij een bank, liefst met andere spelers",
+   "why": "Altijd de beste log voor je level op een bonfire: semi-AFK en met bonus als er meer spelers bij staan.",
+   "effort": "afk",
+   "iron": true,
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Firemaking training"
+    }
+   ]
+  },
+  {
+   "id": "curly",
+   "from": 83,
+   "to": 110,
+   "kind": "best",
+   "title": "Curly roots",
+   "where": "Jadinko Lair",
+   "why": "250–670K XP per uur, en het traint ook Woodcutting.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    250000,
+    670000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "skills": {
+     "Woodcutting": 83
+    }
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Firemaking training"
+    }
+   ]
+  },
+  {
+   "id": "shards",
+   "from": 87,
+   "to": 110,
+   "kind": "afk",
+   "title": "Sharp shell shards",
+   "where": "Diverse plekken",
+   "why": "Rond 410K XP per uur met ongeveer 3 minuten AFK per batch.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    410000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Firemaking training"
+    }
+   ]
+  },
+  {
+   "id": "magiclogs",
+   "from": 75,
+   "to": 110,
+   "kind": "cheap",
+   "title": "Magic logs op een bonfire",
+   "where": "Bij een bank",
+   "why": "Goedkoper dan steeds de hoogste log en nog steeds AFK.",
+   "effort": "afk",
+   "iron": true,
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Firemaking training"
+    }
+   ]
+  },
+  {
+   "id": "vyres_fm",
+   "from": 80,
+   "to": 120,
+   "kind": "alt",
+   "title": "Vyres met de Sunspear",
+   "where": "Darkmeyer",
+   "why": "Combat-XP plus rond 280K Firemaking-XP per uur.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    280000
+   ],
+   "req": {
+    "quests": [
+     "River of Blood"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Firemaking training"
+    }
+   ]
+  }
+ ]
+}

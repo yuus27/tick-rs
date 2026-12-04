@@ -1,0 +1,89 @@
+{
+ "skill": "Archaeology",
+ "checked": "2026-12-04",
+ "status": "te controleren",
+ "methods": [
+  {
+   "id": "tut",
+   "from": 1,
+   "to": 12,
+   "kind": "best",
+   "title": "Tutorial en Kharid-et",
+   "where": "Varrock Dig Site, Kharid-et",
+   "why": "Rond de tutorial af en graaf daarna bij venator remains.",
+   "effort": "afk",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Archaeology training"
+    }
+   ]
+  },
+  {
+   "id": "early",
+   "from": 12,
+   "to": 52,
+   "kind": "best",
+   "title": "De beste hotspot voor je level",
+   "where": "Kharid-et, Infernal Source, Everlight",
+   "why": "Ga steeds naar de nieuwste hotspot die je kunt doen en lever collecties in voor extra XP.",
+   "effort": "afk",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Archaeology training"
+    }
+   ]
+  },
+  {
+   "id": "moonrise1",
+   "from": 52,
+   "to": 76,
+   "kind": "best",
+   "title": "Moonrise en Senntisten",
+   "where": "Moonrise Temple (52+, 59+, 75+), Senntisten",
+   "why": "Moonrise (Havenhythe, 2026) heeft hotspots op 52, 59 en 75. Daartussen zijn Senntisten en Everlight sterk.",
+   "effort": "afk",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "quests": [
+     "Secrets of Amberfell"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Archaeology training"
+    }
+   ]
+  },
+  {
+   "id": "warforge",
+   "from": 76,
+   "to": 120,
+   "kind": "best",
+   "title": "Warforge",
+   "where": "Warforge (76+, 83+, 89+)",
+   "why": "Grote collectie-beloningen: Green Gobbo Goodies I en II geven 35K en 61K XP per collectie.",
+   "effort": "afk",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Archaeology training"
+    }
+   ]
+  }
+ ],
+ "notes": "Signs of the porter sturen je materialen naar de bank, zodat je langer AFK kunt graven."
+}

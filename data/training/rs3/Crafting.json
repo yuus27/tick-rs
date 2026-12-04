@@ -1,0 +1,160 @@
+{
+ "skill": "Crafting",
+ "checked": "2026-12-04",
+ "status": "te controleren",
+ "methods": [
+  {
+   "id": "quests_c",
+   "from": 1,
+   "to": 20,
+   "kind": "best",
+   "title": "Quests en leather chaps",
+   "where": "Diverse plekken",
+   "why": "De eerste levels haal je het snelst met quest-beloningen.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Crafting training"
+    }
+   ]
+  },
+  {
+   "id": "gems",
+   "from": 20,
+   "to": 40,
+   "kind": "best",
+   "title": "Edelstenen slijpen (sapphire, ruby)",
+   "where": "Overal",
+   "why": "Snel (tot 280K XP per uur) en meestal licht winstgevend.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    280000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Crafting training"
+    }
+   ]
+  },
+  {
+   "id": "dhide",
+   "from": 40,
+   "to": 54,
+   "kind": "best",
+   "title": "Dragonhide armour",
+   "where": "Overal",
+   "why": "Hoge XP en vaak winstgevend, zeker als je de body's alcht.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    297000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Crafting training"
+    }
+   ]
+  },
+  {
+   "id": "battlestaff",
+   "from": 54,
+   "to": 66,
+   "kind": "alt",
+   "title": "Air battlestaves",
+   "where": "Overal",
+   "why": "Rond 300K XP per uur en winstgevend, maar GE-limiet van 5.000 per 4 uur.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    302000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Crafting training"
+    }
+   ]
+  },
+  {
+   "id": "exalted_c",
+   "from": 65,
+   "to": 110,
+   "kind": "best",
+   "title": "Exalted Quarry",
+   "where": "Ten zuiden van Heathervein, Havenhythe",
+   "why": "Nieuw in 2026: je verwerkt de essence die je mijnt, dus Mining en Crafting tegelijk.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "skills": {
+     "Mining": 65
+    }
+   },
+   "src": [
+    {
+     "wiki": "Update:Havenhythe Part II: Journey into the East!"
+    }
+   ]
+  },
+  {
+   "id": "urns",
+   "from": 76,
+   "to": 100,
+   "kind": "cheap",
+   "title": "Mining urns",
+   "where": "Crafting Guild",
+   "why": "Langzamer, maar zeer winstgevend (met Fire Urn nog meer).",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    80000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Crafting training"
+    }
+   ]
+  },
+  {
+   "id": "gate",
+   "from": 99,
+   "to": 110,
+   "kind": "alt",
+   "title": "Gate of Elidinis",
+   "where": "Menaphos (Gate of Elidinis)",
+   "why": "Sinds november 2026 krijg je de meeste Crafting-XP door de Gate te raken met verzamelde fragments: tot 450 XP per shard op 99.",
+   "effort": "actief",
+   "iron": true,
+   "req": {
+    "quests": [
+     "Ode of the Devourer"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "2026 late-game rebalance"
+    }
+   ]
+  }
+ ],
+ "notes": "Veel Crafting-items en portables zijn bij de late-game rebalance (november 2026) verwijderd."
+}

@@ -1,0 +1,116 @@
+{
+ "skill": "Smithing",
+ "checked": "2026-12-04",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "ks",
+   "from": 1,
+   "to": 29,
+   "kind": "best",
+   "title": "The Knight's Sword (quest)",
+   "where": "Quest",
+   "why": "Een korte quest die je meteen naar 29 brengt.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Smithing training"
+    }
+   ]
+  },
+  {
+   "id": "platex",
+   "from": 29,
+   "to": 40,
+   "kind": "best",
+   "title": "Plate +X-items smeden",
+   "where": "Forge en anvil",
+   "why": "Smeed bars tot +X-items. Met een smithing autoheater kun je dit rustig doen, en het is meestal winstgevend.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Smithing training"
+    }
+   ]
+  },
+  {
+   "id": "burial",
+   "from": 40,
+   "to": 110,
+   "kind": "best",
+   "title": "Burial armour",
+   "where": "Artisans' Workshop",
+   "why": "De snelste Smithing-XP: tot 1,6M per uur met primal bij volle hitte. Wel duur: reken op flink wat GP verlies.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    85000,
+    1600000
+   ],
+   "gp": {
+    "type": "cost",
+    "note": "Kost veel GP"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Smithing training"
+    }
+   ]
+  },
+  {
+   "id": "smelt",
+   "from": 1,
+   "to": 110,
+   "kind": "cheap",
+   "title": "Bars smelten",
+   "where": "Een furnace",
+   "why": "Langzamer, maar je verdient eraan. Met smelting gauntlets nog beter.",
+   "effort": "afk",
+   "iron": true,
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Smithing training"
+    }
+   ]
+  },
+  {
+   "id": "corr_s",
+   "from": 89,
+   "to": 99,
+   "kind": "afk",
+   "title": "Corrupted ore smelten en smeden",
+   "where": "Prifddinas (Trahaearn voor Voice of Seren)",
+   "why": "Tot ongeveer 400K XP per uur, AFK en zonder kosten.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    400000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "quests": [
+     "Plague's End"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Smithing training"
+    }
+   ]
+  }
+ ],
+ "notes": "Portables zijn sinds de late-game rebalance (23 november 2026) uit het spel; gebruik een vaste forge en anvil."
+}

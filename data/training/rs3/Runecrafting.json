@@ -1,0 +1,159 @@
+{
+ "skill": "Runecrafting",
+ "checked": "2026-12-04",
+ "status": "te controleren",
+ "methods": [
+  {
+   "id": "necrotic",
+   "from": 1,
+   "to": 20,
+   "kind": "best",
+   "title": "Necrotic runes",
+   "where": "City of Um",
+   "why": "Veel sneller dan de Abyss op lage levels.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    59000,
+    180000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "quests": [
+     "Necromancy!"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Runecrafting training"
+    }
+   ]
+  },
+  {
+   "id": "runespan",
+   "from": 1,
+   "to": 90,
+   "kind": "afk",
+   "title": "Runespan",
+   "where": "Wizards' Tower",
+   "why": "Veilig en AFK, zonder essence te kopen. Rond 93K XP per uur op 99.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    16000,
+    93000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Runecrafting training"
+    }
+   ]
+  },
+  {
+   "id": "abyss_rc",
+   "from": 20,
+   "to": 90,
+   "kind": "best",
+   "title": "Runes via de Abyss",
+   "where": "Abyss (Wilderness)",
+   "why": "De snelste route tot 90. Blood runes vanaf 77 zijn erg winstgevend. Let op: PvP-gebied, je kunt items verliezen.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    36000,
+    254000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "quests": [
+     "Enter the Abyss"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Runecrafting training"
+    }
+   ]
+  },
+  {
+   "id": "soul",
+   "from": 90,
+   "to": 105,
+   "kind": "best",
+   "title": "Soul altar",
+   "where": "Soul altar (fairy ring)",
+   "why": "Heel AFK als je hem eenmaal oplaadt met 400 pure essence: 360–440K XP per uur en winstgevend.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    364000,
+    436000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "quests": [
+     "'Phite Club"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Runecrafting training"
+    }
+   ]
+  },
+  {
+   "id": "attuner",
+   "from": 105,
+   "to": 110,
+   "kind": "best",
+   "title": "Runic attuner",
+   "where": "Diverse altaren",
+   "why": "Rond 0,9 à 1,1M XP per uur, maar actief. Met exalted essence kun je per trip twee keer attunen.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    900000,
+    1500000
+   ],
+   "req": {
+    "quests": [
+     "'Phite Club"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Runecrafting training"
+    }
+   ]
+  },
+  {
+   "id": "exalted_rc",
+   "from": 65,
+   "to": 110,
+   "kind": "cheap",
+   "title": "Exalted essence",
+   "where": "Altaren (essence uit de Exalted Quarry)",
+   "why": "Nieuw in 2026: een rustiger alternatief met minder klikken. Geen vervanging voor de snelste methodes.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Update:Havenhythe Part II: Journey into the East!"
+    }
+   ]
+  }
+ ],
+ "notes": "De wicked hood is bij de late-game rebalance aangepast (teleports en tokens). Wil je elke run maximaal, houd de wiki erbij."
+}

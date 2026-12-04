@@ -1,0 +1,232 @@
+{
+ "skill": "Magic",
+ "checked": "2026-12-04",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "circus",
+   "from": 1,
+   "to": 20,
+   "kind": "best",
+   "title": "Big Top Bonanza (circus)",
+   "where": "Balthazar Beauregard's circus",
+   "why": "Eén deelname brengt je al naar ongeveer level 20.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Magic training"
+    }
+   ]
+  },
+  {
+   "id": "shattered_m",
+   "from": 20,
+   "to": 66,
+   "kind": "best",
+   "title": "Shattered Worlds",
+   "where": "Minigame (Shattered Worlds)",
+   "why": "Veilig en gratis: zonder dure runes of risico tot ongeveer 66.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Shattered Worlds"
+    }
+   ]
+  },
+  {
+   "id": "bandits",
+   "from": 50,
+   "to": 60,
+   "kind": "afk",
+   "title": "Kharidian bandits",
+   "where": "Bandit Camp, Kharidian Desert",
+   "why": "Heel AFK: met Saradomin- of Zamorak-gear (of een ring of devotion) blijven ze aanvallen.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    100000
+   ],
+   "src": [
+    {
+     "wiki": "Pay-to-play Magic training"
+    }
+   ]
+  },
+  {
+   "id": "mhek_m",
+   "from": 60,
+   "to": 70,
+   "kind": "best",
+   "title": "Flesh-hatcher Mhekarnahz",
+   "where": "Instance (entry-level boss)",
+   "why": "50% extra combat-XP; actief, maar de snelste weg naar 70.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    230000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "skills": {
+     "Dungeoneering": 40
+    }
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Magic training"
+    }
+   ]
+  },
+  {
+   "id": "abyss_m",
+   "from": 60,
+   "to": 120,
+   "kind": "afk",
+   "title": "Abyssal creatures",
+   "where": "Buitenste ring van de Abyss",
+   "why": "Volledig AFK vanaf 70 (rond 400K XP/u), veel rustiger dan Mhekarnahz.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    170000,
+    400000
+   ],
+   "gp": {
+    "type": "profit",
+    "note": "Green charms en ashes"
+   },
+   "req": {
+    "quests": [
+     "Enter the Abyss"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Magic training"
+    }
+   ]
+  },
+  {
+   "id": "bogolins",
+   "from": 70,
+   "to": 120,
+   "kind": "best",
+   "title": "Sanguine bogolins",
+   "where": "Globin Village, ten zuiden van Fenmoor (Havenhythe)",
+   "why": "Ze zijn zwak tegen magic en geven 50% meer combat-XP. Vanaf 70 de snelste magic-XP, tot je high-level Slayer-monsters zoals abyssal beasts kunt doen. Ze slaan hard en het is er druk.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    625000,
+    800000
+   ],
+   "gp": {
+    "type": "profit",
+    "note": "Crimson ichor is goed geld waard"
+   },
+   "req": {
+    "quests": [
+     "Heralds of Crimson"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Sanguine bogolin"
+    },
+    {
+     "wiki": "Pay-to-play melee training"
+    }
+   ]
+  },
+  {
+   "id": "corrblast",
+   "from": 70,
+   "to": 120,
+   "kind": "alt",
+   "title": "Corruption Blast erbij",
+   "where": "Bij je trainingsplek",
+   "why": "Duur om vrij te spelen, maar het verhoogt je XP fors. Haal hem zodra je kunt als je veel magic traint.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "cost"
+   },
+   "req": {
+    "skills": {
+     "Magic": 70
+    }
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Magic training"
+    }
+   ]
+  },
+  {
+   "id": "superglass",
+   "from": 77,
+   "to": 120,
+   "kind": "cheap",
+   "title": "Superglass Make",
+   "where": "Bij een bank",
+   "why": "Traint ook Crafting. Met een keybind en bankpreset een snelle, vaak licht winstgevende methode.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    468000
+   ],
+   "gp": {
+    "type": "profit",
+    "note": "Zand en soda ash inkopen, molten glass verkopen"
+   },
+   "req": {
+    "quests": [
+     "Lunar Diplomacy"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Magic training"
+    }
+   ]
+  },
+  {
+   "id": "sift",
+   "from": 91,
+   "to": 120,
+   "kind": "afk",
+   "title": "Sift Soil",
+   "where": "Bij een bank",
+   "why": "Met een mud battlestaff kost het één astral rune per cast. Rustig en flink winstgevend met hoge Archaeology.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    500000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "quests": [
+     "Lunar Diplomacy"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Magic training"
+    }
+   ]
+  }
+ ]
+}

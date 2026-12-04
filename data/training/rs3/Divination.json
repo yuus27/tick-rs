@@ -1,0 +1,142 @@
+{
+ "skill": "Divination",
+ "checked": "2026-12-04",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "wisps",
+   "from": 1,
+   "to": 65,
+   "kind": "best",
+   "title": "Wisps van je level",
+   "where": "Draynor (1), Falador (10), Varrock (20), Seers' (30), Fremennik (40), Karamja (50), Feldip (60)",
+   "why": "Verplaats steeds naar de nieuwe kolonie zodra je hem kunt doen. Pak enriched wisps en chronicle fragments mee.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    4000,
+    35000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Divination training"
+    }
+   ]
+  },
+  {
+   "id": "senn",
+   "from": 65,
+   "to": 70,
+   "kind": "best",
+   "title": "Senntisten crystals",
+   "where": "Empty Throne Room",
+   "why": "Rond 65K XP per uur, flink beter dan vibrant wisps.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    65000
+   ],
+   "src": [
+    {
+     "wiki": "Pay-to-play Divination training"
+    }
+   ]
+  },
+  {
+   "id": "hom",
+   "from": 70,
+   "to": 99,
+   "kind": "afk",
+   "title": "Hall of Memories",
+   "where": "Onder de Memorial to Guthix",
+   "why": "De AFK-keuze: 93–205K XP per uur, meer als je actief speelt.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    93000,
+    310000
+   ],
+   "src": [
+    {
+     "wiki": "Pay-to-play Divination training"
+    }
+   ]
+  },
+  {
+   "id": "colossi",
+   "from": 77,
+   "to": 120,
+   "kind": "best",
+   "title": "Colossi memories (nieuw)",
+   "where": "Havenhythe",
+   "why": "Nieuw in 2026: rond 300–800K XP per uur, en ook Agility-XP. Actief. Jagex houdt deze methode in de gaten voor eventuele aanpassingen.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    300000,
+    800000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "quests": [
+     "Heralds of Crimson"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Divination training"
+    },
+    {
+     "wiki": "Update:Havenhythe Part II: Journey into the East!"
+    }
+   ]
+  },
+  {
+   "id": "dgdiv",
+   "from": 85,
+   "to": 120,
+   "kind": "alt",
+   "title": "Dungeoneering Divination",
+   "where": "Daemonheim",
+   "why": "Solo te doen, 350–500K XP per uur.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    350000,
+    500000
+   ],
+   "src": [
+    {
+     "wiki": "Pay-to-play Divination training"
+    }
+   ]
+  },
+  {
+   "id": "incand",
+   "from": 95,
+   "to": 120,
+   "kind": "afk",
+   "title": "Incandescent wisps",
+   "where": "Ten westen van Castle Wars",
+   "why": "Rond 290–500K XP per uur, rustiger dan Colossi.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    290000,
+    500000
+   ],
+   "src": [
+    {
+     "wiki": "Pay-to-play Divination training"
+    }
+   ]
+  }
+ ],
+ "notes": "Gebruik Experience-modus bij de rift; enhanced experience kost veel energy."
+}

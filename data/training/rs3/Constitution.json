@@ -1,0 +1,60 @@
+{
+ "skill": "Constitution",
+ "checked": "2026-12-04",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "passive",
+   "from": 1,
+   "to": 120,
+   "kind": "best",
+   "title": "Gewoon vechten",
+   "where": "Waar je combat traint",
+   "why": "Constitution groeit vanzelf mee: elke schade die je doet geeft ook Constitution-XP. Train een combatskill op de beste plek (zoals sanguine bogolins vanaf 70) en dit gaat vanzelf.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Constitution"
+    }
+   ]
+  },
+  {
+   "id": "bogolins",
+   "from": 70,
+   "to": 120,
+   "kind": "best",
+   "title": "Sanguine bogolins",
+   "where": "Globin Village, ten zuiden van Fenmoor (Havenhythe)",
+   "why": "Ze geven 50% meer combat-XP dan andere monsters met evenveel life points en zijn altijd agressief. Met een Havensilver-wapen (+2) doe je extra schade en raak je veel vaker. Ze slaan wel hard en het is er vaak druk, dus neem goede sustain mee. Crimson ichor-drops maken het bovendien winstgevend.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    880000,
+    1000000
+   ],
+   "gp": {
+    "type": "profit",
+    "note": "Crimson ichor is goed geld waard"
+   },
+   "req": {
+    "quests": [
+     "Heralds of Crimson"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Sanguine bogolin"
+    },
+    {
+     "wiki": "Pay-to-play melee training"
+    }
+   ]
+  }
+ ],
+ "notes": "Constitution train je nooit los: het gaat mee met al je combat."
+}

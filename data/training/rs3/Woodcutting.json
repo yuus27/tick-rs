@@ -1,0 +1,230 @@
+{
+ "skill": "Woodcutting",
+ "checked": "2026-12-04",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "low",
+   "from": 1,
+   "to": 30,
+   "kind": "best",
+   "title": "Normale bomen, oaks, willows",
+   "where": "Varrock GE, Draynor",
+   "why": "Gewoon de beste boom voor je level. Haal eerst de dwarven army axe bij Major Mary Rancour.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    11000,
+    19000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Woodcutting training"
+    }
+   ]
+  },
+  {
+   "id": "teak",
+   "from": 30,
+   "to": 50,
+   "kind": "best",
+   "title": "Teaks, dan maples",
+   "where": "Musa Point (of Ape Atoll), Seers' Village",
+   "why": "Teaks liggen ver boven oaks en willows. Maples bij Seers' staan naast een bank.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    34000,
+    40000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Woodcutting training"
+    }
+   ]
+  },
+  {
+   "id": "acadia",
+   "from": 50,
+   "to": 65,
+   "kind": "best",
+   "title": "Acadia trees",
+   "where": "Ten westen van Het's Oasis of in Menaphos",
+   "why": "Een grote sprong in XP: 60–85K per uur.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    60000,
+    85000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Woodcutting training"
+    }
+   ]
+  },
+  {
+   "id": "roots",
+   "from": 65,
+   "to": 68,
+   "kind": "best",
+   "title": "Petrified roots (Fenmoor)",
+   "where": "Fenmoor-totems, Havenhythe",
+   "why": "Nieuw in 2026 en meteen de beste plek op 65. Je kunt er ook je Fletching mee trainen via totems.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    95000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "quests": [
+     "Heralds of Crimson"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Woodcutting training"
+    }
+   ]
+  },
+  {
+   "id": "ivy",
+   "from": 68,
+   "to": 99,
+   "kind": "afk",
+   "title": "Choking ivy",
+   "where": "Diverse plekken (bijvoorbeeld Varrock)",
+   "why": "Lage intensiteit en geen logs om te banken: de AFK-keuze tot 99, met Voice of Seren nog beter.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    107000,
+    170000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Woodcutting training"
+    }
+   ]
+  },
+  {
+   "id": "crystal",
+   "from": 80,
+   "to": 85,
+   "kind": "alt",
+   "title": "Acadia met Crystallise",
+   "where": "Menaphos",
+   "why": "Rond 155K XP per uur.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    155000
+   ],
+   "req": {
+    "quests": [
+     "The Light Within"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Woodcutting training"
+    }
+   ]
+  },
+  {
+   "id": "bark",
+   "from": 85,
+   "to": 105,
+   "kind": "best",
+   "title": "Petrified bark (Fenmoor)",
+   "where": "Fenmoor-totems, Havenhythe",
+   "why": "220–260K XP per uur: ruim sneller dan ivy.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    220000,
+    260000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "quests": [
+     "Heralds of Crimson"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Woodcutting training"
+    }
+   ]
+  },
+  {
+   "id": "eternal",
+   "from": 100,
+   "to": 110,
+   "kind": "alt",
+   "title": "Eternal magic trees",
+   "where": "Diverse plekken",
+   "why": "Rond 210–250K XP per uur.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    210000,
+    250000
+   ],
+   "src": [
+    {
+     "wiki": "Pay-to-play Woodcutting training"
+    }
+   ]
+  },
+  {
+   "id": "pwood",
+   "from": 105,
+   "to": 110,
+   "kind": "best",
+   "title": "Petrified wood (Fenmoor)",
+   "where": "Fenmoor-totems, Havenhythe",
+   "why": "De snelste Woodcutting-XP: 375–430K per uur.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    375000,
+    430000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "quests": [
+     "Heralds of Crimson"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Woodcutting training"
+    }
+   ]
+  }
+ ],
+ "notes": "Hawthorn's hatchet (tier 103, 2026) is de nieuwe beste bijl."
+}

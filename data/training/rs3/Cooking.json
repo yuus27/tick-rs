@@ -1,0 +1,166 @@
+{
+ "skill": "Cooking",
+ "checked": "2026-12-04",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "low_c",
+   "from": 1,
+   "to": 28,
+   "kind": "best",
+   "title": "Shrimp, dan trout",
+   "where": "Een range of vuur",
+   "why": "Snel weg door de eerste levels. Op een bonfire krijg je 10% meer XP.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    42000,
+    98000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Cooking training"
+    }
+   ]
+  },
+  {
+   "id": "sweetcorn",
+   "from": 28,
+   "to": 52,
+   "kind": "best",
+   "title": "Sweetcorn",
+   "where": "Een range",
+   "why": "Rond 145K XP per uur.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    145600
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Cooking training"
+    }
+   ]
+  },
+  {
+   "id": "desertsole",
+   "from": 52,
+   "to": 66,
+   "kind": "best",
+   "title": "Desert sole",
+   "where": "Menaphos Port District",
+   "why": "Rond 200K XP per uur.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    199500
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Cooking training"
+    }
+   ]
+  },
+  {
+   "id": "ghostly",
+   "from": 66,
+   "to": 80,
+   "kind": "best",
+   "title": "Ghostly sole",
+   "where": "City of Um",
+   "why": "Rond 224K XP per uur. Vis hem zelf AFK bij de Reflection Pool.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    224000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "req": {
+    "quests": [
+     "Necromancy!"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Cooking training"
+    }
+   ]
+  },
+  {
+   "id": "fish80",
+   "from": 80,
+   "to": 99,
+   "kind": "best",
+   "title": "Beltfish, sharks, rocktails, jellyfish",
+   "where": "Een range",
+   "why": "Met cooking gauntlets brand je bijna niets meer aan.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    231000,
+    329000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Cooking training"
+    }
+   ]
+  },
+  {
+   "id": "sailfish",
+   "from": 99,
+   "to": 110,
+   "kind": "best",
+   "title": "Sailfish",
+   "where": "Een range",
+   "why": "Rond 380K XP per uur. Met een Cooking cape of gauntlets brand je niets aan.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    378000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Cooking training"
+    }
+   ]
+  },
+  {
+   "id": "bait",
+   "from": 1,
+   "to": 110,
+   "kind": "afk",
+   "title": "Bait and Switch",
+   "where": "Menaphos VIP-gebied",
+   "why": "Passieve Cooking-XP, rond 90K per uur.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    90000
+   ],
+   "src": [
+    {
+     "wiki": "Pay-to-play Cooking training"
+    }
+   ]
+  }
+ ],
+ "notes": "Portable ranges zijn sinds de late-game rebalance (november 2026) uit het spel."
+}

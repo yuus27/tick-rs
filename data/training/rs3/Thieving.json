@@ -1,0 +1,193 @@
+{
+ "skill": "Thieving",
+ "checked": "2026-12-04",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "bandits",
+   "from": 1,
+   "to": 55,
+   "kind": "best",
+   "title": "Bandits pickpocketen",
+   "where": "Pollnivneach",
+   "why": "Auto-pickpocket herhaalt tot je betrapt wordt of je inventory vol is: rustig en snel genoeg voor de eerste levels.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    87000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Thieving training"
+    }
+   ]
+  },
+  {
+   "id": "knights",
+   "from": 55,
+   "to": 62,
+   "kind": "best",
+   "title": "Knights of Ardougne",
+   "where": "Ardougne",
+   "why": "Klassieke pickpocket-plek. Ardougne-achievements maken het beter.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Thieving training"
+    }
+   ]
+  },
+  {
+   "id": "safes1",
+   "from": 62,
+   "to": 90,
+   "kind": "best",
+   "title": "Safecracking",
+   "where": "Misthalin (62+), Asgarnia (76+), Kandarin (83+)",
+   "why": "Spring tussen kluizen die elke ongeveer 5 minuten resetten. Tot 300K, 500K en 600K XP per uur in de drie regio's. Je moet wel actief zijn. Je hebt de Thieves' Guild-capers nodig om te mogen kraken.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    300000,
+    600000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Thieving training"
+    }
+   ]
+  },
+  {
+   "id": "crux",
+   "from": 83,
+   "to": 95,
+   "kind": "afk",
+   "title": "Crux Eqal Knights pickpocketen",
+   "where": "Het Crux Eqal-gebied",
+   "why": "Veel rustiger dan safecracking: rond 220K XP per uur.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    222000
+   ],
+   "src": [
+    {
+     "wiki": "Pay-to-play Thieving training"
+    }
+   ]
+  },
+  {
+   "id": "hidden",
+   "from": 90,
+   "to": 95,
+   "kind": "best",
+   "title": "Hidden safes",
+   "where": "Rogues' Castle, Zemouregal's fort",
+   "why": "Tot 950K XP per uur, met 10 minuten cooldown per kluis.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    950000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "quests": [
+     "Curse of Arrav"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Thieving training"
+    }
+   ]
+  },
+  {
+   "id": "vault",
+   "from": 95,
+   "to": 108,
+   "kind": "best",
+   "title": "Heist: Vault of Hereditas",
+   "where": "Spreek Liara",
+   "why": "Het nieuwe Heists-systeem (Thieving 120): een actieve route, 1,2 à 1,35M XP per uur.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    1200000,
+    1350000
+   ],
+   "req": {
+    "quests": [
+     "Breaking the Seal"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Thieving training"
+    },
+    {
+     "wiki": "Heists"
+    }
+   ]
+  },
+  {
+   "id": "arsenal",
+   "from": 108,
+   "to": 120,
+   "kind": "best",
+   "title": "Heist: Asuran Arsenal",
+   "where": "Spreek Liara",
+   "why": "De snelste Thieving-XP: 1,6 à 2,3M per uur. Pas op voor traps: als je doodgaat, ben je je buit kwijt.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    1600000,
+    2260000
+   ],
+   "src": [
+    {
+     "wiki": "Pay-to-play Thieving training"
+    },
+    {
+     "wiki": "Heists"
+    }
+   ]
+  },
+  {
+   "id": "vyrecons",
+   "from": 118,
+   "to": 120,
+   "kind": "afk",
+   "title": "Vyrelord consumers pickpocketen",
+   "where": "Darkmeyer",
+   "why": "De AFK-optie aan de top, rond 630K XP per uur.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    628000
+   ],
+   "req": {
+    "quests": [
+     "River of Blood"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Thieving training"
+    }
+   ]
+  }
+ ],
+ "notes": "Thieving gaat sinds november 2025 tot 120. Heists vervangen de oude top-methodes."
+}

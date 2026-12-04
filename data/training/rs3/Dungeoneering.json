@@ -1,0 +1,65 @@
+{
+ "skill": "Dungeoneering",
+ "checked": "2026-12-04",
+ "status": "te controleren",
+ "methods": [
+  {
+   "id": "sinkholes",
+   "from": 1,
+   "to": 120,
+   "kind": "best",
+   "title": "Sinkholes",
+   "where": "Daemonheim (elk uur)",
+   "why": "Korte events met een flinke XP-bonus. Doe er zoveel als je kunt.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Dungeoneering training"
+    }
+   ]
+  },
+  {
+   "id": "floors",
+   "from": 1,
+   "to": 120,
+   "kind": "best",
+   "title": "Floors in Daemonheim",
+   "where": "Daemonheim",
+   "why": "Large dungeons op complexity 6, met een groep het snelst. Rush de vroege floors.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Dungeoneering training"
+    }
+   ]
+  },
+  {
+   "id": "elite",
+   "from": 50,
+   "to": 120,
+   "kind": "alt",
+   "title": "Elite dungeons",
+   "where": "Daemonheim",
+   "why": "Combineer combat met Dungeoneering-XP en goede drops.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Elite Dungeons"
+    }
+   ]
+  }
+ ],
+ "notes": "Ik heb deze skill nog niet tegen de wiki-pagina gecheckt; de meta-scout pakt hem als eerste op."
+}

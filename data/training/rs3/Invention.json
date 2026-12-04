@@ -1,0 +1,111 @@
+{
+ "skill": "Invention",
+ "checked": "2026-12-04",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "tut_i",
+   "from": 1,
+   "to": 4,
+   "kind": "best",
+   "title": "Tutorial en disassemblen",
+   "where": "Invention Guild",
+   "why": "Rond de tutorial af met perfect optimisation. Invention vraagt 80 Crafting, Divination en Smithing.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "skills": {
+     "Crafting": 80,
+     "Divination": 80,
+     "Smithing": 80
+    }
+   },
+   "src": [
+    {
+     "wiki": "Invention training"
+    }
+   ]
+  },
+  {
+   "id": "augment",
+   "from": 4,
+   "to": 27,
+   "kind": "best",
+   "title": "T70–75-items augmenten en disassemblen",
+   "where": "Overal",
+   "why": "Breng twee items naar level 5 en disassemble ze. Goedkoper maar langzamer: divine charges maken van magic logs.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Invention training"
+    }
+   ]
+  },
+  {
+   "id": "siphon",
+   "from": 27,
+   "to": 86,
+   "kind": "best",
+   "title": "T90-items sifonen met een XP Capacitor",
+   "where": "Overal",
+   "why": "Siphon op level 9 met een XP Capacitor 5000. Combat (en Slayer of bossen) is de snelste manier om items te levelen.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Invention training"
+    }
+   ]
+  },
+  {
+   "id": "gizmos",
+   "from": 86,
+   "to": 120,
+   "kind": "best",
+   "title": "Timeworn ancient gizmos",
+   "where": "Overal",
+   "why": "Heel snel, maar heel duur: rond 1 miljoen GP per gizmo.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "cost",
+    "note": "Zeer duur"
+   },
+   "src": [
+    {
+     "wiki": "Invention training"
+    }
+   ]
+  },
+  {
+   "id": "combat_i",
+   "from": 27,
+   "to": 120,
+   "kind": "afk",
+   "title": "Items levelen bij combat",
+   "where": "Waar je combat traint",
+   "why": "Het rustigste: je verdient Invention-XP terwijl je slayer of bossen doet.",
+   "effort": "afk",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Invention training"
+    }
+   ]
+  }
+ ],
+ "notes": "De alchemiser-machines zijn bij de late-game rebalance (november 2026) afgezwakt."
+}

@@ -1,0 +1,224 @@
+{
+ "skill": "Mining",
+ "checked": "2026-12-04",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "core1",
+   "from": 1,
+   "to": 30,
+   "kind": "best",
+   "title": "Copper/tin, dan iron en coal",
+   "where": "Lumbridge, Burthorpe, Falador West",
+   "why": "Gewoon de beste rots voor je level. Steeds AFK: je stamina houdt het tempo hoog.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    5000,
+    26000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Mining training"
+    }
+   ]
+  },
+  {
+   "id": "core2",
+   "from": 30,
+   "to": 60,
+   "kind": "best",
+   "title": "Mithril, adamantite/luminite, runite",
+   "where": "Varrock, Rimmington, Fight Arena",
+   "why": "Elke tier een stap omhoog in XP. Luminite bij Ourania is fijn omdat je hem meteen kunt smelten.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    38000,
+    64000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Mining training"
+    }
+   ]
+  },
+  {
+   "id": "core3",
+   "from": 60,
+   "to": 80,
+   "kind": "best",
+   "title": "Orichalcite/drakolith, dan phasmatite/necrite",
+   "where": "Mining Guild, Uzer, Wilderness",
+   "why": "Stabiele AFK-XP. Phasmatite vraagt Hard Daemonheim-achievements.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    74000,
+    95000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Mining training"
+    }
+   ]
+  },
+  {
+   "id": "exalted",
+   "from": 65,
+   "to": 120,
+   "kind": "alt",
+   "title": "Exalted Quarry (nieuw)",
+   "where": "Ten zuiden van Heathervein, Havenhythe",
+   "why": "Nieuw in 2026: mine essence lumps (65), chunks (85) of slabs (105) en verwerk ze tot essence. Traint Mining en Crafting tegelijk, en de exalted essence kun je bij altaren gebruiken. Volgens spelers sterke XP voor mid- en late game. Exacte XP per uur volgt nog.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "skills": {
+     "Crafting": 51
+    }
+   },
+   "src": [
+    {
+     "wiki": "Exalted Quarry"
+    },
+    {
+     "wiki": "Update:Havenhythe Part II: Journey into the East!"
+    }
+   ]
+  },
+  {
+   "id": "banite",
+   "from": 80,
+   "to": 89,
+   "kind": "best",
+   "title": "Banite",
+   "where": "Pirates' Hideout",
+   "why": "Forge en anvil naast de mijn en een metal bank. Prima AFK.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    104000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Mining training"
+    }
+   ]
+  },
+  {
+   "id": "corrupted",
+   "from": 89,
+   "to": 97,
+   "kind": "best",
+   "title": "Corrupted ore",
+   "where": "Prifddinas",
+   "why": "Rond 146K XP per uur zonder stamina te verbruiken. De ore is niet verhandelbaar: smith hem meteen voor Smithing-XP.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    146000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "quests": [
+     "Plague's End"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Mining training"
+    }
+   ]
+  },
+  {
+   "id": "animica",
+   "from": 90,
+   "to": 97,
+   "kind": "afk",
+   "title": "Light/dark animica",
+   "where": "Lletya, Anachronia",
+   "why": "Iets minder XP dan corrupted ore, maar zonder Prifddinas.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    124000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Mining training"
+    }
+   ]
+  },
+  {
+   "id": "crablets",
+   "from": 97,
+   "to": 100,
+   "kind": "best",
+   "title": "Alaea crablets",
+   "where": "Uncharted Isles",
+   "why": "Rond 207K XP per uur. Met sea salt koop je chimes. Let op de dagelijkse limiet per kolonie.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    207000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "quests": [
+     "Impressing the Locals"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Mining training"
+    }
+   ]
+  },
+  {
+   "id": "primal",
+   "from": 100,
+   "to": 120,
+   "kind": "best",
+   "title": "Primal ores",
+   "where": "Daemonheim (promethium-rotsen)",
+   "why": "De high-level ores: sneller naarmate je level stijgt.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    143000,
+    250000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Mining training"
+    }
+   ]
+  }
+ ]
+}

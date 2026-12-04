@@ -1,0 +1,158 @@
+{
+ "skill": "Ranged",
+ "checked": "2026-12-04",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "shattered_r",
+   "from": 1,
+   "to": 66,
+   "kind": "best",
+   "title": "Shattered Worlds",
+   "where": "Minigame (Shattered Worlds)",
+   "why": "Veilig en zonder kosten: tot ongeveer 66 is dit voor mains én ironmen een fijne route. Gebruik Revolution en vermijd de mutator Feeling Pumped.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Shattered Worlds"
+    },
+    {
+     "wiki": "Ironman Mode/Guide/Efficient Ironman Pathway Guide"
+    }
+   ]
+  },
+  {
+   "id": "ivar",
+   "from": 50,
+   "to": 66,
+   "kind": "alt",
+   "title": "Ivar, King of Bones",
+   "where": "Visions of Havenhythe (instance)",
+   "why": "Goede XP rond 50–60 en elke kill geeft een colossal bone (400 Prayer-XP als je hem begraaft).",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    128000
+   ],
+   "req": {
+    "quests": [
+     "Visions of Havenhythe"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Magic training"
+    }
+   ]
+  },
+  {
+   "id": "abyss_r",
+   "from": 45,
+   "to": 70,
+   "kind": "alt",
+   "title": "Abyssal creatures met chinchompa's",
+   "where": "Buitenste ring van de Abyss",
+   "why": "Chinchompa's raken hele groepen tegelijk. Aggressief en dichtbij elkaar, dus veel XP voor weinig moeite.",
+   "effort": "actief",
+   "iron": true,
+   "req": {
+    "quests": [
+     "Enter the Abyss"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Ranged training"
+    }
+   ]
+  },
+  {
+   "id": "mhek_r",
+   "from": 60,
+   "to": 70,
+   "kind": "best",
+   "title": "Flesh-hatcher Mhekarnahz",
+   "where": "Instance (entry-level boss)",
+   "why": "50% extra combat-XP per schade, de snelste route richting 70.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "skills": {
+     "Dungeoneering": 40
+    }
+   },
+   "src": [
+    {
+     "wiki": "Flesh-hatcher Mhekarnahz"
+    }
+   ]
+  },
+  {
+   "id": "bogolins",
+   "from": 70,
+   "to": 120,
+   "kind": "best",
+   "title": "Sanguine bogolins",
+   "where": "Globin Village, ten zuiden van Fenmoor (Havenhythe)",
+   "why": "Ze geven 50% meer combat-XP dan andere monsters met evenveel life points en zijn altijd agressief. Met een Havensilver-bow of -wapen (+2) doe je extra schade en raak je veel vaker. Ze slaan wel hard en het is er vaak druk, dus neem goede sustain mee. Crimson ichor-drops maken het bovendien winstgevend.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    880000,
+    1000000
+   ],
+   "gp": {
+    "type": "profit",
+    "note": "Crimson ichor is goed geld waard"
+   },
+   "req": {
+    "quests": [
+     "Heralds of Crimson"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Sanguine bogolin"
+    },
+    {
+     "wiki": "Pay-to-play melee training"
+    }
+   ]
+  },
+  {
+   "id": "vyres_r",
+   "from": 80,
+   "to": 120,
+   "kind": "afk",
+   "title": "Vyrelords en vyreladies",
+   "where": "Darkmeyer (River of Blood)",
+   "why": "Rustiger dan bogolins en goed vol te houden. Met de Sunspear erbij krijg je ook nog Prayer- en Firemaking-XP.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    450000,
+    490000
+   ],
+   "req": {
+    "quests": [
+     "River of Blood"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play melee training"
+    }
+   ]
+  }
+ ],
+ "notes": "Vanaf 45 zijn chinchompa's het snelste ranged-wapen tegen groepen. Gebruik overloads of extreme potions als je ze hebt."
+}

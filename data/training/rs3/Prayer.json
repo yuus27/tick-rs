@@ -1,0 +1,142 @@
+{
+ "skill": "Prayer",
+ "checked": "2026-12-04",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "ivar_p",
+   "from": 1,
+   "to": 70,
+   "kind": "cheap",
+   "title": "Ivar, King of Bones",
+   "where": "Visions of Havenhythe (instance)",
+   "why": "Elke kill geeft gegarandeerd een colossal bone: 400 XP per bot. Haalbaar vanaf ongeveer combat 50, en meteen ook combat-XP.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "quests": [
+     "Visions of Havenhythe"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Prayer training"
+    }
+   ]
+  },
+  {
+   "id": "chapel",
+   "from": 1,
+   "to": 120,
+   "kind": "best",
+   "title": "Kapel in Fort Forinthry",
+   "where": "Fort Forinthry",
+   "why": "Tot +300% XP op tier 3, met een bank chest naast de deur. Even snel als een gilded altar, maar makkelijker en rustiger. Kruiden op de branders sparen soms botten.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "cost",
+    "consumes": [
+     {
+      "item": "Dragon bones",
+      "perHour": 1800
+     }
+    ]
+   },
+   "req": {
+    "skills": {
+     "Construction": 15
+    }
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Prayer training"
+    }
+   ]
+  },
+  {
+   "id": "gilded",
+   "from": 75,
+   "to": 120,
+   "kind": "alt",
+   "title": "Gilded altar in je huis",
+   "where": "Player-owned house",
+   "why": "Ook tot +350% XP. Je moet wel incense burners aansteken met clean marrentill.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "cost",
+    "consumes": [
+     {
+      "item": "Dragon bones",
+      "perHour": 1800
+     }
+    ]
+   },
+   "req": {
+    "skills": {
+     "Construction": 75
+    }
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Prayer training"
+    }
+   ]
+  },
+  {
+   "id": "powder",
+   "from": 1,
+   "to": 120,
+   "kind": "alt",
+   "title": "Powders of burial",
+   "where": "Overal (botten begraven)",
+   "why": "De snelste Prayer-XP, maar ook verreweg de duurste: tot een paar miljoen XP per uur.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    1460000,
+    3650000
+   ],
+   "gp": {
+    "type": "cost",
+    "note": "Veel botten en powders per uur"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Prayer training"
+    }
+   ]
+  },
+  {
+   "id": "sunspear",
+   "from": 80,
+   "to": 120,
+   "kind": "afk",
+   "title": "Vyres met de Sunspear",
+   "where": "Darkmeyer",
+   "why": "Combat plus 150–250K Prayer- en Firemaking-XP per uur, en de Sunspear vult je prayer bij.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    266000,
+    400000
+   ],
+   "req": {
+    "quests": [
+     "River of Blood"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Prayer training"
+    }
+   ]
+  }
+ ],
+ "notes": "Gebruik een bonecrusher en ectoplasmator bij combat: gratis Prayer-XP."
+}

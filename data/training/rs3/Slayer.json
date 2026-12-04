@@ -1,0 +1,106 @@
+{
+ "skill": "Slayer",
+ "checked": "2026-12-04",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "jacq",
+   "from": 1,
+   "to": 9,
+   "kind": "best",
+   "title": "Jacquelyn",
+   "where": "Lumbridge",
+   "why": "Geeft al Slayer points en heeft geen eisen.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Slayer training"
+    }
+   ]
+  },
+  {
+   "id": "vannaka",
+   "from": 9,
+   "to": 45,
+   "kind": "best",
+   "title": "Vannaka (of The Raptor)",
+   "where": "Edgeville",
+   "why": "Vannaka vanaf 30 combat. The Raptor schaalt mee met je level maar geeft weinig points op lage levels.",
+   "effort": "actief",
+   "iron": true,
+   "src": [
+    {
+     "wiki": "Slayer training"
+    }
+   ]
+  },
+  {
+   "id": "chaeldar",
+   "from": 45,
+   "to": 75,
+   "kind": "best",
+   "title": "Mazchna, dan Chaeldar",
+   "where": "Canifis, Zanaris",
+   "why": "Chaeldar (75 combat, Lost City) geeft 10 points per taak.",
+   "effort": "actief",
+   "iron": true,
+   "req": {
+    "quests": [
+     "Lost City"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Slayer training"
+    }
+   ]
+  },
+  {
+   "id": "duradel",
+   "from": 75,
+   "to": 99,
+   "kind": "best",
+   "title": "Sumona, dan Duradel/Lapalok",
+   "where": "Pollnivneach, Shilo Village",
+   "why": "Duradel vanaf 100 combat en 50 Slayer. Rond 90 combat kun je ook The Raptor gebruiken tot je Kuradal hebt.",
+   "effort": "actief",
+   "iron": true,
+   "req": {
+    "quests": [
+     "Smoking Kills"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Slayer training"
+    }
+   ]
+  },
+  {
+   "id": "kuradal",
+   "from": 99,
+   "to": 120,
+   "kind": "best",
+   "title": "Kuradal, dan Morvran en Laniakea",
+   "where": "Ancient Cavern, Prifddinas, Anachronia",
+   "why": "Hoe hoger de master, hoe meer points. Blokkeer trage taken (100 points) en sla vervelende over (30 points).",
+   "effort": "actief",
+   "iron": true,
+   "req": {
+    "quests": [
+     "Barbarian Firemaking"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Slayer training"
+    }
+   ]
+  }
+ ],
+ "notes": "Sinds de late-game rebalance (november 2026) geven Slayer-masks en -helms geen extra XP of dubbele loot meer, maar de drop rates op Slayer-monsters zijn flink omhoog."
+}

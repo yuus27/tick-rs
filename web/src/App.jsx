@@ -1,15 +1,15 @@
-import { Component, Suspense, lazy, useEffect } from 'react';
+import { Component, Suspense, lazy, useEffect, useLayoutEffect } from 'react';
 import { useApp } from './lib/store.jsx';
 import { useRoute } from './lib/router.js';
 import Sidebar from './components/Sidebar.jsx';
 import Topbar from './components/Topbar.jsx';
-import { Icon, ErrorBox, Skel } from './components/ui.jsx';
+import { Icon, ErrorBox, Skel, BrandRune } from './components/ui.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import FirstRun from './components/FirstRun.jsx';
 import WhatsNew from './components/WhatsNew.jsx';
 import AiSync from './components/AiSync.jsx';
 import WealthWatcher from './components/WealthWatcher.jsx';
-import { themeOf, INGAME_ACCENT } from './lib/theme.js';
+import { themeColors } from './lib/theme.js';
 import LevelWatcher from './components/LevelWatcher.jsx';
 import { MusicEngine } from './components/Music.jsx';
 import Watcher from './components/Watcher.jsx';
@@ -115,29 +115,52 @@ function View({ route }) {
 export default function App() {
   const { ready, cfg, game, toasts, settings, dismissToast } = useApp();
   const route = useRoute();
-  const theme = themeOf(settings);
+  const colors = themeColors(settings, game, cfg);
 
-  useEffect(() => {
+  // useLayoutEffect: de kleuren staan er al vóór het tekenen, zodat een overgang (View Transition) het nieuwe thema vastlegt
+  useLayoutEffect(() => {
     const root = document.documentElement;
     const r = root.style;
-    const a = theme === 'ingame' ? INGAME_ACCENT[game] || INGAME_ACCENT.osrs : { accent: cfg.accent, soft: cfg.accentSoft, ink: cfg.accentInk };
-    r.setProperty('--acc', a.accent);
-    r.setProperty('--acc-soft', a.soft);
-    r.setProperty('--acc-ink', a.ink);
-    root.dataset.theme = theme;
+    r.setProperty('--acc', colors.accent);
+    r.setProperty('--acc-soft', colors.soft);
+    r.setProperty('--acc-ink', colors.ink);
+    root.dataset.theme = colors.theme;
+    root.dataset.base = colors.base;
     root.dataset.game = game;
+    root.style.colorScheme = colors.base === 'dag' ? 'light' : 'dark';
     document.title = `tick. · ${cfg.short}`;
-  }, [cfg, game, theme]);
+    // Onthouden voor de volgende start, zodat het laadscherm meteen in het goede thema staat
+    try { localStorage.setItem('tick.look', JSON.stringify({ theme: colors.theme, base: colors.base, game, acc: colors.accent, soft: colors.soft, ink: colors.ink })); } catch { /* geen opslag */ }
+  }, [cfg, game, colors.theme, colors.base, colors.accent, colors.soft, colors.ink]);
 
   useEffect(() => { window.scrollTo({ top: 0 }); }, [route.path]);
   useEffect(() => { if (ready) prefetchPages(); }, [ready]);
 
+  // Spotlight: een zachte gloed volgt de muis over kaarten. Eén luisteraar voor de hele app, hooguit één keer per frame.
+  useEffect(() => {
+    if (!window.matchMedia?.('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    let lit = null, raf = 0, ev = null;
+    const paint = () => {
+      raf = 0;
+      const card = ev?.target?.closest?.('.card');
+      if (card !== lit) { lit?.classList.remove('lit'); lit = card || null; lit?.classList.add('lit'); }
+      if (lit) { const r = lit.getBoundingClientRect(); lit.style.setProperty('--mx', `${ev.clientX - r.left}px`); lit.style.setProperty('--my', `${ev.clientY - r.top}px`); }
+    };
+    const move = (e) => { ev = e; if (!raf) raf = requestAnimationFrame(paint); };
+    const leave = () => { lit?.classList.remove('lit'); lit = null; };
+    document.addEventListener('pointermove', move, { passive: true });
+    document.addEventListener('pointerleave', leave);
+    return () => { document.removeEventListener('pointermove', move); document.removeEventListener('pointerleave', leave); cancelAnimationFrame(raf); };
+  }, []);
+
   if (!ready) {
     return (
-      <div style={{ height: '100%', display: 'grid', placeItems: 'center' }}>
-        <div className="col" style={{ alignItems: 'center', gap: 14 }}>
-          <span className="brand-mark" style={{ width: 54, height: 54, borderRadius: 16 }}><i /></span>
-          <span className="dim small">tick. laden…</span>
+      <div className="boot">
+        <div className="boot-in">
+          <BrandRune size={72} />
+          <span className="boot-name">tick<b>.</b></span>
+          <span className="boot-bar" aria-hidden="true"><i /></span>
+          <span className="sr-only">tick. laden…</span>
         </div>
       </div>
     );

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import ThemeCard from '../components/ThemeCard.jsx';
 import { useApp } from '../lib/store.jsx';
 import { playerApi, storeGet } from '../lib/api.js';
 import { GAMES } from '../lib/games.js';
@@ -348,16 +349,10 @@ export default function Settings() {
         <AccountsCard g="osrs" />
         <AccountsCard g="rs3" />
       </section>
+      <ThemeCard />
       <section className="grid g2">
         <div className="card col" style={{ gap: 14 }}>
-          <h3 className="h">Thema</h3>
-          <div className="row between wrap">
-            <span>Uiterlijk van tick.</span>
-            <div className="seg" role="group" aria-label="Thema">
-              {[['ingame', 'In-game'], ['strak', 'Strak']].map(([k, l]) => <button key={k} type="button" className={themeOf(settings) === k ? 'on' : ''} aria-pressed={themeOf(settings) === k} onClick={() => update('settings', (s) => ({ ...s, theme: k }))}>{l}</button>)}
-            </div>
-          </div>
-          <span className="small dim">In-game: steen en goud bij OSRS, staal en goud bij RS3, met echte game-plaatjes (munten, capes, NPC's). Strak: het rustige, minimale uiterlijk.</span>
+          <h3 className="h">Geluid</h3>
           <div className="row between"><span>RuneScape-muziek</span><Toggle on={!!settings.music?.on} onChange={(v) => update('settings', (s) => ({ ...s, music: { vol: 0.35, ...(s.music || {}), on: v } }))} label="Muziek" /></div>
           <span className="small dim">Gestreamd van de RuneScape Wiki. Volume en nummer regel je met de muziekknop in de bovenbalk.</span>
           <h3 className="h" style={{ marginTop: 6 }}>Meldingen en weergave</h3>

@@ -1,0 +1,321 @@
+/* =====================================================================
+   tick. 2.0: basis (nacht / schemer / dag) × sfeer (in-game / strak) × game
+   Komt na styles.css en theme-ingame.css en overschrijft waar nodig.
+   ===================================================================== */
+
+:root { --f-display: var(--f-head); --glow2: transparent; --ring: rgba(0,0,0,.6); --shadow: rgba(0,0,0,.75); --sheen: rgba(255,255,255,.16); }
+
+/* ---------- In-game · OSRS: steen en goud ---------- */
+html[data-theme='ingame'][data-game='osrs'] {
+  --bg: #0B0907; --bg2: #110D09; --s1: #18130D; --s2: #201911; --s3: #2A2117;
+  --line: #362B1D; --line2: #4A3D2B;
+  --tx: #F2E9D6; --tx2: #DDD0B6; --mut: #BBAA8C; --dim: #9F8F74;
+  --panel: linear-gradient(180deg, #1C160F 0%, #15100B 100%);
+  --well: linear-gradient(180deg, #100C08, #0C0906);
+  --bevel: inset 0 1px 0 rgba(255,220,160,.07), 0 0 0 1px #000;
+  --side-bg: linear-gradient(180deg, #120E0A, #0B0806);
+  --glow: rgba(233,184,90,.10);
+  --title: #FF981F;
+  --f-display: 'Cinzel', Georgia, serif;
+}
+/* ---------- In-game · RS3: staal en gloed ---------- */
+html[data-theme='ingame'][data-game='rs3'] {
+  --bg: #070A12; --bg2: #0A101C; --s1: #0E1626; --s2: #132036; --s3: #1A2A44;
+  --line: #1E2D44; --line2: #2F4560;
+  --tx: #E8F0FA; --tx2: #CBD8E8; --mut: #9FB3CB; --dim: #8599B2;
+  --panel: linear-gradient(180deg, rgba(22,34,56,.94) 0%, rgba(12,20,34,.94) 100%);
+  --well: linear-gradient(180deg, #0B1220, #08101B);
+  --bevel: inset 0 1px 0 rgba(190,220,255,.12), 0 0 0 1px #02040A;
+  --side-bg: linear-gradient(180deg, #0A1120, #070B14);
+  --glow: rgba(127,203,255,.11); --glow2: rgba(170,150,255,.09);
+  --tone-y: #FFE36B;
+  --title: #EAF2FC;
+}
+
+/* ---------- Schemer: zachter donker ---------- */
+html[data-base='schemer'] {
+  --bg: #12151B; --bg2: #171B22; --s1: #1C2129; --s2: #232933; --s3: #2B323D;
+  --line: #2E3540; --line2: #3A4350;
+  --tx: #EEF0F3; --tx2: #CDD2DA; --mut: #A4ABB6; --dim: #8D95A2;
+}
+html[data-theme='ingame'][data-game='osrs'][data-base='schemer'] {
+  --bg: #1A150F; --bg2: #211B13; --s1: #2A2218; --s2: #32291D; --s3: #3C3123;
+  --line: #4E4130; --line2: #605039;
+  --tx: #F5EDDC; --tx2: #E2D5BB; --mut: #C6B597; --dim: #AE9D80;
+  --panel: linear-gradient(180deg, #342B1F 0%, #2A2219 100%);
+  --well: linear-gradient(180deg, #1E1912, #19140E);
+  --side-bg: linear-gradient(180deg, #1E1912, #16110C);
+  --glow: rgba(233,184,90,.12);
+}
+html[data-theme='ingame'][data-game='rs3'][data-base='schemer'] {
+  --bg: #0F1726; --bg2: #142036; --s1: #1A2942; --s2: #20304C; --s3: #283A58;
+  --line: #33496A; --line2: #3F5880;
+  --tx: #EDF3FB; --tx2: #D2DDEB; --mut: #A9BCD3; --dim: #93A7C0;
+  --panel: linear-gradient(180deg, #1E2F4B 0%, #17253D 100%);
+  --well: linear-gradient(180deg, #121D31, #0F192B);
+  --side-bg: linear-gradient(180deg, #121D31, #0D1626);
+  --glow: rgba(127,203,255,.13);
+}
+
+/* ---------- Dag: licht ---------- */
+html[data-base='dag'] {
+  --bg: #F4F5F8; --bg2: #ECEEF2; --s1: #FFFFFF; --s2: #F3F4F7; --s3: #E6E9EE;
+  --line: #E0E3E9; --line2: #CBD1DA;
+  --tx: #15181D; --tx2: #2D333C; --mut: #59606C; --dim: #6C7380;
+  --up: #12804B; --down: #BF4124; --blue: #1F64C7;
+  --ring: rgba(20,24,32,.12); --shadow: rgba(30,36,48,.16); --sheen: rgba(255,255,255,.45);
+}
+html[data-theme='ingame'][data-game='osrs'][data-base='dag'] {
+  --bg: #F3ECDD; --bg2: #EAE1CD; --s1: #FFFCF5; --s2: #F6EFE0; --s3: #E9DEC6;
+  --line: #DED0B2; --line2: #C9B48C;
+  --tx: #2A1E0E; --tx2: #4A3A22; --mut: #6A583B; --dim: #7E6C50;
+  --panel: linear-gradient(180deg, #FFFCF5 0%, #F8F1E2 100%);
+  --well: linear-gradient(180deg, #EFE6D2, #F4ECDC);
+  --bevel: inset 0 1px 0 #fff, 0 0 0 1px rgba(90,62,20,.14);
+  --side-bg: linear-gradient(180deg, #EFE6D3, #E8DDC6);
+  --glow: rgba(200,140,40,.14);
+  --tone-y: #8A6400; --tone-k: #2A1E0E; --tone-m: #0E7A42;
+  --q-done: #13803A; --q-start: #8A6400; --q-none: #B3362A;
+  --up: #12804B; --down: #BF4124; --blue: #1F64C7;
+  --title: #A8530C;
+}
+html[data-theme='ingame'][data-game='rs3'][data-base='dag'] {
+  --bg: #EDF1F7; --bg2: #E3E9F2; --s1: #FFFFFF; --s2: #F2F5FA; --s3: #E1E8F2;
+  --line: #D3DCE8; --line2: #B6C4D7;
+  --tx: #0F1B2E; --tx2: #26364F; --mut: #4E5F79; --dim: #617290;
+  --panel: linear-gradient(180deg, #FFFFFF 0%, #F6F9FD 100%);
+  --well: linear-gradient(180deg, #E8EEF6, #EEF2F8);
+  --bevel: inset 0 1px 0 #fff, 0 0 0 1px rgba(20,50,100,.10);
+  --side-bg: linear-gradient(180deg, #E6ECF5, #DFE6F0);
+  --glow: rgba(60,140,220,.12); --glow2: rgba(120,100,230,.08);
+  --tone-y: #7A6200; --tone-k: #0F1B2E; --tone-m: #0E7A42;
+  --q-done: #13803A; --q-start: #7A6200; --q-none: #B3362A;
+  --up: #12804B; --down: #BF4124; --blue: #1F64C7;
+  --title: #13315E;
+}
+
+/* Dag: wat in de donkere thema's vast op donker stond */
+html[data-base='dag'] body { background: var(--bg); }
+html[data-theme='ingame'][data-base='dag'] body { background: radial-gradient(1200px 620px at 72% -12%, var(--glow), transparent 60%), var(--bg); }
+html[data-base='dag'] ::-webkit-scrollbar-thumb { background: #C9CED8; border-color: var(--bg); }
+html[data-base='dag'] ::-webkit-scrollbar-thumb:hover { background: #AEB5C2; }
+html[data-base='dag'] .ambient .grain { display: none; }
+html[data-base='dag'] .ambient .orb { opacity: .12; }
+html[data-base='dag'] .side { background: color-mix(in srgb, var(--bg2) 90%, transparent); }
+html[data-base='dag'] .top { background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom-color: var(--line); }
+html[data-base='dag'] .suggest, html[data-base='dag'] .toast, html[data-base='dag'] .tk-mapbox, html[data-base='dag'] .tk-mapcoord { background: color-mix(in srgb, var(--s1) 96%, transparent); }
+html[data-base='dag'] .card { background: var(--s1); box-shadow: 0 1px 2px var(--ring), 0 10px 30px -18px var(--shadow); }
+html[data-base='dag'] .card.hover:hover { box-shadow: 0 1px 2px var(--ring), 0 22px 44px -22px var(--shadow); }
+html[data-base='dag'] .btn:hover, html[data-base='dag'] .chip:hover { border-color: var(--dim); }
+html[data-base='dag'] .bar { background: var(--s3); border-color: transparent; box-shadow: none; }
+html[data-base='dag'] .bar.big > span { color: var(--tx); text-shadow: 0 0 4px rgba(255,255,255,.9); }
+html[data-base='dag'] .skel::after { background: linear-gradient(90deg, transparent, rgba(0,0,0,.05), transparent); }
+html[data-base='dag'] .num, html[data-base='dag'] .orb-val, html[data-base='dag'] .gp-n, html[data-base='dag'] h1.title { text-shadow: none !important; }
+html[data-base='dag'] .orb-stat.hp .orb-val, html[data-base='dag'] .orb-stat.pray .orb-val { color: var(--up); }
+html[data-base='dag'] .orb-stat.qp .orb-val, html[data-base='dag'] .orb-stat.cmb .orb-val { color: var(--tone-y); }
+html[data-base='dag'] .ge-slot-bar { background: var(--s3); border-color: var(--line2); }
+html[data-base='dag'][data-theme='ingame'] .card { background: var(--panel); box-shadow: var(--bevel), 0 10px 30px -18px var(--shadow); }
+html[data-base='dag'][data-theme='ingame'] .me, html[data-base='dag'][data-theme='ingame'] .switch, html[data-base='dag'][data-theme='ingame'] .seg,
+html[data-base='dag'][data-theme='ingame'] .gameswitch, html[data-base='dag'][data-theme='ingame'] .search-box, html[data-base='dag'][data-theme='ingame'] .input,
+html[data-base='dag'][data-theme='ingame'] .skill-tile, html[data-base='dag'][data-theme='ingame'] .icon-tile, html[data-base='dag'][data-theme='ingame'] .ge-slot { box-shadow: inset 0 1px 2px rgba(60,40,10,.10); }
+html[data-base='dag'] .toggle:not(.on) { background: #C3C9D3; box-shadow: inset 0 1px 2px rgba(0,0,0,.14); }
+html[data-base='dag'][data-theme='ingame'][data-game='osrs'] .toggle:not(.on) { background: #CDBE9E; }
+html[data-base='dag'] .toggle i { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+html[data-base='dag'][data-theme='ingame'] .skill-tile.maxed { background: linear-gradient(180deg, color-mix(in srgb, var(--acc) 14%, #fff), color-mix(in srgb, var(--acc) 5%, #fff)); }
+html[data-base='dag'][data-theme='ingame'][data-game='rs3'] .bar { background: var(--s3); }
+html[data-base='dag'] .tk-map .leaflet-control-attribution { background: rgba(255,255,255,.8); }
+html[data-base='dag'][data-theme='ingame'][data-game='rs3'] .npc-say { background: var(--s2); border-color: var(--line2); color: var(--tx2); }
+html[data-base='dag'] .warn-txt, html[data-base='dag'] .tag.warn { color: #8A5A00; }
+html[data-base='dag'] .tr-miss a { color: #8A4A00; }
+html[data-base='dag'] .wiki tr:hover td { background: rgba(0,0,0,.02); }
+
+/* RS3: een tweede, violette gloed */
+html[data-theme='ingame'][data-game='rs3'] body { background: radial-gradient(1100px 600px at 15% -12%, var(--glow), transparent 60%), radial-gradient(900px 600px at 100% 40%, var(--glow2), transparent 65%), var(--bg); }
+html[data-theme='ingame'][data-game='rs3'] .ambient .orb.b { background: #AA96FF; opacity: .05; }
+
+/* ---------- Koppen: klassieke kapitalen in OSRS ---------- */
+h1.title { font-family: var(--f-display); }
+html[data-theme='ingame'][data-game='osrs'] h1.title { font-weight: 600; letter-spacing: .005em; font-size: clamp(28px, 3.1vw, 40px); line-height: 1.12; }
+html[data-theme='ingame'][data-game='osrs'] .brand-name { font-family: var(--f-head); }
+html[data-theme='ingame'][data-game='rs3'] h1.title { text-shadow: 0 0 34px color-mix(in srgb, var(--acc) 22%, transparent); }
+h1.title .acc { color: var(--acc); }
+
+/* =====================================================================
+   Merk: de runesteen
+   ===================================================================== */
+.rune { display: block; flex: none; overflow: visible; }
+.rune .rune-stone { transition: opacity .6s; }
+.rune .rune-groove { fill: none; stroke: var(--rune-groove); stroke-width: 2.6; opacity: .8; }
+.rune .rune-mark { fill: none; stroke: var(--rune-ink); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 70; stroke-dashoffset: 0; }
+html, html[data-game='osrs'] { --rune-hi: #F3CF7E; --rune-lo: #C08A2E; --rune-groove: #9A6A1C; --rune-ink: #3B2606; --rune-fill: #E9B85A; }
+html[data-game='rs3'] { --rune-hi: #D3EBFC; --rune-lo: #6FA6D6; --rune-groove: #3F74A3; --rune-ink: #0B2440; --rune-fill: #9CC9F0; }
+html[data-theme='strak'] { --rune-hi: color-mix(in srgb, var(--acc) 80%, #fff); --rune-lo: color-mix(in srgb, var(--acc) 85%, #000); --rune-groove: color-mix(in srgb, var(--acc) 60%, #000); --rune-ink: var(--acc-ink); --rune-fill: var(--acc); }
+
+/* Het teken wordt bij het openen "gegraveerd", daarna een rustige glans */
+.brand-rune { position: relative; width: 38px; height: 38px; display: grid; place-items: center; flex: none; }
+.brand-rune .rune { width: 100%; height: 100%; filter: drop-shadow(0 8px 18px color-mix(in srgb, var(--rune-fill) 35%, transparent)); }
+.brand-rune .rune .rune-mark { animation: runeDraw 1.1s .25s var(--ease) both; }
+.brand-rune .rune { animation: runeIn .7s var(--spring) both; }
+.brand-rune .rune .rune-groove { animation: fade .6s .9s both; }
+/* De game-tick: elke 0,6 s een zachte ring (alleen transform en opacity) */
+.brand-rune::after { content: ''; position: absolute; inset: 4px; border-radius: 44% 50% 46% 52%; border: 2px solid var(--rune-fill); opacity: 0; animation: runeTick .6s 1.4s infinite; will-change: transform, opacity; pointer-events: none; }
+.brand:hover .brand-rune .rune { animation: runeWiggle .6s var(--spring); }
+@keyframes runeDraw { from { stroke-dashoffset: 70; } to { stroke-dashoffset: 0; } }
+@keyframes runeIn { from { transform: scale(.6) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes runeTick { 0% { transform: scale(.9); opacity: .55; } 100% { transform: scale(1.45); opacity: 0; } }
+@keyframes runeWiggle { 30% { transform: rotate(-8deg) scale(1.06); } 60% { transform: rotate(5deg); } }
+
+/* Laadscherm */
+.boot { height: 100%; display: grid; place-items: center; }
+.boot-in { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.boot .brand-rune { width: 72px !important; height: 72px !important; }
+.boot .brand-rune::after { animation-delay: .9s; }
+.boot-name { font-family: var(--f-head); font-size: 28px; font-weight: 700; letter-spacing: -.03em; animation: rise .6s .3s var(--ease) both; }
+.boot-name b { color: var(--acc); }
+.boot-bar { width: 120px; height: 3px; border-radius: 3px; background: var(--s3); overflow: hidden; }
+.boot-bar i { display: block; width: 40%; height: 100%; border-radius: inherit; background: var(--acc); animation: bootSlide 1.1s ease-in-out infinite; }
+@keyframes bootSlide { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+
+/* =====================================================================
+   Zijbalk: groepen en een glijdende markering
+   ===================================================================== */
+.nav-group + .nav-group { margin-top: 14px; }
+.nav-groups { position: relative; display: flex; flex-direction: column; }
+.nav.on::before { display: none; }
+.nav-ind { position: absolute; left: 0; right: 0; top: 0; height: 42px; border-radius: 11px; pointer-events: none; background: var(--s2); border: 1px solid var(--line2); transition: transform .45s var(--spring), height .3s var(--ease), opacity .3s; will-change: transform; z-index: 0; }
+.nav-ind::before { content: ''; position: absolute; left: -15px; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: var(--acc); box-shadow: 0 0 14px var(--acc); }
+.nav { z-index: 1; }
+.nav.on { background: transparent !important; border-color: transparent !important; }
+html[data-theme='ingame'] .nav-ind { background: linear-gradient(90deg, var(--acc-soft), transparent); border-color: var(--line2); }
+@media (max-width: 760px) { .side-head .brand-rune { width: 30px !important; height: 30px !important; } }
+.nav { height: 39px; }
+@media (max-width: 900px) {
+  .nav-ind { display: none; }
+  .nav.on { background: var(--s2) !important; border-color: var(--line2) !important; }
+  .nav-group + .nav-group { margin-top: 6px; }
+}
+
+/* =====================================================================
+   Dashboard 2.0
+   ===================================================================== */
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 22px; align-items: stretch; }
+@media (max-width: 1100px) { .hero { grid-template-columns: minmax(0, 1fr); } }
+.hero-left { display: flex; flex-direction: column; justify-content: center; gap: 14px; min-width: 0; }
+
+/* De volgende stap: perkament in OSRS, gloed in RS3 */
+.nextstep { position: relative; overflow: hidden; display: flex; gap: 16px; align-items: center; padding: 22px 24px; border-radius: var(--r); background: linear-gradient(180deg, rgba(255,255,255,.03), transparent 50%), var(--s1); border: 1px solid var(--line2); }
+.nextstep-ico { width: 58px; height: 58px; flex: none; display: grid; place-items: center; border-radius: 14px; background: var(--acc-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--acc) 35%, transparent); }
+.nextstep-ico img { image-rendering: pixelated; }
+.nextstep-ico .npc { width: auto; height: 58px; animation: float 4s ease-in-out infinite; }
+.nextstep-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.nextstep-eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--acc); }
+.nextstep-title { font-family: var(--f-display); font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; }
+.nextstep-meta { display: flex; align-items: center; gap: 10px; }
+.nextstep-meta .bar { flex: 1; }
+.nextstep-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 2px; }
+/* Een lichtstreep die af en toe over de kaart trekt (alleen transform) */
+.nextstep::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; background: linear-gradient(100deg, transparent, var(--sheen), transparent); transform: translateX(-120%) skewX(-12deg); animation: sheen 7s 1.2s ease-in-out infinite; pointer-events: none; opacity: .35; }
+@keyframes sheen { 0%, 70% { transform: translateX(-120%) skewX(-12deg); } 100% { transform: translateX(320%) skewX(-12deg); } }
+
+html[data-theme='ingame'][data-game='osrs'] .nextstep { background: linear-gradient(160deg, #EADCBD, #D6C296); color: #2A1E0E; border: 0; border-radius: 6px; box-shadow: 0 0 0 1px #6E5428, 0 0 0 4px #1A130A, 0 0 0 5px #6E5428, 0 26px 50px -26px rgba(0,0,0,.9); margin: 5px; }
+html[data-theme='ingame'][data-game='osrs'] .nextstep-eyebrow { color: #7A5418; font-family: var(--f-display); letter-spacing: .2em; }
+html[data-theme='ingame'][data-game='osrs'] .nextstep-ico { background: transparent; box-shadow: none; }
+html[data-theme='ingame'][data-game='osrs'] .nextstep .muted { color: #5E4A2A; }
+html[data-theme='ingame'][data-game='osrs'] .nextstep .bar { background: #8B1A0E; border: 1px solid #000; border-radius: 0; height: 12px; }
+html[data-theme='ingame'][data-game='osrs'] .nextstep .bar > i { background: #00A800 !important; border-radius: 0; box-shadow: inset 0 1px 0 rgba(255,255,255,.3); }
+html[data-theme='ingame'][data-game='osrs'] .nextstep .num { color: #2A1E0E; text-shadow: none; }
+html[data-theme='ingame'][data-game='osrs'] .nextstep .btn:not(.primary) { background: transparent; border-color: #8A6A34; color: #3A2810; box-shadow: none; }
+html[data-theme='ingame'][data-game='osrs'] .nextstep .btn.primary { background: #2A1E0E; border-color: #5A3E12; color: #F0D9A6; box-shadow: none; font-family: var(--f-display); letter-spacing: .06em; }
+html[data-theme='ingame'][data-game='osrs'][data-base='dag'] .nextstep { box-shadow: 0 0 0 1px #6E5428, 0 0 0 4px #EADCBD, 0 0 0 5px #6E5428, 0 20px 40px -24px rgba(60,40,10,.4); }
+html[data-theme='ingame'][data-game='rs3'] .nextstep { background: linear-gradient(135deg, color-mix(in srgb, var(--acc) 14%, transparent), rgba(170,150,255,.10)), var(--s1); border-color: rgba(170,150,255,.32); box-shadow: inset 0 1px 0 rgba(190,220,255,.12), 0 0 60px -30px var(--acc); }
+html[data-theme='ingame'][data-game='rs3'] .nextstep-eyebrow { color: #C1B6FF; }
+html[data-base='dag'][data-theme='ingame'][data-game='rs3'] .nextstep-eyebrow { color: #5B45C0; }
+html[data-theme='ingame'][data-game='rs3'] .nextstep .bar > i { background: linear-gradient(90deg, var(--acc), #AA96FF) !important; }
+
+/* Kerncijfers als één doorlopende balk */
+.statstrip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: var(--r); border: 1px solid var(--line); background: var(--s1); overflow: hidden; }
+.statstrip > div { position: relative; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; min-width: 0; transition: background .3s; }
+.statstrip > div + div { border-left: 1px solid var(--line); }
+.statstrip > div:hover { background: var(--s2); }
+.statstrip .lbl { font-size: 12.5px; color: var(--mut); font-weight: 500; }
+.statstrip .val { font-size: 30px; line-height: 1.1; }
+.statstrip .sub { font-size: 12px; color: var(--dim); }
+.statstrip > div::after { content: ''; position: absolute; left: 20px; right: 20px; bottom: 0; height: 2px; border-radius: 2px; background: var(--acc); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+.statstrip > div:hover::after { transform: scaleX(1); }
+@media (max-width: 900px) {
+  .statstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .statstrip > div:nth-child(3) { border-left: 0; }
+  .statstrip > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+html[data-theme='ingame'] .statstrip { background: var(--panel); border-color: var(--line2); box-shadow: var(--bevel); }
+html[data-theme='ingame'] .statstrip > div + div { border-left-color: var(--line); }
+html[data-theme='ingame'] .statstrip .val { font-size: 34px; }
+html[data-theme='ingame'][data-game='osrs'] .statstrip .val { color: var(--tone-y); }
+html[data-base='dag'] .statstrip { box-shadow: 0 1px 2px var(--ring), 0 10px 30px -18px var(--shadow); }
+
+/* =====================================================================
+   Premium-animaties
+   ===================================================================== */
+/* Spotlight: een zachte gloed volgt de muis over kaarten (positie via --mx/--my) */
+.card::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--acc) 7%, transparent), transparent 60%); }
+.card.lit::before { opacity: 1; }
+html[data-base='dag'] .card::before { background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--acc) 7%, transparent), transparent 60%); }
+
+
+/* Primaire knop: een glimlijn bij hover */
+.btn.primary { position: relative; overflow: hidden; isolation: isolate; }
+.btn.primary::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; z-index: -1; background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent); transform: translateX(-130%) skewX(-15deg); pointer-events: none; }
+.btn.primary:hover::after { animation: btnSheen .8s var(--ease); }
+@keyframes btnSheen { to { transform: translateX(330%) skewX(-15deg); } }
+
+/* Kaarten komen iets veerkrachtiger binnen */
+@keyframes rise { from { opacity: 0; transform: translateY(16px) scale(.985); } to { opacity: 1; transform: none; } }
+.page-enter { animation: pageIn .5s var(--ease) both; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Balken vullen met een glans aan het eind */
+.bar > i { position: relative; overflow: hidden; }
+.bar > i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); transform: translateX(-100%); animation: barGlint 1.2s 1s var(--ease) both; }
+@keyframes barGlint { to { transform: translateX(100%); } }
+
+/* Lijstregels schuiven een stukje mee bij hover */
+.list-row { transition: background .18s, transform .25s var(--ease); }
+.list-row:hover { transform: translateX(3px); }
+
+/* Skill-tegels: zacht omhoog met een accentrand */
+.skill-tile { transition: transform .3s var(--ease), border-color .25s, box-shadow .3s; }
+.skill-tile:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -18px var(--shadow), 0 0 0 1px color-mix(in srgb, var(--acc) 30%, transparent); }
+
+/* Game- en themawissel: alles vloeit in elkaar over */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .38s; animation-timing-function: var(--ease); }
+::view-transition-old(root) { animation-name: vtOut; }
+::view-transition-new(root) { animation-name: vtIn; }
+@keyframes vtOut { to { opacity: 0; filter: blur(3px); } }
+@keyframes vtIn { from { opacity: 0; transform: scale(1.006); } }
+
+/* Thema-kiezer in Instellingen */
+.theme-pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.theme-opt { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 14px; border: 2px solid var(--line); background: var(--s2); color: var(--tx); cursor: pointer; text-align: left; transition: border-color .25s, transform .25s var(--ease); font: inherit; }
+.theme-opt:hover { transform: translateY(-2px); }
+.theme-opt.on { border-color: var(--acc); box-shadow: 0 0 0 4px var(--acc-soft); }
+.theme-opt .mini { height: 58px; border-radius: 9px; display: flex; gap: 5px; padding: 7px; box-sizing: border-box; }
+.theme-opt .mini i { display: block; border-radius: 4px; }
+.theme-opt .lbl { font-weight: 700; font-size: 13px; }
+.theme-opt .hint { font-size: 12px; color: var(--mut); }
+.accent-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.accent-opt { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px 0 8px; border-radius: 999px; border: 2px solid var(--line); background: var(--s2); color: var(--tx); font: 600 13px var(--f-body); cursor: pointer; transition: border-color .2s, transform .2s var(--ease); }
+.accent-opt:hover { transform: translateY(-1px); }
+.accent-opt.on { border-color: var(--acc); }
+.accent-opt i { width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
+.accent-opt.on i { animation: pop .3s var(--spring); }
+@media (max-width: 560px) { .theme-pick { grid-template-columns: minmax(0, 1fr); } }
+
+/* Minder beweging: alles direct, geen doorlopende animaties */
+@media (prefers-reduced-motion: reduce) {
+  .brand-rune::after, .nextstep::after, .bar > i::after, .btn.primary::after { display: none; }
+  .brand-rune .rune, .brand-rune .rune .rune-mark, .brand-rune .rune .rune-groove { animation: none; }
+  .card::before { display: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }

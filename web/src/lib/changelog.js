@@ -4,6 +4,17 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.13.0',
+    title: 'tick. 2.0: een nieuw uiterlijk',
+    items: [
+      { icon: 'spark', text: 'Nieuw logo: een runesteen met een gegraveerd vinkje, goud voor OSRS en staalblauw voor RS3. Ook als app-icoon en in de taakbalk.' },
+      { icon: 'home', text: 'Een vernieuwd dashboard met "Je volgende stap": je doel dat het dichtst bij klaar is, op perkament in OSRS en met een gloed in RS3. Je kerncijfers staan nu in één rustige balk.', to: '#/' },
+      { icon: 'gear', text: 'Kies je eigen thema in Instellingen: RuneScape of Minimaal, Nacht, Schemer of Dag (licht), en een accentkleur. OSRS is steen en goud, RS3 is nu staal en gloed.', to: '#/settings' },
+      { icon: 'chart', text: 'Het menu is opgedeeld in groepen en de markering glijdt mee naar de pagina waar je bent.' },
+      { icon: 'bolt', text: 'Vloeiendere animaties: game en thema wisselen vloeien in elkaar over, kaarten lichten op onder je muis en balken en cijfers lopen netjes op. Staat "minder beweging" aan in Windows, dan blijft alles stil.' },
+    ],
+  },
+  {
     v: '0.12.0',
     title: 'Sneller, zuiniger en je data veilig',
     items: [

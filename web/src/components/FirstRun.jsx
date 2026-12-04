@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { GAMES } from '../lib/games.js';
-import { Icon } from './ui.jsx';
+import { Icon, BrandRune } from './ui.jsx';
 
 // Eerste start: vraag welk spel je speelt, zodat RS3-spelers meteen in RS3 terechtkomen.
 const CHOICES = [
@@ -31,7 +31,7 @@ export default function FirstRun() {
   return (
     <div className="firstrun" role="dialog" aria-modal="true" aria-labelledby="fr-title">
       <div className="firstrun-card rise">
-        <span className="brand-mark" style={{ width: 46, height: 46, borderRadius: 14 }}><i /></span>
+        <BrandRune size={46} />
         {!pick ? (
           <>
             <h1 id="fr-title" className="title" style={{ fontSize: 32 }}>Welk RuneScape speel jij?</h1>

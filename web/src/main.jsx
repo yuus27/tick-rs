@@ -9,8 +9,11 @@ import '@fontsource/space-grotesk/600.css';
 import '@fontsource/space-grotesk/700.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/600.css';
+import '@fontsource/cinzel/600.css';
+import '@fontsource/cinzel/700.css';
 import './styles.css';
 import './theme-ingame.css';
+import './theme-v2.css';
 import App from './App.jsx';
 import { AppProvider } from './lib/store.jsx';
 

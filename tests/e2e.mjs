@@ -16,8 +16,8 @@ async function api(path, opts = {}) {
 }
 const put = (key, value) => api(`/api/store/${key}`, { method: 'PUT', body: JSON.stringify(value) });
 
-async function seed(game) {
-  await put('settings', { game, osrsName: 'Speler', rs3Name: 'Speler', accounts: { osrs: [{ name: 'Speler' }], rs3: [{ name: 'Speler' }] }, seenVersion: '99.0.0', onboarded: true, notify: false });
+async function seed(game, look = {}) {
+  await put('settings', { ...look, game, osrsName: 'Speler', rs3Name: 'Speler', accounts: { osrs: [{ name: 'Speler' }], rs3: [{ name: 'Speler' }] }, seenVersion: '99.0.0', onboarded: true, notify: false });
 }
 
 async function apiChecks() {
@@ -35,10 +35,10 @@ async function apiChecks() {
   else console.log(`  opslag: ${b.body.storage.kind}`);
 }
 
-async function pages(browser, game, mobile) {
-  const where = `${game}${mobile ? ' mobiel' : ''}`;
+async function pages(browser, game, mobile, look) {
+  const where = `${game}${mobile ? ' mobiel' : ''}${look ? ` (${look.theme} · ${look.base})` : ''}`;
   console.log(`Pagina's: ${where}`);
-  await seed(game);
+  await seed(game, look);
   const ctx = await browser.newContext(mobile ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1440, height: 1000 } });
   const pg = await ctx.newPage();
   // Geen echte afbeeldingen of externe verzoeken in de test
@@ -78,6 +78,9 @@ try {
     await pages(browser, game, false);
     await pages(browser, game, true);
   }
+  // Ook de lichte en de minimale thema's
+  await pages(browser, 'osrs', false, { theme: 'ingame', base: 'dag' });
+  await pages(browser, 'rs3', true, { theme: 'strak', base: 'schemer', accent: 'robijn' });
 } finally {
   await browser.close();
 }

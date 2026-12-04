@@ -233,7 +233,7 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 .ring-wrap { position: relative; flex: none; }
 .ring-wrap .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 
-.skill-tile { display: flex; flex-direction: column; gap: 9px; padding: 12px 13px; border-radius: 13px; background: var(--bg2); border: 1px solid #1A1E26; color: var(--tx); transition: transform .3s var(--ease), border-color .3s, background .3s; }
+.skill-tile { display: flex; flex-direction: column; gap: 9px; padding: 12px 13px; border-radius: 13px; background: var(--bg2); border: 1px solid var(--line); color: var(--tx); transition: transform .3s var(--ease), border-color .3s, background .3s; }
 .skill-tile:hover { transform: translateY(-2px); border-color: var(--line2); background: var(--s2); filter: none; }
 .skill-tile img { width: 22px; height: 22px; object-fit: contain; }
 
@@ -392,8 +392,7 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 .gameswitch button { border: 0; background: none; cursor: pointer; padding: 6px 12px; border-radius: 9px; font-weight: 800; font-size: 12px; letter-spacing: .06em; color: var(--mut); transition: background .25s, color .25s, box-shadow .25s; }
 .gameswitch button.osrs:hover { color: #F0B95A; }
 .gameswitch button.rs3:hover { color: #5CC8FF; }
-.gameswitch button.osrs.on { background: #F0B95A; color: #1A1408; box-shadow: 0 6px 18px -8px #F0B95A; }
-.gameswitch button.rs3.on { background: #5CC8FF; color: #03131B; box-shadow: 0 6px 18px -8px #5CC8FF; }
+.gameswitch button.on { background: var(--acc); color: var(--acc-ink); box-shadow: 0 6px 18px -8px var(--acc); }
 
 /* ---------- eerste start ---------- */
 .firstrun { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px; background: rgba(5,6,10,.78); backdrop-filter: blur(14px); }

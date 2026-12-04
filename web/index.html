@@ -5,7 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
     <title>tick.</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23F0B95A'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%231A1408'/%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23F6D68A'/%3E%3Cstop offset='1' stop-color='%23C99236'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M22 14 C38 5 66 4 82 14 C95 23 97 49 92 68 C87 86 66 96 44 94 C24 92 8 80 6 58 C4 38 9 22 22 14 Z' fill='url(%23g)'/%3E%3Cpath d='M28 52 L45 68 L73 34' fill='none' stroke='%233B2606' stroke-width='13' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <script>
+      // Thema van de vorige keer meteen toepassen, zodat er geen flits van het verkeerde thema is
+      try {
+        var l = JSON.parse(localStorage.getItem('tick.look') || 'null');
+        if (l) {
+          var d = document.documentElement;
+          d.dataset.theme = l.theme; d.dataset.base = l.base; d.dataset.game = l.game;
+          d.style.setProperty('--acc', l.acc); d.style.setProperty('--acc-soft', l.soft); d.style.setProperty('--acc-ink', l.ink);
+          d.style.colorScheme = l.base === 'dag' ? 'light' : 'dark';
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

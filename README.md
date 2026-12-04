@@ -118,12 +118,12 @@ Koppel je eigen AI-app aan tick. Een AI zoals **Claude Desktop** kan dan je tick
 - **Veilig:** staat standaard uit, werkt alleen op je eigen pc (127.0.0.1) en vereist een geheime sleutel. Zonder *AI mag toevoegen* kan de AI alleen lezen. tick. hoeft niet open te staan: de AI-app start tick. zo nodig op de achtergrond.
 
 ### 🎨 In-game thema en muziek <sub>vanaf 0.5.0</sub>
-tick. ziet eruit als een companion-app van de game zelf: **steen en goud** bij OSRS, **staal en goud** bij RS3.
+tick. ziet eruit als een companion-app van de game zelf: **steen en goud** bij OSRS, **staal en gloed** bij RS3.
 
 - **Echte game-plaatjes:** bedragen met de muntenstapel die meegroeit, net als in je inventory, in de bekende kleuren (geel, wit vanaf 100K, groen vanaf 10M). Verder skillcapes bij gemaxte skills, orbs voor Hitpoints en Prayer, de questlijst in rood, geel en groen, je laatste flips als GE-slots en Hans die je toespreekt op lege schermen.
 - **Mijlpalen:** tick. ziet zelf wanneer je een level haalt en viert het, met de skillcape bij een 99/120.
 - **RuneScape-muziek:** zet de muziek aan met de knop in de bovenbalk. Nummers als Harmony, Autumn Voyage en Sea Shanty 2 worden van de wiki gestreamd; de GE-terminal, Quests en de Wiki hebben hun eigen nummer. Standaard uit, met volume en *volgende*.
-- Liever rustig? *Instellingen → Thema → Strak* geeft het oude, minimale uiterlijk terug.
+- Liever rustig? *Instellingen → Uiterlijk → Minimaal* geeft een rustig, minimaal uiterlijk.
 
 ### ⚔️ PvM-tracker <sub>vanaf 0.6.0</sub>
 <img src="docs/screenshots/pvm.jpg" alt="PvM-tracker met kill counts per boss" width="100%">
@@ -163,6 +163,9 @@ Zet *Instellingen → Op je telefoon* aan en scan de QR-code met je telefoon (di
 - **Flip-dashboard:** winst per dag, week en maand, je beste en slechtste items, hoe vaak je winst maakt en hoeveel GE-tax je in totaal betaald hebt.
 
 Jagex geeft je bank nergens vrij, dus je cash vul je zelf in. Dat is één veld, en tick. doet de rest.
+
+### 🎨 Thema's en een eigen logo <sub>vanaf 0.13.0</sub>
+Kies in **Instellingen → Uiterlijk** de sfeer (**RuneScape** met echte game-plaatjes, het RuneScape-lettertype en game-kleuren, of **Minimaal**), hoe licht of donker (**Nacht**, **Schemer** of **Dag**) en een accentkleur. OSRS is steen en goud, RS3 staal en gloed. Het logo is een runesteen met een gegraveerd vinkje.
 
 ### 💾 Back-up en herstel <sub>vanaf 0.12.0</sub>
 Al je data staat in één database op je pc. tick. maakt elke dag automatisch een back-up en bewaart de laatste 7; kies desgewenst ook een eigen map, bijvoorbeeld in OneDrive. Een oudere versie zet je met één klik terug (tick. maakt eerst nog een kopie van nu), en via **Exporteren** en **Importeren** verhuis je alles naar een nieuwe pc. Te vinden in **Instellingen → Back-up en herstel**.

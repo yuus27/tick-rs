@@ -1,31 +1,57 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
-import { Icon } from './ui.jsx';
+import { Icon, BrandRune } from './ui.jsx';
 import { href } from '../lib/router.js';
 import { initials, nl } from '../lib/format.js';
 import { osrsCombat, rs3Combat } from '../lib/xp.js';
 
-const NAV = [
-  { key: '', label: 'Dashboard', icon: 'home' },
-  { key: 'progress', label: 'Progressie', icon: 'chart' },
-  { key: 'play', label: 'Nu spelen', icon: 'spark' },
-  { key: 'path', label: 'Stappenplan', icon: 'steps' },
-  { key: 'radar', label: 'Unlock-radar', icon: 'route' },
-  { key: 'ge', label: 'GE-terminal', icon: 'chart', badge: 'LIVE' },
-  { key: 'market', label: 'Markt-radar', icon: 'bell' },
-  { key: 'wealth', label: 'Vermogen', icon: 'bank' },
-  { key: 'quests', label: 'Quests', icon: 'quest' },
-  { key: 'skills', label: 'Skill guides', icon: 'skills' },
-  { key: 'wiki', label: 'Wiki', icon: 'book' },
-  { key: 'map', label: 'Kaart', icon: 'map' },
-  { key: 'money', label: 'Money-making', icon: 'coins' },
-  { key: 'pvm', label: 'PvM', icon: 'sword' },
-  { key: 'gear', label: 'Gear-advisor', icon: 'shield' },
-  { key: 'diaries', label: 'Diaries', icon: 'star' },
-  { key: 'goals', label: 'Doelen', icon: 'target' },
-  { key: 'sessions', label: 'Sessies', icon: 'clock' },
-  { key: 'tools', label: 'Calculators', icon: 'calc' },
+const GROUPS = [
+  { title: 'Overzicht', items: [
+    { key: '', label: 'Dashboard', icon: 'home' },
+    { key: 'progress', label: 'Progressie', icon: 'chart' },
+    { key: 'play', label: 'Nu spelen', icon: 'spark' },
+    { key: 'path', label: 'Stappenplan', icon: 'steps' },
+    { key: 'radar', label: 'Unlock-radar', icon: 'route' },
+    { key: 'goals', label: 'Doelen', icon: 'target' },
+  ] },
+  { title: 'Geld', items: [
+    { key: 'ge', label: 'GE-terminal', icon: 'chart', badge: 'LIVE' },
+    { key: 'market', label: 'Markt-radar', icon: 'bell' },
+    { key: 'wealth', label: 'Vermogen', icon: 'bank' },
+    { key: 'money', label: 'Money-making', icon: 'coins' },
+  ] },
+  { title: 'Spel', items: [
+    { key: 'quests', label: 'Quests', icon: 'quest' },
+    { key: 'skills', label: 'Skill guides', icon: 'skills' },
+    { key: 'diaries', label: 'Diaries', icon: 'star' },
+    { key: 'pvm', label: 'PvM', icon: 'sword' },
+    { key: 'gear', label: 'Gear-advisor', icon: 'shield' },
+    { key: 'map', label: 'Kaart', icon: 'map' },
+    { key: 'wiki', label: 'Wiki', icon: 'book' },
+  ] },
+  { title: 'Hulpmiddelen', items: [
+    { key: 'sessions', label: 'Sessies', icon: 'clock' },
+    { key: 'tools', label: 'Calculators', icon: 'calc' },
+  ] },
 ];
+const NAV = GROUPS.flatMap((g) => g.items);
+
+// De markering achter het actieve menu-item glijdt mee naar de nieuwe plek
+function useIndicator(navRef, section) {
+  const [pos, setPos] = useState(null);
+  useLayoutEffect(() => {
+    const measure = () => {
+      const nav = navRef.current;
+      const el = nav?.querySelector('.nav.on');
+      if (!nav || !el) return setPos(null);
+      setPos({ y: el.offsetTop, h: el.offsetHeight });
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [navRef, section]);
+  return pos;
+}
 
 export default function Sidebar({ section }) {
   const { game, setGame, cfg, rsn, player, levels, accounts, switchAccount, settings } = useApp();
@@ -43,6 +69,8 @@ export default function Sidebar({ section }) {
   // Op de telefoon klapt het menu in; na het kiezen van een pagina gaat het weer dicht
   const [menu, setMenu] = useState(false);
   useEffect(() => { setMenu(false); }, [section]);
+  const navRef = useRef(null);
+  const ind = useIndicator(navRef, section);
   const p = player.data;
   const combat = !p ? null : game === 'osrs' ? osrsCombat(levels) : (p.combat || rs3Combat(levels));
 
@@ -50,7 +78,7 @@ export default function Sidebar({ section }) {
     <aside className={`side ${menu ? 'open' : ''}`}>
       <div className="side-head">
         <a className="brand" href={href()} aria-label="tick. home">
-          <span className="brand-mark"><i /></span>
+          <BrandRune size={36} />
           <span className="brand-name">tick<b>.</b></span>
         </a>
         <span className="side-now">{NAV.find((n) => n.key === section)?.label || ''}</span>
@@ -65,17 +93,22 @@ export default function Sidebar({ section }) {
         <button role="tab" aria-selected={game === 'rs3'} className={game === 'rs3' ? 'on' : ''} onClick={() => setGame('rs3')}>RS3<small>RuneScape</small></button>
       </div>
 
-      <nav aria-label="Hoofdmenu">
-        <div className="nav-title">Cockpit</div>
-        <div className="nav-list">
-          {NAV.map((n) => (
-            <a key={n.key} href={'#/' + n.key} className={`nav ${section === n.key ? 'on' : ''}`} aria-current={section === n.key ? 'page' : undefined}>
-              <Icon name={n.icon} size={19} />
-              <span>{n.label}</span>
-              {n.badge && <span className="badge tag ok" style={{ fontSize: 10, padding: '2px 7px' }}>{n.badge}</span>}
-            </a>
-          ))}
-        </div>
+      <nav aria-label="Hoofdmenu" ref={navRef} className="nav-groups">
+        {ind && <span className="nav-ind" aria-hidden="true" style={{ transform: `translateY(${ind.y}px)`, height: ind.h }} />}
+        {GROUPS.map((g) => (
+          <div key={g.title} className="nav-group">
+            <div className="nav-title">{g.title}</div>
+            <div className="nav-list">
+              {g.items.map((n) => (
+                <a key={n.key} href={'#/' + n.key} className={`nav ${section === n.key ? 'on' : ''}`} aria-current={section === n.key ? 'page' : undefined}>
+                  <Icon name={n.icon} size={19} />
+                  <span>{n.label}</span>
+                  {n.badge && <span className="badge tag ok" style={{ fontSize: 10, padding: '2px 7px' }}>{n.badge}</span>}
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
       </nav>
 
       <div className="side-extra col" style={{ gap: 4 }}>

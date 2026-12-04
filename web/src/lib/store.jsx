@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { withTransition } from './motion.js';
 import { storeGet, storePut, playerApi } from './api.js';
 import { GAMES, skillMax } from './games.js';
 import { levelFor } from './xp.js';
@@ -240,7 +241,7 @@ export function AppProvider({ children }) {
   const value = {
     ready, ...data, goals, sessions, pathway, update, toast, toasts, dismissToast,
     game, cfg, rsn, prevVisit,
-    setGame: (g) => update('settings', (s) => ({ ...s, game: g })),
+    setGame: (g) => withTransition(() => update('settings', (s) => ({ ...s, game: g }))),
     player, levels, loadPlayer, pushHistory,
     questMap, questSource, manualQuests, setQuest, setQuestsBulk,
     accounts, switchAccount, removeAccount, setPathway,

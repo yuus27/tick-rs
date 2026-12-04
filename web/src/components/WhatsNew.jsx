@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { navigate } from '../lib/router.js';
 import { CHANGELOG, VERSION, changesSince, cmpVersion } from '../lib/changelog.js';
-import { Icon, delay } from './ui.jsx';
+import { Icon, delay, BrandRune } from './ui.jsx';
 
 // Openen vanaf elke plek in de app: openWhatsNew()
 export const openWhatsNew = () => window.dispatchEvent(new Event('tick:whatsnew'));
@@ -47,7 +47,7 @@ export default function WhatsNew() {
       <div className="firstrun-card whatsnew rise">
         <div className="row between" style={{ width: '100%' }}>
           <span className="row" style={{ gap: 12 }}>
-            <span className="brand-mark" style={{ width: 40, height: 40, borderRadius: 12 }}><i /></span>
+            <BrandRune size={40} />
             <span className="col" style={{ gap: 0, textAlign: 'left' }}>
               <span className="eyebrow">Wat is er nieuw</span>
               <span className="mono small dim">tick. {VERSION}</span>

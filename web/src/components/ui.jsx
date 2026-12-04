@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { initials, short as shortGp } from '../lib/format.js';
 import { themeOf, wikiFile, coinsFile, gpTone, npcFile } from '../lib/theme.js';
@@ -83,6 +83,30 @@ export function useCountUp(target, ms = 1200) {
 export function CountUp({ value, format = (x) => Math.round(x).toLocaleString('nl-NL'), ms }) {
   const v = useCountUp(value, ms);
   return <>{value == null ? '–' : format(v)}</>;
+}
+
+// Het logo: een runesteen met een gegraveerde rand en een vinkje. Kleur volgt de game (goud voor OSRS, staalblauw voor RS3).
+export const RUNE_PATH = 'M22 14 C38 5 66 4 82 14 C95 23 97 49 92 68 C87 86 66 96 44 94 C24 92 8 80 6 58 C4 38 9 22 22 14 Z';
+export const RUNE_GROOVE = 'M24 21 C38 13 63 12 77 20 C88 28 89 49 85 65 C81 80 64 88 45 86 C28 84 15 75 14 57 C13 40 16 27 24 21 Z';
+export const RUNE_TICK = 'M30 52 L45 66 L71 36';
+export function Rune({ size = 38, className = '' }) {
+  const id = useId().replace(/:/g, '');
+  return (
+    <svg className={`rune ${className}`} width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <linearGradient id={`rg${id}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" style={{ stopColor: 'var(--rune-hi)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--rune-lo)' }} />
+        </linearGradient>
+      </defs>
+      <path className="rune-stone" d={RUNE_PATH} fill={`url(#rg${id})`} />
+      <path className="rune-groove" d={RUNE_GROOVE} />
+      <path className="rune-mark" d={RUNE_TICK} />
+    </svg>
+  );
+}
+export function BrandRune({ size = 38 }) {
+  return <span className="brand-rune" style={{ width: size, height: size }}><Rune size={size} /></span>;
 }
 
 export const delay = (i, base = 0, step = 0.05) => ({ animationDelay: `${base + i * step}s` });

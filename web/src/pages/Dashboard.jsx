@@ -4,7 +4,7 @@ import { useAsync } from '../lib/api.js';
 import { recentUpdates } from '../lib/wiki.js';
 import { useMarket, buildItems } from '../lib/market.js';
 import { Icon, CountUp, Ring, Bar, SkillIcon, ItemIcon, Skel, Empty, Gp, Orb, delay } from '../components/ui.jsx';
-import { wikiFile, skillCapeFile, questIconFile } from '../lib/theme.js';
+import { wikiFile, skillCapeFile, questIconFile, themeOf, npcFile } from '../lib/theme.js';
 import { questList, playerQuestPoints } from '../lib/wiki.js';
 import { goalTargetXp, goalLabel } from '../lib/xptrack.js';
 import { href, wikiHref } from '../lib/router.js';
@@ -40,6 +40,41 @@ function Onboarding() {
   );
 }
 
+// "Je volgende stap": het doel dat het dichtst bij klaar is, of anders een duwtje naar de adviseur
+function NextStep({ goal, rsn }) {
+  const { game, cfg, settings } = useApp();
+  const osrsIngame = game === 'osrs' && themeOf(settings) === 'ingame';
+  const [npcOk, setNpcOk] = useState(true);
+  const icon = osrsIngame && npcOk
+    ? <img className="npc" src={wikiFile(game, npcFile())} alt="" referrerPolicy="no-referrer" onError={() => setNpcOk(false)} />
+    : goal?.g.type === 'skill' ? <SkillIcon skill={goal.g.skill} size={30} />
+      : <Icon name={goal ? (goal.g.type === 'gp' || goal.g.type === 'item' ? 'coins' : 'quest') : 'spark'} size={26} style={{ color: 'var(--acc)' }} />;
+  return (
+    <section className="nextstep rise" style={{ animationDelay: '.08s' }} aria-label="Je volgende stap">
+      <span className="nextstep-ico" aria-hidden="true">{icon}</span>
+      <div className="nextstep-body">
+        <span className="nextstep-eyebrow">{goal ? 'Je volgende stap' : 'Klaar voor een sessie?'}</span>
+        {goal ? (
+          <>
+            <a className="nextstep-title" href={goal.to} style={{ color: 'inherit' }}>{goal.label}</a>
+            <div className="nextstep-meta"><Bar value={goal.prog} /><span className="num small" style={{ flex: 'none' }}>{Math.round(goal.prog * 100)}%</span></div>
+            {goal.sub && <span className="small muted">{goal.sub}</span>}
+          </>
+        ) : (
+          <>
+            <span className="nextstep-title">{rsn ? 'Laat tick. kiezen wat nu het meeste oplevert' : `Koppel je ${cfg.short}-account om te beginnen`}</span>
+            <span className="small muted">{rsn ? 'Op basis van je levels, quests en geld. Of maak een doel, dan zie je hier je voortgang.' : 'Vul je RSN in; dan haalt tick. je levels en quests op.'}</span>
+          </>
+        )}
+        <div className="nextstep-actions">
+          <a className="btn primary sm" href={href('play')}><Icon name="spark" size={15} /> Wat zal ik nu doen?</a>
+          {goal ? <a className="btn sm" href={href('radar')}><Icon name="route" size={15} /> Unlock-radar</a> : <a className="btn sm" href={href('goals')}><Icon name="target" size={15} /> Doel maken</a>}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Dashboard() {
   const { game, cfg, rsn, player, levels, prevVisit, goals, history, settings, questMap, manualQuests, wealth, journal } = useApp();
   const p = player.data;
@@ -66,6 +101,35 @@ export default function Dashboard() {
   const qp = p ? playerQuestPoints(player, qList.data, questMap) : null;
   const hpName = game === 'rs3' ? 'Constitution' : 'Hitpoints';
 
+  // Voortgang per doel (gedeeld door "Je volgende stap" en de doelenlijst)
+  const goalRows = myGoals.map((g) => {
+    let prog = 0, label = '', sub = '';
+    if (g.type === 'skill') {
+      const s = skills.find((x) => x.name === g.skill);
+      const start = g.startXp ?? 0;
+      const target = goalTargetXp(g);
+      prog = s?.xp != null ? Math.max(0, Math.min(1, (s.xp - start) / Math.max(1, target - start))) : 0;
+      label = goalLabel(g);
+      if (s?.xp != null && target > s.xp) sub = `Nog ${nl(Math.ceil(target - s.xp))} XP`;
+    } else if (g.type === 'gp' || g.type === 'item') {
+      const target = g.type === 'gp' ? g.amount : book.data?.byId?.[g.itemId]?.buy ?? book.data?.byId?.[g.itemId]?.price;
+      const have = wnow ? (g.type === 'item' ? wnow.cashNow : wnow.total) : null;
+      prog = target && have != null ? Math.max(0, Math.min(1, have / target)) : 0;
+      label = g.type === 'gp' ? `${short(g.amount)} vermogen` : `Koop ${g.name}`;
+      if (target && have != null && target > have) sub = `Nog ${short(target - have)} GP`;
+    } else {
+      const reqs = g.skills || [];
+      const ok = reqs.filter((r) => (levels[r.skill] ?? 1) >= r.level).length;
+      prog = reqs.length ? ok / reqs.length : 0;
+      if (Object.entries(questMap).some(([k, v]) => k.toLowerCase() === String(g.title || '').toLowerCase() && v === 'done')) prog = 1;
+      label = g.title;
+      if (reqs.length && ok < reqs.length) sub = `${reqs.length - ok} ${reqs.length - ok === 1 ? 'eis' : 'eisen'} te gaan`;
+    }
+    const to = g.type === 'skill' ? href('skills', g.skill) : g.type === 'gp' || g.type === 'item' ? href('wealth') : href('quests', g.title);
+    return { g, prog, label, sub, to };
+  });
+  const nextGoal = [...goalRows].filter((r) => r.prog < 1).sort((a, b) => b.prog - a.prog)[0] || null;
+
   const kpis = [
     ['Total level', p?.total?.level, (v) => nl(v), p?.total?.rank ? `rank ${nl(p.total.rank)}` : cfg.short],
     ['Total XP', p?.total?.xp, (v) => short(v), p ? `${skills.filter((s) => s.level >= skillMax(game, s.name)).length} skills gemaxt` : cfg.short],
@@ -75,25 +139,22 @@ export default function Dashboard() {
 
   return (
     <div className="page">
-      <header className="row wrap between rise" style={{ alignItems: 'flex-end' }}>
-        <div className="col" style={{ gap: 8 }}>
+      <section className="hero">
+        <div className="hero-left rise">
           <div className="eyebrow"><span className="dot live" /><span>{cfg.label}</span><span className="dim">live{p ? ` · stats ${ago(p.fetchedAt)} geleden` : ''}</span></div>
-          <h1 className="title">{greeting()}{rsn ? `, ${rsn}` : ''}</h1>
+          <h1 className="title">{greeting()}{rsn ? <>, <span className="acc">{rsn}</span></> : ''}</h1>
           <p className="sub">{new Date().toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' })} · je account in één oogopslag</p>
+          {p && (
+            <div className="orbs" style={{ marginTop: 4 }}>
+              <Orb kind="hp" src={cfg.skillIcon(hpName)} value={levels[hpName]} label={hpName} />
+              <Orb kind="pray" src={cfg.skillIcon('Prayer')} value={levels.Prayer} label="Prayer" />
+              <Orb kind="cmb" src={cfg.skillIcon('Combat')} value={combat} label="Combat" />
+              {qp != null && qList.data && <Orb kind="qp" src={wikiFile(game, questIconFile(game))} value={qp} label="Quest points" />}
+            </div>
+          )}
         </div>
-        {p && (
-          <div className="orbs rise" style={{ animationDelay: '.05s' }}>
-            <Orb kind="hp" src={cfg.skillIcon(hpName)} value={levels[hpName]} label={hpName} />
-            <Orb kind="pray" src={cfg.skillIcon('Prayer')} value={levels.Prayer} label="Prayer" />
-            <Orb kind="cmb" src={cfg.skillIcon('Combat')} value={combat} label="Combat" />
-            {qp != null && qList.data && <Orb kind="qp" src={wikiFile(game, questIconFile(game))} value={qp} label="Quest points" />}
-          </div>
-        )}
-        <div className="row wrap">
-          <a className="btn" href={href('radar')}><Icon name="route" size={16} /> Unlock-radar</a>
-          <a className="btn primary" href={href('play')}><Icon name="spark" size={16} /> Wat zal ik nu doen?</a>
-        </div>
-      </header>
+        <NextStep goal={nextGoal} rsn={rsn} />
+      </section>
 
       {!rsn && <Onboarding />}
       {rsn && player.error && <section className="card rise row wrap between"><span><b>{rsn}</b> niet gevonden in de {cfg.short}-hiscores.</span><a className="btn sm" href="#/settings">RSN aanpassen</a></section>}
@@ -117,12 +178,12 @@ export default function Dashboard() {
         </section>
       )}
 
-      <section className="grid g4">
-        {kpis.map(([l, v, f, s], i) => (
-          <div key={l} className="card hover rise stat" style={delay(i, 0.05, 0.06)}>
-            <div className="lbl">{l}</div>
-            <div className="val num">{p ? <CountUp value={v} format={f} /> : player.loading ? <Skel h={34} w="60%" /> : '–'}</div>
-            <div className="small dim" style={{ marginTop: 4 }}>{s}</div>
+      <section className="statstrip rise" style={{ animationDelay: '.12s' }} aria-label="Kerncijfers">
+        {kpis.map(([l, v, f, sub]) => (
+          <div key={l}>
+            <span className="lbl">{l}</span>
+            <span className="val num">{p ? <CountUp value={v} format={f} /> : player.loading ? <Skel h={30} w="60%" /> : '–'}</span>
+            <span className="sub">{sub}</span>
           </div>
         ))}
       </section>
@@ -159,31 +220,12 @@ export default function Dashboard() {
           </div>
           {!myGoals.length && <Empty icon="target" title="Nog geen doelen" action={<a className="btn sm primary" href={href('goals')}>Doel toevoegen</a>}>Maak van een quest of skill-level een doel; tick. knipt het op in stappen.</Empty>}
           <div className="col" style={{ gap: 12 }}>
-            {myGoals.map((g, i) => {
-              let prog = 0, label = '';
-              if (g.type === 'skill') {
-                const s = skills.find((x) => x.name === g.skill);
-                const start = g.startXp ?? 0;
-                prog = s?.xp != null ? Math.max(0, Math.min(1, (s.xp - start) / Math.max(1, goalTargetXp(g) - start))) : 0;
-                label = goalLabel(g);
-              } else if (g.type === 'gp' || g.type === 'item') {
-                const target = g.type === 'gp' ? g.amount : book.data?.byId?.[g.itemId]?.buy ?? book.data?.byId?.[g.itemId]?.price;
-                prog = target && wnow ? Math.max(0, Math.min(1, (g.type === 'item' ? wnow.cashNow : wnow.total) / target)) : 0;
-                label = g.type === 'gp' ? `${short(g.amount)} vermogen` : `Koop ${g.name}`;
-              } else {
-                const reqs = g.skills || [];
-                const ok = reqs.filter((r) => (levels[r.skill] ?? 1) >= r.level).length;
-                prog = reqs.length ? ok / reqs.length : 0;
-                if (Object.entries(questMap).some(([k, v]) => k.toLowerCase() === String(g.title || '').toLowerCase() && v === 'done')) prog = 1;
-                label = g.title;
-              }
-              return (
-                <a key={g.id} href={g.type === 'skill' ? href('skills', g.skill) : g.type === 'gp' || g.type === 'item' ? href('wealth') : href('quests', g.title)} className="list-row rise" style={{ ...delay(i, 0.35, 0.06), flexDirection: 'column', alignItems: 'stretch', gap: 8 }}>
-                  <div className="row between"><span className="row" style={{ gap: 10, fontWeight: 600 }}>{g.type === 'skill' ? <SkillIcon skill={g.skill} size={18} /> : <Icon name={g.type === 'gp' || g.type === 'item' ? 'coins' : 'quest'} size={16} style={{ color: 'var(--acc)' }} />}{label}</span><span className="mono small acc">{Math.round(prog * 100)}%</span></div>
-                  <Bar value={prog} />
-                </a>
-              );
-            })}
+            {goalRows.map(({ g, prog, label, to }, i) => (
+              <a key={g.id} href={to} className="list-row rise" style={{ ...delay(i, 0.35, 0.06), flexDirection: 'column', alignItems: 'stretch', gap: 8 }}>
+                <div className="row between"><span className="row" style={{ gap: 10, fontWeight: 600 }}>{g.type === 'skill' ? <SkillIcon skill={g.skill} size={18} /> : <Icon name={g.type === 'gp' || g.type === 'item' ? 'coins' : 'quest'} size={16} style={{ color: 'var(--acc)' }} />}{label}</span><span className="mono small acc">{Math.round(prog * 100)}%</span></div>
+                <Bar value={prog} />
+              </a>
+            ))}
           </div>
         </div>
       </section>

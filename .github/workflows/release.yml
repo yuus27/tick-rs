@@ -28,10 +28,13 @@ jobs:
         run: |
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then V="${GITHUB_REF_NAME#v}"; else V=$(node -p "require('./package.json').version"); fi
           echo "version=$V" >> "$GITHUB_OUTPUT"
-          if gh release view "v$V" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "Release v$V bestaat al, niets te doen."; echo "build=false" >> "$GITHUB_OUTPUT"
-          else
+          ASSETS=$(gh release view "v$V" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' 2>/dev/null || echo "__geen__")
+          if [[ "$ASSETS" == "__geen__" ]]; then
             echo "Nieuwe versie v$V: bouwen."; echo "build=true" >> "$GITHUB_OUTPUT"
+          elif ! grep -qx "latest.yml" <<< "$ASSETS"; then
+            echo "Release v$V mist latest.yml (auto-update): opnieuw bouwen en aanvullen."; echo "build=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Release v$V is compleet, niets te doen."; echo "build=false" >> "$GITHUB_OUTPUT"
           fi
 
   windows:
@@ -52,7 +55,23 @@ jobs:
 
       - run: npm ci
 
-      - name: Bouwen en publiceren
+      # electron-builder bouwt alleen; uploaden doen we zelf in één stap. Zo kunnen twee doelen (installer en
+      # portable) niet tegelijk een release proberen aan te maken, en mist latest.yml nooit meer.
+      - name: Bouwen
         run: npm run release:ci
+
+      - name: Publiceren in GitHub Releases
+        shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          V: ${{ needs.check.outputs.version }}
+        run: |
+          FILES=(release/tick-setup-$V.exe release/tick-portable-$V.exe release/latest.yml)
+          [[ -f release/tick-setup-$V.exe.blockmap ]] && FILES+=(release/tick-setup-$V.exe.blockmap)
+          for f in "${FILES[@]}"; do [[ -f "$f" ]] || { echo "Ontbreekt: $f"; ls release; exit 1; }; done
+          grep -q "version: $V" release/latest.yml || { echo "latest.yml heeft niet versie $V"; cat release/latest.yml; exit 1; }
+          if ! gh release view "v$V" >/dev/null 2>&1; then
+            gh release create "v$V" --title "$V" --target "$GITHUB_SHA" --notes ""
+          fi
+          gh release upload "v$V" "${FILES[@]}" --clobber
+          gh release view "v$V" --json assets --jq '.assets[].name'

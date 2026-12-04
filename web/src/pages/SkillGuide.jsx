@@ -8,9 +8,11 @@ import { Icon, Skel, ErrorBox, SkillIcon, Ring, Empty, delay, CountUp } from '..
 import { href, wikiHref } from '../lib/router.js';
 import { nl, short } from '../lib/format.js';
 import { xpFor, levelFor } from '../lib/xp.js';
+import TrainingAdvice from '../components/TrainingAdvice.jsx';
 
 const MODES = [
-  ['p2p', 'Pay-to-play', 'Snelste route met members-content'],
+  ['advies', 'tick. advies', 'Eén duidelijke keuze voor jouw level, afgestemd op je account en actueel gehouden'],
+  ['p2p', 'Pay-to-play (wiki)', 'De volledige wiki-route met members-content'],
   ['f2p', 'Free-to-play', 'Alleen F2P-methodes'],
   ['iron', 'Ironman', 'Zonder GE: alles zelf verzamelen'],
   ['quest', 'Questing', 'Quests met XP-beloning voor deze skill'],
@@ -176,8 +178,10 @@ export default function SkillGuide({ skill, query }) {
   const known = cfg.skills.find((s) => s.toLowerCase() === skill.toLowerCase()) || skill;
   const s = (player.data?.skills || []).find((x) => x.name === known);
   const isF2P = cfg.f2p.includes(known);
-  const modes = MODES.filter(([k]) => k !== 'f2p' || isF2P);
-  const [mode, setMode] = useState(query.mode && modes.some(([k]) => k === query.mode) ? query.mode : 'p2p');
+  // tick.-advies bestaat (nog) alleen voor RS3
+  const modes = MODES.filter(([k]) => (k !== 'f2p' || isF2P) && (k !== 'advies' || game === 'rs3'));
+  const [mode, setMode] = useState(query.mode && modes.some(([k]) => k === query.mode) ? query.mode : modes[0][0]);
+  useEffect(() => { if (!modes.some(([k]) => k === mode)) setMode(modes[0][0]); }, [game]); // eslint-disable-line react-hooks/exhaustive-deps
   const cap = skillMax(game, known);
   const [target, setTarget] = useState(cap);
   useEffect(() => { setTarget((t) => (t === 99 || t === 110 || t === 120 ? cap : t)); }, [cap]);
@@ -223,7 +227,8 @@ export default function SkillGuide({ skill, query }) {
         </div>
         <div style={{ padding: '8px clamp(18px, 2.4vw, 30px) 6px' }} className="small muted">{modes.find(([k]) => k === mode)?.[2]}</div>
         <div key={mode + known} className="fade" style={{ padding: 'clamp(14px, 2vw, 26px) clamp(18px, 2.4vw, 30px) 30px' }}>
-          {mode === 'quest' ? <QuestTab skill={known} xp={xp} /> : <GuideTab skill={known} mode={mode} mine={lvl} />}
+          {mode === 'advies' ? <TrainingAdvice skill={known} level={lvl} xp={xp} onFallback={() => setMode('p2p')} />
+            : mode === 'quest' ? <QuestTab skill={known} xp={xp} /> : <GuideTab skill={known} mode={mode} mine={lvl} />}
         </div>
       </section>
     </div>

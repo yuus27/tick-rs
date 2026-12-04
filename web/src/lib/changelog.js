@@ -4,6 +4,16 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.11.0',
+    title: 'tick.-advies: de beste training voor jouw level',
+    items: [
+      { icon: 'skills', text: 'Skill guides (RS3) hebben nu een tab "tick. advies": per skill één duidelijke beste keuze voor jouw level, met AFK-, goedkope en ironman-opties, XP per uur en hoe lang je nog nodig hebt.', to: '#/skills' },
+      { icon: 'lock', text: 'Het advies kijkt naar je levels en quests: wat je nog mist, zie je meteen, met de snelste plek als volgend doel.' },
+      { icon: 'spark', text: 'Bijgewerkt met de meta van 2026 (Havenhythe, Fenmoor, Heists, de late-game rebalance) en wekelijks nagekeken. Verbeteringen komen binnen zonder app-update.' },
+      { icon: 'info', text: 'Klopt iets niet meer? Meld het met één knop, dan neemt de wekelijkse controle het mee.' },
+    ],
+  },
+  {
     v: '0.10.0',
     title: 'Progressie: zie hoe ver je gekomen bent',
     items: [

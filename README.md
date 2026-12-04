@@ -145,6 +145,11 @@ Zet *Instellingen → Op je telefoon* aan en scan de QR-code met je telefoon (di
 - **Veilig:** staat standaard uit, alleen bereikbaar in je eigen netwerk en alleen met de koppelcode uit de QR-code. Met *Nieuwe koppelcode* gooi je gekoppelde telefoons eruit. De AI-koppeling en het koppelscherm zelf zijn vanaf de telefoon niet bereikbaar.
 - Vraagt Windows om toegang? Sta tick. toe op **privénetwerken**.
 
+### 🎯 tick.-advies voor training <sub>vanaf 0.11.0</sub>
+- **Eén duidelijke keuze per level:** voor elke RS3-skill de beste methode voor jouw level, met een AFK-, goedkope en ironman-optie, XP per uur, kosten of winst en hoe lang je nog nodig hebt.
+- **Afgestemd op je account:** methodes waarvoor je een level of quest mist, krijgen een melding; de snelste plek wordt dan je volgende doel.
+- **Actueel:** de adviezen staan los in `data/training/` en de app haalt de nieuwste versie van GitHub. Elke week verzamelt een GitHub Action signalen (wiki-bewerkingen, Jagex-nieuws, PvME, meldingen uit de app) en stelt een meta-scout correcties voor als pull request.
+
 ### 📈 Progressie <sub>vanaf 0.10.0</sub>
 - **Nu tegen ervoor:** je XP, levels, quests en speeltijd van vandaag, deze week of deze maand, eerlijk vergeleken met hetzelfde moment in de dag, week of maand ervoor, plus hoe die hele periode eindigde.
 - **In RuneScape-stijl:** stenen panelen en perkament, een lijn van je opgebouwde XP tegenover de vorige periode, staafjes per dag en per skill waar je groei zit.

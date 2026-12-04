@@ -14,6 +14,7 @@ import { setupMcp } from './mcp.js';
 import { setupLan } from './lan.js';
 import { setupGear } from './gear.js';
 import { setupGeSync } from './gesync.js';
+import { setupTraining } from './training.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -576,6 +577,7 @@ app.get('/api/health', (req, res) => res.json({ ok: true, dev: DEV, desktop: !!p
 const PKG_VERSION = (() => { try { return JSON.parse(fss.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version; } catch { return '0'; } })();
 const mcp = setupMcp({ app, DATA_DIR, ROOT, version: PKG_VERSION, storeRead, storeMutate, emit });
 setupGeSync({ app, storeRead, storeMutate, emit, dataDir: DATA_DIR, mapping: () => fetchCached(`${GAMES.osrs.prices}/mapping`, PRICE_TTL.mapping) });
+setupTraining({ app, wrap, UpstreamError, ROOT, dataDir: DATA_DIR });
 app.use('/api', (req, res) => res.status(404).json({ error: 'Niet gevonden' }));
 
 // ---------- frontend ----------

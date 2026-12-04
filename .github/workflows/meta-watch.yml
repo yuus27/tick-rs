@@ -1,0 +1,37 @@
+name: Meta-scout
+
+# Elke maandag: verzamel signalen dat een trainingsadvies niet meer klopt (wiki-bewerkingen, Jagex-nieuws,
+# PvME, meldingen uit de app) en zet ze in één issue. De wekelijkse meta-scout-taak stelt daarna correcties voor.
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Signalen verzamelen
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/meta-watch.mjs --out report.md
+      - name: Issue bijwerken
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create meta-scout --color 6CB4FF --description "Wekelijks meta-overzicht" 2>/dev/null || true
+          gh label create meta --color F0B95A --description "Melding: trainingsadvies klopt niet meer" 2>/dev/null || true
+          TITLE="Meta-scout: week van $(date -u +%Y-%m-%d)"
+          # Vorige overzichten sluiten, zodat er altijd één actueel overzicht openstaat
+          for n in $(gh issue list --label meta-scout --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "Opgevolgd door een nieuw overzicht." || true
+          done
+          gh issue create --title "$TITLE" --label meta-scout --body-file report.md

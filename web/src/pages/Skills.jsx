@@ -7,9 +7,11 @@ import { MAX_XP } from '../lib/xp.js';
 import { skillView, virtualOn } from '../lib/vlevels.js';
 import { SKILL_COLORS } from '../lib/games.js';
 import { wikiFile, skillCapeFile } from '../lib/theme.js';
+import { useTraining, advise } from '../lib/training.js';
 
 export default function Skills() {
-  const { cfg, player, rsn, game, settings, update } = useApp();
+  const { cfg, player, rsn, game, settings, update, questMap } = useApp();
+  const training = useTraining(game === 'rs3' ? game : null);
   const [sort, setSort] = useState('game');
   const by = useMemo(() => Object.fromEntries((player.data?.skills || []).map((s) => [s.name, s])), [player.data]);
 
@@ -25,6 +27,14 @@ export default function Skills() {
     return r;
   }, [cfg, by, sort, game, virtual]);
 
+  // Per skill de beste methode voor je level (tick.-advies, RS3)
+  const tips = useMemo(() => {
+    if (game !== 'rs3' || !training.data) return {};
+    const levels = Object.fromEntries((player.data?.skills || []).map((s) => [s.name, s.level]));
+    const iron = settings.acct?.[game]?.iron ?? player.data?.ironman ?? false;
+    return Object.fromEntries(cfg.skills.map((n) => [n, advise(training.data, { game, skill: n, level: by[n]?.level, xp: by[n]?.xp, levels, quests: questMap, iron })?.main?.title]).filter(([, v]) => v));
+  }, [game, training.data, player.data, cfg, by, questMap, settings]);
+
   const maxed = rows.filter((r) => r.realMaxed).length;
   const remaining = rows.reduce((a, r) => a + (r.toCap || 0), 0);
   const capLabel = game === 'rs3' ? 'max' : '99';
@@ -34,7 +44,7 @@ export default function Skills() {
       <PageHead
         eyebrow={<><span>{cfg.label}</span><span className="tag">F2P · P2P · Ironman · Questing</span></>}
         title="Skill guides"
-        sub={`Voor elke skill de route naar ${game === 'rs3' ? '99, 110 of 120' : '99'} van de wiki, in meerdere varianten, afgezet tegen jouw level`}
+        sub={game === 'rs3' ? 'Per skill de beste methode voor jouw level (tick.-advies), plus de volledige wiki-routes' : 'Voor elke skill de route naar 99 van de wiki, in meerdere varianten, afgezet tegen jouw level'}
         right={<div className="row wrap" style={{ gap: 14 }}>
           <label className="row small" style={{ gap: 8, cursor: 'pointer' }} title={`Voorbij de echte max doortellen op XP, tot ${game === 'rs3' ? '120 (Invention 150)' : '126'}. Requirements gebruiken altijd je echte level.`}><Toggle on={virtual} onChange={setVirtual} label="Virtual levels" /> Virtual levels</label>
           <div className="seg">{[['game', 'Standaard'], ['low', 'Laagste eerst'], ['close', 'Bijna level-up']].map(([k, l]) => <button key={k} className={sort === k ? 'on' : ''} onClick={() => setSort(k)}>{l}</button>)}</div>
@@ -64,6 +74,7 @@ export default function Skills() {
               {r.realMaxed && <img className="skill-cape" src={wikiFile(game, skillCapeFile(game, r.name))} alt={`${r.name} cape`} referrerPolicy="no-referrer" style={{ height: 30 }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />}
               <span className="num" style={{ flex: 'none', fontSize: r.shown >= 100 ? 24 : 28, color: r.realMaxed ? 'var(--acc)' : 'var(--tx)' }} title={r.virt ? `Virtueel level · echt level ${r.level}` : undefined}>{r.shown ?? '–'}{r.top > 99 && <span className="dim" style={{ fontSize: 13 }}>/{r.top}</span>}</span>
             </div>
+            {tips[r.name] && <span className="small tr-tip trunc" title={`tick.-advies: ${tips[r.name]}`}><Icon name="spark" size={12} /> {tips[r.name]}</span>}
             <Bar value={r.prog} color={SKILL_COLORS[r.name]} label={r.toNext != null ? `${nl(r.toNext)} XP tot ${r.shown + 1 > r.cap ? 'virtueel ' : ''}${r.shown + 1}` : r.maxed && r.xp != null ? `${short(r.xp)} / 200M XP` : null} />
             <div className="row between small">
               <span className="dim">{r.maxed ? (r.xp >= MAX_XP ? '200M XP · helemaal gemaxt' : r.xp != null ? `Gemaxt · ${short(r.xp)} / 200M XP` : 'Gemaxt') : r.realMaxed ? `${r.cap} ✓ · ${short(r.toTop)} XP tot virtueel ${r.top}` : r.toCap != null ? `${short(r.toCap)} XP tot ${r.cap}` : `Bekijk de 1–${r.cap} route`}</span>

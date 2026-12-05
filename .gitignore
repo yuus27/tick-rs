@@ -2,6 +2,7 @@ node_modules/
 web/dist/
 data/*
 !data/training/
+!data/teleports/
 *.log
 release/
 server/ai/tick-ai.bundle.mjs

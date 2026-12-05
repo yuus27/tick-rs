@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react';
+import { routeHref } from '../lib/map.js';
+import ShowOnMap from '../components/ShowOnMap.jsx';
 import { useApp } from '../lib/store.jsx';
 import { useIntel } from '../lib/intel.js';
 import { useAdvisor, makePlan } from '../lib/advisor.js';
@@ -15,6 +17,8 @@ const MOODS = [
   ['geld', 'Geld verdienen', 'coins'],
 ];
 const KIND = { quest: 'Quest', skill: 'Training', money: 'Geld', run: 'Run', ge: 'GE', combo: 'Combo' };
+// Een plek op de kaart voor een blok: de quest zelf, of de trainingsmethode als die een wiki-pagina is
+const stopPage = (b) => (b.kind === 'quest' ? b.title : b.kind === 'skill' && b.method ? b.method : null);
 const fmtT = (m) => `${Math.floor(m / 60)}:${String(Math.round(m % 60)).padStart(2, '0')}`;
 
 function Reasons({ items, max = 4 }) {
@@ -150,6 +154,7 @@ export default function Play() {
               <span className="small muted">{blocks.length} blokken · {fmtT(total)} van {fmtT(time)}{total > time + 10 ? ' (iets over je tijd)' : ''}</span>
             </div>
             <div className="row" style={{ gap: 8 }}>
+              {blocks.some(stopPage) && <a className="btn sm" href={routeHref(blocks.filter(stopPage).map((b) => ({ page: stopPage(b), label: b.title })))}><Icon name="map" size={14} /> Sessie op kaart</a>}
               <button className="btn sm ghost" onClick={reset}>Herstel</button>
               <button className="btn sm" onClick={() => { setSeed((s) => s + 1); reset(); }}><Icon name="refresh" size={14} /> Ander plan</button>
             </div>
@@ -180,6 +185,7 @@ export default function Play() {
                       </div>
                       <div className="row" style={{ gap: 6 }}>
                         <a className="btn sm" href={b.to}>{b.cta} <Icon name="arrow" size={13} /></a>
+                        {stopPage(b) && <ShowOnMap page={stopPage(b)} label={b.title} className="btn sm icon ghost">{''}</ShowOnMap>}
                         {!b.extra && b.alts > 0 && !b.comboOf && <button className="btn sm icon ghost" onClick={() => swap(b)} title="Wissel voor een alternatief" aria-label="Wissel"><Icon name="refresh" size={14} /></button>}
                         {b.extra && b.kind !== 'quest' && <><button className="btn sm icon ghost" onClick={() => setMins(b, -10)} aria-label="10 min korter"><Icon name="minus" size={13} /></button><button className="btn sm icon ghost" onClick={() => setMins(b, 10)} aria-label="10 min langer"><Icon name="plus" size={13} /></button></>}
                         <button className="btn sm icon ghost" onClick={() => remove(b)} title="Verwijder" aria-label="Verwijder"><Icon name="x" size={14} /></button>

@@ -1,7 +1,7 @@
 {
   "name": "tick-rs",
   "private": true,
-  "version": "0.13.0",
+  "version": "0.14.0",
   "description": "tick. — persoonlijke OSRS + RS3 cockpit (wiki, quests, skill guides, GE-terminal)",
   "type": "module",
   "scripts": {
@@ -19,6 +19,8 @@
     "dompurify": "^3.1.6",
     "electron-updater": "^6.8.11",
     "express": "^4.19.2",
+    "leaflet-minimap": "^3.6.1",
+    "leaflet.markercluster": "^1.5.3",
     "qrcode": "^1.5.4"
   },
   "devDependencies": {
@@ -53,6 +55,7 @@
       "server/**",
       "web/dist/**",
       "data/training/*.json",
+      "data/teleports/*.json",
       "build/icon.png",
       "build/tray.png",
       "package.json"

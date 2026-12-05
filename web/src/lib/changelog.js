@@ -4,6 +4,17 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.14.0',
+    title: 'De wereldkaart, maar dan interactief',
+    items: [
+      { icon: 'map', text: 'Hoe kom ik hier? Rechtsklik ergens op de kaart (op de telefoon: lang indrukken) en tick. laat je snelste teleports zien, op basis van jouw Magic-level en quests. Wat je nog mist staat erbij, en de route verschijnt als lijn op de kaart.', to: '#/map' },
+      { icon: 'layers', text: 'Lagen die je aan en uit zet: quest-startpunten, teleports (of lodestones in RS3), banken, altaren, transport, skilling-plekken en dungeons. Bij uitzoomen worden punten netjes gebundeld.' },
+      { icon: 'pin', text: 'Eigen pins met een naam en notitie, bijvoorbeeld een clue-plek of je farming-route. Ze worden bewaard en zitten in je back-up.' },
+      { icon: 'search', text: 'Eén zoekbalk op de kaart voor quests, teleports, je pins en elke plek op de wiki. Plus een minikaart, volledig scherm en vloeiend inzoomen.' },
+      { icon: 'route', text: '"Toon op kaart" overal: bij bosses, wiki-pagina\'s, je volgende stap en in "Wat zal ik nu doen?". Daar zet "Sessie op kaart" je hele sessie als genummerde route op de kaart.' },
+    ],
+  },
+  {
     v: '0.13.0',
     title: 'tick. 2.0: een nieuw uiterlijk',
     items: [

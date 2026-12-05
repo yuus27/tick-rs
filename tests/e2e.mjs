@@ -5,7 +5,7 @@
 import { chromium } from 'playwright';
 
 const BASE = process.env.TICK_URL || 'http://localhost:5177';
-const ROUTES = ['', 'progress', 'play', 'path', 'radar', 'ge', 'market', 'wealth', 'quests', "quests/Cook's Assistant", 'skills', 'skills/Mining', 'skills/Attack', 'wiki', 'wiki/Abyssal whip', 'map', 'money', 'pvm', 'gear', 'diaries', 'goals', 'sessions', 'tools', 'settings', 'diag'];
+const ROUTES = ['', 'map?x=3228&y=3148&t=Mijn', 'progress', 'play', 'path', 'radar', 'ge', 'market', 'wealth', 'quests', "quests/Cook's Assistant", 'skills', 'skills/Mining', 'skills/Attack', 'wiki', 'wiki/Abyssal whip', 'map', 'money', 'pvm', 'gear', 'diaries', 'goals', 'sessions', 'tools', 'settings', 'diag'];
 const SKIP = { rs3: ['diaries', 'gear'], osrs: [] };
 const failures = [];
 const fail = (where, msg) => { failures.push(`${where}: ${msg}`); console.log(`  ✗ ${where}: ${msg}`); };
@@ -30,6 +30,12 @@ async function apiChecks() {
   const r = await api('/api/store/goals');
   if (w.status !== 200 || r.body?.[0]?.id !== 'e2e') fail('/api/store', 'schrijven en teruglezen klopt niet');
   await put('goals', []);
+  const tp = await api('/api/osrs/teleports');
+  if (tp.status !== 200 || (tp.body?.teleports || []).length < 100) fail('/api/osrs/teleports', `status ${tp.status}`);
+  const mp = await api('/api/osrs/mappoints');
+  if (mp.status !== 200 || !(mp.body?.points || []).length) fail('/api/osrs/mappoints', `status ${mp.status}`);
+  const lc = await api('/api/osrs/locate?page=' + encodeURIComponent('Lumbridge Swamp mine'));
+  if (lc.body?.x !== 3228) fail('/api/osrs/locate', `kreeg ${JSON.stringify(lc.body)}`);
   const b = await api('/api/backup');
   if (b.status !== 200) fail('/api/backup', `status ${b.status}`);
   else console.log(`  opslag: ${b.body.storage.kind}`);

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react';
+import ShowOnMap from '../components/ShowOnMap.jsx';
 import { useApp } from '../lib/store.jsx';
 import { useAsync } from '../lib/api.js';
 import { parsePage, toDoc, stripTags } from '../lib/wiki.js';
@@ -36,6 +37,7 @@ export default function WikiPage({ title, anchor }) {
         <div className="row wrap">
           {view?.isQuest && <a className="btn primary" href={href('quests', data.title)}><Icon name="quest" size={16} /> Open als quest guide</a>}
           {view?.skill && <a className="btn primary" href={href('skills', view.skill)}><Icon name="skills" size={16} /> 1–99 guide</a>}
+          {data?.title && <ShowOnMap page={data.title} label={displayTitle} className="btn ghost" />}
           <a className="btn ghost" href={`${cfg.wikiBase}/w/${encodeURIComponent((data?.title || title).replace(/ /g, '_'))}`} target="_blank" rel="noopener noreferrer"><Icon name="ext" size={15} /> Op de wiki</a>
         </div>
       </header>

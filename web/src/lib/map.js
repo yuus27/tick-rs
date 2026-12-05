@@ -3,6 +3,15 @@ import { getJSON } from './api.js';
 // Kaarttegels en kaartenlijst komen van maps.runescape.wiki (Weird Gloop), via de eigen server.
 export const mapMeta = (game) => getJSON(`/api/${game}/map`, 6 * 3600e3);
 export const questStarts = (game) => getJSON(`/api/${game}/queststarts`, 6 * 3600e3);
+export const teleportsOf = (game) => getJSON(`/api/${game}/teleports`, 24 * 3600e3);
+export const mapPoints = (game) => getJSON(`/api/${game}/mappoints`, 12 * 3600e3);
+// De plek van een wiki-pagina op de kaart (null als de wiki er geen coördinaten voor heeft)
+export async function locatePage(game, page) {
+  const r = await getJSON(`/api/${game}/locate?page=${encodeURIComponent(page)}`, 6 * 3600e3);
+  return r && !r.missing && Number.isFinite(r.x) ? r : null;
+}
+// Een route met meerdere stops (bv. een sessie uit "Wat zal ik nu doen?") als kaartlink
+export const routeHref = (stops) => `#/map?route=${encodeURIComponent(JSON.stringify(stops.slice(0, 12).map((s) => ({ page: s.page, label: s.label || s.page }))))}`;
 
 // Hoofdkaart per spel: OSRS "Gielinor Surface" (0), RS3 "RuneScape Surface" (28)
 export const SURFACE = { osrs: 0, rs3: 28 };

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import ShowOnMap from '../components/ShowOnMap.jsx';
 import { useApp } from '../lib/store.jsx';
 import { useAsync } from '../lib/api.js';
 import { recentUpdates } from '../lib/wiki.js';
@@ -69,6 +70,7 @@ function NextStep({ goal, rsn }) {
         <div className="nextstep-actions">
           <a className="btn primary sm" href={href('play')}><Icon name="spark" size={15} /> Wat zal ik nu doen?</a>
           {goal ? <a className="btn sm" href={href('radar')}><Icon name="route" size={15} /> Unlock-radar</a> : <a className="btn sm" href={href('goals')}><Icon name="target" size={15} /> Doel maken</a>}
+          {goal && goal.g.type !== 'skill' && goal.g.type !== 'gp' && goal.g.type !== 'item' && <ShowOnMap page={goal.g.title} label={goal.label} />}
         </div>
       </div>
     </section>

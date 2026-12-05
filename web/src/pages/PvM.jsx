@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import ShowOnMap from '../components/ShowOnMap.jsx';
 import { getJSON, useAsync } from '../lib/api.js';
 import { href, navigate } from '../lib/router.js';
 import { nl, short } from '../lib/format.js';
@@ -65,7 +66,7 @@ function BossDetail({ boss, kc, kills7, kph, onClose }) {
         <div className="col" style={{ gap: 2 }}>
           <span className="eyebrow">Boss</span>
           <h2 className="title" style={{ fontSize: 30, margin: 0 }}>{boss}</h2>
-          <a className="small" href={href('wiki', pageOf(boss))}>Wikipagina <Icon name="ext" size={12} /></a>
+          <span className="row wrap" style={{ gap: 10 }}><a className="small" href={href('wiki', pageOf(boss))}>Wikipagina <Icon name="ext" size={12} /></a><ShowOnMap page={pageOf(boss)} label={boss} className="btn sm ghost" /></span>
         </div>
         <button type="button" className="btn sm icon ghost" style={{ marginLeft: 'auto' }} onClick={onClose} aria-label="Sluiten"><Icon name="x" size={16} /></button>
       </div>

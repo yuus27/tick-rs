@@ -164,6 +164,11 @@ Zet *Instellingen → Op je telefoon* aan en scan de QR-code met je telefoon (di
 
 Jagex geeft je bank nergens vrij, dus je cash vul je zelf in. Dat is één veld, en tick. doet de rest.
 
+### 🗺️ Interactieve wereldkaart <sub>vanaf 0.14.0</sub>
+Rechtsklik ergens op de kaart voor **Hoe kom ik hier?**: de snelste teleports naar die plek, gecontroleerd tegen jouw Magic-level en quests, met de route op de kaart. Zet lagen aan en uit (quests, teleports/lodestones, banken, altaren, transport, skilling, dungeons), plaats eigen pins met notities, en zoek in één balk naar quests, teleports, pins en elke plek op de wiki. Overal in tick. zit een knop **Toon op kaart**, en een sessie uit "Wat zal ik nu doen?" zet je in één keer als route op de kaart.
+
+Bronnen: kaarttegels en kaart-icoontjes van de RuneScape Wiki (Weird Gloop); OSRS-teleportlocaties en transportpunten uit de wereldkaart-plugin van RuneLite (BSD-2-licentie); RS3-lodestones van de RuneScape Wiki. De tijden zijn een schatting op afstand, geen padberekening.
+
 ### 🎨 Thema's en een eigen logo <sub>vanaf 0.13.0</sub>
 Kies in **Instellingen → Uiterlijk** de sfeer (**RuneScape** met echte game-plaatjes, het RuneScape-lettertype en game-kleuren, of **Minimaal**), hoe licht of donker (**Nacht**, **Schemer** of **Dag**) en een accentkleur. OSRS is steen en goud, RS3 staal en gloed. Het logo is een runesteen met een gegraveerd vinkje.
 
@@ -243,6 +248,7 @@ Verhoog `version` in `package.json` (en `package-lock.json`), zet wat er nieuw i
 server/index.js     lokale server: allowlist-proxy, cache, opslag
 server/db.js        opslag in SQLite (node:sqlite), automatisch overzetten vanaf JSON
 server/backup.js    automatische back-ups, terugzetten, exporteren en importeren
+server/maplayers.js kaartlagen: teleports, kaartpunten van de wiki, plek van een wiki-pagina
 server/lan.js       telefoon-ingang: LAN-poort met koppelcode en QR
 server/gear.js      DPS-data, aanbevolen uitrusting en itemvereisten van de wiki
 electron/           desktop-app: venster, tray, auto-update

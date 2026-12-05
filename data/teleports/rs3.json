@@ -1,0 +1,326 @@
+{
+"source": "Lodestone-locaties: RuneScape Wiki (Bucket:coordinates). Eisen aangevuld door tick.",
+"updated": "2026-12-05",
+"teleports": [
+{
+"id": "lode_lumbridge",
+"kind": "lodestone",
+"name": "Lumbridge lodestone",
+"x": 3232,
+"y": 3221,
+"plane": 0,
+"cast": 10,
+"req": {},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_al_kharid",
+"kind": "lodestone",
+"name": "Al Kharid lodestone",
+"x": 3296,
+"y": 3184,
+"plane": 0,
+"cast": 10,
+"req": {},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_draynor",
+"kind": "lodestone",
+"name": "Draynor lodestone",
+"x": 3104,
+"y": 3298,
+"plane": 0,
+"cast": 10,
+"req": {},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_ashdale",
+"kind": "lodestone",
+"name": "Ashdale lodestone",
+"x": 2473,
+"y": 2708,
+"plane": 0,
+"cast": 10,
+"req": {},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_edgeville",
+"kind": "lodestone",
+"name": "Edgeville lodestone",
+"x": 3066,
+"y": 3505,
+"plane": 0,
+"cast": 10,
+"req": {},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_falador",
+"kind": "lodestone",
+"name": "Falador lodestone",
+"x": 2966,
+"y": 3403,
+"plane": 0,
+"cast": 10,
+"req": {},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_port_sarim",
+"kind": "lodestone",
+"name": "Port Sarim lodestone",
+"x": 3010,
+"y": 3215,
+"plane": 0,
+"cast": 10,
+"req": {},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_varrock",
+"kind": "lodestone",
+"name": "Varrock lodestone",
+"x": 3213,
+"y": 3376,
+"plane": 0,
+"cast": 10,
+"req": {},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_burthorpe",
+"kind": "lodestone",
+"name": "Burthorpe lodestone",
+"x": 2898,
+"y": 3544,
+"plane": 0,
+"cast": 10,
+"req": {},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_wilderness_crater",
+"kind": "lodestone",
+"name": "Wilderness Crater lodestone",
+"x": 3142,
+"y": 3635,
+"plane": 0,
+"cast": 10,
+"req": {},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_taverley",
+"kind": "lodestone",
+"name": "Taverley lodestone",
+"x": 2877,
+"y": 3442,
+"plane": 0,
+"cast": 10,
+"req": {},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_wendlewick",
+"kind": "lodestone",
+"name": "Wendlewick lodestone",
+"x": 4164,
+"y": 3311,
+"plane": 0,
+"cast": 10,
+"req": {},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_lunar_isle",
+"kind": "lodestone",
+"name": "Lunar Isle lodestone",
+"x": 2084,
+"y": 3914,
+"plane": 0,
+"cast": 10,
+"req": {
+"quests": [
+"Lunar Diplomacy"
+]
+},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_bandit_camp",
+"kind": "lodestone",
+"name": "Bandit Camp lodestone",
+"x": 3213,
+"y": 2954,
+"plane": 0,
+"cast": 10,
+"req": {},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_fort_forinthry",
+"kind": "lodestone",
+"name": "Fort Forinthry lodestone",
+"x": 3298,
+"y": 3528,
+"plane": 0,
+"cast": 10,
+"req": {},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_ardougne",
+"kind": "lodestone",
+"name": "Ardougne lodestone",
+"x": 2633,
+"y": 3348,
+"plane": 0,
+"cast": 10,
+"req": {},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_catherby",
+"kind": "lodestone",
+"name": "Catherby lodestone",
+"x": 2810,
+"y": 3449,
+"plane": 0,
+"cast": 10,
+"req": {},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_yanille",
+"kind": "lodestone",
+"name": "Yanille lodestone",
+"x": 2528,
+"y": 3094,
+"plane": 0,
+"cast": 10,
+"req": {},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_seers_village",
+"kind": "lodestone",
+"name": "Seers' Village lodestone",
+"x": 2688,
+"y": 3482,
+"plane": 0,
+"cast": 10,
+"req": {},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_eagles_peak",
+"kind": "lodestone",
+"name": "Eagles' Peak lodestone",
+"x": 2365,
+"y": 3479,
+"plane": 0,
+"cast": 10,
+"req": {},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_tirannwn",
+"kind": "lodestone",
+"name": "Tirannwn lodestone",
+"x": 2253,
+"y": 3149,
+"plane": 0,
+"cast": 10,
+"req": {
+"quests": [
+"Regicide"
+]
+},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_ooglog",
+"kind": "lodestone",
+"name": "Oo'glog lodestone",
+"x": 2531,
+"y": 2871,
+"plane": 0,
+"cast": 10,
+"req": {},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_karamja",
+"kind": "lodestone",
+"name": "Karamja lodestone",
+"x": 2760,
+"y": 3147,
+"plane": 0,
+"cast": 10,
+"req": {},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_canifis",
+"kind": "lodestone",
+"name": "Canifis lodestone",
+"x": 3516,
+"y": 3515,
+"plane": 0,
+"cast": 10,
+"req": {},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_fremennik_province",
+"kind": "lodestone",
+"name": "Fremennik Province lodestone",
+"x": 2711,
+"y": 3677,
+"plane": 0,
+"cast": 10,
+"req": {},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_prifddinas",
+"kind": "lodestone",
+"name": "Prifddinas lodestone",
+"x": 2207,
+"y": 3360,
+"plane": 0,
+"cast": 10,
+"req": {
+"quests": [
+"Plague's End"
+]
+},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_menaphos",
+"kind": "lodestone",
+"name": "Menaphos lodestone",
+"x": 3215,
+"y": 2716,
+"plane": 0,
+"cast": 10,
+"req": {},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_anachronia",
+"kind": "lodestone",
+"name": "Anachronia lodestone",
+"x": 3894,
+"y": 4258,
+"plane": 0,
+"cast": 10,
+"req": {},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+}
+]
+}

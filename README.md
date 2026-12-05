@@ -144,6 +144,12 @@ tick. ziet eruit als een companion-app van de game zelf: **steen en goud** bij O
 - **Archaeology:** de beste hotspots voor je level, wat restaureren kost en hoe ver je met je collecties bent.
 - **Clue-hulp:** typ of plak je clue (ook anagrammen) en zie de oplossing en de plek op de kaart. Werkt ook in de zoekbalk van de kaart.
 
+- **Achievements** <sub>0.17.0</sub>: alle RS3-achievements per categorie met hun eisen en RuneScore; zie wat je nu kunt halen en vink af wat je hebt (of via WikiSync).
+- **Onderhoud bij PvM** <sub>0.17.0</sub>: kies je uitrusting en zie wat die per uur kost, en wat je drops minstens moeten opleveren.
+
+### 🔔 Meldingencentrum <sub>vanaf 0.17.0</sub>
+De bel bovenin bewaart nieuwe levels, behaalde doelen, drops en quests uit je Adventurer's Log (RS3), prijsalerts en updates van tick. Progressie telt daarnaast ook je GP, gehaalde doelen en drops per periode.
+
 Bron: de gestructureerde data van de RuneScape Wiki (Bucket: recepten, uitrusting, drops, winkels, quest-beloningen, gebruikskosten, ontmantelen, Archaeology en clues). tick. bewaart die op je pc en ververst ze elke drie dagen.
 
 ### 📱 tick. op je telefoon <sub>vanaf 0.6.0</sub>

@@ -4,6 +4,7 @@
 //   /api/rs3/data/disassembly  wat items opleveren bij ontmantelen (Invention)
 //   /api/rs3/data/arch         Archaeology: hotspots, artefacten en collecties
 //   /api/rs3/data/clues        clue-stappen met oplossing en plek op de kaart
+//   /api/rs3/data/ach          achievements met categorie, RuneScore en eisen
 // De datasets zijn groot, dus tick. bewaart ze op schijf en ververst ze op de achtergrond (na 3 dagen).
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -42,6 +43,17 @@ const cap = (s) => { const t = String(s || '').trim(); return t ? t[0].toUpperCa
 const SLOT = { head: 'head', torso: 'torso', legs: 'legs', hands: 'hands', feet: 'feet', back: 'back', ring: 'ring', ammo: 'ammo', 'main hand weapon': 'mh', 'off-hand weapon': 'ohw', '2h weapon': '2h', 'off-hand': 'oh' };
 const BAD_VERSION = /broken|degraded|inactive|uncharged|damaged|0%|\(deg\)|historical|beta/i;
 
+// Draag-eisen uit de infobox: <span class="skillreq" data-skill="Ranged" data-level="70">, plus links naar quests
+export function reqsOf(json) {
+  const j = parse(json);
+  const t = String(j?.requirements || '');
+  if (!t) return {};
+  const r = [...t.matchAll(/data-skill="([^"]+)"\s+data-level="(\d+)"/g)].map((m) => [m[1], Number(m[2])]);
+  const rest = t.replace(/<span class="skillreq"[\s\S]*?<\/span>/g, '');
+  const q = [...rest.matchAll(/\[\[([^\]|#]+)/g)].map((m) => m[1].trim()).filter((x) => !/^(File|Category):/i.test(x) && !/cape/i.test(x));
+  return { ...(r.length ? { r } : {}), ...(q.length ? { q } : {}) };
+}
+
 // Uitrusting: één rij per item (de bruikbare versie), met stats
 export function compactGear(rows) {
   const byName = new Map();
@@ -65,6 +77,7 @@ export function compactGear(rows) {
         sp: num(r.weapon_attack_speed) || 0,
         tr: has(r['infobox_item.tradeable']) ? 1 : 0,
         ...(r.degradation_charges ? { dg: String(r.degradation_charges) } : {}),
+        ...reqsOf(r.json),
       },
     });
   }
@@ -147,6 +160,39 @@ export function compactDisassembly(row) {
   };
 }
 
+// Achievements met categorie, RuneScore, omschrijving en eisen (skills, quests, andere achievements)
+export function compactAchievements(rows, reqRows) {
+  const reqs = {};
+  // Eisen kunnen genest zijn: { type: 'and' | 'or', units: [...] }. 'and' plat maken, 'or' als één keuze-eis bewaren.
+  const flat = (x) => {
+    if (!x?.type) return [];
+    if (x.type === 'and') return arr(x.units).flatMap(flat);
+    if (x.type === 'or') { const alts = arr(x.units).flatMap(flat); return alts.length ? [['o', alts]] : []; }
+    if (x.type === 'skill' && x.name) return [['s', cap(x.name), num(x.level) || 1]];
+    if (x.type === 'quest' && x.name) return [['q', x.name, x.partial ? 1 : 0]];
+    if (x.type === 'achievement' && x.name) return [['a', x.name]];
+    return []; // 'intangible' (iets wat niet te controleren is) laten we weg
+  };
+  for (const r of reqRows || []) {
+    const list = arr(parse(r.regular)).flatMap(flat);
+    if (list.length) (reqs[r.page_name] ||= []).push(...list);
+  }
+  const seen = new Set();
+  const out = [];
+  for (const r of rows) {
+    const n = r.name || r.page_name;
+    if (!n || seen.has(n)) continue;
+    seen.add(n);
+    const j = parse(r.json) || {};
+    out.push({
+      n, p: r.page_name, id: num(r.id) ?? num(j.id), c1: r.maincategory || j.maincategory || 'Overig', c2: r.subcategory || j.subcategory || '', c3: r.subsubcategory || '',
+      rs: num(r.runescore) ?? num(j.score) ?? 0, d: linkText(j.description || ''), ...(has(r.is_members_only) ? { mem: 1 } : {}),
+      ...(reqs[r.page_name]?.length ? { rq: reqs[r.page_name] } : {}),
+    });
+  }
+  return out;
+}
+
 export function compactClue(row) {
   const xs = arr(row.x_coordinate), ys = arr(row.y_coordinate);
   return {
@@ -193,7 +239,7 @@ export function setupRs3Wiki({ app, wrap, UpstreamError, api, dataDir, userAgent
     gear: async () => {
       const tierOk = "where({'infobox_bonuses.equipment_tier','>=',1})";
       const [bon, drops, shops, quests, usage, rec] = await Promise.all([
-        all("bucket('infobox_bonuses').join('infobox_item','page_name','infobox_item.page_name').select('page_name','page_name_sub','equipment_slot','equipment_type','combat_class','equipment_tier','weapon_damage','weapon_accuracy','equipment_armour','equipment_life_points','weapon_attack_speed','strength_bonus','ranged_bonus','magic_bonus','necromancy_bonus','prayer_bonus','degradation_charges','is_cosmetic_recolour','infobox_item.tradeable').where({'equipment_tier','>=',1})"),
+        all("bucket('infobox_bonuses').join('infobox_item','page_name','infobox_item.page_name').select('page_name','page_name_sub','equipment_slot','equipment_type','combat_class','equipment_tier','weapon_damage','weapon_accuracy','equipment_armour','equipment_life_points','weapon_attack_speed','strength_bonus','ranged_bonus','magic_bonus','necromancy_bonus','prayer_bonus','degradation_charges','is_cosmetic_recolour','json','infobox_item.tradeable').where({'equipment_tier','>=',1})"),
         all(`bucket('dropsline').join('infobox_bonuses','item_name','infobox_bonuses.page_name').select('page_name','item_name','drop_json').${tierOk}`),
         all(`bucket('storeline').join('infobox_bonuses','sold_item','infobox_bonuses.page_name').select('page_name','sold_item','store_buy_price','store_currency','is_historical').${tierOk}`),
         all("bucket('quest_rewards').select('page_name','rewards')"),
@@ -229,6 +275,13 @@ export function setupRs3Wiki({ app, wrap, UpstreamError, api, dataDir, userAgent
       for (const r of ca) (members[r.collection] ||= []).push([num(r.index) || 0, r.artefact]);
       const collections = col.map((c) => ({ n: c.name || c.page_name, p: c.page_name, l: num(c.level) || 1, by: linkText(c.collector), ch: num(c.chronotes) || 0, rw: arr(c.first).map(linkText).filter(Boolean), a: (members[c.name || c.page_name] || members[c.page_name] || []).sort((x, y) => x[0] - y[0]).map((x) => x[1]) }));
       return { hotspots, artefacts, collections };
+    },
+    ach: async () => {
+      const [ach, req] = await Promise.all([
+        all("bucket('achievement').select('page_name','name','id','maincategory','subcategory','subsubcategory','runescore','is_members_only','json')"),
+        all("bucket('achievement_requirement').select('page_name','regular')"),
+      ]);
+      return { achievements: compactAchievements(ach, req) };
     },
     clues: async () => {
       const rows = await all("bucket('clue').select('page_name','difficulty','clue_type','title','clue','solution','requirements','location_title','location','travel','x_coordinate','y_coordinate','map_id','plane')");

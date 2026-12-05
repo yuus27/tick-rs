@@ -41,11 +41,12 @@ async function apiChecks() {
   if (lc.body?.x !== 3228) fail('/api/osrs/locate', `kreeg ${JSON.stringify(lc.body)}`);
   const rt = await api('/api/osrs/route', { method: 'POST', body: JSON.stringify({ to: [3228, 3148, 0], levels: { Magic: 1 } }) });
   if (rt.status !== 200 || rt.body?.options?.[0]?.steps?.[0]?.name !== 'Lumbridge Home Teleport') fail('/api/osrs/route', `kreeg ${JSON.stringify(rt.body).slice(0, 160)}`);
-  for (const [n, k, min] of [['gear', 'items', 10], ['recipes', 'recipes', 5], ['disassembly', 'items', 3], ['arch', 'hotspots', 2], ['clues', 'clues', 3]]) {
+  for (const [n, k, min] of [['gear', 'items', 10], ['recipes', 'recipes', 5], ['disassembly', 'items', 3], ['arch', 'hotspots', 2], ['clues', 'clues', 3], ['ach', 'achievements', 4]]) {
     const r = await api('/api/rs3/data/' + n);
     if (r.status !== 200 || !((r.body?.[k] || []).length >= min)) fail('/api/rs3/data/' + n, `status ${r.status}, ${JSON.stringify(r.body).slice(0, 120)}`);
   }
   const gd = await api('/api/rs3/data/gear');
+  if (JSON.stringify(gd.body?.items?.find((x) => x.n === 'Death guard (tier 90)')?.r) !== '[["Necromancy",90],["Prayer",60]]') fail('/api/rs3/data/gear', 'draag-eisen ontbreken');
   if (!gd.body?.drops?.['Bandos chestplate'] || !gd.body?.make?.['Rune platebody'] || !gd.body?.shops?.['Rune platebody'] || gd.body?.shops?.['Mithril platebody'] || !gd.body?.usage?.['Torva platebody']) fail('/api/rs3/data/gear', 'herkomst of gebruikskosten ontbreken');
   const b = await api('/api/backup');
   if (b.status !== 200) fail('/api/backup', `status ${b.status}`);

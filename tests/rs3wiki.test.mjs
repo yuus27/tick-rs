@@ -100,3 +100,44 @@ test('gear-advisor: eisen, stijl en volgorde', () => {
   assert.equal(fits({ ...helm, n: 'Augmented torva helm' }, 'melee', 'power'), false);
   assert.ok(scoreOf(helm, 'melee') > scoreOf({ ...helm, t: 70 }, 'melee'));
 });
+
+test('draag-eisen en achievements uit de wiki', async () => {
+  const { reqsOf, compactAchievements } = await import('../server/rs3wiki.js');
+  assert.deepEqual(reqsOf(JSON.stringify({ requirements: '<span class="skillreq" data-skill="Ranged" data-level="70">70</span>, [[Regicide]], [[Completionist cape (t)#Req|x]]' })), { r: [['Ranged', 70]], q: ['Regicide'] });
+  assert.deepEqual(reqsOf('{}'), {});
+  const a = compactAchievements(
+    [{ page_name: 'Big Fish', name: 'Big Fish', id: 9, maincategory: 'Skills', subcategory: 'Fishing', runescore: 25, is_members_only: '', json: JSON.stringify({ description: 'Catch a [[shark]].' }) }],
+    [{ page_name: 'Big Fish', regular: JSON.stringify({ type: 'and', units: [{ type: 'skill', name: 'fishing', level: 76 }, { type: 'or', units: [{ type: 'quest', name: 'Swan Song', partial: true }, { type: 'skill', name: 'Cooking', level: 80 }] }, { type: 'intangible', text: 'x' }] }) }],
+  );
+  assert.deepEqual(a, [{ n: 'Big Fish', p: 'Big Fish', id: 9, c1: 'Skills', c2: 'Fishing', c3: '', rs: 25, d: 'Catch a shark.', mem: 1, rq: [['s', 'Fishing', 76], ['o', [['q', 'Swan Song', 1], ['s', 'Cooking', 80]]]] }]);
+});
+
+test('achievements beoordelen: behaald, nu te halen, nog niet', async () => {
+  const { judgeAch } = await import('../web/src/lib/rs3ach.js');
+  const list = [
+    { n: 'A', id: 1, rs: 5 },
+    { n: 'B', id: 2, rs: 10, rq: [['s', 'Mining', 30]] },
+    { n: 'C', id: 3, rs: 25, rq: [['s', 'Fishing', 76], ['a', 'A']] },
+    { n: 'D', id: 4, rs: 15, rq: [['q', 'Dragon Slayer', 0]] },
+    { n: 'E', id: 5, rs: 5, rq: [['o', [['s', 'Fishing', 99], ['s', 'Mining', 35]]]] },
+  ];
+  const j = judgeAch(list, { levels: { Mining: 40, Fishing: 70 }, quest: (t) => (t === 'Dragon Slayer' ? 'started' : null), done: new Set(['A']), syncedIds: [2] });
+  assert.deepEqual(j.map((x) => x.status), ['done', 'done', 'locked', 'locked', 'ready']);
+  assert.equal(j[1].synced, true);
+  assert.equal(j[2].gap, 6);
+});
+
+test('progressie: GP, doelen en drops per periode', async () => {
+  const { wealthBetween, goalsBetween, dropsBetween, threeWay } = await import('../web/src/lib/progress.js');
+  const hist = [{ t: 100, total: 1000 }, { t: 200, total: 1500 }, { t: 300, total: 1200 }];
+  assert.equal(wealthBetween(hist, 150, 350), 200);
+  assert.equal(wealthBetween(hist, 250, 350), -300);
+  assert.equal(wealthBetween(hist, 50, 350), null);
+  assert.equal(goalsBetween([{ doneAt: 120 }, { doneAt: 400 }, {}], 100, 300), 1);
+  const log = [{ date: new Date(150).toISOString(), text: 'I found a Rune platebody.' }, { date: new Date(160).toISOString(), text: 'I killed 5 Vorago.' }];
+  const kind = (e) => (/^I found/.test(e.text) ? 'drop' : 'kill');
+  const item = (e) => e.text.match(/^I found a (.+)\.$/)?.[1];
+  assert.deepEqual(dropsBetween(log, 100, 200, kind, item, (n) => (n === 'Rune platebody' ? 38000 : null)), { n: 1, value: 38000 });
+  const t = threeWay({ cur: 200, prev: 100 }, 250, (a, b) => b - a);
+  assert.deepEqual(t, { cur: 51, soFar: 50, prev: 100 });
+});

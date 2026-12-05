@@ -185,7 +185,7 @@ const __rs3data = (q) => {
       row('Torva helm', 80, 'head', 'melee', 'Power armour', 0, { b: 20, ar: 400 }), row('Bandos helmet', 70, 'head', 'melee', 'Power armour', 0, { b: 15, ar: 300 }),
       row('Torva platebody', 80, 'torso', 'melee', 'Power armour', 0, { b: 30, ar: 600 }), row('Bandos chestplate', 70, 'torso', 'melee', 'Power armour', 0, { b: 25, ar: 500 }), row('Malevolent cuirass', 90, 'torso', 'melee', 'Power armour', 0, { b: 40, ar: 700, tr: false }),
       row('Rune platebody', 50, 'torso', 'melee', 'Tank armour', 0, { ar: 400 }), row('Mithril platebody', 30, 'torso', 'melee', 'Tank armour', 0, { ar: 250 }),
-      row('Death guard (tier 90)', 90, 'main hand weapon', 'necromancy', '', 1341), row('Omni guard', 95, 'main hand weapon', 'necromancy', '', 1415.5),
+      { ...row('Death guard (tier 90)', 90, 'main hand weapon', 'necromancy', '', 1341), json: JSON.stringify({ requirements: '<span class="skillreq" data-skill="Necromancy" data-level="90">90</span>, <span class="skillreq" data-skill="Prayer" data-level="60">60</span>' }) }, row('Omni guard', 95, 'main hand weapon', 'necromancy', '', 1415.5),
       { page_name: 'Torva helm', page_name_sub: 'Torva helm#broken', equipment_tier: 80, equipment_slot: 'head', combat_class: 'melee', equipment_type: 'Power armour', weapon_damage: '0' },
     ] };
   }
@@ -207,6 +207,17 @@ const __rs3data = (q) => {
   if (q.startsWith("bucket('infobox_artefact')")) return { bucket: [{ page_name: 'Venator dagger', culture: 'Zarosian', dig_site: 'Kharid-et Dig Site', excavation_hotspot: 'Venator remains', chronotes: 100 }, { page_name: 'Amphora', culture: 'Saradominist', dig_site: 'Everlight Dig Site', excavation_hotspot: 'Acropolis debris', chronotes: 744 }] };
   if (q.startsWith("bucket('infobox_collection')")) return { bucket: [{ page_name: 'Zarosian I', name: 'Zarosian I', level: 5, collector: 'Velucia', chronotes: 300, first: ['Tetracompass piece'] }, { page_name: 'Saradominist II', name: 'Saradominist II', level: 92, collector: 'Velucia', chronotes: 2000 }] };
   if (q.startsWith("bucket('infobox_collection_artefacts')")) return { bucket: [{ collection: 'Zarosian I', artefact: 'Venator dagger', index: 1 }, { collection: 'Saradominist II', artefact: 'Amphora', index: 1 }] };
+  if (q.startsWith("bucket('achievement')")) return { bucket: [
+    { page_name: 'Cook a Shrimp', name: 'Cook a Shrimp', id: 2, maincategory: 'Skills', subcategory: 'Cooking', runescore: 5, json: JSON.stringify({ description: 'Cook a [[shrimp]].' }) },
+    { page_name: 'Mine Coal', name: 'Mine Coal', id: 7, maincategory: 'Skills', subcategory: 'Mining', runescore: 10, json: JSON.stringify({ description: 'Mine some coal.' }) },
+    { page_name: 'Big Fish', name: 'Big Fish', id: 9, maincategory: 'Skills', subcategory: 'Fishing', runescore: 25, is_members_only: '', json: JSON.stringify({ description: 'Catch a shark.' }) },
+    { page_name: 'Dragon Slayer done', name: 'Dragon Slayer done', id: 11, maincategory: 'Lore', subcategory: 'Quests', runescore: 15, json: JSON.stringify({ description: 'Finish Dragon Slayer.' }) },
+  ] };
+  if (q.startsWith("bucket('achievement_requirement')")) return { bucket: [
+    { page_name: 'Mine Coal', regular: JSON.stringify({ type: 'skill', name: 'Mining', level: 30 }) },
+    { page_name: 'Big Fish', regular: JSON.stringify([{ type: 'skill', name: 'Fishing', level: 76 }, { type: 'achievement', name: 'Cook a Shrimp' }]) },
+    { page_name: 'Dragon Slayer done', regular: JSON.stringify({ type: 'quest', name: 'Dragon Slayer', partial: false }) },
+  ] };
   if (q.startsWith("bucket('clue')")) return { bucket: [
     { page_name: 'Clue scroll (medium)', difficulty: 'medium', clue_type: 'cryptic', title: 'Cryptic', clue: 'Search the drawers in a house in Draynor Village.', solution: 'Search the drawers', location: 'A house in [[Draynor Village]]', x_coordinate: [3097], y_coordinate: [3277], map_id: 28, plane: 0 },
     { page_name: 'Clue scroll (hard)', difficulty: 'hard', clue_type: 'anagram', title: 'Anagram', clue: 'AN EARL', solution: 'Talk to [[Ranael]]', location: 'Al Kharid', x_coordinate: [3315], y_coordinate: [3163], map_id: 28, plane: 0 },

@@ -4,6 +4,7 @@ import { useAsync } from '../lib/api.js';
 import { loadAllDiaries, judgeDiaries, TIERS } from '../lib/diaries.js';
 import { questList, playerQuestPoints } from '../lib/wiki.js';
 import { osrsCombat } from '../lib/xp.js';
+import Rs3Achievements from './Rs3Achievements.jsx';
 import { Icon, PageHead, Skel, SkillIcon, Empty, ErrorBox, Bar, delay } from '../components/ui.jsx';
 
 const TIER_CLS = { Easy: 'ok', Medium: 'acc', Hard: 'no', Elite: '' };
@@ -26,7 +27,7 @@ function TaskRow({ t, showRegion }) {
   );
 }
 
-export default function Diaries() {
+function OsrsDiaries() {
   const { game, cfg, player, levels, questMap, rsn } = useApp();
   const data = useAsync(() => (game === 'osrs' ? loadAllDiaries(game) : Promise.resolve([])), [game]);
   const list = useAsync(() => questList(game), [game]);
@@ -114,4 +115,10 @@ export default function Diaries() {
       )}
     </div>
   );
+}
+
+// RS3 heeft geen diaries zoals OSRS, maar wel achievements (met Area Tasks)
+export default function Diaries() {
+  const { game } = useApp();
+  return game === 'rs3' ? <Rs3Achievements /> : <OsrsDiaries />;
 }

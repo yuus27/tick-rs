@@ -9,7 +9,7 @@ export const openWhatsNew = () => window.dispatchEvent(new Event('tick:whatsnew'
 
 // Na een update: laat zien wat er sinds je vorige versie bij is gekomen
 export default function WhatsNew() {
-  const { ready, settings, update, prevVisit } = useApp();
+  const { ready, settings, update, prevVisit, notify } = useApp();
   const [open, setOpen] = useState(null); // null = dicht, anders de lijst met versies
 
   useEffect(() => {
@@ -19,7 +19,7 @@ export default function WhatsNew() {
     // Nieuwe gebruiker: niets te melden, alleen onthouden welke versie je hebt
     if (!seen && !prevVisit) { update('settings', (s) => ({ ...s, seenVersion: VERSION })); return; }
     const list = seen ? changesSince(seen) : CHANGELOG.filter((c) => c.v === VERSION);
-    if (list.length) setOpen(list.slice(0, 4));
+    if (list.length) { setOpen(list.slice(0, 4)); notify({ key: `upd:${VERSION}`, kind: 'update', title: `tick. ${VERSION}: ${list[0].title || 'nieuwe versie'}`, text: 'Bekijk wat er nieuw is', href: '#/settings' }); }
     else update('settings', (s) => ({ ...s, seenVersion: VERSION }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready]);

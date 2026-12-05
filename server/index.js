@@ -475,7 +475,7 @@ app.get('/api/:game/player/:name', wrap(async (req, res) => {
       }
       out.questSource = 'WikiSync';
       out.syncedAt = v.timestamp || null;
-      if (Array.isArray(v.ach)) out.achievements = v.ach.length;
+      if (Array.isArray(v.ach)) { out.achievements = v.ach.length; out.achIds = v.ach.map(Number).filter(Number.isFinite); }
       if (typeof v.im === 'boolean') out.ironman = v.im;
       if (!out.skills.length && v.levels) {
         for (const [n, lvl] of Object.entries(v.levels)) out.skills.push({ name: n, level: lvl, xp: null, rank: null });
@@ -497,7 +497,7 @@ app.get('/api/:game/player/:name', wrap(async (req, res) => {
 }));
 
 // ---------- lokale opslag ----------
-const STORE_KEYS = new Set(['settings', 'watchlist', 'journal', 'goals', 'history', 'quests', 'sessions', 'portfolio', 'paper', 'pathway', 'xphist', 'gear', 'advlog', 'ailog', 'wealth', 'pins', 'lodestones', 'rs3log']);
+const STORE_KEYS = new Set(['settings', 'watchlist', 'journal', 'goals', 'history', 'quests', 'sessions', 'portfolio', 'paper', 'pathway', 'xphist', 'gear', 'advlog', 'ailog', 'wealth', 'pins', 'lodestones', 'rs3log', 'notes']);
 let writeChain = Promise.resolve();
 // Opslag: SQLite (tick.db) als het kan, anders JSON-bestanden. Wordt bij het starten geopend en zet oude data over.
 let STORE = null;

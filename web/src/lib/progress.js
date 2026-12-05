@@ -213,3 +213,32 @@ export function story(c, rec) {
   if (c.cur >= so * 0.95) return { headline: `Gelijk op met ${P.vsShort}`, text: `${atTxt} had je ook ${K(so)}.${goal}${topTxt}` };
   return { headline: `Je loopt achter op ${P.vsShort}`, text: `${atTxt} had je al ${K(so)}, nu ${K(c.cur)}.${goal}${topTxt}` };
 }
+
+// ---------- extra's per periode: GP, doelen en drops ----------
+// Vermogen: de laatste stand vóór b min de laatste stand vóór a (null als er vóór a nog niets gemeten is)
+export function wealthBetween(hist, a, b) {
+  if (!Array.isArray(hist) || !hist.length) return null;
+  let start = null;
+  let end = null;
+  for (const h of hist) { if (h.t <= a) start = h; if (h.t <= b) end = h; }
+  return start && end ? end.total - start.total : null;
+}
+export const goalsBetween = (goals, a, b) => (goals || []).filter((g) => g.doneAt && g.doneAt >= a && g.doneAt < b).length;
+// Drops uit je Adventurer's Log: aantal en waarde (priceOfItem(naam) → prijs of null)
+export function dropsBetween(log, a, b, kindOf, dropItem, priceOfItem) {
+  let n = 0;
+  let value = 0;
+  for (const e of log || []) {
+    const t = Date.parse(e.date);
+    if (!(t >= a && t < b) || kindOf(e) !== 'drop') continue;
+    n++;
+    const it = dropItem(e);
+    value += (it && priceOfItem(it)) || 0;
+  }
+  return { n, value };
+}
+// Hetzelfde voor nu, de vorige periode tot hetzelfde moment, en de hele vorige periode
+export function threeWay(P, now, fn) {
+  const mid = Math.min(P.cur, P.prev + (now - P.cur));
+  return { cur: fn(P.cur, now + 1), soFar: fn(P.prev, mid), prev: fn(P.prev, P.cur) };
+}

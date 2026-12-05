@@ -5,7 +5,7 @@ import { nl } from '../lib/format.js';
 
 // Controleert elke minuut je watchlist-alerts zolang de app open staat.
 export default function Watcher() {
-  const { game, watchlist, toast, settings } = useApp();
+  const { game, watchlist, toast, settings, notify } = useApp();
   const fired = useRef({});
   const list = (watchlist?.[game] || []).filter((w) => w.below || w.above);
 
@@ -29,6 +29,7 @@ export default function Watcher() {
               fired.current[key] = true;
               if (!alive) return;
               toast(msg, 'warn');
+              notify({ kind: 'price', game, title: 'Prijsalert', text: msg, href: `#/ge?item=${w.id}` });
               if (settings.notify && 'Notification' in window && Notification.permission === 'granted') {
                 try { new Notification('tick. prijsalert', { body: msg }); } catch { /* ok */ }
               }

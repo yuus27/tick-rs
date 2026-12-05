@@ -4,10 +4,11 @@ import { useSession } from '../pages/Sessions.jsx';
 import { searchWiki } from '../lib/wiki.js';
 import { Icon, SkillIcon } from './ui.jsx';
 import { MusicButton } from './Music.jsx';
+import Notes from './Notes.jsx';
 import { href, navigate, wikiHref } from '../lib/router.js';
 
 const PAGES = [
-  ['Dashboard', ''], ['Progressie', 'progress'], ['Nu spelen', 'play'], ['Stappenplan', 'path'], ['Kaart', 'map'], ['Diaries', 'diaries'], ['Sessies', 'sessions'], ['Unlock-radar', 'radar'], ['GE-terminal', 'ge'], ['Markt-radar', 'market'], ['Vermogen', 'wealth'], ['Quests', 'quests'], ['Skill guides', 'skills'], ['Wiki', 'wiki'], ['Money-making', 'money'], ['PvM-tracker', 'pvm'], ['Gear-advisor', 'gear'], ['Doelen', 'goals'], ['Calculators', 'tools'], ['Invention', 'invention'], ['Archaeology', 'archaeology'], ['Clue-hulp', 'clues'], ['Instellingen', 'settings'], ['Diagnose', 'diag'],
+  ['Dashboard', ''], ['Progressie', 'progress'], ['Nu spelen', 'play'], ['Stappenplan', 'path'], ['Kaart', 'map'], ['Diaries', 'diaries'], ['Achievements', 'diaries'], ['Sessies', 'sessions'], ['Unlock-radar', 'radar'], ['GE-terminal', 'ge'], ['Markt-radar', 'market'], ['Vermogen', 'wealth'], ['Quests', 'quests'], ['Skill guides', 'skills'], ['Wiki', 'wiki'], ['Money-making', 'money'], ['PvM-tracker', 'pvm'], ['Gear-advisor', 'gear'], ['Doelen', 'goals'], ['Calculators', 'tools'], ['Invention', 'invention'], ['Archaeology', 'archaeology'], ['Clue-hulp', 'clues'], ['Instellingen', 'settings'], ['Diagnose', 'diag'],
 ];
 
 export default function Topbar() {
@@ -106,6 +107,7 @@ export default function Topbar() {
       <SessionPill />
       {upd?.status === 'ready' && <button className="btn sm primary" onClick={() => window.tick.update.install()} title="Herstart tick. om de update te installeren"><Icon name="spark" size={14} /> Update {upd.version}: herstart</button>}
       {upd?.status === 'downloading' && <span className="tag acc" title="Update wordt gedownload">Update {upd.version} · {upd.progress}%</span>}
+      <Notes />
       <MusicButton />
       <div className="gameswitch" role="tablist" aria-label="Spel kiezen">
         <button role="tab" aria-selected={game === 'osrs'} className={`osrs ${game === 'osrs' ? 'on' : ''}`} onClick={() => setGame('osrs')} title="Old School RuneScape">OSRS</button>

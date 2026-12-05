@@ -23,7 +23,7 @@ const GROUPS = [
   { title: 'Spel', items: [
     { key: 'quests', label: 'Quests', icon: 'quest' },
     { key: 'skills', label: 'Skill guides', icon: 'skills' },
-    { key: 'diaries', label: 'Diaries', icon: 'star' },
+    { key: 'diaries', label: 'Diaries', rs3: 'Achievements', icon: 'star' },
     { key: 'pvm', label: 'PvM', icon: 'sword' },
     { key: 'gear', label: 'Gear-advisor', icon: 'shield' },
     { key: 'map', label: 'Kaart', icon: 'map' },
@@ -105,7 +105,7 @@ export default function Sidebar({ section }) {
               {g.items.filter((n) => !n.only || n.only === game).map((n) => (
                 <a key={n.key} href={'#/' + n.key} className={`nav ${section === n.key ? 'on' : ''}`} aria-current={section === n.key ? 'page' : undefined}>
                   <Icon name={n.icon} size={19} />
-                  <span>{n.label}</span>
+                  <span>{game === 'rs3' && n.rs3 ? n.rs3 : n.label}</span>
                   {n.badge && <span className="badge tag ok" style={{ fontSize: 10, padding: '2px 7px' }}>{n.badge}</span>}
                 </a>
               ))}

@@ -479,3 +479,12 @@ html[data-theme='ingame'][data-game='osrs'] .tk-how .input { background: rgba(25
 @media (max-width: 760px) { .tk-gdetail { padding-left: 12px; } }
 .tk-calc-table td, .tk-calc-table th { white-space: nowrap; }
 .tk-calc-table td.wrap { white-space: normal; min-width: 180px; }
+
+/* Meldingencentrum */
+.tk-bell { position: relative; }
+.tk-bell-n { position: absolute; top: -5px; right: -5px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px; background: var(--down); color: #fff; font: 800 10px/17px var(--f-body); text-align: center; box-shadow: 0 0 0 2px var(--bg); animation: rise .3s var(--ease) both; }
+.tk-note { display: flex; align-items: flex-start; gap: 10px; width: 100%; padding: 10px; border-radius: 11px; border: 1px solid var(--line); background: var(--s2); color: var(--tx); text-align: left; font: 13px var(--f-body); cursor: pointer; transition: border-color .2s, background .2s; }
+.tk-note:disabled { cursor: default; }
+.tk-note:not(:disabled):hover { border-color: var(--line2); }
+.tk-note.new { border-color: color-mix(in srgb, var(--acc) 40%, var(--line)); background: color-mix(in srgb, var(--acc) 7%, var(--s2)); }
+.tk-note-ic { width: 28px; height: 28px; flex: none; border-radius: 8px; display: grid; place-items: center; background: var(--acc-soft); color: var(--acc); }

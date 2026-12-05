@@ -4,8 +4,10 @@ export const BONUS_IDX = { melee: 0, ranged: 1, magic: 2, necromancy: 3 };
 export const WEAPON = new Set(['2h', 'mh', 'ohw']);
 const ARMOUR_SLOTS = new Set(['head', 'torso', 'legs', 'hands', 'feet']);
 
-// Welk level heb je nodig om het te dragen? In RS3 is dat (bijna altijd) de tier.
+// Welk level heb je nodig om het te dragen?
+// De wiki geeft de echte eisen (soms meer dan één skill, zoals 70 Ranged en 50 Agility); anders de tier.
 export function reqOf(it, style) {
+  if (it.r?.length) return it.r.map(([skill, level]) => ({ skill, level }));
   const lvl = Math.min(99, it.t);
   if (WEAPON.has(it.s)) return [{ skill: STYLE_SKILL[it.c] || STYLE_SKILL[style], level: lvl }];
   if (it.s === 'ammo') return [{ skill: 'Ranged', level: lvl }];

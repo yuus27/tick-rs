@@ -1,10 +1,13 @@
 import { useMemo, useState } from 'react';
 import { useApp, acctKey } from '../lib/store.jsx';
 import { short, nl } from '../lib/format.js';
-import { timeline, compare, records, story } from '../lib/progress.js';
+import { timeline, compare, records, story, wealthBetween, goalsBetween, dropsBetween, threeWay } from '../lib/progress.js';
+import { usePriceBook, priceOf } from '../lib/pricebook.js';
+import { kindOf, dropItem } from '../lib/advlog.js';
 import { PageHead, Empty, Skel, SkillIcon, Icon, delay } from '../components/ui.jsx';
 
 const K = (v) => (v == null ? '–' : short(v));
+const gpK = (v) => (v == null ? '–' : `${v < 0 ? '−' : v > 0 ? '+' : ''}${short(Math.abs(v))}`);
 const dur = (ms) => {
   if (!ms) return '0m';
   const m = Math.round(ms / 60e3);
@@ -19,6 +22,7 @@ function Delta({ cur, prev }) {
   if (cur == null) return null;
   let txt;
   let up = cur >= (prev || 0);
+  if (cur < 0 || prev < 0) { txt = cur === prev ? '=' : cur > prev ? 'beter' : 'minder'; return <span className={`rsp-delta ${cur >= prev ? 'up' : 'down'}`}>{txt}</span>; }
   if (!prev) { txt = cur ? 'nieuw' : '='; up = true; } else txt = `${cur >= prev ? '+' : '−'}${Math.abs(Math.round(((cur - prev) / prev) * 100))}%`;
   if (prev && cur === prev) txt = '=';
   return <span className={`rsp-delta ${up ? 'up' : 'down'}`}>{txt}</span>;
@@ -131,7 +135,8 @@ function Records({ rec, c }) {
 }
 
 export default function Progress() {
-  const { game, cfg, player, rsn, xphist, sessions, advlog } = useApp();
+  const { game, cfg, player, rsn, xphist, sessions, advlog, wealth, goals } = useApp();
+  const book = usePriceBook(game);
   const [kind, setKind] = useState('week');
   const skills = player.data?.skills;
   // Na het wisselen van account of spel heel even niet rekenen met de stats van de vorige
@@ -147,6 +152,18 @@ export default function Progress() {
   const ratio = !c || !c.cur ? null : beat ? c.cur / c.prev : c.prevSoFar > 0 ? c.cur / c.prevSoFar : null;
   const atLbl = c?.P.kind === 'day' ? 'Gisteren rond nu' : `${c?.P.prevName} tot nu`;
   const ahead = c && c.prevSoFar != null && c.cur != null ? c.cur - c.prevSoFar : null;
+  // GP, gehaalde doelen en (RS3) drops in dezelfde periodes
+  const extra = useMemo(() => {
+    if (!c) return null;
+    const now = Date.now();
+    const owner = acctKey(game, rsn);
+    const w = rsn ? wealth?.[owner] : null;
+    const mine = (goals || []).filter((g) => g.game === game && (!g.owner || g.owner === owner));
+    const gp = threeWay(c.P, now, (a, b) => wealthBetween(w?.hist, a, b));
+    const done = threeWay(c.P, now, (a, b) => goalsBetween(mine, a, b));
+    const drops = game === 'rs3' && Array.isArray(log) ? threeWay(c.P, now, (a, b) => dropsBetween(log, a, b, kindOf, dropItem, (n) => priceOf(book.data, n)?.price ?? null)) : null;
+    return { gp, done, drops, hasW: !!w?.hist?.length };
+  }, [c, game, rsn, wealth, goals, log, book.data]);
 
   return (
     <div className="page col rsp" style={{ gap: 20 }}>
@@ -176,11 +193,14 @@ export default function Progress() {
               )}
             </section>
 
-            <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 165px), 1fr))', gap: 14 }}>
+            <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 148px), 1fr))', gap: 14 }}>
               <Tile i={0} label="XP VERDIEND" cur={c.cur} soFar={c.prevSoFar} prev={c.prev} fmt={K} at={atLbl} full={c.P.full} vs={c.P.prevName} note={c.partialPrev ? 'deels gemeten' : null} />
               <Tile i={1} label="LEVELS OMHOOG" cur={c.levels.cur} soFar={c.levels.soFar} prev={c.prev == null ? null : c.levels.prev} at={atLbl} full={c.P.full} vs={c.P.prevName} />
               <Tile i={2} label="QUESTS" cur={c.quests.cur} soFar={c.quests.soFar} prev={c.quests.prev} at={atLbl} full={c.P.full} vs={c.P.prevName} note={game === 'rs3' && Array.isArray(log) && log.length ? null : 'uit je sessies'} />
               <Tile i={3} label="SPEELTIJD" cur={c.play.cur} soFar={c.play.soFar} prev={c.play.prev} fmt={dur} at={atLbl} full={c.P.full} vs={c.P.prevName} note="uit je sessies" />
+              {extra && <Tile i={4} label="GP ERBIJ" cur={extra.gp.cur} soFar={extra.gp.soFar} prev={extra.gp.prev} fmt={gpK} at={atLbl} full={c.P.full} vs={c.P.prevName} note={extra.hasW ? 'uit Vermogen' : 'vul je cash in bij Vermogen'} />}
+              {extra && <Tile i={5} label="DOELEN GEHAALD" cur={extra.done.cur} soFar={extra.done.soFar} prev={extra.done.prev} at={atLbl} full={c.P.full} vs={c.P.prevName} />}
+              {extra?.drops && <Tile i={6} label="DROPS" cur={extra.drops.cur.n} soFar={extra.drops.soFar.n} prev={extra.drops.prev.n} at={atLbl} full={c.P.full} vs={c.P.prevName} note={extra.drops.cur.value ? `samen ${K(extra.drops.cur.value)} GP` : "uit je Adventurer's Log"} />}
             </div>
 
             <div className="row wrap" style={{ gap: 20, alignItems: 'stretch' }}>

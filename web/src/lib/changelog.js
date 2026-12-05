@@ -4,6 +4,17 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.17.0',
+    title: 'Meldingen, achievements en eerlijkere PvM',
+    items: [
+      { icon: 'bell', text: 'Meldingencentrum: de bel bovenin bewaart nieuwe levels, behaalde doelen, drops en quests uit je Adventurer\'s Log, prijsalerts en updates van tick.' },
+      { icon: 'star', text: 'RS3-achievements: alle achievements van de wiki per categorie, met hun eisen, RuneScore en wat je nu kunt halen. Vink af wat je hebt.', to: '#/diaries' },
+      { icon: 'sword', text: 'PvM: kies je uitrusting en zie wat die per uur kost aan onderhoud, en wat je drops minstens moeten opleveren.', to: '#/pvm' },
+      { icon: 'shield', text: 'Gear-advisor: de echte draag-eisen van de wiki, ook als het meer dan één skill is (zoals 70 Ranged en 50 Agility).', to: '#/gear' },
+      { icon: 'chart', text: 'Progressie: ook GP erbij, gehaalde doelen en (RS3) drops per dag, week of maand.', to: '#/progress' },
+    ],
+  },
+  {
     v: '0.16.0',
     title: 'RS3: uitrusting, kosten per XP en meer',
     items: [

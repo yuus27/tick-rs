@@ -64,6 +64,7 @@ const DEFAULTS = {
   pins: { osrs: [], rs3: [] },
   lodestones: {},
   rs3log: {},
+  notes: [],
   paper: { osrs: { cash: 10000000, positions: [], trades: [] }, rs3: { cash: 100000000, positions: [], trades: [] } },
 };
 
@@ -120,6 +121,15 @@ export function AppProvider({ children }) {
     setToasts((t) => [...t, { id, msg, ...opts, kind: opts.kind || 'info' }]);
     setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), opts.ms || (opts.kind === 'milestone' ? 7000 : 4200));
   }, []);
+  // Meldingencentrum: alles wat tick. opmerkt (levels, doelen, drops, prijsalerts, updates), bewaard tot 200 stuks.
+  // key voorkomt dubbele meldingen voor hetzelfde moment.
+  const notify = useCallback((n) => {
+    update('notes', (list) => {
+      const cur = Array.isArray(list) ? list : [];
+      if (n.key && cur.some((x) => x.key === n.key)) return cur;
+      return [{ id: Math.random().toString(36).slice(2), t: Date.now(), read: false, ...n }, ...cur].slice(0, 200);
+    });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const dismissToast = useCallback((id) => setToasts((t) => t.filter((x) => x.id !== id)), []);
 
   const game = data.settings.game in GAMES ? data.settings.game : 'osrs';
@@ -242,7 +252,7 @@ export function AppProvider({ children }) {
   }, [update]);
 
   const value = {
-    ready, ...data, goals, sessions, pathway, update, toast, toasts, dismissToast,
+    ready, ...data, goals, sessions, pathway, update, toast, toasts, dismissToast, notify,
     game, cfg, rsn, prevVisit,
     setGame: (g) => withTransition(() => update('settings', (s) => ({ ...s, game: g }))),
     player, levels, loadPlayer, pushHistory,

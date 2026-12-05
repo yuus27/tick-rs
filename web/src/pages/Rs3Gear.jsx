@@ -11,6 +11,7 @@ import { rs3Data, gePrice, recipeCost, usagePerHour } from '../lib/rs3cost.js';
 import { Icon, Gp, SkelRows, ErrorBox, Toggle } from '../components/ui.jsx';
 import ShowOnMap from '../components/ShowOnMap.jsx';
 import { BONUS_IDX, reqOf, fits, scoreOf } from '../lib/rs3gear.js';
+import { questStatus } from '../lib/wiki.js';
 
 export const RS3_STYLES = { melee: 'Melee', ranged: 'Ranged', magic: 'Magic', necromancy: 'Necromancy' };
 const ARMOUR = { power: 'Power', tank: 'Tank', hybrid: 'Hybrid' };
@@ -104,6 +105,7 @@ function ItemRow({ x, levels, label, open, onToggle }) {
             {x.d > 0 && <span>{nl(Math.round(x.d))} schade</span>}
             {x.bonus > 0 && <span>+{x.bonus} bonus</span>}
             {x.req.map((r) => <span key={r.skill} className={(levels[r.skill] || 1) < r.level ? 'down' : 'up'}>{r.level} {r.skill}</span>)}
+            {x.questsNeeded.map((r) => <span key={r.q} className={r.done ? 'up' : 'down'}>quest: {r.q}</span>)}
           </span>
           <SourceBadges src={x.src} />
         </span>
@@ -121,7 +123,7 @@ function ItemRow({ x, levels, label, open, onToggle }) {
 }
 
 export default function Rs3Gear() {
-  const { gear, update, levels: lv } = useApp();
+  const { gear, update, levels: lv, questMap } = useApp();
   const levels = lv || {};
   const cfg = gear?.rs3 || {};
   const style = RS3_STYLES[cfg.style] ? cfg.style : 'melee';
@@ -147,6 +149,7 @@ export default function Rs3Gear() {
       const src = { ge: price != null, make: make.length > 0, drop: drops.length > 0, shop: shops.length > 0, quest: quests.length > 0 };
       const req = reqOf(it, style);
       const missing = req.filter((r) => (levels[r.skill] || 1) < r.level);
+      const questsNeeded = (it.q || []).map((q) => ({ q, done: questStatus(questMap, q) === 'done' }));
       // Goedkoopste manier die je hebt aangezet: GE, munten-winkel of grondstoffen
       const opts = [];
       if (srcOn.ge && price != null) opts.push([price, 'GE']);
@@ -154,7 +157,7 @@ export default function Rs3Gear() {
       if (srcOn.make) for (const r of make) if (r.cost != null && (!canOnly || r.sk.every(([s, l]) => (levels[s] || 1) >= l))) opts.push([r.cost, 'zelf maken']);
       opts.sort((a, b) => a[0] - b[0]);
       return {
-        ...it, price, make, drops, shops, quests, src, req, missing,
+        ...it, price, make, drops, shops, quests, src, req, missing: [...missing, ...questsNeeded.filter((x) => !x.done).map((x) => ({ quest: x.q }))], questsNeeded,
         cost: opts[0]?.[0] ?? null, costHow: opts.length > 1 || (opts[0] && opts[0][1] !== 'GE') ? opts[0]?.[1] : null,
         bonus: it.b?.[BONUS_IDX[style]] || 0,
         upkeep: usagePerHour(d.usage[it.n], book.data, { inv }),
@@ -162,7 +165,7 @@ export default function Rs3Gear() {
       };
     }).filter((x) => Object.keys(SOURCES).some((k) => srcOn[k] && x.src[k]))
       .filter((x) => !canOnly || !x.src.make || x.src.ge || x.src.drop || x.src.shop || x.src.quest || x.make.some((r) => r.sk.every(([s, l]) => (levels[s] || 1) >= l)));
-  }, [data.data, book.data, style, armour, JSON.stringify(srcOn), canOnly, levels]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [data.data, book.data, style, armour, JSON.stringify(srcOn), canOnly, levels, questMap]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Per slot: het beste dat je nu kunt dragen, en tot drie stappen daarboven
   const plan = useMemo(() => {
@@ -239,7 +242,7 @@ export default function Rs3Gear() {
               );
             })}
           </div>
-          <span className="small dim">Stats, recepten, drops, winkels, quest-beloningen en gebruikskosten van de RuneScape Wiki, prijzen van de GE. "Zelf maken" telt de grondstoffen tegen GE-prijs. Gebruikskosten per uur gaan uit van een gemiddeld gevecht, zoals de wiki rekent. Draag-eis = de tier; sommige items hebben daarnaast een quest-eis.</span>
+          <span className="small dim">Stats, recepten, drops, winkels, quest-beloningen en gebruikskosten van de RuneScape Wiki, prijzen van de GE. "Zelf maken" telt de grondstoffen tegen GE-prijs. Gebruikskosten per uur gaan uit van een gemiddeld gevecht, zoals de wiki rekent. Draag-eisen komen uit de infobox van de wiki (ook als het meer dan één skill is); quest-eisen staan er alleen als de wiki ze vermeldt, en dat doet hij bij RS3-uitrusting zelden.</span>
         </>
       )}
     </div>

@@ -63,6 +63,7 @@ const DEFAULTS = {
   wealth: {},
   pins: { osrs: [], rs3: [] },
   lodestones: {},
+  rs3log: {},
   paper: { osrs: { cash: 10000000, positions: [], trades: [] }, rs3: { cash: 100000000, positions: [], trades: [] } },
 };
 

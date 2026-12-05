@@ -32,6 +32,9 @@ const GROUPS = [
   { title: 'Hulpmiddelen', items: [
     { key: 'sessions', label: 'Sessies', icon: 'clock' },
     { key: 'tools', label: 'Calculators', icon: 'calc' },
+    { key: 'invention', label: 'Invention', icon: 'bolt', only: 'rs3' },
+    { key: 'archaeology', label: 'Archaeology', icon: 'flag', only: 'rs3' },
+    { key: 'clues', label: 'Clue-hulp', icon: 'search', only: 'rs3' },
   ] },
 ];
 const NAV = GROUPS.flatMap((g) => g.items);
@@ -99,7 +102,7 @@ export default function Sidebar({ section }) {
           <div key={g.title} className="nav-group">
             <div className="nav-title">{g.title}</div>
             <div className="nav-list">
-              {g.items.map((n) => (
+              {g.items.filter((n) => !n.only || n.only === game).map((n) => (
                 <a key={n.key} href={'#/' + n.key} className={`nav ${section === n.key ? 'on' : ''}`} aria-current={section === n.key ? 'page' : undefined}>
                   <Icon name={n.icon} size={19} />
                   <span>{n.label}</span>

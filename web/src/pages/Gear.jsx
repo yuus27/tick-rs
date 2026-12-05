@@ -6,6 +6,7 @@ import { nl } from '../lib/format.js';
 import { wikiFile } from '../lib/theme.js';
 import { usePriceBook } from '../lib/pricebook.js';
 import { SLOTS, SLOT_NL, STYLES, calcDps, gearOf, swap, fitsStyle } from '../lib/dps.js';
+import Rs3Gear from './Rs3Gear.jsx';
 import { Icon, PageHead, Empty, Gp, Skel, SkelRows, Toggle, ErrorBox, delay } from '../components/ui.jsx';
 
 const DAY = 24 * 3600e3;
@@ -319,90 +320,11 @@ function reqOk(req, levels) {
 }
 
 // ---------- RS3: tiers in plaats van DPS ----------
-const RS3_SLOT = { head: 'head', torso: 'body', legs: 'legs', hands: 'hands', feet: 'feet', back: 'cape', neck: 'neck', ring: 'ring', 'main hand weapon': 'mh', 'off-hand weapon': 'oh', '2h weapon': '2h', 'off-hand': 'shield', ammo: 'ammo' };
-const RS3_ORDER = [['2h', 'Tweehandig wapen'], ['mh', 'Main-hand'], ['oh', 'Off-hand'], ['head', 'Hoofd'], ['body', 'Body'], ['legs', 'Legs'], ['hands', 'Handen'], ['feet', 'Voeten']];
-const RS3_SKILL = { melee: 'Attack', ranged: 'Ranged', magic: 'Magic' };
-
-function Rs3Gear() {
-  const { gear, update, levels } = useApp();
-  const style = gear?.rs3?.style || 'melee';
-  const setStyle = (s) => update('gear', (g) => ({ ...(g || {}), rs3: { ...((g || {}).rs3 || {}), style: s } }));
-  const rows = useAsync(() => getJSON('/api/rs3/bucket/gear', DAY), []);
-  const book = usePriceBook('rs3');
-
-  const plan = useMemo(() => {
-    if (!rows.data || !book.data) return null;
-    const out = {};
-    for (const r of rows.data.rows) {
-      const slot = RS3_SLOT[r.equipment_slot];
-      const tier = Number(r.equipment_tier);
-      if (!slot || !tier || r.combat_class !== style) continue;
-      const weapon = ['mh', 'oh', '2h'].includes(slot);
-      if (!weapon && !/^Power armour$/i.test(r.equipment_type || '')) continue;
-      const p = book.data.byName[norm(r.page_name)];
-      if (!p?.price) continue;
-      const need = weapon ? RS3_SKILL[style] : 'Defence';
-      (out[slot] ||= []).push({ name: r.page_name, tier, need, price: p.price, dmg: Number(r.weapon_damage) || 0, icon: p.icon });
-    }
-    const res = {};
-    for (const [slot, list] of Object.entries(out)) {
-      const lvl = levels[list[0].need] || 1;
-      // Per tier het goedkoopste item
-      const byTier = new Map();
-      for (const x of list) if (!byTier.has(x.tier) || byTier.get(x.tier).price > x.price) byTier.set(x.tier, x);
-      const tiers = [...byTier.values()].sort((a, b) => a.tier - b.tier);
-      const now = [...tiers].reverse().find((x) => x.tier <= lvl) || null;
-      const next = tiers.find((x) => x.tier > (now?.tier || 0)) || null;
-      res[slot] = { now, next, lvl, need: list[0].need };
-    }
-    return res;
-  }, [rows.data, book.data, style, levels]);
-
-  const dual = plan?.mh?.now && plan?.oh?.now ? plan.mh.now.dmg + plan.oh.now.dmg : null;
-  const two = plan?.['2h']?.now?.dmg ?? null;
-
-  return (
-    <div className="col" style={{ gap: 16 }}>
-      <section className="card row between wrap" style={{ gap: 12 }}>
-        <span className="small muted" style={{ maxWidth: 560 }}>In RS3 telt vooral de tier: hogere tier = meer schade en accuracy. tick. laat per slot zien wat het beste is binnen je levels (goedkoopste op de GE) en wat de volgende stap kost.</span>
-        <div className="seg" role="group" aria-label="Stijl">
-          {Object.entries(STYLES).map(([k, v]) => <button key={k} type="button" className={style === k ? 'on' : ''} onClick={() => setStyle(k)}>{v}</button>)}
-        </div>
-      </section>
-      {rows.error ? <ErrorBox error={rows.error} onRetry={rows.reload} /> : !plan ? <SkelRows n={6} h={56} /> : (
-        <section className="card col" style={{ gap: 8 }}>
-          {dual != null && two != null && <span className="small">Dual-wield ({nl(dual)} schade) {dual > two ? 'doet meer' : 'doet minder'} dan je beste tweehandige wapen ({nl(two)}).</span>}
-          <div style={{ overflowX: 'auto' }}>
-            <table className="dt">
-              <thead><tr><th>Slot</th><th>Beste binnen je levels</th><th className="r">Prijs</th><th>Volgende stap</th><th className="r">Prijs</th></tr></thead>
-              <tbody>
-                {RS3_ORDER.filter(([k]) => plan[k]).map(([k, label]) => {
-                  const p = plan[k];
-                  return (
-                    <tr key={k}>
-                      <td className="small muted">{label}</td>
-                      <td>{p.now ? <span className="col" style={{ gap: 0 }}><a href={href('wiki', p.now.name)} style={{ fontWeight: 600 }}>{p.now.name}</a><span className="small dim">tier {p.now.tier}</span></span> : <span className="dim small">niets op de GE</span>}</td>
-                      <td className="r">{p.now ? <Gp value={p.now.price} size={14} /> : '–'}</td>
-                      <td>{p.next ? <span className="col" style={{ gap: 0 }}><a href={href('wiki', p.next.name)} style={{ fontWeight: 600 }}>{p.next.name}</a><span className={`small ${p.lvl < p.next.tier ? 'down' : 'dim'}`}>tier {p.next.tier} · {p.next.tier} {p.need}{p.lvl < p.next.tier ? ` nodig (jij ${p.lvl})` : ''}</span></span> : <span className="tag ok">Top-tier</span>}</td>
-                      <td className="r">{p.next ? <Gp value={p.next.price} size={14} /> : '–'}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          <span className="small dim">Tiers en klassen van de wiki, prijzen live van de GE. Tank-armour, augmented en niet-verhandelbare items (zoals Masterwork) tellen niet mee.</span>
-        </section>
-      )}
-    </div>
-  );
-}
-
 export default function Gear() {
   const { game, cfg } = useApp();
   return (
     <div className="page col" style={{ gap: 18 }}>
-      <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">uitrusting</span></>} title="Gear-advisor" sub={game === 'osrs' ? 'Welke upgrade levert de meeste DPS per GP op' : 'De beste tier binnen je levels en de volgende stap'} />
+      <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">uitrusting</span></>} title="Gear-advisor" sub={game === 'osrs' ? 'Welke upgrade levert de meeste DPS per GP op' : 'Per slot het beste binnen je levels, de volgende stappen en waar je ze haalt'} />
       {game === 'osrs' ? <OsrsGear /> : <Rs3Gear />}
     </div>
   );

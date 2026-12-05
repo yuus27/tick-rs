@@ -43,6 +43,9 @@ const PAGES = {
   Diaries: () => import('./pages/Diaries.jsx').catch(reloadOnce),
   MapView: () => import('./pages/MapView.jsx').catch(reloadOnce),
   Pathway: () => import('./pages/Pathway.jsx').catch(reloadOnce),
+  Invention: () => import('./pages/Invention.jsx').catch(reloadOnce),
+  Archaeology: () => import('./pages/Archaeology.jsx').catch(reloadOnce),
+  Clues: () => import('./pages/Clues.jsx').catch(reloadOnce),
 };
 const GE = lazy(PAGES.GE);
 const Quests = lazy(PAGES.Quests);
@@ -67,6 +70,9 @@ const Sessions = lazy(PAGES.Sessions);
 const Diaries = lazy(PAGES.Diaries);
 const MapView = lazy(PAGES.MapView);
 const Pathway = lazy(PAGES.Pathway);
+const Invention = lazy(PAGES.Invention);
+const Archaeology = lazy(PAGES.Archaeology);
+const Clues = lazy(PAGES.Clues);
 
 function prefetchPages() {
   const run = () => Object.values(PAGES).forEach((load, i) => setTimeout(() => load().catch(() => {}), i * 120));
@@ -108,6 +114,9 @@ function View({ route }) {
     case 'diaries': return <Diaries />;
     case 'map': return <MapView query={route.query} />;
     case 'path': return <Pathway />;
+    case 'invention': return <Invention />;
+    case 'archaeology': return <Archaeology />;
+    case 'clues': return <Clues />;
     default: return <div className="page"><div className="card"><ErrorBox error={new Error('Pagina bestaat niet')} /></div></div>;
   }
 }

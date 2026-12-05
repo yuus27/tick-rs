@@ -6,6 +6,7 @@ import { virtualMax, virtualOn } from '../lib/vlevels.js';
 import { nl, short } from '../lib/format.js';
 import { xpFor, levelFor, osrsCombat, MAX_XP } from '../lib/xp.js';
 import BuyVsGrind from '../components/BuyVsGrind.jsx';
+import XpCost from '../components/XpCost.jsx';
 import { goalMax, skillMax } from '../lib/games.js';
 
 function Stepper({ label, value, set, min = 1, max = 99 }) {
@@ -297,11 +298,12 @@ function CombatCalc() {
 }
 
 export default function Tools() {
-  const { cfg } = useApp();
+  const { cfg, game } = useApp();
   return (
     <div className="page">
       <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">officiële XP-tabel</span></>} title="Calculators" sub="Je XP-tempo en hoe lang je nog nodig hebt (tot 200M), kopen of grinden, hoe dry je bent en wat je overhoudt na tax" />
       <XpCalc />
+      {game === 'rs3' && <XpCost />}
       <XpOverview />
       <BuyVsGrind />
       <div className="grid g2">

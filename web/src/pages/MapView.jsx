@@ -7,6 +7,8 @@ import MiniMap from 'leaflet-minimap';
 import 'leaflet-minimap/dist/Control.MiniMap.min.css';
 import { useApp } from '../lib/store.jsx';
 import { useAsync } from '../lib/api.js';
+import { rs3Data } from '../lib/rs3cost.js';
+import { searchClues } from '../lib/clues.js';
 import { mapMeta, questStarts, teleportsOf, mapPoints, locatePage, planRoute, resolveMapId, onSameMap, mapName, SURFACE, WORLD, tileUrl, mapHref } from '../lib/map.js';
 import { questStatus, searchWiki } from '../lib/wiki.js';
 import { howToGet, missingText, fmtSecs, checkReq } from '../lib/howto.js';
@@ -574,6 +576,8 @@ export default function MapView({ query }) {
     }
     return [...out.values()].sort((a, b) => (a.name.toLowerCase().startsWith(q) ? 0 : 1) - (b.name.toLowerCase().startsWith(q) ? 0 : 1) || a.d - b.d || a.name.localeCompare(b.name)).slice(0, 5);
   };
+  const wantClues = game === 'rs3' && sq.trim().length >= 3;
+  const clueData = useAsync(() => (wantClues ? rs3Data('clues') : Promise.resolve(null)), [wantClues]);
   const hits = useMemo(() => {
     const q = sq.trim().toLowerCase();
     if (q.length < 2) return null;
@@ -584,8 +588,9 @@ export default function MapView({ query }) {
       pins: pins.filter((x) => m(x.name) || m(x.note || '')).slice(0, 3),
       maps: basemaps.filter((b) => b.mapId !== mapId && m(mapName(b))).slice(0, 3),
       places: placeHits(q),
+      clues: clueData.data && q.length >= 3 ? searchClues(clueData.data.clues, q).filter((c) => c.x != null).slice(0, 3) : [],
     };
-  }, [sq, questPts, teleList, pins, basemaps, mapId, pts.data]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [sq, questPts, teleList, pins, basemaps, mapId, pts.data, clueData.data]); // eslint-disable-line react-hooks/exhaustive-deps
   const pickWiki = async (title) => {
     setSq('');
     try {
@@ -653,13 +658,15 @@ export default function MapView({ query }) {
                   {hits.teles.map((t) => { const c = checkReq(t, reqCtx); return <button key={'t' + t.id} onClick={() => { setSq(''); setPref('tele', true); goTo({ ...t, label: t.name }, { how: false }); }}><span>{t.name}</span><em className={c.status === 'locked' ? 'down' : c.status === 'ok' ? 'up' : 'dim'}>{c.status === 'locked' ? 'nog niet' : c.status === 'ok' ? '✓ jij' : c.status === 'item' ? 'voorwerp' : ''}</em></button>; })}
                   {!!hits.places.length && <span className="tk-rhead">Plekken</span>}
                   {hits.places.map((p) => <button key={'pl' + p.name} onClick={() => { setSq(''); goTo({ ...p, label: p.name }); }}><span>{p.name}</span><em className="dim">{p.kind}</em></button>)}
+                  {!!hits.clues.length && <span className="tk-rhead">Clues</span>}
+                  {hits.clues.map((c, i) => <button key={'c' + i} onClick={() => { setSq(''); goTo({ x: c.x, y: c.y, plane: c.p || 0, mapId: c.m ?? -1, label: c.so || c.c }); }}><span className="ellipsis">{c.c}</span><em className="dim">{c.ty}</em></button>)}
                   {!!hits.pins.length && <span className="tk-rhead">Mijn pins</span>}
                   {hits.pins.map((p) => <button key={'p' + p.id} onClick={() => { setSq(''); goTo({ ...p, label: p.name }); }}><span>{p.name}</span><em className="dim">pin</em></button>)}
                   {!!hits.maps.length && <span className="tk-rhead">Kaarten</span>}
                   {hits.maps.map((b) => <button key={'m' + b.mapId} onClick={() => { setSq(''); setMapId(b.mapId); setPlane(0); }}><span>{mapName(b)}</span><em className="dim">kaart</em></button>)}
                   {!!wikiHits.length && <span className="tk-rhead">Op de wiki</span>}
                   {wikiHits.map((w) => <button key={'w' + w.title} onClick={() => pickWiki(w.title)}><span>{w.title}</span><em className="dim">zoek plek</em></button>)}
-                  {!hits.quests.length && !hits.teles.length && !hits.places.length && !hits.pins.length && !hits.maps.length && !wikiHits.length && <span className="small dim" style={{ padding: 8 }}>{sq.trim().length >= 3 ? 'Zoeken op de wiki…' : 'Typ verder…'}</span>}
+                  {!hits.quests.length && !hits.teles.length && !hits.clues.length && !hits.places.length && !hits.pins.length && !hits.maps.length && !wikiHits.length && <span className="small dim" style={{ padding: 8 }}>{sq.trim().length >= 3 ? 'Zoeken op de wiki…' : 'Typ verder…'}</span>}
                 </div>
               )}
 

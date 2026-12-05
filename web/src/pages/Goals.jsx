@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
-import { Icon, PageHead, Ring, Bar, SkillIcon, ItemIcon, Empty, delay, CountUp } from '../components/ui.jsx';
+import { Icon, PageHead, Ring, Bar, SkillIcon, ItemIcon, Empty, delay, CountUp, Gp } from '../components/ui.jsx';
 import { href } from '../lib/router.js';
 import { nl, short } from '../lib/format.js';
 import { xpFor, levelFor, MAX_XP } from '../lib/xp.js';
@@ -187,6 +187,13 @@ export default function Goals() {
               <div className="row between wrap small" style={{ gap: 8 }}>
                 <span className="dim">{r.eta ? `Rond ${new Date(r.eta).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: new Date(r.eta).getFullYear() !== new Date().getFullYear() ? 'numeric' : undefined })} bij je huidige tempo` : gpRate != null && gpRate <= 0 ? 'Je vermogen groeit nu niet' : 'Verwachte datum volgt na een paar dagen meten'}</span>
                 {r.type === 'item' && <WeekTrend game={game} id={r.itemId} price={r.price} />}
+              </div>
+            )}
+            {r.type === 'skill' && r.plan && !r.done && (
+              <div className="col small" style={{ gap: 3 }}>
+                <span className="row between"><span className="dim">Plan (goedkoopste route)</span><span className="row" style={{ gap: 4 }}>{r.plan.gp <= 0 ? <span className="up">verdient</span> : <span className="dim">kost</span>}<Gp value={Math.abs(r.plan.gp)} size={12} /></span></span>
+                {r.plan.steps.slice(0, 4).map((st, i) => <span key={i} className="dim">{st.from}–{st.to}: {nl(st.actions)}× {st.o}</span>)}
+                {r.plan.steps.length > 4 && <span className="dim">+ {r.plan.steps.length - 4} stappen</span>}
               </div>
             )}
             {r.reqs?.length > 0 && (

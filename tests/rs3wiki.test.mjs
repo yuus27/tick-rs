@@ -1,0 +1,102 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { compactRecipe, compactGear, compactDrops, compactShops, compactQuestRewards, compactUsage, compactDisassembly, compactClue } from '../server/rs3wiki.js';
+import { recipeCost, costPerXp, usagePerHour, perItem, researchFactor, methodsFor, cheapestPath } from '../web/src/lib/rs3cost.js';
+import { searchClues } from '../web/src/lib/clues.js';
+import { reqOf, fits, scoreOf } from '../web/src/lib/rs3gear.js';
+import { xpFor } from '../web/src/lib/xp.js';
+
+const book = (prices) => ({ byName: Object.fromEntries(Object.entries(prices).map(([n, p]) => [n.toLowerCase(), { name: n, price: p }])) });
+
+test('recept compact maken', () => {
+  const r = compactRecipe({ page_name: 'Prayer potion (3)', production_json: JSON.stringify({ outputs: [{ name: 'Prayer potion (3)', quantity: '1' }], materials: [{ name: 'Ranarr potion (unf)', quantity: '1' }, { page: 'Snape grass', quantity: '1' }], skills: [{ name: 'herblore', level: '38', experience: '87.5' }], ticks: '2', members: 'Yes', facility: '' }) });
+  assert.deepEqual(r, { o: 'Prayer potion (3)', oq: 1, sk: [['Herblore', 38, 87.5]], m: [['Ranarr potion (unf)', 1], ['Snape grass', 1]], t: 2, mem: 1 });
+  assert.equal(compactRecipe({ production_json: 'kapot' }), null);
+});
+
+test('uitrusting: bruikbare versie, cosmetica weg, verhandelbaar = sleutel aanwezig', () => {
+  const g = compactGear([
+    { page_name: 'Torva helm', page_name_sub: 'Torva helm#broken', equipment_slot: 'head', equipment_tier: 80, combat_class: 'melee', equipment_type: 'Power armour' },
+    { page_name: 'Torva helm', page_name_sub: 'Torva helm#new', equipment_slot: 'head', equipment_tier: 80, combat_class: 'melee', equipment_type: 'Power armour', strength_bonus: 20, 'infobox_item.tradeable': '' },
+    { page_name: 'Mooie hoed', equipment_slot: 'head', equipment_tier: 1, combat_class: 'melee', is_cosmetic_recolour: '' },
+    { page_name: 'Speer', equipment_slot: '2h weapon', equipment_tier: 60, combat_class: 'melee', equipment_type: { 1: 'Spear', 2: 'Halberd' }, weapon_damage: '1100' },
+  ]);
+  assert.equal(g.length, 2);
+  assert.equal(g[0].tr, 1);
+  assert.equal(g[0].b[0], 20);
+  assert.equal(g[1].ty, 'Spear');
+  assert.equal(g[1].tr, 0);
+});
+
+test('drops, winkels (geen historische), quest-beloningen', () => {
+  const names = new Set(['Bandos chestplate', 'Rune platebody']);
+  const d = compactDrops([{ item_name: 'Bandos chestplate', page_name: 'General Graardor', drop_json: JSON.stringify({ 'Dropped from': 'General Graardor#Normal', Rarity: '1/384' }) }, { item_name: 'Iets', drop_json: '{}' }], names);
+  assert.deepEqual(d, { 'Bandos chestplate': [{ m: 'General Graardor', r: '1/384' }] });
+  const s = compactShops([{ page_name: 'A', sold_item: 'Rune platebody', store_buy_price: '84,500', store_currency: ['coins'] }, { page_name: 'B', sold_item: 'Rune platebody', store_buy_price: '1', is_historical: '' }], names);
+  assert.deepEqual(s, { 'Rune platebody': [{ w: 'A', p: 84500, c: 'coins' }] });
+  const q = compactQuestRewards([{ page_name: 'Dragon Slayer', rewards: '* [[Rune platebody|plate]] en [[File:x.png]]' }], names);
+  assert.deepEqual(q, { 'Rune platebody': ['Dragon Slayer'] });
+});
+
+test('gebruikskosten per uur zoals de wiki rekent', () => {
+  const u = compactUsage([
+    { page_name: 'Torva platebody', json: JSON.stringify({ type: 'CombatCharge', charges: 60000, methods: [{ duration: 0, iqprs: [{ item: 'Coins', price: 1, qty: 2400000 }] }] }) },
+    { page_name: 'Scythe', json: JSON.stringify({ type: 'DivineCharge', slot: '2h', tier: 90 }) },
+    { page_name: 'Curse', json: JSON.stringify({ type: 'FixedDuration', methods: [{ duration: 1 / 60, iqprs: [{ item: 'Chaos rune', price: 169, qty: 1 }] }] }) },
+  ]);
+  const b = book({ 'Divine charge': 300000, 'Chaos rune': 100 });
+  assert.equal(Math.round(usagePerHour(u['Torva platebody'], b).gp), 72000); // 2,4M × 1800/60000
+  // (90-60)/8 × 1,5 × 3600 × 0,8 (Invention 120) = 16.200 charges per uur, × 300k/3000
+  assert.equal(Math.round(usagePerHour(u.Scythe, b, { inv: 120 }).gp), 1620000);
+  assert.equal(Math.round(usagePerHour(u.Curse, b).gp), 6000); // GE-prijs 100 gaat voor de wiki-prijs
+});
+
+test('kosten per XP en de goedkoopste route', () => {
+  const b = book({ 'Ranarr potion (unf)': 7000, 'Snape grass': 800, 'Prayer potion (3)': 9500, 'Irit potion (unf)': 1800, 'Eye of newt': 5, 'Super attack (3)': 1500 });
+  const rec = [
+    { o: 'Prayer potion (3)', oq: 1, sk: [['Herblore', 38, 87.5]], m: [['Ranarr potion (unf)', 1], ['Snape grass', 1]] },
+    { o: 'Super attack (3)', oq: 1, sk: [['Herblore', 45, 100]], m: [['Irit potion (unf)', 1], ['Eye of newt', 1]] },
+    { o: 'Geheim', oq: 1, sk: [['Herblore', 1, 10]], m: [['Niet te koop', 1]] },
+  ];
+  const c = costPerXp(rec[0], 'Herblore', b);
+  assert.equal(c.net, -1700);
+  assert.ok(Math.abs(c.perXp + 19.43) < 0.01);
+  assert.deepEqual(recipeCost(rec[2], b).missing, ['Niet te koop']);
+  const ms = methodsFor(rec, 'Herblore', b);
+  assert.deepEqual(ms.map((m) => m.o), ['Prayer potion (3)', 'Super attack (3)']);
+  const p = cheapestPath(ms, { fromXp: xpFor(40, 'Herblore'), fromLevel: 40, toLevel: 50, xpFor: (l) => xpFor(l, 'Herblore') });
+  assert.equal(p.steps.length, 1);
+  assert.equal(p.steps[0].m.o, 'Prayer potion (3)');
+  assert.ok(p.total < 0);
+  assert.equal(cheapestPath(ms, { fromXp: 0, fromLevel: 1, toLevel: 40, xpFor: (l) => xpFor(l, 'Herblore') }).blocked, 1);
+});
+
+test('ontmantelen: verwacht aantal met junk en onderzoek', () => {
+  const d = compactDisassembly({ page_name: 'Rune platebody', name: 'Rune platebody', level: 50, json: JSON.stringify({ mat_quantity: 20, item_quantity: 1, xp: '15.0', junk: [45, 44], materials: { 'Plated parts': 30, 'Strong components': 3 } }) });
+  assert.equal(d.j, 45);
+  assert.equal(researchFactor(1), 1);
+  assert.equal(researchFactor(120), 0.8);
+  // 20 × (1 − 0,45×0,8) × 0,03 = 0,384
+  assert.ok(Math.abs(perItem(d, 'Strong components', 120) - 0.384) < 1e-9);
+  assert.equal(perItem(d, 'Onbekend', 120), 0);
+});
+
+test('clues zoeken: woorden en anagram-letters', () => {
+  const clues = [compactClue({ clue_type: 'anagram', clue: 'AN EARL', solution: 'Talk to [[Ranael]]', x_coordinate: [3315], y_coordinate: [3163], map_id: 28, plane: 0 }), compactClue({ clue_type: 'cryptic', clue: 'Search the drawers in a house in Draynor Village.', location: '[[Draynor Village]]' })];
+  assert.equal(clues[0].so, 'Talk to Ranael');
+  assert.equal(clues[1].x, undefined);
+  assert.equal(searchClues(clues, 'drawers draynor')[0].ty, 'cryptic');
+  assert.equal(searchClues(clues, 'learna')[0].ty, 'anagram');
+  assert.equal(searchClues(clues, 'an earl', { type: 'cryptic' }).length, 0);
+});
+
+test('gear-advisor: eisen, stijl en volgorde', () => {
+  const helm = { n: 'Torva helm', s: 'head', c: 'melee', t: 80, ty: 'Power armour', b: [20, 0, 0, 0, 0], ar: 400, lp: 0, d: 0 };
+  assert.deepEqual(reqOf(helm, 'melee'), [{ skill: 'Defence', level: 80 }]);
+  assert.deepEqual(reqOf({ s: '2h', c: 'necromancy', t: 100 }, 'necromancy'), [{ skill: 'Necromancy', level: 99 }]);
+  assert.equal(fits(helm, 'melee', 'power'), true);
+  assert.equal(fits(helm, 'melee', 'tank'), false);
+  assert.equal(fits(helm, 'ranged', 'power'), false);
+  assert.equal(fits({ ...helm, n: 'Augmented torva helm' }, 'melee', 'power'), false);
+  assert.ok(scoreOf(helm, 'melee') > scoreOf({ ...helm, t: 70 }, 'melee'));
+});

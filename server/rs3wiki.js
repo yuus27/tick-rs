@@ -1,0 +1,272 @@
+// RS3-datasets uit de gestructureerde data (Bucket) van de RuneScape Wiki:
+//   /api/rs3/data/recipes      recepten (skill, level, XP, grondstoffen, product) voor kosten per XP
+//   /api/rs3/data/gear         uitrusting met stats én herkomst (GE, zelf maken, drops, winkels, quests) en kosten per uur
+//   /api/rs3/data/disassembly  wat items opleveren bij ontmantelen (Invention)
+//   /api/rs3/data/arch         Archaeology: hotspots, artefacten en collecties
+//   /api/rs3/data/clues        clue-stappen met oplossing en plek op de kaart
+// De datasets zijn groot, dus tick. bewaart ze op schijf en ververst ze op de achtergrond (na 3 dagen).
+import fs from 'node:fs/promises';
+import path from 'node:path';
+
+const TTL = 3 * 24 * 3600e3;
+const PAGE = 5000;
+const esc = (s) => String(s).replace(/\\/g, '').replace(/'/g, "\\'");
+const num = (v) => { const n = Number(String(v ?? '').replace(/,/g, '')); return Number.isFinite(n) ? n : null; };
+const has = (v) => v !== undefined && v !== null; // bucket-boolean: aanwezig = waar
+const parse = (s) => { try { return typeof s === 'string' ? JSON.parse(s) : s || null; } catch { return null; } };
+const arr = (v) => (Array.isArray(v) ? v : v == null || v === '' ? [] : [v]);
+const linkText = (s) => String(s || '').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/<[^>]+>/g, ' ').replace(/'''?/g, '').replace(/\s+/g, ' ').trim();
+
+// ---------- compacte vormen (los te testen) ----------
+
+// Recept → { o: product, oq, sk: [[skill, level, xp]], t: ticks, m: [[grondstof, aantal]], f: werkplek, mem }
+export function compactRecipe(row) {
+  const p = parse(row.production_json);
+  if (!p) return null;
+  const outs = arr(p.outputs);
+  const main = outs[0];
+  const o = main?.name || main?.page || row.page_name;
+  if (!o) return null;
+  const sk = arr(p.skills).map((s) => [cap(s.name), num(s.level) || 1, num(s.experience) || 0]).filter((s) => s[0]);
+  const m = arr(p.materials).map((x) => [x.name || x.page, num(x.quantity) || 1]).filter((x) => x[0]);
+  const r = { o, oq: num(main?.quantity) || 1, sk, m };
+  const t = num(p.ticks);
+  if (t) r.t = t;
+  if (p.facility) r.f = String(p.facility);
+  if (String(p.members).toLowerCase() === 'yes') r.mem = 1;
+  if (p.quest) r.q = linkText(p.quest);
+  return r;
+}
+const cap = (s) => { const t = String(s || '').trim(); return t ? t[0].toUpperCase() + t.slice(1) : ''; };
+
+const SLOT = { head: 'head', torso: 'torso', legs: 'legs', hands: 'hands', feet: 'feet', back: 'back', ring: 'ring', ammo: 'ammo', 'main hand weapon': 'mh', 'off-hand weapon': 'ohw', '2h weapon': '2h', 'off-hand': 'oh' };
+const BAD_VERSION = /broken|degraded|inactive|uncharged|damaged|0%|\(deg\)|historical|beta/i;
+
+// Uitrusting: één rij per item (de bruikbare versie), met stats
+export function compactGear(rows) {
+  const byName = new Map();
+  for (const r of rows) {
+    const slot = SLOT[r.equipment_slot];
+    const tier = num(r.equipment_tier);
+    if (!slot || !tier || r.is_cosmetic_recolour != null) continue;
+    const cls = r.combat_class || 'none';
+    const sub = String(r.page_name_sub || '');
+    const bad = BAD_VERSION.test(sub.split('#')[1] || '');
+    const cur = byName.get(r.page_name);
+    if (cur && (!cur.bad || bad)) continue;
+    let type = r.equipment_type;
+    if (type && typeof type === 'object') type = Object.values(type)[0];
+    byName.set(r.page_name, {
+      bad,
+      it: {
+        n: r.page_name, s: slot, c: cls, t: tier, ty: type || '',
+        d: num(r.weapon_damage) || 0, a: num(r.weapon_accuracy) || 0, ar: num(r.equipment_armour) || 0, lp: num(r.equipment_life_points) || 0,
+        b: [num(r.strength_bonus) || 0, num(r.ranged_bonus) || 0, num(r.magic_bonus) || 0, num(r.necromancy_bonus) || 0, num(r.prayer_bonus) || 0],
+        sp: num(r.weapon_attack_speed) || 0,
+        tr: has(r['infobox_item.tradeable']) ? 1 : 0,
+        ...(r.degradation_charges ? { dg: String(r.degradation_charges) } : {}),
+      },
+    });
+  }
+  return [...byName.values()].map((x) => x.it);
+}
+
+// Drops per item: [{ m: monster, r: rarity }] (de zeldzaamste notatie zoals de wiki hem geeft)
+export function compactDrops(rows, names) {
+  const out = {};
+  for (const r of rows) {
+    if (!names.has(r.item_name)) continue;
+    const j = parse(r.drop_json) || {};
+    const m = String(j['Dropped from'] || r.page_name || '').split('#')[0];
+    if (!m) continue;
+    const list = (out[r.item_name] ||= []);
+    if (list.some((x) => x.m === m)) continue;
+    list.push({ m, r: String(j.Rarity || '').replace(/;.*$/, '').trim() });
+  }
+  for (const k of Object.keys(out)) out[k] = out[k].slice(0, 8);
+  return out;
+}
+
+// Winkels per item: [{ w: winkel, p: prijs, c: munt }]
+export function compactShops(rows, names) {
+  const out = {};
+  for (const r of rows) {
+    if (!names.has(r.sold_item) || has(r.is_historical)) continue;
+    const p = num(r.store_buy_price);
+    if (p == null) continue;
+    const c = arr(r.store_currency)[0] || 'coins';
+    const list = (out[r.sold_item] ||= []);
+    if (!list.some((x) => x.w === r.page_name)) list.push({ w: r.page_name, p, c: String(c) });
+  }
+  return out;
+}
+
+// Quest-beloningen: welke uitrusting in de beloningstekst van een quest staat (als link)
+export function compactQuestRewards(rows, names) {
+  const out = {};
+  for (const r of rows) {
+    for (const m of String(r.rewards || '').matchAll(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]/g)) {
+      const t = m[1].trim();
+      if (!names.has(t)) continue;
+      const list = (out[t] ||= []);
+      if (!list.includes(r.page_name)) list.push(r.page_name);
+    }
+  }
+  return out;
+}
+
+// Gebruikskosten (Module:UsageCost van de wiki): wat de onderdelen kosten en hoe snel het opraakt
+export function compactUsage(rows) {
+  const out = {};
+  for (const r of rows) {
+    const j = parse(r.json);
+    if (!j?.type) continue;
+    const u = { k: j.type };
+    if (j.type === 'DivineCharge') { u.tier = num(j.tier) || num(j.effective_tier) || 70; u.slot = String(j.slot || 'main hand').toLowerCase(); }
+    else {
+      if (j.charges) u.ch = num(j.charges);
+      u.m = arr(j.methods).map((m) => ({ h: num(m.duration) || 0, i: arr(m.iqprs).map((x) => [x.item, num(x.qty) || 0, num(x.price) || 0]) })).filter((m) => m.i.length);
+      if (!u.m.length) continue;
+    }
+    out[r.page_name] = u;
+  }
+  return out;
+}
+
+// Ontmantelen: { n, l: level, c: categorie, q: onderdelen per keer, iq: items per keer, x: xp, w: {onderdeel: gewicht}, sp: [speciale], j: junk% basis }
+export function compactDisassembly(row) {
+  const j = parse(row.json);
+  if (!j?.materials) return null;
+  const w = {};
+  for (const [k, v] of Object.entries(j.materials)) { const n = num(v); if (n) w[k] = n; }
+  const sp = arr(row.special_materials).filter(Boolean);
+  return {
+    n: row.name || row.page_name, p: row.page_name, l: num(row.level) || num(j.level) || 1, c: row.category || j.category || '',
+    q: num(j.mat_quantity) || 1, iq: num(j.item_quantity) || 1, x: num(j.xp) || 0, w, ...(sp.length ? { sp } : {}),
+    j: Array.isArray(j.junk) ? num(j.junk[0]) ?? 0 : 0,
+  };
+}
+
+export function compactClue(row) {
+  const xs = arr(row.x_coordinate), ys = arr(row.y_coordinate);
+  return {
+    d: row.difficulty || '', ty: row.clue_type || '', ti: linkText(row.title), c: linkText(row.clue), so: linkText(row.solution),
+    rq: linkText(row.requirements), lt: linkText(row.location_title), lo: linkText(row.location), tv: linkText(row.travel),
+    ...(xs.length && ys.length ? { x: num(xs[0]), y: num(ys[0]), m: num(row.map_id) ?? -1, p: num(row.plane) || 0 } : {}),
+  };
+}
+
+// ---------- ophalen met schijf-cache ----------
+
+export function setupRs3Wiki({ app, wrap, UpstreamError, api, dataDir, userAgent, fetchImpl = fetch }) {
+  const dir = path.join(dataDir, 'wikicache');
+  const mem = new Map();
+  const getJson = async (url) => {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 30000);
+    try {
+      const res = await fetchImpl(url, { headers: { 'User-Agent': userAgent, Accept: 'application/json' }, signal: ctrl.signal });
+      if (!res.ok) throw new UpstreamError(res.status, `Wiki gaf ${res.status}`);
+      return await res.json();
+    } catch (e) {
+      throw e instanceof UpstreamError ? e : new UpstreamError(502, 'De wiki is niet bereikbaar');
+    } finally { clearTimeout(t); }
+  };
+  // Alle rijen van een bucket-query (pagina's van 5000)
+  const all = async (q) => {
+    const rows = [];
+    for (let off = 0; off < 400000; off += PAGE) {
+      const j = await getJson(`${api}?action=bucket&format=json&query=${encodeURIComponent(`${q}.limit(${PAGE}).offset(${off}).run()`)}`);
+      if (j?.error) throw new UpstreamError(502, 'Wiki-bucket: ' + String(typeof j.error === 'string' ? j.error : JSON.stringify(j.error)).slice(0, 140));
+      const b = Array.isArray(j?.bucket) ? j.bucket : [];
+      rows.push(...b);
+      if (b.length < PAGE) break;
+    }
+    return rows;
+  };
+
+  const builders = {
+    recipes: async () => {
+      const rows = await all("bucket('recipe').select('page_name','production_json')");
+      return { recipes: rows.map(compactRecipe).filter(Boolean) };
+    },
+    gear: async () => {
+      const tierOk = "where({'infobox_bonuses.equipment_tier','>=',1})";
+      const [bon, drops, shops, quests, usage, rec] = await Promise.all([
+        all("bucket('infobox_bonuses').join('infobox_item','page_name','infobox_item.page_name').select('page_name','page_name_sub','equipment_slot','equipment_type','combat_class','equipment_tier','weapon_damage','weapon_accuracy','equipment_armour','equipment_life_points','weapon_attack_speed','strength_bonus','ranged_bonus','magic_bonus','necromancy_bonus','prayer_bonus','degradation_charges','is_cosmetic_recolour','infobox_item.tradeable').where({'equipment_tier','>=',1})"),
+        all(`bucket('dropsline').join('infobox_bonuses','item_name','infobox_bonuses.page_name').select('page_name','item_name','drop_json').${tierOk}`),
+        all(`bucket('storeline').join('infobox_bonuses','sold_item','infobox_bonuses.page_name').select('page_name','sold_item','store_buy_price','store_currency','is_historical').${tierOk}`),
+        all("bucket('quest_rewards').select('page_name','rewards')"),
+        all("bucket('usage_cost').select('page_name','json')"),
+        dataset('recipes'),
+      ]);
+      const items = compactGear(bon);
+      const names = new Set(items.map((i) => i.n));
+      const make = {};
+      for (const r of rec.recipes) if (names.has(r.o)) (make[r.o] ||= []).push({ sk: r.sk, m: r.m, oq: r.oq, ...(r.f ? { f: r.f } : {}), ...(r.q ? { q: r.q } : {}) });
+      const usageAll = compactUsage(usage);
+      const use = {};
+      for (const n of names) if (usageAll[n]) use[n] = usageAll[n];
+      return { items, drops: compactDrops(drops, names), shops: compactShops(shops, names), quests: compactQuestRewards(quests, names), make, usage: use };
+    },
+    disassembly: async () => {
+      const rows = await all("bucket('disassembly').select('page_name','name','category','level','special_materials','json')");
+      const seen = new Set();
+      const items = [];
+      for (const r of rows) { const d = compactDisassembly(r); if (d && !seen.has(d.n)) { seen.add(d.n); items.push(d); } }
+      return { items };
+    },
+    arch: async () => {
+      const [hot, art, col, ca] = await Promise.all([
+        all("bucket('infobox_excavation_hotspot').select('page_name','level','experience','excavationsite','dig_site','materials','artefacts')"),
+        all("bucket('infobox_artefact').select('page_name','culture','dig_site','excavation_hotspot','chronotes')"),
+        all("bucket('infobox_collection').select('page_name','name','level','collector','chronotes','first','first_quantity','artefacts')"),
+        all("bucket('infobox_collection_artefacts').select('collection','artefact','index')"),
+      ]);
+      const hotspots = hot.map((h) => ({ n: h.page_name, l: num(h.level) || 1, x: num(h.experience) || 0, s: linkText(h.excavationsite), d: arr(h.dig_site).map(linkText)[0] || '', mat: arr(h.materials), art: arr(h.artefacts) }));
+      const artefacts = art.map((a) => ({ n: a.page_name, cu: a.culture || '', d: linkText(a.dig_site), h: linkText(a.excavation_hotspot), ch: num(a.chronotes) || 0 }));
+      const members = {};
+      for (const r of ca) (members[r.collection] ||= []).push([num(r.index) || 0, r.artefact]);
+      const collections = col.map((c) => ({ n: c.name || c.page_name, p: c.page_name, l: num(c.level) || 1, by: linkText(c.collector), ch: num(c.chronotes) || 0, rw: arr(c.first).map(linkText).filter(Boolean), a: (members[c.name || c.page_name] || members[c.page_name] || []).sort((x, y) => x[0] - y[0]).map((x) => x[1]) }));
+      return { hotspots, artefacts, collections };
+    },
+    clues: async () => {
+      const rows = await all("bucket('clue').select('page_name','difficulty','clue_type','title','clue','solution','requirements','location_title','location','travel','x_coordinate','y_coordinate','map_id','plane')");
+      return { clues: rows.map(compactClue) };
+    },
+  };
+
+  const file = (name) => path.join(dir, `rs3-${name}.json`);
+  const refresh = (name) => {
+    const cur = mem.get(name);
+    if (cur?.pending) return cur.pending;
+    const pending = builders[name]().then(async (data) => {
+      const entry = { savedAt: Date.now(), data };
+      mem.set(name, entry);
+      try { await fs.mkdir(dir, { recursive: true }); await fs.writeFile(file(name), JSON.stringify(entry)); } catch { /* alleen in het geheugen */ }
+      return entry;
+    }).finally(() => { const e = mem.get(name); if (e?.pending === pending) delete e.pending; });
+    mem.set(name, { ...(cur || {}), pending });
+    return pending;
+  };
+  // Geeft de dataset; is hij oud, dan nu de oude teruggeven en op de achtergrond verversen
+  async function dataset(name) {
+    let e = mem.get(name);
+    if (!e?.data) {
+      try { const disk = JSON.parse(await fs.readFile(file(name), 'utf8')); if (disk?.data) { e = { ...(mem.get(name) || {}), ...disk }; mem.set(name, e); } } catch { /* nog niet bewaard */ }
+    }
+    if (e?.data) {
+      if (Date.now() - e.savedAt > TTL && !e.pending) refresh(name).catch(() => {});
+      return e.data;
+    }
+    return (await (mem.get(name)?.pending || refresh(name))).data;
+  }
+
+  app.get('/api/rs3/data/:name', wrap(async (req, res) => {
+    const name = req.params.name;
+    if (!builders[name]) throw new UpstreamError(404, 'Onbekende dataset');
+    const data = await dataset(name);
+    res.set('Cache-Control', 'no-store').json({ ...data, savedAt: mem.get(name)?.savedAt || null, source: 'RuneScape Wiki' });
+  }));
+  return { dataset };
+}

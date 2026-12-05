@@ -51,7 +51,7 @@ export const GAMES = {
     skills: RS3_SKILLS,
     f2p: RS3_F2P,
     maxLevel: 120,
-    questSourceName: 'WikiSync (RS3 Plugin Hub)',
+    questSourceName: "de Adventurer's Log",
     pages: {
       questList: ['List of quests', 'Quests/List', 'Quests'],
       optimal: ['Optimal quest guide'],

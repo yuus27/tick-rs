@@ -101,7 +101,7 @@ function AccountsCard({ g }) {
           <button type="button" className="btn sm ghost" onClick={(e) => add(e, true)}>Toch toevoegen</button>
         </div>
       )}
-      <span className="small dim">Doelen, sessies, handmatige quests en je stappenplan horen bij een account. Je watchlist, flips en portfolio deel je tussen al je accounts. Quests en voortgang via {cfg.questSourceName}.{g === 'osrs' ? ' Installeer de WikiSync-plugin in RuneLite en log één keer in.' : ' Installeer WikiSync via de Plugin Hub in de RS3-client en log één keer in.'}</span>
+      <span className="small dim">Doelen, sessies, handmatige quests en je stappenplan horen bij een account. Je watchlist, flips en portfolio deel je tussen al je accounts. Quests en voortgang via {cfg.questSourceName}.{g === 'osrs' ? ' Installeer de WikiSync-plugin in RuneLite en log één keer in.' : " Voor RS3 haalt tick. je quests zelf uit de Adventurer's Log van Jagex; daar hoef je niets voor te installeren."}</span>
     </section>
   );
 }

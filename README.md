@@ -136,7 +136,15 @@ tick. ziet eruit als een companion-app van de game zelf: **steen en goud** bij O
 <img src="docs/screenshots/gear-advisor.jpg" alt="Gear-advisor: de beste upgrade per GP" width="100%">
 
 - **OSRS:** kies een boss, vul je uitrusting in en tick. rekent met de DPS-formules van de wiki uit welke upgrade de meeste DPS per GP oplevert. Met budgetfilter, de tier van de wiki-strategiepagina erbij en een check of je het item al kunt dragen. Rekent met potions, prayers, salve, slayer helm, void, twisted bow en meer; special attacks en de meeste set-effecten niet.
-- **RS3:** per slot de beste tier binnen je levels (goedkoopste op de GE) en wat de volgende stap kost, plus of dual-wield of tweehandig beter is.
+- **RS3** <sub>vernieuwd in 0.16.0</sub>: Melee, Ranged, Magic en Necromancy, met Power-, Tank- of Hybrid-armour. Per slot wat je nu kunt dragen en de volgende stappen, met waar je het haalt: GE, zelf maken (met de levels en wat de grondstoffen kosten), drop (van welke boss, hoe zeldzaam, op de kaart), winkel of quest. Filter op herkomst en zie wat je uitrusting per uur kost aan onderhoud (zelfde rekenwijze als de wiki).
+
+### 🧪 RS3-hulpmiddelen <sub>vanaf 0.16.0</sub>
+- **Kosten per XP** (Calculators): alle recepten van de wiki tegen live GE-prijzen, wat elke XP kost of oplevert, en de goedkoopste route naar je doellevel. Sla hem op als doel, dan staat het plan erbij.
+- **Invention:** welk item je het goedkoopst ontmantelt voor het onderdeel dat je zoekt, met jouw junk-kans en de GE-kooplimiet.
+- **Archaeology:** de beste hotspots voor je level, wat restaureren kost en hoe ver je met je collecties bent.
+- **Clue-hulp:** typ of plak je clue (ook anagrammen) en zie de oplossing en de plek op de kaart. Werkt ook in de zoekbalk van de kaart.
+
+Bron: de gestructureerde data van de RuneScape Wiki (Bucket: recepten, uitrusting, drops, winkels, quest-beloningen, gebruikskosten, ontmantelen, Archaeology en clues). tick. bewaart die op je pc en ververst ze elke drie dagen.
 
 ### 📱 tick. op je telefoon <sub>vanaf 0.6.0</sub>
 <img src="docs/screenshots/telefoon.jpg" alt="tick. op een telefoon" width="300" align="right">

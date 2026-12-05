@@ -15,6 +15,7 @@ import { setupLan } from './lan.js';
 import { setupGear } from './gear.js';
 import { setupGeSync } from './gesync.js';
 import { setupRoute } from './route.js';
+import { setupRs3Wiki } from './rs3wiki.js';
 import { setupMapLayers } from './maplayers.js';
 import { setupTraining } from './training.js';
 import { openStore } from './db.js';
@@ -293,6 +294,7 @@ app.get('/api/:game/map', wrap(async (req, res) => {
 
 setupMapLayers({ app, wrap, UpstreamError, ROOT, fetchCached, wikiApi: { osrs: GAMES.osrs.wiki, rs3: GAMES.rs3.wiki } });
 setupRoute({ app, wrap, UpstreamError, ROOT });
+setupRs3Wiki({ app, wrap, UpstreamError, api: GAMES.rs3.wiki, dataDir: DATA_DIR, userAgent: USER_AGENT });
 
 // ---------- quest-startpunten voor de kaart ----------
 // Uit de wikitekst van elke quest: OSRS "|startmap = x,y[,plane]", RS3 "|start_path = {{Map|mapID=..|plane=..|x=..|y=..}}".
@@ -495,7 +497,7 @@ app.get('/api/:game/player/:name', wrap(async (req, res) => {
 }));
 
 // ---------- lokale opslag ----------
-const STORE_KEYS = new Set(['settings', 'watchlist', 'journal', 'goals', 'history', 'quests', 'sessions', 'portfolio', 'paper', 'pathway', 'xphist', 'gear', 'advlog', 'ailog', 'wealth', 'pins', 'lodestones']);
+const STORE_KEYS = new Set(['settings', 'watchlist', 'journal', 'goals', 'history', 'quests', 'sessions', 'portfolio', 'paper', 'pathway', 'xphist', 'gear', 'advlog', 'ailog', 'wealth', 'pins', 'lodestones', 'rs3log']);
 let writeChain = Promise.resolve();
 // Opslag: SQLite (tick.db) als het kan, anders JSON-bestanden. Wordt bij het starten geopend en zet oude data over.
 let STORE = null;

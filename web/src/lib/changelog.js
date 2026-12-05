@@ -4,6 +4,18 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.16.0',
+    title: 'RS3: uitrusting, kosten per XP en meer',
+    items: [
+      { icon: 'shield', text: 'Gear-advisor voor RS3 vernieuwd: Necromancy erbij, Power/Tank/Hybrid, en bij elk item waar je het haalt (GE, zelf maken, drop, winkel of quest) en wat het kost. Ook wat je set per uur aan onderhoud kost.', to: '#/gear' },
+      { icon: 'calc', text: 'Kosten per XP: alle recepten van de wiki tegen GE-prijzen, en de goedkoopste route naar je doellevel. Sla hem op als doel en het plan staat erbij.', to: '#/tools' },
+      { icon: 'bolt', text: 'Invention: welk item je het goedkoopst ontmantelt voor elk onderdeel, met jouw junk-kans.', to: '#/invention' },
+      { icon: 'flag', text: 'Archaeology: beste hotspots, wat restaureren kost en hoe ver je met je collecties bent.', to: '#/archaeology' },
+      { icon: 'search', text: 'Clue-hulp: plak je clue (ook anagrammen) en zie de oplossing en de plek op de kaart.', to: '#/clues' },
+      { icon: 'info', text: "RS3-quests komen uit de Adventurer's Log van Jagex; de teksten die naar WikiSync verwezen zijn aangepast." },
+    ],
+  },
+  {
     v: '0.15.0',
     title: 'Echte routes op de kaart',
     items: [

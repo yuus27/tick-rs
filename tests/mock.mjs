@@ -157,8 +157,66 @@ const __RS3 = [['Noxious scythe', 90, '2h weapon', 'melee', 'Halberd', 2011.5, 9
   ['Torva helm', 80, 'head', 'melee', 'Power armour', 0, 55000000], ['Bandos helmet', 70, 'head', 'melee', 'Power armour', 0, 1600000], ['Torva platebody', 80, 'torso', 'melee', 'Power armour', 0, 70000000], ['Bandos chestplate', 70, 'torso', 'melee', 'Power armour', 0, 4000000], ['Rune platebody', 50, 'torso', 'melee', 'Tank armour', 0, 38000], ['Malevolent cuirass', 90, 'torso', 'melee', 'Power armour', 0, 0]];
 for (const r of __RS3) { if (!r[6] || items.some((x) => x.name === r[0])) continue; const id = __nextFake++; items.push({ id, name: r[0], limit: 2, members: true, highalch: 1, value: 1, icon: `${r[0]}.png`, examine: '' }); latest[id] = { high: r[6], highTime: now - 60, low: r[6], lowTime: now - 60 }; }
 for (const [n, p] of [['Tanzanite fang', 1300000], ['Magic fang', 1250000], ['Serpentine visage', 1900000], ["Zulrah's scales", 160], ['Onyx bolt tips', 9000], ['Jar of swamp', 120000], ['Pet snakeling', 0]]) { const id = __nextFake++; items.push({ id, name: n, limit: 8, members: true, highalch: 1, value: 1, icon: `${n}.png`, examine: '' }); if (p) latest[id] = { high: p, highTime: now - 60, low: p, lowTime: now - 60 }; }
+
+// ---------- RS3-datasets (server/rs3wiki.js) ----------
+for (const [n, p] of [['Rune bar', 4200], ['Ranarr potion (unf)', 7000], ['Snape grass', 800], ['Prayer potion (3)', 9500], ['Irit potion (unf)', 1800], ['Eye of newt', 5], ['Super attack (3)', 1500], ['Everlight silvthril', 320], ['Keramos', 150], ['Divine charge', 210000], ['Spider leg top', 3000000], ['Spider leg middle', 3000000], ['Spider leg bottom', 3000000], ["Araxxi's fang", 400000000], ['Bandos chestplate', 4000000], ['Death guard (tier 90)', 25000000], ['Mithril bar', 1200], ['Dragon bones', 2600], ['Black dragonhide', 3100], ['Magic logs', 900], ['Elder logs', 1300]]) {
+  if (items.some((x) => x.name === n)) continue;
+  const id = __nextFake++; items.push({ id, name: n, limit: 100, members: true, highalch: 1, value: 1, icon: `${n}.png`, examine: '' }); latest[id] = { high: p, highTime: now - 60, low: p, lowTime: now - 60 };
+}
+const __rec = (o, skill, lvl, xp, mats, extra = {}) => ({ page_name: o, production_json: JSON.stringify({ skill: true, outputs: [{ name: o, quantity: String(extra.oq || 1) }], materials: mats.map(([n, q]) => ({ name: n, quantity: String(q) })), skills: [{ name: skill, level: String(lvl), experience: String(xp) }], ticks: String(extra.t || 2), members: 'Yes', facility: extra.f || '' }) });
+const __rs3data = (q) => {
+  if (!q.includes('.offset(0)')) return { bucket: [] };
+  if (q.startsWith("bucket('recipe')")) return { bucket: [
+    __rec('Noxious scythe', 'Crafting', 90, 0, [['Spider leg top', 1], ['Spider leg middle', 1], ['Spider leg bottom', 1], ["Araxxi's fang", 1]]),
+    __rec('Rune platebody', 'Smithing', 50, 375, [['Rune bar', 5]], { f: 'Anvil' }),
+    __rec('Death guard (tier 90)', 'Necromancy', 90, 0, [['Elder logs', 40]]),
+    __rec('Prayer potion (3)', 'Herblore', 38, 87.5, [['Ranarr potion (unf)', 1], ['Snape grass', 1]]),
+    __rec('Super attack (3)', 'Herblore', 45, 100, [['Irit potion (unf)', 1], ['Eye of newt', 1]]),
+    __rec('Mithril platebody', 'Smithing', 30, 250, [['Mithril bar', 5]]),
+    __rec('Black dragonhide body', 'Crafting', 84, 258, [['Black dragonhide', 3]]),
+    __rec('Amphora', 'Archaeology', 92, 11666.7, [['Amphora (damaged)', 1], ['Everlight silvthril', 34], ['Keramos', 46]], { t: 10, f: "Archaeologist's workbench" }),
+    __rec('Venator dagger', 'Archaeology', 5, 50, [['Venator dagger (damaged)', 1], ['Third Age iron', 12]], { t: 10 }),
+  ] };
+  if (q.startsWith("bucket('infobox_bonuses')")) {
+    const row = (n, t, slot, cls, ty, d, extra = {}) => ({ page_name: n, page_name_sub: n, equipment_tier: t, equipment_slot: slot, combat_class: cls, ...(ty ? { equipment_type: ty } : {}), weapon_damage: String(d), weapon_accuracy: '0', equipment_armour: String(extra.ar || 0), equipment_life_points: 0, strength_bonus: extra.b || 0, ranged_bonus: 0, magic_bonus: 0, necromancy_bonus: extra.nb || 0, prayer_bonus: 0, ...(extra.tr === false ? {} : { 'infobox_item.tradeable': '' }) });
+    return { bucket: [
+      row('Noxious scythe', 90, '2h weapon', 'melee', 'Halberd', 2011.5, { tr: false }), row('Zaros godsword', 92, '2h weapon', 'melee', '', 2120), row('Dragon 2h sword', 60, '2h weapon', 'melee', '', 1100),
+      row('Abyssal vine whip', 82, 'main hand weapon', 'melee', '', 1100), row('Drygore longsword', 90, 'main hand weapon', 'melee', '', 1250), row('Drygore longsword (off-hand)', 90, 'off-hand weapon', 'melee', '', 625),
+      row('Torva helm', 80, 'head', 'melee', 'Power armour', 0, { b: 20, ar: 400 }), row('Bandos helmet', 70, 'head', 'melee', 'Power armour', 0, { b: 15, ar: 300 }),
+      row('Torva platebody', 80, 'torso', 'melee', 'Power armour', 0, { b: 30, ar: 600 }), row('Bandos chestplate', 70, 'torso', 'melee', 'Power armour', 0, { b: 25, ar: 500 }), row('Malevolent cuirass', 90, 'torso', 'melee', 'Power armour', 0, { b: 40, ar: 700, tr: false }),
+      row('Rune platebody', 50, 'torso', 'melee', 'Tank armour', 0, { ar: 400 }), row('Mithril platebody', 30, 'torso', 'melee', 'Tank armour', 0, { ar: 250 }),
+      row('Death guard (tier 90)', 90, 'main hand weapon', 'necromancy', '', 1341), row('Omni guard', 95, 'main hand weapon', 'necromancy', '', 1415.5),
+      { page_name: 'Torva helm', page_name_sub: 'Torva helm#broken', equipment_tier: 80, equipment_slot: 'head', combat_class: 'melee', equipment_type: 'Power armour', weapon_damage: '0' },
+    ] };
+  }
+  if (q.startsWith("bucket('dropsline')") && q.includes('infobox_bonuses')) {
+    const d = (item, from, r) => ({ item_name: item, page_name: from, drop_json: JSON.stringify({ 'Dropped from': from + '#Normal', Rarity: r, 'Dropped item': item }) });
+    return { bucket: [d('Bandos chestplate', 'General Graardor', '1/384'), d('Torva platebody', 'Nex', '1/50'), d('Omni guard', 'Rasial, the First Necromancer', '1/500'), d('Zaros godsword', 'Nex: Angel of Death', '1/320'), d('Rune platebody', 'Steel dragon', '1/128')] };
+  }
+  if (q.startsWith("bucket('storeline')")) return { bucket: [{ page_name: "Oziach's Armour", sold_item: 'Rune platebody', store_buy_price: '84500', store_currency: ['coins'] }, { page_name: 'Old shop', sold_item: 'Mithril platebody', store_buy_price: '5000', store_currency: ['coins'], is_historical: '' }] };
+  if (q.startsWith("bucket('quest_rewards')")) return { bucket: [{ page_name: 'Dragon Slayer', rewards: '* Ability to wear [[Rune platebody]]\n* [[Mithril platebody|a plate]]' }] };
+  if (q.startsWith("bucket('usage_cost')")) return { bucket: [
+    { page_name: 'Torva platebody', json: JSON.stringify({ type: 'CombatCharge', charges: 60000, methods: [{ duration: 0, iqprs: [{ item: 'Coins', price: 1, qty: 2400000 }] }] }) },
+    { page_name: 'Noxious scythe', json: JSON.stringify({ type: 'DivineCharge', slot: '2h', tier: 90 }) },
+  ] };
+  if (q.startsWith("bucket('disassembly')")) {
+    const dj = (n, lvl, q, iq, w, junk) => ({ page_name: n, name: n, category: 'x', level: lvl, json: JSON.stringify({ mat_quantity: q, item_quantity: iq, xp: '1.0', junk: [junk], materials: w, level: lvl }) });
+    return { bucket: [dj('Rune platebody', 50, 20, 1, { 'Cover parts': 35, 'Protective components': 2, 'Plated parts': 30, 'Deflecting parts': 30, 'Strong components': 3 }, 45), dj('Magic logs', 75, 1, 1, { 'Simple parts': 98, 'Living components': 2 }, 5), dj('Dragon bones', 80, 1, 1, { 'Organic parts': 90, 'Living components': 10 }, 0), dj('Mithril bar', 30, 1, 1, { 'Base parts': 85, 'Strong components': 15 }, 20)] };
+  }
+  if (q.startsWith("bucket('infobox_excavation_hotspot')")) return { bucket: [{ page_name: 'Venator remains', level: 5, experience: 6.3, excavationsite: 'Kharid-et - Exterior excavation site', dig_site: ['Kharid-et Dig Site'], materials: ['Third Age iron', 'Zarosian insignia'], artefacts: ['Venator dagger (damaged)'] }, { page_name: 'Acropolis debris', level: 92, experience: 240, excavationsite: 'Everlight', dig_site: ['Everlight Dig Site'], materials: ['Everlight silvthril', 'Keramos'], artefacts: ['Amphora (damaged)'] }] };
+  if (q.startsWith("bucket('infobox_artefact')")) return { bucket: [{ page_name: 'Venator dagger', culture: 'Zarosian', dig_site: 'Kharid-et Dig Site', excavation_hotspot: 'Venator remains', chronotes: 100 }, { page_name: 'Amphora', culture: 'Saradominist', dig_site: 'Everlight Dig Site', excavation_hotspot: 'Acropolis debris', chronotes: 744 }] };
+  if (q.startsWith("bucket('infobox_collection')")) return { bucket: [{ page_name: 'Zarosian I', name: 'Zarosian I', level: 5, collector: 'Velucia', chronotes: 300, first: ['Tetracompass piece'] }, { page_name: 'Saradominist II', name: 'Saradominist II', level: 92, collector: 'Velucia', chronotes: 2000 }] };
+  if (q.startsWith("bucket('infobox_collection_artefacts')")) return { bucket: [{ collection: 'Zarosian I', artefact: 'Venator dagger', index: 1 }, { collection: 'Saradominist II', artefact: 'Amphora', index: 1 }] };
+  if (q.startsWith("bucket('clue')")) return { bucket: [
+    { page_name: 'Clue scroll (medium)', difficulty: 'medium', clue_type: 'cryptic', title: 'Cryptic', clue: 'Search the drawers in a house in Draynor Village.', solution: 'Search the drawers', location: 'A house in [[Draynor Village]]', x_coordinate: [3097], y_coordinate: [3277], map_id: 28, plane: 0 },
+    { page_name: 'Clue scroll (hard)', difficulty: 'hard', clue_type: 'anagram', title: 'Anagram', clue: 'AN EARL', solution: 'Talk to [[Ranael]]', location: 'Al Kharid', x_coordinate: [3315], y_coordinate: [3163], map_id: 28, plane: 0 },
+    { page_name: 'Clue scroll (elite)', difficulty: 'elite', clue_type: 'scan', title: 'Scan', clue: 'This scroll will work in the Lumbridge Swamp', location: 'Lumbridge Swamp', x_coordinate: [3230], y_coordinate: [3150], map_id: 28, plane: 0 },
+  ] };
+  return null;
+};
 const __bucket = (u) => {
   const q = u.searchParams.get('query') || '';
+  if (u.host === 'runescape.wiki' && q.includes('.offset(')) { const r = __rs3data(q); if (r) return r; }
   if (q.includes("'dropsline'")) {
     const d = (item, r, lo, hi = lo) => ({ item_name: item, page_name: 'Zulrah', drop_json: JSON.stringify({ 'Dropped item': item, Rarity: r, 'Quantity Low': lo, 'Quantity High': hi, Rolls: 2, 'Dropped from': 'Zulrah' }) });
     return { bucket: q.includes("'Zulrah'") ? [d("Zulrah's scales", 'Always', 100, 299), d('Tanzanite fang', '1/1,024', 1), d('Magic fang', '1/1,024', 1), d('Serpentine visage', '1/1,024', 1), d('Onyx bolt tips', '1/12.8', 10, 15), d('Jar of swamp', '1/3,000', 1), d('Pet snakeling', '1/4,000', 1)] : [] };

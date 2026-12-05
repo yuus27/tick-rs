@@ -100,7 +100,7 @@ export default function Quests() {
         <section className="card accent rise col" style={{ gap: 12 }}>
           <div className="col" style={{ gap: 2 }}>
             <h2 className="h">Questvoortgang invullen</h2>
-            <span className="small muted">{game === 'rs3' ? 'Geen WikiSync-data (zet de plugin aan via de Plugin Hub), dus tick. houdt je RS3-quests lokaal bij.' : 'Geen WikiSync-data, dus tick. houdt je quests lokaal bij.'} Drie manieren: plak een lijst hieronder, klik “✓ t/m hier” in de optimale route, of vink losse quests af in “Alle quests”.</span>
+            <span className="small muted">{game === 'rs3' ? "tick. kon je quests niet uit de Adventurer's Log halen (klopt je RSN?), dus tick. houdt je RS3-quests lokaal bij." : 'Geen WikiSync-data, dus tick. houdt je quests lokaal bij.'} Drie manieren: plak een lijst hieronder, klik “✓ t/m hier” in de optimale route, of vink losse quests af in “Alle quests”.</span>
           </div>
           <BulkPaste list={list.data} onDone={() => setBulk(false)} />
         </section>

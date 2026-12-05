@@ -461,3 +461,21 @@ html[data-theme='ingame'][data-game='osrs'] .tk-how .seg button.on { background:
 html[data-theme='ingame'][data-game='osrs'] .tk-how .input { background: rgba(255,255,255,.5); color: #2A1E0E; border-color: rgba(110,84,40,.4); }
 @media (prefers-reduced-motion: reduce) { .tk-me i { animation: none; } }
 .tk-mapwrap.has-how .leaflet-control-minimap { display: none; }
+
+/* ---------- 0.16: RS3 gear-advisor, calculators ---------- */
+.tk-gslots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); gap: 14px; align-items: start; }
+.tk-gslot .h { margin: 0; }
+.tk-src { font-size: 10.5px; font-weight: 700; letter-spacing: .02em; padding: 2px 7px; border-radius: 999px; color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent); border: 1px solid color-mix(in srgb, var(--c) 30%, transparent); white-space: nowrap; }
+.tk-grow { border: 1px solid var(--line); border-radius: 11px; background: var(--s2); transition: border-color .2s, background .2s; }
+.tk-grow:hover { border-color: var(--line2); }
+.tk-grow.open { border-color: color-mix(in srgb, var(--acc) 45%, var(--line)); }
+.tk-grow-main { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; background: transparent; border: 0; color: var(--tx); text-align: left; font: 13px var(--f-body); cursor: pointer; }
+.tk-grow-main .tag { flex: none; }
+.tk-grow-chev { flex: none; color: var(--dim); transition: transform .25s var(--ease); }
+.tk-grow.open .tk-grow-chev { transform: rotate(90deg); }
+.tk-gdetail { gap: 10px; padding: 4px 12px 12px 56px; font-size: 13px; animation: tkFade .25s var(--ease); }
+.tk-gdetail a { color: var(--acc); }
+@keyframes tkFade { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+@media (max-width: 760px) { .tk-gdetail { padding-left: 12px; } }
+.tk-calc-table td, .tk-calc-table th { white-space: nowrap; }
+.tk-calc-table td.wrap { white-space: normal; min-width: 180px; }

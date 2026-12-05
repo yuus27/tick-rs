@@ -4,6 +4,21 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.15.0',
+    title: 'Echte routes op de kaart',
+    items: [
+      { icon: 'route', text: 'OSRS: "Hoe kom ik hier?" rekent nu een echte route uit, langs muren, deuren, trappen, agility-shortcuts, boten, mijnkarren, spirit trees, fairy rings en teleports. Je ziet de route stap voor stap, en hij loopt echt over de kaart.', to: '#/map' },
+      { icon: 'pin', text: 'Ik sta hier: zet je startpunt (rechtsklik of via een icoontje) en tick. vergelijkt lopen vanaf jouw plek met teleporteren. Ook in RS3.' },
+      { icon: 'map', text: 'Alle icoontjes die al op de OSRS-kaart stonden zijn nu klikbaar: winkels, vispekken, mijnen, banken, altaren en meer, met "Hoe kom ik hier?" erbij.' },
+      { icon: 'bank', text: 'Dichtstbijzijnde bank of altaar: één klik vanaf elke plek, met de looproute erheen.' },
+      { icon: 'map', text: 'RS3: bijna 5.000 plekken van de wiki zijn nu klikbaar op de kaart: banken, winkels, altaren, mijnen, vispekken, bomen, divination, opgravingen, dungeons, guilds, werkplekken en teleport-bestemmingen van sieraden.', to: '#/map' },
+      { icon: 'search', text: 'Zoeken op de kaart vindt nu ook plekken (bijvoorbeeld "general store" of "furnace"), in beide games. RS3 laat bij "Hoe kom ik hier?" ook de dichtstbijzijnde bank, altaar en winkel zien.' },
+      { icon: 'spark', text: 'RS3: vink aan welke lodestones je hebt vrijgespeeld, dan adviseert tick. alleen wat jij echt kunt. Met "Voorwerpen mee" tellen ook sieraden en andere teleport-voorwerpen mee.' },
+      { icon: 'bank', text: 'Nieuwe kaartlaag Winkels. De kaart onthoudt waar je was, en zegt het als de wiki even niet bereikbaar is.' },
+      { icon: 'spark', text: 'Kies je spellbook, en of je teleport-voorwerpen (sieraden, tablets) meeneemt. Scheelt een voorwerp veel tijd, dan krijg je die route als extra optie.' },
+    ],
+  },
+  {
     v: '0.14.0',
     title: 'De wereldkaart, maar dan interactief',
     items: [

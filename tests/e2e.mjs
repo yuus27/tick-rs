@@ -34,8 +34,13 @@ async function apiChecks() {
   if (tp.status !== 200 || (tp.body?.teleports || []).length < 100) fail('/api/osrs/teleports', `status ${tp.status}`);
   const mp = await api('/api/osrs/mappoints');
   if (mp.status !== 200 || !(mp.body?.points || []).length) fail('/api/osrs/mappoints', `status ${mp.status}`);
+  const mp3 = await api('/api/rs3/mappoints');
+  const rs3keys = new Set((mp3.body?.points || []).map((x) => x[0]));
+  if (mp3.status !== 200 || !rs3keys.has('rs3_bank') || !rs3keys.has('rs3_shop') || !rs3keys.has('rs3_tele') || mp3.body?.layers?.rs3_shop !== 'shop') fail('/api/rs3/mappoints', `kreeg ${JSON.stringify(mp3.body).slice(0, 160)}`);
   const lc = await api('/api/osrs/locate?page=' + encodeURIComponent('Lumbridge Swamp mine'));
   if (lc.body?.x !== 3228) fail('/api/osrs/locate', `kreeg ${JSON.stringify(lc.body)}`);
+  const rt = await api('/api/osrs/route', { method: 'POST', body: JSON.stringify({ to: [3228, 3148, 0], levels: { Magic: 1 } }) });
+  if (rt.status !== 200 || rt.body?.options?.[0]?.steps?.[0]?.name !== 'Lumbridge Home Teleport') fail('/api/osrs/route', `kreeg ${JSON.stringify(rt.body).slice(0, 160)}`);
   const b = await api('/api/backup');
   if (b.status !== 200) fail('/api/backup', `status ${b.status}`);
   else console.log(`  opslag: ${b.body.storage.kind}`);

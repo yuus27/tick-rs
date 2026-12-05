@@ -16,10 +16,12 @@ export function tiles(a, b) {
 
 // Controleer de eisen van een teleport tegen jouw account.
 // levels: { Magic: 55, ... }  ·  questOf(title) → 'done' | 'started' | 'none' | null (onbekend)
-export function checkReq(t, { levels = {}, questOf = () => null } = {}) {
+// lodestones: Set met de id's van je vrijgespeelde RS3-lodestones (null = niet ingevuld, dan tellen ze allemaal)
+export function checkReq(t, { levels = {}, questOf = () => null, lodestones = null } = {}) {
   const req = t.req || {};
   const missing = [];
   let unknown = false;
+  if (t.kind === 'lodestone' && lodestones && !lodestones.has(t.id)) missing.push({ type: 'lode' });
   for (const s of req.skills || []) {
     const have = levels[s.skill];
     if (have == null) unknown = true;
@@ -36,7 +38,7 @@ export function checkReq(t, { levels = {}, questOf = () => null } = {}) {
 }
 
 export function missingText(m) {
-  return m.map((x) => (x.type === 'skill' ? `${x.level} ${x.skill} (jij: ${x.have})` : x.started ? `${x.quest} gestart` : x.quest)).join(', ');
+  return m.map((x) => (x.type === 'lode' ? 'deze lodestone activeren' : x.type === 'skill' ? `${x.level} ${x.skill} (jij: ${x.have})` : x.started ? `${x.quest} gestart` : x.quest)).join(', ');
 }
 
 // Beste opties: eerst wat je kunt gebruiken, daarna maximaal twee snellere die je nog mist.

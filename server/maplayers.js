@@ -1,10 +1,11 @@
 // Kaartlagen voor de wereldkaart:
 //  /api/:game/teleports  teleports met hun eisen (meegeleverd in data/teleports)
 //  /api/:game/mappoints  klikbare punten: banken, altaren, transport, skilling, dungeons… (OSRS: de icoon-data
-//                        van de wiki-kaart; RS3 heeft die als tegels, dus daar komen alleen extra punten mee)
+//                        van de wiki-kaart; RS3: coördinaten uit de wiki-infoboxen, zie rs3points.js)
 //  /api/:game/locate     de plek op de kaart van een wiki-pagina (voor "Toon op kaart" overal in tick.)
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { fetchRs3Points, RS3_ICONS, RS3_LAYER } from './rs3points.js';
 
 const OSRS_ICONS = 'https://maps.runescape.wiki/osrs/data/iconLists/MainIcons.json';
 const OSRS_ICON_LOC = 'https://maps.runescape.wiki/osrs/data/overlayMaps/MainMapIconLoc.json';
@@ -21,6 +22,7 @@ export const ICON_LAYER = {
 };
 
 export function setupMapLayers({ app, wrap, UpstreamError, ROOT, fetchCached, wikiApi }) {
+  let rs3Memo = null;
   const bundled = new Map();
   const readBundled = async (file) => {
     if (!bundled.has(file)) {
@@ -48,20 +50,36 @@ export function setupMapLayers({ app, wrap, UpstreamError, ROOT, fetchCached, wi
     if (g === 'osrs') {
       const [list, loc] = await Promise.all([fetchCached(OSRS_ICONS, 24 * 3600e3), fetchCached(OSRS_ICON_LOC, 24 * 3600e3)]);
       const folder = list?.folder || 'https://maps.runescape.wiki/osrs/images/';
+      // Alle icoontjes die al op de kaart staan (winkels, banken, vispekken…), zodat ze klikbaar worden
       for (const [k, v] of Object.entries(list?.icons || {})) {
-        if (ICON_LAYER[k]) icons[k] = { name: v.name || k, url: folder + v.filename };
+        if (/^you_are_here|IconNotFound/.test(k)) continue;
+        const link = String(v['wiki-link'] || '');
+        icons[k] = { name: v.name || k, url: folder + v.filename, wiki: link ? decodeURIComponent(link.split('/w/').pop()).replace(/_/g, ' ') : null };
       }
       for (const f of loc?.features || []) {
         const k = f?.properties?.icon;
         const c = f?.geometry?.coordinates;
-        if (!ICON_LAYER[k] || !Array.isArray(c)) continue;
+        if (!icons[k] || !Array.isArray(c)) continue;
         points.push([k, c[0], c[1], c[2] || 0, f.properties.mapID ?? 0]);
       }
       const tr = await readBundled('osrs-transport.json');
       for (const [label, x, y, p] of tr?.points || []) points.push(['transport_rl', x, y, p, 0, label]);
       icons.transport_rl = { name: 'Vervoer', url: null };
+    } else {
+      // RS3: punten uit de coördinaten op de wiki (banken, winkels, altaren, mijnen, teleport-bestemmingen…)
+      if (!rs3Memo || rs3Memo.exp < Date.now()) {
+        rs3Memo = { exp: Date.now() + 6 * 3600e3, data: fetchRs3Points({ fetchCached, api: wikiApi.rs3 }) };
+        rs3Memo.data.catch(() => { rs3Memo = null; });
+      }
+      const r = await rs3Memo.data;
+      if (r.partial) rs3Memo.exp = Math.min(rs3Memo.exp, Date.now() + 5 * 60e3);
+      points.push(...r.points);
+      for (const [k, name] of Object.entries(RS3_ICONS)) icons[k] = { name, url: null };
     }
-    res.json({ icons, layers: ICON_LAYER, points, source: g === 'osrs' ? 'RuneScape Wiki-kaart (Weird Gloop) en RuneLite' : null });
+    // Winkels (OSRS: alle winkel-icoontjes van de wiki; RS3: rs3_shop)
+    const layers = { ...ICON_LAYER, ...RS3_LAYER };
+    for (const [k, v] of Object.entries(icons)) if (!layers[k] && /shop|store|stall|merchant|market/i.test(k + ' ' + v.name)) layers[k] = 'shop';
+    res.json({ icons, layers, points, source: g === 'osrs' ? 'RuneScape Wiki-kaart (Weird Gloop) en RuneLite' : 'RuneScape Wiki (coördinaten uit de infoboxen)' });
   }));
 
   // Coördinaten uit wikitekst: LocLine "x:3222,y:3218", {{Map|3222,3218|plane=1}}, {{Map|x=..|y=..}}, "|map = x,y"

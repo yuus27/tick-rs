@@ -65,3 +65,16 @@ test('coördinaten uit wikitekst', () => {
   assert.deepEqual(parseCoords('{{Map|3096,9834|plane=2|mapID=-1}}'), { x: 3096, y: 9834, plane: 2, mapId: -1 });
   assert.equal(parseCoords('geen coördinaten hier'), null);
 });
+
+test('RS3: lodestones die je niet hebt aangevinkt tellen niet mee', async () => {
+  const { checkReq, howToGet, missingText } = await import('../web/src/lib/howto.js');
+  const lum = { id: 'lode_lumbridge', kind: 'lodestone', name: 'Lumbridge lodestone', x: 3232, y: 3221, plane: 0, cast: 10, req: {} };
+  const ak = { id: 'lode_al_kharid', kind: 'lodestone', name: 'Al Kharid lodestone', x: 3296, y: 3184, plane: 0, cast: 10, req: {} };
+  assert.equal(checkReq(lum, {}).status, 'ok');
+  const c = checkReq(lum, { lodestones: new Set(['lode_al_kharid']) });
+  assert.equal(c.status, 'locked');
+  assert.equal(missingText(c.missing), 'deze lodestone activeren');
+  const r = howToGet({ x: 3230, y: 3220 }, [lum, ak], { lodestones: new Set(['lode_al_kharid']) });
+  assert.equal(r.options[0].t.id, 'lode_al_kharid');
+  assert.equal(r.locked[0].t.id, 'lode_lumbridge');
+});

@@ -124,7 +124,7 @@ function wiki(u) {
   }
   if (a === 'parse') {
     const t = u.searchParams.get('page');
-    const p = (u.host === 'runescape.wiki' && t === 'Money making guide' ? { html: rs3Money, sections: [] } : null) || pages[t] || { html: `<div class="mw-parser-output"><p>Generic page about <b>${t}</b>. <a href="/w/Abyssal_whip" title="Abyssal whip">whip</a></p><table class="infobox"><tr><th>Released</th><td>2005</td></tr></table><h2 id="Uses">Uses</h2><p>Many uses.</p></div>`, sections: [{ toclevel: 1, line: 'Uses', anchor: 'Uses', index: '1' }] };
+    const p = (u.host === 'runescape.wiki' && t === 'Money making guide' ? { html: rs3Money, sections: [] } : null) || (u.host === 'runescape.wiki' && t === 'Lumbridge' ? { html: '<div class="mw-parser-output"><a class="mw-kartographer-map" style="background-image:url(https://maps.runescape.wiki/rs/versions/2026-11-25_a/map_squares/28/2/0_48_52.png)"></a><p>Town.</p></div>', sections: [] } : null) || pages[t] || { html: `<div class="mw-parser-output"><p>Generic page about <b>${t}</b>. <a href="/w/Abyssal_whip" title="Abyssal whip">whip</a></p><table class="infobox"><tr><th>Released</th><td>2005</td></tr></table><h2 id="Uses">Uses</h2><p>Many uses.</p></div>`, sections: [{ toclevel: 1, line: 'Uses', anchor: 'Uses', index: '1' }] };
     return { parse: { title: t, displaytitle: t, text: p.html, sections: p.sections } };
   }
   return { error: { info: 'unknown' } };
@@ -162,6 +162,20 @@ const __bucket = (u) => {
   if (q.includes("'dropsline'")) {
     const d = (item, r, lo, hi = lo) => ({ item_name: item, page_name: 'Zulrah', drop_json: JSON.stringify({ 'Dropped item': item, Rarity: r, 'Quantity Low': lo, 'Quantity High': hi, Rolls: 2, 'Dropped from': 'Zulrah' }) });
     return { bucket: q.includes("'Zulrah'") ? [d("Zulrah's scales", 'Always', 100, 299), d('Tanzanite fang', '1/1,024', 1), d('Magic fang', '1/1,024', 1), d('Serpentine visage', '1/1,024', 1), d('Onyx bolt tips', '1/12.8', 10, 15), d('Jar of swamp', '1/3,000', 1), d('Pet snakeling', '1/4,000', 1)] : [] };
+  }
+  if (q.includes("bucket('coordinates')") && u.host === 'runescape.wiki' && q.includes('.offset(0)')) {
+    const c = (page_name, x, y, extra = {}) => ({ page_name, type: 'generic', x: [x], y: [y], plane: 0, mapid: 28, ...extra });
+    if (q.includes('Category:Banks')) return { bucket: [c('Varrock west bank', 3185, 3436), c('Lumbridge Castle bank', 3208, 3220, { plane: 2 }), c('List of bank locations', 1, 1)] };
+    if (q.includes('Category:Shops')) return { bucket: [c("Lumbridge General Store", 3212, 3247), c("Bob's Brilliant Axes", 3230, 3203)] };
+    if (q.includes('Category:Altars')) return { bucket: [c('Altar', 3243, 3207), c('Altar', 3244, 3208)] };
+    if (process.env.MOCK_RS3_MANY && (q.includes('Category:Trees') || q.includes('Category:Shops') || q.includes('Category:Mines'))) {
+      const seed = q.includes('Trees') ? 1 : q.includes('Shops') ? 2 : 3;
+      return { bucket: Array.from({ length: 1700 }, (_, i) => c(`Plek ${seed}-${i}`, 2300 + ((i * 37 * seed) % 1900), 2600 + ((i * 53 * seed) % 1500))) };
+    }
+    if (q.includes('Category:Trees')) return { bucket: [c('Oak tree', 3190, 3240), c('Oak tree', 3192, 3241), c('Oak tree', 3260, 3240)] };
+    if (q.includes('teleport destination')) return { bucket: [c('Games necklace', 2520, 3571, { type: 'teleport destination', title: "[[Barbarian Outpost]] [[File:P2P icon.png|30px]]" }), c('Games necklace (c)', 2520, 3571, { type: 'teleport destination', title: '[[Barbarian Outpost]]' }), c('Skills necklace', 3214, 3244, { type: 'teleport destination', title: '[[Lumbridge]] test' }), c('Superior locator', 3000, 3000, { type: 'teleport destination', title: 'x' })] };
+    if (q.includes("'Anvil'")) return { bucket: [c('Anvil', 3188, 3426), c('Furnace', 3226, 3254)] };
+    return { bucket: [] };
   }
   if (q.includes("'recommended_equipment'")) {
     if (!q.includes('where')) return { bucket: [{ page_name: 'Zulrah/Strategies' }, { page_name: 'Vorkath/Strategies' }, { page_name: 'Slayer training' }] };
@@ -231,6 +245,7 @@ globalThis.fetch = async (input, init) => {
   if (u.host === 'maps.runescape.wiki' && u.pathname.endsWith('/overlayMaps/MainMapIconLoc.json')) return json({ type: 'FeatureCollection', features: [['bank', 3208, 3220, 2], ['bank', 3092, 3243, 0], ['altar', 3243, 3207, 0], ['mining_site', 3228, 3148, 0], ['transportation', 3047, 3236, 0], ['dungeon', 3168, 3172, 0]].map(([icon, x, y, p]) => ({ type: 'Feature', properties: { providerID: 1, icon, mapID: 0 }, geometry: { type: 'Point', coordinates: [x, y, p] } })) });
   if (u.host === 'maps.runescape.wiki' && u.pathname.endsWith('basemaps.json') && process.env.MOCK_BM404 && u.pathname.includes('2026-11-18_a')) return new Response('nf', { status: 404 });
   if (u.host === 'maps.runescape.wiki' && u.pathname.endsWith('basemaps.json') && process.env.MOCK_BM404 && !u.pathname.includes('2026-11-1')) return new Response('nf', { status: 404 });
+  if (u.host === 'maps.runescape.wiki' && u.pathname.startsWith('/rs/') && u.pathname.endsWith('basemaps.json')) return json([{ mapId: -1, name: 'World', bounds: [[0, 0], [6400, 12800]], center: [3232, 3232] }, { mapId: 28, name: 'Gielinor', bounds: [[0, 0], [6400, 6400]], center: [3232, 3232] }]);
   if (u.host === 'maps.runescape.wiki' && u.pathname.endsWith('basemaps.json')) return json([{ mapId: -1, name: 'Full Map', bounds: [[896, 1152], [4288, 12672]], center: [2496, 3328] }, { mapId: 0, name: 'Gielinor Surface', bounds: [[896, 1984], [4096, 4288]], center: [2496, 3328] }, { mapId: 20, name: 'Taverley Underground', bounds: [[2560, 9536], [3072, 10112]], center: [2880, 9800] }, { mapId: 2, name: 'Ardougne Underground', bounds: [[2432, 9536], [2816, 9920]], center: [2575, 9694] }]);
   if (u.host === 'raw.githubusercontent.com' && u.pathname.includes('osrs-dps-calc')) return new Response(__fs.readFileSync(new URL('dps-' + u.pathname.split('/').pop(), __FIX)), { status: 200 });
   // Trainingsadvies: in tests altijd de versie uit de repo gebruiken

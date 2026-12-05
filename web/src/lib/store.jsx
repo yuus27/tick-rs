@@ -62,6 +62,7 @@ const DEFAULTS = {
   advlog: {},
   wealth: {},
   pins: { osrs: [], rs3: [] },
+  lodestones: {},
   paper: { osrs: { cash: 10000000, positions: [], trades: [] }, rs3: { cash: 100000000, positions: [], trades: [] } },
 };
 

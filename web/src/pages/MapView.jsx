@@ -7,7 +7,7 @@ import MiniMap from 'leaflet-minimap';
 import 'leaflet-minimap/dist/Control.MiniMap.min.css';
 import { useApp } from '../lib/store.jsx';
 import { useAsync } from '../lib/api.js';
-import { mapMeta, questStarts, teleportsOf, mapPoints, locatePage, resolveMapId, onSameMap, mapName, SURFACE, WORLD, tileUrl, mapHref } from '../lib/map.js';
+import { mapMeta, questStarts, teleportsOf, mapPoints, locatePage, planRoute, resolveMapId, onSameMap, mapName, SURFACE, WORLD, tileUrl, mapHref } from '../lib/map.js';
 import { questStatus, searchWiki } from '../lib/wiki.js';
 import { howToGet, missingText, fmtSecs, checkReq } from '../lib/howto.js';
 import { Icon, PageHead, ErrorBox, Skel, Toggle } from '../components/ui.jsx';
@@ -40,19 +40,24 @@ const LAYERS = [
   { k: 'altar', label: 'Altaren', color: '#7FCBFF', pts: true },
   { k: 'transport', label: 'Transport', color: '#5FD3A4', pts: true },
   { k: 'skill', label: 'Skilling-plekken', color: '#C9CED6', pts: true },
+  { k: 'shop', label: 'Winkels', color: '#F5A35C', pts: true },
   { k: 'dungeon', label: 'Dungeons en minigames', color: '#F07A68', pts: true },
   { k: 'pins', label: 'Mijn pins', color: '#F07A68' },
 ];
-const DEFAULT_ON = { quest: true, tele: false, bank: true, altar: false, transport: false, skill: false, dungeon: false, pins: true, done: false, icons: true, mini: true };
+const DEFAULT_ON = { quest: true, tele: false, bank: true, altar: false, transport: false, skill: false, shop: false, dungeon: false, pins: true, done: false, icons: true, mini: true, items: false, spellbook: 'standard' };
+const SPELLBOOKS = [['standard', 'Standaard'], ['ancient', 'Ancient'], ['lunar', 'Lunar'], ['arceuus', 'Arceuus']];
+const STEP_ICON = { spell: 'spark', home: 'home', item: 'spark', minigame: 'spark', walk: 'steps', door: 'route', shortcut: 'bolt', boat: 'route', canoe: 'route', minecart: 'route', network: 'route', carpet: 'route', lever: 'route', portal: 'route', obelisk: 'route' };
+const loadFrom = (game) => { try { return JSON.parse(localStorage.getItem('tick.mapfrom.' + game) || 'null'); } catch { return null; } };
+const loadPos = (game) => { try { return JSON.parse(localStorage.getItem('tick.mappos.' + game) || 'null'); } catch { return null; } };
 const loadPrefs = () => { try { return { ...DEFAULT_ON, ...JSON.parse(localStorage.getItem('tick.maplayers') || '{}') }; } catch { return { ...DEFAULT_ON }; } };
 const PIN_COLORS = ['#F07A68', '#5FD3A4', '#7FCBFF', '#E9B85A', '#B9A2FF'];
 
 export default function MapView({ query }) {
-  const { game, cfg, questMap, levels, pins: allPins, update, toast } = useApp();
+  const { game, cfg, questMap, levels, pins: allPins, lodestones: allLodes, rsn, update, toast } = useApp();
   const meta = useAsync(() => mapMeta(game), [game]);
   const starts = useAsync(() => questStarts(game), [game]);
   const teles = useAsync(() => teleportsOf(game), [game]);
-  const pts = useAsync(() => (game === 'osrs' ? mapPoints(game) : Promise.resolve(null)), [game]);
+  const pts = useAsync(() => mapPoints(game), [game]);
   const pins = allPins?.[game] || [];
 
   const qx = Number(query.x), qy = Number(query.y);
@@ -71,6 +76,9 @@ export default function MapView({ query }) {
   const [sq, setSq] = useState('');
   const [wikiHits, setWikiHits] = useState([]);
   const [route, setRoute] = useState(null); // [{ n, label, x, y, plane, mapId, missing }]
+  const [from, setFromState] = useState(() => loadFrom(game));
+  const [rt, setRt] = useState(null); // { loading, options, error, nearest }
+  const [nearest, setNearest] = useState(null);
   const [panelOpen, setPanelOpen] = useState(() => !window.matchMedia?.('(max-width: 760px)').matches);
 
   const wrapRef = useRef(null);
@@ -80,15 +88,31 @@ export default function MapView({ query }) {
   const miniRef = useRef(null);
   const layers = useRef({});
   const handlers = useRef({});
+  const restoreRef = useRef(null);
+  const posKey = useRef({});
 
   const basemaps = meta.data?.basemaps || [];
   const current = basemaps.find((b) => b.mapId === mapId);
+  useEffect(() => { setFromState(loadFrom(game)); }, [game]);
+  const setFrom = (p) => { setFromState(p); try { p ? localStorage.setItem('tick.mapfrom.' + game, JSON.stringify(p)) : localStorage.removeItem('tick.mapfrom.' + game); } catch { /* geen opslag */ } };
   const setPref = (k, v) => setOn((o) => { const n = { ...o, [k]: v }; try { localStorage.setItem('tick.maplayers', JSON.stringify(n)); } catch { /* geen opslag */ } return n; });
 
   // Eisen-check voor teleports: levels uit de hiscores, quests uit WikiSync (onbekend als die er niet zijn)
   const hasQuests = questMap && Object.keys(questMap).length > 0;
-  const reqCtx = useMemo(() => ({ levels: levels || {}, questOf: (q) => (hasQuests ? questStatus(questMap, q) || 'none' : null) }), [levels, questMap, hasQuests]);
+  // RS3: welke lodestones je hebt vrijgespeeld (per account; niet ingevuld = allemaal)
+  const lodeKey = `${game}:${(rsn || '').toLowerCase()}`;
+  const myLodes = game === 'rs3' && Array.isArray(allLodes?.[lodeKey]) ? allLodes[lodeKey] : null;
+  const lodeSet = useMemo(() => (myLodes ? new Set(myLodes) : null), [myLodes]);
+  const setLodes = (ids) => update('lodestones', (all) => ({ ...(all || {}), [lodeKey]: ids }));
+  const reqCtx = useMemo(() => ({ levels: levels || {}, questOf: (q) => (hasQuests ? questStatus(questMap, q) || 'none' : null), lodestones: lodeSet }), [levels, questMap, hasQuests, lodeSet]);
   const teleList = teles.data?.teleports || [];
+  const lodes = useMemo(() => teleList.filter((t) => t.kind === 'lodestone').sort((a, b) => a.name.localeCompare(b.name)), [teleList]);
+  const [lodeEdit, setLodeEdit] = useState(false);
+  // RS3: teleport-voorwerpen (sieraden, scrolls…) als extra opties, alleen met "Voorwerpen mee"
+  const itemTeles = useMemo(() => {
+    if (game !== 'rs3' || !on.items || !pts.data) return [];
+    return pts.data.points.filter((p) => p[0] === 'rs3_tele').map(([, x, y, p, mid, label, page], i) => ({ id: 'it' + i, kind: 'item', name: label, x, y, plane: p, mapId: mid, cast: 5, req: { item: page } }));
+  }, [game, on.items, pts.data]);
 
   // Startkaart: het doel uit de link, anders de oppervlakte
   useEffect(() => {
@@ -101,8 +125,16 @@ export default function MapView({ query }) {
     } else {
       setHowTo(null);
       if (mapId == null || !basemaps.some((b) => b.mapId === mapId)) {
-        setMapId(basemaps.some((b) => b.mapId === WORLD) ? WORLD : SURFACE[game]);
-        setPlane(0);
+        // Terug naar waar je de vorige keer was
+        const saved = loadPos(game);
+        if (saved && basemaps.some((b) => b.mapId === saved.mapId)) {
+          restoreRef.current = saved;
+          setMapId(saved.mapId);
+          setPlane(saved.plane || 0);
+        } else {
+          setMapId(basemaps.some((b) => b.mapId === WORLD) ? WORLD : SURFACE[game]);
+          setPlane(0);
+        }
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -129,6 +161,12 @@ export default function MapView({ query }) {
       setMenu({ px: e.originalEvent.clientX - r.left, py: e.originalEvent.clientY - r.top, x: Math.floor(e.latlng.lng), y: Math.floor(e.latlng.lat) });
     });
     m.on('click movestart', () => setMenu(null));
+    m.on('moveend zoomend', () => {
+      const k = posKey.current;
+      if (k.game == null || k.mapId == null) return;
+      const c = m.getCenter();
+      try { localStorage.setItem('tick.mappos.' + k.game, JSON.stringify({ mapId: k.mapId, plane: k.plane, lat: Math.round(c.lat), lng: Math.round(c.lng), z: m.getZoom() })); } catch { /* geen opslag */ }
+    });
     layers.current = {
       quest: L.layerGroup().addTo(m),
       pts: L.markerClusterGroup({
@@ -137,7 +175,9 @@ export default function MapView({ query }) {
       }).addTo(m),
       tele: L.layerGroup().addTo(m),
       pins: L.layerGroup().addTo(m),
+      hits: L.layerGroup().addTo(m),
       route: L.layerGroup().addTo(m),
+      from: L.layerGroup().addTo(m),
       how: L.layerGroup().addTo(m),
       target: L.layerGroup().addTo(m),
     };
@@ -183,13 +223,19 @@ export default function MapView({ query }) {
       const b = L.latLngBounds([bm.bounds[0][1], bm.bounds[0][0]], [bm.bounds[1][1], bm.bounds[1][0]]);
       m.setMaxBounds(b.pad(0.25));
       const tgtHere = target && onSameMap(game, meta.data, target, mapId);
+      const back = !target && restoreRef.current?.mapId === mapId ? restoreRef.current : null;
+      restoreRef.current = null;
       if (tgtHere) m.setView(ll(target), target.zoom ?? 2, { animate: false });
+      else if (back) m.setView([back.lat, back.lng], back.z ?? 0, { animate: false });
       else if (bm.mapId === WORLD || bm.mapId === SURFACE[game]) m.setView([3218, 3222], 0, { animate: false });
       else if (bm.center) m.setView([bm.center[1], bm.center[0]], 1, { animate: false });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mapId, plane, meta.data, on.icons, on.mini]);
 
+  posKey.current = { game, mapId, plane };
+  // OSRS-icoontjes gebruiken mapID 0 voor de oppervlakte; bij RS3 is 0 een echte kaart (Ardougne Underground)
+  const fixMid = (mid) => (game === 'osrs' && mid === 0 ? -1 : mid);
   const sameMap = (p) => meta.data && mapId != null && onSameMap(game, meta.data, { mapId: -1, ...p }, mapId);
 
   // Naar een plek vliegen (eventueel van kaart of verdieping wisselen)
@@ -217,6 +263,7 @@ export default function MapView({ query }) {
     how: (p) => { setHowTo(p); setSel(0); },
     pin: (p) => addPin(p),
     unpin: (id) => removePin(id),
+    from: (p) => { setFrom({ x: p.x, y: p.y, plane: p.plane || 0, mapId: p.mapId ?? -1, label: p.label || 'Mijn plek' }); toast('Startpunt gezet', 'ok'); },
   };
 
   // Doel-pin uit de link of uit "Hoe kom ik hier?"
@@ -259,11 +306,11 @@ export default function MapView({ query }) {
   const catOf = (k) => (k === 'transport_rl' ? 'transport' : pts.data?.layers?.[k]);
   const visiblePts = useMemo(() => {
     if (!pts.data) return [];
-    return pts.data.points.filter(([k, x, y, p, mid]) => on[catOf(k)] && p === plane && sameMap({ x, y, mapId: mid === 0 ? -1 : mid }));
+    return pts.data.points.filter(([k, x, y, p, mid]) => on[catOf(k)] && p === plane && sameMap({ x, y, mapId: fixMid(mid) }));
   }, [pts.data, on, plane, mapId, meta.data]); // eslint-disable-line react-hooks/exhaustive-deps
   const ptCounts = useMemo(() => {
     const c = {};
-    for (const [k, x, y, p, mid] of pts.data?.points || []) if (p === plane && sameMap({ x, y, mapId: mid === 0 ? -1 : mid })) c[catOf(k)] = (c[catOf(k)] || 0) + 1;
+    for (const [k, x, y, p, mid] of pts.data?.points || []) if (p === plane && sameMap({ x, y, mapId: fixMid(mid) })) c[catOf(k)] = (c[catOf(k)] || 0) + 1;
     return c;
   }, [pts.data, plane, mapId, meta.data]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -272,7 +319,7 @@ export default function MapView({ query }) {
     if (!cg) return;
     cg.clearLayers();
     const icons = pts.data?.icons || {};
-    const mks = visiblePts.map(([k, x, y, p, mid, label]) => {
+    const mks = visiblePts.map(([k, x, y, p, mid, label, page]) => {
       const ic = icons[k];
       const name = label || ic?.name || 'Punt';
       const cat = LAYERS.find((l) => l.k === catOf(k));
@@ -281,12 +328,49 @@ export default function MapView({ query }) {
         : L.divIcon({ className: 'tk-dotico', html: `<i style="background:${cat?.color || '#fff'}"></i>`, iconSize: [14, 14] });
       const mk = L.marker([y + 0.5, x + 0.5], { icon, keyboard: false });
       mk.bindTooltip(esc(name), { direction: 'top', offset: [0, -10], className: 'tk-tip' });
-      const arg = esc(JSON.stringify({ x, y, plane: p, mapId: mid === 0 ? -1 : mid, label: name }));
-      mk.bindPopup(`<div class="tk-pop"><b>${esc(name)}</b><em style="color:${cat?.color}">${esc(cat?.label || '')}</em><span class="mono">${x}, ${y}${p ? ` · verdieping ${p}` : ''}</span><div class="tk-popbtns"><button class="tk-popbtn" data-act="how" data-arg="${arg}">Hoe kom ik hier?</button><button class="tk-popbtn ghost" data-act="pin" data-arg="${arg}">Pin hier</button></div></div>`, { closeButton: false, maxWidth: 260 });
+      const arg = esc(JSON.stringify({ x, y, plane: p, mapId: fixMid(mid), label: name }));
+      const wp = page || ic?.wiki;
+      const wiki = wp ? `<a href="#" data-nav="${esc('#/wiki/' + encodeURIComponent(wp))}">Op de wiki →</a>` : '';
+      const kind = ic?.name && ic.name !== name ? ic.name : cat?.label || '';
+      mk.bindPopup(`<div class="tk-pop"><b>${esc(name)}</b><em style="color:${cat?.color}">${esc(kind)}</em><span class="mono">${x}, ${y}${p ? ` · verdieping ${p}` : ''}</span>${wiki}<div class="tk-popbtns"><button class="tk-popbtn" data-act="how" data-arg="${arg}">Hoe kom ik hier?</button><button class="tk-popbtn ghost" data-act="from" data-arg="${arg}">Ik sta hier</button><button class="tk-popbtn ghost" data-act="pin" data-arg="${arg}">Pin hier</button></div></div>`, { closeButton: false, maxWidth: 260 });
       return mk;
     });
     cg.addLayers(mks);
   }, [visiblePts, pts.data]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // De icoontjes die al op de kaarttegels staan (winkels, vispekken, banken…) klikbaar maken met een onzichtbare laag
+  const hitRenderer = useMemo(() => L.canvas({ padding: 0.3 }), []);
+  useEffect(() => {
+    const lg = layers.current.hits;
+    if (!lg) return;
+    lg.clearLayers();
+    if (!pts.data) return;
+    const icons = pts.data.icons || {};
+    for (const [k, x, y, p, mid, label, page] of pts.data.points) {
+      if (p !== plane || k === 'transport_rl' || on[catOf(k)]) continue;
+      if (!sameMap({ x, y, mapId: fixMid(mid) })) continue;
+      const ic = icons[k];
+      const name = label || ic?.name || 'Punt';
+      const mk = L.circleMarker([y + 0.5, x + 0.5], { renderer: hitRenderer, radius: 9, stroke: false, fillOpacity: 0, interactive: true }).addTo(lg);
+      mk.on('mouseover', () => mk.setStyle({ fillOpacity: 0.25, fillColor: '#fff' }));
+      mk.on('mouseout', () => mk.setStyle({ fillOpacity: 0 }));
+      mk.bindTooltip(esc(name), { direction: 'top', offset: [0, -8], className: 'tk-tip' });
+      const arg = esc(JSON.stringify({ x, y, plane: p, mapId: fixMid(mid), label: name }));
+      const wp = page || ic?.wiki;
+      const wiki = wp ? `<a href="#" data-nav="${esc('#/wiki/' + encodeURIComponent(wp))}">Op de wiki →</a>` : '';
+      mk.bindPopup(`<div class="tk-pop"><b>${esc(name)}</b><span class="mono">${x}, ${y}${p ? ` · verdieping ${p}` : ''}</span>${wiki}<div class="tk-popbtns"><button class="tk-popbtn" data-act="how" data-arg="${arg}">Hoe kom ik hier?</button><button class="tk-popbtn ghost" data-act="from" data-arg="${arg}">Ik sta hier</button><button class="tk-popbtn ghost" data-act="pin" data-arg="${arg}">Pin hier</button></div></div>`, { closeButton: false, maxWidth: 270 });
+    }
+  }, [pts.data, plane, mapId, meta.data, on]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Je startpunt ("Ik sta hier")
+  useEffect(() => {
+    const lg = layers.current.from;
+    if (!lg) return;
+    lg.clearLayers();
+    if (!from || (from.plane || 0) !== plane || !sameMap(from)) return;
+    const mk = L.marker(ll(from), { icon: L.divIcon({ className: 'tk-me', html: '<i></i>', iconSize: [22, 22] }), keyboard: false }).addTo(lg);
+    mk.bindTooltip(`Jij: ${esc(from.label || 'mijn plek')}`, { direction: 'top', offset: [0, -10], className: 'tk-tip' });
+  }, [from, plane, mapId, meta.data]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Teleports / lodestones: gedimd als je ze (nog) niet kunt gebruiken
   useEffect(() => {
@@ -320,17 +404,91 @@ export default function MapView({ query }) {
   }, [pins, on.pins, plane, mapId, meta.data]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // "Hoe kom ik hier?": opties berekenen en de gekozen route tekenen
-  const how = useMemo(() => (howTo && teleList.length ? howToGet(howTo, teleList, reqCtx) : null), [howTo, teleList, reqCtx]);
+  const how = useMemo(() => {
+    if (!howTo || !teleList.length) return null;
+    const list = [...(from ? [{ id: 'from', kind: 'walk', name: `Lopen vanaf ${from.label || 'je plek'}`, x: from.x, y: from.y, plane: from.plane, cast: 0, req: {} }] : []), ...teleList, ...itemTeles];
+    return howToGet(howTo, list, reqCtx);
+  }, [howTo, teleList, itemTeles, reqCtx, from]);
+  // RS3 (zonder routeplanner): de dichtstbijzijnde bank, altaar, winkel… rond het doel, hemelsbreed
+  const near = useMemo(() => {
+    if (!howTo || game !== 'rs3' || !pts.data) return [];
+    const want = [['rs3_bank', 'Bank'], ['rs3_altar', 'Altaar'], ['rs3_rcaltar', 'Runecrafting-altaar'], ['rs3_shop', 'Winkel'], ['rs3_tele', 'Teleport-bestemming']];
+    const tp = howTo.plane || 0;
+    return want.map(([key, label]) => {
+      let best = null;
+      for (const [k, x, y, p, mid, name] of pts.data.points) {
+        if (k !== key || !sameMap({ x, y, mapId: mid })) continue;
+        const d = Math.max(Math.abs(x - howTo.x), Math.abs(y - howTo.y)) + Math.abs(p - tp) * 10;
+        if (d > 0 && (!best || d < best.dist)) best = { cat: key, label, name, x, y, plane: p, mapId: mid, dist: d };
+      }
+      if (best) best.color = LAYERS.find((l) => l.k === pts.data.layers?.[key])?.color || '#fff';
+      return best;
+    }).filter((b) => b && b.dist <= 400);
+  }, [howTo, pts.data, game, mapId, meta.data]); // eslint-disable-line react-hooks/exhaustive-deps
+  // OSRS: een echte route uitrekenen (botsingskaart + deuren, trappen, shortcuts, boten, teleports)
+  const useRoute = game === 'osrs';
+  useEffect(() => {
+    if (!useRoute || !howTo) { setRt(null); return undefined; }
+    let alive = true;
+    setRt({ loading: true, options: [], nearest });
+    setSel(0);
+    const body = {
+      to: [howTo.x, howTo.y, howTo.plane || 0],
+      from: nearest ? [howTo.x, howTo.y, howTo.plane || 0] : from ? [from.x, from.y, from.plane || 0] : null,
+      nearest: nearest || undefined,
+      levels: levels || {},
+      quests: hasQuests ? Object.entries(questMap).filter(([, v]) => v === 'done').map(([k]) => k) : null,
+      spellbook: on.spellbook, items: on.items,
+    };
+    planRoute(body)
+      .then((r) => { if (alive) setRt({ loading: false, options: r.options || [], nearest, questsKnown: r.questsKnown }); })
+      .catch((e) => { if (alive) setRt({ loading: false, options: [], error: e.message, nearest }); });
+    return () => { alive = false; };
+  }, [useRoute, howTo, from, nearest, on.items, on.spellbook, levels, questMap, hasQuests]); // eslint-disable-line react-hooks/exhaustive-deps
+  const routeMode = useRoute && rt && !rt.error;
   // Standaard de snelste optie die zeker werkt (een voorwerp heb je misschien niet bij je)
   useEffect(() => {
-    if (!how) return;
+    if (!how || useRoute) return;
     const i = how.options.findIndex((o) => o.check.status === 'ok');
     setSel(i >= 0 ? i : 0);
-  }, [how]);
+  }, [how, useRoute]);
   useEffect(() => {
     const lg = layers.current.how;
     if (!lg) return;
     lg.clearLayers();
+    if (routeMode) {
+      const o = rt.options?.[sel];
+      if (!o) return;
+      const acc = getComputedStyle(document.documentElement).getPropertyValue('--acc').trim() || '#E9B85A';
+      const pts = [];
+      let prev = null;
+      for (const st of o.steps) {
+        if (st.kind === 'walk') {
+          const seg = st.tiles.filter((t) => t[2] === plane && sameMap({ x: t[0], y: t[1] })).map((t) => [t[1] + 0.5, t[0] + 0.5]);
+          if (seg.length > 1) {
+            L.polyline(seg, { color: '#000', weight: 7, opacity: 0.45, interactive: false }).addTo(lg);
+            L.polyline(seg, { color: acc, weight: 4, dashArray: '10 8', lineCap: 'round', interactive: false, className: 'tk-howline' }).addTo(lg);
+            pts.push(...seg);
+          }
+          prev = st.tiles[st.tiles.length - 1];
+        } else {
+          const [x, y, z] = st.to;
+          const vis = z === plane && sameMap({ x, y });
+          if (prev && vis && prev[2] === z && Math.max(Math.abs(prev[0] - x), Math.abs(prev[1] - y)) < 150 && st.kind !== 'door') {
+            L.polyline([[prev[1] + 0.5, prev[0] + 0.5], [y + 0.5, x + 0.5]], { color: acc, weight: 2, dashArray: '2 8', opacity: 0.8, interactive: false }).addTo(lg);
+          }
+          if (vis && st.kind !== 'door') {
+            const mk = L.marker([y + 0.5, x + 0.5], { icon: L.divIcon({ className: 'tk-tele start', html: `<i>${st.teleport ? 'T' : '↗'}</i>`, iconSize: [24, 24] }), keyboard: false }).addTo(lg);
+            mk.bindTooltip(esc(st.name || ''), { direction: 'top', offset: [0, -12], className: 'tk-tip' });
+            pts.push([y + 0.5, x + 0.5]);
+          }
+          prev = st.to;
+        }
+      }
+      const m = mapRef.current;
+      if (m && pts.length) m.flyToBounds(L.latLngBounds(pts).pad(0.3), { duration: 0.8, maxZoom: 3 });
+      return;
+    }
     const opt = how?.options?.[sel];
     if (!opt || !howTo || !sameMap(howTo)) return;
     const t = opt.t;
@@ -341,7 +499,7 @@ export default function MapView({ query }) {
     L.marker(ll(t), { icon: L.divIcon({ className: 'tk-tele start', html: '<i>T</i>', iconSize: [26, 26] }), keyboard: false, interactive: false }).addTo(lg);
     const m = mapRef.current;
     if (m) m.flyToBounds(L.latLngBounds([ll(t), ll(howTo)]).pad(0.35), { duration: 0.8, maxZoom: 2 });
-  }, [how, sel, mapId, plane]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [how, sel, mapId, plane, rt, routeMode]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Route met meerdere stops (uit "Wat zal ik nu doen?" of elders)
   useEffect(() => {
@@ -403,6 +561,19 @@ export default function MapView({ query }) {
     const t = setTimeout(() => searchWiki(game, q, 5).then(setWikiHits).catch(() => setWikiHits([])), 280);
     return () => clearTimeout(t);
   }, [sq, game]);
+  // Plekken uit de kaartpunten (banken, winkels, altaren…), dichtstbijzijnde eerst als je een startpunt hebt
+  const placeHits = (q) => {
+    const icons = pts.data?.icons || {};
+    const out = new Map();
+    for (const [k, x, y, p, mid, label] of pts.data?.points || []) {
+      const name = label || icons[k]?.name;
+      if (!name || !name.toLowerCase().includes(q)) continue;
+      const d = from ? Math.hypot(x - from.x, y - from.y) : 0;
+      const prev = out.get(name);
+      if (!prev || d < prev.d) out.set(name, { name, kind: icons[k]?.name || '', x, y, plane: p, mapId: fixMid(mid), d });
+    }
+    return [...out.values()].sort((a, b) => (a.name.toLowerCase().startsWith(q) ? 0 : 1) - (b.name.toLowerCase().startsWith(q) ? 0 : 1) || a.d - b.d || a.name.localeCompare(b.name)).slice(0, 5);
+  };
   const hits = useMemo(() => {
     const q = sq.trim().toLowerCase();
     if (q.length < 2) return null;
@@ -412,8 +583,9 @@ export default function MapView({ query }) {
       teles: teleList.filter((x) => m(x.name)).slice(0, 4),
       pins: pins.filter((x) => m(x.name) || m(x.note || '')).slice(0, 3),
       maps: basemaps.filter((b) => b.mapId !== mapId && m(mapName(b))).slice(0, 3),
+      places: placeHits(q),
     };
-  }, [sq, questPts, teleList, pins, basemaps, mapId]);
+  }, [sq, questPts, teleList, pins, basemaps, mapId, pts.data]); // eslint-disable-line react-hooks/exhaustive-deps
   const pickWiki = async (title) => {
     setSq('');
     try {
@@ -430,10 +602,15 @@ export default function MapView({ query }) {
     return list.sort((a, b) => rank(a) - rank(b) || mapName(a).localeCompare(mapName(b))).slice(0, 80);
   }, [basemaps, mapQ, game]);
 
+  const hasCat = useMemo(() => {
+    const h = {};
+    for (const [k] of pts.data?.points || []) h[catOf(k)] = true;
+    return h;
+  }, [pts.data]); // eslint-disable-line react-hooks/exhaustive-deps
   const counts = { none: 0, started: 0, done: 0 };
   here.forEach((q) => { counts[q.st] = (counts[q.st] || 0) + 1; });
   const layerCount = (k) => (k === 'quest' ? here.length : k === 'tele' ? teleList.filter((t) => sameMap(t)).length : k === 'pins' ? pins.length : ptCounts[k] || 0);
-  const shownLayers = LAYERS.filter((l) => !l.pts || game === 'osrs');
+  const shownLayers = LAYERS.filter((l) => !l.pts || hasCat[l.k]);
 
   const copy = (x, y) => {
     const c = x != null ? { lng: x, lat: y } : mapRef.current?.getCenter();
@@ -456,7 +633,7 @@ export default function MapView({ query }) {
         )}
       />
       {meta.error && <div className="card"><ErrorBox error={meta.error} onRetry={meta.reload} /></div>}
-      <div ref={wrapRef} className={`tk-mapwrap rise ${full ? 'tk-full' : ''}`}>
+      <div ref={wrapRef} className={`tk-mapwrap rise ${full ? 'tk-full' : ''} ${howTo ? 'has-how' : ''}`}>
         {!meta.data && !meta.error && <Skel h="100%" r={18} />}
         <div ref={el} className="tk-map" />
         {meta.data && (
@@ -474,13 +651,15 @@ export default function MapView({ query }) {
                   {hits.quests.map((q) => <button key={'q' + q.title} onClick={() => { setSq(''); goTo({ x: q.x, y: q.y, plane: q.plane, mapId: q.mapId, label: q.title }); }}><span>{q.title}</span><em style={{ color: (STATUS[q.st] || STATUS.none).color || 'var(--acc)' }}>{(STATUS[q.st] || STATUS.none).label}</em></button>)}
                   {!!hits.teles.length && <span className="tk-rhead">{game === 'rs3' ? 'Lodestones' : 'Teleports'}</span>}
                   {hits.teles.map((t) => { const c = checkReq(t, reqCtx); return <button key={'t' + t.id} onClick={() => { setSq(''); setPref('tele', true); goTo({ ...t, label: t.name }, { how: false }); }}><span>{t.name}</span><em className={c.status === 'locked' ? 'down' : c.status === 'ok' ? 'up' : 'dim'}>{c.status === 'locked' ? 'nog niet' : c.status === 'ok' ? '✓ jij' : c.status === 'item' ? 'voorwerp' : ''}</em></button>; })}
+                  {!!hits.places.length && <span className="tk-rhead">Plekken</span>}
+                  {hits.places.map((p) => <button key={'pl' + p.name} onClick={() => { setSq(''); goTo({ ...p, label: p.name }); }}><span>{p.name}</span><em className="dim">{p.kind}</em></button>)}
                   {!!hits.pins.length && <span className="tk-rhead">Mijn pins</span>}
                   {hits.pins.map((p) => <button key={'p' + p.id} onClick={() => { setSq(''); goTo({ ...p, label: p.name }); }}><span>{p.name}</span><em className="dim">pin</em></button>)}
                   {!!hits.maps.length && <span className="tk-rhead">Kaarten</span>}
                   {hits.maps.map((b) => <button key={'m' + b.mapId} onClick={() => { setSq(''); setMapId(b.mapId); setPlane(0); }}><span>{mapName(b)}</span><em className="dim">kaart</em></button>)}
                   {!!wikiHits.length && <span className="tk-rhead">Op de wiki</span>}
                   {wikiHits.map((w) => <button key={'w' + w.title} onClick={() => pickWiki(w.title)}><span>{w.title}</span><em className="dim">zoek plek</em></button>)}
-                  {!hits.quests.length && !hits.teles.length && !hits.pins.length && !hits.maps.length && !wikiHits.length && <span className="small dim" style={{ padding: 8 }}>{sq.trim().length >= 3 ? 'Zoeken op de wiki…' : 'Typ verder…'}</span>}
+                  {!hits.quests.length && !hits.teles.length && !hits.places.length && !hits.pins.length && !hits.maps.length && !wikiHits.length && <span className="small dim" style={{ padding: 8 }}>{sq.trim().length >= 3 ? 'Zoeken op de wiki…' : 'Typ verder…'}</span>}
                 </div>
               )}
 
@@ -525,9 +704,44 @@ export default function MapView({ query }) {
                     {Object.entries(STATUS).filter(([k]) => on.done || k !== 'done').map(([k, s]) => <span key={k} className="row" style={{ gap: 6 }}><i className="tk-dot" style={{ background: s.color || cfg.accent }} />{counts[k] || 0}</span>)}
                   </div>
                 )}
-                {pts.error && game === 'osrs' && <span className="small down" style={{ padding: '6px 8px 0' }}>Kaartpunten van de wiki niet geladen.</span>}
+                {pts.loading && !pts.data && <span className="small dim" style={{ padding: '6px 8px 0' }}>Plekken laden van de wiki…</span>}
+                {pts.error && (
+                  <div className="tk-warn row between" role="status">
+                    <span className="small">De wiki is niet bereikbaar, dus banken, winkels en andere plekken ontbreken nu.</span>
+                    <button className="btn sm" onClick={pts.reload}>Opnieuw</button>
+                  </div>
+                )}
                 <div className="row between small" style={{ padding: '8px 8px 0' }}><span className="dim">Minikaart</span><Toggle on={on.mini} onChange={(v) => setPref('mini', v)} label="Minikaart" /></div>
               </div>
+
+              {game === 'rs3' && lodes.length > 0 && (
+                <div className="tk-mapbox col" style={{ gap: 6 }}>
+                  <div className="row between">
+                    <span className="tk-boxhead" style={{ padding: 0 }}>Mijn lodestones</span>
+                    <button className="btn sm ghost" onClick={() => setLodeEdit((v) => !v)} aria-expanded={lodeEdit}>{lodeEdit ? 'Klaar' : 'Aanpassen'}</button>
+                  </div>
+                  <span className="small dim">{myLodes ? `${lodes.filter((l) => lodeSet.has(l.id)).length} van ${lodes.length} vrijgespeeld. Advies gebruikt alleen deze.` : `tick. gaat nu uit van alle ${lodes.length}. Vink aan welke je hebt voor eerlijk advies.`}</span>
+                  {lodeEdit && (
+                    <>
+                      <div className="row wrap" style={{ gap: 6 }}>
+                        <button className="chip" onClick={() => setLodes(lodes.map((l) => l.id))}>Alles</button>
+                        <button className="chip" onClick={() => setLodes([])}>Niets</button>
+                      </div>
+                      <div className="tk-lodes">
+                        {lodes.map((l) => {
+                          const has = !myLodes || lodeSet.has(l.id);
+                          return (
+                            <button key={l.id} className={`tk-lode ${has ? 'on' : ''}`} aria-pressed={has}
+                              onClick={() => { const cur = myLodes || lodes.map((x) => x.id); setLodes(has ? cur.filter((id) => id !== l.id) : [...cur, l.id]); }}>
+                              <i aria-hidden="true">{has ? '✓' : ''}</i>{l.name.replace(/ lodestone$/i, '')}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </>
+                  )}
+                </div>
+              )}
 
               {route && (
                 <div className="tk-mapbox col" style={{ gap: 6 }}>
@@ -556,38 +770,107 @@ export default function MapView({ query }) {
 
             {howTo && (
               <aside className="tk-how" aria-label="Hoe kom ik hier?">
-                <div className="row between"><span className="tk-how-eyebrow">Hoe kom ik hier?</span><button className="btn sm icon ghost" onClick={() => { setHowTo(null); layers.current.how?.clearLayers(); }} aria-label="Sluiten"><Icon name="x" size={14} /></button></div>
-                <span className="tk-how-title">{howTo.label || 'Deze plek'}</span>
-                <span className="small dim mono">{howTo.x}, {howTo.y}{howTo.plane ? ` · verdieping ${howTo.plane}` : ''}</span>
-                {!teleList.length && <Skel h={60} />}
-                {how && !how.options.length && <span className="small muted">Geen teleport in de buurt gevonden.</span>}
-                <div className="col" style={{ gap: 6 }}>
-                  {how?.options.map((o, i) => (
-                    <button key={o.t.id} className={`tk-opt ${i === sel ? 'on' : ''} ${o.check.status}`} onClick={() => setSel(i)}>
-                      <span className="tk-opt-st" aria-hidden="true">{o.check.status === 'ok' ? '✓' : o.check.status === 'item' ? '◆' : '?'}</span>
-                      <span className="col" style={{ gap: 1, flex: 1, minWidth: 0 }}>
-                        <b>{o.t.name}</b>
-                        <span className="small tk-opt-sub">{o.check.status === 'item' ? `Met ${o.check.item} · ` : o.check.status === 'unknown' ? 'Eisen niet te controleren · ' : ''}±{o.dist} tegels lopen{o.entrance ? ' + ingang zoeken' : ''}</span>
-                      </span>
-                      <span className="num tk-opt-time">{fmtSecs(o.secs)}</span>
-                    </button>
-                  ))}
-                  {how?.locked.map((o) => (
-                    <div key={o.t.id} className="tk-opt locked">
-                      <span className="tk-opt-st" aria-hidden="true">✕</span>
-                      <span className="col" style={{ gap: 1, flex: 1, minWidth: 0 }}>
-                        <b>{o.t.name}</b>
-                        <span className="small down">Je mist: {missingText(o.check.missing)}</span>
-                      </span>
-                      <span className="num tk-opt-time">{fmtSecs(o.secs)}</span>
-                    </div>
-                  ))}
+                <div className="row between"><span className="tk-how-eyebrow">{nearest ? `Dichtstbijzijnde ${nearest === 'bank' ? 'bank' : 'altaar'}` : 'Hoe kom ik hier?'}</span><button className="btn sm icon ghost" onClick={() => { setHowTo(null); setNearest(null); layers.current.how?.clearLayers(); }} aria-label="Sluiten"><Icon name="x" size={14} /></button></div>
+                <span className="tk-how-title">{nearest ? `Vanaf ${howTo.label || 'deze plek'}` : howTo.label || 'Deze plek'}</span>
+                <div className="tk-from row between">
+                  <span className="small"><span className="dim">Vanaf: </span>{from ? <b>{from.label || 'mijn plek'}</b> : <b>waar je ook bent</b>}{from && <span className="dim"> (+ teleports)</span>}</span>
+                  {from ? <button className="btn sm ghost" onClick={() => setFrom(null)}>Wissen</button> : <span className="small dim">rechtsklik → Ik sta hier</span>}
                 </div>
+                {useRoute && (
+                  <div className="row wrap" style={{ gap: 6 }}>
+                    <select className="input" style={{ height: 32, width: 'auto', fontSize: 12.5 }} value={on.spellbook} onChange={(e) => setPref('spellbook', e.target.value)} aria-label="Spellbook">
+                      {SPELLBOOKS.map(([k, l]) => <option key={k} value={k}>{l} spellbook</option>)}
+                    </select>
+                    <button className={`chip ${on.items ? 'on' : ''}`} onClick={() => setPref('items', !on.items)} aria-pressed={on.items}>Voorwerpen mee</button>
+                    {!nearest && <button className="chip" onClick={() => setNearest('bank')}>Dichtstbijzijnde bank</button>}
+                    {!nearest && <button className="chip" onClick={() => setNearest('altar')}>Altaar</button>}
+                    {nearest && <button className="chip" onClick={() => setNearest(null)}>Terug</button>}
+                  </div>
+                )}
+
+                {routeMode ? (
+                  <>
+                    {rt.loading && <div className="col" style={{ gap: 6 }}><Skel h={46} /><span className="small dim">Route uitrekenen langs muren, deuren en trappen…</span></div>}
+                    {!rt.loading && !rt.options.length && <span className="small muted">Geen route gevonden met wat jij hebt vrijgespeeld. Zet "Voorwerpen mee" aan of kies een startpunt.</span>}
+                    {rt.options.length > 1 && (
+                      <div className="seg" role="group" aria-label="Kies een route">
+                        {rt.options.map((o, i) => <button key={o.label} className={i === sel ? 'on' : ''} onClick={() => setSel(i)}>{o.label.replace('Vanaf je plek, zonder teleport', 'Zonder teleport').replace('Zonder teleport-voorwerpen', 'Zonder voorwerpen').replace('Snelste route', 'Snelst')} · {fmtSecs(o.secs)}</button>)}
+                      </div>
+                    )}
+                    {rt.options[sel] && (
+                      <div className="col" style={{ gap: 6 }}>
+                        <div className="row between"><span className="small dim">{rt.options[sel].label}</span><span className="num tk-opt-time">{fmtSecs(rt.options[sel].secs)}</span></div>
+                        <ol className="tk-steps">
+                          {rt.options[sel].steps.map((st, i) => (
+                            <li key={i} className={`tk-step ${st.kind}`}>
+                              <span className="tk-step-ic" aria-hidden="true"><Icon name={STEP_ICON[st.kind] || 'route'} size={13} /></span>
+                              <span className="col" style={{ gap: 0, flex: 1, minWidth: 0 }}>
+                                <span>{st.kind === 'walk' ? `Loop ${st.length} ${st.length === 1 ? 'tegel' : 'tegels'}` : st.name || 'Verder'}</span>
+                                {st.kind !== 'walk' && (st.req?.skills?.length || st.req?.quests?.length) ? <span className="small dim">Vereist: {[...(st.req.skills || []).map((x) => `${x.level} ${x.skill}`), ...(st.req.quests || [])].join(', ')}</span> : null}
+                                {st.kind === 'item' && st.req?.items ? <span className="small dim">voorwerp nodig</span> : null}
+                              </span>
+                              <span className="small mono dim">{st.secs ? fmtSecs(st.secs) : ''}</span>
+                            </li>
+                          ))}
+                        </ol>
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    {game === 'rs3' && (
+                      <div className="row wrap" style={{ gap: 6 }}>
+                        <button className={`chip ${on.items ? 'on' : ''}`} onClick={() => setPref('items', !on.items)} aria-pressed={on.items}>Voorwerpen mee</button>
+                        <span className="small dim">{on.items ? 'sieraden en scrolls tellen mee' : 'alleen lodestones en lopen'}</span>
+                      </div>
+                    )}
+                    {!teleList.length && <Skel h={60} />}
+                    {rt?.error && <span className="small down">Routeplanner niet beschikbaar ({rt.error}); dit is een schatting.</span>}
+                    {how && !how.options.length && <span className="small muted">Geen teleport in de buurt gevonden.</span>}
+                    <div className="col" style={{ gap: 6 }}>
+                      {how?.options.map((o, i) => (
+                        <button key={o.t.id} className={`tk-opt ${i === sel ? 'on' : ''} ${o.check.status}`} onClick={() => setSel(i)}>
+                          <span className="tk-opt-st" aria-hidden="true">{o.check.status === 'ok' ? '✓' : o.check.status === 'item' ? '◆' : '?'}</span>
+                          <span className="col" style={{ gap: 1, flex: 1, minWidth: 0 }}>
+                            <b>{o.t.name}</b>
+                            <span className="small tk-opt-sub">{o.check.status === 'item' ? `Met ${o.check.item} · ` : o.check.status === 'unknown' ? 'Eisen niet te controleren · ' : ''}±{o.dist} tegels lopen{o.entrance ? ' + ingang zoeken' : ''}</span>
+                          </span>
+                          <span className="num tk-opt-time">{fmtSecs(o.secs)}</span>
+                        </button>
+                      ))}
+                      {how?.locked.map((o) => (
+                        <div key={o.t.id} className="tk-opt locked">
+                          <span className="tk-opt-st" aria-hidden="true">✕</span>
+                          <span className="col" style={{ gap: 1, flex: 1, minWidth: 0 }}>
+                            <b>{o.t.name}</b>
+                            <span className="small down">Je mist: {missingText(o.check.missing)}</span>
+                          </span>
+                          <span className="num tk-opt-time">{fmtSecs(o.secs)}</span>
+                        </div>
+                      ))}
+                    </div>
+                    {!!near.length && (
+                      <div className="col" style={{ gap: 4 }}>
+                        <span className="tk-rhead" style={{ padding: 0 }}>In de buurt</span>
+                        {near.map((n) => (
+                          <button key={n.cat} className="tk-near" onClick={() => goTo({ x: n.x, y: n.y, plane: n.plane, mapId: n.mapId, label: n.name })}>
+                            <i style={{ background: n.color }} aria-hidden="true" />
+                            <span className="col" style={{ gap: 0, flex: 1, minWidth: 0 }}><span className="small dim">{n.label}</span><b>{n.name}</b></span>
+                            <span className="small mono dim">{n.dist} tegels</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </>
+                )}
                 <div className="row wrap" style={{ gap: 8 }}>
                   <button className="btn sm primary" onClick={() => addPin(howTo)}><Icon name="plus" size={13} /> Pin hier</button>
-                  <button className="btn sm" onClick={() => copy(howTo.x, howTo.y)}>Kopieer coördinaat</button>
+                  <button className="btn sm" onClick={() => { handlers.current.from(howTo); }}>Ik sta hier</button>
+                  <button className="btn sm ghost" onClick={() => copy(howTo.x, howTo.y)}>Kopieer coördinaat</button>
                 </div>
-                <span className="small dim">Tijd = teleport + rennen (schatting op afstand, geen padberekening door muren en deuren).{!hasQuests && game === 'osrs' ? ' Quest-eisen worden gecontroleerd zodra WikiSync je quests kent.' : ''}</span>
+                <span className="small dim">{routeMode
+                  ? <>Echte route langs muren, deuren, trappen, shortcuts, boten en teleports.{rt?.questsKnown === false ? ' Quest-eisen worden meegenomen zodra WikiSync je quests kent.' : ''} Verbindingen die afhangen van iets wat tick. niet kan zien (zoals diaries) worden overgeslagen.</>
+                  : <>Tijd = teleport + rennen (schatting op afstand).{!hasQuests && game === 'osrs' ? ' Quest-eisen worden gecontroleerd zodra WikiSync je quests kent.' : ''}</>}</span>
               </aside>
             )}
 
@@ -595,6 +878,7 @@ export default function MapView({ query }) {
               <div className="tk-menu" style={{ left: menu.px, top: menu.py }} role="menu">
                 <span className="small dim mono" style={{ padding: '4px 8px' }}>{menu.x}, {menu.y}</span>
                 <button role="menuitem" onClick={() => { setHowTo({ x: menu.x, y: menu.y, plane, mapId: mapId === WORLD || mapId === SURFACE[game] ? -1 : mapId }); setSel(0); setMenu(null); }}>Hoe kom ik hier?</button>
+                <button role="menuitem" onClick={() => { setFrom({ x: menu.x, y: menu.y, plane, mapId: mapId === WORLD || mapId === SURFACE[game] ? -1 : mapId, label: 'Mijn plek' }); setMenu(null); toast('Startpunt gezet: routes rekenen nu ook vanaf hier', 'ok'); }}>Ik sta hier</button>
                 <button role="menuitem" onClick={() => { addPin({ x: menu.x, y: menu.y, plane, mapId: mapId === WORLD || mapId === SURFACE[game] ? -1 : mapId }); setMenu(null); }}>Pin hier plaatsen</button>
                 <button role="menuitem" onClick={() => { copy(menu.x, menu.y); setMenu(null); }}>Kopieer coördinaat</button>
               </div>

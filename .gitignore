@@ -3,6 +3,7 @@ web/dist/
 data/*
 !data/training/
 !data/teleports/
+!data/pathfinding/
 *.log
 release/
 server/ai/tick-ai.bundle.mjs

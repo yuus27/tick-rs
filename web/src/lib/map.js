@@ -10,6 +10,13 @@ export async function locatePage(game, page) {
   const r = await getJSON(`/api/${game}/locate?page=${encodeURIComponent(page)}`, 6 * 3600e3);
   return r && !r.missing && Number.isFinite(r.x) ? r : null;
 }
+// Echte route over de OSRS-kaart (server: botsingskaart + verbindingen)
+export async function planRoute(body) {
+  const r = await fetch('/api/osrs/route', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Tick': '1' }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => null);
+  if (!r.ok) throw new Error(j?.error || `Routeplanner gaf ${r.status}`);
+  return j;
+}
 // Een route met meerdere stops (bv. een sessie uit "Wat zal ik nu doen?") als kaartlink
 export const routeHref = (stops) => `#/map?route=${encodeURIComponent(JSON.stringify(stops.slice(0, 12).map((s) => ({ page: s.page, label: s.label || s.page }))))}`;
 

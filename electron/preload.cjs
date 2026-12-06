@@ -17,6 +17,15 @@ contextBridge.exposeInMainWorld('tick', {
       return () => ipcRenderer.removeListener('update', h);
     },
   },
+  // Draait het spel? { rs3: true|false, checked } — voor automatische sessies
+  games: {
+    get: () => ipcRenderer.invoke('tick:games:get'),
+    on: (cb) => {
+      const h = (_e, v) => cb(v);
+      ipcRenderer.on('games', h);
+      return () => ipcRenderer.removeListener('games', h);
+    },
+  },
   onOnTop: (cb) => {
     const h = (_e, v) => cb(!!v);
     ipcRenderer.on('ontop', h);

@@ -10,6 +10,7 @@ import WhatsNew from './components/WhatsNew.jsx';
 import AiSync from './components/AiSync.jsx';
 import WealthWatcher from './components/WealthWatcher.jsx';
 import { themeColors } from './lib/theme.js';
+import AutoSession from './components/AutoSession.jsx';
 import LevelWatcher from './components/LevelWatcher.jsx';
 import { MusicEngine } from './components/Music.jsx';
 import Watcher from './components/Watcher.jsx';
@@ -180,6 +181,7 @@ export default function App() {
     <>
       <Watcher />
       <LevelWatcher />
+      <AutoSession />
       <MusicEngine section={route.parts[0] || ''} />
       <div className="ambient" aria-hidden="true"><div className="orb a" /><div className="orb b" /><div className="grain" /></div>
       <div className="shell">

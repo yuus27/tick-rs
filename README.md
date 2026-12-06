@@ -107,6 +107,8 @@ Alle diary-taken van de 12 regio's naast jouw levels, quests en voortgang (via W
 ### ⏱️ Sessies <sub>vanaf 0.4.2</sub>
 <img src="docs/screenshots/sessies.jpg" alt="Sessierapport met XP, levels, quests en GE-winst" width="100%">
 
+**RS3 in de desktop-app** <sub>vanaf 0.18.0</sub>: tick. ziet zelf wanneer je RuneScape opent (`rs2client.exe`) en start dan een sessie; sluit je het spel, dan wacht tick. een paar minuten tot je stats zijn bijgewerkt en slaat de sessie op. tick. moet daarvoor open staan (tip: *Start met Windows* in het tray-menu). Voor OSRS, of in de browser, klik je zelf op *Start sessie*.
+
 Klik op *Start sessie* als je gaat spelen. Na afloop zie je wat het opleverde: XP per skill, levels, voltooide quests en je GE-winst. Elke sessie wordt bewaard, zodat je ziet welke avonden het meest opleverden.
 
 ### 🤖 AI-koppeling (MCP) <sub>vanaf 0.4.6</sub>

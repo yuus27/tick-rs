@@ -2,6 +2,7 @@
 import { app, BrowserWindow, Tray, Menu, shell, nativeImage, ipcMain, dialog } from 'electron';
 import updaterPkg from 'electron-updater';
 import fs from 'node:fs/promises';
+import { execFile } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -235,6 +236,21 @@ ipcMain.handle('tick:update:install', () => { if (upd.status === 'ready') instal
 app.on('second-instance', show);
 app.on('window-all-closed', () => app.quit());
 
+// ---------- draait het spel? (voor automatische sessies) ----------
+// Elke 30 seconden de lijst met processen bekijken (Windows: tasklist). RS3 = rs2client.exe (de officiële client).
+const GAME_PROCS = { rs3: ['rs2client.exe'] };
+let games = { rs3: false, checked: false };
+function pollGames() {
+  if (process.platform !== 'win32') return;
+  execFile('tasklist', ['/FO', 'CSV', '/NH'], { windowsHide: true, timeout: 15000, maxBuffer: 8 * 1024 * 1024 }, (err, out) => {
+    if (err) return;
+    const names = new Set(String(out).split(/\r?\n/).map((l) => (l.match(/^"([^"]+)"/) || [])[1]?.toLowerCase()).filter(Boolean));
+    const next = { rs3: GAME_PROCS.rs3.some((n) => names.has(n)), checked: true };
+    if (next.rs3 !== games.rs3 || !games.checked) { games = next; win?.webContents.send('games', games); }
+  });
+}
+ipcMain.handle('tick:games:get', () => games);
+
 app.whenReady().then(async () => {
   try {
     await migrate();
@@ -244,6 +260,8 @@ app.whenReady().then(async () => {
     await createWindow();
     createTray();
     setupUpdater();
+    pollGames();
+    setInterval(pollGames, 30_000);
   } catch (e) {
     dialog.showErrorBox('tick. kon niet starten', String(e?.message || e));
     app.quit();

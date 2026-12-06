@@ -4,6 +4,13 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.18.0',
+    title: 'Sessies vanzelf',
+    items: [
+      { icon: 'clock', text: 'RS3-sessies starten en stoppen nu vanzelf: tick. ziet wanneer je RuneScape opent en sluit (desktop-app). Na het sluiten wacht tick. een paar minuten tot je stats zijn bijgewerkt en slaat de sessie dan op.', to: '#/sessions' },
+    ],
+  },
+  {
     v: '0.17.0',
     title: 'Meldingen, achievements en eerlijkere PvM',
     items: [

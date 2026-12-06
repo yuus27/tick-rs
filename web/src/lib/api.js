@@ -6,6 +6,8 @@ export class ApiError extends Error {
   constructor(status, message) { super(message); this.status = status; }
 }
 
+// Cache leegmaken voor verse data (bv. na het sluiten van het spel)
+export const forgetCache = (prefix) => { for (const k of [...memo.keys()]) if (k.startsWith(prefix)) memo.delete(k); };
 export async function getJSON(url, ttl = 60_000) {
   const hit = memo.get(url);
   if (hit && hit.exp > Date.now()) return hit.promise;

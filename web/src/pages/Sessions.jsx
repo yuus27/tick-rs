@@ -2,31 +2,14 @@ import { useEffect, useMemo, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { href } from '../lib/router.js';
 import { snapshot, diff } from '../lib/session.js';
+import { useSession } from '../lib/useSession.js';
 import { Icon, PageHead, SkillIcon, CountUp, Empty, Gp, delay } from '../components/ui.jsx';
 import { nl, short } from '../lib/format.js';
 
 const fmtDur = (ms) => { const m = Math.max(0, Math.round(ms / 60000)); return m >= 60 ? `${Math.floor(m / 60)}u ${String(m % 60).padStart(2, '0')}m` : `${m} min`; };
 const perHour = (v, ms) => (ms > 5 * 60000 ? (v * 3600000) / ms : null);
 
-// Start/stop vanuit de topbar én vanaf deze pagina
-export function useSession() {
-  const { game, rsn, player, questMap, journal, sessions, update, settings, toast, loadPlayer } = useApp();
-  const active = sessions?.active && sessions.active.game === game ? sessions.active : null;
-  const start = () => {
-    if (!player.data) { toast('Stel eerst je RSN in, dan kan tick. je voortgang meten', 'warn'); return; }
-    update('sessions', (s) => ({ ...(s || {}), active: { game, rsn, startedAt: Date.now(), snap: snapshot(game, player.data, questMap, journal) } }));
-    toast('Sessie gestart: veel plezier!', 'ok');
-  };
-  const stop = () => {
-    if (!active) return;
-    const now = snapshot(game, player.data, questMap, journal);
-    const d = diff(game, active.snap, now, questMap, journal, settings);
-    const entry = { id: Date.now().toString(36), game, rsn: active.rsn, start: active.startedAt, end: Date.now(), ...d };
-    update('sessions', (s) => ({ active: null, history: [entry, ...((s?.history) || [])].slice(0, 200) }));
-    toast(`Sessie opgeslagen: ${d.levels} level${d.levels === 1 ? '' : 's'}, ${d.quests.length} quest${d.quests.length === 1 ? '' : 's'}${d.xp ? `, +${short(d.xp)} XP` : ''}`, 'ok');
-  };
-  return { active, start, stop, refresh: loadPlayer, rsn };
-}
+export { useSession } from '../lib/useSession.js';
 
 function Stat({ label, value, sub, cls }) {
   return (
@@ -99,7 +82,7 @@ export default function Sessions() {
 
   return (
     <div className="page">
-      <PageHead eyebrow={<><span className={`dot ${active ? 'live' : ''}`} /><span>{cfg.label}</span></>} title="Sessies" sub="Start een sessie als je gaat spelen. tick. meet wat je eraan overhoudt: XP, levels, quests en GE-winst." />
+      <PageHead eyebrow={<><span className={`dot ${active ? 'live' : ''}`} /><span>{cfg.label}</span></>} title="Sessies" sub={game === 'rs3' && window.tick?.games ? 'tick. start en stopt je RS3-sessies vanzelf als je RuneScape opent en sluit, en meet wat je eraan overhoudt: XP, levels, quests en GE-winst.' : 'Start een sessie als je gaat spelen. tick. meet wat je eraan overhoudt: XP, levels, quests en GE-winst.'} />
 
       {!rsn && <div className="card accent row wrap between"><span>Zonder RSN kan tick. je voortgang niet meten.</span><a className="btn primary sm" href="#/settings">RSN instellen</a></div>}
 
@@ -108,11 +91,11 @@ export default function Sessions() {
           <div className="col" style={{ gap: 4 }}>
             <span className="eyebrow">{active ? 'Sessie loopt' : 'Geen actieve sessie'}</span>
             <span className="num" style={{ fontSize: 34 }}>{active ? fmtDur(now - active.startedAt) : '0 min'}</span>
-            {active && <span className="small muted">Gestart om {new Date(active.startedAt).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })} · {player.data?.syncedAt ? `WikiSync ${new Date(player.data.syncedAt).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })}` : 'hiscores'}</span>}
+            {active && <span className="small muted">{active.auto ? 'Automatisch gestart' : 'Gestart'} om {new Date(active.startedAt).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })} · {player.data?.syncedAt ? `WikiSync ${new Date(player.data.syncedAt).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })}` : 'hiscores'}</span>}
           </div>
           <div className="row" style={{ gap: 8 }}>
             {active && <button className="btn" onClick={refresh} title="Haal je nieuwste levels op"><Icon name="refresh" size={15} /> Ververs</button>}
-            {active ? <button className="btn primary" onClick={stop}><Icon name="check" size={15} /> Stop en bewaar</button> : <button className="btn primary" onClick={start} disabled={!rsn}><Icon name="spark" size={15} /> Start sessie</button>}
+            {active ? <button className="btn primary" onClick={() => stop()}><Icon name="check" size={15} /> Stop en bewaar</button> : <button className="btn primary" onClick={() => start()} disabled={!rsn}><Icon name="spark" size={15} /> Start sessie</button>}
           </div>
         </div>
         {active && <Gains d={live} ms={now - active.startedAt} />}
@@ -135,7 +118,7 @@ export default function Sessions() {
             <div key={h.id} className="list-row rise" style={{ gap: 14, alignItems: 'center', ...delay(Math.min(i, 10), 0, 0.03) }}>
               <div className="col" style={{ width: 150 }}>
                 <span style={{ fontWeight: 600 }}>{new Date(h.start).toLocaleDateString('nl-NL', { weekday: 'short', day: 'numeric', month: 'short' })}</span>
-                <span className="small dim">{new Date(h.start).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })} · {fmtDur(ms)}</span>
+                <span className="small dim">{new Date(h.start).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })} · {fmtDur(ms)}{h.auto ? ' · automatisch' : ''}</span>
               </div>
               <div className="grow col" style={{ gap: 4 }}>
                 <div style={{ height: 8, background: 'var(--line)', borderRadius: 6, overflow: 'hidden' }}><div style={{ width: `${((h.xp || 0) / maxXp) * 100}%`, height: '100%', background: totals.best?.id === h.id ? 'var(--up)' : 'var(--acc)' }} /></div>

@@ -87,6 +87,15 @@ export function methodsFor(recipes, skill, book) {
   return [...best.values()].sort((a, b) => a.perXp - b.perXp);
 }
 
+// Methodes die echt te trainen zijn: minstens een kwart van de mediane XP per actie van wat je op dat level kunt.
+// Zo kiest de route niet "13 miljoen keer een dragonstone vermalen voor 1 XP" omdat de GE-prijs toevallig winst geeft.
+// (Tick-data op de wiki is bij batch-recepten vaak 1, dus daar rekenen we niet mee.)
+export function usable(list) {
+  const xs = list.map((m) => m.xp).sort((a, b) => a - b);
+  const med = xs[Math.floor(xs.length / 2)] || 0;
+  return list.filter((m) => m.xp >= med * 0.25);
+}
+
 // Goedkoopste route van je huidige XP naar een doellevel: per level de goedkoopste methode die je dan kunt doen.
 // xpFor(level) geeft de XP voor een level. Opeenvolgende levels met dezelfde methode worden één stap.
 export function cheapestPath(methods, { fromXp, fromLevel, toLevel, xpFor }) {
@@ -96,7 +105,7 @@ export function cheapestPath(methods, { fromXp, fromLevel, toLevel, xpFor }) {
     const start = Math.max(fromXp, xpFor(l));
     const xp = xpFor(l + 1) - start;
     if (xp <= 0) continue;
-    const m = methods.filter((x) => x.level <= l).sort((a, b) => a.perXp - b.perXp)[0];
+    const m = usable(methods.filter((x) => x.level <= l)).sort((a, b) => a.perXp - b.perXp)[0];
     if (!m) return { steps, total, blocked: l };
     const actions = Math.ceil(xp / m.xp);
     const gp = actions * m.net;

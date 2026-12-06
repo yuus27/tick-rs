@@ -1041,7 +1041,13 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
         if (near) { out.forEach((o) => { o.distanceTiles = Math.round(dist(o)); }); out.sort((x, y) => x.distanceTiles - y.distanceTiles); }
         // Dubbele (zelfde naam en plek) weg
         const seen = new Set();
-        const uniq = out.filter((o) => { const k = `${o.name}|${o.x}|${o.y}`; if (seen.has(k)) return false; seen.add(k); return true; });
+        const uniq = [];
+        for (const o of out) {
+          const k = `${o.name}|${o.x}|${o.y}`;
+          if (seen.has(k) || uniq.some((u) => u.name === o.name && u.plane === o.plane && Math.hypot(u.x - o.x, u.y - o.y) <= 25)) continue;
+          seen.add(k);
+          uniq.push(o);
+        }
         return {
           game, total: uniq.length, near: near ? { place: a.near, x: near.x, y: near.y } : a.near ? `Could not locate "${a.near}"` : undefined,
           results: uniq.slice(0, clampInt(a.limit, 1, 30, 10)),

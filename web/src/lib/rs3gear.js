@@ -84,7 +84,9 @@ export function gearPlan(enriched) {
       ups.push([...sameTier].sort((a, b) => (a.cost ?? 9e15) - (b.cost ?? 9e15) || b.score - a.score)[0]);
       if (ups.length >= 3) break;
     }
-    out[slot] = { now, ups, total: list.length };
+    // Bijna net zo goed voor veel minder: wat je kunt dragen, hoogstens 10 tiers lager, voor minder dan de helft
+    const budget = now && now.cost != null ? list.filter((x) => !x.missing.length && x !== now && x.t >= now.t - 10 && x.cost != null && x.cost < now.cost / 2).sort((a, b) => b.score - a.score || a.cost - b.cost)[0] || null : null;
+    out[slot] = { now, ups, budget, total: list.length };
   }
   return out;
 }

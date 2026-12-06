@@ -119,8 +119,8 @@ export function questsBetween(game, log, sessions, a, b) {
 export function playtimeBetween(sessions, a, b) {
   let ms = 0;
   for (const h of sessions || []) {
-    const s = Math.max(a, h.start || 0);
-    const e = Math.min(b, h.end || 0);
+    const s = Math.max(a, h.start || h.startedAt || 0);
+    const e = Math.min(b, h.end || (h.startedAt ? Date.now() : 0));
     if (e > s) ms += e - s;
   }
   return ms;

@@ -10,7 +10,7 @@ import { judgeMethod, methodDetails, pool } from '../../web/src/lib/mmg.js';
 import { buildItems } from '../../web/src/lib/market.js';
 import { osrsCombat, rs3Combat } from '../../web/src/lib/xp.js';
 import { prices, storeGet, wikiApi } from './node-api.js';
-import { rs3Data, gePrice, recipeCost, usagePerHour, methodsFor, cheapestPath, perItem, researchFactor } from '../../web/src/lib/rs3cost.js';
+import { rs3Data, gePrice, recipeCost, usagePerHour, methodsFor, cheapestPath, perItem, researchFactor, usable } from '../../web/src/lib/rs3cost.js';
 import { enrichGear, gearPlan, gearUpkeep, GEAR_SLOTS } from '../../web/src/lib/rs3gear.js';
 import { restoreMap, bestHotspots, restoreList, collectionsFor } from '../../web/src/lib/rs3arch.js';
 import { judgeAch } from '../../web/src/lib/rs3ach.js';
@@ -248,7 +248,7 @@ export async function rs3GearAdvice(player, { style = null, armour = null, sourc
     degrades: x.dg && !x.upkeep ? x.dg : undefined,
   });
   const want = Array.isArray(slots) && slots.length ? GEAR_SLOTS.filter((k) => slots.includes(k)) : GEAR_SLOTS;
-  const out = want.filter((k) => plan[k]).map((k) => ({ slot: SLOT_NAMES[k], slotId: k, bestNow: fmt(plan[k].now), nextUpgrades: plan[k].ups.map(fmt) }));
+  const out = want.filter((k) => plan[k]).map((k) => ({ slot: SLOT_NAMES[k], slotId: k, bestNow: fmt(plan[k].now), ...(plan[k].budget ? { budgetPick: fmt(plan[k].budget) } : {}), nextUpgrades: plan[k].ups.map(fmt) }));
   // Je PvM-set (zelf gekozen op de PvM-pagina) en wat die per uur kost
   const pvm = (saved.pvmSet || []).map((n) => { const c = usagePerHour(d.usage[n], book, { inv }); return { item: n, upkeepPerHour: c?.gp ? r0(c.gp) : 0, how: c?.how }; });
   return {
@@ -257,7 +257,7 @@ export async function rs3GearAdvice(player, { style = null, armour = null, sourc
     currentSetUpkeepPerHour: up.upkeep ? { gp: r0(up.upkeep.gp), items: up.upkeep.parts } : 0,
     slots: out,
     pvmSet: pvm.length ? { items: pvm, totalPerHour: pvm.reduce((a, x) => a + x.upkeepPerHour, 0) } : undefined,
-    note: '"bestNow" = the best item for this slot you can wear now (levels and quests). "nextUpgrades" = up to three tiers above it, the cheapest per tier. Costs: GE price, coin shop or materials at GE price, whichever is cheapest among the enabled sources. Upkeep per hour uses the wiki\'s Module:UsageCost (average fight, 1,800 charges/hour; divine charges with the research for the user\'s Invention level). Settings default to what the user picked on tick.\'s Gear page.',
+    note: '"bestNow" = the best item for this slot you can wear now (levels and quests). "budgetPick" = nearly as good (at most 10 tiers lower) for less than half the price, when bestNow is expensive. "nextUpgrades" = up to three tiers above it, the cheapest per tier. Costs: GE price, coin shop or materials at GE price, whichever is cheapest among the enabled sources. Upkeep per hour uses the wiki\'s Module:UsageCost (average fight, 1,800 charges/hour; divine charges with the research for the user\'s Invention level). Settings default to what the user picked on tick.\'s Gear page.',
     source: 'RuneScape Wiki (infobox_bonuses, recipe, dropsline, storeline, quest_rewards, usage_cost), GE prices',
   };
 }
@@ -285,8 +285,8 @@ export async function rs3XpCost(player, { skill, toLevel = null, onlyNow = true,
       steps: path.steps.map((s2) => ({ levels: `${s2.from}-${s2.to}`, method: s2.m.o, actions: s2.actions, gp: r0(s2.gp), gpPerXp: Math.round(s2.m.perXp * 100) / 100 })),
       blockedFromLevel: path.blocked || undefined,
     },
-    cheapestMethods: methods.filter((m) => !onlyNow || m.level <= curLvl).slice(0, Math.max(1, Math.min(30, limit))).map(m2),
-    note: 'gpPerXp: positive = costs gp per XP, negative = you earn gp. Materials at GE price (also ones you could gather yourself); the product is valued at its GE price. Time per hour is not included. Only recipes whose materials are all on the GE. The user can save this plan as a goal on tick.\'s Tools page ("Als doel opslaan"); with write access, add_goal adds the goal.',
+    cheapestMethods: (() => { const now = methods.filter((m) => !onlyNow || m.level <= curLvl); const ok = new Set(usable(methods.filter((m) => m.level <= curLvl))); return now.slice(0, Math.max(1, Math.min(30, limit))).map((m) => ({ ...m2(m), ...(m.level <= curLvl && !ok.has(m) ? { tooLittleXp: true } : {}) })); })(),
+    note: 'gpPerXp: positive = costs gp per XP, negative = you earn gp. tooLittleXp = so little XP per action compared to the typical method at this level that the path skips it (often a GE-price quirk, not real training). Materials at GE price (also ones you could gather yourself); the product is valued at its GE price. Time per hour is not included. Only recipes whose materials are all on the GE. The user can save this plan as a goal on tick.\'s Tools page ("Als doel opslaan"); with write access, add_goal adds the goal.',
     source: 'RuneScape Wiki (recipe bucket), GE prices',
   };
 }
@@ -348,7 +348,7 @@ export async function rs3Clue({ text, type = '', difficulty = '', limit = 5 } = 
   const data = await rs3Data('clues');
   const hits = searchClues(data.clues, text, { type: type || '', diff: difficulty || '' }).slice(0, Math.max(1, Math.min(15, limit)));
   return {
-    matches: hits.map((c) => ({ clue: c.c, type: c.ty, difficulty: c.d, solution: c.so || undefined, location: c.lo || c.lt || undefined, requirements: c.rq || undefined, travel: c.tv || undefined, coordinates: c.x != null ? { x: c.x, y: c.y, plane: c.p, mapId: c.m } : undefined, clueKind: c.ti || undefined })),
+    matches: hits.map((c) => ({ clue: c.c, type: c.ty, difficulty: c.d, solution: c.so || undefined, location: c.lo || c.lt || undefined, requirements: c.rq || undefined, travel: c.tv || undefined, coordinates: c.x != null ? { x: c.x, y: c.y, plane: c.p, mapId: c.m } : undefined, area: c.ti || undefined })),
     note: hits.length ? 'Anagrams also match on the same letters in another order. The user can open the spot on tick.\'s map (Clue-hulp page).' : 'No match. Try fewer or other words from the clue, or the anagram text exactly.',
     source: 'RuneScape Wiki (clue bucket)',
   };
@@ -371,13 +371,13 @@ export async function rs3Achievements(player, { status = 'ready', category = nul
   const cat = String(category || '').trim().toLowerCase();
   const req = (r) => (r.t === 's' ? `${r.l} ${r.n} (you: ${r.have})` : r.t === 'q' ? `quest ${r.n}${r.partial ? ' (started is enough)' : ''}${r.ok === false ? ' – not done' : r.ok ? ' – done' : ' – status unknown'}` : r.t === 'a' ? `achievement ${r.n}${r.ok === false ? ' – not done' : r.ok ? ' – done' : ''}` : `one of: ${r.alts.map(req).join(' | ')}`);
   const list = judged.filter((a) => (!cat || a.c1.toLowerCase().includes(cat) || a.c2.toLowerCase().includes(cat)) && (!t || `${a.n} ${a.d} ${a.c2}`.toLowerCase().includes(t)) && (status === 'all' || a.status === status || (status === 'open' && a.status !== 'done')))
-    .sort((a, b) => (a.status === 'ready' ? 0 : 1) - (b.status === 'ready' ? 0 : 1) || a.gap - b.gap || b.rs - a.rs)
+    .sort((a, b) => (a.status === 'ready' ? 0 : 1) - (b.status === 'ready' ? 0 : 1) || (a.rq?.length ? 0 : 1) - (b.rq?.length ? 0 : 1) || a.gap - b.gap || a.rs - b.rs)
     .slice(0, Math.max(1, Math.min(100, limit)));
   return {
-    progressSource: player?.achIds ? 'WikiSync plus what the user ticked off in tick.' : 'Only what the user ticked off in tick. (Jagex does not share achievement progress; WikiSync rarely has RS3 data)',
+    progressSource: player?.achIds?.length ? 'WikiSync plus what the user ticked off in tick.' : 'Only what the user ticked off in tick. (Jagex does not share achievement progress; WikiSync rarely has RS3 data)',
     categories: [...cats.values()].sort((a, b) => b.total - a.total),
-    achievements: list.map((a) => ({ name: a.n, category: [a.c1, a.c2].filter(Boolean).join(' > '), runescore: a.rs, status: a.status, members: a.mem ? true : undefined, description: a.d || undefined, requirements: a.rq?.length ? a.rq.map(req) : undefined, levelsShort: a.gap || undefined })),
-    note: 'status "ready" = all checkable requirements met (some achievements have tasks that cannot be checked). "locked" = something missing; levelsShort is a rough distance. With write access, tick_achievement marks one as done.',
+    achievements: list.map((a) => ({ name: a.n, category: [a.c1, a.c2].filter(Boolean).join(' > '), runescore: a.rs, status: a.status, members: a.mem ? true : undefined, description: a.d || undefined, requirements: a.rq?.length ? a.rq.map(req) : undefined, levelsShort: a.gap || undefined, ...(a.status === 'ready' && !a.rq?.length ? { checkable: false } : {}) })),
+    note: 'status "ready" = all checkable requirements met. checkable:false = the wiki lists no requirements tick. can check (raids, bosses, collections), so ready only means "nothing known blocks it"; those are listed last. "locked" = something missing; levelsShort is a rough distance. With write access, tick_rs3_achievements marks one as done.',
     source: 'RuneScape Wiki (achievement buckets)',
   };
 }

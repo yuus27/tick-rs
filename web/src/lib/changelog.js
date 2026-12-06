@@ -4,6 +4,15 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.19.1',
+    title: 'Eerlijkere cijfers',
+    items: [
+      { icon: 'chart', text: 'Progressie: speeltijd klopt weer terwijl er een sessie loopt (die telde de hele week mee).', to: '#/progress' },
+      { icon: 'calc', text: 'Kosten per XP: de route kiest geen methodes meer met maar 1 XP per actie omdat de GE-prijs toevallig winst geeft. Zulke methodes krijgen het label "weinig XP".', to: '#/tools' },
+      { icon: 'spark', text: 'AI-koppeling: gear-advies noemt ook een betaalbaar alternatief als het beste item erg duur is, achievements zonder controleerbare eisen staan achteraan, en dubbele plekken op de kaart zijn samengevoegd.' },
+    ],
+  },
+  {
     v: '0.19.0',
     title: 'De AI kent nu alles van tick.',
     items: [

@@ -45,3 +45,23 @@ test('archaeology: restauratiekosten en wat je nog mist', () => {
   assert.equal(cols[1].done, true);
   assert.deepEqual(bestHotspots([{ n: 'x', l: 1, x: 5 }, { n: 'y', l: 50, x: 9 }], 10).map((h) => h.n), ['x']);
 });
+
+import { usable, cheapestPath } from '../web/src/lib/rs3cost.js';
+import { playtimeBetween } from '../web/src/lib/progress.js';
+
+test('kosten per XP: de route slaat methodes met heel weinig XP over', () => {
+  const ms = [
+    { o: 'Vermalen', level: 1, xp: 1, perXp: -4000, net: -4000 },
+    { o: 'Drankje', level: 1, xp: 25, perXp: 5, net: 125 },
+    { o: 'Ander drankje', level: 1, xp: 30, perXp: 8, net: 240 },
+  ];
+  assert.deepEqual(usable(ms).map((m) => m.o), ['Drankje', 'Ander drankje']);
+  const p = cheapestPath(ms, { fromXp: 0, fromLevel: 1, toLevel: 3, xpFor: (l) => (l - 1) * 100 });
+  assert.equal(p.steps[0].m.o, 'Drankje');
+});
+
+test('speeltijd: een lopende sessie telt vanaf de start, niet vanaf 1970', () => {
+  const now = Date.now();
+  const ms = playtimeBetween([{ startedAt: now - 3600e3 }], now - 7 * 864e5, now);
+  assert.ok(Math.abs(ms - 3600e3) < 5000);
+});

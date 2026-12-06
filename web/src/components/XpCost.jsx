@@ -7,7 +7,7 @@ import { nl } from '../lib/format.js';
 import { usePriceBook } from '../lib/pricebook.js';
 import { xpFor, levelFor } from '../lib/xp.js';
 import { skillMax } from '../lib/games.js';
-import { rs3Data, methodsFor, cheapestPath } from '../lib/rs3cost.js';
+import { rs3Data, methodsFor, cheapestPath, usable } from '../lib/rs3cost.js';
 import { Icon, Gp, SkelRows, ErrorBox, Toggle, SkillIcon } from './ui.jsx';
 
 const perXpTxt = (v) => `${v < 0 ? '+' : v > 0 ? '−' : ''}${Math.abs(v).toLocaleString('nl-NL', { maximumFractionDigits: Math.abs(v) < 10 ? 2 : 1 })} gp/xp`;
@@ -34,6 +34,7 @@ export default function XpCost() {
   const [all, setAll] = useState(false);
 
   const methods = useMemo(() => (recipes.data && book.data ? methodsFor(recipes.data.recipes, sk, book.data) : null), [recipes.data, book.data, sk]);
+  const tooLittle = useMemo(() => { if (!methods) return new Set(); const ok = new Set(usable(methods.filter((m) => m.level <= curLvl))); return new Set(methods.filter((m) => m.level <= curLvl && !ok.has(m))); }, [methods, curLvl]);
   const path = useMemo(() => (methods ? cheapestPath(methods, { fromXp: curXp, fromLevel: Math.max(curLvl, levelFor(curXp, sk, cap)), toLevel, xpFor: (l) => xpFor(l, sk) }) : null), [methods, curXp, curLvl, toLevel, sk, cap]);
   const list = useMemo(() => {
     if (!methods) return [];
@@ -104,7 +105,7 @@ export default function XpCost() {
               <tbody>
                 {shown.map((m) => (
                   <tr key={m.o + m.level}>
-                    <td className="wrap"><a href={href('wiki', m.o)} style={{ fontWeight: 600 }}>{m.o}</a><div className="small dim">{m.m.map(([n, c]) => `${c > 1 ? c + '× ' : ''}${n}`).join(' · ')}</div></td>
+                    <td className="wrap"><a href={href('wiki', m.o)} style={{ fontWeight: 600 }}>{m.o}</a>{tooLittle.has(m) && <span className="tag" style={{ marginLeft: 6 }} title="Zo weinig XP per actie dat de route deze methode overslaat. Vaak een toevallige GE-prijs, geen echte training.">weinig XP</span>}<div className="small dim">{m.m.map(([n, c]) => `${c > 1 ? c + '× ' : ''}${n}`).join(' · ')}</div></td>
                     <td className={`r ${m.level > curLvl ? 'down' : ''}`}>{m.level}</td>
                     <td className="r">{nl(m.xp)}</td>
                     <td className="r"><Gp value={m.cost} size={13} /></td>
@@ -118,7 +119,7 @@ export default function XpCost() {
           </div>
           {list.length > shown.length && <button className="btn sm ghost" style={{ alignSelf: 'flex-start' }} onClick={() => setAll(true)}>Alle {list.length} methodes</button>}
           {!list.length && <span className="small dim">Geen methodes gevonden.</span>}
-          <span className="small dim">Recepten van de RuneScape Wiki, prijzen van de GE. Grondstoffen die je zelf verzamelt tellen tegen GE-prijs. "Per XP" = wat het product opbrengt min de grondstoffen, gedeeld door de XP: groen met + = je verdient eraan, − = het kost je geld. Tijd per uur zit hier niet in: kijk daarvoor bij Skill guides.</span>
+          <span className="small dim">Recepten van de RuneScape Wiki, prijzen van de GE. Grondstoffen die je zelf verzamelt tellen tegen GE-prijs. "Per XP" = wat het product opbrengt min de grondstoffen, gedeeld door de XP: groen met + = je verdient eraan, − = het kost je geld. Tijd per uur zit hier niet in: kijk daarvoor bij Skill guides. De route slaat methodes met heel weinig XP per actie over ("weinig XP").</span>
         </>
       )}
     </section>

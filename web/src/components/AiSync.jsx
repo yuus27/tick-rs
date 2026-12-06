@@ -81,8 +81,33 @@ export default function AiSync() {
           onAcct(up, acct, (w) => setQ(w, v.qty));
           undo = () => onAcct(up, acct, (w) => setQ(w, v.prev || 0));
         } else return;
+      } else if (ev.key === 'sessions') {
+        if (v.op === 'start') {
+          up('sessions', (ss) => (ss?.active ? ss : { ...(ss || {}), active: v.active }));
+          undo = () => up('sessions', (ss) => (ss?.active?.startedAt === v.active.startedAt ? { ...ss, active: null } : ss));
+        } else if (v.op === 'stop') {
+          up('sessions', (ss) => ((ss?.history || []).some((h) => h.id === v.entry.id) ? ss : { active: ss?.active?.startedAt === v.prev.startedAt ? null : ss?.active || null, history: [v.entry, ...((ss?.history) || [])].slice(0, 200) }));
+          undo = () => up('sessions', (ss) => ({ active: ss?.active || v.prev, history: (ss?.history || []).filter((h) => h.id !== v.entry.id) }));
+        } else return;
+      } else if (ev.key === 'pins') {
+        up('pins', (all) => ((all?.[ev.game] || []).some((x) => x.id === v.id) ? all : { ...(all || {}), [ev.game]: [...((all || {})[ev.game] || []), v] }));
+        undo = () => up('pins', (all) => ({ ...(all || {}), [ev.game]: ((all || {})[ev.game] || []).filter((x) => x.id !== v.id) }));
+      } else if (ev.key === 'rs3log') {
+        const edit = (fn) => up('rs3log', (all) => {
+          const cur = (all || {})[v.acct] || {};
+          return { ...(all || {}), [v.acct]: { ...cur, [v.field]: fn(new Set(cur[v.field] || [])) } };
+        });
+        edit((have) => { v.names.forEach((n) => have.add(n)); return [...have]; });
+        undo = () => edit((have) => { v.names.forEach((n) => have.delete(n)); return [...have]; });
+      } else if (ev.key === 'lodestones') {
+        up('lodestones', (all) => ({ ...(all || {}), [v.acct]: v.ids }));
+        undo = () => up('lodestones', (all) => {
+          const next = { ...(all || {}) };
+          if (v.prev) next[v.acct] = v.prev; else delete next[v.acct];
+          return next;
+        });
       } else return;
-      tt(`AI heeft ${ev.key === 'wealth' ? 'bijgewerkt' : 'toegevoegd'}: ${ev.summary}`, {
+      tt(['sessions', 'lodestones', 'rs3log'].includes(ev.key) ? `AI: ${ev.summary}` : `AI heeft ${ev.key === 'wealth' ? 'bijgewerkt' : 'toegevoegd'}: ${ev.summary}`, {
         kind: 'ai',
         ms: 9000,
         action: { label: 'Ongedaan maken', run: () => { undo(); tt('Ongedaan gemaakt', 'ok'); } },

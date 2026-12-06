@@ -112,10 +112,14 @@ Alle diary-taken van de 12 regio's naast jouw levels, quests en voortgang (via W
 Klik op *Start sessie* als je gaat spelen. Na afloop zie je wat het opleverde: XP per skill, levels, voltooide quests en je GE-winst. Elke sessie wordt bewaard, zodat je ziet welke avonden het meest opleverden.
 
 ### 🤖 AI-koppeling (MCP) <sub>vanaf 0.4.6</sub>
-Koppel je eigen AI-app aan tick. Een AI zoals **Claude Desktop** kan dan je tick.-data lezen en daarmee antwoorden geven die kloppen voor jouw account, in plaats van RuneScape-feiten te verzinnen. Voorbeeldvragen: *"Wat is mijn volgende stap?"*, *"Welke money-makers kan ik met mijn stats doen?"* of *"Welke diary-taken kan ik nu halen?"*.
+Koppel je eigen AI-app aan tick. Een AI zoals **Claude Desktop** kan dan je tick.-data lezen en daarmee antwoorden geven die kloppen voor jouw account, in plaats van RuneScape-feiten te verzinnen. Voorbeeldvragen: *"Wat is mijn volgende stap?"*, *"Wat kost 99 Herblore me?"*, *"Wat is mijn volgende gear-upgrade?"* of *"Hoe gaat mijn week?"*.
 
-- **9 functies om te lezen:** je account (levels, XP, quests, diaries), quests per status, de wiki doorzoeken en lezen, live GE-prijzen, money-making voor jouw stats, diary-taken en je stappenplan.
-- **4 functies om toe te voegen** <sub>vanaf 0.8.0</sub>: een doel (ook een GP-doel), een watchlist-item met prijsalert, een flip in je journaal of een afgevinkte stap in je stappenplan. Bijvoorbeeld *"Zet de items voor Song of the Elves op mijn watchlist"* of *"Maak een doel van 99 Mining"*. Dit staat los aan te zetten (*AI mag toevoegen*, standaard uit). De AI kan niets verwijderen of overschrijven; elke toevoeging zie je meteen in tick. met *Ongedaan maken*, en in Instellingen staat een logboek.
+- **20 functies om te lezen:** je account (levels, XP, quests, diaries), quests per status, de wiki doorzoeken en lezen, live GE-prijzen, money-making voor jouw stats, diary-taken, je stappenplan en je eigen tick.-data (doelen, watchlist, flips, sessies, vermogen, pins, lodestones).
+  - **RS3** <sub>vanaf 0.19.0</sub>: gear-advies per slot (herkomst, kosten, onderhoud per uur), kosten per XP met de goedkoopste route, het goedkoopste Invention-onderdeel, Archaeology (hotspots, restaureren, collecties), de clue-hulp en je achievements.
+  - **Jouw voortgang** <sub>vanaf 0.19.0</sub>: dag/week/maand tegenover de vorige, je Adventurer's Log met drops en kills per boss, en de meldingen uit de bel.
+  - **Kaart** <sub>vanaf 0.19.0</sub>: plekken zoeken (banken, winkels, teleports, je pins), op afstand gesorteerd, en voor OSRS de snelste route.
+- **13 functies om toe te voegen** <sub>vanaf 0.8.0</sub>: een doel (ook een GP-doel), een watchlist-item met prijsalert, een flip, een afgevinkte stap, je cash en bezittingen, en vanaf 0.19.0 een sessie starten of stoppen, een pin op de kaart, en RS3-achievements, artefacten en lodestones afvinken. Bijvoorbeeld *"Zet de items voor Song of the Elves op mijn watchlist"* of *"Ik ga spelen, start een sessie"*. Dit staat los aan te zetten (*AI mag toevoegen*, standaard uit). De AI kan niets verwijderen; elke wijziging zie je meteen in tick. met *Ongedaan maken*, en in Instellingen staat een logboek.
+- **Snelle vragen** <sub>vanaf 0.19.0</sub>: in Claude Desktop kies je ze met één klik (het +-menu → tick.): *Wat zal ik vandaag in RS3 doen?*, *Plan naar een level, met kosten*, *Hoe gaat mijn week?*, *Mijn volgende gear-upgrade*, *Clue oplossen* en *Terugblik op mijn laatste sessie*.
 - **Eén klik:** *Instellingen → AI-koppeling → Koppel aan Claude Desktop*. tick. vindt zelf waar Claude zijn instellingen bewaart (ook bij nieuwere versies) en maakt eerst een back-up. Andere AI-apps koppel je met de configuratie die tick. laat zien, via stdio of via een URL met sleutel.
 - **Veilig:** staat standaard uit, werkt alleen op je eigen pc (127.0.0.1) en vereist een geheime sleutel. Zonder *AI mag toevoegen* kan de AI alleen lezen. tick. hoeft niet open te staan: de AI-app start tick. zo nodig op de achtergrond.
 
@@ -275,7 +279,7 @@ web/src/lib         games.js (OSRS/RS3-verschillen), wiki.js (parsen), intel.js 
                     mmg.js (money-making), market.js (GE), xp.js, map.js (kaart),
                     diaries.js (achievement diaries), session.js (sessierapport), pathway.js (stappenplan),
                     dps.js (DPS-berekening), pricebook.js (prijzen op naam), xptrack.js (XP- en KC-geschiedenis)
-  server/mcp.js     AI-koppeling (MCP): gereedschap voor AI-apps, alleen lezen
+  server/mcp.js     AI-koppeling (MCP): gereedschap en snelle vragen voor AI-apps (lezen; toevoegen met schakelaar)
   server/ai/        rekenfuncties van de app, gebundeld voor Node (happy-dom)
   electron/mcp-bridge.cjs  brug tussen een AI-app (stdio) en tick.
 web/src/pages       alle schermen

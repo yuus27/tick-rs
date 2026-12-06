@@ -6,10 +6,9 @@ import { href } from '../lib/router.js';
 import { nl } from '../lib/format.js';
 import { usePriceBook } from '../lib/pricebook.js';
 import { rs3Data, recipeCost } from '../lib/rs3cost.js';
+import { restoreMap, bestHotspots, restoreList, collectionsFor } from '../lib/rs3arch.js';
 import { PageHead, Gp, SkelRows, ErrorBox, Empty, Bar, Toggle, Icon } from '../components/ui.jsx';
 import ShowOnMap from '../components/ShowOnMap.jsx';
-
-const DAMAGED = / \(damaged\)$/;
 
 export default function Archaeology() {
   const { game, cfg, levels, rsn, rs3log, update } = useApp();
@@ -28,30 +27,10 @@ export default function Archaeology() {
   const [onlyMine, setOnlyMine] = useState(true);
   const [openCol, setOpenCol] = useState(null);
 
-  // Restauratie-recepten: artefact (damaged) + materialen → artefact
-  const restore = useMemo(() => {
-    if (!rec.data || !book.data) return null;
-    const out = {};
-    for (const r of rec.data.recipes) {
-      const s = (r.sk || []).find((x) => x[0] === 'Archaeology');
-      if (!s || !(r.m || []).some(([n]) => DAMAGED.test(n))) continue;
-      const mats = r.m.filter(([n]) => !DAMAGED.test(n));
-      const { cost, missing } = recipeCost({ m: mats }, book.data);
-      out[r.o] = { o: r.o, l: s[1], x: s[2], mats, cost, missing };
-    }
-    return out;
-  }, [rec.data, book.data]);
-
-  const hotspots = useMemo(() => (arch.data ? arch.data.hotspots.filter((h) => !onlyMine || h.l <= lvl).sort((a, b) => b.x - a.x || b.l - a.l).slice(0, 10) : null), [arch.data, lvl, onlyMine]);
-  const restoreList = useMemo(() => (restore ? Object.values(restore).filter((r) => !onlyMine || r.l <= lvl).map((r) => ({ ...r, per: r.x > 0 ? r.cost / r.x : null })).sort((a, b) => b.x - a.x).slice(0, 12) : null), [restore, lvl, onlyMine]);
-  const collections = useMemo(() => {
-    if (!arch.data) return null;
-    return arch.data.collections.filter((c) => c.a.length).map((c) => {
-      const missing = c.a.filter((a) => !have.has(a));
-      const cost = missing.reduce((s, a) => s + (restore?.[a]?.cost || 0), 0);
-      return { ...c, missing, cost, done: !missing.length, reach: c.l <= lvl };
-    }).sort((a, b) => Number(a.done) - Number(b.done) || Number(b.reach) - Number(a.reach) || a.missing.length - b.missing.length || a.l - b.l);
-  }, [arch.data, have, restore, lvl]);
+  const restore = useMemo(() => (rec.data && book.data ? restoreMap(rec.data.recipes, (r) => recipeCost(r, book.data)) : null), [rec.data, book.data]);
+  const hotspots = useMemo(() => (arch.data ? bestHotspots(arch.data.hotspots, lvl, onlyMine) : null), [arch.data, lvl, onlyMine]);
+  const restoreRows = useMemo(() => (restore ? restoreList(restore, lvl, onlyMine) : null), [restore, lvl, onlyMine]);
+  const collections = useMemo(() => (arch.data ? collectionsFor(arch.data.collections, have, restore, lvl) : null), [arch.data, have, restore, lvl]);
 
   if (!on) return <div className="page"><PageHead eyebrow={<span>{cfg.label}</span>} title="Archaeology" /><Empty icon="info" title="Alleen voor RS3">Archaeology bestaat alleen in RuneScape 3. Schakel bovenaan naar RS3.</Empty></div>;
 
@@ -78,7 +57,7 @@ export default function Archaeology() {
             </section>
             <section className="card col" style={{ gap: 8 }}>
               <h2 className="h">Restaureren</h2>
-              {!restoreList ? <SkelRows n={4} h={40} /> : restoreList.map((r) => (
+              {!restoreRows ? <SkelRows n={4} h={40} /> : restoreRows.map((r) => (
                 <div key={r.o} className="list-row row between" style={{ gap: 10, padding: '8px 4px' }}>
                   <span className="col" style={{ gap: 1, minWidth: 0 }}>
                     <a href={href('wiki', r.o)} style={{ fontWeight: 600 }}>{r.o}</a>

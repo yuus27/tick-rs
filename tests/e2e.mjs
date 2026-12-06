@@ -48,6 +48,34 @@ async function apiChecks() {
   const gd = await api('/api/rs3/data/gear');
   if (JSON.stringify(gd.body?.items?.find((x) => x.n === 'Death guard (tier 90)')?.r) !== '[["Necromancy",90],["Prayer",60]]') fail('/api/rs3/data/gear', 'draag-eisen ontbreken');
   if (!gd.body?.drops?.['Bandos chestplate'] || !gd.body?.make?.['Rune platebody'] || !gd.body?.shops?.['Rune platebody'] || gd.body?.shops?.['Mithril platebody'] || !gd.body?.usage?.['Torva platebody']) fail('/api/rs3/data/gear', 'herkomst of gebruikskosten ontbreken');
+  // AI-koppeling (MCP): alle tools en snelle vragen, lezen werkt, toevoegen alleen met de schakelaar
+  await seed('rs3');
+  await api('/api/mcp/config', { method: 'POST', body: JSON.stringify({ enabled: true, write: false }) });
+  const mi = (await api('/api/mcp/info')).body;
+  let rid = 0;
+  const rpc = async (method, params) => (await fetch(BASE + '/api/mcp', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + mi.token }, body: JSON.stringify({ jsonrpc: '2.0', id: ++rid, method, params }) })).json();
+  const tl = await rpc('tools/list');
+  const names = (tl.result?.tools || []).map((x) => x.name);
+  if (names.length < 33) fail('mcp tools/list', `maar ${names.length} tools`);
+  const pl = await rpc('prompts/list');
+  if ((pl.result?.prompts || []).length < 6) fail('mcp prompts/list', JSON.stringify(pl).slice(0, 120));
+  const pg = await rpc('prompts/get', { name: 'skill_plan', arguments: { skill: 'Herblore' } });
+  if (!/Herblore naar level 99/.test(pg.result?.messages?.[0]?.content?.text || '')) fail('mcp prompts/get', JSON.stringify(pg).slice(0, 160));
+  const reads = [['rs3_gear_advice', {}, 'slots'], ['rs3_xp_cost', { skill: 'Herblore' }, 'cheapestPath'], ['rs3_invention', { component: 'Living components' }, 'cheapest'], ['rs3_archaeology', {}, 'bestHotspots'], ['rs3_clue', { text: 'real na' }, 'Ranael'], ['rs3_achievements', { status: 'all' }, 'categories'], ['progress_compare', {}, 'period'], ['activity_log', {}, 'events'], ['get_notifications', {}, 'notifications'], ['map_search', { query: 'bank' }, 'results'], ['map_route', { from: 'Lumbridge', to: '3165,3485' }, 'options']];
+  for (const [n, args, want] of reads) {
+    const r = await rpc('tools/call', { name: n, arguments: args });
+    const txt = r.result?.content?.[0]?.text || '';
+    if (r.result?.isError || !txt.includes(want)) fail('mcp ' + n, txt.slice(0, 160));
+  }
+  const off = await rpc('tools/call', { name: 'add_map_pin', arguments: { name: 'x', place: '3200,3200' } });
+  if (!off.result?.isError) fail('mcp add_map_pin', 'werkte terwijl toevoegen uit staat');
+  await api('/api/mcp/config', { method: 'POST', body: JSON.stringify({ write: true }) });
+  const on = await rpc('tools/call', { name: 'add_map_pin', arguments: { name: 'Test-pin', place: '3200,3200' } });
+  const pins = (await api('/api/store/pins')).body;
+  if (on.result?.isError || !pins?.rs3?.some((x) => x.name === 'Test-pin')) fail('mcp add_map_pin', (on.result?.content?.[0]?.text || '').slice(0, 160));
+  await put('pins', {});
+  await api('/api/mcp/config', { method: 'POST', body: JSON.stringify({ enabled: false, write: false }) });
+  if (!failures.some((f) => f.startsWith('mcp'))) console.log(`  AI-koppeling: ${names.length} tools, ${pl.result.prompts.length} snelle vragen`);
   const b = await api('/api/backup');
   if (b.status !== 200) fail('/api/backup', `status ${b.status}`);
   else console.log(`  opslag: ${b.body.storage.kind}`);

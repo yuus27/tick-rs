@@ -10,7 +10,7 @@ import { usePriceBook } from '../lib/pricebook.js';
 import { rs3Data, gePrice, recipeCost, usagePerHour } from '../lib/rs3cost.js';
 import { Icon, Gp, SkelRows, ErrorBox, Toggle } from '../components/ui.jsx';
 import ShowOnMap from '../components/ShowOnMap.jsx';
-import { BONUS_IDX, reqOf, fits, scoreOf } from '../lib/rs3gear.js';
+import { enrichGear, gearPlan, gearUpkeep } from '../lib/rs3gear.js';
 import { questStatus } from '../lib/wiki.js';
 
 export const RS3_STYLES = { melee: 'Melee', ranged: 'Ranged', magic: 'Magic', necromancy: 'Necromancy' };
@@ -135,73 +135,22 @@ export default function Rs3Gear() {
   const book = usePriceBook('rs3');
   const [open, setOpen] = useState(null);
 
-  // Alle items verrijken met herkomst, kosten en eisen
+  // Alle items verrijken met herkomst, kosten en eisen; per slot het beste nu en de volgende stappen
   const enriched = useMemo(() => {
     if (!data.data || !book.data) return null;
-    const d = data.data;
     const inv = levels.Invention || 1;
-    return d.items.filter((it) => fits(it, style, armour)).map((it) => {
-      const price = it.tr ? gePrice(book.data, it.n) : null;
-      const make = (d.make[it.n] || []).map((r) => ({ ...r, ...recipeCost(r, book.data) })).map((r) => ({ ...r, cost: r.missing.length === r.m.length ? null : r.cost / (r.oq || 1) }));
-      const drops = d.drops[it.n] || [];
-      const shops = d.shops[it.n] || [];
-      const quests = d.quests[it.n] || [];
-      const src = { ge: price != null, make: make.length > 0, drop: drops.length > 0, shop: shops.length > 0, quest: quests.length > 0 };
-      const req = reqOf(it, style);
-      const missing = req.filter((r) => (levels[r.skill] || 1) < r.level);
-      const questsNeeded = (it.q || []).map((q) => ({ q, done: questStatus(questMap, q) === 'done' }));
-      // Goedkoopste manier die je hebt aangezet: GE, munten-winkel of grondstoffen
-      const opts = [];
-      if (srcOn.ge && price != null) opts.push([price, 'GE']);
-      if (srcOn.shop) for (const s of shops) if (/coin/i.test(s.c)) opts.push([s.p, 'winkel']);
-      if (srcOn.make) for (const r of make) if (r.cost != null && (!canOnly || r.sk.every(([s, l]) => (levels[s] || 1) >= l))) opts.push([r.cost, 'zelf maken']);
-      opts.sort((a, b) => a[0] - b[0]);
-      return {
-        ...it, price, make, drops, shops, quests, src, req, missing: [...missing, ...questsNeeded.filter((x) => !x.done).map((x) => ({ quest: x.q }))], questsNeeded,
-        cost: opts[0]?.[0] ?? null, costHow: opts.length > 1 || (opts[0] && opts[0][1] !== 'GE') ? opts[0]?.[1] : null,
-        bonus: it.b?.[BONUS_IDX[style]] || 0,
-        upkeep: usagePerHour(d.usage[it.n], book.data, { inv }),
-        score: scoreOf(it, style),
-      };
-    }).filter((x) => Object.keys(SOURCES).some((k) => srcOn[k] && x.src[k]))
-      .filter((x) => !canOnly || !x.src.make || x.src.ge || x.src.drop || x.src.shop || x.src.quest || x.make.some((r) => r.sk.every(([s, l]) => (levels[s] || 1) >= l)));
+    return enrichGear(data.data, {
+      style, armour, srcOn, canOnly, levels,
+      questDone: (q) => questStatus(questMap, q) === 'done',
+      price: (n) => gePrice(book.data, n),
+      cost: (r) => recipeCost(r, book.data),
+      upkeep: (u) => usagePerHour(u, book.data, { inv }),
+    });
   }, [data.data, book.data, style, armour, JSON.stringify(srcOn), canOnly, levels, questMap]); // eslint-disable-line react-hooks/exhaustive-deps
+  const plan = useMemo(() => (enriched ? gearPlan(enriched) : null), [enriched]);
+  const { dual, two, upkeep } = useMemo(() => gearUpkeep(plan), [plan]);
 
-  // Per slot: het beste dat je nu kunt dragen, en tot drie stappen daarboven
-  const plan = useMemo(() => {
-    if (!enriched) return null;
-    const out = {};
-    for (const [slot] of SLOTS) {
-      const list = enriched.filter((x) => x.s === slot).sort((a, b) => b.score - a.score);
-      if (!list.length) continue;
-      const now = list.find((x) => !x.missing.length) || null;
-      const ups = [];
-      for (const x of [...list].reverse()) {
-        if (now && x.score <= now.score) continue;
-        if (ups.some((u) => u.t === x.t)) continue; // per tier één stap: de goedkoopste of beste
-        const sameTier = list.filter((y) => y.t === x.t && (!now || y.score > now.score));
-        const pick = [...sameTier].sort((a, b) => (a.cost ?? 9e15) - (b.cost ?? 9e15) || b.score - a.score)[0];
-        ups.push(pick);
-        if (ups.length >= 3) break;
-      }
-      out[slot] = { now, ups, total: list.length };
-    }
-    return out;
-  }, [enriched]);
-
-  const dual = plan?.mh?.now && plan?.ohw?.now ? plan.mh.now.d + plan.ohw.now.d : null;
-  const two = plan?.['2h']?.now?.d ?? null;
   const toggleSrc = (k) => set({ src: { ...srcOn, [k]: !srcOn[k] } });
-  // Onderhoud van je huidige set per uur (wapen: tweehandig of dual-wield, wat meer schade doet)
-  const upkeep = useMemo(() => {
-    if (!plan) return null;
-    const useTwo = two != null && (dual == null || two >= dual);
-    const slots = ['head', 'torso', 'legs', 'hands', 'feet', 'back', 'ring', 'oh', ...(useTwo ? ['2h'] : ['mh', 'ohw'])];
-    let gp = 0;
-    const parts = [];
-    for (const k of slots) { const u = plan[k]?.now?.upkeep; if (u?.gp) { gp += u.gp; parts.push(plan[k].now.n); } }
-    return gp > 0 ? { gp, parts } : null;
-  }, [plan, dual, two]);
 
   return (
     <div className="col" style={{ gap: 16 }}>

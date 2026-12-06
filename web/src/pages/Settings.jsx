@@ -178,7 +178,7 @@ function LanCard() {
   );
 }
 
-// "AI mag toevoegen": doelen, watchlist-items, flips, stappenplan-vinkjes en je cash/bezittingen. Alles is ongedaan te maken.
+// "AI mag toevoegen": doelen, watchlist-items, flips, stappenplan-vinkjes, cash/bezittingen, sessies, pins en RS3-vinkjes. Alles is ongedaan te maken.
 function AiWrite({ on, busy, set }) {
   const [log, setLog] = useState([]);
   useEffect(() => {
@@ -192,7 +192,7 @@ function AiWrite({ on, busy, set }) {
       <div className="row between" style={{ gap: 12 }}>
         <div className="col" style={{ gap: 2 }}>
           <b>AI mag toevoegen</b>
-          <span className="small muted">Laat de AI op jouw verzoek een doel, een watchlist-item (met prijsalert), een flip of een afgevinkte stap toevoegen aan je actieve account, en je cash en bezittingen bijwerken ("ik heb net 45k verdiend"). Elke wijziging zie je meteen in tick., met een knop om hem ongedaan te maken.</span>
+          <span className="small muted">Laat de AI op jouw verzoek een doel, een watchlist-item (met prijsalert), een flip, een afgevinkte stap of een kaart-pin toevoegen aan je actieve account, je cash en bezittingen bijwerken ("ik heb net 45k verdiend"), een sessie starten of stoppen, en RS3-achievements, artefacten en lodestones afvinken. Elke wijziging zie je meteen in tick., met een knop om hem ongedaan te maken.</span>
         </div>
         <Toggle on={on} onChange={(v) => !busy && set({ write: v }, v ? 'De AI mag nu dingen toevoegen' : 'De AI kan weer alleen lezen')} label="AI mag toevoegen" />
       </div>
@@ -305,7 +305,7 @@ function McpCard() {
             </div>
           )}
           <div className="row wrap between small" style={{ gap: 8 }}>
-            <span className="dim">{info.tools.length} functies: {info.tools.map((t) => t.title).join(' · ')}</span>
+            <details className="dim"><summary style={{ cursor: 'pointer' }}>{info.tools.length} functies: {info.tools.filter((t) => !t.write).length} om te lezen, {info.tools.filter((t) => t.write).length} om toe te voegen{info.prompts ? `, ${info.prompts} snelle vragen` : ''}</summary><span>{info.tools.map((t) => t.title).join(' · ')}</span></details>
             <button className="btn sm ghost" disabled={busy} onClick={() => set({ newToken: true }, 'Nieuwe sleutel gemaakt. Koppel je AI-app opnieuw.')} title="Maakt de oude sleutel ongeldig"><Icon name="refresh" size={12} /> Nieuwe sleutel</button>
           </div>
         </>

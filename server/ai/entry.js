@@ -10,6 +10,17 @@ import { judgeMethod, methodDetails, pool } from '../../web/src/lib/mmg.js';
 import { buildItems } from '../../web/src/lib/market.js';
 import { osrsCombat, rs3Combat } from '../../web/src/lib/xp.js';
 import { prices, storeGet, wikiApi } from './node-api.js';
+import { rs3Data, gePrice, recipeCost, usagePerHour, methodsFor, cheapestPath, perItem, researchFactor } from '../../web/src/lib/rs3cost.js';
+import { enrichGear, gearPlan, gearUpkeep, GEAR_SLOTS } from '../../web/src/lib/rs3gear.js';
+import { restoreMap, bestHotspots, restoreList, collectionsFor } from '../../web/src/lib/rs3arch.js';
+import { judgeAch } from '../../web/src/lib/rs3ach.js';
+import { searchClues } from '../../web/src/lib/clues.js';
+import { timeline, compare, records, wealthBetween, goalsBetween, dropsBetween, threeWay } from '../../web/src/lib/progress.js';
+import { kindOf, dropItem, killTally } from '../../web/src/lib/advlog.js';
+import { snapshot, diff as sessionDiff } from '../../web/src/lib/session.js';
+import { loadPriceBook, priceOf } from '../../web/src/lib/pricebook.js';
+import { xpFor, levelFor } from '../../web/src/lib/xp.js';
+import { skillMax } from '../../web/src/lib/games.js';
 
 const win = new Window();
 globalThis.DOMParser = win.DOMParser;
@@ -186,4 +197,243 @@ export async function gePrices(game, names = []) {
   };
 }
 
-export { combatOf, levelsOf };
+export { combatOf, levelsOf, snapshot, sessionDiff };
+
+// ======================================================================
+// RS3-gereedschap en je eigen voortgang (zelfde rekenwerk als de pagina's in tick.)
+// ======================================================================
+const r0 = (v) => (v == null ? null : Math.round(v));
+// Account-context: instellingen, accountsleutel, quests (WikiSync of je handmatige lijst) en levels
+async function ctxOf(game, player) {
+  const settings = (await storeGet('settings')) || {};
+  const rsn = String((game === 'osrs' ? settings.osrsName : settings.rs3Name) || '').trim();
+  const akey = `${game}:${rsn.toLowerCase()}`;
+  let questMap = player?.quests || null;
+  if (!questMap) questMap = ((await storeGet('quests')) || {})[rsn ? akey : game] || {};
+  return { settings, rsn, akey, questMap, levels: levelsOf(player) };
+}
+
+// ---------- gear-advies ----------
+const SLOT_NAMES = { '2h': 'two-handed', mh: 'main-hand', ohw: 'off-hand weapon', oh: 'shield/defender', head: 'head', torso: 'body', legs: 'legs', hands: 'hands', feet: 'feet', back: 'cape', ring: 'ring', ammo: 'ammo' };
+export async function rs3GearAdvice(player, { style = null, armour = null, sources = null, canOnly = null, slots = null } = {}) {
+  const ctx = await ctxOf('rs3', player);
+  const saved = ((await storeGet('gear')) || {}).rs3 || {};
+  const st = ['melee', 'ranged', 'magic', 'necromancy'].includes(style) ? style : ['melee', 'ranged', 'magic', 'necromancy'].includes(saved.style) ? saved.style : 'melee';
+  const ar = ['power', 'tank', 'hybrid'].includes(armour) ? armour : ['power', 'tank', 'hybrid'].includes(saved.armour) ? saved.armour : 'power';
+  const srcOn = { ge: true, make: true, drop: true, shop: true, quest: true, ...(saved.src || {}) };
+  if (Array.isArray(sources) && sources.length) for (const k of Object.keys(srcOn)) srcOn[k] = sources.includes(k);
+  const only = typeof canOnly === 'boolean' ? canOnly : !!saved.canOnly;
+  const [d, book] = await Promise.all([rs3Data('gear'), loadPriceBook('rs3')]);
+  const inv = ctx.levels.Invention || 1;
+  const enriched = enrichGear(d, {
+    style: st, armour: ar, srcOn, canOnly: only, levels: ctx.levels,
+    questDone: (q) => questStatus(ctx.questMap, q) === 'done',
+    price: (n) => gePrice(book, n), cost: (r) => recipeCost(r, book), upkeep: (u) => usagePerHour(u, book, { inv }),
+  });
+  const plan = gearPlan(enriched);
+  const up = gearUpkeep(plan);
+  const fmt = (x) => (!x ? null : {
+    item: x.n, tier: x.t, damage: x.d > 0 ? r0(x.d) : undefined, bonus: x.bonus || undefined,
+    requirements: x.req.map((r) => `${r.level} ${r.skill} (you: ${ctx.levels[r.skill] || 1})`),
+    questsNeeded: x.questsNeeded.length ? x.questsNeeded.map((q) => `${q.q}${q.done ? ' (done)' : ' (not done)'}`) : undefined,
+    canWearNow: !x.missing.length,
+    sources: Object.keys(x.src).filter((k) => x.src[k]),
+    cheapest: x.cost != null ? { gp: r0(x.cost), how: x.costHow || 'GE' } : undefined,
+    gePrice: x.price ?? undefined,
+    make: x.make.length ? x.make.slice(0, 2).map((r) => ({ skills: r.sk.map(([s2, l]) => `${l} ${s2}`), facility: r.f || undefined, materials: r.m.map(([n, q]) => `${q}x ${n}`), materialCost: r0(r.cost) })) : undefined,
+    droppedBy: x.drops.length ? x.drops.slice(0, 5).map((dr) => `${dr.m}${dr.r ? ` (${dr.r})` : ''}`) : undefined,
+    shops: x.shops.length ? x.shops.slice(0, 3).map((s2) => `${s2.w}: ${s2.p} ${s2.c}`) : undefined,
+    questReward: x.quests.length ? x.quests : undefined,
+    upkeepPerHour: x.upkeep ? { gp: r0(x.upkeep.gp), how: x.upkeep.how } : undefined,
+    degrades: x.dg && !x.upkeep ? x.dg : undefined,
+  });
+  const want = Array.isArray(slots) && slots.length ? GEAR_SLOTS.filter((k) => slots.includes(k)) : GEAR_SLOTS;
+  const out = want.filter((k) => plan[k]).map((k) => ({ slot: SLOT_NAMES[k], slotId: k, bestNow: fmt(plan[k].now), nextUpgrades: plan[k].ups.map(fmt) }));
+  // Je PvM-set (zelf gekozen op de PvM-pagina) en wat die per uur kost
+  const pvm = (saved.pvmSet || []).map((n) => { const c = usagePerHour(d.usage[n], book, { inv }); return { item: n, upkeepPerHour: c?.gp ? r0(c.gp) : 0, how: c?.how }; });
+  return {
+    style: st, armour: ar, sourcesOn: Object.keys(srcOn).filter((k) => srcOn[k]), onlyWhatICanMake: only,
+    weapons: up.two != null || up.dual != null ? `best now: ${up.useTwo ? 'two-handed' : 'dual-wield'} (2h damage ${r0(up.two) ?? '–'}, dual ${r0(up.dual) ?? '–'})` : undefined,
+    currentSetUpkeepPerHour: up.upkeep ? { gp: r0(up.upkeep.gp), items: up.upkeep.parts } : 0,
+    slots: out,
+    pvmSet: pvm.length ? { items: pvm, totalPerHour: pvm.reduce((a, x) => a + x.upkeepPerHour, 0) } : undefined,
+    note: '"bestNow" = the best item for this slot you can wear now (levels and quests). "nextUpgrades" = up to three tiers above it, the cheapest per tier. Costs: GE price, coin shop or materials at GE price, whichever is cheapest among the enabled sources. Upkeep per hour uses the wiki\'s Module:UsageCost (average fight, 1,800 charges/hour; divine charges with the research for the user\'s Invention level). Settings default to what the user picked on tick.\'s Gear page.',
+    source: 'RuneScape Wiki (infobox_bonuses, recipe, dropsline, storeline, quest_rewards, usage_cost), GE prices',
+  };
+}
+
+// ---------- kosten per XP ----------
+export async function rs3XpCost(player, { skill, toLevel = null, onlyNow = true, limit = 10 } = {}) {
+  const ctx = await ctxOf('rs3', player);
+  const [rec, book] = await Promise.all([rs3Data('recipes'), loadPriceBook('rs3')]);
+  const skills = new Set();
+  for (const r of rec.recipes || []) for (const [k, , x] of r.sk || []) if (x > 0) skills.add(k);
+  const sk = [...skills].find((k) => k.toLowerCase() === String(skill || '').trim().toLowerCase());
+  if (!sk) throw new Error(`Geen recepten voor "${skill}". Kies uit: ${[...skills].sort().join(', ')}.`);
+  const me = (player?.skills || []).find((x) => x.name === sk);
+  const cap = skillMax('rs3', sk);
+  const curXp = me?.xp ?? 0;
+  const curLvl = me?.level ?? 1;
+  const to = Math.max(curLvl + 1, Math.min(cap, Number(toLevel) || Math.min(cap, curLvl < 99 ? 99 : cap)));
+  const methods = methodsFor(rec.recipes, sk, book);
+  const path = cheapestPath(methods, { fromXp: curXp, fromLevel: Math.max(curLvl, levelFor(curXp, sk, cap)), toLevel: to, xpFor: (l) => xpFor(l, sk) });
+  const m2 = (m) => ({ method: m.o, level: m.level, xpEach: m.xp, materials: m.m.map(([n, q]) => `${q}x ${n}`), facility: m.f || undefined, materialCost: r0(m.cost), productValue: m.sellable ? r0(m.value) : 'not tradeable', gpPerXp: Math.round(m.perXp * 100) / 100 });
+  return {
+    skill: sk, from: { level: curLvl, xp: curXp }, toLevel: to, xpNeeded: Math.max(0, xpFor(to, sk) - curXp),
+    cheapestPath: {
+      totalGp: r0(path.total), meaning: path.total <= 0 ? 'you earn this much' : 'this costs you',
+      steps: path.steps.map((s2) => ({ levels: `${s2.from}-${s2.to}`, method: s2.m.o, actions: s2.actions, gp: r0(s2.gp), gpPerXp: Math.round(s2.m.perXp * 100) / 100 })),
+      blockedFromLevel: path.blocked || undefined,
+    },
+    cheapestMethods: methods.filter((m) => !onlyNow || m.level <= curLvl).slice(0, Math.max(1, Math.min(30, limit))).map(m2),
+    note: 'gpPerXp: positive = costs gp per XP, negative = you earn gp. Materials at GE price (also ones you could gather yourself); the product is valued at its GE price. Time per hour is not included. Only recipes whose materials are all on the GE. The user can save this plan as a goal on tick.\'s Tools page ("Als doel opslaan"); with write access, add_goal adds the goal.',
+    source: 'RuneScape Wiki (recipe bucket), GE prices',
+  };
+}
+
+// ---------- Invention: goedkoopste onderdeel ----------
+export async function rs3Invention(player, { component = null, limit = 10 } = {}) {
+  const lv = levelsOf(player);
+  const inv = lv.Invention || 1;
+  const [data, book] = await Promise.all([rs3Data('disassembly'), loadPriceBook('rs3')]);
+  const all = new Set();
+  for (const d of data.items) for (const k of Object.keys(d.w || {})) all.add(k);
+  const mats = [...all].sort();
+  const norm = (x) => String(x || '').toLowerCase().replace(/s$/, '').trim();
+  const pick = mats.find((m) => norm(m) === norm(component)) || mats.find((m) => norm(m).includes(norm(component)));
+  if (!component || !pick) return { note: component ? `Unknown component "${component}". Pick one from the list.` : 'Pass a component name.', components: mats };
+  const rows = [];
+  for (const d of data.items) {
+    const each = perItem(d, pick, inv);
+    if (!(each > 0)) continue;
+    const price = gePrice(book, d.n);
+    if (price == null) continue;
+    const lim = book.byName[d.n.toLowerCase()]?.limit ?? null;
+    rows.push({ item: d.n, perItem: Math.round(each * 1000) / 1000, gePrice: price, gpPerComponent: r0(price / each), junkPct: Math.round(Math.min(100, (d.j || 0) * researchFactor(inv)) * 10) / 10, per4hBuyLimit: lim ? Math.floor(lim * each) : null, itemLevel: d.l, xp: d.x });
+  }
+  rows.sort((a, b) => a.gpPerComponent - b.gpPerComponent);
+  return {
+    component: pick, inventionLevel: inv, junkFactor: researchFactor(inv),
+    cheapest: rows.slice(0, Math.max(1, Math.min(40, limit))),
+    note: 'perItem = expected components per item disassembled (components per disassembly × (1 − junk) × chance). per4hBuyLimit = components you can get within one GE buy limit. Special components with no fixed chance are not listed.',
+    source: 'RuneScape Wiki (disassembly bucket), GE prices',
+  };
+}
+
+// ---------- Archaeology ----------
+export async function rs3Archaeology(player, { onlyMine = true, collections = 12 } = {}) {
+  const ctx = await ctxOf('rs3', player);
+  const lvl = ctx.levels.Archaeology || 1;
+  const [arch, rec, book] = await Promise.all([rs3Data('arch'), rs3Data('recipes'), loadPriceBook('rs3')]);
+  const restore = restoreMap(rec.recipes, (r) => recipeCost(r, book));
+  const have = new Set(((await storeGet('rs3log')) || {})[ctx.akey]?.arch || []);
+  const cols = collectionsFor(arch.collections, have, restore, lvl);
+  return {
+    archaeologyLevel: lvl,
+    bestHotspots: bestHotspots(arch.hotspots, lvl, onlyMine).map((h) => ({ hotspot: h.n, digSite: h.d || h.s, level: h.l, xpPerDig: h.x, materials: h.mat.slice(0, 4) })),
+    restoring: restoreList(restore, lvl, onlyMine).map((r) => ({ artefact: r.o, level: r.l, xp: r0(r.x), materials: r.mats.map(([n, q]) => `${q}x ${n}`), materialCostGp: r.missing.length ? null : r0(r.cost) })),
+    collections: {
+      artefactsTicked: have.size,
+      note: have.size ? 'Progress is what the user ticked off on tick.\'s Archaeology page.' : 'The user has not ticked off any artefacts in tick. yet, so every collection shows as empty.',
+      open: cols.filter((c) => !c.done).slice(0, Math.max(1, Math.min(40, collections))).map((c) => ({ collection: c.n, collector: c.by, level: c.l, inReach: c.reach, have: c.a.length - c.missing.length, of: c.a.length, missing: c.missing, restoreCostGp: r0(c.cost) || undefined, reward: c.rw.length ? c.rw : undefined, chronotes: c.ch || undefined })),
+      complete: cols.filter((c) => c.done).map((c) => c.n),
+    },
+    note: 'xpPerDig from the wiki; mattock and outfit also matter. Materials at GE price; the ones you dig up yourself cost nothing.',
+    source: 'RuneScape Wiki (excavation hotspots, artefacts, collections, restoration recipes), GE prices',
+  };
+}
+
+// ---------- clue-hulp ----------
+export async function rs3Clue({ text, type = '', difficulty = '', limit = 5 } = {}) {
+  const data = await rs3Data('clues');
+  const hits = searchClues(data.clues, text, { type: type || '', diff: difficulty || '' }).slice(0, Math.max(1, Math.min(15, limit)));
+  return {
+    matches: hits.map((c) => ({ clue: c.c, type: c.ty, difficulty: c.d, solution: c.so || undefined, location: c.lo || c.lt || undefined, requirements: c.rq || undefined, travel: c.tv || undefined, coordinates: c.x != null ? { x: c.x, y: c.y, plane: c.p, mapId: c.m } : undefined, clueKind: c.ti || undefined })),
+    note: hits.length ? 'Anagrams also match on the same letters in another order. The user can open the spot on tick.\'s map (Clue-hulp page).' : 'No match. Try fewer or other words from the clue, or the anagram text exactly.',
+    source: 'RuneScape Wiki (clue bucket)',
+  };
+}
+
+// ---------- RS3 achievements ----------
+export async function rs3Achievements(player, { status = 'ready', category = null, query = null, limit = 25 } = {}) {
+  const ctx = await ctxOf('rs3', player);
+  const data = await rs3Data('ach');
+  const log = ((await storeGet('rs3log')) || {})[ctx.akey] || {};
+  const judged = judgeAch(data.achievements, { levels: ctx.levels, quest: (t) => questStatus(ctx.questMap, t), done: new Set(log.achDone || []), syncedIds: player?.achIds || null });
+  const cats = new Map();
+  for (const a of judged) {
+    const c = cats.get(a.c1) || { category: a.c1, total: 0, done: 0, readyNow: 0, runescore: 0, runescoreDone: 0 };
+    c.total++; c.runescore += a.rs;
+    if (a.status === 'done') { c.done++; c.runescoreDone += a.rs; } else if (a.status === 'ready') c.readyNow++;
+    cats.set(a.c1, c);
+  }
+  const t = String(query || '').trim().toLowerCase();
+  const cat = String(category || '').trim().toLowerCase();
+  const req = (r) => (r.t === 's' ? `${r.l} ${r.n} (you: ${r.have})` : r.t === 'q' ? `quest ${r.n}${r.partial ? ' (started is enough)' : ''}${r.ok === false ? ' – not done' : r.ok ? ' – done' : ' – status unknown'}` : r.t === 'a' ? `achievement ${r.n}${r.ok === false ? ' – not done' : r.ok ? ' – done' : ''}` : `one of: ${r.alts.map(req).join(' | ')}`);
+  const list = judged.filter((a) => (!cat || a.c1.toLowerCase().includes(cat) || a.c2.toLowerCase().includes(cat)) && (!t || `${a.n} ${a.d} ${a.c2}`.toLowerCase().includes(t)) && (status === 'all' || a.status === status || (status === 'open' && a.status !== 'done')))
+    .sort((a, b) => (a.status === 'ready' ? 0 : 1) - (b.status === 'ready' ? 0 : 1) || a.gap - b.gap || b.rs - a.rs)
+    .slice(0, Math.max(1, Math.min(100, limit)));
+  return {
+    progressSource: player?.achIds ? 'WikiSync plus what the user ticked off in tick.' : 'Only what the user ticked off in tick. (Jagex does not share achievement progress; WikiSync rarely has RS3 data)',
+    categories: [...cats.values()].sort((a, b) => b.total - a.total),
+    achievements: list.map((a) => ({ name: a.n, category: [a.c1, a.c2].filter(Boolean).join(' > '), runescore: a.rs, status: a.status, members: a.mem ? true : undefined, description: a.d || undefined, requirements: a.rq?.length ? a.rq.map(req) : undefined, levelsShort: a.gap || undefined })),
+    note: 'status "ready" = all checkable requirements met (some achievements have tasks that cannot be checked). "locked" = something missing; levelsShort is a rough distance. With write access, tick_achievement marks one as done.',
+    source: 'RuneScape Wiki (achievement buckets)',
+  };
+}
+
+// ---------- activiteit (Adventurer's Log, RS3) ----------
+export async function activityLog(game, { kind = 'all', days = 30, limit = 40 } = {}) {
+  const settings = (await storeGet('settings')) || {};
+  const rsn = String((game === 'osrs' ? settings.osrsName : settings.rs3Name) || '').trim();
+  const log = ((await storeGet('advlog')) || {})[`${game}:${rsn.toLowerCase()}`];
+  if (!Array.isArray(log) || !log.length) return { events: [], note: game === 'rs3' ? 'No Adventurer\'s Log saved yet. tick. stores the last 20 events each time it loads the player (RS3 members only; the profile must be public).' : 'The Adventurer\'s Log is RS3 only.' };
+  const since = Date.now() - Math.max(1, Math.min(3650, days)) * 864e5;
+  const inRange = log.filter((e) => Date.parse(e.date) >= since);
+  const book = await loadPriceBook(game).catch(() => null);
+  const ev = inRange.filter((e) => kind === 'all' || kindOf(e) === kind).slice(0, Math.max(1, Math.min(200, limit))).map((e) => {
+    const k = kindOf(e);
+    const it = k === 'drop' ? dropItem(e) : null;
+    const p = it ? priceOf(book, it)?.price ?? null : null;
+    return { at: e.date, kind: k, text: e.text, details: e.details && e.details !== e.text ? e.details : undefined, ...(p ? { valueGp: p } : {}) };
+  });
+  return {
+    savedEvents: log.length, oldest: log[log.length - 1]?.date,
+    events: ev,
+    killsPerBoss: killTally(inRange).slice(0, 15).map((k) => ({ boss: k.name, kills: k.n, last: k.last })),
+    note: 'Kills are counted from the log text, so only kills Jagex logged. Drop values at current GE price.',
+  };
+}
+
+// ---------- progressie: dag / week / maand ----------
+export async function progressCompare(game, player, { period = 'week' } = {}) {
+  const ctx = await ctxOf(game, player);
+  const [xphist, sessions, advlog, wealth, goals] = await Promise.all(['xphist', 'sessions', 'advlog', 'wealth', 'goals'].map((k) => storeGet(k)));
+  const tl = timeline(xphist, game, ctx.rsn, player?.skills || []);
+  if (!tl.length) return { note: 'tick. has no XP measurements for this account yet. It saves one every time it loads the player; the first comparison shows up after a day.' };
+  const hist = [...(sessions?.history || []), ...(sessions?.active ? [{ ...sessions.active, end: Date.now() }] : [])].filter((h) => h.game === game);
+  const log = Array.isArray(advlog?.[ctx.akey]) ? advlog[ctx.akey] : null;
+  const kind = ['day', 'week', 'month'].includes(period) ? period : 'week';
+  const c = compare(kind, { tl, game, log, sessions: hist });
+  const now = Date.now();
+  const w = wealth?.[ctx.akey];
+  const mine = (goals || []).filter((g) => g.game === game && (!g.owner || g.owner === ctx.akey));
+  const book = game === 'rs3' && log ? await loadPriceBook(game).catch(() => null) : null;
+  const three = (fn) => threeWay(c.P, now, fn);
+  const rec = records(tl);
+  const iso = (t) => (t ? new Date(t).toISOString() : null);
+  return {
+    period: kind, current: { from: iso(c.P.cur), label: c.P.curName }, previous: { from: iso(c.P.prev), label: c.P.prevName },
+    explain: 'Each metric has "now" (this period so far), "prevSameMoment" (the previous period up to the same point in time) and "prevFull" (the whole previous period).',
+    xp: { now: c.cur, prevSameMoment: c.prevSoFar, prevFull: c.prev },
+    levels: { now: c.levels.cur, prevSameMoment: c.levels.soFar, prevFull: c.levels.prev },
+    quests: { now: c.quests.cur, prevSameMoment: c.quests.soFar, prevFull: c.quests.prev },
+    playtimeMinutes: { now: Math.round((c.play.cur || 0) / 60e3), prevSameMoment: Math.round((c.play.soFar || 0) / 60e3), prevFull: Math.round((c.play.prev || 0) / 60e3) },
+    netWorthChange: w?.hist?.length ? (({ cur, soFar, prev }) => ({ now: cur, prevSameMoment: soFar, prevFull: prev }))(three((a, b) => wealthBetween(w.hist, a, b))) : undefined,
+    goalsReached: (({ cur, soFar, prev }) => ({ now: cur, prevSameMoment: soFar, prevFull: prev }))(three((a, b) => goalsBetween(mine, a, b))),
+    drops: log ? (({ cur, soFar, prev }) => ({ now: cur, prevSameMoment: soFar, prevFull: prev }))(three((a, b) => dropsBetween(log, a, b, kindOf, dropItem, (n) => priceOf(book, n)?.price ?? null))) : undefined,
+    xpPerSkill: c.perSkill.filter((s2) => s2.cur || s2.prev).slice(0, 12).map((s2) => ({ skill: s2.skill, now: s2.cur, prevFull: s2.prev })),
+    records: rec ? { bestDay: rec.day ? { date: iso(rec.day.start), xp: rec.day.total } : undefined, bestWeek: rec.week ? { from: iso(rec.week.start), xp: rec.week.total } : undefined, bestMonth: rec.month ? { from: iso(rec.month.start), xp: rec.month.total } : undefined, longestStreakDays: rec.longest, currentStreakDays: rec.current } : undefined,
+    note: c.partialPrev ? 'tick. started measuring during the previous period, so it is incomplete.' : undefined,
+  };
+}

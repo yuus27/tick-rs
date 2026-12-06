@@ -4,6 +4,16 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.19.0',
+    title: 'De AI kent nu alles van tick.',
+    items: [
+      { icon: 'spark', text: 'AI-koppeling uitgebreid: je AI-app (zoals Claude Desktop) kan nu ook je RS3-gear-advies, kosten per XP, Invention, Archaeology, clues en achievements gebruiken, en je voortgang per week, je Adventurer\'s Log en je meldingen lezen.', to: '#/settings' },
+      { icon: 'map', text: 'De AI zoekt plekken op de kaart (banken, winkels, teleports, je pins) en plant in OSRS de snelste route.' },
+      { icon: 'clock', text: 'Met "AI mag toevoegen" kan de AI nu ook een sessie starten en stoppen, een pin zetten en RS3-achievements, artefacten en lodestones afvinken. Alles blijft ongedaan te maken.' },
+      { icon: 'bolt', text: 'Snelle vragen in Claude Desktop: "Wat zal ik vandaag in RS3 doen?", "Hoe gaat mijn week?", een plan naar 99 met kosten, je volgende gear-upgrade en meer.' },
+    ],
+  },
+  {
     v: '0.18.0',
     title: 'Sessies vanzelf',
     items: [

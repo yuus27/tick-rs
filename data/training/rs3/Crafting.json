@@ -1,6 +1,6 @@
 {
  "skill": "Crafting",
- "checked": "2026-12-04",
+ "checked": "2026-12-07",
  "status": "te controleren",
  "methods": [
   {
@@ -10,33 +10,37 @@
    "kind": "best",
    "title": "Quests en leather chaps",
    "where": "Diverse plekken",
-   "why": "De eerste levels haal je het snelst met quest-beloningen.",
+   "why": "De eerste levels haal je het snelst met quest-beloningen of leather chaps. Let op: sinds 2 december kosten leren items meer leer (broeken 2 stuks), dus reken op wat hogere kosten.",
    "effort": "actief",
    "iron": true,
    "gp": {
-    "type": "none"
+    "type": "cost"
    },
    "src": [
     {
      "wiki": "Pay-to-play Crafting training"
+    },
+    {
+     "wiki": "Update:December 2nd Mega-Patch Notes"
     }
    ]
   },
   {
    "id": "gems",
    "from": 20,
-   "to": 40,
+   "to": 99,
    "kind": "best",
-   "title": "Edelstenen slijpen (sapphire, ruby)",
+   "title": "Edelstenen slijpen (sapphire t/m dragonstone)",
    "where": "Overal",
-   "why": "Snel (tot 280K XP per uur) en meestal licht winstgevend.",
+   "why": "Volgens de wiki de snelste methode van 20 tot 99, zonder extra eisen: van zo'n 280K XP per uur met sapphires (20) tot rond 770K met dragonstones (55). Kost wel geld, want ongeslepen stenen zijn duurder dan geslepen. Sla opal, jade en red topaz over: die breken te vaak.",
    "effort": "gemiddeld",
    "iron": true,
    "xph": [
-    280000
+    280000,
+    770000
    ],
    "gp": {
-    "type": "profit"
+    "type": "cost"
    },
    "src": [
     {
@@ -47,18 +51,20 @@
   {
    "id": "dhide",
    "from": 40,
-   "to": 54,
-   "kind": "best",
+   "to": 65,
+   "kind": "alt",
    "title": "Dragonhide armour",
    "where": "Overal",
-   "why": "Hoge XP en vaak winstgevend, zeker als je de body's alcht.",
+   "why": "Rond 300K XP per uur (green, 40) tot ruim 450K (royal, 65). Trager dan edelstenen, maar met 55 Magic kun je de body's alchen om een deel van de kosten terug te halen.",
    "effort": "gemiddeld",
    "iron": true,
    "xph": [
-    297000
+    297000,
+    451000
    ],
    "gp": {
-    "type": "profit"
+    "type": "cost",
+    "note": "deels terug te verdienen met High Level Alchemy"
    },
    "src": [
     {
@@ -69,19 +75,17 @@
   {
    "id": "battlestaff",
    "from": 54,
-   "to": 66,
+   "to": 99,
    "kind": "alt",
-   "title": "Air battlestaves",
+   "title": "Battlestaves (water vanaf 54, air vanaf 66)",
    "where": "Overal",
-   "why": "Rond 300K XP per uur en winstgevend, maar GE-limiet van 5.000 per 4 uur.",
+   "why": "Rond 220K XP per uur met water battlestaves (54) en ruim 300K met air battlestaves (66). Air kan pas vanaf 66. De GE-limiet van 5.000 staves per 4 uur remt je af.",
    "effort": "gemiddeld",
    "iron": true,
    "xph": [
+    220000,
     302000
    ],
-   "gp": {
-    "type": "profit"
-   },
    "src": [
     {
      "wiki": "Pay-to-play Crafting training"
@@ -92,10 +96,10 @@
    "id": "exalted_c",
    "from": 65,
    "to": 110,
-   "kind": "best",
+   "kind": "alt",
    "title": "Exalted Quarry",
    "where": "Ten zuiden van Heathervein, Havenhythe",
-   "why": "Nieuw in 2026: je verwerkt de essence die je mijnt, dus Mining en Crafting tegelijk.",
+   "why": "Nieuw in 2026: je verwerkt de essence die je mijnt, dus Mining en Crafting tegelijk. Handig als je beide skills traint; voor pure Crafting-XP zijn edelstenen sneller.",
    "effort": "gemiddeld",
    "iron": true,
    "gp": {
@@ -141,7 +145,7 @@
    "kind": "alt",
    "title": "Gate of Elidinis",
    "where": "Menaphos (Gate of Elidinis)",
-   "why": "Sinds november 2026 krijg je de meeste Crafting-XP door de Gate te raken met verzamelde fragments: tot 450 XP per shard op 99.",
+   "why": "Sinds de update van 23 november 2026 krijg je de meeste Crafting-XP door de Gate te raken met verzamelde fragments, tot 450 XP per shard op 99. Fragments verzamelen zelf geeft nog maar weinig XP. De wiki noemt ruim 300K XP per uur op 99, maar markeert die sectie als mogelijk verouderd.",
    "effort": "actief",
    "iron": true,
    "req": {
@@ -152,9 +156,12 @@
    "src": [
     {
      "wiki": "2026 late-game rebalance"
+    },
+    {
+     "wiki": "Pay-to-play Crafting training"
     }
    ]
   }
  ],
- "notes": "Veel Crafting-items en portables zijn bij de late-game rebalance (november 2026) verwijderd."
+ "notes": "Veel Crafting-items en portables zijn bij de late-game rebalance (november 2026) verwijderd. Op 2 december 2026 zijn leren en magische armour opnieuw ingedeeld en kosten leren items meer leer. Boven 99 geeft de wiki geen duidelijke beste keuze; adorning (100+) moet nog bekeken worden."
 }

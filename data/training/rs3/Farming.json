@@ -1,6 +1,6 @@
 {
  "skill": "Farming",
- "checked": "2026-12-04",
+ "checked": "2026-12-07",
  "status": "te controleren",
  "methods": [
   {
@@ -9,8 +9,8 @@
    "to": 7,
    "kind": "best",
    "title": "Manure mound",
-   "where": "Diverse plekken",
-   "why": "Simpel en voor de eerste levels genoeg.",
+   "where": "Manor Farm (bij Granny Potterington) of Anachronia Dinosaur Farm",
+   "why": "Simpel en de snelste weg naar 15, waarna je bomen kunt planten.",
    "effort": "actief",
    "iron": true,
    "xph": [
@@ -21,7 +21,7 @@
    },
    "src": [
     {
-     "wiki": "Pay-to-play Farming training"
+     "wiki": "Farming training"
     }
    ]
   },
@@ -31,8 +31,8 @@
    "to": 86,
    "kind": "best",
    "title": "Seedicide",
-   "where": "Diverse plekken",
-   "why": "De snelste actieve methode: tot ongeveer 250K XP per uur rond 74.",
+   "where": "Monsters die zaden droppen, bijv. turoths (Fremennik Slayer Dungeon)",
+   "why": "De snelste actieve methode: Seedicide vernietigt zaden voor dubbele plant-XP. Rond 74 bij turoths tot ongeveer 250K XP per uur; vanaf 91 kunnen aquanites tot 160K. Je moet het level voor het zaad hebben.",
    "effort": "actief",
    "iron": true,
    "xph": [
@@ -44,7 +44,7 @@
    },
    "src": [
     {
-     "wiki": "Pay-to-play Farming training"
+     "wiki": "Farming training"
     }
    ]
   },
@@ -55,7 +55,7 @@
    "kind": "alt",
    "title": "Het's Oasis",
    "where": "Menaphos",
-   "why": "Een alternatief met 15–100K XP per uur.",
+   "why": "Een alternatief zonder speciale eisen: rozen-, iris-, hydrangea- en hollyhock-struiken voor golden roses. Van 15K tot zo'n 90K XP per uur.",
    "effort": "gemiddeld",
    "iron": true,
    "xph": [
@@ -64,7 +64,7 @@
    ],
    "src": [
     {
-     "wiki": "Pay-to-play Farming training"
+     "wiki": "Farming training"
     }
    ]
   },
@@ -83,7 +83,7 @@
    },
    "src": [
     {
-     "wiki": "Pay-to-play Farming training"
+     "wiki": "Farming training"
     }
    ]
   },
@@ -93,8 +93,8 @@
    "to": 107,
    "kind": "best",
    "title": "Foragen: rumberry bushes, dan mushroom clusters",
-   "where": "Diverse plekken",
-   "why": "Rond 30K (86+) en 50K (94+) XP per uur.",
+   "where": "Tuai Leit en de Uncharted Isles (The Arc)",
+   "why": "Rumberry bushes vanaf 86 (rond 30K XP per uur), daarna mushroom clusters op de Uncharted Isles vanaf 94 (rond 50K).",
    "effort": "gemiddeld",
    "iron": true,
    "xph": [
@@ -103,9 +103,14 @@
    ],
    "src": [
     {
-     "wiki": "Pay-to-play Farming training"
+     "wiki": "Farming training"
     }
-   ]
+   ],
+   "req": {
+    "quests": [
+     "Impressing the Locals"
+    ]
+   }
   },
   {
    "id": "newtrees",
@@ -122,10 +127,10 @@
    },
    "src": [
     {
-     "wiki": "Pay-to-play Farming training"
+     "wiki": "Farming training"
     }
    ]
   }
  ],
- "notes": "Havenhythe (2026) voegde nieuwe patches en zaden toe; de meta-scout checkt die nog."
+ "notes": "Havenhythe (2026) voegde nieuwe patches en zaden toe; die staan nog niet op de wiki-trainingspagina. Sinds 23 november 2026 kun je snape grass al vanaf 34 Farming planten."
 }

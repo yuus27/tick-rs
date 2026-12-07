@@ -1,22 +1,25 @@
 {
  "skill": "Dungeoneering",
- "checked": "2026-12-04",
+ "checked": "2026-12-07",
  "status": "te controleren",
  "methods": [
   {
    "id": "sinkholes",
    "from": 1,
    "to": 120,
-   "kind": "best",
+   "kind": "alt",
    "title": "Sinkholes",
-   "where": "Daemonheim (elk uur)",
-   "why": "Korte events met een flinke XP-bonus. Doe er zoveel als je kunt.",
+   "where": "Daemonheim (elk uur om half)",
+   "why": "Korte groepsevents (2 tot 5 spelers) die je een XP-lamp opleveren; hoe meer soorten doelen je haalt, hoe groter de lamp. Je kunt er maar twee per dag voltooien, dus doe die twee elke dag.",
    "effort": "actief",
    "iron": true,
    "gp": {
     "type": "none"
    },
    "src": [
+    {
+     "wiki": "Sinkholes"
+    },
     {
      "wiki": "Pay-to-play Dungeoneering training"
     }
@@ -29,7 +32,7 @@
    "kind": "best",
    "title": "Floors in Daemonheim",
    "where": "Daemonheim",
-   "why": "Large dungeons op complexity 6, met een groep het snelst. Rush de vroege floors.",
+   "why": "Doe steeds je hoogste nieuwe floor, want de eerste keer geeft bonus-XP. Tot ongeveer floor 18 zijn small dungeons het snelst, daarna large dungeons met een groep van 5 (solo: medium). Rush door en sla bonuskamers over.",
    "effort": "actief",
    "iron": true,
    "gp": {
@@ -38,6 +41,9 @@
    "src": [
     {
      "wiki": "Pay-to-play Dungeoneering training"
+    },
+    {
+     "wiki": "Dungeoneering"
     }
    ]
   },
@@ -48,7 +54,7 @@
    "kind": "alt",
    "title": "Elite dungeons",
    "where": "Daemonheim",
-   "why": "Combineer combat met Dungeoneering-XP en goede drops.",
+   "why": "Combineer combat met Dungeoneering-XP: je krijgt XP naar de schade die je doet. Elke dag krijgt één elite dungeon 25% extra Dungeoneering-XP.",
    "effort": "actief",
    "iron": true,
    "gp": {
@@ -61,5 +67,5 @@
    ]
   }
  ],
- "notes": "Ik heb deze skill nog niet tegen de wiki-pagina gecheckt; de meta-scout pakt hem als eerste op."
+ "notes": "De wiki-trainingspagina is nog onvolledig. Sinds 2 december 2026 koop je Dungeoneering-tools bij de Smuggler en zet je ze zelf op je toolbelt."
 }

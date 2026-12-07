@@ -1,6 +1,6 @@
 {
  "skill": "Fishing",
- "checked": "2026-12-04",
+ "checked": "2026-12-07",
  "status": "te controleren",
  "methods": [
   {
@@ -10,29 +10,29 @@
    "kind": "best",
    "title": "Crayfish",
    "where": "Oost van de kerk in Lumbridge, of Taverley",
-   "why": "Geen aas nodig, rustig voor de eerste levels.",
+   "why": "Geen aas nodig, rustig voor de eerste levels. Sinds 2 december 2026 vang je crayfish sneller en geven ze meer XP.",
    "effort": "afk",
    "iron": true,
-   "xph": [
-    11500
-   ],
    "gp": {
     "type": "none"
    },
    "src": [
     {
      "wiki": "Pay-to-play Fishing training"
+    },
+    {
+     "wiki": "Update:December 2nd Mega-Patch Notes"
     }
    ]
   },
   {
    "id": "fly",
    "from": 20,
-   "to": 66,
+   "to": 45,
    "kind": "best",
    "title": "Fly fishing (trout/salmon)",
    "where": "Gunnarsgrunn, River Lum, Shilo Village",
-   "why": "De standaard tot je ghostly sole kunt doen. Barbarian fishing is vanaf 58 even snel.",
+   "why": "De standaard tot de viskwekerij in Wendlewick. Wil je die niet doen, dan is fly fishing (of barbarian fishing vanaf 58) prima tot 70.",
    "effort": "afk",
    "iron": true,
    "xph": [
@@ -80,10 +80,10 @@
    "id": "cryst",
    "from": 70,
    "to": 93,
-   "kind": "best",
+   "kind": "alt",
    "title": "Fly fishing met Crystallise en Light Form",
    "where": "Diverse plekken",
-   "why": "Actiever, maar tot ongeveer 118K XP per uur.",
+   "why": "Fly fishing met de Crystallise-spell en Light Form: tot ongeveer 118K XP per uur op 99. Kost veel prayer potions, tenzij je Grace of the Elves met de Dark Facet hebt.",
    "effort": "actief",
    "iron": true,
    "xph": [
@@ -91,6 +91,9 @@
     118000
    ],
    "req": {
+    "skills": {
+     "Magic": 88
+    },
     "quests": [
      "The Light Within"
     ]
@@ -105,10 +108,10 @@
    "id": "croesus",
    "from": 88,
    "to": 99,
-   "kind": "best",
+   "kind": "alt",
    "title": "Croesus Front",
    "where": "Senntisten",
-   "why": "120–200K XP per uur met boosts. Rustig en winstgevend dankzij Elder Troves.",
+   "why": "Rustig en winstgevend dankzij Elder Troves: 120–200K XP per uur met boosts. Je hebt een shark outfit en een opgewaardeerde Pontifex shadow ring nodig.",
    "effort": "gemiddeld",
    "iron": true,
    "xph": [
@@ -128,10 +131,10 @@
    "id": "frenzy",
    "from": 94,
    "to": 110,
-   "kind": "alt",
+   "kind": "best",
    "title": "Fishing Frenzy",
    "where": "Deep Sea Fishing-hub",
-   "why": "Ruim 285K XP per uur, maar je moet constant klikken en je krijgt geen vis.",
+   "why": "De snelste methode vanaf 94: ruim 285K XP per uur, met tot 20% extra XP als je een streak opbouwt. Je moet wel constant klikken en je krijgt geen vis.",
    "effort": "actief",
    "iron": true,
    "xph": [
@@ -172,7 +175,42 @@
      "wiki": "Pay-to-play Fishing training"
     }
    ]
+  },
+  {
+   "id": "fishfarm",
+   "from": 45,
+   "to": 94,
+   "kind": "best",
+   "title": "Viskwekerij in Wendlewick",
+   "where": "Wendlewick, Havenhythe",
+   "why": "Je beheert tot vier visbassins: vissen erin, voeren, algen weghalen en oogsten. Rond 66K XP per uur met lobsters (45), 110K met swordfish erbij (55) en volgens de wiki tot 200–250K met shark (79) en giant crayfish (84), al zijn die laatste cijfers nog niet bevestigd. Bassins repareren kost Construction-materialen.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    66000,
+    250000
+   ],
+   "gp": {
+    "type": "none",
+    "note": "je houdt de vis; reparaties kosten planks en nails"
+   },
+   "req": {
+    "skills": {
+     "Farming": 25
+    },
+    "quests": [
+     "Visions of Havenhythe"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Wendlewick fish farm"
+    },
+    {
+     "wiki": "Pay-to-play Fishing training"
+    }
+   ]
   }
  ],
- "notes": "De wiki-pagina noemt de nieuwe Fenmoor-visplekken (2026) nog niet; die checkt de meta-scout."
+ "notes": "Sinds 2 december 2026 zijn visplekken per methode opgesplitst en vang je vroege vis (crayfish, shrimp, sardine, mackerel, cod) sneller. Over de nieuwe Fenmoor-visplekken is nog te weinig bekend."
 }

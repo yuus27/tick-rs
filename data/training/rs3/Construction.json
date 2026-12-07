@@ -1,6 +1,6 @@
 {
  "skill": "Construction",
- "checked": "2026-12-04",
+ "checked": "2026-12-07",
  "status": "te controleren",
  "methods": [
   {
@@ -18,7 +18,7 @@
    },
    "src": [
     {
-     "wiki": "Pay-to-play Construction training"
+     "wiki": "Construction training"
     }
    ]
   },
@@ -40,7 +40,7 @@
    },
    "src": [
     {
-     "wiki": "Pay-to-play Construction training"
+     "wiki": "Construction training"
     }
    ]
   },
@@ -62,7 +62,7 @@
    },
    "src": [
     {
-     "wiki": "Pay-to-play Construction training"
+     "wiki": "Construction training"
     }
    ]
   },
@@ -84,7 +84,7 @@
    },
    "src": [
     {
-     "wiki": "Pay-to-play Construction training"
+     "wiki": "Construction training"
     }
    ]
   },
@@ -106,7 +106,7 @@
    },
    "src": [
     {
-     "wiki": "Pay-to-play Construction training"
+     "wiki": "Construction training"
     }
    ]
   },
@@ -129,7 +129,7 @@
    },
    "src": [
     {
-     "wiki": "Pay-to-play Construction training"
+     "wiki": "Construction training"
     }
    ]
   },
@@ -140,7 +140,7 @@
    "kind": "cheap",
    "title": "Construction Contracts",
    "where": "Diverse plekken",
-   "why": "De goedkoopste XP: bijna gratis met teak planks en mithril nails, maar langzamer.",
+   "why": "De goedkoopste XP per punt: bijna gratis met teak planks en mithril nails, maar langzamer door lopen en banken. Rond 270K XP per uur met teak en 347K met mahogany; vanaf 100 kun je eternal planks gebruiken voor veel meer.",
    "effort": "gemiddeld",
    "iron": true,
    "gp": {
@@ -148,8 +148,12 @@
    },
    "src": [
     {
-     "wiki": "Pay-to-play Construction training"
+     "wiki": "Construction training"
     }
+   ],
+   "xph": [
+    270000,
+    347000
    ]
   },
   {
@@ -159,11 +163,11 @@
    "kind": "afk",
    "title": "Fort Forinthry bouwen",
    "where": "Fort Forinthry",
-   "why": "Erg AFK en soms winstgevend als je materialen verkoopt, maar minder XP per uur.",
+   "why": "Zeer AFK: je laat de zagerij en steenhouwerij materialen maken en bouwt daarmee het fort verder uit. Wel duur, en minder XP per uur dan meubels bouwen.",
    "effort": "afk",
    "iron": true,
    "gp": {
-    "type": "none"
+    "type": "cost"
    },
    "req": {
     "quests": [
@@ -172,10 +176,10 @@
    },
    "src": [
     {
-     "wiki": "Pay-to-play Construction training"
+     "wiki": "Construction training"
     }
    ]
   }
  ],
- "notes": "De wiki-pagina staat gemarkeerd als mogelijk verouderd na de update van 2026."
+ "notes": "De wiki-pagina \"Construction training\" staat nog gemarkeerd als mogelijk verouderd na de Construction-update van 2026."
 }

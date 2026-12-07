@@ -1,6 +1,6 @@
 {
  "skill": "Fletching",
- "checked": "2026-12-04",
+ "checked": "2026-12-07",
  "status": "te controleren",
  "methods": [
   {
@@ -27,9 +27,9 @@
    "from": 50,
    "to": 65,
    "kind": "best",
-   "title": "Bogen stringen (maple/yew)",
+   "title": "Bogen stringen (hoogste soort die je kunt maken)",
    "where": "Bij een bank",
-   "why": "Winstgevend en simpel tot 65.",
+   "why": "Winstgevend en simpel tot 65. Sinds de mid-game rebalance (juli 2026) kunnen yew-bogen pas vanaf 70.",
    "effort": "gemiddeld",
    "iron": true,
    "gp": {
@@ -38,6 +38,9 @@
    "src": [
     {
      "wiki": "Pay-to-play Fletching training"
+    },
+    {
+     "wiki": "Fletching"
     }
    ]
   },
@@ -48,8 +51,8 @@
    "kind": "best",
    "title": "Totems bouwen (Fenmoor)",
    "where": "Fenmoor, Havenhythe",
-   "why": "Nieuw in 2026 en volgens Jagex een goede, goedkope manier om Fletching te trainen. Traint ook Woodcutting: op 105 rond 400K Fletching- en 380K Woodcutting-XP per uur.",
-   "effort": "gemiddeld",
+   "why": "Nieuw in 2026: Toad totem vanaf 65, Mollusc vanaf 85, Elemental vanaf 105. Traint Fletching, Woodcutting en ook wat Firemaking. Snel, maar je moet er actief bij blijven. Officiële wereld: 16. Start bij Mossteeth bij Linbog Village.",
+   "effort": "actief",
    "iron": true,
    "xph": [
     150000,
@@ -69,7 +72,10 @@
    },
    "src": [
     {
-     "wiki": "Pay-to-play Fletching training"
+     "wiki": "Fletching"
+    },
+    {
+     "wiki": "Ironman Mode/Guide/Fletching"
     },
     {
      "wiki": "Update:Havenhythe Part II: Journey into the East!"
@@ -78,18 +84,21 @@
   },
   {
    "id": "magiclb",
-   "from": 50,
+   "from": 85,
    "to": 99,
    "kind": "cheap",
    "title": "Magic longbows stringen",
    "where": "Bij een bank",
-   "why": "Langzaam, maar je verdient er flink aan.",
+   "why": "Langzaam, maar je verdient er flink aan. Sinds de mid-game rebalance (juli 2026) heb je er 85 Fletching voor nodig.",
    "effort": "afk",
    "iron": true,
    "gp": {
     "type": "profit"
    },
    "src": [
+    {
+     "wiki": "Fletching"
+    },
     {
      "wiki": "Pay-to-play Fletching training"
     }
@@ -121,12 +130,12 @@
   },
   {
    "id": "eternal_f",
-   "from": 99,
+   "from": 100,
    "to": 110,
    "kind": "alt",
-   "title": "Eternal magic shortbows of primal crossbows (Mk. 5)",
+   "title": "Eternal magic shortbows (100) of primal crossbows (103)",
    "where": "Bij een bank",
-   "why": "Vanaf 99 rond 210K XP per uur en winstgevend.",
+   "why": "Rond 210K XP per uur en winstgevend. Eternal magic shortbows kunnen vanaf 100, primal crossbows vanaf 103.",
    "effort": "gemiddeld",
    "iron": true,
    "xph": [
@@ -138,10 +147,35 @@
    },
    "src": [
     {
+     "wiki": "Fletching"
+    },
+    {
      "wiki": "Pay-to-play Fletching training"
+    }
+   ]
+  },
+  {
+   "id": "broad",
+   "from": 52,
+   "to": 99,
+   "kind": "alt",
+   "title": "Broad arrows",
+   "where": "Overal (arrowheads van een Slayer master)",
+   "why": "Erg snel per actie: 15 XP per pijl. Je koopt eerst de kennis met Slayer points en daarna arrowheads bij een Slayer master; die voorraad is beperkt, dus je kunt het niet onbeperkt doen.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Fletching"
+    },
+    {
+     "wiki": "Ironman Mode/Guide/Fletching"
     }
    ]
   }
  ],
- "notes": "De mid-game rebalance van 2026 heeft Fletching opnieuw ingedeeld; de wiki is nog niet overal bijgewerkt."
+ "notes": "De mid-game rebalance van juli 2026 heeft bogen en kruisbogen opnieuw ingedeeld (yew-bogen vanaf 70, magic longbows vanaf 85). De wiki-trainingspagina is nog niet bijgewerkt en kon deze week niet gelezen worden."
 }

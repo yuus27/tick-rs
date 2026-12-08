@@ -22,7 +22,8 @@ function Missing({ list }) {
             : <a href={href('skills', x.skill)}>{x.need} {x.skill}</a>}</span>
         ))}</span>
       )}
-      {unknown.length > 0 && <span className="small dim">Nodig: {unknown.map((x) => `${x.quest}${x.partial ? ' (deels)' : ''}`).join(', ')}. tick. kent je quest-status hiervoor niet.</span>}
+      {unknown.some((x) => x.type === 'quest') && <span className="small dim">Nodig: {unknown.filter((x) => x.type === 'quest').map((x) => `${x.quest}${x.partial ? ' (deels)' : ''}`).join(', ')}. tick. kent je quest-status hiervoor niet.</span>}
+      {unknown.some((x) => x.type === 'skill') && <span className="small dim">Nodig: {unknown.filter((x) => x.type === 'skill').map((x) => `${x.need} ${x.skill}`).join(', ')}. tick. kent je levels hiervoor niet.</span>}
     </div>
   );
 }

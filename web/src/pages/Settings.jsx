@@ -9,6 +9,7 @@ import { virtualOn } from '../lib/vlevels.js';
 import { themeOf } from '../lib/theme.js';
 import { VERSION } from '../lib/changelog.js';
 import { openWhatsNew } from '../components/WhatsNew.jsx';
+import { mergeById } from '../lib/merge.js';
 import BackupCard from '../components/BackupCard.jsx';
 
 const sameName = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
@@ -315,7 +316,7 @@ function McpCard() {
 }
 
 export default function Settings() {
-  const { settings, update, toast, journal, goals, watchlist, history } = useApp();
+  const { settings, update, toast, journal, goals, allGoals, watchlist, history } = useApp();
   const askNotify = async (on) => {
     if (on && 'Notification' in window && Notification.permission !== 'granted') {
       const r = await Notification.requestPermission();
@@ -324,7 +325,8 @@ export default function Settings() {
     update('settings', (s) => ({ ...s, notify: on }));
   };
   const exportAll = () => {
-    const blob = new Blob([JSON.stringify({ settings, journal, goals, watchlist, history, exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
+    // Alle doelen, van al je accounts (goals uit de context zijn alleen die van het actieve account)
+    const blob = new Blob([JSON.stringify({ settings, journal, goals: allGoals, watchlist, history, exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = `tick-backup-${new Date().toISOString().slice(0, 10)}.json`;
@@ -336,7 +338,10 @@ export default function Settings() {
     if (!f) return;
     f.text().then((t) => {
       const d = JSON.parse(t);
-      ['journal', 'goals', 'watchlist', 'history'].forEach((k) => d[k] && update(k, d[k]));
+      ['journal', 'watchlist', 'history'].forEach((k) => d[k] && update(k, d[k]));
+      // Doelen samenvoegen op id: een oudere back-up bevat soms alleen de doelen van één account,
+      // en vervangen zou dan de doelen van je andere accounts wissen.
+      if (Array.isArray(d.goals)) update('goals', (cur) => mergeById(cur, d.goals));
       if (d.settings) update('settings', (s) => ({ ...s, ...d.settings }));
       toast('Backup teruggezet', 'ok');
     }).catch(() => toast('Ongeldig bestand', 'warn'));

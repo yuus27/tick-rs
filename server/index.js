@@ -492,7 +492,12 @@ app.get('/api/:game/player/:name', wrap(async (req, res) => {
     if (rq.ok && Number.isFinite(rq.value?.qp)) out.questPoints = rq.value.qp;
   }
   if (!out.total && out.skills.length) out.total = { level: out.skills.reduce((a, s) => a + (s.level || 0), 0), xp: null, rank: null };
-  if (!out.skills.length && !out.quests) throw new UpstreamError(404, 'Speler niet gevonden in hiscores of sync-bronnen');
+  if (!out.skills.length && !out.quests) {
+    // Alleen "niet gevonden" (404) als de hiscores dat echt zeggen; zijn alle bronnen onbereikbaar, dan 502,
+    // zodat de app niet ten onrechte meldt dat je RSN niet bestaat.
+    const notFound = out.sources.hiscores === 'niet gevonden';
+    throw new UpstreamError(notFound ? 404 : 502, notFound ? 'Speler niet gevonden in hiscores of sync-bronnen' : 'De hiscores en sync-bronnen zijn even niet bereikbaar');
+  }
   res.set('Cache-Control', 'no-store').json(out);
 }));
 

@@ -127,6 +127,12 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
     if (o && !/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o)) return false;
     return req.headers['x-tick'] === '1';
   };
+  // Een async handler die faalt (bijv. een configbestand dat niet schrijfbaar is) mag de server niet laten
+  // crashen: zonder dit wordt het een unhandled rejection en stopt Node het hele proces.
+  const safe = (fn) => (req, res) => Promise.resolve(fn(req, res)).catch((e) => {
+    console.warn('[mcp]', e.message);
+    if (!res.headersSent) res.status(500).json({ error: `Dat lukte niet: ${e.message}` });
+  });
 
   app.get('/api/mcp/info', (req, res) => {
     if (!guard(req)) return res.status(403).json({ error: 'forbidden' });
@@ -146,15 +152,15 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
       prompts: PROMPTS.length,
     });
   });
-  app.post('/api/mcp/config', async (req, res) => {
+  app.post('/api/mcp/config', safe(async (req, res) => {
     if (!guard(req)) return res.status(403).json({ error: 'forbidden' });
     if (typeof req.body?.enabled === 'boolean') state.enabled = req.body.enabled;
     if (typeof req.body?.write === 'boolean') state.write = req.body.write;
     if (req.body?.newToken) state.token = crypto.randomBytes(24).toString('base64url');
     await save();
     res.json({ ok: true, enabled: state.enabled, write: state.write, token: state.token });
-  });
-  app.post('/api/mcp/install/claude', async (req, res) => {
+  }));
+  app.post('/api/mcp/install/claude', safe(async (req, res) => {
     if (!guard(req)) return res.status(403).json({ error: 'forbidden' });
     let files;
     if (req.body?.file) {
@@ -182,7 +188,7 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
     }
     if (!state.enabled) { state.enabled = true; await save(); }
     res.json({ ok: true, written });
-  });
+  }));
 
   // ---------- ChatGPT-desktopapp (Codex-configuratie) ----------
   // De ChatGPT-desktopapp deelt zijn MCP-servers met Codex: ~/.codex/config.toml (of $CODEX_HOME/config.toml).
@@ -223,7 +229,7 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
     }
     return out.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd();
   };
-  app.post('/api/mcp/install/chatgpt', async (req, res) => {
+  app.post('/api/mcp/install/chatgpt', safe(async (req, res) => {
     if (!guard(req)) return res.status(403).json({ error: 'forbidden' });
     const file = codexFile();
     let txt = '';
@@ -238,7 +244,7 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
     await fs.writeFile(file, (rest ? rest + '\n\n' : '') + tickToml(), 'utf8');
     if (!state.enabled) { state.enabled = true; await save(); }
     res.json({ ok: true, written: [file] });
-  });
+  }));
 
   // ---------- MCP zelf (Streamable HTTP, alleen JSON-antwoorden) ----------
   const authed = (req) => {
@@ -247,7 +253,7 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
     const want = Buffer.from(state.token || '');
     return got.length === want.length && want.length > 0 && crypto.timingSafeEqual(got, want);
   };
-  app.all('/api/mcp', async (req, res) => {
+  app.all('/api/mcp', safe(async (req, res) => {
     if (req.tickLan) return res.status(403).json({ error: 'forbidden' });
     const o = req.headers.origin;
     if (o && !/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o)) return res.status(403).json({ error: 'forbidden' });
@@ -258,7 +264,7 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
     const out = (await Promise.all(msgs.map((m) => handle(m)))).filter(Boolean);
     if (!out.length) return res.status(202).end();
     res.json(Array.isArray(req.body) ? out : out[0]);
-  });
+  }));
 
   const rpcOk = (id, result) => ({ jsonrpc: '2.0', id, result });
   function rpcErr(id, code, message) { return { jsonrpc: '2.0', id, error: { code, message } }; }

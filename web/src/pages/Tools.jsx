@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { Icon, PageHead, CountUp, delay, SkillIcon, Bar, Gp } from '../components/ui.jsx';
 import { gains, dailyRate, sessionRate, parseXp } from '../lib/xptrack.js';
@@ -279,9 +279,16 @@ function TaxCalc() {
 }
 
 function CombatCalc() {
-  const { levels, game } = useApp();
+  const { levels, game, rsn } = useApp();
   const keys = ['Attack', 'Strength', 'Defence', 'Hitpoints', 'Ranged', 'Magic', 'Prayer'];
-  const [lv, setLv] = useState(() => Object.fromEntries(keys.map((k) => [k, levels[k] ?? (k === 'Hitpoints' ? 10 : 1)])));
+  const fromLevels = () => Object.fromEntries(keys.map((k) => [k, levels[k] ?? (k === 'Hitpoints' ? 10 : 1)]));
+  const [lv, setLv] = useState(fromLevels);
+  // Je levels komen vaak pas binnen na het openen (of je wisselt van account): bijwerken zolang je zelf nog niets
+  // hebt aangepast. Een ander account zet het altijd terug op de levels van dat account.
+  const [edited, setEdited] = useState(false);
+  const levelKey = keys.map((k) => levels[k] ?? '').join(',');
+  useEffect(() => { setEdited(false); }, [rsn]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!edited) setLv(fromLevels()); }, [levelKey, edited]); // eslint-disable-line react-hooks/exhaustive-deps
   if (game !== 'osrs') return null;
   const cb = osrsCombat(lv);
   return (
@@ -289,7 +296,7 @@ function CombatCalc() {
       <div className="row between"><h2 className="h">Combat level</h2><span className="num acc" style={{ fontSize: 34 }}>{cb}</span></div>
       <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))', gap: 10 }}>
         {keys.map((k) => (
-          <label key={k} className="field"><span className="row" style={{ gap: 6 }}><SkillIcon skill={k} size={14} />{k}</span><input className="input mono" type="number" min="1" max="99" value={lv[k]} onChange={(e) => setLv({ ...lv, [k]: Math.max(1, Math.min(99, Number(e.target.value) || 1)) })} /></label>
+          <label key={k} className="field"><span className="row" style={{ gap: 6 }}><SkillIcon skill={k} size={14} />{k}</span><input className="input mono" type="number" min="1" max="99" value={lv[k]} onChange={(e) => { setEdited(true); setLv({ ...lv, [k]: Math.max(1, Math.min(99, Number(e.target.value) || 1)) }); }} /></label>
         ))}
       </div>
       <span className="small muted">Speel met levels om te zien welke skill je het snelst een combat level oplevert.</span>

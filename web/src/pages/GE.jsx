@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, useRef } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { useAsync, getJSON } from '../lib/api.js';
 import { useMarket, buildItems, timeseries, RANGES } from '../lib/market.js';
@@ -132,7 +132,11 @@ export default function GE({ query }) {
   const items = useMemo(() => buildItems(game, m.mapping, m.latest, m.hour, settings), [game, m.mapping, m.latest, m.hour, settings]);
   const byId = useMemo(() => Object.fromEntries(items.map((i) => [i.id, i])), [items]);
   const natureLow = byId[561]?.low;
-  useEffect(() => { if (query.item && byId[query.item]) setSel(Number(query.item)); }, [query.item, byId]);
+  // Een item uit de link (?item=) één keer openen; niet opnieuw bij elke prijsupdate (byId verandert elke minuut)
+  const opened = useRef(null);
+  useEffect(() => {
+    if (query.item && byId[query.item] && opened.current !== query.item) { opened.current = query.item; setSel(Number(query.item)); }
+  }, [query.item, byId]);
 
   const watchIds = new Set((watchlist?.[game] || []).map((w) => w.id));
   const rows = useMemo(() => {

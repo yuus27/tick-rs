@@ -5,6 +5,23 @@ import { nl, short, ago } from '../lib/format.js';
 import { usePriceBook, sellValue, isStale } from '../lib/pricebook.js';
 import { getJSON } from '../lib/api.js';
 import { wealthNow, growth, ratePerDay, flipStats, parseGp, dayKey, adjSince, applyAdj, removeAdj } from '../lib/wealth.js';
+
+// Aantal aanpassen zonder dat een tussenstand (leeg of 0 tijdens het typen) het item meteen verwijdert:
+// opslaan bij Enter of als je het veld verlaat; ongeldig of 0 zet de oude waarde terug (verwijderen gaat via het prullenbakje).
+function QtyInput({ value, onCommit, label }) {
+  const [draft, setDraft] = useState(null);
+  const commit = () => {
+    if (draft == null) return;
+    const n = parseGp(draft);
+    if (n != null && n > 0 && n !== value) onCommit(n);
+    setDraft(null);
+  };
+  return (
+    <input className="input mono" style={{ width: 90, height: 32 }} value={draft ?? value} aria-label={label}
+      onChange={(e) => setDraft(e.target.value)} onBlur={commit}
+      onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); commit(); } if (e.key === 'Escape') setDraft(null); }} />
+  );
+}
 import { Icon, PageHead, Empty, Gp, ItemIcon, Skel, CountUp, Toggle, delay } from '../components/ui.jsx';
 
 const signed = (v) => `${v >= 0 ? '+' : '−'}${short(Math.abs(v))}`;
@@ -181,7 +198,7 @@ function Holdings({ w, book, save }) {
                     {!book?.daily && guide[h.id] != null && <> · gids in-game {short(guide[h.id])}</>}
                   </span>
                 </div>
-                <input className="input mono" style={{ width: 90, height: 32 }} value={h.qty} onChange={(e) => { const n = parseGp(e.target.value); if (n != null) setQ(h.id, n); }} aria-label={`Aantal ${h.name}`} />
+                <QtyInput value={h.qty} onCommit={(n) => setQ(h.id, n)} label={`Aantal ${h.name}`} />
                 <span style={{ minWidth: 90, textAlign: 'right' }}>{p != null ? <Gp value={p * h.qty} size={14} /> : '–'}</span>
                 <button type="button" className="btn sm icon ghost" onClick={() => setQ(h.id, 0)} aria-label={`${h.name} verwijderen`}><Icon name="trash" size={14} /></button>
               </div>

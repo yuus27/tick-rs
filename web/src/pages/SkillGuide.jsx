@@ -211,9 +211,10 @@ export default function SkillGuide({ skill, query }) {
           <div className="col" style={{ gap: 6 }}>
             <span className="small muted">XP tot level</span>
             <div className="row" style={{ gap: 8 }}>
-              <button className="btn sm icon" aria-label="Doel omlaag" onClick={() => setTarget((t) => Math.max((lvl || 1) + 1, t - 1))}><Icon name="minus" size={14} /></button>
+              {/* Nooit onder je volgende level, en nooit boven de max (op 120 zou "omlaag" anders 121 geven) */}
+              <button className="btn sm icon" aria-label="Doel omlaag" disabled={target <= Math.min((lvl || 1) + 1, goalMax(game, known))} onClick={() => setTarget((t) => Math.min(goalMax(game, known), Math.max((lvl || 1) + 1, t - 1)))}><Icon name="minus" size={14} /></button>
               <span className="num" style={{ fontSize: 22, minWidth: 34, textAlign: 'center' }}>{target}</span>
-              <button className="btn sm icon" aria-label="Doel omhoog" onClick={() => setTarget((t) => Math.min(goalMax(game, known), t + 1))}><Icon name="plus" size={14} /></button>
+              <button className="btn sm icon" aria-label="Doel omhoog" disabled={target >= goalMax(game, known)} onClick={() => setTarget((t) => Math.min(goalMax(game, known), t + 1))}><Icon name="plus" size={14} /></button>
             </div>
             <span className="mono small acc">{toTarget != null ? `${nl(toTarget)} XP` : `${nl(xpFor(target, known))} XP totaal`}</span>
           </div>

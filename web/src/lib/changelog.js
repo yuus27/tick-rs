@@ -4,6 +4,17 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.19.2',
+    title: 'Veiliger en betrouwbaarder',
+    items: [
+      { icon: 'shield', text: 'Veiligheid: alleen tick. zelf kan nog back-ups terugzetten, een gekoppelde telefoon kan niet meer bij de AI-koppeling, en LAN uitzetten of een nieuwe koppelcode verbreekt je telefoon meteen.', to: '#/settings' },
+      { icon: 'clock', text: 'Je data blijft bewaard: een back-up terugzetten wist geen doelen van je andere accounts meer, een aantal aanpassen bij Bezittingen verwijdert het item niet meer, en een sessie in het ene spel overschrijft geen lopende sessie in het andere.' },
+      { icon: 'star', text: 'Trainingsadvies: de beste keuze staat niet meer dubbel, mains krijgen geen ironman-methode meer als beste keuze, en op 99 zie je de methode voor daarna. Bij een onbekend level zegt tick. dat eerlijk.', to: '#/skills' },
+      { icon: 'calc', text: 'Kosten per XP: de goedkoopste route rekent overgebleven XP mee en was daardoor soms veel te duur.', to: '#/tools' },
+      { icon: 'chart', text: 'Kleinere fixes: het GE-venster springt niet meer steeds open, het gear-budget snapt "1,5m", "Doel omlaag" op 120 werkt goed, en als de hiscores even niet bereikbaar zijn zegt tick. dat in plaats van "niet gevonden".' },
+    ],
+  },
+  {
     v: '0.19.1',
     title: 'Eerlijkere cijfers',
     items: [

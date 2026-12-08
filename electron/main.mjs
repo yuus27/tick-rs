@@ -5,6 +5,7 @@ import fs from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { isAppUrl, backupDirFor } from './urls.mjs';
 
 const { autoUpdater } = updaterPkg;
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -91,11 +92,11 @@ async function createWindow() {
   win.loadURL(base);
   // Externe links (wiki "↗", nieuwsposts) openen in je gewone browser
   win.webContents.setWindowOpenHandler(({ url }) => {
-    if (/^https?:\/\//.test(url) && !url.startsWith(base)) shell.openExternal(url);
+    if (/^https?:\/\//.test(url) && !isAppUrl(url, base)) shell.openExternal(url);
     return { action: 'deny' };
   });
   win.webContents.on('will-navigate', (e, url) => {
-    if (!url.startsWith(base)) { e.preventDefault(); if (/^https?:\/\//.test(url)) shell.openExternal(url); }
+    if (!isAppUrl(url, base)) { e.preventDefault(); if (/^https?:\/\//.test(url)) shell.openExternal(url); }
   });
   win.webContents.on('before-input-event', (e, input) => {
     if (input.type !== 'keyDown') return;
@@ -224,7 +225,9 @@ ipcMain.handle('tick:pickFolder', async () => {
   return r.canceled ? null : r.filePaths[0] || null;
 });
 ipcMain.handle('tick:openBackups', async (_e, which) => {
-  const dir = which && typeof which === 'string' && path.isAbsolute(which) ? which : path.join(process.env.TICK_DATA_DIR, 'backups');
+  let configuredDir = null;
+  try { configuredDir = JSON.parse(await fs.readFile(path.join(process.env.TICK_DATA_DIR, 'backup.json'), 'utf8')).dir || null; } catch { /* geen eigen map */ }
+  const dir = backupDirFor(which, { dataDir: process.env.TICK_DATA_DIR, configuredDir });
   await fs.mkdir(dir, { recursive: true }).catch(() => {});
   return shell.openPath(dir);
 });

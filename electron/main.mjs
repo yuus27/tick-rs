@@ -18,7 +18,10 @@ const TRAY = path.join(ROOT, 'build', 'tray.png');
 
 // Zelfde naam als de geïnstalleerde app, zodat test- en installatieversie dezelfde datamap delen (%APPDATA%\\tick)
 app.setName('tick');
-if (!app.requestSingleInstanceLock()) app.quit();
+// Draait tick. al? Dan stoppen we hier echt: zonder deze vlag startte een tweede server (op 5181) die de
+// AI-koppeling naar zijn eigen poort liet wijzen en daarna afsloot.
+const FIRST = app.requestSingleInstanceLock();
+if (!FIRST) app.quit();
 app.setAppUserModelId('nl.sensei.tick');
 
 const USER = app.getPath('userData');
@@ -255,6 +258,7 @@ function pollGames() {
 ipcMain.handle('tick:games:get', () => games);
 
 app.whenReady().then(async () => {
+  if (!FIRST) return;
   try {
     await migrate();
     const { startServer } = await import(pathToFileURL(path.join(ROOT, 'server', 'index.js')).href);

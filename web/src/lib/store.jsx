@@ -145,7 +145,8 @@ export function AppProvider({ children }) {
     setPlayer((p) => (p.key === akey ? { ...p, loading: true, error: null } : { data: null, error: null, loading: true, key: akey }));
     playerApi(game, rsn).then(
       (d) => setPlayer((p) => (p.key === akey ? { data: normalizeLevels(game, d), error: null, loading: false, key: akey } : p)),
-      (e) => setPlayer((p) => (p.key === akey ? { data: null, error: e, loading: false, key: akey } : p)),
+      // Mislukt verversen: de vorige data van hetzelfde account houden, anders zijn je levels overal even leeg
+      (e) => setPlayer((p) => (p.key === akey ? { ...p, error: e, loading: false } : p)),
     );
   }, [game, rsn, akey]);
   const player = useMemo(() => (playerRaw.key === akey ? playerRaw : { data: null, error: null, loading: !!rsn, key: akey }), [playerRaw, akey, rsn]);
@@ -252,7 +253,7 @@ export function AppProvider({ children }) {
   }, [update]);
 
   const value = {
-    ready, ...data, goals, sessions, pathway, update, toast, toasts, dismissToast, notify,
+    ready, ...data, goals, allGoals: data.goals || [], sessions, pathway, update, toast, toasts, dismissToast, notify,
     game, cfg, rsn, prevVisit,
     setGame: (g) => withTransition(() => update('settings', (s) => ({ ...s, game: g }))),
     player, levels, loadPlayer, pushHistory,

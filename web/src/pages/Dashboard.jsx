@@ -78,7 +78,7 @@ function NextStep({ goal, rsn }) {
 }
 
 export default function Dashboard() {
-  const { game, cfg, rsn, player, levels, prevVisit, goals, history, settings, questMap, manualQuests, wealth, journal } = useApp();
+  const { game, cfg, rsn, player, loadPlayer, levels, prevVisit, goals, history, settings, questMap, manualQuests, wealth, journal } = useApp();
   const p = player.data;
   const updates = useAsync(() => recentUpdates(game, 6), [game]);
   const m = useMarket(game);
@@ -159,7 +159,9 @@ export default function Dashboard() {
       </section>
 
       {!rsn && <Onboarding />}
-      {rsn && player.error && <section className="card rise row wrap between"><span><b>{rsn}</b> niet gevonden in de {cfg.short}-hiscores.</span><a className="btn sm" href="#/settings">RSN aanpassen</a></section>}
+      {rsn && player.error && (player.error.status === 404
+        ? <section className="card rise row wrap between"><span><b>{rsn}</b> niet gevonden in de {cfg.short}-hiscores.</span><a className="btn sm" href="#/settings">RSN aanpassen</a></section>
+        : <section className="card rise row wrap between"><span>De {cfg.short}-hiscores zijn even niet bereikbaar{player.data ? '; je ziet je laatst opgehaalde levels' : ''}.</span><button type="button" className="btn sm" onClick={loadPlayer}>Opnieuw proberen</button></section>)}
 
       {awayDays != null && awayDays >= 2 && (
         <section className="card accent glow rise row wrap between" style={{ gap: 20, padding: 24, overflow: 'hidden' }}>

@@ -101,18 +101,30 @@ export function usable(list) {
 export function cheapestPath(methods, { fromXp, fromLevel, toLevel, xpFor }) {
   const steps = [];
   let total = 0;
-  for (let l = Math.max(1, fromLevel); l < toLevel; l++) {
-    const start = Math.max(fromXp, xpFor(l));
-    const xp = xpFor(l + 1) - start;
-    if (xp <= 0) continue;
-    const m = usable(methods.filter((x) => x.level <= l)).sort((a, b) => a.perXp - b.perXp)[0];
+  const memo = new Map();
+  const bestAt = (l) => {
+    if (!memo.has(l)) memo.set(l, usable(methods.filter((x) => x.level <= l)).sort((a, b) => a.perXp - b.perXp)[0] || null);
+    return memo.get(l);
+  };
+  // XP die je boven een level uitkomt, telt mee voor het volgende: we houden je echte XP bij (cur) en rekenen
+  // per aaneengesloten stuk met dezelfde methode één keer af naar boven.
+  let cur = fromXp;
+  let l = Math.max(1, fromLevel);
+  while (l < toLevel) {
+    if (xpFor(l + 1) <= cur) { l++; continue; }
+    const m = bestAt(l);
     if (!m) return { steps, total, blocked: l };
+    let to = l + 1;
+    while (to < toLevel && bestAt(to) === m) to++;
+    const xp = xpFor(to) - Math.max(cur, xpFor(l));
     const actions = Math.ceil(xp / m.xp);
     const gp = actions * m.net;
     total += gp;
+    cur = Math.max(cur, xpFor(l)) + actions * m.xp;
     const last = steps[steps.length - 1];
-    if (last && last.m === m) { last.to = l + 1; last.xp += xp; last.actions += actions; last.gp += gp; }
-    else steps.push({ m, from: l, to: l + 1, xp, actions, gp });
+    if (last && last.m === m) { last.to = to; last.xp += xp; last.actions += actions; last.gp += gp; }
+    else steps.push({ m, from: l, to, xp, actions, gp });
+    l = to;
   }
   return { steps, total, blocked: null };
 }

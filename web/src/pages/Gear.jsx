@@ -7,6 +7,7 @@ import { wikiFile } from '../lib/theme.js';
 import { usePriceBook } from '../lib/pricebook.js';
 import { SLOTS, SLOT_NL, STYLES, calcDps, gearOf, swap, fitsStyle } from '../lib/dps.js';
 import Rs3Gear from './Rs3Gear.jsx';
+import { parseGp } from '../lib/wealth.js';
 import { Icon, PageHead, Empty, Gp, Skel, SkelRows, Toggle, ErrorBox, delay } from '../components/ui.jsx';
 
 const DAY = 24 * 3600e3;
@@ -135,7 +136,8 @@ function OsrsGear() {
   const cur = useMemo(() => (target ? calcDps(style, g, lv, target, boosts) : null), [style, g, target, JSON.stringify(boosts), JSON.stringify(lv)]);
 
   const priceOfItem = (it) => book.data?.byId?.[it.id]?.price ?? null;
-  const maxBudget = Number(String(budget).replace(/[^\d.]/g, '')) * (/m/i.test(String(budget)) ? 1e6 : /k/i.test(String(budget)) ? 1e3 : /b/i.test(String(budget)) ? 1e9 : 1) || null;
+  // Zelfde notatie als de rest van de app: "1,5m", "250k", "1.000.000"
+  const maxBudget = parseGp(budget) || null;
 
   // Alle kandidaten: wisselen per slot, DPS-winst per miljoen GP
   const ups = useMemo(() => {

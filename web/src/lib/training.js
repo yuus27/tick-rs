@@ -26,7 +26,9 @@ export function missingFor(m, { levels, quests }) {
   const out = [];
   for (const [s, need] of Object.entries(m.req?.skills || {})) {
     const have = levels?.[s];
-    if (have != null && have < need) out.push({ type: 'skill', skill: s, need, have });
+    // Onbekend level (geen RSN, of spelerdata niet geladen): niet stilletjes als "gehaald" tellen
+    if (have == null) out.push({ type: 'skill', skill: s, need, unknown: true });
+    else if (have < need) out.push({ type: 'skill', skill: s, need, have });
   }
   for (const q of m.req?.quests || []) {
     const st = questStatus(quests, q);
@@ -53,7 +55,11 @@ export function advise(data, { game, skill, level, xp, levels, quests, iron }) {
   if (!s) return null;
   const cap = skillMax(game, skill);
   const lvl = level ?? 1;
-  const here = s.methods.filter((m) => inRange(m, lvl, cap) && (!iron || m.iron !== false));
+  // Ironman-methodes (kind 'iron') alleen voor ironmen: anders kan zo'n methode als "beste haalbare" bovenkomen
+  const fits = s.methods.filter((m) => inRange(m, lvl, cap) && (!iron || m.iron !== false) && (iron || m.kind !== 'iron'));
+  // Op de max telt een range die daar eindigt ook mee; begint er óp dit level een methode van dezelfde soort,
+  // dan gaat die voor (Cooking 99: sailfish 99+ in plaats van de methode tot 99).
+  const here = fits.filter((m) => !(lvl >= m.to && fits.some((o) => o !== m && o.kind === m.kind && o.from === lvl)));
   const withMiss = (m) => ({ ...m, missing: missingFor(m, { levels, quests }) });
   const all = here.map(withMiss);
   // Per soort de eerste die je kunt doen; anders de eerste (met wat je mist)
@@ -90,7 +96,7 @@ export function advise(data, { game, skill, level, xp, levels, quests, iron }) {
     level: lvl,
     main,
     blocked,
-    picks: picks.filter((p) => p.m !== main),
+    picks: picks.filter((p) => p.m !== main && p.m !== blocked),
     next,
     target: target <= cap ? target : null,
     hours: main && xp != null && target <= cap ? hoursTo(main, xp, xpFor(target, skill)) : null,

@@ -51,8 +51,11 @@ export function setupBackup({ app, wrap, UpstreamError, dataDir, store, getStore
     const st = await store();
     if (st.kind !== 'sqlite') throw new Error('Back-ups kunnen alleen met de database (tick.db)');
     await fsp.mkdir(DIR, { recursive: true });
-    const hm = new Date().toTimeString().slice(0, 5).replace(':', '');
-    const name = `tick-${stamp()}${reason === 'auto' ? '' : `-${hm}-${reason}`}.db`;
+    // Tijd tot op de seconde, en nooit een bestaand bestand overschrijven: twee keer terugzetten binnen
+    // dezelfde minuut overschreef anders de veiligheidskopie van je originele data.
+    const hms = new Date().toTimeString().slice(0, 8).replace(/:/g, '');
+    let name = `tick-${stamp()}${reason === 'auto' ? '' : `-${hms}-${reason}`}.db`;
+    if (reason !== 'auto' && fs.existsSync(path.join(DIR, name))) name = name.replace(/\.db$/, `-${Date.now() % 1000}.db`);
     const file = path.join(DIR, name);
     await queue(async () => st.backupTo(file));
     cfg.last = new Date().toISOString();

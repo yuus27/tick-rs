@@ -195,7 +195,8 @@ export function calcDps(style, gear, lv, monster, boosts = {}) {
       typeName = 'powered staff';
     } else {
       const book = boosts.spellbook === 'ancient' ? ANCIENT : STANDARD;
-      const sp = book.find((x) => x[2] <= mag) || book[book.length - 1];
+      // Onder 50 Magic kun je nog geen Ancient-spell casten: dan de beste gewone spell, niet Smoke Rush
+      const sp = book.find((x) => x[2] <= mag) || STANDARD.find((x) => x[2] <= mag) || STANDARD[STANDARD.length - 1];
       base = sp[1];
       speed = 5;
       typeName = sp[0];

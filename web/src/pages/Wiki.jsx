@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { useAsync } from '../lib/api.js';
 import { fullSearch } from '../lib/wiki.js';
@@ -21,6 +21,8 @@ export default function Wiki({ query }) {
   const { game, cfg, history } = useApp();
   const [q, setQ] = useState(query.q || '');
   const term = query.q || '';
+  // Zoek je via de topbar terwijl je hier al bent, dan verandert ?q= zonder dat de pagina opnieuw opent
+  useEffect(() => { setQ(term); }, [term]);
   const { data, error, loading, reload } = useAsync(() => fullSearch(game, term, 25), [game, term], { enabled: !!term });
   const recent = (history || []).filter((h) => h.game === game).slice(0, 12);
 

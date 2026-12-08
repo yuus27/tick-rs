@@ -41,7 +41,8 @@ export function setupLan(app, { dataDir }) {
       return;
     }
     // Geen AI-koppeling en geen LAN-instellingen vanaf het netwerk
-    if (/^\/api\/(mcp|lan)(\/|$)/.test(req.path)) return res.status(403).json({ error: 'Niet vanaf je telefoon' });
+    // (hoofdletterongevoelig, net als de routes van Express zelf: anders komt /api/MCP/info er wel door)
+    if (/^\/+api\/+(mcp|lan)(\/|$)/i.test(req.path)) return res.status(403).json({ error: 'Niet vanaf je telefoon' });
     req.tickLan = true;
     next();
   });
@@ -74,9 +75,17 @@ export function setupLan(app, { dataDir }) {
   }
   async function stop() {
     if (!server) return;
-    await new Promise((r) => server.close(() => r()));
+    const srv = server;
     server = null;
+    // close() wacht op open verbindingen, en de app houdt altijd een live-stream (/api/events) open.
+    // Daarom alle verbindingen van de telefoon direct verbreken, anders blijft uitzetten hangen.
+    const closed = new Promise((r) => srv.close(() => r()));
+    srv.closeAllConnections?.();
+    await closed;
   }
+  // Na een nieuwe koppelcode: bestaande verbindingen (live-stream, keep-alive) verbreken, zodat de oude
+  // cookie meteen niets meer oplevert en de telefoon opnieuw moet koppelen.
+  const kick = () => { server?.closeAllConnections?.(); };
 
   // Alleen tick. op deze PC mag dit regelen
   const local = (req) => !req.tickLan && req.headers['x-tick'] === '1' && (!req.headers.origin || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(req.headers.origin));
@@ -109,6 +118,7 @@ export function setupLan(app, { dataDir }) {
     await ready;
     cfg.token = newToken(); // oude koppelingen werken direct niet meer
     await save();
+    kick();
     res.json({ ok: true });
   });
 

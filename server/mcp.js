@@ -122,6 +122,7 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
 
   // Alleen tick. zelf mag instellingen wijzigen: eigen header (dwingt een CORS-preflight af) en geen vreemde Origin
   const guard = (req) => {
+    if (req.tickLan) return false; // nooit via de telefoonkoppeling
     const o = req.headers.origin;
     if (o && !/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o)) return false;
     return req.headers['x-tick'] === '1';
@@ -247,6 +248,7 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
     return got.length === want.length && want.length > 0 && crypto.timingSafeEqual(got, want);
   };
   app.all('/api/mcp', async (req, res) => {
+    if (req.tickLan) return res.status(403).json({ error: 'forbidden' });
     const o = req.headers.origin;
     if (o && !/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o)) return res.status(403).json({ error: 'forbidden' });
     if (req.method !== 'POST') return res.status(405).set('Allow', 'POST').end();

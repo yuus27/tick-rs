@@ -24,6 +24,13 @@ export function setupBackup({ app, wrap, UpstreamError, dataDir, store, getStore
   try { cfg = { ...cfg, ...JSON.parse(fs.readFileSync(CFG, 'utf8')) }; } catch { /* nog geen instellingen */ }
   const save = () => fsp.writeFile(CFG, JSON.stringify(cfg, null, 2)).catch(() => {});
   const mustLocal = (req) => { if (!local(req)) throw new UpstreamError(403, 'Dit kan alleen op de computer waar tick. draait'); };
+  // Alleen tick. zelf mag back-ups maken, terugzetten of de map wijzigen: eigen header (dwingt bij een andere
+  // website een CORS-preflight af) en geen vreemde Origin. Zonder deze check kan elke website in je browser
+  // een "simpel" POST-verzoek naar 127.0.0.1 sturen en zo je database vervangen.
+  const mustApp = (req) => {
+    const o = req.headers.origin;
+    if (req.headers['x-tick'] !== '1' || (o && !/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o))) throw new UpstreamError(403, 'Alleen tick. zelf mag dit doen');
+  };
 
   async function list(dir, where) {
     try {
@@ -98,11 +105,13 @@ export function setupBackup({ app, wrap, UpstreamError, dataDir, store, getStore
   }));
 
   app.post('/api/backup/now', wrap(async (req, res) => {
+    mustApp(req);
     const r = await backupNow('handmatig');
     res.json({ ok: true, name: r.name });
   }));
 
   app.put('/api/backup/config', express.json(), wrap(async (req, res) => {
+    mustApp(req);
     mustLocal(req);
     const dir = req.body?.dir ? path.resolve(String(req.body.dir)) : null;
     const keep = Math.min(60, Math.max(1, Number(req.body?.keep) || cfg.keep || 7));
@@ -123,6 +132,7 @@ export function setupBackup({ app, wrap, UpstreamError, dataDir, store, getStore
   }));
 
   app.post('/api/backup/restore', express.json(), wrap(async (req, res) => {
+    mustApp(req);
     mustLocal(req);
     const name = String(req.body?.name || '');
     if (!NAME.test(name)) throw new UpstreamError(400, 'Onbekende back-up');
@@ -145,8 +155,8 @@ export function setupBackup({ app, wrap, UpstreamError, dataDir, store, getStore
   }));
 
   // Importeren: een back-upbestand van een andere pc (of van eerder) terugzetten
-  app.post('/api/backup/import', express.raw({ type: '*/*', limit: '300mb' }), wrap(async (req, res) => {
-    mustLocal(req);
+  const appOnly = (req, res, next) => { try { mustApp(req); mustLocal(req); next(); } catch (e) { res.status(e.status || 403).json({ error: e.message }); } };
+  app.post('/api/backup/import', appOnly, express.raw({ type: '*/*', limit: '300mb' }), wrap(async (req, res) => {
     if (!req.body?.length) throw new UpstreamError(400, 'Leeg bestand');
     const tmp = path.join(os.tmpdir(), `tick-import-${Date.now()}.db`);
     await fsp.writeFile(tmp, req.body);

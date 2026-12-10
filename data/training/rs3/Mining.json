@@ -1,6 +1,6 @@
 {
  "skill": "Mining",
- "checked": "2026-12-04",
+ "checked": "2026-12-10",
  "status": "geverifieerd",
  "methods": [
   {
@@ -77,25 +77,23 @@
    "from": 65,
    "to": 120,
    "kind": "alt",
-   "title": "Exalted Quarry (nieuw)",
+   "title": "Exalted Quarry",
    "where": "Ten zuiden van Heathervein, Havenhythe",
-   "why": "Nieuw in 2026: mine essence lumps (65), chunks (85) of slabs (105) en verwerk ze tot essence. Traint Mining en Crafting tegelijk, en de exalted essence kun je bij altaren gebruiken. Volgens spelers sterke XP voor mid- en late game. Exacte XP per uur volgt nog.",
+   "why": "Nieuw in 2026: essence veins (65), essence deposits (85) en large essence deposits (105). Wat je mijnt (lumps, chunks, slabs) verwerk je in de essence processor tot essence voor Runecrafting. Praat eerst met Azur op de onderste verdieping. De XP per uur staat nog niet op de wiki.",
    "effort": "gemiddeld",
    "iron": true,
    "gp": {
     "type": "none"
    },
    "req": {
-    "skills": {
-     "Crafting": 51
-    }
+    "quests": [
+     "Heralds of Crimson"
+    ],
+    "partial": true
    },
    "src": [
     {
      "wiki": "Exalted Quarry"
-    },
-    {
-     "wiki": "Update:Havenhythe Part II: Journey into the East!"
     }
    ]
   },
@@ -155,7 +153,7 @@
    "kind": "afk",
    "title": "Light/dark animica",
    "where": "Lletya, Anachronia",
-   "why": "Iets minder XP dan corrupted ore, maar zonder Prifddinas.",
+   "why": "Rond 100–125K XP per uur, iets minder dan corrupted ore, maar je hebt geen Prifddinas nodig.",
    "effort": "afk",
    "iron": true,
    "xph": [
@@ -204,7 +202,7 @@
    "kind": "best",
    "title": "Primal ores",
    "where": "Daemonheim (promethium-rotsen)",
-   "why": "De high-level ores: sneller naarmate je level stijgt.",
+   "why": "De high-level ores: rond 143K XP per uur vanaf 100, en met boosts minstens 250K vanaf 105 bij de promethium-rotsen op Daemonheim. Vanaf 103 krijg je vaker dubbele ore.",
    "effort": "afk",
    "iron": true,
    "xph": [

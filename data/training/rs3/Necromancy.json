@@ -1,6 +1,6 @@
 {
  "skill": "Necromancy",
- "checked": "2026-12-04",
+ "checked": "2026-12-10",
  "status": "geverifieerd",
  "methods": [
   {
@@ -34,7 +34,7 @@
    "iron": true,
    "gp": {
     "type": "cost",
-    "note": "Rond 280K voor 50 mementos"
+    "note": "Rond 275K voor 50 mementos"
    },
    "src": [
     {
@@ -64,11 +64,11 @@
   {
    "id": "undead",
    "from": 27,
-   "to": 70,
+   "to": 90,
    "kind": "best",
-   "title": "Combat tegen undead",
+   "title": "Combat (bij voorkeur tegen undead)",
    "where": "Bijvoorbeeld bloodvelds rond 60",
-   "why": "Necromancy is sterk tegen undead. Upgrade je gear elke 10 levels. Rond 60 haal je bij bloodvelds zo'n 200K XP per uur.",
+   "why": "Necromancy doet extra schade tegen undead. Upgrade je gear elke 10 levels (behalve T80-armour). Bloodvelds rond 60 geven zo’n 200K XP per uur AFK. Doe tussendoor rituelen voor souls.",
    "effort": "actief",
    "iron": true,
    "xph": [
@@ -103,10 +103,10 @@
    "id": "bogolins",
    "from": 70,
    "to": 120,
-   "kind": "best",
+   "kind": "alt",
    "title": "Sanguine bogolins",
    "where": "Globin Village, ten zuiden van Fenmoor (Havenhythe)",
-   "why": "Ook voor Necromancy de snelste combat-XP vanaf 70: 50% meer XP en altijd agressief. Ze slaan hard, dus zorg voor goede sustain.",
+   "why": "Sterke combat-XP vanaf 70 en bruikbaar tot 120: 50% meer XP en altijd agressief. Je hebt het grootste deel van Heralds of Crimson nodig. Ze slaan hard, dus zorg voor goede sustain.",
    "effort": "actief",
    "iron": true,
    "xph": [
@@ -128,6 +128,9 @@
      "wiki": "Sanguine bogolin"
     },
     {
+     "wiki": "Necromancy training"
+    },
+    {
      "wiki": "Pay-to-play melee training"
     }
    ]
@@ -136,10 +139,10 @@
    "id": "rituals_high",
    "from": 90,
    "to": 120,
-   "kind": "alt",
+   "kind": "best",
    "title": "Powerful rituals",
    "where": "Ritueelplek in Um (of Ungael vanaf 75)",
-   "why": "Volgens de wiki de snelste methode vanaf 90, maar actief en met kosten. Met zes Multiply III-glyphs en een alteration necklace haal je veel meer opbrengst.",
+   "why": "Volgens de wiki de snelste methode vanaf 90, maar actief en met kosten. Met zes Multiply III-glyphs (boost naar 103) en een alteration necklace (77 Crafting, 68 Magic) krijg je +400% opbrengst. Combat is de tragere AFK-optie.",
    "effort": "actief",
    "iron": true,
    "gp": {

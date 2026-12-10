@@ -1,6 +1,6 @@
 {
  "skill": "Woodcutting",
- "checked": "2026-12-04",
+ "checked": "2026-12-10",
  "status": "geverifieerd",
  "methods": [
   {
@@ -10,7 +10,7 @@
    "kind": "best",
    "title": "Normale bomen, oaks, willows",
    "where": "Varrock GE, Draynor",
-   "why": "Gewoon de beste boom voor je level. Haal eerst de dwarven army axe bij Major Mary Rancour.",
+   "why": "Gewoon de beste boom voor je level: rond 11K XP per uur op normale bomen tot 19K op willows. De dwarven army axe (gratis bij Major Mary Rancour) is een prima eerste bijl, al geeft hij sinds 2 december geen extra XP meer.",
    "effort": "afk",
    "iron": true,
    "xph": [
@@ -23,6 +23,9 @@
    "src": [
     {
      "wiki": "Pay-to-play Woodcutting training"
+    },
+    {
+     "wiki": "Update:December 2nd Mega-Patch Notes"
     }
    ]
   },
@@ -32,8 +35,8 @@
    "to": 50,
    "kind": "best",
    "title": "Teaks, dan maples",
-   "where": "Musa Point (of Ape Atoll), Seers' Village",
-   "why": "Teaks liggen ver boven oaks en willows. Maples bij Seers' staan naast een bank.",
+   "where": "Musa Point (teaks), Seers’ Village (maples)",
+   "why": "Teaks tot 40 (rond 34K XP per uur), daarna maples bij Seers’ naast de bank (rond 40K). De teaks op Ape Atoll vragen Deadliest Catch en een begonnen Monkey Madness.",
    "effort": "afk",
    "iron": true,
    "xph": [
@@ -107,7 +110,7 @@
    "kind": "afk",
    "title": "Choking ivy",
    "where": "Diverse plekken (bijvoorbeeld Varrock)",
-   "why": "Lage intensiteit en geen logs om te banken: de AFK-keuze tot 99, met Voice of Seren nog beter.",
+   "why": "Lage intensiteit en geen logs om te banken: de AFK-keuze tot 99. Rond 107–135K XP per uur in de 70, tot 160K in de Crwys-wijk met Voice of Seren en zo’n 170K op 99.",
    "effort": "afk",
    "iron": true,
    "xph": [

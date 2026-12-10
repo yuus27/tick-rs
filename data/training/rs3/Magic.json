@@ -1,6 +1,6 @@
 {
  "skill": "Magic",
- "checked": "2026-12-04",
+ "checked": "2026-12-10",
  "status": "geverifieerd",
  "methods": [
   {
@@ -23,13 +23,56 @@
    ]
   },
   {
-   "id": "shattered_m",
+   "id": "lowcombat",
    "from": 20,
-   "to": 66,
+   "to": 50,
    "kind": "best",
+   "title": "Combat op zombies, dan crocodiles",
+   "where": "Wilderness (zombies), woestijn ten zuidwesten van Pollnivneach (crocodiles)",
+   "why": "Zombies (30–40) zijn zwak tegen fire, crocodiles (40–50) tegen air. Fetid zombies ten noordwesten van Fort Forinthry zijn een alternatief rond 40–50. Big Top Bonanza blijft één keer per week de moeite waard.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Magic training"
+    }
+   ]
+  },
+  {
+   "id": "bloodveld_m",
+   "from": 50,
+   "to": 60,
+   "kind": "best",
+   "title": "Bloodvelds",
+   "where": "Slayer Tower of andere bloodveld-plekken",
+   "why": "Rond 200K XP per uur, als je Chain gebruikt. Je hebt 50 Slayer nodig. Ivar, King of Bones (128K) en de AFK-bandits (100K) zijn alternatieven.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    200000
+   ],
+   "req": {
+    "skills": {
+     "Slayer": 50
+    }
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Magic training"
+    }
+   ]
+  },
+  {
+   "id": "shattered_m",
+   "from": 50,
+   "to": 120,
+   "kind": "alt",
    "title": "Shattered Worlds",
    "where": "Minigame (Shattered Worlds)",
-   "why": "Veilig en gratis: zonder dure runes of risico tot ongeveer 66.",
+   "why": "Vanaf wereld 50 een goede XP-bron, het snelst rond wereld 70–80 met je eigen gear. Geen kosten aan runes of drops.",
    "effort": "gemiddeld",
    "iron": true,
    "gp": {
@@ -38,6 +81,9 @@
    "src": [
     {
      "wiki": "Shattered Worlds"
+    },
+    {
+     "wiki": "Pay-to-play Magic training"
     }
    ]
   },
@@ -66,16 +112,13 @@
    "to": 70,
    "kind": "best",
    "title": "Flesh-hatcher Mhekarnahz",
-   "where": "Instance (entry-level boss)",
-   "why": "50% extra combat-XP; actief, maar de snelste weg naar 70.",
+   "where": "Eigen instance, ingang in de oostelijke Wilderness (level 30)",
+   "why": "50% extra combat-XP en rond 230K XP per uur; actief, maar de snelste weg naar 70. De dungeon zelf telt niet als Wilderness.",
    "effort": "actief",
    "iron": true,
    "xph": [
     230000
    ],
-   "gp": {
-    "type": "profit"
-   },
    "req": {
     "skills": {
      "Dungeoneering": 40
@@ -123,7 +166,7 @@
    "kind": "best",
    "title": "Sanguine bogolins",
    "where": "Globin Village, ten zuiden van Fenmoor (Havenhythe)",
-   "why": "Ze zijn zwak tegen magic en geven 50% meer combat-XP. Vanaf 70 de snelste magic-XP, tot je high-level Slayer-monsters zoals abyssal beasts kunt doen. Ze slaan hard en het is er druk.",
+   "why": "Ze geven 50% meer combat-XP, zijn altijd agressief en er staan er veel. Vanaf 70 de snelste magic-XP: 625–800K per uur. Ze slaan wel hard en raak, en in Fenmoor mag je geen cannon gebruiken.",
    "effort": "actief",
    "iron": true,
    "xph": [
@@ -145,7 +188,7 @@
      "wiki": "Sanguine bogolin"
     },
     {
-     "wiki": "Pay-to-play melee training"
+     "wiki": "Pay-to-play Magic training"
     }
    ]
   },
@@ -180,7 +223,7 @@
    "kind": "cheap",
    "title": "Superglass Make",
    "where": "Bij een bank",
-   "why": "Traint ook Crafting. Met een keybind en bankpreset een snelle, vaak licht winstgevende methode.",
+   "why": "Traint ook Crafting. Eén cast per tick met een keybind en bankpreset: tot 468K XP per uur. Zand en soda ash hebben elk een GE-limiet van 10.000.",
    "effort": "actief",
    "iron": true,
    "xph": [
@@ -228,5 +271,6 @@
     }
    ]
   }
- ]
+ ],
+ "notes": "De wiki-pagina staat als “moet bijgewerkt worden” gemarkeerd (combat-XP sinds 2023). Vanaf 80 zijn muspahs (rond 520K) en ravenous ghouls (rond 550K) ook goed; bogolins blijven sneller."
 }

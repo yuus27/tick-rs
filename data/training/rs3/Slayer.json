@@ -1,16 +1,35 @@
 {
  "skill": "Slayer",
- "checked": "2026-12-04",
- "status": "geverifieerd",
+ "checked": "2026-12-10",
+ "status": "te controleren",
  "methods": [
+  {
+   "id": "quiz",
+   "from": 1,
+   "to": 9,
+   "kind": "best",
+   "title": "Natural history quiz",
+   "where": "Varrock Museum",
+   "why": "De quiz in het museum geeft 1.000 Slayer- en 1.000 Hunter-XP. Daarmee zit je meteen op ongeveer level 9.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Slayer training"
+    }
+   ]
+  },
   {
    "id": "jacq",
    "from": 1,
    "to": 9,
-   "kind": "best",
+   "kind": "alt",
    "title": "Jacquelyn",
    "where": "Lumbridge",
-   "why": "Geeft al Slayer points en heeft geen eisen.",
+   "why": "De eerste master die Slayer points geeft (1 per taak), zonder eisen. Handig om alvast points te sparen.",
    "effort": "actief",
    "iron": true,
    "gp": {
@@ -27,11 +46,36 @@
    "from": 9,
    "to": 45,
    "kind": "best",
-   "title": "Vannaka (of The Raptor)",
-   "where": "Edgeville",
-   "why": "Vannaka vanaf 30 combat. The Raptor schaalt mee met je level maar geeft weinig points op lage levels.",
+   "title": "Taken van de hoogste master die je kunt krijgen",
+   "where": "Vannaka (Edgeville), Mazchna (Canifis)",
+   "why": "Vannaka kan vanaf 30 combat (2 points per taak), Mazchna vanaf 50 combat (4 points). Gebruik The Raptor niet op lage levels: dan geeft hij weinig points.",
    "effort": "actief",
    "iron": true,
+   "src": [
+    {
+     "wiki": "Slayer training"
+    }
+   ]
+  },
+  {
+   "id": "reaper",
+   "from": 45,
+   "to": 75,
+   "kind": "best",
+   "title": "Soul Reaper (taken van Death)",
+   "where": "Death’s Office",
+   "why": "Vanaf 45 Slayer en 50 combat kun je reaper-taken bij Death halen. Volgens de wiki geven die in deze range veel meer XP per uur dan gewone taken: 100 à 250K. Trage taken sla je over voor 30 Slayer points.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    100000,
+    250000
+   ],
+   "req": {
+    "skills": {
+     "Slayer": 45
+    }
+   },
    "src": [
     {
      "wiki": "Slayer training"
@@ -42,10 +86,10 @@
    "id": "chaeldar",
    "from": 45,
    "to": 75,
-   "kind": "best",
-   "title": "Mazchna, dan Chaeldar",
-   "where": "Canifis, Zanaris",
-   "why": "Chaeldar (75 combat, Lost City) geeft 10 points per taak.",
+   "kind": "alt",
+   "title": "Chaeldar",
+   "where": "Zanaris",
+   "why": "Wil je liever gewone taken dan Soul Reaper, neem dan Chaeldar: vanaf 75 combat en Lost City, 10 points per taak.",
    "effort": "actief",
    "iron": true,
    "req": {
@@ -64,14 +108,15 @@
    "from": 75,
    "to": 99,
    "kind": "best",
-   "title": "Sumona, dan Duradel/Lapalok",
-   "where": "Pollnivneach, Shilo Village",
-   "why": "Duradel vanaf 100 combat en 50 Slayer. Rond 90 combat kun je ook The Raptor gebruiken tot je Kuradal hebt.",
+   "title": "Sumona, Duradel/Lapalok en dan Kuradal",
+   "where": "Pollnivneach, Shilo Village, Ancient Cavern",
+   "why": "Gewone taken zijn hier weer beter dan Soul Reaper. Sumona: 90 combat en 35 Slayer (Smoking Kills). Duradel/Lapalok: 100 combat en 50 Slayer (Shilo Village). Kuradal: 110 combat en 75 Slayer (Barbarian Firemaking, of via NPC Contact).",
    "effort": "actief",
    "iron": true,
    "req": {
     "quests": [
-     "Smoking Kills"
+     "Smoking Kills",
+     "Shilo Village"
     ]
    },
    "src": [
@@ -85,16 +130,11 @@
    "from": 99,
    "to": 120,
    "kind": "best",
-   "title": "Kuradal, dan Morvran en Laniakea",
-   "where": "Ancient Cavern, Prifddinas, Anachronia",
-   "why": "Hoe hoger de master, hoe meer points. Blokkeer trage taken (100 points) en sla vervelende over (30 points).",
+   "title": "Morvran of Laniakea, met de Sunken Pyramid",
+   "where": "Prifddinas, Anachronia",
+   "why": "Morvran: 120 combat en 85 Slayer (Plague’s End). Laniakea: 120 combat en 90 Slayer. Vanaf 99 Slayer kun je de Slayer Codex en je eigen dungeon (Sunken Pyramid) gebruiken. Blokkeer trage taken (100 points) en sla vervelende over (30 points).",
    "effort": "actief",
    "iron": true,
-   "req": {
-    "quests": [
-     "Barbarian Firemaking"
-    ]
-   },
    "src": [
     {
      "wiki": "Slayer training"
@@ -102,5 +142,5 @@
    ]
   }
  ],
- "notes": "Sinds de late-game rebalance (november 2026) geven Slayer-masks en -helms geen extra XP of dubbele loot meer, maar de drop rates op Slayer-monsters zijn flink omhoog."
+ "notes": "Sinds de late-game rebalance (23 november 2026) geven Slayer-masks en -helms geen extra XP of dubbele loot meer, en dragon trinkets geen Slayer-XP. De drop rates op Slayer-monsters zijn flink omhoog, en enkele Slayer-eisen zijn verlaagd (bijv. ganodermic beasts 75, legiones 88)."
 }

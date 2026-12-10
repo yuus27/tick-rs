@@ -1,6 +1,6 @@
 {
  "skill": "Thieving",
- "checked": "2026-12-04",
+ "checked": "2026-12-10",
  "status": "geverifieerd",
  "methods": [
   {
@@ -8,20 +8,21 @@
    "from": 1,
    "to": 55,
    "kind": "best",
-   "title": "Bandits pickpocketen",
-   "where": "Pollnivneach",
-   "why": "Auto-pickpocket herhaalt tot je betrapt wordt of je inventory vol is: rustig en snel genoeg voor de eerste levels.",
+   "title": "Pickpocketen: steeds het beste doelwit",
+   "where": "Bijvoorbeeld H.A.M.-leden (15), Menaphite marketeers (46), bandits in de woestijn (53)",
+   "why": "Auto-pickpocket herhaalt tot je betrapt wordt of je inventory vol is. Stap steeds over op het nieuwste doelwit dat je kunt doen: van zo’n 11K XP per uur op level 1 tot ruim 80K rond 53. Menaphite marketeers zijn een makkelijke tussenstap. Dat zijn ideale rates zonder banken en boosts.",
    "effort": "gemiddeld",
    "iron": true,
    "xph": [
-    87000
+    11000,
+    81600
    ],
    "gp": {
     "type": "profit"
    },
    "src": [
     {
-     "wiki": "Pay-to-play Thieving training"
+     "wiki": "Thieving training"
     }
    ]
   },
@@ -30,9 +31,9 @@
    "from": 55,
    "to": 62,
    "kind": "best",
-   "title": "Knights of Ardougne",
-   "where": "Ardougne",
-   "why": "Klassieke pickpocket-plek. Ardougne-achievements maken het beter.",
+   "title": "Knights of Ardougne of bandits in Pollnivneach",
+   "where": "Ardougne of Pollnivneach",
+   "why": "Allebei vanaf 55, rond 87K XP per uur. De Medium Ardougne-achievements maken de knights beter.",
    "effort": "gemiddeld",
    "iron": true,
    "gp": {
@@ -40,8 +41,11 @@
    },
    "src": [
     {
-     "wiki": "Pay-to-play Thieving training"
+     "wiki": "Thieving training"
     }
+   ],
+   "xph": [
+    87400
    ]
   },
   {
@@ -51,19 +55,19 @@
    "kind": "best",
    "title": "Safecracking",
    "where": "Misthalin (62+), Asgarnia (76+), Kandarin (83+)",
-   "why": "Spring tussen kluizen die elke ongeveer 5 minuten resetten. Tot 300K, 500K en 600K XP per uur in de drie regio's. Je moet wel actief zijn. Je hebt de Thieves' Guild-capers nodig om te mogen kraken.",
+   "why": "Spring tussen kluizen die elk ongeveer 5 minuten resetten. Misthalin geeft tot 300K XP per uur, Asgarnia tot 400K en Kandarin tot zo’n 575K. Klik je ook de knipperende kluizen, dan haal je 400K, 500K en 600K. Je moet wel actief zijn en eerst de Thieves’ Guild-capers doen.",
    "effort": "actief",
    "iron": true,
    "xph": [
     300000,
-    600000
+    575000
    ],
    "gp": {
     "type": "profit"
    },
    "src": [
     {
-     "wiki": "Pay-to-play Thieving training"
+     "wiki": "Thieving training"
     }
    ]
   },
@@ -93,7 +97,7 @@
    "kind": "best",
    "title": "Hidden safes",
    "where": "Rogues' Castle, Zemouregal's fort",
-   "why": "Tot 950K XP per uur, met 10 minuten cooldown per kluis.",
+   "why": "Tot 950K XP per uur, maar dat cijfer rekent met de hard Wilderness-achievements. Kluizen in de Wilderness en het fort van Zemouregal hebben 10 minuten cooldown in plaats van 5. Zemouregal’s fort vraagt Curse of Arrav.",
    "effort": "actief",
    "iron": true,
    "xph": [
@@ -109,7 +113,7 @@
    },
    "src": [
     {
-     "wiki": "Pay-to-play Thieving training"
+     "wiki": "Thieving training"
     }
    ]
   },
@@ -119,8 +123,8 @@
    "to": 108,
    "kind": "best",
    "title": "Heist: Vault of Hereditas",
-   "where": "Spreek Liara",
-   "why": "Het nieuwe Heists-systeem (Thieving 120): een actieve route, 1,2 à 1,35M XP per uur.",
+   "where": "Heist (Liara geeft je bij de ingang een buitzak)",
+   "why": "Het Heists-systeem (Thieving 120): een actieve route van 1,2 à 1,35M XP per uur. De kluizen binnen vragen 102 Thieving.",
    "effort": "actief",
    "iron": true,
    "xph": [
@@ -134,7 +138,7 @@
    },
    "src": [
     {
-     "wiki": "Pay-to-play Thieving training"
+     "wiki": "Thieving training"
     },
     {
      "wiki": "Heists"
@@ -147,8 +151,8 @@
    "to": 120,
    "kind": "best",
    "title": "Heist: Asuran Arsenal",
-   "where": "Spreek Liara",
-   "why": "De snelste Thieving-XP: 1,6 à 2,3M per uur. Pas op voor traps: als je doodgaat, ben je je buit kwijt.",
+   "where": "Heist (Liara geeft je bij de ingang een buitzak)",
+   "why": "De snelste Thieving-XP: 1,6 à 2,3M per uur (de hogere rate vanaf 110 met de kluizen, die 114 vragen). Word je betrapt of raak je een trap, dan verlies je een deel van je buit. Je kunt hier ook echt doodgaan, dus neem eten mee.",
    "effort": "actief",
    "iron": true,
    "xph": [
@@ -157,7 +161,7 @@
    ],
    "src": [
     {
-     "wiki": "Pay-to-play Thieving training"
+     "wiki": "Thieving training"
     },
     {
      "wiki": "Heists"

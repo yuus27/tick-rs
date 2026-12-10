@@ -1,33 +1,33 @@
 {
  "skill": "Runecrafting",
- "checked": "2026-12-04",
+ "checked": "2026-12-10",
  "status": "te controleren",
  "methods": [
   {
    "id": "necrotic",
    "from": 1,
-   "to": 20,
+   "to": 90,
    "kind": "best",
-   "title": "Necrotic runes",
-   "where": "City of Um",
-   "why": "Veel sneller dan de Abyss op lage levels.",
+   "title": "Necrotic runes (spirit, bone, flesh, miasma)",
+   "where": "Necromantic Rune Temple, City of Um",
+   "why": "Volgens de overzichtstabel van de wiki sneller dan de Abyss in elke range tot 90: rond 59–87K XP per uur op level 1 tot 194–285K op 75–90. Je maakt ze van impure essence. Spirit kan vanaf 1, bone 20, flesh 40, miasma 60. Geen Wilderness-risico.",
    "effort": "actief",
    "iron": true,
    "xph": [
     59000,
-    180000
+    285000
    ],
-   "gp": {
-    "type": "profit"
-   },
    "req": {
     "quests": [
-     "Necromancy!"
+     "Rune Mythos"
     ]
    },
    "src": [
     {
      "wiki": "Pay-to-play Runecrafting training"
+    },
+    {
+     "wiki": "Runecrafting"
     }
    ]
   },
@@ -38,11 +38,11 @@
    "kind": "afk",
    "title": "Runespan",
    "where": "Wizards' Tower",
-   "why": "Veilig en AFK, zonder essence te kopen. Rond 93K XP per uur op 99.",
+   "why": "Veilig en AFK, zonder essence te kopen. Van zo’n 16,5K XP per uur op level 1 tot rond 93K vanaf 90 op de bovenste verdieping.",
    "effort": "afk",
    "iron": true,
    "xph": [
-    16000,
+    16500,
     93000
    ],
    "gp": {
@@ -58,10 +58,10 @@
    "id": "abyss_rc",
    "from": 20,
    "to": 90,
-   "kind": "best",
+   "kind": "alt",
    "title": "Runes via de Abyss",
    "where": "Abyss (Wilderness)",
-   "why": "De snelste route tot 90. Blood runes vanaf 77 zijn erg winstgevend. Let op: PvP-gebied, je kunt items verliezen.",
+   "why": "De klassieke route via de Abyss. Iets langzamer dan necrotic runes, maar je maakt runes die geld opleveren, vooral blood runes vanaf 77. Let op: je gaat door de Wilderness, dus je kunt items verliezen.",
    "effort": "actief",
    "iron": true,
    "xph": [
@@ -88,8 +88,8 @@
    "to": 105,
    "kind": "best",
    "title": "Soul altar",
-   "where": "Soul altar (fairy ring)",
-   "why": "Heel AFK als je hem eenmaal oplaadt met 400 pure essence: 360–440K XP per uur en winstgevend.",
+   "where": "Soul altar (fairy ring CKQ)",
+   "why": "Heel AFK: je laadt het altaar op met 400 pure essence. Rond 364–436K XP per uur tussen 90 en 105, en winstgevend.",
    "effort": "afk",
    "iron": true,
    "xph": [
@@ -117,14 +117,17 @@
    "kind": "best",
    "title": "Runic attuner",
    "where": "Diverse altaren",
-   "why": "Rond 0,9 à 1,1M XP per uur, maar actief. Met exalted essence kun je per trip twee keer attunen.",
+   "why": "Elke 50e attunement geeft een enorme XP-bonus; op 105 is dat minstens 550K XP in één keer. Realistisch kom je op ongeveer 1M XP per uur, maar je moet actief blijven. Met exalted essence kun je per trip twee keer attunen.",
    "effort": "actief",
    "iron": true,
    "xph": [
     900000,
-    1500000
+    1100000
    ],
    "req": {
+    "skills": {
+     "Runecrafting": 90
+    },
     "quests": [
      "'Phite Club"
     ]
@@ -137,12 +140,12 @@
   },
   {
    "id": "exalted_rc",
-   "from": 65,
+   "from": 30,
    "to": 110,
    "kind": "cheap",
    "title": "Exalted essence",
-   "where": "Altaren (essence uit de Exalted Quarry)",
-   "why": "Nieuw in 2026: een rustiger alternatief met minder klikken. Geen vervanging voor de snelste methodes.",
+   "where": "Altaren (essence die je zelf mijnt)",
+   "why": "Nieuw in 2026: per essence krijg je drie keer zoveel XP en vier keer zoveel runes, met minder klikken. Je moet de essence wel zelf mijnen (65 Mining). Werkt niet samen met een powerburst of sorcery en niet voor Armadyl- en soul runes.",
    "effort": "gemiddeld",
    "iron": true,
    "gp": {
@@ -150,10 +153,22 @@
    },
    "src": [
     {
+     "wiki": "Runecrafting"
+    },
+    {
      "wiki": "Update:Havenhythe Part II: Journey into the East!"
     }
-   ]
+   ],
+   "req": {
+    "skills": {
+     "Mining": 65
+    },
+    "quests": [
+     "Heralds of Crimson"
+    ],
+    "partial": true
+   }
   }
  ],
- "notes": "De wicked hood is bij de late-game rebalance aangepast (teleports en tokens). Wil je elke run maximaal, houd de wiki erbij."
+ "notes": "Sinds de late-game rebalance (23 november 2026) bewaart de wicked hood tot 250 teletabs per soort, kosten die teletabs nog maar 400 Runespan points per 10, en is er een omni altar-teleport (500 points voor 5). De necrotic-sectie op de wiki is nog onvolledig."
 }

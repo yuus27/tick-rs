@@ -1,20 +1,52 @@
 {
  "skill": "Fletching",
- "checked": "2026-12-07",
- "status": "te controleren",
+ "checked": "2026-12-10",
+ "status": "geverifieerd",
  "methods": [
   {
-   "id": "shafts",
+   "id": "arrows",
    "from": 1,
-   "to": 50,
+   "to": 10,
    "kind": "best",
-   "title": "Headless arrows en bogen stringen",
-   "where": "Overal",
-   "why": "Stringen is sneller en winstgevender dan bogen uit logs snijden.",
-   "effort": "gemiddeld",
-   "iron": true,
+   "title": "Pijlen maken (arrowheads op headless arrows)",
+   "where": "Overal (arrowheads en headless arrows via de GE)",
+   "why": "De snelste start: ongeveer 52K XP per uur met bronze arrows. Sinds de mid-game rebalance kun je iron vanaf 10, steel 20, mithril 30, adamant 40 en rune 50 maken. Vanaf 11 zijn darts sneller; pijlen blijven daarna een goedkopere tussenoptie.",
+   "effort": "actief",
+   "iron": false,
+   "xph": [
+    52650,
+    506250
+   ],
    "gp": {
-    "type": "profit"
+    "type": "cost",
+    "note": "Je koopt arrowheads en headless arrows in"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Fletching training"
+    },
+    {
+     "wiki": "2026 mid-game rebalance"
+    }
+   ]
+  },
+  {
+   "id": "darts",
+   "from": 11,
+   "to": 120,
+   "kind": "best",
+   "title": "Darts maken (veren op dart tips)",
+   "where": "Overal (dart tips en veren via de GE)",
+   "why": "Volgens de wiki de snelste Fletching-XP op elk level vanaf 11: van zo’n 97K XP per uur (bronze) via 1M (rune, 81) tot 1,35M (dragon, 95). Wel veel klikken en vanaf iron darts lever je geld in, dus dit is de snelle maar dure route.",
+   "effort": "actief",
+   "iron": false,
+   "xph": [
+    97200,
+    1350000
+   ],
+   "gp": {
+    "type": "cost",
+    "note": "Vanaf iron darts verlies je geld per dart"
    },
    "src": [
     {
@@ -24,38 +56,38 @@
   },
   {
    "id": "string",
-   "from": 50,
-   "to": 65,
-   "kind": "best",
+   "from": 1,
+   "to": 99,
+   "kind": "cheap",
    "title": "Bogen stringen (hoogste soort die je kunt maken)",
    "where": "Bij een bank",
-   "why": "Winstgevend en simpel tot 65. Sinds de mid-game rebalance (juli 2026) kunnen yew-bogen pas vanaf 70.",
+   "why": "Rustig en goedkoop. Stringen gaat sneller dan bogen uit logs snijden: ongeveer 135K XP per uur met acadia shortbows (50), 202K met yew shortbows (70), 247K met magic longbows (85) en 314K met elder longbows (95). Let op de nieuwe levels sinds juli 2026: yew 70/75, magic 80/85, elder 90/95.",
    "effort": "gemiddeld",
    "iron": true,
-   "gp": {
-    "type": "profit"
-   },
    "src": [
     {
      "wiki": "Pay-to-play Fletching training"
     },
     {
-     "wiki": "Fletching"
+     "wiki": "2026 mid-game rebalance"
     }
+   ],
+   "xph": [
+    13500,
+    314280
    ]
   },
   {
    "id": "totems",
    "from": 65,
    "to": 110,
-   "kind": "best",
-   "title": "Totems bouwen (Fenmoor)",
+   "kind": "alt",
+   "title": "Totems bouwen in Fenmoor",
    "where": "Fenmoor, Havenhythe",
-   "why": "Nieuw in 2026: Toad totem vanaf 65, Mollusc vanaf 85, Elemental vanaf 105. Traint Fletching, Woodcutting en ook wat Firemaking. Snel, maar je moet er actief bij blijven. Officiële wereld: 16. Start bij Mossteeth bij Linbog Village.",
+   "why": "Nieuw in 2026 en gratis: je traint Fletching en Woodcutting tegelijk (en wat Firemaking). Op 105 Fletching en Woodcutting haal je 12–13 totems per uur, goed voor ruim 400K Fletching- en zo’n 380K Woodcutting-XP. Je moet er actief bij blijven. Officiële wereld: 16. Start bij Mossteeth in Linbog Village.",
    "effort": "actief",
    "iron": true,
    "xph": [
-    150000,
     400000
    ],
    "gp": {
@@ -72,35 +104,13 @@
    },
    "src": [
     {
-     "wiki": "Fletching"
+     "wiki": "Pay-to-play Fletching training"
     },
     {
      "wiki": "Ironman Mode/Guide/Fletching"
     },
     {
      "wiki": "Update:Havenhythe Part II: Journey into the East!"
-    }
-   ]
-  },
-  {
-   "id": "magiclb",
-   "from": 85,
-   "to": 99,
-   "kind": "cheap",
-   "title": "Magic longbows stringen",
-   "where": "Bij een bank",
-   "why": "Langzaam, maar je verdient er flink aan. Sinds de mid-game rebalance (juli 2026) heb je er 85 Fletching voor nodig.",
-   "effort": "afk",
-   "iron": true,
-   "gp": {
-    "type": "profit"
-   },
-   "src": [
-    {
-     "wiki": "Fletching"
-    },
-    {
-     "wiki": "Pay-to-play Fletching training"
     }
    ]
   },
@@ -158,10 +168,10 @@
    "id": "broad",
    "from": 52,
    "to": 99,
-   "kind": "alt",
+   "kind": "iron",
    "title": "Broad arrows",
    "where": "Overal (arrowheads van een Slayer master)",
-   "why": "Erg snel per actie: 15 XP per pijl. Je koopt eerst de kennis met Slayer points en daarna arrowheads bij een Slayer master; die voorraad is beperkt, dus je kunt het niet onbeperkt doen.",
+   "why": "Voor ironmen de snelste methode: 15 XP per pijl, rond 600K XP per uur. Je koopt eerst de kennis met Slayer points en daarna arrowheads bij een Slayer master. De voorraad is beperkt (ongeveer 21.000 arrowheads per week), dus je kunt het niet onbeperkt doen.",
    "effort": "gemiddeld",
    "iron": true,
    "gp": {
@@ -169,13 +179,39 @@
    },
    "src": [
     {
-     "wiki": "Fletching"
+     "wiki": "Pay-to-play Fletching training"
     },
     {
      "wiki": "Ironman Mode/Guide/Fletching"
     }
+   ],
+   "xph": [
+    607500
+   ]
+  },
+  {
+   "id": "ascension",
+   "from": 90,
+   "to": 120,
+   "kind": "alt",
+   "title": "Ascension bolts",
+   "where": "Bij een bank (ascension shards via de GE)",
+   "why": "Snel en volgens de wiki winstgevend: 20 XP per bolt en rond 540K XP per uur. Je kunt maar 10.000 shards per 4 uur kopen op de GE, dus je zit aan een limiet. Hoeveel je verdient wisselt sterk met de prijzen.",
+   "effort": "actief",
+   "iron": false,
+   "xph": [
+    540000
+   ],
+   "gp": {
+    "type": "profit",
+    "note": "Afhankelijk van de prijs van shards en bolts"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Fletching training"
+    }
    ]
   }
  ],
- "notes": "De mid-game rebalance van juli 2026 heeft bogen en kruisbogen opnieuw ingedeeld (yew-bogen vanaf 70, magic longbows vanaf 85). De wiki-trainingspagina is nog niet bijgewerkt en kon deze week niet gelezen worden."
+ "notes": "De mid-game rebalance van juli 2026 heeft bogen en pijlen opnieuw ingedeeld: yew-bogen vanaf 70/75, magic 80/85, rune arrows vanaf 50. Darts en broad arrows zijn niet veranderd. XP per uur is zonder boosts."
 }

@@ -1,7 +1,7 @@
 {
  "skill": "Dungeoneering",
- "checked": "2026-12-07",
- "status": "te controleren",
+ "checked": "2026-12-10",
+ "status": "geverifieerd",
  "methods": [
   {
    "id": "sinkholes",
@@ -32,7 +32,7 @@
    "kind": "best",
    "title": "Floors in Daemonheim",
    "where": "Daemonheim",
-   "why": "Doe steeds je hoogste nieuwe floor, want de eerste keer geeft bonus-XP. Tot ongeveer floor 18 zijn small dungeons het snelst, daarna large dungeons met een groep van 5 (solo: medium). Rush door en sla bonuskamers over.",
+   "why": "Doe steeds je hoogste nieuwe floor, want de eerste keer geeft bonus-XP, en altijd op hoge complexity. Tot ongeveer floor 18 zijn small dungeons het snelst, daarna large met 5 spelers (solo: medium). Rush door en sla bonuskamers over. Elke dood kost 6% XP (tot 24%).",
    "effort": "actief",
    "iron": true,
    "gp": {
@@ -54,7 +54,7 @@
    "kind": "alt",
    "title": "Elite dungeons",
    "where": "Daemonheim",
-   "why": "Combineer combat met Dungeoneering-XP: je krijgt XP naar de schade die je doet. Elke dag krijgt één elite dungeon 25% extra Dungeoneering-XP.",
+   "why": "Combineer combat met Dungeoneering-XP. Met een team van drie haal je ruim 130K XP per uur als je alleen de eerste monsters en minibosses doet. Je hebt rond 80+ combat nodig; de Dragonkin Laboratory is de makkelijkste om mee te beginnen.",
    "effort": "actief",
    "iron": true,
    "gp": {
@@ -62,10 +62,40 @@
    },
    "src": [
     {
+     "wiki": "Pay-to-play Dungeoneering training"
+    },
+    {
      "wiki": "Elite Dungeons"
+    }
+   ],
+   "xph": [
+    130000
+   ]
+  },
+  {
+   "id": "digsite",
+   "from": 1,
+   "to": 120,
+   "kind": "afk",
+   "title": "Daemonheim Dig Site (Archaeology)",
+   "where": "Daemonheim",
+   "why": "Collecties op de Daemonheim Dig Site leveren Dungeoneering-XP op zonder combat. Op 120 Dungeoneering en 99 Archaeology is dat volgens de wiki ruim 100K XP per uur. Je hebt hoge Archaeology nodig (Dragonkin V vanaf 77).",
+   "effort": "afk",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "skills": {
+     "Archaeology": 77
+    }
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Dungeoneering training"
     }
    ]
   }
  ],
- "notes": "De wiki-trainingspagina is nog onvolledig. Sinds 2 december 2026 koop je Dungeoneering-tools bij de Smuggler en zet je ze zelf op je toolbelt."
+ "notes": "Sinds 2 december 2026 koop je Dungeoneering-tools bij de Smuggler en zet je ze zelf op je toolbelt. De boten naar Daemonheim zijn weg; gebruik je ring of kinship."
 }

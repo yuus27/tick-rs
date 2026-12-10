@@ -1,16 +1,16 @@
 {
  "skill": "Archaeology",
- "checked": "2026-12-04",
- "status": "te controleren",
+ "checked": "2026-12-10",
+ "status": "geverifieerd",
  "methods": [
   {
    "id": "tut",
    "from": 1,
    "to": 12,
    "kind": "best",
-   "title": "Tutorial en Kharid-et",
-   "where": "Varrock Dig Site, Kharid-et",
-   "why": "Rond de tutorial af en graaf daarna bij venator remains.",
+   "title": "Archaeology 101 en Kharid-et",
+   "where": "Archaeology Campus, daarna Kharid-et",
+   "why": "Sinds 2 december 2026 is de tutorial een quest: Archaeology 101. Daarna graaf je bij de venator remains in Kharid-et tot 12.",
    "effort": "afk",
    "iron": true,
    "gp": {
@@ -19,6 +19,9 @@
    "src": [
     {
      "wiki": "Archaeology training"
+    },
+    {
+     "wiki": "Update:December 2nd Mega-Patch Notes"
     }
    ]
   },
@@ -29,7 +32,7 @@
    "kind": "best",
    "title": "De beste hotspot voor je level",
    "where": "Kharid-et, Infernal Source, Everlight",
-   "why": "Ga steeds naar de nieuwste hotspot die je kunt doen en lever collecties in voor extra XP.",
+   "why": "Ga steeds naar de nieuwste hotspot die je kunt doen (Kharid-et, Infernal Source vanaf 20, Everlight vanaf 42) en los de mysteries op die nieuwe plekken openen. Lever collecties in voor extra XP.",
    "effort": "afk",
    "iron": true,
    "gp": {
@@ -46,9 +49,9 @@
    "from": 52,
    "to": 76,
    "kind": "best",
-   "title": "Moonrise en Senntisten",
-   "where": "Moonrise Temple (52+, 59+, 75+), Senntisten",
-   "why": "Moonrise (Havenhythe, 2026) heeft hotspots op 52, 59 en 75. Daartussen zijn Senntisten en Everlight sterk.",
+   "title": "Moonrise Temple en Senntisten",
+   "where": "Moonrise Temple (52+, 59+, 66+, 75+), Senntisten (60+), Everlight",
+   "why": "Moonrise heeft hotspots op 52, 59, 66 en 75. Daartussen zijn Senntisten (vanaf 60) en Everlight sterk. Haal op 70 de Associate-kwalificatie: die heb je nodig voor Stormguard Citadel (70) en Warforge (76).",
    "effort": "afk",
    "iron": true,
    "gp": {
@@ -68,11 +71,30 @@
   {
    "id": "warforge",
    "from": 76,
-   "to": 120,
+   "to": 90,
    "kind": "best",
    "title": "Warforge",
    "where": "Warforge (76+, 83+, 89+)",
-   "why": "Grote collectie-beloningen: Green Gobbo Goodies I en II geven 35K en 61K XP per collectie.",
+   "why": "Grote collectie-beloningen: Green Gobbo Goodies I (vanaf 83) geeft zo’n 34,5K XP en II (vanaf 89) zo’n 60,7K XP per collectie. De wiki raadt aan zoveel mogelijk tijd op Warforge door te brengen in plaats van Stormguard.",
+   "effort": "afk",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Archaeology training"
+    }
+   ]
+  },
+  {
+   "id": "late",
+   "from": 90,
+   "to": 120,
+   "kind": "best",
+   "title": "De beste hotspot voor je level",
+   "where": "Orthen (90+), Kharid-et, Stormguard, Warforge, Infernal Source",
+   "why": "Vanaf 90 wissel je vaak van hotspot. Met een goede mattock en het volle outfit kom je rond 117K XP per uur op 91 en ongeveer 210K op 104 (hellfire forges in de Infernal Source, die de wiki boven de Warforge-scrap piles verkiest).",
    "effort": "afk",
    "iron": true,
    "gp": {
@@ -85,5 +107,5 @@
    ]
   }
  ],
- "notes": "Signs of the porter sturen je materialen naar de bank, zodat je langer AFK kunt graven."
+ "notes": "Signs of the porter sturen je materialen naar de bank, zodat je langer AFK kunt graven. Het archaeologist’s outfit (vanaf 70) geeft samen 6% extra XP."
 }

@@ -1,6 +1,6 @@
 {
  "skill": "Ranged",
- "checked": "2026-12-04",
+ "checked": "2026-12-10",
  "status": "geverifieerd",
  "methods": [
   {
@@ -31,8 +31,8 @@
    "to": 66,
    "kind": "alt",
    "title": "Ivar, King of Bones",
-   "where": "Visions of Havenhythe (instance)",
-   "why": "Goede XP rond 50–60 en elke kill geeft een colossal bone (400 Prayer-XP als je hem begraaft).",
+   "where": "Hollow Hill, Havenhythe (instance)",
+   "why": "Een boss (combat level 206) die goede XP geeft rond 50–60. Elke kill levert ook een colossal bone op voor Prayer-XP.",
    "effort": "actief",
    "iron": true,
    "xph": [
@@ -41,10 +41,12 @@
    "req": {
     "quests": [
      "Visions of Havenhythe"
-    ],
-    "partial": true
+    ]
    },
    "src": [
+    {
+     "wiki": "Ivar, King of Bones"
+    },
     {
      "wiki": "Pay-to-play Magic training"
     }
@@ -77,13 +79,10 @@
    "to": 70,
    "kind": "best",
    "title": "Flesh-hatcher Mhekarnahz",
-   "where": "Instance (entry-level boss)",
-   "why": "50% extra combat-XP per schade, de snelste route richting 70.",
+   "where": "Eigen instance, ingang in de oostelijke Wilderness (level 30)",
+   "why": "Deze boss geeft, net als sanguine bogolins, 50% extra combat-XP. De dungeon zelf telt niet als Wilderness, dus je loopt daar geen PvP-risico. Een snelle route richting 70.",
    "effort": "actief",
    "iron": true,
-   "gp": {
-    "type": "profit"
-   },
    "req": {
     "skills": {
      "Dungeoneering": 40
@@ -102,11 +101,11 @@
    "kind": "best",
    "title": "Sanguine bogolins",
    "where": "Globin Village, ten zuiden van Fenmoor (Havenhythe)",
-   "why": "Ze geven 50% meer combat-XP dan andere monsters met evenveel life points en zijn altijd agressief. Met een Havensilver-bow of -wapen (+2) doe je extra schade en raak je veel vaker. Ze slaan wel hard en het is er vaak druk, dus neem goede sustain mee. Crimson ichor-drops maken het bovendien winstgevend.",
+   "why": "Ze geven 50% meer combat-XP dan andere monsters met evenveel life points en zijn altijd agressief. Havensilver-ammo (+2 bolts maak je met 65 Fletching) doet er extra schade. Ze slaan wel hard en het is er vaak druk, dus neem goede sustain mee. Crimson ichor-drops maken het winstgevend.",
    "effort": "actief",
    "iron": true,
    "xph": [
-    880000,
+    740000,
     1000000
    ],
    "gp": {
@@ -124,6 +123,9 @@
      "wiki": "Sanguine bogolin"
     },
     {
+     "wiki": "Pay-to-play Ranged training"
+    },
+    {
      "wiki": "Pay-to-play melee training"
     }
    ]
@@ -139,7 +141,7 @@
    "effort": "afk",
    "iron": true,
    "xph": [
-    450000,
+    470000,
     490000
    ],
    "req": {
@@ -148,6 +150,9 @@
     ]
    },
    "src": [
+    {
+     "wiki": "Pay-to-play Ranged training"
+    },
     {
      "wiki": "Pay-to-play melee training"
     }

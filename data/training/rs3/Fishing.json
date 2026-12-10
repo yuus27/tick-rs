@@ -1,7 +1,7 @@
 {
  "skill": "Fishing",
- "checked": "2026-12-07",
- "status": "te controleren",
+ "checked": "2026-12-10",
+ "status": "geverifieerd",
  "methods": [
   {
    "id": "cray",
@@ -183,7 +183,7 @@
    "kind": "best",
    "title": "Viskwekerij in Wendlewick",
    "where": "Wendlewick, Havenhythe",
-   "why": "Je beheert tot vier visbassins: vissen erin, voeren, algen weghalen en oogsten. Rond 66K XP per uur met lobsters (45), 110K met swordfish erbij (55) en volgens de wiki tot 200–250K met shark (79) en giant crayfish (84), al zijn die laatste cijfers nog niet bevestigd. Bassins repareren kost Construction-materialen.",
+   "why": "Je beheert tot vier visbassins: vissen erin, voeren, algen weghalen en oogsten. Rond 60–66K XP per uur met lobsters (45) en 110K met swordfish erbij (55). Shark (79) en giant crayfish (84) zouden 200–250K halen, maar dat is nog niet bevestigd. Nieuwe bassins vragen 50/70/80 Construction en de achievement Trader Woes.",
    "effort": "actief",
    "iron": true,
    "xph": [

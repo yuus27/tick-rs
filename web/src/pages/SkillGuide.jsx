@@ -9,6 +9,7 @@ import { href, wikiHref } from '../lib/router.js';
 import { nl, short } from '../lib/format.js';
 import { xpFor, levelFor } from '../lib/xp.js';
 import TrainingAdvice from '../components/TrainingAdvice.jsx';
+import { parseRange, routeGroups, currentStep, stepDone } from '../lib/guideRoute.js';
 
 const MODES = [
   ['advies', 'tick. advies', 'Eén duidelijke keuze voor jouw level, afgestemd op je account en actueel gehouden'],
@@ -19,14 +20,7 @@ const MODES = [
   ['main', 'Overzicht', 'Skillpagina: unlocks en mechanics'],
 ];
 
-export function parseRange(line) {
-  const t = stripTags(line);
-  const m = t.match(/(\d{1,3})\s*(?:[-–—]|to|tot)\s*(\d{1,3})/i);
-  if (m) { const a = +m[1], b = +m[2]; if (a >= 1 && b <= 126 && b >= a) return [a, b]; }
-  const s = t.match(/^\s*(?:level\s*)?(\d{1,3})\s*\+?\s*$/i) || t.match(/^\s*levels?\s*(\d{1,3})\+?/i);
-  if (s) return [+s[1], +s[1]];
-  return null;
-}
+export { parseRange };
 
 function GuideTab({ skill, mode, mine }) {
   const { game } = useApp();
@@ -41,9 +35,9 @@ function GuideTab({ skill, mode, mine }) {
   const view = useMemo(() => {
     if (!g.data?.p) return null;
     const root = toDoc(game, g.data.p.text);
-    const secs = (g.data.p.sections || []).map((s) => ({ ...s, range: parseRange(s.line), text: stripTags(s.line) }));
-    const steps = secs.filter((s) => s.range);
-    return { html: root.innerHTML, steps, toc: secs.filter((s) => s.toclevel <= 2) };
+    const secs = (g.data.p.sections || []).map((s) => ({ ...s, text: stripTags(s.line) }));
+    const { main, other } = routeGroups(g.data.p.sections);
+    return { html: root.innerHTML, steps: main?.steps || [], other, toc: secs.filter((s) => s.toclevel <= 2) };
   }, [g.data, game]);
 
   useEffect(() => {
@@ -60,7 +54,7 @@ function GuideTab({ skill, mode, mine }) {
     );
   }
   const cur = mine ?? 1;
-  const nowIdx = view.steps.findIndex((s) => cur >= s.range[0] && cur < Math.max(s.range[1], s.range[0] + 1));
+  const nowIdx = currentStep(view.steps, cur);
   return (
     <div className="row" style={{ alignItems: 'flex-start', gap: 20 }} ref={ref}>
       <aside className="sticky col" style={{ width: 270, flex: 'none', gap: 12, maxHeight: 'calc(100vh - 110px)', overflowY: 'auto' }}>
@@ -69,7 +63,7 @@ function GuideTab({ skill, mode, mine }) {
           <div className="route">
             <div className="nav-title" style={{ padding: '4px 0 10px' }}>Jouw route</div>
             {view.steps.map((s, i) => {
-              const done = cur >= Math.max(s.range[1], s.range[0] + 1) && s.range[1] !== s.range[0];
+              const done = stepDone(s, cur);
               const now = i === nowIdx;
               return (
                 <a key={s.anchor + i} href="javascript:void(0)" className={`route-step ${done ? 'done' : ''} ${now ? 'now' : ''} rise`} style={delay(i, 0.05, 0.03)} onClick={() => scrollToAnchor(ref.current, s.anchor)}>
@@ -81,6 +75,19 @@ function GuideTab({ skill, mode, mine }) {
                 </a>
               );
             })}
+            {view.other.map((o) => (
+              <div key={o.parent} className="col" style={{ gap: 2, marginTop: 14 }}>
+                <div className="nav-title" style={{ padding: '4px 0 6px' }}>{o.title || 'Ook op deze pagina'}</div>
+                {o.steps.map((s) => {
+                  const here = currentStep([s], cur) === 0;
+                  return (
+                    <a key={s.anchor} href="javascript:void(0)" className="small" style={{ padding: '3px 0', fontWeight: here ? 700 : 500, color: here ? 'var(--acc)' : undefined }} onClick={() => scrollToAnchor(ref.current, s.anchor)}>
+                      {s.text}{here ? ` · jij (${cur})` : ''}
+                    </a>
+                  );
+                })}
+              </div>
+            ))}
           </div>
         ) : (
           <nav className="toc card" style={{ padding: 10 }}>

@@ -4,6 +4,15 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.19.3',
+    title: 'Mooiere skill guides en nieuwe meta',
+    items: [
+      { icon: 'book', text: 'Skill guides: tabellen van de wiki breken getallen en korte koppen niet meer midden in het woord af ("Ti/er", "40,3/37,831"). Te brede tabellen scroll je opzij.' },
+      { icon: 'route', text: '"Jouw route" volgt nu één echte level-route van de pagina (bij Necromancy: Combat training 1–120), staat bij de juiste stap, en toont andere level-blokken (zoals High-level rituals) er klein onder.' },
+      { icon: 'spark', text: 'Nieuw trainingsadvies voor Fletching (darts), Runecrafting (necrotic runes), Archaeology (90–120), Dungeoneering (Daemonheim Dig Site), Ranged en Fishing, nagelopen tegen de wiki en de patch van 2 december.' },
+    ],
+  },
+  {
     v: '0.19.2',
     title: 'Veiliger en betrouwbaarder',
     items: [

@@ -287,6 +287,11 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 .wiki table { border-collapse: collapse; width: 100%; font-size: 13.5px; line-height: 1.45; }
 .wiki th { background: var(--s2); color: var(--tx); text-align: left; font-weight: 600; padding: 9px 11px; border-bottom: 1px solid var(--line2); }
 .wiki td { padding: 8px 11px; border-top: 1px solid #191D25; vertical-align: top; }
+/* In tabellen niet midden in woorden en getallen afbreken: "anywhere" maakte kolommen 1 teken breed ("Ti/er", "9/3").
+   Te brede tabellen scrollen binnen .tbl. */
+.wiki table { overflow-wrap: normal; }
+.wiki th, .wiki td { overflow-wrap: break-word; }
+
 .wiki tr:hover td { background: rgba(255,255,255,.015); }
 .wiki .infobox, .wiki .infobox-wrapper, .wiki .rsw-infobox { float: right; clear: right; width: 300px; margin: 0 0 16px 22px; }
 .wiki .tbl:has(.infobox) { float: right; clear: right; width: 310px; margin: 0 0 16px 22px; }

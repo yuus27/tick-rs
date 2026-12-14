@@ -5,7 +5,7 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 export const CHANGELOG = [
   {
     v: '0.21.0',
-    title: 'Doelen met een plan',
+    title: 'Doelen met een plan, Necromancy en Slayer',
     items: [
       { icon: 'check', text: 'Gehaalde doelen (skill, quest, GP en plannen) vinkt tick. vanzelf af, met een melding "Doel behaald". Ze staan daarna onder Behaald, niet meer tussen je open doelen. Zelf afvinken, heropenen en verwijderen (met ongedaan maken) kan ook.', to: '#/goals' },
       { icon: 'steps', text: 'Doelen met een plan: een checklist met materialen, aantallen en wat ze kosten, zoals "Tier 60-deathwarden-robes". Levels in je plan vinkt tick. zelf af. De route uit Kosten per XP kun je als plan opslaan.', to: '#/goals' },
@@ -13,6 +13,9 @@ export const CHANGELOG = [
       { icon: 'lock', text: 'AI-koppeling: kies per onderwerp wat de AI mag wijzigen (doelen, watchlist, stappenplan, pins, flips, cash, sessies). Het AI-logboek toont elke wijziging met een knop om hem terug te draaien.', to: '#/settings' },
       { icon: 'refresh', text: 'Back-up importeren werkt nu met .db én de oude .json-export, en tick. maakt eerst een kopie van nu. Op je telefoon zeggen instellingen die alleen op de pc kunnen dat ook duidelijk.', to: '#/settings' },
       { icon: 'chart', text: 'Progressie telt per dag eerlijker: stond tick. een tijd uit, dan verdeelt het bij RS3 je XP over de dagen met de level-ups uit je Adventurer\'s Log. Wat niet te plaatsen is, krijgt de melding "inclusief inhaal-synchronisatie" en telt niet als record.', to: '#/progress' },
+      { icon: 'shield', text: 'Necromancy-uitrusting (Gear → Necromancy): Kili\'s robes en wapens per tier, met je volgende stap, wat je nog mist (levels, Kili-taak, quest, zelf gemaakt) en wat upgraden of kopen kost.', to: '#/gear' },
+      { icon: 'coins', text: 'Ghostly ink-calculator op de Money-pagina: winst en XP per uur per inktsoort, hoeveel de koop-limiet van necroplasm toelaat, en een timer die meldt wanneer je koop-limiet weer vrij is.', to: '#/money' },
+      { icon: 'sword', text: 'Slayer-taken vergelijken (PvM): de kans op elke taak bij je Slayer master (standaard Chaeldar), gemiddelde XP per taak en welke taken je het best blokkeert of overslaat.', to: '#/pvm' },
     ],
   },
   {

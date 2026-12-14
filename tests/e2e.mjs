@@ -48,6 +48,9 @@ async function apiChecks() {
   const gd = await api('/api/rs3/data/gear');
   if (JSON.stringify(gd.body?.items?.find((x) => x.n === 'Death guard (tier 90)')?.r) !== '[["Necromancy",90],["Prayer",60]]') fail('/api/rs3/data/gear', 'draag-eisen ontbreken');
   if (!gd.body?.drops?.['Bandos chestplate'] || !gd.body?.make?.['Rune platebody'] || !gd.body?.shops?.['Rune platebody'] || gd.body?.shops?.['Mithril platebody'] || !gd.body?.usage?.['Torva platebody']) fail('/api/rs3/data/gear', 'herkomst of gebruikskosten ontbreken');
+  const sl = await api('/api/rs3/slayer/chaeldar');
+  if (sl.status !== 200 || sl.body?.master !== 'Chaeldar' || sl.body?.tasks?.length !== 4 || JSON.stringify(sl.body.tasks[1].xp) !== '[161.2,161.2]' || sl.body.from !== 'wiki') fail('/api/rs3/slayer', `status ${sl.status}, ${JSON.stringify(sl.body).slice(0, 160)}`);
+  if ((await api('/api/rs3/slayer/Iemand')).status !== 404) fail('/api/rs3/slayer', 'onbekende master geeft geen 404');
   // AI-koppeling (MCP): alle tools en snelle vragen, lezen werkt, toevoegen alleen met de schakelaar
   await seed('rs3');
   await api('/api/mcp/config', { method: 'POST', body: JSON.stringify({ enabled: true, write: false }) });
@@ -56,12 +59,12 @@ async function apiChecks() {
   const rpc = async (method, params) => (await fetch(BASE + '/api/mcp', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + mi.token }, body: JSON.stringify({ jsonrpc: '2.0', id: ++rid, method, params }) })).json();
   const tl = await rpc('tools/list');
   const names = (tl.result?.tools || []).map((x) => x.name);
-  if (names.length < 35 || !names.includes('complete_goal') || !names.includes('remove_goal')) fail('mcp tools/list', `maar ${names.length} tools`);
+  if (names.length < 38 || !names.includes('complete_goal') || !names.includes('remove_goal')) fail('mcp tools/list', `maar ${names.length} tools`);
   const pl = await rpc('prompts/list');
   if ((pl.result?.prompts || []).length < 6) fail('mcp prompts/list', JSON.stringify(pl).slice(0, 120));
   const pg = await rpc('prompts/get', { name: 'skill_plan', arguments: { skill: 'Herblore' } });
   if (!/Herblore naar level 99/.test(pg.result?.messages?.[0]?.content?.text || '')) fail('mcp prompts/get', JSON.stringify(pg).slice(0, 160));
-  const reads = [['rs3_gear_advice', {}, 'slots'], ['rs3_xp_cost', { skill: 'Herblore' }, 'cheapestPath'], ['rs3_invention', { component: 'Living components' }, 'cheapest'], ['rs3_archaeology', {}, 'bestHotspots'], ['rs3_clue', { text: 'real na' }, 'Ranael'], ['rs3_achievements', { status: 'all' }, 'categories'], ['progress_compare', {}, 'period'], ['activity_log', {}, 'events'], ['get_notifications', {}, 'notifications'], ['map_search', { query: 'bank' }, 'results'], ['map_route', { from: 'Lumbridge', to: '3165,3485' }, 'options']];
+  const reads = [['rs3_gear_advice', {}, 'slots'], ['rs3_necro_gear', {}, 'Death guard (tier 80)'], ['rs3_ghostly_ink', {}, 'Regular ghostly ink'], ['rs3_slayer_tasks', {}, 'averageSlayerXpPerTask'], ['rs3_xp_cost', { skill: 'Herblore' }, 'cheapestPath'], ['rs3_invention', { component: 'Living components' }, 'cheapest'], ['rs3_archaeology', {}, 'bestHotspots'], ['rs3_clue', { text: 'real na' }, 'Ranael'], ['rs3_achievements', { status: 'all' }, 'categories'], ['progress_compare', {}, 'period'], ['activity_log', {}, 'events'], ['get_notifications', {}, 'notifications'], ['map_search', { query: 'bank' }, 'results'], ['map_route', { from: 'Lumbridge', to: '3165,3485' }, 'options']];
   for (const [n, args, want] of reads) {
     const r = await rpc('tools/call', { name: n, arguments: args });
     const txt = r.result?.content?.[0]?.text || '';
@@ -138,6 +141,16 @@ async function pages(browser, game, mobile, look) {
       const sw = await pg.evaluate(() => document.documentElement.scrollWidth);
       if (sw > 392) fail(`${where} #/${r}`, `horizontaal scrollen (${sw}px breed)`);
     }
+  }
+  // RS3: ook het Necromancy-tabblad van de Gear-pagina
+  if (game === 'rs3') {
+    current = 'gear (necromancy)';
+    await api('/api/store/gear', { method: 'PUT', body: JSON.stringify({ rs3: { tab: 'necro' } }) });
+    await pg.goto(`${BASE}/#/gear`);
+    await pg.reload();
+    try { await pg.waitForSelector('text=Deathwarden', { timeout: 15000 }); } catch { fail(`${where} #/gear`, 'Necromancy-tabblad laadt niet'); }
+    if (mobile) { const sw = await pg.evaluate(() => document.documentElement.scrollWidth); if (sw > 392) fail(`${where} #/gear (necromancy)`, `horizontaal scrollen (${sw}px breed)`); }
+    await api('/api/store/gear', { method: 'PUT', body: JSON.stringify({}) });
   }
   await ctx.close();
 }

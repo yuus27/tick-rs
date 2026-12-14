@@ -294,7 +294,7 @@ app.get('/api/:game/map', wrap(async (req, res) => {
 
 setupMapLayers({ app, wrap, UpstreamError, ROOT, fetchCached, wikiApi: { osrs: GAMES.osrs.wiki, rs3: GAMES.rs3.wiki } });
 setupRoute({ app, wrap, UpstreamError, ROOT });
-setupRs3Wiki({ app, wrap, UpstreamError, api: GAMES.rs3.wiki, dataDir: DATA_DIR, userAgent: USER_AGENT });
+setupRs3Wiki({ app, wrap, UpstreamError, api: GAMES.rs3.wiki, dataDir: DATA_DIR, root: ROOT, userAgent: USER_AGENT });
 
 // ---------- quest-startpunten voor de kaart ----------
 // Uit de wikitekst van elke quest: OSRS "|startmap = x,y[,plane]", RS3 "|start_path = {{Map|mapID=..|plane=..|x=..|y=..}}".

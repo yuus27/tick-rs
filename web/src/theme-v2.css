@@ -488,3 +488,22 @@ html[data-theme='ingame'][data-game='osrs'] .tk-how .input { background: rgba(25
 .tk-note:not(:disabled):hover { border-color: var(--line2); }
 .tk-note.new { border-color: color-mix(in srgb, var(--acc) 40%, var(--line)); background: color-mix(in srgb, var(--acc) 7%, var(--s2)); }
 .tk-note-ic { width: 28px; height: 28px; flex: none; border-radius: 8px; display: grid; place-items: center; background: var(--acc-soft); color: var(--acc); }
+
+/* Necromancy-overzicht, ghostly ink-calculator, koop-limiet-timer en Slayer-taken (0.21.0) */
+.tk-necro-next { padding: 12px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--acc) 35%, var(--line)); background: color-mix(in srgb, var(--acc) 7%, var(--s2)); }
+.tk-necro-tiers { display: flex; flex-direction: column; gap: 6px; }
+.tk-ink { display: flex; flex-direction: column; gap: 8px; }
+.tk-ink-row { display: grid; grid-template-columns: minmax(220px, 1.1fr) 2fr; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--s2); }
+.tk-ink-row.best { border-color: color-mix(in srgb, var(--up) 50%, var(--line)); }
+.tk-ink-nums { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.tk-ink-nums > span { display: flex; flex-direction: column; gap: 2px; font-variant-numeric: tabular-nums; min-width: 0; }
+.tk-limits { padding-top: 10px; border-top: 1px solid var(--line); }
+.tk-slayer td { vertical-align: middle; }
+.tk-slayer tr.off td { opacity: .45; }
+.tk-slayer tr.locked td { opacity: .6; }
+@media (max-width: 860px) {
+  .tk-ink-row { grid-template-columns: 1fr; }
+  .tk-ink-nums { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+select.input.sm { height: 34px; width: auto; max-width: 100%; background-position: calc(100% - 18px) 14px, calc(100% - 13px) 14px; }
+@media (max-width: 600px) { .tk-necro-sub { display: none; } }

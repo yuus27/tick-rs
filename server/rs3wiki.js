@@ -5,9 +5,11 @@
 //   /api/rs3/data/arch         Archaeology: hotspots, artefacten en collecties
 //   /api/rs3/data/clues        clue-stappen met oplossing en plek op de kaart
 //   /api/rs3/data/ach          achievements met categorie, RuneScore en eisen
+//   /api/rs3/slayer/<master>   de takenlijst van een Slayer master (gewicht, aantal, XP, eisen)
 // De datasets zijn groot, dus tick. bewaart ze op schijf en ververst ze op de achtergrond (na 3 dagen).
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { SLAYER_MASTERS, parseSlayerTable } from './shared/rs3slayer.js';
 
 const TTL = 3 * 24 * 3600e3;
 const PAGE = 5000;
@@ -204,7 +206,7 @@ export function compactClue(row) {
 
 // ---------- ophalen met schijf-cache ----------
 
-export function setupRs3Wiki({ app, wrap, UpstreamError, api, dataDir, userAgent, fetchImpl = fetch }) {
+export function setupRs3Wiki({ app, wrap, UpstreamError, api, dataDir, root = null, userAgent, fetchImpl = fetch }) {
   const dir = path.join(dataDir, 'wikicache');
   const mem = new Map();
   const getJson = async (url) => {
@@ -315,11 +317,43 @@ export function setupRs3Wiki({ app, wrap, UpstreamError, api, dataDir, userAgent
     return (await (mem.get(name)?.pending || refresh(name))).data;
   }
 
+  // Slayer: de tabel van "Slayer assignment/<master>" (alleen bekende masters, nooit een vrije paginanaam).
+  // Lukt de wiki niet, dan de laatste bewaarde versie, en anders het bestand dat met de app meekwam.
+  const slayerMem = new Map();
+  const bundled = async (m) => { if (!root) return null; try { const j = JSON.parse(await fs.readFile(path.join(root, 'data', 'slayer', `${m}.json`), 'utf8')); return j?.tasks?.length ? j : null; } catch { return null; } };
+  async function slayer(m) {
+    const f = path.join(dir, `rs3-slayer-${m}.json`);
+    let e = slayerMem.get(m);
+    if (!e) { try { e = JSON.parse(await fs.readFile(f, 'utf8')); if (e?.data?.tasks?.length) slayerMem.set(m, e); else e = null; } catch { e = null; } }
+    if (e && Date.now() - e.savedAt < TTL) return { ...e.data, savedAt: e.savedAt, from: 'wiki' };
+    try {
+      const page = `Slayer assignment/${m}`;
+      const j = await getJson(`${api}?action=parse&format=json&formatversion=2&prop=text&page=${encodeURIComponent(page)}`);
+      const tasks = parseSlayerTable(j?.parse?.text);
+      if (tasks.length < 3) throw new UpstreamError(502, `Geen takentabel gevonden op ${page}`);
+      const data = { master: m, source: `https://runescape.wiki/w/${encodeURIComponent(page.replace(/ /g, '_'))}`, total: tasks.reduce((a, t) => a + t.w, 0), tasks };
+      e = { savedAt: Date.now(), data };
+      slayerMem.set(m, e);
+      try { await fs.mkdir(dir, { recursive: true }); await fs.writeFile(f, JSON.stringify(e)); } catch { /* alleen in het geheugen */ }
+      return { ...data, savedAt: e.savedAt, from: 'wiki' };
+    } catch (err) {
+      if (e?.data) return { ...e.data, savedAt: e.savedAt, from: 'bewaard', stale: true };
+      const b = await bundled(m);
+      if (b) return { ...b, savedAt: null, from: 'meegeleverd', stale: true };
+      throw err instanceof UpstreamError ? err : new UpstreamError(502, 'De wiki is niet bereikbaar');
+    }
+  }
+  app.get('/api/rs3/slayer/:master', wrap(async (req, res) => {
+    const m = SLAYER_MASTERS.find((x) => x.toLowerCase() === String(req.params.master || '').toLowerCase());
+    if (!m) throw new UpstreamError(404, 'Onbekende Slayer master');
+    res.set('Cache-Control', 'no-store').json({ ...(await slayer(m)), masters: SLAYER_MASTERS });
+  }));
+
   app.get('/api/rs3/data/:name', wrap(async (req, res) => {
     const name = req.params.name;
     if (!builders[name]) throw new UpstreamError(404, 'Onbekende dataset');
     const data = await dataset(name);
     res.set('Cache-Control', 'no-store').json({ ...data, savedAt: mem.get(name)?.savedAt || null, source: 'RuneScape Wiki' });
   }));
-  return { dataset };
+  return { dataset, slayer };
 }

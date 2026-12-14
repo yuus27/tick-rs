@@ -7,6 +7,7 @@ import { Icon, PageHead, SkelRows, ErrorBox, Empty, Bar, SkillIcon, Gp, delay } 
 import { wikiFile } from '../lib/theme.js';
 import { wikiHref, href } from '../lib/router.js';
 import { short } from '../lib/format.js';
+import InkCalc from '../components/InkCalc.jsx';
 
 const MODES = [
   ['comfort', 'Comfortabel', 'Vereiste én aanbevolen levels gehaald'],
@@ -77,6 +78,8 @@ export default function Money() {
           <span className="num acc" style={{ fontSize: 40 }}><Gp value={best.profit} size={30} /><span className="muted" style={{ fontSize: 15 }}> /u</span></span>
         </a>
       )}
+
+      {game === 'rs3' && <InkCalc />}
 
       <div className="row wrap between rise" style={{ animationDelay: '.1s' }}>
         <div className="row wrap" style={{ gap: 6 }}>{cats.map((c) => <button key={c} className={`chip ${cat === c ? 'on' : ''}`} onClick={() => setCat(c)}>{c}</button>)}</div>

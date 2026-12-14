@@ -142,5 +142,11 @@
    ]
   }
  ],
- "notes": "Sinds de late-game rebalance (23 november 2026) geven Slayer-masks en -helms geen extra XP of dubbele loot meer, en dragon trinkets geen Slayer-XP. De drop rates op Slayer-monsters zijn flink omhoog, en enkele Slayer-eisen zijn verlaagd (bijv. ganodermic beasts 75, legiones 88)."
+ "notes": "Sinds de late-game rebalance (23 november 2026) geven Slayer-masks en -helms geen extra XP of dubbele loot meer, en dragon trinkets geen Slayer-XP. De drop rates op Slayer-monsters zijn flink omhoog, en enkele Slayer-eisen zijn verlaagd (bijv. ganodermic beasts 75, legiones 88).",
+ "log": [
+  {
+   "date": "2026-12-14",
+   "text": "Alles nagelezen op de wiki. Soul Reaper vraagt eerst 5 gewone taken; gewone taken zijn pas beter zodra je Kuradal hebt."
+  }
+ ]
 }

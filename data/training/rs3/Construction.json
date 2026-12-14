@@ -258,5 +258,24 @@
    ]
   }
  ],
- "notes": "De wiki-trainingspagina is na de Construction-update van 2026 bijgewerkt. Alleen de sectie over Construction Contracts staat nog als mogelijk verouderd (eternal planks na de mid-game rebalance). De snelste rates gaan uit van de optimale bouwplekken in Fort Forinthry en een plank box."
+ "notes": "De wiki-trainingspagina is na de Construction-update van 2026 bijgewerkt. Alleen de sectie over Construction Contracts staat nog als mogelijk verouderd (eternal planks na de mid-game rebalance). De snelste rates gaan uit van de optimale bouwplekken in Fort Forinthry en een plank box.",
+ "log": [
+  {
+   "date": "2026-12-14",
+   "text": "Nieuwe wiki-tabel: fort-gebouwen bouwen in Fort Forinthry is nu het snelst in de meeste ranges. New Foundations brengt je naar 41."
+  }
+ ],
+ "temp": [
+  {
+   "title": "Kerstdorp: decoraties",
+   "note": "Ruil split logs bij Dec the Snow Imp voor onafgewerkte (fancy) decoraties, maak ze af en lever ze in. De XP hangt af van je level.",
+   "from": "2026-12-08",
+   "until": "2027-01-03",
+   "src": [
+    {
+     "wiki": "Update:The Week Ahead: Christmas Village is Back!"
+    }
+   ]
+  }
+ ]
 }

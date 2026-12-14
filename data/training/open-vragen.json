@@ -1,0 +1,50 @@
+[
+ {
+  "id": "snape-grass-level",
+  "skill": "Farming",
+  "vraag": "Kun je snape grass sinds de late-game rebalance vanaf 34 Farming planten? De trainingspagina noemt in de allotment-tabel nog level 80.",
+  "sinds": "2026-12-14",
+  "status": "open",
+  "bronnen": [{ "wiki": "Farming training" }, { "wiki": "2026 late-game rebalance" }]
+ },
+ {
+  "id": "exalted-essence-rc-level",
+  "skill": "Runecrafting",
+  "vraag": "Vanaf welk Runecrafting-level kun je exalted essence gebruiken? De pagina Runecrafting zegt 30, de pagina Exalted essence zegt 65. De data gebruikt nu 30.",
+  "sinds": "2026-12-14",
+  "status": "open",
+  "bronnen": [{ "wiki": "Runecrafting" }, { "wiki": "Exalted essence" }]
+ },
+ {
+  "id": "raptor-eisen",
+  "skill": "Slayer",
+  "vraag": "Wat zijn de eisen voor The Raptor? De Slayer-pagina raadt hem aan vanaf zo'n 90 combat, maar de master-tabel noemt 110 combat, 75 Slayer en Unwelcome Guests.",
+  "sinds": "2026-12-14",
+  "status": "open",
+  "bronnen": [{ "wiki": "Slayer training" }]
+ },
+ {
+  "id": "gate-elidinis-rate",
+  "skill": "Crafting",
+  "vraag": "Hoeveel Crafting-XP per uur geeft de Gate of Elidinis na de nerf van 23 november 2026? De wiki noemt nog ruim 300K op 99, maar markeert die sectie als verouderd.",
+  "sinds": "2026-12-14",
+  "status": "open",
+  "bronnen": [{ "wiki": "Pay-to-play Crafting training" }, { "wiki": "2026 late-game rebalance" }]
+ },
+ {
+  "id": "necrotic-runes-rates",
+  "skill": "Runecrafting",
+  "vraag": "Kloppen de XP-rates voor necrotic runes? De wiki-gids markeert de necrotic-sectie als onvolledig, en de cijfers in die sectie wijken af van de overzichtstabel.",
+  "sinds": "2026-12-10",
+  "status": "open",
+  "bronnen": [{ "wiki": "Pay-to-play Runecrafting training" }]
+ },
+ {
+  "id": "mining-exalted-crafting",
+  "skill": "Mining",
+  "vraag": "De Mining-methode Exalted Quarry noemt nog niet dat het verwerken van de brokken ook Crafting-XP geeft (lumps 51, chunks 71, slabs 91). Aanvullen bij de volgende Mining-check.",
+  "sinds": "2026-12-14",
+  "status": "open",
+  "bronnen": [{ "wiki": "Exalted essence" }]
+ }
+]

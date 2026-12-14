@@ -170,5 +170,11 @@
    }
   }
  ],
- "notes": "Sinds de late-game rebalance (23 november 2026) bewaart de wicked hood tot 250 teletabs per soort, kosten die teletabs nog maar 400 Runespan points per 10, en is er een omni altar-teleport (500 points voor 5). De necrotic-sectie op de wiki is nog onvolledig."
+ "notes": "Sinds de late-game rebalance (23 november 2026) bewaart de wicked hood tot 250 teletabs per soort, kosten die teletabs nog maar 400 Runespan points per 10, en is er een omni altar-teleport (500 points voor 5). De necrotic-sectie op de wiki is nog onvolledig.",
+ "log": [
+  {
+   "date": "2026-12-14",
+   "text": "Nagekeken tegen de overzichtstabel van de wiki: de ranges kloppen nog. De soul altar-uitleg is preciezer."
+  }
+ ]
 }

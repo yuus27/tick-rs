@@ -106,6 +106,14 @@ export function advise(data, { game, skill, level, xp, levels, quests, iron }) {
 
 export const daysSince = (d) => (d ? (Date.now() - Date.parse(d)) / 864e5 : Infinity);
 
+// Tijdelijke content (events, Double XP) die vandaag loopt. Datums zijn YYYY-MM-DD en tellen inclusief.
+export function activeTemp(s, today = new Date().toISOString().slice(0, 10)) {
+  return (s?.temp || []).filter((t) => t?.until && t.until >= today && (!t.from || t.from <= today));
+}
+
+// Laatste aanpassingen van de meta-scout aan deze skill (nieuwste eerst)
+export const recentLog = (s, n = 2) => (Array.isArray(s?.log) ? s.log.slice(0, n) : []);
+
 // Mooie XP/u: 880K–1M
 export function fmtXph(xph, short) {
   if (!xph?.length) return null;

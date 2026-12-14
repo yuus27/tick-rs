@@ -147,7 +147,10 @@ test('parseUnlock: skills, combat, quests, "of" en Morytania', () => {
   const u = parseUnlock("68 Slayer, 75 combat level, 60 Magic, Morytania access");
   assert.deepEqual(u.skills, { Slayer: 68, Magic: 60 });
   assert.equal(u.combat, 75);
-  assert.deepEqual(u.quests.map((q) => q.n), ['Priest in Peril']);
+  // Morytania is geen quest-eis meer (Priest in Peril is sinds 2012 niet nodig): alleen een opmerking
+  assert.deepEqual(u.quests, []);
+  assert.deepEqual(u.other.map((o) => o.n), ['Morytania']);
+  assert.equal(eligibility(u, { levels: { Slayer: 68, Magic: 60 }, combat: 80 }).ok, true);
   const v = parseUnlock('65 Slayer, What Lies Below or partial completion of Desert Treasure');
   assert.deepEqual(v.anyOf[0], [{ n: 'What Lies Below', partial: false }, { n: 'Desert Treasure', partial: true }]);
   assert.deepEqual(parseUnlock('42 Slayer, partial completion of Rum Deal').quests, [{ n: 'Rum Deal', partial: true }]);

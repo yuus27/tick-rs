@@ -31,8 +31,9 @@ export function parseUnlock(text) {
       const sk = SKILL_OF[name.toLowerCase()];
       if (sk) { out.skills[sk] = Math.max(out.skills[sk] || 0, Number(lvl)); continue; }
     }
-    // In Morytania mag je pas na Priest in Peril
-    if (/^morytania access$/i.test(t)) { out.quests.push({ n: 'Priest in Peril', partial: false, label: 'Morytania (Priest in Peril)' }); continue; }
+    // Morytania: sinds 27 maart 2012 is Priest in Peril niet meer nodig. Zonder de quest kill je één keer de ghoul
+    // onder Paterdomus (wiki: "Ghoul (Paterdomus)"). Geen echte eis dus, alleen een opmerking.
+    if (/^morytania access$/i.test(t)) { out.other.push({ n: 'Morytania', note: 'Priest in Peril of één keer de ghoul onder Paterdomus' }); continue; }
     if (/\sor\s/i.test(t)) { out.anyOf.push(t.split(/\s+or\s+/i).map(quest)); continue; }
     if (/^(members|membership)$/i.test(t)) continue;
     out.quests.push(quest(t));

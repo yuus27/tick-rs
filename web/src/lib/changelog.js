@@ -4,6 +4,13 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.21.1',
+    title: 'Slayer: Morytania is geen eis meer',
+    items: [
+      { icon: 'sword', text: 'Slayer-taken in Morytania (zoals bloodvelds en aberrant spectres) stonden op slot zonder Priest in Peril. Die quest is al sinds 2012 niet meer nodig: zonder de quest kill je één keer de ghoul onder Paterdomus. tick. telt deze taken nu gewoon mee.', to: '#/pvm' },
+    ],
+  },
+  {
     v: '0.21.0',
     title: 'Doelen met een plan, Necromancy en Slayer',
     items: [

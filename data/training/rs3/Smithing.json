@@ -1,6 +1,6 @@
 {
  "skill": "Smithing",
- "checked": "2026-12-04",
+ "checked": "2026-12-14",
  "status": "geverifieerd",
  "methods": [
   {
@@ -10,7 +10,7 @@
    "kind": "best",
    "title": "The Knight's Sword (quest)",
    "where": "Quest",
-   "why": "Een korte quest die je meteen naar 29 brengt.",
+   "why": "Een korte quest die 12.725 XP geeft: genoeg om van 1 naar 29 te gaan. Je hebt 10 Mining nodig.",
    "effort": "actief",
    "iron": true,
    "gp": {
@@ -20,7 +20,15 @@
     {
      "wiki": "Pay-to-play Smithing training"
     }
-   ]
+   ],
+   "req": {
+    "skills": {
+     "Mining": 10
+    },
+    "quests": [
+     "The Knight's Sword"
+    ]
+   }
   },
   {
    "id": "platex",
@@ -91,12 +99,9 @@
    "kind": "afk",
    "title": "Corrupted ore smelten en smeden",
    "where": "Prifddinas (Trahaearn voor Voice of Seren)",
-   "why": "Tot ongeveer 400K XP per uur, AFK en zonder kosten.",
+   "why": "AFK en zonder kosten, rond 400K XP per uur met Voice of Seren en de blacksmith's outfit. Volgens de ironman-gids ongeveer half zo snel als burial armour van bane of elder rune.",
    "effort": "afk",
    "iron": true,
-   "xph": [
-    400000
-   ],
    "gp": {
     "type": "none"
    },
@@ -108,6 +113,9 @@
    "src": [
     {
      "wiki": "Pay-to-play Smithing training"
+    },
+    {
+     "wiki": "Ironman Mode/Guide/Smithing"
     }
    ]
   }

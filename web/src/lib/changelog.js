@@ -4,6 +4,15 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.19.4',
+    title: 'Trainingsadvies: tijdelijk en bijgewerkt',
+    items: [
+      { icon: 'clock', text: 'Tijdelijke content: lopende events (zoals het kerstdorp tot 3 januari) staan nu als aparte kaart bij het trainingsadvies van de skills die ze raken.', to: '#/skills/Crafting' },
+      { icon: 'info', text: 'Onder het trainingsadvies zie je nu wat er het laatst is aangepast en wanneer, zodat je weet wat er veranderd is sinds je vorige keer.', to: '#/skills' },
+      { icon: 'spark', text: 'Nieuw advies voor Crafting (adorning vanaf 100), Construction (fort-gebouwen in Fort Forinthry), Farming (Seedicide tot 120), Slayer, Smithing en Runecrafting, nagelopen tegen de wiki.' },
+    ],
+  },
+  {
     v: '0.19.3',
     title: 'Mooiere skill guides en nieuwe meta',
     items: [

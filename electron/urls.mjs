@@ -17,3 +17,12 @@ export function backupDirFor(which, { dataDir, configuredDir }) {
   if (configuredDir && want === path.resolve(configuredDir)) return path.resolve(configuredDir);
   return own;
 }
+
+// "Vraag Claude": alleen een nieuwe chat op claude.ai of in de Claude-desktopapp (claude://) mag geopend worden,
+// met hooguit een vooraf ingevulde vraag (?q=). De desktopapp vult die alleen in en verstuurt niets zelf.
+export const CLAUDE_URL_MAX = 16000;
+export function isClaudeUrl(url) {
+  const u = String(url || '');
+  if (u.length > CLAUDE_URL_MAX) return false;
+  return /^(https:\/\/claude\.ai\/new|claude:\/\/claude\.ai\/new)(\?q=[^#\s]*)?$/.test(u);
+}

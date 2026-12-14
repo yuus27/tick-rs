@@ -5,6 +5,8 @@ import { timeline, compare, records, story, wealthBetween, goalsBetween, dropsBe
 import { usePriceBook, priceOf } from '../lib/pricebook.js';
 import { kindOf, dropItem } from '../lib/advlog.js';
 import { PageHead, Empty, Skel, SkillIcon, Icon, delay } from '../components/ui.jsx';
+import { AskButton } from '../components/AskClaude.jsx';
+import { useAskClaude, TEMPLATES } from '../lib/askClaude.js';
 
 const K = (v) => (v == null ? '–' : short(v));
 const gpK = (v) => (v == null ? '–' : `${v < 0 ? '−' : v > 0 ? '+' : ''}${short(Math.abs(v))}`);
@@ -165,6 +167,21 @@ export default function Progress() {
     return { gp, done, drops, hasW: !!w?.hist?.length };
   }, [c, game, rsn, wealth, goals, log, book.data]);
 
+  const periodName = { day: 'vandaag', week: 'deze week', month: 'deze maand' }[kind];
+  const ask = () => ({
+    pagina: 'progress', titel: `Progressie (${periodName})`,
+    vragen: [kind === 'week' ? TEMPLATES.mijn_week.vraag() : `Wat ging goed en wat minder ${periodName}?`, `Waar kan ik ${kind === 'day' ? 'morgen' : kind === 'week' ? 'volgende week' : 'volgende maand'} het meest winnen?`],
+    context: { Game: cfg.short, Periode: kind },
+    data: c ? [
+      `XP ${periodName}: ${c.cur ?? 0}; ${c.P.vsShort} op dit moment: ${c.prevSoFar ?? '?'}; heel ${c.P.vsShort}: ${c.prev ?? '?'}${c.partialPrev ? ' (deels gemeten)' : ''}`,
+      `Levels omhoog: ${c.levels.cur ?? 0} (ervoor: ${c.levels.prev ?? '?'}); quests: ${c.quests.cur ?? 0} (ervoor: ${c.quests.prev ?? '?'})`,
+      (c.perSkill || []).filter((r) => r.cur || r.prev).length ? `XP per skill (nu / ervoor): ${(c.perSkill || []).filter((r) => r.cur || r.prev).slice(0, 10).map((r) => `${r.skill} ${r.cur}/${r.prev}`).join(', ')}` : null,
+      s?.headline ? `tick. zegt: ${s.headline}` : null,
+    ].filter(Boolean) : [],
+    tools: ['progress_compare', 'activity_log'],
+  });
+  useAskClaude(ask);
+
   return (
     <div className="page col rsp" style={{ gap: 20 }}>
       <PageHead
@@ -184,6 +201,7 @@ export default function Progress() {
                 <span className="rsp-kicker">{c.P.kicker}</span>
                 <h2 className="rsp-headline">{s.headline}</h2>
                 <p style={{ margin: 0, lineHeight: 1.55 }}>{s.text}</p>
+                <div className="row"><AskButton ask={() => ({ ...ask(), vraag: `Wat ging goed en wat minder ${periodName}?` })} label={`Wat ging goed of slecht ${periodName}?`} /></div>
               </div>
               {ratio != null && c.cur > 0 && (
                 <div className="rsp-mult">

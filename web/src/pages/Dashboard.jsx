@@ -16,6 +16,8 @@ import { skillView, virtualOn } from '../lib/vlevels.js';
 import { usePriceBook } from '../lib/pricebook.js';
 import { wealthNow } from '../lib/wealth.js';
 import { acctKey } from '../lib/store.jsx';
+import { AskButton } from '../components/AskClaude.jsx';
+import { useAskClaude, TEMPLATES } from '../lib/askClaude.js';
 
 function Onboarding() {
   const { cfg, game, update, toast } = useApp();
@@ -132,6 +134,19 @@ export default function Dashboard() {
   });
   const nextGoal = [...goalRows].filter((r) => r.prog < 1).sort((a, b) => b.prog - a.prog)[0] || null;
 
+  const ask = () => ({
+    pagina: '', titel: 'Dashboard',
+    vragen: [game === 'rs3' ? TEMPLATES.rs3_vandaag.vraag() : 'Wat zal ik in mijn volgende sessie doen? Geef 3 tot 5 concrete dingen, met waarom en hoe lang ongeveer.', 'Welke level-ups liggen het dichtst bij en wat openen ze?'],
+    context: { Game: cfg.short, 'Total level': p?.total?.level, Combat: combat, 'Quests voltooid': qDone },
+    data: [
+      skills.length ? `Levels: ${skills.filter((x) => x.name !== 'Overall').map((x) => `${x.name} ${x.level}`).join(', ')}` : null,
+      goalRows.length ? `Doelen: ${goalRows.map((r) => `${r.label} (${Math.round(r.prog * 100)}%)`).join('; ')}` : null,
+      closest.length ? `Bijna een level: ${closest.map((x) => x.name).join(', ')}` : null,
+    ].filter(Boolean),
+    tools: game === 'rs3' ? ['pathway_next', 'rs3_achievements', 'progress_compare', 'get_notifications'] : ['pathway_next', 'diary_tasks', 'progress_compare'],
+  });
+  useAskClaude(ask);
+
   const kpis = [
     ['Total level', p?.total?.level, (v) => nl(v), p?.total?.rank ? `rank ${nl(p.total.rank)}` : cfg.short],
     ['Total XP', p?.total?.xp, (v) => short(v), p ? `${skills.filter((s) => s.level >= skillMax(game, s.name)).length} skills gemaxt` : cfg.short],
@@ -146,6 +161,7 @@ export default function Dashboard() {
           <div className="eyebrow"><span className="dot live" /><span>{cfg.label}</span><span className="dim">live{p ? ` · stats ${ago(p.fetchedAt)} geleden` : ''}</span></div>
           <h1 className="title">{greeting()}{rsn ? <>, <span className="acc">{rsn}</span></> : ''}</h1>
           <p className="sub">{new Date().toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' })} · je account in één oogopslag</p>
+          {p && <div className="row"><AskButton ask={() => ({ ...ask(), vraag: ask().vragen[0] })} label="Plan voor mijn volgende sessie" title="Vraag Claude: een plan voor je volgende sessie" /></div>}
           {p && (
             <div className="orbs" style={{ marginTop: 4 }}>
               <Orb kind="hp" src={cfg.skillIcon(hpName)} value={levels[hpName]} label={hpName} />

@@ -11,6 +11,7 @@ import { VERSION } from '../lib/changelog.js';
 import { openWhatsNew } from '../components/WhatsNew.jsx';
 import { mergeById } from '../lib/merge.js';
 import BackupCard from '../components/BackupCard.jsx';
+import { DEFAULT_PROFILE } from '../lib/askClaude.js';
 
 const sameName = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
 
@@ -315,6 +316,44 @@ function McpCard() {
   );
 }
 
+// "Vraag Claude": je vaste instructies (coachprofiel) en hoe de knop standaard opent
+function ClaudeCard() {
+  const { settings, update, toast } = useApp();
+  const c = settings.claude || {};
+  const [text, setText] = useState(c.profile ?? DEFAULT_PROFILE);
+  const set = (patch) => update('settings', (s) => ({ ...s, claude: { ...(s.claude || {}), ...patch } }));
+  const dirty = text !== (c.profile ?? DEFAULT_PROFILE);
+  const seg = (key, opts) => (
+    <div className="seg" role="group">
+      {opts.map(([v, l, t]) => <button key={v} type="button" title={t} className={(c[key] || 'auto') === v ? 'on' : ''} onClick={() => set({ [key]: v })}>{l}</button>)}
+    </div>
+  );
+  return (
+    <section className="card col" style={{ gap: 12 }}>
+      <div className="col" style={{ gap: 2 }}>
+        <h3 className="h">Claude</h3>
+        <span className="small muted">De knop <b>Vraag Claude</b> (bovenin, of Ctrl+J) maakt een vraag met de context van de pagina waar je bent. Je vaste instructies hieronder staan bovenaan elke vraag.</span>
+      </div>
+      <label className="field">Coachprofiel
+        <textarea className="input" rows={5} value={text} onChange={(e) => setText(e.target.value)} style={{ resize: 'vertical', lineHeight: 1.5 }} />
+      </label>
+      <div className="row wrap" style={{ gap: 8 }}>
+        <button type="button" className="btn sm primary" disabled={!dirty} onClick={() => { set({ profile: text }); toast('Coachprofiel opgeslagen', 'ok'); }}><Icon name="check" size={14} /> Opslaan</button>
+        <button type="button" className="btn sm ghost" onClick={() => { setText(DEFAULT_PROFILE); set({ profile: DEFAULT_PROFILE }); toast('Standaardtekst teruggezet', 'ok'); }}><Icon name="refresh" size={13} /> Standaardtekst</button>
+      </div>
+      <div className="row wrap between" style={{ gap: 10 }}>
+        <span className="small">Soort vraag</span>
+        {seg('mode', [['auto', 'Automatisch', 'Met tick-tools als je de Claude-app gebruikt en de AI-koppeling aan staat, anders een momentopname'], ['mcp', 'Met tick-tools', 'Korte vraag; Claude haalt alles zelf op met de tick-tools'], ['snapshot', 'Momentopname', 'Stuurt een korte momentopname van je data mee (max. ~2.500 tekens)']])}
+      </div>
+      <div className="row wrap between" style={{ gap: 10 }}>
+        <span className="small">Openen in</span>
+        {seg('openIn', [['auto', 'Automatisch', 'De Claude-app als je tick. op de pc gebruikt en de AI-koppeling aan staat, anders claude.ai'], ['desktop', 'Claude-app', 'De Claude-desktopapp (claude://). Vult je vraag in; je verstuurt hem zelf.'], ['web', 'claude.ai', 'claude.ai in je browser (ook op je telefoon)']])}
+      </div>
+      <span className="small dim">Sleutels, je koppelcode, paden en IP-adressen gaan nooit mee. Cash en bezittingen alleen vanaf Vermogen en de GE-terminal, en dan afgerond.</span>
+    </section>
+  );
+}
+
 export default function Settings() {
   const { settings, update, toast, journal, goals, allGoals, watchlist, history } = useApp();
   const askNotify = async (on) => {
@@ -389,6 +428,7 @@ export default function Settings() {
       {window.tick?.desktop && <UpdateCard />}
       <BackupCard />
       <LanCard />
+      <ClaudeCard />
       <McpCard />
       <section className="card col" style={{ gap: 10 }}>
         <div className="row wrap between">

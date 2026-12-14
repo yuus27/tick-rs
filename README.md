@@ -123,6 +123,17 @@ Koppel je eigen AI-app aan tick. Een AI zoals **Claude Desktop** kan dan je tick
 - **Eén klik:** *Instellingen → AI-koppeling → Koppel aan Claude Desktop*. tick. vindt zelf waar Claude zijn instellingen bewaart (ook bij nieuwere versies) en maakt eerst een back-up. Andere AI-apps koppel je met de configuratie die tick. laat zien, via stdio of via een URL met sleutel.
 - **Veilig:** staat standaard uit, werkt alleen op je eigen pc (127.0.0.1) en vereist een geheime sleutel. Zonder *AI mag toevoegen* kan de AI alleen lezen. tick. hoeft niet open te staan: de AI-app start tick. zo nodig op de achtergrond.
 
+### 💬 Vraag Claude <sub>vanaf 0.20.0</sub>
+Op elke pagina staat bovenin de knop **Vraag Claude** (sneltoets **Ctrl+J**). Die maakt een vraag met de context van waar je bent: de skill en je doel-level in een skill guide, de quest met wat je mist, een GE-item met prijzen en volume, een doel, een gear-slot of je week op Progressie. Op kaarten en rijen staan kleine knoppen met een voorgestelde vraag, zoals *"Is dit een goede koop of flip?"* of *"Plan naar level 55"*.
+
+- **Eerst zien, dan versturen:** je ziet de hele vraag in een venster, kunt hem aanpassen en kiest dan *Open in Claude*, *Kopieer* of *Annuleren*. Claude verstuurt niets vanzelf.
+- **Twee soorten vragen:** *met tick-tools* is kort (alleen de ID's, zoals skill en doel-level) en laat Claude alles zelf ophalen via de AI-koppeling; *momentopname* stuurt een korte samenvatting van je data mee (max. ~2.500 tekens, met datum en tijd), voor Claude zonder koppeling, zoals op je telefoon. *Automatisch* kiest zelf.
+- **Waar het opent:** de **Claude-desktopapp** via de officiële link `claude://claude.ai/new?q=…` (Windows, macOS en Linux; de app vult je vraag in en jij verstuurt hem), of **claude.ai** in de browser (`https://claude.ai/new?q=…`). Is de vraag te lang voor een link (meer dan ~6.000 tekens), dan zet tick. hem op je klembord en opent een lege chat. Let op: de tick-tools werken alleen in de desktopapp met de AI-koppeling aan; claude.ai in de browser kan niet bij tick. op je pc.
+- **Coachprofiel:** in *Instellingen → Claude* staan je vaste instructies, die bovenaan elke vraag komen (standaard: kort, in het Nederlands, feiten via de tools en de wiki, alle eisen vooraf, "crafted once"-regels en voorzichtig GE-advies).
+- **Privacy:** je AI-sleutel, je koppelcode, bestandspaden en IP-adressen gaan nooit mee. Cash en bezittingen alleen vanaf *Vermogen* en de *GE-terminal*, en dan afgerond (bijv. "~40M").
+
+De vaste vragen (zoals *Plan naar een level*, *Hoe gaat mijn week?* en *Mijn volgende gear-upgrade*) staan op één plek in `server/shared/prompts.js` en worden gedeeld met de snelle vragen in Claude Desktop.
+
 ### 🎨 In-game thema en muziek <sub>vanaf 0.5.0</sub>
 tick. ziet eruit als een companion-app van de game zelf: **steen en goud** bij OSRS, **staal en gloed** bij RS3.
 
@@ -280,6 +291,8 @@ web/src/lib         games.js (OSRS/RS3-verschillen), wiki.js (parsen), intel.js 
                     diaries.js (achievement diaries), session.js (sessierapport), pathway.js (stappenplan),
                     dps.js (DPS-berekening), pricebook.js (prijzen op naam), xptrack.js (XP- en KC-geschiedenis)
   server/mcp.js     AI-koppeling (MCP): gereedschap en snelle vragen voor AI-apps (lezen; toevoegen met schakelaar)
+  server/shared/prompts.js  de vaste vragen aan Claude (MCP-prompts én de knop "Vraag Claude")
+  web/src/lib/askClaude.js  "Vraag Claude": prompt bouwen (met of zonder tick-tools), privacyfilter, link naar Claude
   server/ai/        rekenfuncties van de app, gebundeld voor Node (happy-dom)
   electron/mcp-bridge.cjs  brug tussen een AI-app (stdio) en tick.
 web/src/pages       alle schermen

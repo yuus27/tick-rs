@@ -5,7 +5,7 @@ import fs from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { isAppUrl, backupDirFor } from './urls.mjs';
+import { isAppUrl, backupDirFor, isClaudeUrl } from './urls.mjs';
 
 const { autoUpdater } = updaterPkg;
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -235,6 +235,12 @@ ipcMain.handle('tick:openBackups', async (_e, which) => {
   return shell.openPath(dir);
 });
 ipcMain.handle('tick:ontop:get', () => !!win?.isAlwaysOnTop());
+// "Vraag Claude": alleen claude.ai/new of claude://claude.ai/new, nooit een willekeurige URL van de pagina
+ipcMain.handle('tick:openClaude', async (_e, url) => {
+  if (!isClaudeUrl(url)) return false;
+  await shell.openExternal(url);
+  return true;
+});
 ipcMain.handle('tick:update:get', () => ({ ...upd, current: app.getVersion(), can: CAN_UPDATE() }));
 ipcMain.handle('tick:update:check', () => checkUpdates(true));
 ipcMain.handle('tick:update:install', () => { if (upd.status === 'ready') installNow(); });

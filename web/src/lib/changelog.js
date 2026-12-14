@@ -4,6 +4,14 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.20.0',
+    title: 'Vraag Claude',
+    items: [
+      { icon: 'chat', text: 'Vraag Claude: met de knop bovenin (of Ctrl+J) stel je Claude een vraag over de pagina waar je bent, met de context er al bij. Kleine knoppen bij skill guides, quests, GE-items, doelen, gear-slots en Progressie geven een voorgestelde vraag. Je ziet de vraag eerst en verstuurt hem zelf.' },
+      { icon: 'user', text: 'Je eigen coachprofiel: vaste instructies die bovenaan elke vraag aan Claude komen. Aan te passen in Instellingen → Claude.', to: '#/settings' },
+    ],
+  },
+  {
     v: '0.19.4',
     title: 'Trainingsadvies: tijdelijk en bijgewerkt',
     items: [

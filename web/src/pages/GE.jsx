@@ -6,6 +6,8 @@ import { Icon, PageHead, SkelRows, ErrorBox, Empty, ItemIcon, Drawer, AreaChart,
 import { nl, short, pct, ago } from '../lib/format.js';
 import { wikiHref } from '../lib/router.js';
 import FUImport from '../components/FUImport.jsx';
+import { AskButton } from '../components/AskClaude.jsx';
+import { useAskClaude } from '../lib/askClaude.js';
 
 const ROI_MIN_MARGIN = 10; // gp per stuk
 const ROI_MIN_PROFIT = 25_000; // gp per buy limit
@@ -18,6 +20,21 @@ const PRESETS = [
   ['alch', 'High alch'],
   ['watch', 'Watchlist'],
 ];
+
+// Vraag Claude over één GE-item: de prijzen, de spread, het volume en hoe oud de prijs is
+export function geAsk(game, item) {
+  const when = (t) => (t ? new Date(t * 1000).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '?');
+  return {
+    pagina: 'ge', titel: `GE: ${item.name}`,
+    vragen: [`Is ${item.name} nu een goede koop of flip?`, `Wat is een realistische koop- en verkoopprijs voor ${item.name}?`],
+    context: { Game: game === 'rs3' ? 'RS3' : 'OSRS', Item: item.name },
+    data: [
+      `${item.name}: instant buy ${item.high ?? '?'} (${when(item.highTime)}), instant sell ${item.low ?? '?'} (${when(item.lowTime)}), GE-tax ${item.tax ?? '?'}, marge na tax ${item.margin ?? '?'}`,
+      `Volume laatste uur: ${item.vol ?? '?'}; buy limit: ${item.limit ?? 'onbekend'} per 4 uur${item.highalch ? `; high alch ${item.highalch}` : ''}`,
+    ],
+    tools: ['get_ge_prices'],
+  };
+}
 
 export function ItemDrawer({ item, onClose, natureLow }) {
   const { game, cfg, watchlist, update, toast, settings } = useApp();
@@ -46,6 +63,7 @@ export function ItemDrawer({ item, onClose, natureLow }) {
 
   if (!item) return null;
   const pts = ts.data || [];
+  const askItem = () => geAsk(game, item);
   const fmtT = (t) => { const d = new Date(t * 1000); return d.toLocaleString('nl-NL', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); };
   const alchProfit = game === 'osrs' && item.highalch && item.low != null ? item.highalch - item.low - (natureLow || 0) : null;
   const breakeven = item.low != null ? Math.ceil(item.low / (1 - (game === 'osrs' ? 0.02 : (settings.rs3TaxPct || 0) / 100))) : null;
@@ -104,6 +122,7 @@ export function ItemDrawer({ item, onClose, natureLow }) {
         <button className={`btn ${watched ? '' : 'primary'}`} onClick={toggleWatch}><Icon name="star" size={16} fill={watched ? 'currentColor' : 'none'} /> {watched ? 'Op watchlist' : 'Watch'}</button>
         <button className="btn" onClick={logFlip}><Icon name="book" size={16} /> Log flip</button>
         <a className="btn ghost" href={wikiHref(item.name)} onClick={onClose}><Icon name="book" size={16} /> Wiki</a>
+        <AskButton ask={askItem} label="Goede koop of flip?" title="Vraag Claude: is dit een goede koop of flip?" />
       </div>
 
       {watched && (
@@ -171,6 +190,7 @@ export default function GE({ query }) {
   }, [journal, game, cfg, settings]);
 
   const selItem = sel != null ? byId[sel] : null;
+  useAskClaude(() => (selItem ? geAsk(game, selItem) : { pagina: 'ge', titel: 'GE-terminal', vragen: ['Welke flips zijn nu het meest betrouwbaar met mijn budget?'], context: { Game: cfg.short }, tools: ['get_ge_prices', 'get_tick_data'] }));
   const loading = !m.mapping && !m.error;
   const roiHidden = sort === 'roi';
   const head = (k, l) => <th className={`r sort ${sort === k ? 'on' : ''}`} onClick={() => setSort(k)}>{l}{sort === k ? ' ↓' : ''}</th>;

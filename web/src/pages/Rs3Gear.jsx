@@ -12,6 +12,8 @@ import { Icon, Gp, SkelRows, ErrorBox, Toggle } from '../components/ui.jsx';
 import ShowOnMap from '../components/ShowOnMap.jsx';
 import { enrichGear, gearPlan, gearUpkeep } from '../lib/rs3gear.js';
 import { questStatus } from '../lib/wiki.js';
+import { AskButton } from '../components/AskClaude.jsx';
+import { useAskClaude, TEMPLATES } from '../lib/askClaude.js';
 
 export const RS3_STYLES = { melee: 'Melee', ranged: 'Ranged', magic: 'Magic', necromancy: 'Necromancy' };
 const ARMOUR = { power: 'Power', tank: 'Tank', hybrid: 'Hybrid' };
@@ -152,6 +154,26 @@ export default function Rs3Gear() {
 
   const toggleSrc = (k) => set({ src: { ...srcOn, [k]: !srcOn[k] } });
 
+  // Vraag Claude: per slot de beste upgrade voor je budget, of de hele set
+  const itemLine = (x) => `${x.n} (tier ${x.t ?? '?'}${x.cost != null ? `, ~${nl(Math.round(x.cost))} gp${x.costHow ? ` via ${x.costHow}` : ''}` : ''}${x.missing?.length ? `, mist: ${x.missing.map((m) => (m.skill ? `${m.level} ${m.skill}` : m.quest || String(m))).join(', ')}` : ''})`;
+  const askSlot = (k, label) => {
+    const p = plan?.[k];
+    return {
+      pagina: 'gear', titel: `Gear: ${label}`,
+      vragen: [`Wat is de beste upgrade voor mijn ${label.toLowerCase()} voor mijn budget?`, `Is de volgende upgrade voor mijn ${label.toLowerCase()} het geld waard?`],
+      context: { Stijl: RS3_STYLES[style], Armour: ARMOUR[armour], Slot: label, Nu: p?.now?.n, Volgende: p?.ups?.[0]?.n },
+      data: [p?.now ? `Nu: ${itemLine(p.now)}` : `Nu: niets binnen mijn levels`, ...(p?.ups || []).map((x, i) => `${i ? 'Daarna' : 'Volgende'}: ${itemLine(x)}`)],
+      tools: ['rs3_gear_advice', 'get_ge_prices', 'get_tick_data'],
+    };
+  };
+  useAskClaude(() => ({
+    pagina: 'gear', titel: `Gear-advisor (${RS3_STYLES[style]})`,
+    vragen: [TEMPLATES.gear_upgrade.vraag({ stijl: RS3_STYLES[style] })],
+    context: { Stijl: RS3_STYLES[style], Armour: ARMOUR[armour] },
+    data: plan ? SLOTS.filter(([k]) => plan[k]).map(([k, label]) => `${label}: nu ${plan[k].now ? plan[k].now.n : '–'}${plan[k].ups[0] ? `, volgende ${itemLine(plan[k].ups[0])}` : ''}`) : [],
+    tools: ['rs3_gear_advice', 'get_tick_data'],
+  }));
+
   return (
     <div className="col" style={{ gap: 16 }}>
       <section className="card col" style={{ gap: 12 }}>
@@ -183,7 +205,7 @@ export default function Rs3Gear() {
               const p = plan[k];
               return (
                 <section key={k} className="card col tk-gslot" style={{ gap: 8 }}>
-                  <div className="row between"><h2 className="h" style={{ fontSize: 15 }}>{label}</h2><span className="small dim">{p.total} opties</span></div>
+                  <div className="row between"><h2 className="h" style={{ fontSize: 15 }}>{label}</h2><span className="row" style={{ gap: 6 }}><span className="small dim">{p.total} opties</span>{p.ups.length > 0 && <AskButton ask={() => askSlot(k, label)} title={`Vraag Claude: beste upgrade voor je ${label.toLowerCase()} voor je budget?`} />}</span></div>
                   {p.now ? <ItemRow x={p.now} levels={levels} label="Nu" open={open === k + p.now.n} onToggle={() => setOpen(open === k + p.now.n ? null : k + p.now.n)} /> : <span className="small dim">Nog niets binnen je levels met deze herkomst.</span>}
                   {p.ups.map((x, i) => <ItemRow key={x.n} x={x} levels={levels} label={i === 0 ? 'Volgende' : null} open={open === k + x.n} onToggle={() => setOpen(open === k + x.n ? null : k + x.n)} />)}
                   {!p.ups.length && p.now && <span className="tag ok" style={{ alignSelf: 'flex-start' }}>Beste die er is</span>}

@@ -10,6 +10,7 @@ export const CHANGELOG = [
       { icon: 'chat', text: 'Vraag Claude: met de knop bovenin (of Ctrl+J) stel je Claude een vraag over de pagina waar je bent, met de context er al bij. Kleine knoppen bij skill guides, quests, GE-items, doelen, gear-slots en Progressie geven een voorgestelde vraag. Je ziet de vraag eerst en verstuurt hem zelf.' },
       { icon: 'user', text: 'Je eigen coachprofiel: vaste instructies die bovenaan elke vraag aan Claude komen. Aan te passen in Instellingen → Claude.', to: '#/settings' },
       { icon: 'chart', text: 'GE-terminal: een badge laat zien of een prijs te vertrouwen is (omgekeerde spread, bijna geen handel, oude prijs of een enorme spread), met de realistische verkoopprijs na tax. Onbetrouwbare items staan niet meer bij de beste flips.', to: '#/ge' },
+      { icon: 'calc', text: 'Kosten per XP is realistischer: producten tellen tegen wat je echt krijgt, methodes met een onbetrouwbare prijs doen niet mee in de route, en wat bijna niemand koopt telt tegen high alch. Smithing heeft een forging-plan uit de levellingtabellen van de wiki: bars, kosten, het beste item, opbrengst en uren.', to: '#/tools' },
     ],
   },
   {

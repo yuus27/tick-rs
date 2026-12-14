@@ -929,7 +929,7 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
     {
       name: 'rs3_xp_cost',
       title: 'RS3 cost per XP and cheapest path',
-      description: "RS3: what training a skill costs (or earns) per XP for every wiki recipe with live GE prices, and the cheapest path from the user's current XP to a target level (per level the cheapest method available at that level, with actions and gp). Answers questions like 'what does 99 Herblore cost me?'. Time per hour is not included.",
+      description: "RS3: what training a skill costs (or earns) per XP for every wiki recipe with live GE prices, and the cheapest path from the user's current XP to a target level (per level the cheapest method available at that level, with actions and gp). Answers questions like 'what does 99 Herblore cost me?'. Products count at the realistic sell price; unreliable prices and products that do not trade enough are handled (see the note). For Smithing it also gives a forging plan per level range from the wiki levelling sheets (bars, cost, best product, proceeds, XP per hour).",
       inputSchema: { type: 'object', properties: { skill: { type: 'string', description: 'Skill name, e.g. "Herblore", "Smithing", "Crafting".' }, to_level: { type: 'integer', minimum: 2, maximum: 120, description: 'Target level (default 99, or the max if already 99).' }, only_now: { type: 'boolean', default: true, description: 'List of methods: only what the user can do at their current level.' }, limit: { type: 'integer', minimum: 1, maximum: 30, default: 10 } }, required: ['skill'], additionalProperties: false },
       async run(a) {
         const { player } = await playerOf('rs3');

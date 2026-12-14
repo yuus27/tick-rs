@@ -12,6 +12,7 @@ import { osrsCombat, rs3Combat } from '../../web/src/lib/xp.js';
 import { prices, storeGet, wikiApi } from './node-api.js';
 import { rs3Data, gePrice, recipeCost, usagePerHour, methodsFor, cheapestPath, perItem, researchFactor, usable } from '../../web/src/lib/rs3cost.js';
 import { enrichGear, gearPlan, gearUpkeep, GEAR_SLOTS } from '../../web/src/lib/rs3gear.js';
+import { forgingPlan } from '../../web/src/lib/rs3smith.js';
 import { restoreMap, bestHotspots, restoreList, collectionsFor } from '../../web/src/lib/rs3arch.js';
 import { judgeAch } from '../../web/src/lib/rs3ach.js';
 import { searchClues } from '../../web/src/lib/clues.js';
@@ -279,16 +280,24 @@ export async function rs3XpCost(player, { skill, toLevel = null, onlyNow = true,
   const to = Math.max(curLvl + 1, Math.min(cap, Number(toLevel) || Math.min(cap, curLvl < 99 ? 99 : cap)));
   const methods = methodsFor(rec.recipes, sk, book);
   const path = cheapestPath(methods, { fromXp: curXp, fromLevel: Math.max(curLvl, levelFor(curXp, sk, cap)), toLevel: to, xpFor: (l) => xpFor(l, sk) });
-  const m2 = (m) => ({ method: m.o, level: m.level, xpEach: m.xp, materials: m.m.map(([n, q]) => `${q}x ${n}`), facility: m.f || undefined, materialCost: r0(m.cost), productValue: m.sellable ? r0(m.value) : 'not tradeable', gpPerXp: Math.round(m.perXp * 100) / 100 });
+  const m2 = (m) => ({ method: m.o, level: m.level, xpEach: m.xp, materials: m.m.map(([n, q]) => `${q}x ${n}`), facility: m.f || undefined, materialCost: r0(m.cost), productValue: m.sellable ? r0(m.value) : 'not tradeable', gpPerXp: Math.round(m.perXp * 100) / 100, ...(m.unreliable ? { unreliablePrice: (m.relWhy || []).join('; ') || true } : {}) });
+  const fp = sk === 'Smithing' ? forgingPlan({ fromXp: curXp, fromLevel: Math.max(curLvl, levelFor(curXp, sk, cap)), toLevel: to, book, recipes: rec.recipes, xpFor: (l) => xpFor(l, sk) }) : null;
   return {
     skill: sk, from: { level: curLvl, xp: curXp }, toLevel: to, xpNeeded: Math.max(0, xpFor(to, sk) - curXp),
     cheapestPath: {
       totalGp: r0(path.total), meaning: path.total <= 0 ? 'you earn this much' : 'this costs you',
-      steps: path.steps.map((s2) => ({ levels: `${s2.from}-${s2.to}`, method: s2.m.o, actions: s2.actions, gp: r0(s2.gp), gpPerXp: Math.round(s2.m.perXp * 100) / 100 })),
+      steps: path.steps.map((s2) => ({ levels: `${s2.from}-${s2.to}`, method: s2.m.o, actions: s2.actions, gp: r0(s2.gp), gpPerXp: Math.round(s2.m.perXp * 100) / 100, ...(s2.m.valueNote ? { warning: s2.m.valueNote } : {}) })),
       blockedFromLevel: path.blocked || undefined,
+      skippedUnreliablePrices: path.excluded || undefined,
     },
+    ...(fp ? { forging: {
+      note: 'Smithing by forging bars into armour (the wiki levelling sheets): per 10-level range the wiki\'s metal and upgrade, XP per bar = that range\'s XP divided by the bars the wiki lists (adamant ~170, rune ~240). Bars at instant-buy price; the item sold at the realistic sell price if it trades enough, otherwise at high alch.',
+      segments: fp.segments.map((g) => ({ levels: `${g.from}-${g.to}`, metal: g.metal, xpPerBar: g.xpPerBar, bars: g.bars, barCost: r0(g.barCost), product: g.product, items: g.items, expectedProceeds: r0(g.proceeds), valuedAt: g.valueHow || undefined, netCost: r0(g.net), xpPerHourWiki: g.xph, hours: Math.round(g.hours * 10) / 10, warnings: g.warnings.length ? g.warnings : undefined })),
+      totals: { bars: fp.bars, barCost: r0(fp.cost) ?? 'unknown', proceeds: r0(fp.proceeds) ?? 'unknown', netCost: r0(fp.net) ?? 'unknown', hours: Math.round(fp.hours * 10) / 10 },
+      below30: fp.note || undefined, source: fp.source,
+    } } : {}),
     cheapestMethods: (() => { const now = methods.filter((m) => !onlyNow || m.level <= curLvl); const ok = new Set(usable(methods.filter((m) => m.level <= curLvl))); return now.slice(0, Math.max(1, Math.min(30, limit))).map((m) => ({ ...m2(m), ...(m.level <= curLvl && !ok.has(m) ? { tooLittleXp: true } : {}) })); })(),
-    note: 'gpPerXp: positive = costs gp per XP, negative = you earn gp. tooLittleXp = so little XP per action compared to the typical method at this level that the path skips it (often a GE-price quirk, not real training). Materials at GE price (also ones you could gather yourself); the product is valued at its GE price. Time per hour is not included. Only recipes whose materials are all on the GE. The user can save this plan as a goal on tick.\'s Tools page ("Als doel opslaan"); with write access, add_goal adds the goal.',
+    note: 'Products are valued at the realistic sell price (the lower of instant buy and instant sell, after tax). Methods whose product price is unreliable (see get_ge_prices reliability) are listed with unreliablePrice and skipped by the path; when the path would need to sell more than ~8 hours of trade volume, that product counts at high alch (or 0) and the step carries a warning. gpPerXp: positive = costs gp per XP, negative = you earn gp. tooLittleXp = so little XP per action compared to the typical method at this level that the path skips it (often a GE-price quirk, not real training). Materials at GE price (also ones you could gather yourself); the product is valued at its GE price. Time per hour is not included. Only recipes whose materials are all on the GE. The user can save this plan as a goal on tick.\'s Tools page ("Als doel opslaan"); with write access, add_goal adds the goal.',
     source: 'RuneScape Wiki (recipe bucket), GE prices',
   };
 }

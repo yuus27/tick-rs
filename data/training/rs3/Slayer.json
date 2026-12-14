@@ -1,7 +1,7 @@
 {
  "skill": "Slayer",
- "checked": "2026-12-10",
- "status": "te controleren",
+ "checked": "2026-12-14",
+ "status": "geverifieerd",
  "methods": [
   {
    "id": "quiz",
@@ -64,7 +64,7 @@
    "kind": "best",
    "title": "Soul Reaper (taken van Death)",
    "where": "Death’s Office",
-   "why": "Vanaf 45 Slayer en 50 combat kun je reaper-taken bij Death halen. Volgens de wiki geven die in deze range veel meer XP per uur dan gewone taken: 100 à 250K. Trage taken sla je over voor 30 Slayer points.",
+   "why": "Vanaf 45 Slayer en 50 combat kun je reaper-taken bij Death halen, nadat je 5 gewone taken hebt gedaan. Volgens de wiki geven die veel meer XP per uur dan gewone taken, ook met matige gear: 100 à 250K. Trage taken sla je over voor 30 Slayer points.",
    "effort": "actief",
    "iron": true,
    "xph": [
@@ -110,7 +110,7 @@
    "kind": "best",
    "title": "Sumona, Duradel/Lapalok en dan Kuradal",
    "where": "Pollnivneach, Shilo Village, Ancient Cavern",
-   "why": "Gewone taken zijn hier weer beter dan Soul Reaper. Sumona: 90 combat en 35 Slayer (Smoking Kills). Duradel/Lapalok: 100 combat en 50 Slayer (Shilo Village). Kuradal: 110 combat en 75 Slayer (Barbarian Firemaking, of via NPC Contact).",
+   "why": "Sumona: 90 combat en 35 Slayer (Smoking Kills). Duradel/Lapalok: 100 combat en 50 Slayer (Shilo Village). Kuradal: 110 combat en 75 Slayer (Barbarian Firemaking, of via NPC Contact). Zodra je Kuradal hebt, zijn gewone taken beter dan Soul Reaper; tot dan kun je Reaper blijven doen.",
    "effort": "actief",
    "iron": true,
    "req": {

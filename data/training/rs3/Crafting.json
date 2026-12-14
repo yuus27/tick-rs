@@ -1,7 +1,7 @@
 {
  "skill": "Crafting",
- "checked": "2026-12-07",
- "status": "te controleren",
+ "checked": "2026-12-14",
+ "status": "geverifieerd",
  "methods": [
   {
    "id": "quests_c",
@@ -10,7 +10,7 @@
    "kind": "best",
    "title": "Quests en leather chaps",
    "where": "Diverse plekken",
-   "why": "De eerste levels haal je het snelst met quest-beloningen of leather chaps. Let op: sinds 2 december kosten leren items meer leer (broeken 2 stuks), dus reken op wat hogere kosten.",
+   "why": "De eerste levels haal je het snelst met quests die Crafting-XP geven, of met leather chaps (vanaf level 1, je verliest een paar honderd GP per stuk). Let op: sinds 2 december kosten leren items meer leer, dus reken op wat hogere kosten.",
    "effort": "actief",
    "iron": true,
    "gp": {
@@ -28,11 +28,11 @@
   {
    "id": "gems",
    "from": 20,
-   "to": 99,
+   "to": 100,
    "kind": "best",
    "title": "Edelstenen slijpen (sapphire t/m dragonstone)",
    "where": "Overal",
-   "why": "Volgens de wiki de snelste methode van 20 tot 99, zonder extra eisen: van zo'n 280K XP per uur met sapphires (20) tot rond 770K met dragonstones (55). Kost wel geld, want ongeslepen stenen zijn duurder dan geslepen. Sla opal, jade en red topaz over: die breken te vaak.",
+   "why": "Volgens de wiki de snelste methode van 20 tot 100, zonder extra eisen: van zo'n 280K XP per uur met sapphires (20) tot rond 770K met dragonstones (55). Kost wel geld, want ongeslepen stenen zijn duurder dan geslepen. Sla opal, jade en red topaz over: die breken te vaak.",
    "effort": "gemiddeld",
    "iron": true,
    "xph": [
@@ -94,12 +94,12 @@
   },
   {
    "id": "exalted_c",
-   "from": 65,
+   "from": 51,
    "to": 110,
    "kind": "alt",
-   "title": "Exalted Quarry",
-   "where": "Ten zuiden van Heathervein, Havenhythe",
-   "why": "Nieuw in 2026: je verwerkt de essence die je mijnt, dus Mining en Crafting tegelijk. Handig als je beide skills traint; voor pure Crafting-XP zijn edelstenen sneller.",
+   "title": "Exalted essence verwerken",
+   "where": "Essence processor bij de Exalted Quarry, ten zuiden van Heathervein (Havenhythe)",
+   "why": "Je verwerkt de brokken uit de Exalted Quarry tot exalted essence en krijgt daar Crafting-XP voor: lumps vanaf 51 (300 XP), chunks vanaf 71 (450 XP) en slabs vanaf 91 (600 XP). Handig als je ook Mining traint; voor pure Crafting-XP zijn edelstenen sneller.",
    "effort": "gemiddeld",
    "iron": true,
    "gp": {
@@ -108,9 +108,19 @@
    "req": {
     "skills": {
      "Mining": 65
-    }
+    },
+    "quests": [
+     "Heralds of Crimson"
+    ],
+    "partial": true
    },
    "src": [
+    {
+     "wiki": "Exalted essence"
+    },
+    {
+     "wiki": "Runecrafting"
+    },
     {
      "wiki": "Update:Havenhythe Part II: Journey into the East!"
     }
@@ -121,13 +131,14 @@
    "from": 76,
    "to": 100,
    "kind": "cheap",
-   "title": "Mining urns",
+   "title": "Decorated urns",
    "where": "Crafting Guild",
-   "why": "Langzamer, maar zeer winstgevend (met Fire Urn nog meer).",
+   "why": "Langzamer, maar je verdient eraan. Zonder spreuk rond 75–97K XP per uur, afhankelijk van het soort urn. Bak je ze met de spreuk Fire Urn in plaats van in een oven, dan krijg je volgens de wiki ruim twee keer zoveel XP en winst.",
    "effort": "gemiddeld",
    "iron": true,
    "xph": [
-    80000
+    75000,
+    97000
    ],
    "gp": {
     "type": "profit"
@@ -139,14 +150,48 @@
    ]
   },
   {
+   "id": "adorn",
+   "from": 100,
+   "to": 110,
+   "kind": "best",
+   "title": "Adorning: starbloom robes en apex hide armour",
+   "where": "Tailor's display",
+   "why": "De snelste Crafting-XP vanaf 100: je legt een volledige +5-set op een tailor's display en krijgt 304.128 XP per set (de set gaat verloren). Met zo'n acht sets per uur is dat rond 2,4M XP per uur. Erg duur: elke set kost zo'n 12 tot 14M. Ironmen moeten de +5-sets zelf maken en halen deze rate dus niet.",
+   "effort": "actief",
+   "iron": false,
+   "xph": [
+    2433000
+   ],
+   "gp": {
+    "type": "cost",
+    "note": "rond 12–14M per set"
+   },
+   "req": {
+    "skills": {
+     "Crafting": 100
+    }
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Crafting training"
+    },
+    {
+     "wiki": "Starbloom robes (adorned)"
+    },
+    {
+     "wiki": "Apex hide armour (adorned)"
+    }
+   ]
+  },
+  {
    "id": "gate",
    "from": 99,
    "to": 110,
-   "kind": "alt",
+   "kind": "afk",
    "title": "Gate of Elidinis",
    "where": "Menaphos (Gate of Elidinis)",
-   "why": "Sinds de update van 23 november 2026 krijg je de meeste Crafting-XP door de Gate te raken met verzamelde fragments, tot 450 XP per shard op 99. Fragments verzamelen zelf geeft nog maar weinig XP. De wiki noemt ruim 300K XP per uur op 99, maar markeert die sectie als mogelijk verouderd.",
-   "effort": "actief",
+   "why": "De AFK-optie vanaf 99. Sinds 23 november 2026 krijg je de meeste XP door de Gate te raken met verzamelde fragments, tot 450 XP per shard op 99. Fragments verzamelen zelf geeft nog maar weinig XP. De wiki noemt ruim 300K XP per uur op 99, maar markeert die sectie als mogelijk verouderd.",
+   "effort": "afk",
    "iron": true,
    "req": {
     "quests": [
@@ -163,5 +208,5 @@
    ]
   }
  ],
- "notes": "Veel Crafting-items en portables zijn bij de late-game rebalance (november 2026) verwijderd. Op 2 december 2026 zijn leren en magische armour opnieuw ingedeeld en kosten leren items meer leer. Boven 99 geeft de wiki geen duidelijke beste keuze; adorning (100+) moet nog bekeken worden."
+ "notes": "Veel Crafting-items en portables zijn bij de late-game rebalance (november 2026) verwijderd. Op 2 december 2026 zijn leren en magische armour opnieuw ingedeeld en kosten leren items meer leer. Sinds 23 november 2026 geeft het verzamelen van moonstone-fragments bij de Gate of Elidinis minder XP; de wiki heeft daar nog geen nieuw XP-cijfer voor."
 }

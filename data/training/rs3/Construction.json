@@ -1,16 +1,16 @@
 {
  "skill": "Construction",
- "checked": "2026-12-07",
- "status": "te controleren",
+ "checked": "2026-12-14",
+ "status": "geverifieerd",
  "methods": [
   {
    "id": "nf",
    "from": 1,
-   "to": 40,
+   "to": 41,
    "kind": "best",
    "title": "New Foundations (quest)",
    "where": "Fort Forinthry",
-   "why": "Ruim 40K XP: hiermee sla je 1–40 helemaal over.",
+   "why": "Geeft 42.624 Construction-XP: genoeg om van level 1 naar 41 te gaan. Ontgrendelt ook het bouwen in Fort Forinthry.",
    "effort": "actief",
    "iron": true,
    "gp": {
@@ -23,18 +23,43 @@
    ]
   },
   {
-   "id": "oak",
-   "from": 33,
+   "id": "fort_lo",
+   "from": 41,
    "to": 56,
    "kind": "best",
-   "title": "Oak larders",
-   "where": "Je huis",
-   "why": "Rond 290K XP per uur.",
+   "title": "Fort-gebouwen: Guardhouse en Ranger's Workroom (tier 1)",
+   "where": "Fort Forinthry (optimale bouwplek)",
+   "why": "Bouw of versterk fort-gebouwen op de glinsterende bouwplek: Guardhouse tier 1 (41–49, rond 315K XP per uur) en daarna Ranger's Workroom tier 1 (50–55, rond 405K). Een gebouw versterken kost hetzelfde en geeft dezelfde XP als een eerdere tier.",
    "effort": "actief",
    "iron": true,
    "xph": [
-    288000
+    315000,
+    407000
    ],
+   "gp": {
+    "type": "cost"
+   },
+   "req": {
+    "quests": [
+     "New Foundations"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Construction training"
+    }
+   ]
+  },
+  {
+   "id": "oak",
+   "from": 33,
+   "to": 56,
+   "kind": "alt",
+   "title": "Oak larders",
+   "where": "Je huis",
+   "why": "Het klassieke alternatief als je liever meubels bouwt: 480 XP per larder (8 oak planks). Duurder per XP dan de fort-gebouwen.",
+   "effort": "actief",
+   "iron": true,
    "gp": {
     "type": "cost"
    },
@@ -47,15 +72,15 @@
   {
    "id": "teak",
    "from": 56,
-   "to": 72,
+   "to": 60,
    "kind": "best",
    "title": "Teak long tables",
    "where": "Je huis",
-   "why": "Rond 430K XP per uur tegen weinig kosten.",
+   "why": "Tussen 56 en 60 de snelste optie: rond 415K XP per uur met een plank box, voor ongeveer 2,3 GP per XP.",
    "effort": "actief",
    "iron": true,
    "xph": [
-    432000
+    415000
    ],
    "gp": {
     "type": "cost"
@@ -67,18 +92,43 @@
    ]
   },
   {
-   "id": "mahog",
-   "from": 72,
+   "id": "fort_mid",
+   "from": 60,
    "to": 80,
    "kind": "best",
-   "title": "Mahogany long tables",
-   "where": "Je huis",
-   "why": "Rond 670K XP per uur.",
+   "title": "Fort-gebouwen: Grove, Command Centre en Workshop",
+   "where": "Fort Forinthry (optimale bouwplek)",
+   "why": "Woodcutters' Grove tier 3 (60–69, rond 575K XP per uur), Command Centre tier 2 (70–74, rond 710K) en Workshop tier 3 (75–79, rond 740K), steeds op de optimale bouwplek.",
    "effort": "actief",
    "iron": true,
    "xph": [
-    672000
+    576000,
+    741000
    ],
+   "gp": {
+    "type": "cost"
+   },
+   "req": {
+    "quests": [
+     "New Foundations"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Construction training"
+    }
+   ]
+  },
+  {
+   "id": "mahog",
+   "from": 72,
+   "to": 80,
+   "kind": "alt",
+   "title": "Mahogany long tables",
+   "where": "Je huis",
+   "why": "Goedkoper alternatief voor de fort-gebouwen: 1.120 XP per tafel (8 mahogany planks), voor zo'n 6,6 GP per XP.",
+   "effort": "actief",
+   "iron": true,
    "gp": {
     "type": "cost"
    },
@@ -91,15 +141,15 @@
   {
    "id": "cauldron",
    "from": 80,
-   "to": 106,
+   "to": 90,
    "kind": "best",
    "title": "Basic potion cauldrons",
    "where": "Je huis",
-   "why": "Nieuw in 2026: de hoogste XP (rond 1,57M per uur), maar ook duur. Goedkoper: teak tables tot 99, dan mahogany.",
+   "why": "De snelste optie van 80 tot 90: rond 1,37M XP per uur. Duur: elke ketel kost 5 bane bars, 25 blood runes en een eye of newt, samen zo'n 24 GP per XP.",
    "effort": "actief",
    "iron": true,
    "xph": [
-    1570000
+    1366000
    ],
    "gp": {
     "type": "cost"
@@ -111,18 +161,45 @@
    ]
   },
   {
-   "id": "eternal_c",
-   "from": 106,
-   "to": 120,
+   "id": "fort_hi",
+   "from": 90,
+   "to": 110,
    "kind": "best",
-   "title": "Eternal furniture",
-   "where": "Je huis",
-   "why": "Round tables (106), daarna long tables (110): tot 2,5M XP per uur.",
+   "title": "Fort-gebouwen: Chapel, Guardhouse en eternal reinforcement",
+   "where": "Fort Forinthry (optimale bouwplek)",
+   "why": "Chapel tier 3 (90–94) en Guardhouse tier 3 (95–104) geven rond 1,42M XP per uur. Vanaf 105 geeft eternal reinforcement tier 3 zo'n 2,3M XP per uur, voor ongeveer 10,6 GP per XP.",
    "effort": "actief",
    "iron": true,
    "xph": [
-    1870000,
-    2500000
+    1420000,
+    2296000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "req": {
+    "quests": [
+     "New Foundations"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Construction training"
+    }
+   ]
+  },
+  {
+   "id": "eternal_c",
+   "from": 110,
+   "to": 120,
+   "kind": "best",
+   "title": "Eternal long tables",
+   "where": "Je huis",
+   "why": "Vanaf 110 de snelste methode: rond 2,4M XP per uur met een plank box. Een eternal plank geeft 520 XP; reken op zo'n 16 GP per XP als je de planks koopt.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    2400000
    ],
    "gp": {
     "type": "cost"
@@ -140,7 +217,7 @@
    "kind": "cheap",
    "title": "Construction Contracts",
    "where": "Diverse plekken",
-   "why": "De goedkoopste XP per punt: bijna gratis met teak planks en mithril nails, maar langzamer door lopen en banken. Rond 270K XP per uur met teak en 347K met mahogany; vanaf 100 kun je eternal planks gebruiken voor veel meer.",
+   "why": "Veel goedkoper dan meubels of fort-gebouwen, maar langzamer door lopen en banken. Met teak planks (vanaf 60) rond 360–500K XP per uur voor bijna niets. Mahogany (70) geeft 440–695K en eternal planks (100) 1–1,56M. Het hoogste getal geldt voor taken bij de masters.",
    "effort": "gemiddeld",
    "iron": true,
    "gp": {
@@ -152,18 +229,18 @@
     }
    ],
    "xph": [
-    270000,
-    347000
+    146000,
+    1560000
    ]
   },
   {
    "id": "fort",
-   "from": 1,
+   "from": 41,
    "to": 120,
    "kind": "afk",
    "title": "Fort Forinthry bouwen",
    "where": "Fort Forinthry",
-   "why": "Zeer AFK: je laat de zagerij en steenhouwerij materialen maken en bouwt daarmee het fort verder uit. Wel duur, en minder XP per uur dan meubels bouwen.",
+   "why": "Zeer AFK: je zet een fort-project in gang en laat het lopen. Een project van 840 progress duurt 18 tot 25 minuten zonder dat je iets hoeft te doen (behalve lobbyen vermijden). Actief bouwen op de optimale plek geeft veel meer XP.",
    "effort": "afk",
    "iron": true,
    "gp": {
@@ -181,5 +258,5 @@
    ]
   }
  ],
- "notes": "De wiki-pagina \"Construction training\" staat nog gemarkeerd als mogelijk verouderd na de Construction-update van 2026."
+ "notes": "De wiki-trainingspagina is na de Construction-update van 2026 bijgewerkt. Alleen de sectie over Construction Contracts staat nog als mogelijk verouderd (eternal planks na de mid-game rebalance). De snelste rates gaan uit van de optimale bouwplekken in Fort Forinthry en een plank box."
 }

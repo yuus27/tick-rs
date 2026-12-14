@@ -1,6 +1,6 @@
 {
  "skill": "Runecrafting",
- "checked": "2026-12-10",
+ "checked": "2026-12-14",
  "status": "te controleren",
  "methods": [
   {
@@ -89,7 +89,7 @@
    "kind": "best",
    "title": "Soul altar",
    "where": "Soul altar (fairy ring CKQ)",
-   "why": "Heel AFK: je laadt het altaar op met 400 pure essence. Rond 364–436K XP per uur tussen 90 en 105, en winstgevend.",
+   "why": "Heel AFK: je laadt het altaar op met pure essence (4 essence per lading). Rond 364–436K XP per uur tussen 90 en 105, en winstgevend. Sneller dan necrotic runes op deze levels (255–374K).",
    "effort": "afk",
    "iron": true,
    "xph": [

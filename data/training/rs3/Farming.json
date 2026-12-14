@@ -1,7 +1,7 @@
 {
  "skill": "Farming",
- "checked": "2026-12-07",
- "status": "te controleren",
+ "checked": "2026-12-14",
+ "status": "geverifieerd",
  "methods": [
   {
    "id": "manure",
@@ -28,11 +28,11 @@
   {
    "id": "seedicide",
    "from": 7,
-   "to": 86,
+   "to": 120,
    "kind": "best",
    "title": "Seedicide",
-   "where": "Monsters die zaden droppen, bijv. turoths (Fremennik Slayer Dungeon)",
-   "why": "De snelste actieve methode: Seedicide vernietigt zaden voor dubbele plant-XP. Rond 74 bij turoths tot ongeveer 250K XP per uur; vanaf 91 kunnen aquanites tot 160K. Je moet het level voor het zaad hebben.",
+   "where": "Monsters die zaden droppen: tortoises (Gnome Stronghold), vyrelords, turoths (Fremennik Slayer Dungeon), aquanites",
+   "why": "Seedicide vernietigt de zaden die je krijgt voor dubbele plant-XP. Rond 20K XP per uur vanaf 7 (tortoises), 90–120K bij vyrelords en 130–250K bij turoths vanaf 74, aquanites tot 160K vanaf 91. Ruim sneller dan foragen. Je moet het level voor het zaad hebben, anders krijg je niets.",
    "effort": "actief",
    "iron": true,
    "xph": [
@@ -74,7 +74,7 @@
    "to": 120,
    "kind": "afk",
    "title": "Tree runs en Player-owned farm",
-   "where": "Diverse patches, Manor Farm, Anachronia Dinosaur Farm",
+   "where": "Diverse patches (ook Dalia's Tree Nursery), Manor Farm, Anachronia Dinosaur Farm",
    "why": "Korte runs tussendoor geven veel XP voor weinig tijd. Je dieren groeien vanzelf terwijl je iets anders doet.",
    "effort": "afk",
    "iron": true,
@@ -91,10 +91,10 @@
    "id": "forage1",
    "from": 86,
    "to": 107,
-   "kind": "best",
+   "kind": "alt",
    "title": "Foragen: rumberry bushes, dan mushroom clusters",
    "where": "Tuai Leit en de Uncharted Isles (The Arc)",
-   "why": "Rumberry bushes vanaf 86 (rond 30K XP per uur), daarna mushroom clusters op de Uncharted Isles vanaf 94 (rond 50K).",
+   "why": "Rustiger alternatief zonder gevecht: rumberry bushes vanaf 86 (rond 30K XP per uur), daarna mushroom clusters op de Uncharted Isles vanaf 94 (rond 50K). Langzamer dan Seedicide. Voor de eilanden heb je ook de miniquest Flag Fall nodig.",
    "effort": "gemiddeld",
    "iron": true,
    "xph": [
@@ -116,10 +116,10 @@
    "id": "newtrees",
    "from": 107,
    "to": 120,
-   "kind": "best",
-   "title": "Guarana, tombshrooms, carambola",
+   "kind": "alt",
+   "title": "Hoogste gewassen: guarana, tombshrooms, carambola",
    "where": "Diverse patches",
-   "why": "De hoogste Farming-gewassen op 107, 109 en 113.",
+   "why": "Neem ze mee in je runs: guarana (107) en carambola (113) geven 32.767 en 41.254 XP per boom, tombshrooms (109) zo'n 9.000 basis-XP per oogst. Met supreme growth potions in Prifddinas gaan de bomen sneller, maar de wiki raadt die alleen aan tijdens Double XP.",
    "effort": "gemiddeld",
    "iron": true,
    "gp": {
@@ -132,5 +132,5 @@
    ]
   }
  ],
- "notes": "Havenhythe (2026) voegde nieuwe patches en zaden toe; die staan nog niet op de wiki-trainingspagina. Sinds 23 november 2026 kun je snape grass al vanaf 34 Farming planten."
+ "notes": "Sinds Visions of Havenhythe is er een extra boompatch bij Dalia's Tree Nursery (vanaf de Wendlewick-lodestone naar het zuiden, of fairy ring BKS). Volgens de late-game rebalance (23 november 2026) kun je snape grass al vanaf 34 Farming planten; de wiki-trainingspagina noemt nog 80."
 }

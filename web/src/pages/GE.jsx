@@ -8,6 +8,7 @@ import { wikiHref } from '../lib/router.js';
 import FUImport from '../components/FUImport.jsx';
 import { AskButton } from '../components/AskClaude.jsx';
 import { useAskClaude } from '../lib/askClaude.js';
+import { REL_LABEL } from '../lib/geprice.js';
 
 const ROI_MIN_MARGIN = 10; // gp per stuk
 const ROI_MIN_PROFIT = 25_000; // gp per buy limit
@@ -21,6 +22,13 @@ const PRESETS = [
   ['watch', 'Watchlist'],
 ];
 
+// Hoe betrouwbaar de prijs is: een badge met de reden in de tooltip
+export function RelBadge({ item, always = false }) {
+  if (!item?.rel || (item.rel === 'ok' && !always)) return null;
+  const cls = item.rel === 'ok' ? 'ok' : item.rel === 'laag' ? 'warn' : 'no';
+  return <span className={`tag ${cls} rel-badge`} title={item.relWhy?.length ? item.relWhy.join(' · ') : 'Recente handel aan beide kanten, genoeg volume en een normale spread'}>{REL_LABEL[item.rel]}</span>;
+}
+
 // Vraag Claude over één GE-item: de prijzen, de spread, het volume en hoe oud de prijs is
 export function geAsk(game, item) {
   const when = (t) => (t ? new Date(t * 1000).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '?');
@@ -31,6 +39,7 @@ export function geAsk(game, item) {
     data: [
       `${item.name}: instant buy ${item.high ?? '?'} (${when(item.highTime)}), instant sell ${item.low ?? '?'} (${when(item.lowTime)}), GE-tax ${item.tax ?? '?'}, marge na tax ${item.margin ?? '?'}`,
       `Volume laatste uur: ${item.vol ?? '?'}; buy limit: ${item.limit ?? 'onbekend'} per 4 uur${item.highalch ? `; high alch ${item.highalch}` : ''}`,
+      `Betrouwbaarheid volgens tick.: ${item.rel || '?'}${item.relWhy?.length ? ` (${item.relWhy.join('; ')})` : ''}; realistische verkoopprijs na tax: ${item.realSell ?? '?'}`,
     ],
     tools: ['get_ge_prices'],
   };
@@ -75,7 +84,7 @@ export function ItemDrawer({ item, onClose, natureLow }) {
           <ItemIcon item={item} size={32} />
           <div className="col" style={{ gap: 2, minWidth: 0 }}>
             <h2 className="h trunc" style={{ fontSize: 22 }}>{item.name}</h2>
-            <span className="small muted">{item.members ? 'Members' : 'F2P'} · id {item.id}</span>
+            <span className="row small muted" style={{ gap: 8 }}>{item.members ? 'Members' : 'F2P'} · id {item.id} <RelBadge item={item} always /></span>
           </div>
         </div>
         <button className="btn sm icon ghost" onClick={onClose} aria-label="Sluiten"><Icon name="x" size={16} /></button>
@@ -109,6 +118,8 @@ export function ItemDrawer({ item, onClose, natureLow }) {
           ['Buy limit / 4u', item.limit ? nl(item.limit) : 'onbekend'],
           ['Volume (1u)', nl(item.vol)],
           ['Winst/4u (realistisch)', item.profit != null ? <Gp value={item.profit} sign size={16} /> : '–', 'var(--up)'],
+          ['Realistische verkoopprijs', item.realSell != null ? nl(item.realSell) : '–'],
+          ['Prijs betrouwbaar?', item.rel === 'ok' ? 'Ja' : item.relWhy?.join('; ') || '–', item.rel === 'ok' ? 'var(--up)' : item.rel === 'laag' ? '#F5C26B' : 'var(--down)'],
           ...(game === 'osrs' ? [['High alch', item.highalch ? `${nl(item.highalch)} (${alchProfit != null ? (alchProfit > 0 ? '+' : '') + nl(alchProfit) : '–'})` : '–', alchProfit > 0 ? 'var(--up)' : undefined]] : []),
         ].map(([l, v, c]) => (
           <div key={l} style={{ padding: 12, borderRadius: 12, background: 'var(--bg2)', border: '1px solid var(--line)' }}>
@@ -165,9 +176,10 @@ export default function GE({ query }) {
     if (term) r = r.filter((i) => i.name.toLowerCase().includes(term));
     else {
       const fresh = (i) => i.age < (game === 'osrs' ? 1800 : 3 * 3600);
-      if (preset === 'flips') r = r.filter((i) => i.margin > 0 && i.vol >= 20 && fresh(i) && i.roi < 40);
+      // Onbetrouwbare prijzen (omgekeerde spread, bijna geen handel, oud of een enorme spread) horen niet in de tips
+      if (preset === 'flips') r = r.filter((i) => i.margin > 0 && i.vol >= 20 && fresh(i) && i.roi < 40 && i.rel !== 'onbetrouwbaar');
       if (preset === 'volume') r = r.filter((i) => i.vol >= 2000 && i.margin != null && fresh(i));
-      if (preset === 'cheap') r = r.filter((i) => i.low != null && i.low <= 50_000 && i.margin > 0 && i.vol >= 50 && fresh(i));
+      if (preset === 'cheap') r = r.filter((i) => i.low != null && i.low <= 50_000 && i.margin > 0 && i.vol >= 50 && fresh(i) && i.rel !== 'onbetrouwbaar');
       if (preset === 'high') r = r.filter((i) => i.low >= 10_000_000 && i.margin != null);
       if (preset === 'alch') r = r.filter((i) => i.highalch && i.low && i.vol >= 10).map((i) => ({ ...i, alch: i.highalch - i.low - (natureLow || 0) })).filter((i) => i.alch > 0);
       if (preset === 'watch') r = r.filter((i) => watchIds.has(i.id));
@@ -251,7 +263,7 @@ export default function GE({ query }) {
                         <ItemIcon item={i} />
                         <div className="col" style={{ gap: 1, minWidth: 0 }}>
                           <button onClick={(e) => { e.stopPropagation(); setSel(i.id); }} style={{ background: 'none', border: 0, padding: 0, color: 'var(--tx)', fontWeight: 600, cursor: 'pointer', textAlign: 'left' }} className="trunc">{i.name}{watchIds.has(i.id) && <span className="acc"> ★</span>}</button>
-                          <span className="small dim">{i.members ? 'Members' : 'F2P'} · {ago(Math.max(i.highTime || 0, i.lowTime || 0))}</span>
+                          <span className="row small dim" style={{ gap: 6 }}>{i.members ? 'Members' : 'F2P'} · {ago(Math.max(i.highTime || 0, i.lowTime || 0))}<RelBadge item={i} /></span>
                         </div>
                       </div>
                     </td>

@@ -87,6 +87,7 @@ Welke paar levels openen de meeste quests en money-methodes? tick. rekent het ui
 </tr></table>
 
 - **GE-terminal:** flip finder met marge ná tax, ROI, buy limits en realistische winst per 4 uur, grafieken, een watchlist met prijsalerts en een flip-journaal (importeert ook uit **Flipping Utilities**).
+- **Betrouwbare prijzen** <sub>vanaf 0.20.0</sub>: elke prijs krijgt een badge. *Onbetrouwbaar* als instant sell boven instant buy ligt (omgekeerde spread), er minder dan 5 per uur verhandeld worden, de laatste handel meer dan 2 uur oud is, of de spread groter is dan 25%. *Weinig handel* als hij daar net binnen valt (minder dan 25 per uur, ouder dan 30 minuten of een spread boven 10%). Onbetrouwbare items staan niet meer in *Beste flips* en *Lage inleg*. Per item zie je ook de **realistische verkoopprijs**: de laagste van instant buy en instant sell, min de GE-tax. De AI-koppeling (`get_ge_prices`) geeft dezelfde velden: `reliability`, `reliabilityReason` en `realisticSellPrice`.
 - **Markt-radar:** detecteert ongewone marktbewegingen (volumepieken, prijssprongen en -crashes, mogelijke pumps en dumps) tegen een baseline van 24 uur.
 
 ### 📚 De complete wiki, in de app

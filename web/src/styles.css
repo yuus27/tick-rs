@@ -511,6 +511,7 @@ details.path-notes[open] summary { margin-bottom: 6px; }
 .ask-card { align-items: stretch; text-align: left; gap: 12px; max-height: calc(100vh - 48px); overflow: auto; padding: 24px clamp(18px, 3vw, 32px); }
 .ask-prompt { min-height: 170px; resize: vertical; font: 12.5px/1.5 var(--f-mono, monospace); white-space: pre-wrap; }
 .ask-btn { flex: none; }
+.rel-badge { font-size: 10px; padding: 1px 7px; cursor: help; }
 .ask-chip { height: auto; min-height: 34px; padding: 7px 13px; white-space: normal; text-align: left; line-height: 1.35; max-width: 100%; }
 .ask-q { resize: vertical; min-height: 58px; height: auto; padding-top: 9px; line-height: 1.45; font: inherit; }
 @media (max-width: 640px) { .firstrun:has(.ask-card) { padding: 10px; } .ask-card .seg { flex-wrap: wrap; } }

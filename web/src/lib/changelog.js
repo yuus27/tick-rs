@@ -9,6 +9,7 @@ export const CHANGELOG = [
     items: [
       { icon: 'chat', text: 'Vraag Claude: met de knop bovenin (of Ctrl+J) stel je Claude een vraag over de pagina waar je bent, met de context er al bij. Kleine knoppen bij skill guides, quests, GE-items, doelen, gear-slots en Progressie geven een voorgestelde vraag. Je ziet de vraag eerst en verstuurt hem zelf.' },
       { icon: 'user', text: 'Je eigen coachprofiel: vaste instructies die bovenaan elke vraag aan Claude komen. Aan te passen in Instellingen → Claude.', to: '#/settings' },
+      { icon: 'chart', text: 'GE-terminal: een badge laat zien of een prijs te vertrouwen is (omgekeerde spread, bijna geen handel, oude prijs of een enorme spread), met de realistische verkoopprijs na tax. Onbetrouwbare items staan niet meer bij de beste flips.', to: '#/ge' },
     ],
   },
   {

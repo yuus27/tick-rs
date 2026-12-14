@@ -188,11 +188,13 @@ export async function gePrices(game, names = []) {
       maxProfitPerBuyLimit: it.margin != null && Number.isFinite(cap) ? it.margin * cap : null,
       highAlch: it.highalch,
       lastTradeMinutesAgo: Number.isFinite(it.age) && it.age < 1e8 ? Math.round(it.age / 60) : null,
+      reliability: it.rel, ...(it.relWhy?.length ? { reliabilityReason: it.relWhy.join('; ') } : {}),
+      realisticSellPrice: it.realSell,
       ...(tiny ? { warning: `Tiny margin (${it.margin} gp per item): the ROI percentage looks high but is meaningless here. Judge by maxProfitPerBuyLimit instead.` } : {}),
     });
   }
   return {
-    note: 'maxProfitPerBuyLimit = margin after tax × what you can realistically buy in one 4-hour buy-limit window (buy limit, capped by ~4h of volume). Use it, not ROI, to compare flips: a 1 gp margin is 100% ROI on a 1 gp item.',
+    note: 'maxProfitPerBuyLimit = margin after tax × what you can realistically buy in one 4-hour buy-limit window (buy limit, capped by ~4h of volume). Use it, not ROI, to compare flips: a 1 gp margin is 100% ROI on a 1 gp item. reliability: "onbetrouwbaar" = instant sell above instant buy (reversed spread), under 5 traded in the last hour, last trade over 120 minutes ago, or a spread over 25%; "laag" = under 25 per hour, older than 30 minutes or a spread over 10%. Do not advise instant-buying items marked onbetrouwbaar. realisticSellPrice = the lower of instant buy and instant sell, minus GE tax: what you can count on when selling.',
     prices: out,
   };
 }

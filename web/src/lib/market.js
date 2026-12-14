@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { prices } from './api.js';
 import { GAMES } from './games.js';
+import { priceReliability, realisticSellPrice } from './geprice.js';
 
 const unwrap = (r) => (r && typeof r === 'object' && 'data' in r ? r.data : r);
 
@@ -72,7 +73,9 @@ export function buildItems(game, mapping, latest, hour, settings) {
       profit = margin * (Number.isFinite(cap) ? cap : 0);
     }
     const age = Math.max(l?.highTime ? now - l.highTime : 1e9, l?.lowTime ? now - l.lowTime : 1e9);
-    out.push({ id: m.id, name: m.name, icon: m.icon, limit: m.limit ?? null, members: m.members, highalch: m.highalch ?? null, value: m.value ?? null, examine: m.examine, high: hi, low: lo, highTime: l?.highTime, lowTime: l?.lowTime, tax: t, margin, roi, vol: v, profit, age });
+    const rel = priceReliability({ instantBuy: hi, instantSell: lo, volumeLastHour: hour ? v : null, lastTradeMinutesAgo: age < 1e8 ? age / 60 : null });
+    const realSell = realisticSellPrice(hi, lo, (p) => tax(p, settings));
+    out.push({ id: m.id, name: m.name, icon: m.icon, limit: m.limit ?? null, members: m.members, highalch: m.highalch ?? null, value: m.value ?? null, examine: m.examine, high: hi, low: lo, highTime: l?.highTime, lowTime: l?.lowTime, tax: t, margin, roi, vol: v, profit, age, rel: rel.reliability, relWhy: rel.reasons, realSell });
   }
   return out;
 }

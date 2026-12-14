@@ -120,5 +120,11 @@
    ]
   }
  ],
- "notes": "Portables zijn sinds de late-game rebalance (23 november 2026) uit het spel; gebruik een vaste forge en anvil."
+ "notes": "Portables zijn sinds de late-game rebalance (23 november 2026) uit het spel; gebruik een vaste forge en anvil.",
+ "log": [
+  {
+   "date": "2026-12-14",
+   "text": "The Knight's Sword vraagt 10 Mining. Het XP-cijfer voor corrupted ore is weg, omdat het alleen met boosts gold."
+  }
+ ]
 }

@@ -1,14 +1,19 @@
 // Voegt de trainingsadviezen per skill (data/training/<game>/<Skill>.json) samen tot data/training/<game>.json
 // en controleert ze. Met --check faalt het script als het samengevoegde bestand niet meer klopt (voor CI).
+// Inhoudelijke waarschuwingen (gaten, overlap, een trage "best") staan in scripts/training-lint.mjs en laten
+// de build niet falen. Open vragen staan in data/training/open-vragen.json.
 //   node scripts/build-training.mjs          → samenvoegen en schrijven
 //   node scripts/build-training.mjs --check  → alleen controleren
+//   node scripts/build-training.mjs --lint-json → alleen de waarschuwingen als JSON (voor meta-watch)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { lintSkill, lintOpen } from './training-lint.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = path.join(ROOT, 'data', 'training');
 const CHECK = process.argv.includes('--check');
+const LINT_JSON = process.argv.includes('--lint-json');
 
 const SKILLS = {
   rs3: ['Attack', 'Strength', 'Defence', 'Constitution', 'Ranged', 'Prayer', 'Magic', 'Cooking', 'Woodcutting', 'Fletching', 'Fishing', 'Firemaking', 'Crafting', 'Smithing', 'Mining', 'Herblore', 'Agility', 'Thieving', 'Slayer', 'Farming', 'Runecrafting', 'Hunter', 'Construction', 'Summoning', 'Dungeoneering', 'Divination', 'Invention', 'Archaeology', 'Necromancy'],
@@ -20,6 +25,8 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 let errors = 0;
 const err = (where, msg) => { errors++; console.error(`✗ ${where}: ${msg}`); };
+const warnings = [];
+const isSrc = (x) => x && ((typeof x.wiki === 'string' && x.wiki) || (typeof x.url === 'string' && /^https:\/\//.test(x.url)));
 
 function validate(game, s, file) {
   const at = `${game}/${file}`;
@@ -45,7 +52,57 @@ function validate(game, s, file) {
     if (!Array.isArray(m.src) || !m.src.length) err(w, 'src (bron) ontbreekt');
   }
   if (!s.methods.some((m) => m.kind === 'best' && m.from <= 1)) err(at, 'geen "best"-methode vanaf level 1');
+  // Tijdelijke content (events, Double XP): de app toont alleen wat nog niet verlopen is
+  if (s.temp != null) {
+    if (!Array.isArray(s.temp)) err(at, 'temp moet een lijst zijn');
+    else for (const t of s.temp) {
+      const w = `${at}#temp`;
+      if (typeof t.title !== 'string' || t.title.length < 3) err(w, 'title ontbreekt');
+      if (typeof t.note !== 'string' || t.note.length < 3 || t.note.length > 300) err(w, 'note ontbreekt of is te lang (max 300 tekens)');
+      if (!DATE.test(t.until || '')) err(w, 'until moet YYYY-MM-DD zijn');
+      if (t.from != null && !DATE.test(t.from)) err(w, 'from moet YYYY-MM-DD zijn');
+      if (!Array.isArray(t.src) || !t.src.length || !t.src.every(isSrc)) err(w, 'src (bron) ontbreekt');
+    }
+  }
+  // Logboek: wat de meta-scout aanpaste (nieuwste eerst, max 5)
+  if (s.log != null) {
+    if (!Array.isArray(s.log)) err(at, 'log moet een lijst zijn');
+    else {
+      if (s.log.length > 5) err(at, 'log heeft meer dan 5 regels; haal de oudste weg');
+      for (const l of s.log) {
+        if (!DATE.test(l.date || '')) err(`${at}#log`, 'date moet YYYY-MM-DD zijn');
+        if (typeof l.text !== 'string' || l.text.length < 3 || l.text.length > 240) err(`${at}#log`, 'text ontbreekt of is te lang (max 240 tekens)');
+      }
+      const dates = s.log.map((l) => l.date);
+      if (dates.some((d, i) => i && d > dates[i - 1])) err(`${at}#log`, 'nieuwste regel moet bovenaan staan');
+    }
+  }
+  warnings.push(...lintSkill(s, { game }));
 }
+
+// Open vragen: tegenstrijdigheden en dingen die nog uitgezocht moeten worden
+function validateOpen(file) {
+  if (!fs.existsSync(file)) return [];
+  let list;
+  try { list = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { err('open-vragen.json', `geen geldige JSON: ${e.message}`); return []; }
+  if (!Array.isArray(list)) { err('open-vragen.json', 'moet een lijst zijn'); return []; }
+  const ids = new Set();
+  for (const q of list) {
+    const w = `open-vragen.json#${q.id}`;
+    if (!q.id || ids.has(q.id)) err(w, 'id ontbreekt of is dubbel');
+    ids.add(q.id);
+    if (!SKILLS.rs3.includes(q.skill)) err(w, `onbekende skill "${q.skill}"`);
+    if (typeof q.vraag !== 'string' || q.vraag.length < 10) err(w, 'vraag ontbreekt');
+    if (!DATE.test(q.sinds || '')) err(w, 'sinds moet YYYY-MM-DD zijn');
+    if (!['open', 'opgelost'].includes(q.status)) err(w, 'status moet "open" of "opgelost" zijn');
+    if (q.status === 'opgelost' && (!DATE.test(q.opgelost || '') || typeof q.uitkomst !== 'string')) err(w, 'een opgeloste vraag heeft opgelost (datum) en uitkomst nodig');
+    if (!Array.isArray(q.bronnen) || !q.bronnen.length || !q.bronnen.every(isSrc)) err(w, 'bronnen ontbreken');
+  }
+  return list;
+}
+
+const open = validateOpen(path.join(DIR, 'open-vragen.json'));
+warnings.push(...lintOpen(open));
 
 for (const game of Object.keys(SKILLS)) {
   const dir = path.join(DIR, game);
@@ -66,10 +123,15 @@ for (const game of Object.keys(SKILLS)) {
   if (CHECK) {
     const cur = fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : '';
     if (cur !== text) err(target, 'loopt niet gelijk met de losse skill-bestanden; draai node scripts/build-training.mjs');
-  } else if (!errors) {
+  } else if (!errors && !LINT_JSON) {
     fs.writeFileSync(target, text);
     console.log(`✓ ${game}: ${Object.keys(out.skills).length} skills, ${Object.values(out.skills).reduce((a, s) => a + s.methods.length, 0)} methodes → ${path.relative(ROOT, target)}`);
   }
+}
+if (LINT_JSON) { console.log(JSON.stringify({ errors, warnings, open: open.filter((q) => q.status === 'open') })); process.exit(0); }
+if (warnings.length) {
+  console.log(`\n⚠ ${warnings.length} waarschuwing(en) (laten de build niet falen):`);
+  for (const w of warnings) console.log(`  ⚠ ${w.skill} [${w.type}]: ${w.msg}`);
 }
 if (errors) { console.error(`\n${errors} fout(en)`); process.exit(1); }
 if (CHECK) console.log('✓ trainingsdata klopt');

@@ -132,5 +132,11 @@
    ]
   }
  ],
- "notes": "Sinds Visions of Havenhythe is er een extra boompatch bij Dalia's Tree Nursery (vanaf de Wendlewick-lodestone naar het zuiden, of fairy ring BKS). Volgens de late-game rebalance (23 november 2026) kun je snape grass al vanaf 34 Farming planten; de wiki-trainingspagina noemt nog 80."
+ "notes": "Sinds Visions of Havenhythe is er een extra boompatch bij Dalia's Tree Nursery (vanaf de Wendlewick-lodestone naar het zuiden, of fairy ring BKS). Volgens de late-game rebalance (23 november 2026) kun je snape grass al vanaf 34 Farming planten; de wiki-trainingspagina noemt nog 80.",
+ "log": [
+  {
+   "date": "2026-12-14",
+   "text": "Seedicide is nu de beste keuze van 7 tot 120. Foragen en de hoogste gewassen zijn alternatieven."
+  }
+ ]
 }

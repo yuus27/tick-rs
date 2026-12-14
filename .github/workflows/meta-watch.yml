@@ -1,15 +1,26 @@
 name: Meta-scout
 
-# Elke maandag: verzamel signalen dat een trainingsadvies niet meer klopt (wiki-bewerkingen, Jagex-nieuws,
-# PvME, meldingen uit de app) en zet ze in één issue. De wekelijkse meta-scout-taak stelt daarna correcties voor.
+# Elke maandag: verzamel signalen dat een trainingsadvies niet meer klopt (wiki-bewerkingen, Update-pagina's,
+# PvME, meldingen uit de app, waarschuwingen in de data) en zet ze in één issue. De volledige wikitekst van de
+# bronpagina's en de diffs gaan naar de branch meta-bronnen. De wekelijkse meta-scout-taak gebruikt allebei;
+# als het issue van vandaag ontbreekt, start die taak deze workflow zelf (workflow_dispatch).
 on:
   schedule:
-    - cron: '17 5 * * 1'
+    - cron: '17 3 * * 1'
   workflow_dispatch:
+    inputs:
+      days:
+        description: 'Aantal dagen terugkijken'
+        required: false
+        default: '7'
 
 permissions:
-  contents: read
+  contents: write
   issues: write
+
+concurrency:
+  group: meta-watch
+  cancel-in-progress: false
 
 jobs:
   watch:
@@ -19,10 +30,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Signalen verzamelen
+      - name: Signalen en bronnen verzamelen
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/meta-watch.mjs --out report.md
+        run: node scripts/meta-watch.mjs --out report.md --days "${{ github.event.inputs.days || '7' }}" --cache "$RUNNER_TEMP/bronnen"
+      - name: Bronnen naar de branch meta-bronnen
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd "$RUNNER_TEMP/bronnen"
+          git init -q -b meta-bronnen
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Bronnen voor de meta-scout ($(date -u +%Y-%m-%d))"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" meta-bronnen
       - name: Issue bijwerken
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -30,8 +52,10 @@ jobs:
           gh label create meta-scout --color 6CB4FF --description "Wekelijks meta-overzicht" 2>/dev/null || true
           gh label create meta --color F0B95A --description "Melding: trainingsadvies klopt niet meer" 2>/dev/null || true
           TITLE="Meta-scout: week van $(date -u +%Y-%m-%d)"
-          # Vorige overzichten sluiten, zodat er altijd één actueel overzicht openstaat
-          for n in $(gh issue list --label meta-scout --state open --json number --jq '.[].number'); do
-            gh issue close "$n" --comment "Opgevolgd door een nieuw overzicht." || true
+          OLD=$(gh issue list --label meta-scout --state open --json number --jq '.[].number')
+          NEW=$(gh issue create --title "$TITLE" --label meta-scout --body-file report.md)
+          echo "Nieuw overzicht: $NEW"
+          # Vorige overzichten pas sluiten als het nieuwe er staat, zodat er altijd één actueel overzicht openstaat
+          for n in $OLD; do
+            gh issue close "$n" --comment "Opgevolgd door $NEW." || true
           done
-          gh issue create --title "$TITLE" --label meta-scout --body-file report.md

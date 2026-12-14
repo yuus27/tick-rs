@@ -208,5 +208,24 @@
    ]
   }
  ],
- "notes": "Veel Crafting-items en portables zijn bij de late-game rebalance (november 2026) verwijderd. Op 2 december 2026 zijn leren en magische armour opnieuw ingedeeld en kosten leren items meer leer. Sinds 23 november 2026 geeft het verzamelen van moonstone-fragments bij de Gate of Elidinis minder XP; de wiki heeft daar nog geen nieuw XP-cijfer voor."
+ "notes": "Veel Crafting-items en portables zijn bij de late-game rebalance (november 2026) verwijderd. Op 2 december 2026 zijn leren en magische armour opnieuw ingedeeld en kosten leren items meer leer. Sinds 23 november 2026 geeft het verzamelen van moonstone-fragments bij de Gate of Elidinis minder XP; de wiki heeft daar nog geen nieuw XP-cijfer voor.",
+ "log": [
+  {
+   "date": "2026-12-14",
+   "text": "Adorning (starbloom/apex) is nieuw als beste keuze vanaf 100. De Gate of Elidinis is nu de AFK-optie. Exalted essence verwerken geeft Crafting-XP vanaf 51."
+  }
+ ],
+ "temp": [
+  {
+   "title": "Kerstdorp: marionetten",
+   "note": "In het kerstdorp maak je marionetten van split logs; op hogere levels kun je ze bij de nieuwe put betoveren. De XP hangt af van je level.",
+   "from": "2026-12-08",
+   "until": "2027-01-03",
+   "src": [
+    {
+     "wiki": "Update:The Week Ahead: Christmas Village is Back!"
+    }
+   ]
+  }
+ ]
 }

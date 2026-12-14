@@ -574,6 +574,9 @@ details.path-notes[open] summary { margin-bottom: 6px; }
 .tr-step { padding: 8px 0 8px 0; position: relative; }
 .tr-lvl { flex: none; width: 30px; height: 30px; margin-left: -16px; border-radius: 50%; display: grid; place-items: center; font: 700 12px var(--f-mono, monospace); background: var(--s2); border: 2px solid var(--line2); color: var(--tx); }
 .tr-note { line-height: 1.55; color: var(--mut); }
+.tr-temp { display: flex; flex-direction: column; gap: 6px; border-color: color-mix(in srgb, #F5C26B 40%, transparent); background: color-mix(in srgb, #F5C26B 6%, var(--s1, transparent)); }
+.tr-temp .tr-kind { color: #F5C26B; }
+.tr-log { color: var(--mut); line-height: 1.5; padding-left: 10px; border-left: 2px solid var(--line2); }
 .tr-tip { color: var(--mut); display: flex; align-items: center; gap: 6px; }
 .tr-tip svg { color: var(--acc); flex: none; }
 .tr-report textarea { resize: vertical; min-height: 70px; font: inherit; }

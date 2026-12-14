@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
-import { useTraining, advise, KIND, EFFORT, fmtXph, fmtHours, reportUrl } from '../lib/training.js';
+import { useTraining, advise, activeTemp, recentLog, KIND, EFFORT, fmtXph, fmtHours, reportUrl } from '../lib/training.js';
 import { short } from '../lib/format.js';
 import { href, wikiHref } from '../lib/router.js';
 import { Icon, Skel, Empty, ErrorBox, delay } from './ui.jsx';
@@ -90,6 +90,8 @@ export default function TrainingAdvice({ skill, level, xp, onFallback }) {
     );
   }
   const { main, blocked, picks, next, s } = a;
+  const temp = activeTemp(s);
+  const log = recentLog(s);
 
   return (
     <div className="col" style={{ gap: 18 }}>
@@ -130,6 +132,15 @@ export default function TrainingAdvice({ skill, level, xp, onFallback }) {
         </section>
       )}
 
+      {temp.map((x, i) => (
+        <section key={`${x.title}-${i}`} className="card tr-temp rise">
+          <span className="tr-kind"><Icon name="clock" size={13} /> Tijdelijk · tot {date(x.until)}</span>
+          <b>{x.title}</b>
+          <span className="small">{x.note}</span>
+          <Sources m={x} />
+        </section>
+      ))}
+
       {picks.length > 0 && (
         <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))', gap: 12 }}>
           {picks.map((p, i) => (
@@ -169,6 +180,12 @@ export default function TrainingAdvice({ skill, level, xp, onFallback }) {
       )}
 
       {s.notes && <div className="card tr-note small"><Icon name="info" size={14} style={{ verticalAlign: '-2px' }} /> {s.notes}</div>}
+
+      {log.length > 0 && (
+        <div className="col tr-log small" style={{ gap: 4 }}>
+          {log.map((l, i) => <span key={i}><b>Aangepast {date(l.date)}:</b> {l.text}</span>)}
+        </div>
+      )}
 
       <div className="row wrap between" style={{ gap: 10 }}>
         <span className="small dim">tick.-advies {t.data.source === 'remote' ? `· bijgewerkt via GitHub (${date(t.data.updated)})` : t.data.source === 'cache' ? '· laatst opgehaalde versie' : '· versie van de app'}. XP per uur is zonder boosts.</span>

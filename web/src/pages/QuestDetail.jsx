@@ -4,6 +4,8 @@ import { useAsync } from '../lib/api.js';
 import { playerQuestPoints, parsePage, toDoc, extractQuestDetails, resolveTitle, questStatus, stripTags, optimalRoute, questList } from '../lib/wiki.js';
 import WikiContent from '../components/WikiContent.jsx';
 import { Icon, Skel, ErrorBox, SkillIcon, Bar, Ring, delay } from '../components/ui.jsx';
+import { AskButton } from '../components/AskClaude.jsx';
+import { useAskClaude } from '../lib/askClaude.js';
 import { href } from '../lib/router.js';
 import { normTitle } from '../lib/format.js';
 
@@ -85,6 +87,22 @@ export default function QuestDetail({ title }) {
     toast(`${view.title} toegevoegd aan je doelen`, 'ok');
   };
 
+  const ask = () => {
+    const q = view?.title || title;
+    return {
+      pagina: 'quests', titel: `Quest ${q}`,
+      vragen: [`Wat heb ik nodig voor ${q} en hoe pak ik deze quest aan?`, `Wat mis ik nog voor ${q}, en wat is de snelste manier om dat te halen?`],
+      context: { Game: cfg.short, Quest: q, Status: myStatus || 'niet begonnen', 'Mist levels': missing.map((x) => `${x.skill} ${x.level}`), 'Open voorwaarden': prereqOpen },
+      data: [
+        skills.length ? `Skill-eisen: ${skills.map((x) => `${x.skill} ${x.level} (ik: ${x.mine ?? '?'})`).join(', ')}` : null,
+        prereqs.length ? `Quest-voorwaarden: ${prereqs.map((t) => `${t} (${prereqMet(t) ? 'klaar' : knownQuest(t) ? 'nog niet' : 'onbekend'})`).join(', ')}` : null,
+        needQp ? `Quest points nodig: ${needQp} (ik: ${myQp ?? '?'})` : null,
+      ].filter(Boolean),
+      tools: ['read_wiki_page', 'list_quests'],
+    };
+  };
+  useAskClaude(ask);
+
   if (page.error) return <div className="page"><div className="card"><ErrorBox error={page.error} onRetry={page.reload} /></div></div>;
 
   return (
@@ -106,6 +124,7 @@ export default function QuestDetail({ title }) {
             </button>
           )}
           <button className={`btn ${inGoals ? '' : 'primary'}`} onClick={addGoal} disabled={!view}><Icon name={inGoals ? 'check' : 'target'} size={16} /> {inGoals ? 'In je doelen' : 'Maak er een doel van'}</button>
+          <AskButton ask={ask} label="Vraag Claude" title="Vraag Claude: wat heb ik nodig en hoe pak ik dit aan?" />
           <a className="btn ghost" href={`${cfg.wikiBase}/w/${encodeURIComponent((view?.title || title).replace(/ /g, '_'))}`} target="_blank" rel="noopener noreferrer"><Icon name="ext" size={15} /> Wiki</a>
         </div>
       </header>

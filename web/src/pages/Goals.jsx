@@ -13,6 +13,8 @@ import { usePriceBook } from '../lib/pricebook.js';
 import { wealthNow, ratePerDay, parseGp } from '../lib/wealth.js';
 import { timeseries } from '../lib/market.js';
 import { useAsync } from '../lib/api.js';
+import { AskButton } from '../components/AskClaude.jsx';
+import { useAskClaude } from '../lib/askClaude.js';
 
 // Hoeveel de prijs van een item de afgelopen week veranderde
 function WeekTrend({ game, id, price }) {
@@ -127,6 +129,26 @@ export default function Goals() {
   const itemOptions = useMemo(() => Object.values(book.data?.byId || {}).filter((x) => x.price >= 1e6).sort((a, b) => b.price - a.price).slice(0, 2500), [book.data]);
   const avg = rows.length ? rows.reduce((a, r) => a + r.prog, 0) / rows.length : 0;
 
+  // Vraag Claude: per doel, en voor de pagina als geheel
+  const goalName = (r) => (r.type === 'skill' ? goalLabel(r).replace(' → ', ' ') : r.type === 'gp' ? `${short(r.amount)} vermogen` : r.type === 'item' ? `Koop ${r.name}` : r.title);
+  const goalLine = (r) => (r.type === 'skill' ? `${goalName(r)}: nu level ${r.cur ?? '?'}${r.left != null ? `, nog ${nl(r.left)} XP` : ''}${r.plan ? `, opgeslagen plan: ${r.plan.steps.map((st) => `${st.from}-${st.to} ${st.o}`).join('; ')}` : ''}`
+    : r.type === 'gp' || r.type === 'item' ? `${goalName(r)}${r.price ? ` (prijs nu ${short(r.price)})` : ''}`
+      : `${r.title}: ${r.status === 'done' ? 'voltooid' : r.status === 'started' ? 'bezig' : 'nog niet begonnen'}${(r.reqs || []).length ? `; skill-eisen ${r.reqs.map((q) => `${q.skill} ${q.level} (ik: ${q.mine ?? '?'})`).join(', ')}` : ''}`);
+  const askGoal = (r) => ({
+    pagina: 'goals', titel: `Doel: ${goalName(r)}`,
+    vragen: r.type === 'quest' ? [`Wat heb ik nog nodig voor ${r.title} en wat is de snelste route daarheen?`] : r.type === 'skill' ? [`Wat is de snelste route naar ${goalName(r)}?`, `Wat is de goedkoopste route naar ${goalName(r)}?`] : [`Wat is de snelste manier om ${goalName(r)} te halen met mijn account?`],
+    context: { Game: cfg.short, Doel: goalName(r), Soort: r.type, Voortgang: `${Math.round(r.prog * 100)}%` },
+    data: [goalLine(r)],
+    tools: r.type === 'skill' && game === 'rs3' ? ['rs3_xp_cost', 'get_tick_data'] : r.type === 'quest' ? ['read_wiki_page', 'list_quests'] : ['money_making_for_me', 'get_tick_data'],
+  });
+  useAskClaude(() => ({
+    pagina: 'goals', titel: 'Doelen',
+    vragen: ['In welke volgorde pak ik mijn doelen het best aan?', 'Welk doel kan ik deze week het makkelijkst halen?'],
+    context: { Game: cfg.short, 'Open doelen': rows.filter((r) => !r.done).length },
+    data: rows.filter((r) => !r.done).slice(0, 12).map(goalLine),
+    tools: ['get_tick_data'],
+  }));
+
   // weekplan: openstaande XP per skill-doel, verdeeld over stappen
   const plan = rows.flatMap((r) => r.type === 'skill' && !r.done && r.left ? [{ key: r.id, label: goalLabel(r), skill: r.skill, xp: r.left }] : (r.reqs || []).filter((q) => !q.ok).map((q) => ({ key: r.id + q.skill, label: `${q.skill} ${q.mine ?? '?'} → ${q.level} (voor ${r.title})`, skill: q.skill, xp: q.left })));
 
@@ -178,6 +200,7 @@ export default function Goals() {
               </a>
               <div className="row" style={{ gap: 6 }}>
                 {r.done && <span className="tag ok">Gehaald</span>}
+                {!r.done && <AskButton ask={() => askGoal(r)} title="Vraag Claude: wat is de snelste of goedkoopste route?" />}
                 <button className="btn sm icon ghost" onClick={() => del(r.id)} aria-label="Verwijder doel"><Icon name="trash" size={14} /></button>
               </div>
             </div>

@@ -87,6 +87,7 @@ Welke paar levels openen de meeste quests en money-methodes? tick. rekent het ui
 </tr></table>
 
 - **GE-terminal:** flip finder met marge ná tax, ROI, buy limits en realistische winst per 4 uur, grafieken, een watchlist met prijsalerts en een flip-journaal (importeert ook uit **Flipping Utilities**).
+- **Betrouwbare prijzen** <sub>vanaf 0.20.0</sub>: elke prijs krijgt een badge. *Onbetrouwbaar* als instant sell boven instant buy ligt (omgekeerde spread), er minder dan 5 per uur verhandeld worden, de laatste handel meer dan 2 uur oud is, of de spread groter is dan 25%. *Weinig handel* als hij daar net binnen valt (minder dan 25 per uur, ouder dan 30 minuten of een spread boven 10%). Onbetrouwbare items staan niet meer in *Beste flips* en *Lage inleg*. Per item zie je ook de **realistische verkoopprijs**: de laagste van instant buy en instant sell, min de GE-tax. De AI-koppeling (`get_ge_prices`) geeft dezelfde velden: `reliability`, `reliabilityReason` en `realisticSellPrice`.
 - **Markt-radar:** detecteert ongewone marktbewegingen (volumepieken, prijssprongen en -crashes, mogelijke pumps en dumps) tegen een baseline van 24 uur.
 
 ### 📚 De complete wiki, in de app
@@ -123,6 +124,17 @@ Koppel je eigen AI-app aan tick. Een AI zoals **Claude Desktop** kan dan je tick
 - **Eén klik:** *Instellingen → AI-koppeling → Koppel aan Claude Desktop*. tick. vindt zelf waar Claude zijn instellingen bewaart (ook bij nieuwere versies) en maakt eerst een back-up. Andere AI-apps koppel je met de configuratie die tick. laat zien, via stdio of via een URL met sleutel.
 - **Veilig:** staat standaard uit, werkt alleen op je eigen pc (127.0.0.1) en vereist een geheime sleutel. Zonder *AI mag toevoegen* kan de AI alleen lezen. tick. hoeft niet open te staan: de AI-app start tick. zo nodig op de achtergrond.
 
+### 💬 Vraag Claude <sub>vanaf 0.20.0</sub>
+Op elke pagina staat bovenin de knop **Vraag Claude** (sneltoets **Ctrl+J**). Die maakt een vraag met de context van waar je bent: de skill en je doel-level in een skill guide, de quest met wat je mist, een GE-item met prijzen en volume, een doel, een gear-slot of je week op Progressie. Op kaarten en rijen staan kleine knoppen met een voorgestelde vraag, zoals *"Is dit een goede koop of flip?"* of *"Plan naar level 55"*.
+
+- **Eerst zien, dan versturen:** je ziet de hele vraag in een venster, kunt hem aanpassen en kiest dan *Open in Claude*, *Kopieer* of *Annuleren*. Claude verstuurt niets vanzelf.
+- **Twee soorten vragen:** *met tick-tools* is kort (alleen de ID's, zoals skill en doel-level) en laat Claude alles zelf ophalen via de AI-koppeling; *momentopname* stuurt een korte samenvatting van je data mee (max. ~2.500 tekens, met datum en tijd), voor Claude zonder koppeling, zoals op je telefoon. *Automatisch* kiest zelf.
+- **Waar het opent:** de **Claude-desktopapp** via de officiële link `claude://claude.ai/new?q=…` (Windows, macOS en Linux; de app vult je vraag in en jij verstuurt hem), of **claude.ai** in de browser (`https://claude.ai/new?q=…`). Is de vraag te lang voor een link (meer dan ~6.000 tekens), dan zet tick. hem op je klembord en opent een lege chat. Let op: de tick-tools werken alleen in de desktopapp met de AI-koppeling aan; claude.ai in de browser kan niet bij tick. op je pc.
+- **Coachprofiel:** in *Instellingen → Claude* staan je vaste instructies, die bovenaan elke vraag komen (standaard: kort, in het Nederlands, feiten via de tools en de wiki, alle eisen vooraf, "crafted once"-regels en voorzichtig GE-advies).
+- **Privacy:** je AI-sleutel, je koppelcode, bestandspaden en IP-adressen gaan nooit mee. Cash en bezittingen alleen vanaf *Vermogen* en de *GE-terminal*, en dan afgerond (bijv. "~40M").
+
+De vaste vragen (zoals *Plan naar een level*, *Hoe gaat mijn week?* en *Mijn volgende gear-upgrade*) staan op één plek in `server/shared/prompts.js` en worden gedeeld met de snelle vragen in Claude Desktop.
+
 ### 🎨 In-game thema en muziek <sub>vanaf 0.5.0</sub>
 tick. ziet eruit als een companion-app van de game zelf: **steen en goud** bij OSRS, **staal en gloed** bij RS3.
 
@@ -146,6 +158,8 @@ tick. ziet eruit als een companion-app van de game zelf: **steen en goud** bij O
 
 ### 🧪 RS3-hulpmiddelen <sub>vanaf 0.16.0</sub>
 - **Kosten per XP** (Calculators): alle recepten van de wiki tegen live GE-prijzen, wat elke XP kost of oplevert, en de goedkoopste route naar je doellevel. Sla hem op als doel, dan staat het plan erbij.
+  - **Realistisch** <sub>vanaf 0.20.0</sub>: producten tellen tegen de realistische verkoopprijs (laagste van instant buy en sell, min tax). Methodes met een onbetrouwbare productprijs staan in de lijst met een markering, maar de route slaat ze over. Moet je meer producten verkopen dan er in ~8 uur verhandeld wordt, dan telt dat product tegen high alch (of niets) en rekent tick. de route opnieuw uit, met een waarschuwing bij die stap. Zo kan één toevallige prijs (vroeger: een steel mace die Smithing 46→55 "83M winst" gaf) de route niet meer kapotmaken.
+  - **Smithing: forging uit bars**: per 10 levels het metaal en de upgrade uit de levellingtabellen van de wiki (*Pay-to-play Smithing training*), bv. adamant +2 van 40–50 en rune +3 van 50–60. XP per bar volgt uit die tabellen (adamant ~170, rune ~240). Per stuk: hoeveel bars, wat ze kosten, welk item je het best maakt (het meest verhandelde), wat dat oplevert en hoeveel uur het kost (XP/uur van de wiki). De cijfers voor bane, elder rune en primal staan op de wiki alleen in een deel dat tick. niet letterlijk kon controleren; dat staat er dan bij. `rs3_xp_cost` geeft hetzelfde plan aan de AI.
 - **Invention:** welk item je het goedkoopst ontmantelt voor het onderdeel dat je zoekt, met jouw junk-kans en de GE-kooplimiet.
 - **Archaeology:** de beste hotspots voor je level, wat restaureren kost en hoe ver je met je collecties bent.
 - **Clue-hulp:** typ of plak je clue (ook anagrammen) en zie de oplossing en de plek op de kaart. Werkt ook in de zoekbalk van de kaart.
@@ -280,6 +294,8 @@ web/src/lib         games.js (OSRS/RS3-verschillen), wiki.js (parsen), intel.js 
                     diaries.js (achievement diaries), session.js (sessierapport), pathway.js (stappenplan),
                     dps.js (DPS-berekening), pricebook.js (prijzen op naam), xptrack.js (XP- en KC-geschiedenis)
   server/mcp.js     AI-koppeling (MCP): gereedschap en snelle vragen voor AI-apps (lezen; toevoegen met schakelaar)
+  server/shared/prompts.js  de vaste vragen aan Claude (MCP-prompts én de knop "Vraag Claude")
+  web/src/lib/askClaude.js  "Vraag Claude": prompt bouwen (met of zonder tick-tools), privacyfilter, link naar Claude
   server/ai/        rekenfuncties van de app, gebundeld voor Node (happy-dom)
   electron/mcp-bridge.cjs  brug tussen een AI-app (stdio) en tick.
 web/src/pages       alle schermen

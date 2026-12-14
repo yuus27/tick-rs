@@ -23,6 +23,7 @@ function QtyInput({ value, onCommit, label }) {
   );
 }
 import { Icon, PageHead, Empty, Gp, ItemIcon, Skel, CountUp, Toggle, delay } from '../components/ui.jsx';
+import { useAskClaude, roughGp } from '../lib/askClaude.js';
 
 const signed = (v) => `${v >= 0 ? '+' : '−'}${short(Math.abs(v))}`;
 
@@ -332,6 +333,17 @@ export default function Wealth() {
 
   const now = useMemo(() => (w && book.data ? wealthNow(w, journal, game, key, settings, book.data) : null), [w, book.data, journal, game, key, settings]);
   const g = useMemo(() => (now ? growth(w, now, journal, game, key, settings, per) : null), [w, now, journal, game, key, settings, per]);
+  useAskClaude(() => ({
+    pagina: 'wealth', titel: 'Vermogen',
+    vragen: ['Hoe laat ik mijn vermogen het snelst groeien met mijn account?', 'Welke van mijn bezittingen kan ik beter verkopen of houden?'],
+    context: { Cash: now?.cashNow, Bezittingen: now?.items, Vermogen: now?.total },
+    data: now ? [
+      `Vermogen ${roughGp(now.total)} (cash ${roughGp(now.cashNow)}, bezittingen ${roughGp(now.items)})`,
+      (w?.holdings || []).length ? `Bezittingen: ${(w.holdings || []).slice(0, 15).map((h) => `${h.qty}x ${h.name}`).join(', ')}` : null,
+      g ? `Groei laatste ${per} dagen: ${roughGp(g.delta)}` : null,
+    ].filter(Boolean) : [],
+    tools: ['get_tick_data', 'get_ge_prices', 'money_making_for_me'],
+  }));
   const g7 = useMemo(() => (now ? growth(w, now, journal, game, key, settings, 7) : null), [w, now, journal, game, key, settings]);
   const rate = now ? ratePerDay(w, now, journal, game, key, settings) : null;
   const hist = useMemo(() => {

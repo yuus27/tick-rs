@@ -5,6 +5,7 @@ import { searchWiki } from '../lib/wiki.js';
 import { Icon, SkillIcon } from './ui.jsx';
 import { MusicButton } from './Music.jsx';
 import Notes from './Notes.jsx';
+import { AskTopButton } from './AskClaude.jsx';
 import { href, navigate, wikiHref } from '../lib/router.js';
 
 const PAGES = [
@@ -107,6 +108,7 @@ export default function Topbar() {
       <SessionPill />
       {upd?.status === 'ready' && <button className="btn sm primary" onClick={() => window.tick.update.install()} title="Herstart tick. om de update te installeren"><Icon name="spark" size={14} /> Update {upd.version}: herstart</button>}
       {upd?.status === 'downloading' && <span className="tag acc" title="Update wordt gedownload">Update {upd.version} · {upd.progress}%</span>}
+      <AskTopButton />
       <Notes />
       <MusicButton />
       <div className="gameswitch" role="tablist" aria-label="Spel kiezen">

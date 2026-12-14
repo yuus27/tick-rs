@@ -14,6 +14,7 @@ import AutoSession from './components/AutoSession.jsx';
 import LevelWatcher from './components/LevelWatcher.jsx';
 import { MusicEngine } from './components/Music.jsx';
 import Watcher from './components/Watcher.jsx';
+import AskClaudeDialog from './components/AskClaude.jsx';
 
 // Pagina's laden pas als je ze opent (Dashboard direct, de rest los). Na het opstarten laden we ze stil vooruit.
 const reloadOnce = (e) => {
@@ -200,6 +201,7 @@ export default function App() {
       <FirstRun />
       <WhatsNew />
       <AiSync />
+      <AskClaudeDialog />
       <WealthWatcher />
       <div className="toasts" aria-live="polite">
         {toasts.map((t) => t.kind === 'milestone' ? (

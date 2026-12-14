@@ -11,6 +11,7 @@ import path from 'node:path';
 import os from 'node:os';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
+import { mcpPrompts } from './shared/prompts.js';
 
 const PROTOCOLS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 const GAME_ENUM = { type: 'string', enum: ['osrs', 'rs3'], description: 'Which game: "osrs" (Old School) or "rs3" (RuneScape 3). Defaults to the game currently selected in tick.' };
@@ -829,7 +830,7 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
     {
       name: 'get_ge_prices',
       title: 'Grand Exchange prices',
-      description: 'Live Grand Exchange prices (RuneScape Wiki real-time prices) for up to 25 items by name: instant buy/sell, GE tax, margin after tax, buy limit, hourly volume and the realistic profit per buy-limit window. Item names are resolved via the wiki (e.g. "Rune bar" → Runite bar); items without a GE price are reported as most likely untradeable. Compare flips by maxProfitPerBuyLimit, not by ROI.',
+      description: 'Live Grand Exchange prices (RuneScape Wiki real-time prices) for up to 25 items by name: instant buy/sell, GE tax, margin after tax, buy limit, hourly volume and the realistic profit per buy-limit window. Item names are resolved via the wiki (e.g. "Rune bar" → Runite bar); items without a GE price are reported as most likely untradeable. Compare flips by maxProfitPerBuyLimit, not by ROI. Each price has a reliability ("ok", "laag" or "onbetrouwbaar", with the reason) and a realisticSellPrice (the lower of instant buy and instant sell, after tax).',
       inputSchema: { type: 'object', properties: { game: GAME_ENUM, items: { type: 'array', items: { type: 'string' }, minItems: 1, maxItems: 25 } }, required: ['items'], additionalProperties: false },
       async run(a) {
         const game = await gameOf(a);
@@ -928,7 +929,7 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
     {
       name: 'rs3_xp_cost',
       title: 'RS3 cost per XP and cheapest path',
-      description: "RS3: what training a skill costs (or earns) per XP for every wiki recipe with live GE prices, and the cheapest path from the user's current XP to a target level (per level the cheapest method available at that level, with actions and gp). Answers questions like 'what does 99 Herblore cost me?'. Time per hour is not included.",
+      description: "RS3: what training a skill costs (or earns) per XP for every wiki recipe with live GE prices, and the cheapest path from the user's current XP to a target level (per level the cheapest method available at that level, with actions and gp). Answers questions like 'what does 99 Herblore cost me?'. Products count at the realistic sell price; unreliable prices and products that do not trade enough are handled (see the note). For Smithing it also gives a forging plan per level range from the wiki levelling sheets (bars, cost, best product, proceeds, XP per hour).",
       inputSchema: { type: 'object', properties: { skill: { type: 'string', description: 'Skill name, e.g. "Herblore", "Smithing", "Crafting".' }, to_level: { type: 'integer', minimum: 2, maximum: 120, description: 'Target level (default 99, or the max if already 99).' }, only_now: { type: 'boolean', default: true, description: 'List of methods: only what the user can do at their current level.' }, limit: { type: 'integer', minimum: 1, maximum: 30, default: 10 } }, required: ['skill'], additionalProperties: false },
       async run(a) {
         const { player } = await playerOf('rs3');
@@ -1098,37 +1099,9 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
     'The user writes Dutch; answer in the language they use. Amounts are in gp; write 1.2M / 450K style.',
   ].join(' ');
 
-  // Snelle vragen: in Claude Desktop met één klik te kiezen (het +-menu → tick.)
-  const arg = (v, d = '') => String(v ?? d).trim().slice(0, 120);
-  const PROMPTS = [
-    {
-      name: 'rs3_vandaag', title: 'Wat zal ik vandaag in RS3 doen?', description: 'Een plan voor vandaag op basis van je account, stappenplan, achievements en voortgang.',
-      text: () => 'Wat zal ik vandaag in RS3 doen? Kijk naar mijn account (get_account), waar ik ben in mijn stappenplan (pathway_next), welke achievements ik nu kan halen (rs3_achievements), hoe mijn week gaat (progress_compare) en wat er recent gebeurde (get_notifications). Geef 3 tot 5 concrete dingen, met waarom en hoe lang ongeveer.',
-    },
-    {
-      name: 'skill_plan', title: 'Plan naar een level, met kosten', description: 'De goedkoopste route naar je doel-level, met wat het kost.',
-      arguments: [{ name: 'skill', description: 'Welke skill, bv. Herblore', required: true }, { name: 'level', description: 'Doel-level (standaard 99)', required: false }],
-      text: (a) => `Maak een plan om ${arg(a.skill)} naar level ${arg(a.level, '99')} te trainen in RS3. Gebruik rs3_xp_cost voor de goedkoopste route en wat het kost, en zet de stappen in een korte tabel. Noem ook een snellere maar duurdere optie als die er is (check de wiki). Vraag aan het eind of ik het als doel wil opslaan.`,
-    },
-    {
-      name: 'mijn_week', title: 'Hoe gaat mijn week?', description: 'Je week tegenover vorige week: XP, levels, quests, GP, drops en records.',
-      text: () => 'Hoe gaat mijn week in RuneScape? Gebruik progress_compare (week) en activity_log (7 dagen) en geef een korte samenvatting: wat ging goed, wat minder, opvallende drops en hoe ik ervoor sta tegenover vorige week op dit moment.',
-    },
-    {
-      name: 'gear_upgrade', title: 'Mijn volgende gear-upgrade', description: 'De beste upgrade voor je geld en levels, per stijl.',
-      arguments: [{ name: 'stijl', description: 'melee, ranged, magic of necromancy (leeg = wat je in tick. koos)', required: false }],
-      text: (a) => `Wat is mijn beste volgende gear-upgrade in RS3${arg(a.stijl) ? ` voor ${arg(a.stijl)}` : ''}? Gebruik rs3_gear_advice${arg(a.stijl) ? ` met style ${arg(a.stijl).toLowerCase()}` : ''}. Zet de upgrades op een rij met prijs, waar ik ze haal en het onderhoud per uur, en kies de 2 of 3 die het meeste opleveren voor wat ze kosten. Houd rekening met mijn cash (get_tick_data wealth).`,
-    },
-    {
-      name: 'clue', title: 'Clue oplossen', description: 'Plak je clue-tekst of anagram.',
-      arguments: [{ name: 'clue', description: 'De tekst van de clue', required: true }],
-      text: (a) => `Los deze RS3-clue op met rs3_clue: "${arg(a.clue).replace(/"/g, "'")}". Zeg kort waar ik heen moet, hoe ik er het snelst kom (map_search voor de dichtstbijzijnde lodestone) en wat ik nodig heb.`,
-    },
-    {
-      name: 'sessie_terugblik', title: 'Terugblik op mijn laatste sessie', description: 'Wat je in je laatste speelsessie hebt gedaan.',
-      text: () => 'Geef een terugblik op mijn laatste speelsessie in tick.: gebruik get_tick_data (sessions) en activity_log. Wat heb ik gewonnen aan XP, levels, quests en drops, en hoeveel per uur? Vergelijk kort met mijn sessies daarvoor.',
-    },
-  ];
+  // Snelle vragen: in Claude Desktop met één klik te kiezen (het +-menu → tick.). De teksten staan in
+  // server/shared/prompts.js, zodat de knop "Vraag Claude" in de app dezelfde vragen gebruikt.
+  const PROMPTS = mcpPrompts();
 
   const hash = crypto.createHash('sha1').update(JSON.stringify(PROMPTS.map((p) => [p.name, p.arguments])) + JSON.stringify(TOOLS.map(({ name, inputSchema, description }) => [name, inputSchema, description]))).digest('hex').slice(0, 12);
   return {

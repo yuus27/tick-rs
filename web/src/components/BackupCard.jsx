@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { Icon } from './ui.jsx';
+import { importBackupFile } from '../lib/backupImport.js';
 
 const call = (url, { method = 'GET', body, raw } = {}) => fetch(url, {
   method,
@@ -15,11 +16,11 @@ const when = (t) => {
   return `${d.getDate()} ${MONTHS[d.getMonth()]} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 };
 const mb = (b) => (b >= 1e6 ? `${(b / 1e6).toFixed(1).replace('.', ',')} MB` : `${Math.max(1, Math.round(b / 1e3))} KB`);
-const label = (name) => (name.includes('-voor-herstel') ? 'vóór terugzetten' : name.includes('-handmatig') ? 'handmatig' : 'automatisch');
+const label = (name) => (name.includes('-voor-herstel') ? 'vóór terugzetten' : name.includes('-voor-import') ? 'vóór import' : name.includes('-handmatig') ? 'handmatig' : 'automatisch');
 
 // Back-up en herstel: elke dag automatisch, desgewenst ook naar een eigen map, en terugzetten of verhuizen
 export default function BackupCard() {
-  const { toast } = useApp();
+  const { toast, update } = useApp();
   const [info, setInfo] = useState(null);
   const [busy, setBusy] = useState(false);
   const [confirm, setConfirm] = useState(null);
@@ -49,9 +50,9 @@ export default function BackupCard() {
     setTimeout(() => window.location.reload(), 900);
   });
   const importFile = (f) => run(async () => {
-    await call('/api/backup/import', { method: 'POST', raw: f });
-    toast('Geïmporteerd. tick. laadt opnieuw…', 'ok');
-    setTimeout(() => window.location.reload(), 900);
+    const r = await importBackupFile(f, { update });
+    toast(r.msg, 'ok');
+    if (r.reload) setTimeout(() => window.location.reload(), 900);
   });
 
   return (
@@ -113,15 +114,15 @@ export default function BackupCard() {
 
           {can && (
             <div className="row wrap between" style={{ gap: 10, paddingTop: 4, borderTop: '1px solid var(--line)' }}>
-              <span className="small muted" style={{ paddingTop: 10 }}>Naar een nieuwe PC? Exporteer hier en importeer het bestand daar.</span>
+              <span className="small muted" style={{ paddingTop: 10 }}>Naar een nieuwe PC? Exporteer hier en importeer het bestand daar. Importeren werkt ook met een oude <span className="mono">.json</span>-export; tick. maakt eerst een kopie van nu.</span>
               <div className="row" style={{ gap: 8, paddingTop: 10 }}>
                 <a className="btn sm" href="/api/backup/export" download><Icon name="arrow" size={14} /> Exporteren</a>
                 <button type="button" className="btn sm ghost" disabled={busy} onClick={() => fileRef.current?.click()}>Importeren</button>
-                <input ref={fileRef} type="file" accept=".db" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) importFile(f); }} />
+                <input ref={fileRef} type="file" accept=".db,.json,application/json" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) importFile(f); }} />
               </div>
             </div>
           )}
-          {!can && <span className="small dim">Terugzetten en importeren kan alleen op de PC zelf, niet via je telefoon.</span>}
+          {!can && <span className="small warn-txt"><Icon name="lock" size={13} style={{ verticalAlign: '-2px' }} /> Terugzetten en importeren: dit kan alleen op de computer waar tick. draait.</span>}
         </>
       )}
     </section>

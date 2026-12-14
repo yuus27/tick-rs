@@ -60,7 +60,7 @@ export function setupBackup({ app, wrap, UpstreamError, dataDir, store, getStore
     await queue(async () => st.backupTo(file));
     cfg.last = new Date().toISOString();
     if (reason === 'auto' || reason === 'handmatig') await prune(DIR);
-    if (cfg.dir && reason !== 'voor-herstel') {
+    if (cfg.dir && reason !== 'voor-herstel' && reason !== 'voor-import') {
       try {
         await fsp.mkdir(cfg.dir, { recursive: true });
         await fsp.copyFile(file, path.join(cfg.dir, name));
@@ -107,9 +107,10 @@ export function setupBackup({ app, wrap, UpstreamError, dataDir, store, getStore
     res.set('Cache-Control', 'no-store').json({ storage: await st.stats(), config: { dir: cfg.dir, keep: cfg.keep, last: cfg.last, lastExternal: cfg.lastExternal, error: cfg.error }, folder: DIR, items, canManage: local(req), home: os.homedir() });
   }));
 
-  app.post('/api/backup/now', wrap(async (req, res) => {
+  app.post('/api/backup/now', express.json(), wrap(async (req, res) => {
     mustApp(req);
-    const r = await backupNow('handmatig');
+    // 'voor-import': de veiligheidskopie die de app maakt vóór het importeren van een oude JSON-export
+    const r = await backupNow(req.body?.reason === 'voor-import' ? 'voor-import' : 'handmatig');
     res.json({ ok: true, name: r.name });
   }));
 

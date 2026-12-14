@@ -512,6 +512,7 @@ details.path-notes[open] summary { margin-bottom: 6px; }
 .ask-prompt { min-height: 170px; resize: vertical; font: 12.5px/1.5 var(--f-mono, monospace); white-space: pre-wrap; }
 .ask-btn { flex: none; }
 .rel-badge { font-size: 10px; padding: 1px 7px; cursor: help; }
+.ailog-row.undone .grow { text-decoration: line-through; color: var(--mut); }
 .goal-steps { padding: 10px 12px; border-radius: 12px; background: var(--bg2); border: 1px solid var(--line); }
 .goal-step { align-items: center; cursor: pointer; line-height: 1.4; }
 .goal-step input { accent-color: var(--acc); flex: none; }

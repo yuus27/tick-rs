@@ -9,9 +9,11 @@ import { virtualOn } from '../lib/vlevels.js';
 import { themeOf } from '../lib/theme.js';
 import { VERSION } from '../lib/changelog.js';
 import { openWhatsNew } from '../components/WhatsNew.jsx';
-import { mergeById } from '../lib/merge.js';
+import { importBackupFile } from '../lib/backupImport.js';
 import BackupCard from '../components/BackupCard.jsx';
 import { DEFAULT_PROFILE } from '../lib/askClaude.js';
+import { aiOps, AI_TOPICS } from '../lib/aiops.js';
+import { markUndone } from '../components/AiSync.jsx';
 
 const sameName = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
 
@@ -129,6 +131,18 @@ function UpdateCard() {
   );
 }
 
+// Een instelling die alleen op de pc zelf kan: een duidelijke melding in plaats van een lege plek of een stille fout
+const LOCAL_ONLY = 'Dit kan alleen op de computer waar tick. draait';
+function LocalOnly({ title, err }) {
+  const local = /alleen op de computer|telefoon|forbidden|403/i.test(String(err || ''));
+  return (
+    <section className="card col" style={{ gap: 6 }}>
+      <h3 className="h">{title}</h3>
+      <span className="small warn-txt"><Icon name="lock" size={13} style={{ verticalAlign: '-2px' }} /> {local ? `${LOCAL_ONLY}. Open tick. op je pc om dit in te stellen.` : `Niet beschikbaar: ${err}`}</span>
+    </section>
+  );
+}
+
 // AI-koppeling (MCP): laat een AI-app zoals Claude Desktop je tick.-data lezen
 const mcpApi = (url, body) => fetch(url, { method: body ? 'POST' : 'GET', headers: { 'X-Tick': '1', ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined })
   .then(async (r) => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || `Fout ${r.status}`); return j; });
@@ -138,9 +152,11 @@ function LanCard() {
   const { toast } = useApp();
   const [info, setInfo] = useState(null);
   const [busy, setBusy] = useState(false);
-  const load = () => mcpApi('/api/lan/info').then(setInfo, () => setInfo(false));
+  const [err, setErr] = useState(null);
+  const load = () => mcpApi('/api/lan/info').then(setInfo, (e) => { setErr(e.message); setInfo(false); });
   useEffect(() => { load(); }, []);
-  if (info === false || info === null) return null;
+  if (info === false) return err ? <LocalOnly title="Op je telefoon" err={err} /> : null;
+  if (info === null) return null;
   const toggle = async (on) => {
     setBusy(true);
     try { const r = await mcpApi('/api/lan/config', { enabled: on }); if (r.error) toast(r.error, 'warn'); await load(); } catch (e) { toast(e.message, 'warn'); }
@@ -181,35 +197,70 @@ function LanCard() {
 }
 
 // "AI mag toevoegen": doelen, watchlist-items, flips, stappenplan-vinkjes, cash/bezittingen, sessies, pins en RS3-vinkjes. Alles is ongedaan te maken.
-function AiWrite({ on, busy, set }) {
+// Wat mag de AI wijzigen? Per onderwerp aan of uit (vroeger één schakelaar "AI mag toevoegen")
+function AiPerms({ info, busy, set }) {
+  const perms = info.perms || {};
+  const topics = info.topics || AI_TOPICS.map(([key, label, about]) => ({ key, label, about }));
+  const on = topics.filter((t) => perms[t.key]).length;
+  return (
+    <div className="col" style={{ gap: 10, padding: 14, borderRadius: 14, background: 'var(--bg2)', border: '1px solid var(--line)' }}>
+      <div className="row between wrap" style={{ gap: 12 }}>
+        <div className="col" style={{ gap: 2 }}>
+          <b>Wat mag de AI wijzigen?</b>
+          <span className="small muted">Lezen mag altijd. Zet per onderwerp aan wat de AI op jouw verzoek mag toevoegen of aanpassen bij je actieve account. Elke wijziging zie je meteen in tick., en staat hieronder in het logboek met een knop om hem terug te draaien.</span>
+        </div>
+        <div className="row" style={{ gap: 6 }}>
+          <button type="button" className="btn sm ghost" disabled={busy || on === topics.length} onClick={() => set({ perms: Object.fromEntries(topics.map((t) => [t.key, true])) }, 'De AI mag nu alles wijzigen')}>Alles aan</button>
+          <button type="button" className="btn sm ghost" disabled={busy || on === 0} onClick={() => set({ perms: Object.fromEntries(topics.map((t) => [t.key, false])) }, 'De AI kan weer alleen lezen')}>Alles uit</button>
+        </div>
+      </div>
+      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: 8 }}>
+        {topics.map((t) => (
+          <div key={t.key} className="row between" style={{ gap: 10, padding: '8px 10px', borderRadius: 10, border: '1px solid var(--line)' }}>
+            <span className="col" style={{ gap: 0, minWidth: 0 }}><span style={{ fontWeight: 600 }}>{t.label}</span><span className="small dim">{t.about}</span></span>
+            <Toggle on={!!perms[t.key]} onChange={(v) => !busy && set({ perms: { [t.key]: v } }, `${t.label}: ${v ? 'de AI mag dit nu wijzigen' : 'alleen lezen'}`)} label={`AI mag ${t.label} wijzigen`} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// AI-logboek: elke wijziging via de AI-koppeling, met "Ongedaan maken" per regel
+function AiLog() {
+  const { update, toast } = useApp();
   const [log, setLog] = useState([]);
+  const [all, setAll] = useState(false);
   useEffect(() => {
     const load = () => storeGet('ailog').then((l) => setLog(Array.isArray(l) ? l : []), () => {});
     load();
     window.addEventListener('tick:ailog', load);
     return () => window.removeEventListener('tick:ailog', load);
   }, []);
+  if (!log.length) return <span className="small dim">Het logboek is nog leeg: de AI heeft nog niets gewijzigd.</span>;
+  const undo = async (e) => {
+    const ops = aiOps(e);
+    if (!ops) { toast('Deze wijziging kan tick. niet terugdraaien', 'warn'); return; }
+    for (const [key, fn] of ops.undo) update(key, fn);
+    await markUndone(e.id);
+    toast(`Teruggedraaid: ${e.summary}`, 'ok');
+  };
+  const topicLabel = (k) => AI_TOPICS.find(([t]) => t === k)?.[1];
+  const shown = all ? log : log.slice(0, 12);
   return (
-    <div className="col" style={{ gap: 10, padding: 14, borderRadius: 14, background: 'var(--bg2)', border: '1px solid var(--line)' }}>
-      <div className="row between" style={{ gap: 12 }}>
-        <div className="col" style={{ gap: 2 }}>
-          <b>AI mag toevoegen</b>
-          <span className="small muted">Laat de AI op jouw verzoek een doel, een watchlist-item (met prijsalert), een flip, een afgevinkte stap of een kaart-pin toevoegen aan je actieve account, je cash en bezittingen bijwerken ("ik heb net 45k verdiend"), een sessie starten of stoppen, en RS3-achievements, artefacten en lodestones afvinken. Elke wijziging zie je meteen in tick., met een knop om hem ongedaan te maken.</span>
+    <div className="col" style={{ gap: 6 }}>
+      <b className="small">AI-logboek</b>
+      {shown.map((e, i) => (
+        <div key={e.id || i} className={`row small ailog-row ${e.undoneAt ? 'undone' : ''}`} style={{ gap: 8 }}>
+          <span className="mono dim" style={{ width: 118, flex: 'none', whiteSpace: 'nowrap' }}>{new Date(e.at).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>
+          <span className="tag" style={{ fontSize: 10, padding: '1px 7px' }}>{e.game === 'rs3' ? 'RS3' : 'OSRS'}</span>
+          {(topicLabel(e.topic) || e.tool) && <span className="tag" style={{ fontSize: 10, padding: '1px 7px' }} title={e.tool || ''}>{topicLabel(e.topic) || e.tool}</span>}
+          <span className="grow trunc" title={e.summary}>{e.summary}</span>
+          {e.undoneAt ? <span className="dim">teruggedraaid</span> : aiOps(e) ? <button type="button" className="btn sm ghost" onClick={() => undo(e)}>Ongedaan maken</button> : null}
         </div>
-        <Toggle on={on} onChange={(v) => !busy && set({ write: v }, v ? 'De AI mag nu dingen toevoegen' : 'De AI kan weer alleen lezen')} label="AI mag toevoegen" />
-      </div>
-      {log.length > 0 && (
-        <div className="col" style={{ gap: 4 }}>
-          <span className="small dim">Laatst toegevoegd door de AI</span>
-          {log.slice(0, 8).map((e, i) => (
-            <div key={i} className="row small" style={{ gap: 8 }}>
-              <span className="mono dim" style={{ width: 118, flex: 'none', whiteSpace: 'nowrap' }}>{new Date(e.at).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>
-              <span className="tag" style={{ fontSize: 10, padding: '1px 7px' }}>{e.game === 'rs3' ? 'RS3' : 'OSRS'}</span>
-              <span className="trunc">{e.summary}</span>
-            </div>
-          ))}
-        </div>
-      )}
+      ))}
+      {log.length > shown.length && <button type="button" className="btn sm ghost" style={{ alignSelf: 'flex-start' }} onClick={() => setAll(true)}>Alle {log.length} wijzigingen</button>}
+      <span className="small dim">Ongedaan maken werkt op wat er nu in tick. staat: heb je het daarna zelf al aangepast, dan kan het resultaat anders zijn.</span>
     </div>
   );
 }
@@ -224,7 +275,7 @@ function McpCard() {
   const [file, setFile] = useState('');
   const load = () => mcpApi('/api/mcp/info').then(setInfo, (e) => setErr(e.message));
   useEffect(() => { load(); }, []);
-  if (err) return /telefoon/i.test(err) ? null : <section className="card"><span className="small down">AI-koppeling niet beschikbaar: {err}</span></section>;
+  if (err) return <LocalOnly title="AI-koppeling (MCP)" err={err} />;
   if (!info) return null;
   const set = async (body, msg) => {
     setBusy(true);
@@ -251,11 +302,12 @@ function McpCard() {
       <div className="row wrap between" style={{ gap: 12 }}>
         <div className="col" style={{ gap: 2, maxWidth: 640 }}>
           <h3 className="h">AI-koppeling (MCP)</h3>
-          <span className="small muted">Laat een AI-app zoals Claude Desktop of de ChatGPT-desktopapp je tick.-data lezen: je account, quests, de wiki, GE-prijzen, money-making, diaries en je stappenplan. Werkt alleen op deze pc. Toevoegen zet je hieronder apart aan.</span>
+          <span className="small muted">Laat een AI-app zoals Claude Desktop of de ChatGPT-desktopapp je tick.-data lezen: je account, quests, de wiki, GE-prijzen, money-making, diaries en je stappenplan. Werkt alleen op deze pc. Wat de AI mag wijzigen, zet je hieronder per onderwerp aan.</span>
         </div>
         <Toggle on={info.enabled} onChange={(v) => set({ enabled: v }, v ? 'AI-koppeling staat aan' : 'AI-koppeling staat uit')} label="AI-koppeling" />
       </div>
-      {info.enabled && <AiWrite on={info.write} busy={busy} set={set} />}
+      {info.enabled && <AiPerms info={info} busy={busy} set={set} />}
+      {info.enabled && <AiLog />}
       {info.enabled && (
         <>
           <div className="row wrap" style={{ gap: 8 }}>
@@ -374,16 +426,9 @@ export default function Settings() {
   };
   const importAll = (e) => {
     const f = e.target.files?.[0];
+    e.target.value = '';
     if (!f) return;
-    f.text().then((t) => {
-      const d = JSON.parse(t);
-      ['journal', 'watchlist', 'history'].forEach((k) => d[k] && update(k, d[k]));
-      // Doelen samenvoegen op id: een oudere back-up bevat soms alleen de doelen van één account,
-      // en vervangen zou dan de doelen van je andere accounts wissen.
-      if (Array.isArray(d.goals)) update('goals', (cur) => mergeById(cur, d.goals));
-      if (d.settings) update('settings', (s) => ({ ...s, ...d.settings }));
-      toast('Backup teruggezet', 'ok');
-    }).catch(() => toast('Ongeldig bestand', 'warn'));
+    importBackupFile(f, { update }).then((r) => { toast(r.msg, 'ok'); if (r.reload) setTimeout(() => window.location.reload(), 900); }, (err) => toast(err.message, 'warn'));
   };
 
   return (
@@ -421,7 +466,7 @@ export default function Settings() {
         <span className="muted small">{(journal || []).length} flips · {(goals || []).length} doelen · {Object.values(watchlist || {}).flat().length} watchlist-items · alles staat lokaal in <span className="mono">RSBuddy/data/*.json</span></span>
         <div className="row wrap">
           <button className="btn" onClick={exportAll}><Icon name="ext" size={15} /> Exporteer backup</button>
-          <label className="btn ghost" style={{ cursor: 'pointer' }}><Icon name="refresh" size={15} /> Importeer backup<input type="file" accept="application/json" onChange={importAll} style={{ display: 'none' }} /></label>
+          <label className="btn ghost" style={{ cursor: 'pointer' }} title="Een .json-export of een .db-back-up. tick. maakt eerst een kopie van nu."><Icon name="refresh" size={15} /> Importeer backup<input type="file" accept=".json,.db,application/json" onChange={importAll} style={{ display: 'none' }} /></label>
           <button className="btn ghost" onClick={() => { update('history', []); toast('Geschiedenis gewist', 'ok'); }}><Icon name="trash" size={15} /> Wis geschiedenis</button>
         </div>
       </section>

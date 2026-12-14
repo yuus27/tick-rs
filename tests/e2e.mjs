@@ -74,6 +74,12 @@ async function apiChecks() {
   const pins = (await api('/api/store/pins')).body;
   if (on.result?.isError || !pins?.rs3?.some((x) => x.name === 'Test-pin')) fail('mcp add_map_pin', (on.result?.content?.[0]?.text || '').slice(0, 160));
   await put('pins', {});
+  // Rechten per onderwerp: de oude schakelaar zet alles aan; daarna alleen kaartpins uit
+  const pinfo = (await api('/api/mcp/info')).body;
+  if (!pinfo?.perms || !Object.values(pinfo.perms).every(Boolean) || (pinfo.topics || []).length !== 7) fail('mcp perms', JSON.stringify(pinfo?.perms || null).slice(0, 160));
+  await api('/api/mcp/config', { method: 'POST', body: JSON.stringify({ perms: { pins: false } }) });
+  const nopin = await rpc('tools/call', { name: 'add_map_pin', arguments: { name: 'x', place: '3200,3200' } });
+  if (!nopin.result?.isError || !/Kaartpins/.test(nopin.result?.content?.[0]?.text || '')) fail('mcp perms pins', (nopin.result?.content?.[0]?.text || '').slice(0, 160));
   // Doelen: een plan toevoegen, afvinken, heropenen en verwijderen
   const call = async (name, args) => { const r = await rpc('tools/call', { name, arguments: args }); return { err: r.result?.isError, txt: r.result?.content?.[0]?.text || '' }; };
   const goalsNow = async () => (await api('/api/store/goals')).body || [];
@@ -90,6 +96,8 @@ async function apiChecks() {
     if (rm.err || (await goalsNow()).some((g) => g.id === tg.id)) fail('mcp remove_goal', rm.txt.slice(0, 160));
     const bad = await call('remove_goal', { id: 'bestaat-niet' });
     if (!bad.err) fail('mcp remove_goal', 'geen fout bij een onbekend id');
+    const log = (await api('/api/store/ailog')).body || [];
+    if (!log.some((e) => e.tool === 'remove_goal' && e.topic === 'goals' && e.id && e.value?.op === 'remove')) fail('mcp ailog', JSON.stringify(log[0] || null).slice(0, 200));
   }
   await api('/api/mcp/config', { method: 'POST', body: JSON.stringify({ enabled: false, write: false }) });
   if (!failures.some((f) => f.startsWith('mcp'))) console.log(`  AI-koppeling: ${names.length} tools, ${pl.result.prompts.length} snelle vragen`);

@@ -528,6 +528,10 @@ details.path-notes[open] summary { margin-bottom: 6px; }
 .rsp { --rsp-tx: #E8DCC4; --rsp-mut: #B5A68A; --rsp-up: #7CF07C; --rsp-down: #FF8A7A; }
 .rsp-panel { background: linear-gradient(180deg, #3b3328 0%, #2a241c 100%); border: 2px solid #0d0a07; border-radius: 6px; box-shadow: inset 0 0 0 1px #5e503d, inset 0 2px 0 #74634a, 0 10px 24px -10px rgba(0,0,0,.6); color: var(--rsp-tx); overflow: hidden; }
 .rsp-mut { color: var(--rsp-mut); }
+.rsp-note { padding: 12px 14px; border-radius: 12px; line-height: 1.5; background: color-mix(in srgb, #F5C26B 9%, transparent); border: 1px solid color-mix(in srgb, #F5C26B 30%, transparent); }
+.rsp-note b { color: #F5C26B; }
+.rsp-scroll .ask-btn { color: #3B2A14; border-color: rgba(59,42,20,.4); background: rgba(255,255,255,.25); }
+.rsp-scroll .ask-btn:hover { background: rgba(255,255,255,.45); }
 .rsp-title { padding: 12px 18px; border-bottom: 2px solid #0d0a07; background: linear-gradient(#4a3f30, #3a3126); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .rsp-title h2 { margin: 0; font-family: 'RuneScape Bold', var(--f-head); font-weight: 400; font-size: 21px; color: #FF981F; text-shadow: 1px 1px 0 #000; letter-spacing: .01em; }
 .rsp-tile { padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }

@@ -188,6 +188,7 @@ Zet *Instellingen → Op je telefoon* aan en scan de QR-code met je telefoon (di
 - **Nu tegen ervoor:** je XP, levels, quests en speeltijd van vandaag, deze week of deze maand, eerlijk vergeleken met hetzelfde moment in de dag, week of maand ervoor, plus hoe die hele periode eindigde.
 - **In RuneScape-stijl:** stenen panelen en perkament, een lijn van je opgebouwde XP tegenover de vorige periode, staafjes per dag en per skill waar je groei zit.
 - **Records:** je beste dag, week en maand sinds tick. meet, en je langste reeks dagen met XP. Alles komt uit de XP-metingen die tick. toch al bijhoudt.
+- **Eerlijk per dag** <sub>vanaf 0.21.0</sub>: stond tick. een tijd uit, dan kwam alle XP uit die tijd vroeger op "vandaag". Bij RS3 verdeelt tick. die XP nu over de juiste momenten met de level-ups en XP-mijlpalen uit je Adventurer's Log. Wat daar niet in staat en uit een gat van meer dan 30 uur zonder metingen komt, krijgt de melding **inclusief inhaal-synchronisatie** (ook in `progress_compare` als `catchUpSync`), en zo'n periode telt niet mee als record. Wie tick. elke dag opent, krijgt geen melding.
 
 ### 💰 Vermogen en GP-doelen <sub>vanaf 0.9.0</sub>
 - **Vermogen per account:** vul één keer je cash in; elke flip die je daarna logt telt er vanzelf bij. Voeg bezittingen toe (bijv. je Twisted bow); tick. telt ze tegen wat je nu echt krijgt bij verkoop (instant sell min tax), met hoe oud die prijs is en de gidsprijs uit de GE ernaast.

@@ -1,7 +1,7 @@
 // Progressie: hoeveel je nu doet tegenover de dag, week of maand ervoor.
 // Alles komt uit de XP-momentopnames die tick. al bijhoudt (xptrack.js: per uur de laatste 2 dagen, per dag ruim een jaar),
 // je sessies (speeltijd, quests) en voor RS3 het Adventurer's Log (quests).
-import { levelFor } from './xp.js';
+import { levelFor, xpFor } from './xp.js';
 import { skillMax } from './games.js';
 import { xpMap } from './xptrack.js';
 import { kindOf } from './advlog.js';
@@ -10,8 +10,9 @@ const DAY = 864e5;
 const keyOf = (game, rsn) => `${game}:${String(rsn || '').toLowerCase()}`;
 const sumXp = (m) => (m ? Object.values(m).reduce((a, v) => a + (v || 0), 0) : null);
 
-// Alle momentopnames op volgorde (dag en uur door elkaar), plus "nu" als laatste
-export function timeline(hist, game, rsn, skills, now = Date.now()) {
+// Alle momentopnames op volgorde (dag en uur door elkaar), plus "nu" als laatste.
+// Met het Adventurer's Log (RS3) erbij worden gaten tussen metingen opgevuld met je level-ups (zie anchorTimeline).
+export function timeline(hist, game, rsn, skills, now = Date.now(), log = null) {
   const h = hist?.[keyOf(game, rsn)];
   const seen = new Set();
   const all = [...(h?.daily || []), ...(h?.hourly || [])]
@@ -20,7 +21,87 @@ export function timeline(hist, game, rsn, skills, now = Date.now()) {
     .map((s) => ({ t: s.t, xp: s.xp }));
   const cur = xpMap(skills);
   if (Object.keys(cur).length) all.push({ t: now, xp: cur });
-  return all;
+  return anchorTimeline(all, log);
+}
+
+// ---------- inhaal-synchronisatie ----------
+// Heeft tick. een tijd niet gemeten (de app stond uit), dan komt alle XP uit die tijd bij de eerstvolgende meting
+// terecht: "vandaag" lijkt dan enorm. Waar het Adventurer's Log level-ups of XP-mijlpalen uit die tijd heeft, weten
+// we wanneer een skill een bepaalde XP had; daar zetten we extra meetpunten (per skill rechtlijnig tussen de punten).
+// Wat dan nog niet te plaatsen is, onthouden we als "gat": die XP telt bij de volgende meting, en periodes
+// die zo'n gat bevatten krijgen de markering "inclusief inhaal-synchronisatie".
+// Vanaf 6 uur zonder meting gebruiken we level-ups uit het log; pas vanaf 30 uur (je hebt een hele dag of meer
+// niet gemeten) krijgt een periode de markering. Wie tick. elke avond opent, krijgt dus geen melding.
+export const GAP_MS = 6 * 3600e3;
+export const CATCHUP_MS = 30 * 3600e3;
+
+// Ankerpunten uit het log: { t, skill, xp } (minimaal zoveel XP op dat moment)
+export function logAnchors(log) {
+  const out = [];
+  for (const e of log || []) {
+    const t = Date.parse(e?.date);
+    if (!Number.isFinite(t)) continue;
+    const txt = `${e.text || ''} ${e.details || ''}`;
+    const lv = txt.match(/I levell?ed my ([A-Za-z]+) skill,? I am now level (\d+)/i);
+    if (lv) { out.push({ t, skill: cap(lv[1]), xp: xpFor(Number(lv[2]), cap(lv[1])) }); continue; }
+    const ms = txt.match(/at least (\d+) experience points in the ([A-Za-z]+) skill/i) || (() => { const m = String(e.text || '').match(/^(\d+)\s*XP in ([A-Za-z]+)/i); return m ? [m[0], m[1], m[2]] : null; })();
+    if (ms) out.push({ t, skill: cap(ms[2]), xp: Number(ms[1]) });
+  }
+  return out.sort((a, b) => a.t - b.t);
+}
+const cap = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1).toLowerCase();
+
+export function anchorTimeline(tl, log = null) {
+  const gaps = [];
+  if (!Array.isArray(tl) || tl.length < 2) { const r = tl || []; r.gaps = gaps; return r; }
+  const anchors = logAnchors(log);
+  const out = [tl[0]];
+  for (let i = 0; i < tl.length - 1; i++) {
+    const s = tl[i];
+    const e = tl[i + 1];
+    if (e.t - s.t > GAP_MS) {
+      const mine = anchors.filter((a) => a.t > s.t && a.t < e.t && s.xp[a.skill] != null && e.xp[a.skill] != null && e.xp[a.skill] > s.xp[a.skill]);
+      const by = {};
+      for (const a of mine) (by[a.skill] ||= []).push({ t: a.t, xp: Math.min(e.xp[a.skill], Math.max(s.xp[a.skill], a.xp)) });
+      // XP van een skill op moment T: rechtlijnig tussen de bekende punten (begin, ankers, eind)
+      const at = (sk, T) => {
+        const pts = [{ t: s.t, xp: s.xp[sk] }, ...by[sk], { t: e.t, xp: e.xp[sk] }];
+        let prev = pts[0];
+        for (const p of pts) {
+          if (p.t === T) return p.xp;
+          if (p.t > T) return Math.round(prev.xp + ((p.xp - prev.xp) * (T - prev.t)) / Math.max(1, p.t - prev.t));
+          prev = p;
+        }
+        return prev.xp;
+      };
+      const times = [...new Set(mine.map((a) => a.t))].sort((a, b) => a - b);
+      for (const T of times) {
+        const xp = { ...s.xp };
+        for (const sk of Object.keys(by)) xp[sk] = at(sk, T);
+        out.push({ t: T, xp, syn: true });
+      }
+      // Wat niet te plaatsen is: skills zonder anker, en bij skills met ankers het stuk na het laatste anker
+      const per = {};
+      let total = 0;
+      for (const [n, v] of Object.entries(e.xp)) {
+        if (s.xp[n] == null) continue;
+        const from = by[n] ? by[n][by[n].length - 1].xp : s.xp[n];
+        const g = Math.max(0, v - from);
+        if (g) { per[n] = g; total += g; }
+      }
+      gaps.push({ from: s.t, to: e.t, total, per, placed: Object.keys(by), long: e.t - s.t > CATCHUP_MS });
+    }
+    out.push(e);
+  }
+  out.gaps = gaps;
+  return out;
+}
+
+// XP in [a, b) die uit een lang meetgat (meer dan 30 uur) komt dat vóór a begon, en dus deels van eerder kan zijn
+export function catchUpIn(tl, a, b) {
+  const hits = (tl?.gaps || []).filter((g) => g.long && g.total > 0 && g.to >= a && g.to < b && g.from < a);
+  if (!hits.length) return null;
+  return { xp: hits.reduce((t, g) => t + g.total, 0), since: Math.min(...hits.map((g) => g.from)), until: Math.max(...hits.map((g) => g.to)), skills: [...new Set(hits.flatMap((g) => Object.keys(g.per)))] };
 }
 
 // Je XP op moment T: de laatste meting op of vóór T
@@ -156,6 +237,8 @@ export function compare(kind, { tl, game, log, sessions, now = Date.now() }) {
     curB,
     prevB,
     perSkill,
+    // XP die na een periode zonder metingen in één keer binnenkwam ("inclusief inhaal-synchronisatie")
+    catchUp: { cur: catchUpIn(tl, P.cur, now + 1), soFar: catchUpIn(tl, P.prev, mid), prev: catchUpIn(tl, P.prev, P.cur) },
   };
 }
 
@@ -170,7 +253,8 @@ export function records(tl, now = Date.now()) {
     while (s <= now) {
       const e = stepFn(s);
       const g = xpAt(tl, s) ? gainBetween(tl, s, Math.min(e, now)) : null;
-      if (g && g.total > 0 && (!top || g.total > top.total)) top = { total: g.total, start: s, end: e };
+      // Een periode met een inhaal-synchronisatie telt niet als record: die XP kan van eerder zijn
+      if (g && g.total > 0 && !catchUpIn(tl, s, Math.min(e, now) + 1) && (!top || g.total > top.total)) top = { total: g.total, start: s, end: e };
       s = e;
     }
     return top;
@@ -192,11 +276,16 @@ export function records(tl, now = Date.now()) {
 
 // Een zin over hoe het ging. Een periode loopt nog, dus we vergelijken eerlijk: met hetzelfde moment in de vorige periode.
 export function story(c, rec) {
+  const base = storyOf(c, rec);
+  if (!c.catchUp?.cur) return base;
+  return { headline: base.headline, text: `${base.text} Let op: hier zit XP bij uit een tijd waarin tick. niet mat (inhaal-synchronisatie).`, catchUp: true };
+}
+function storyOf(c, rec) {
   const { P } = c;
   const K = (v) => (v >= 1e6 ? `${(v / 1e6).toFixed(1).replace('.', ',')}M` : v >= 1e3 ? `${(v / 1e3).toFixed(1).replace('.', ',')}K` : String(Math.round(v)));
   const top = c.perSkill[0];
   const topTxt = top && top.cur > 0 ? ` De meeste XP ging naar ${top.skill} (${K(top.cur)}).` : '';
-  const isBest = rec?.[P.kind] && c.cur > 0 && rec[P.kind].start === P.cur;
+  const isBest = rec?.[P.kind] && c.cur > 0 && rec[P.kind].start === P.cur && !c.catchUp?.cur;
   const nowTxt = P.kind === 'day' ? 'vandaag' : P.kind === 'week' ? 'deze week' : 'deze maand';
   const atTxt = P.kind === 'day' ? 'Gisteren rond deze tijd' : `Op dit moment ${P.vsShort}`;
   if (!c.cur) {

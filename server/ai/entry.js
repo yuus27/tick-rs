@@ -438,10 +438,10 @@ export async function activityLog(game, { kind = 'all', days = 30, limit = 40 } 
 export async function progressCompare(game, player, { period = 'week' } = {}) {
   const ctx = await ctxOf(game, player);
   const [xphist, sessions, advlog, wealth, goals] = await Promise.all(['xphist', 'sessions', 'advlog', 'wealth', 'goals'].map((k) => storeGet(k)));
-  const tl = timeline(xphist, game, ctx.rsn, player?.skills || []);
+  const log = Array.isArray(advlog?.[ctx.akey]) ? advlog[ctx.akey] : null;
+  const tl = timeline(xphist, game, ctx.rsn, player?.skills || [], Date.now(), log);
   if (!tl.length) return { note: 'tick. has no XP measurements for this account yet. It saves one every time it loads the player; the first comparison shows up after a day.' };
   const hist = [...(sessions?.history || []), ...(sessions?.active ? [{ ...sessions.active, end: Date.now() }] : [])].filter((h) => h.game === game);
-  const log = Array.isArray(advlog?.[ctx.akey]) ? advlog[ctx.akey] : null;
   const kind = ['day', 'week', 'month'].includes(period) ? period : 'week';
   const c = compare(kind, { tl, game, log, sessions: hist });
   const now = Date.now();
@@ -463,6 +463,7 @@ export async function progressCompare(game, player, { period = 'week' } = {}) {
     drops: log ? (({ cur, soFar, prev }) => ({ now: cur, prevSameMoment: soFar, prevFull: prev }))(three((a, b) => dropsBetween(log, a, b, kindOf, dropItem, (n) => priceOf(book, n)?.price ?? null))) : undefined,
     xpPerSkill: c.perSkill.filter((s2) => s2.cur || s2.prev).slice(0, 12).map((s2) => ({ skill: s2.skill, now: s2.cur, prevFull: s2.prev })),
     records: rec ? { bestDay: rec.day ? { date: iso(rec.day.start), xp: rec.day.total } : undefined, bestWeek: rec.week ? { from: iso(rec.week.start), xp: rec.week.total } : undefined, bestMonth: rec.month ? { from: iso(rec.month.start), xp: rec.month.total } : undefined, longestStreakDays: rec.longest, currentStreakDays: rec.current } : undefined,
-    note: c.partialPrev ? 'tick. started measuring during the previous period, so it is incomplete.' : undefined,
+    catchUpSync: c.catchUp?.cur || c.catchUp?.prev ? Object.fromEntries(['cur', 'soFar', 'prev'].filter((k) => c.catchUp[k]).map((k) => [{ cur: 'now', soFar: 'prevSameMoment', prev: 'prevFull' }[k], { label: 'inclusief inhaal-synchronisatie', xp: c.catchUp[k].xp, notMeasuredFrom: iso(c.catchUp[k].since), until: iso(c.catchUp[k].until), skills: c.catchUp[k].skills }])) : undefined,
+    note: [c.partialPrev ? 'tick. started measuring during the previous period, so it is incomplete.' : null, c.catchUp?.cur || c.catchUp?.prev ? 'catchUpSync: tick. did not measure for a while (the app was closed), so XP from that time landed in the period of the next measurement. Where the RS3 Adventurer\'s Log had level-ups from that time, tick. spread the XP over the right days; catchUpSync.xp is what could not be placed and may partly belong to an earlier period. Say so when you compare.' : null].filter(Boolean).join(' ') || undefined,
   };
 }

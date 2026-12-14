@@ -10,6 +10,7 @@ export const CHANGELOG = [
       { icon: 'check', text: 'Gehaalde doelen (skill, quest, GP en plannen) vinkt tick. vanzelf af, met een melding "Doel behaald". Ze staan daarna onder Behaald, niet meer tussen je open doelen. Zelf afvinken, heropenen en verwijderen (met ongedaan maken) kan ook.', to: '#/goals' },
       { icon: 'steps', text: 'Doelen met een plan: een checklist met materialen, aantallen en wat ze kosten, zoals "Tier 60-deathwarden-robes". Levels in je plan vinkt tick. zelf af. De route uit Kosten per XP kun je als plan opslaan.', to: '#/goals' },
       { icon: 'spark', text: 'De AI kan een doel afvinken of verwijderen (allebei ongedaan te maken) en een doel met plan aanmaken.' },
+      { icon: 'chart', text: 'Progressie telt per dag eerlijker: stond tick. een tijd uit, dan verdeelt het bij RS3 je XP over de dagen met de level-ups uit je Adventurer\'s Log. Wat niet te plaatsen is, krijgt de melding "inclusief inhaal-synchronisatie" en telt niet als record.', to: '#/progress' },
     ],
   },
   {

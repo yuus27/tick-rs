@@ -9,6 +9,7 @@ import { xpFor, levelFor } from '../lib/xp.js';
 import { skillMax } from '../lib/games.js';
 import { rs3Data, methodsFor, cheapestPath, usable, SELL_HOURS } from '../lib/rs3cost.js';
 import { forgingPlan } from '../lib/rs3smith.js';
+import { stepsFromPath } from '../lib/goals.js';
 import { AskButton } from './AskClaude.jsx';
 import { Icon, Gp, SkelRows, ErrorBox, Toggle, SkillIcon } from './ui.jsx';
 
@@ -84,7 +85,7 @@ export default function XpCost() {
 
   const saveGoal = () => {
     if (!path) return;
-    update('goals', (g) => [...(g || []), { id: Date.now().toString(36), type: 'skill', game, skill: sk, level: toLevel, startXp: curXp, createdAt: Date.now(), plan: { gp: Math.round(path.total), steps: path.steps.map((s) => ({ o: s.m.o, from: s.from, to: s.to, actions: s.actions, gp: Math.round(s.gp) })) } }]);
+    update('goals', (g) => [...(g || []), { id: Date.now().toString(36), type: 'skill', game, skill: sk, level: toLevel, startXp: curXp, createdAt: Date.now(), plan: { gp: Math.round(path.total), steps: path.steps.map((s) => ({ o: s.m.o, from: s.from, to: s.to, actions: s.actions, gp: Math.round(s.gp) })) }, steps: stepsFromPath(sk, path) }]);
     toast(`Doel toegevoegd: ${toLevel} ${sk}, met plan`, 'ok');
   };
 

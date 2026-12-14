@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { applyAdj, removeAdj } from '../lib/wealth.js';
 import { short } from '../lib/format.js';
+import { markDone, reopenGoal, removeGoal, restoreGoal } from '../lib/goals.js';
 
 const signed = (v) => `${v >= 0 ? '+' : '−'}${short(Math.abs(v))}`;
 const onAcct = (up, acct, fn) => up('wealth', (all) => {
@@ -44,7 +45,16 @@ export default function AiSync() {
       window.dispatchEvent(new Event('tick:ailog'));
       const v = ev.value;
       let undo = null;
-      if (ev.key === 'goals') {
+      if (ev.key === 'goals' && v.op === 'complete') {
+        up('goals', (g) => markDone(g, [v.id], v.doneAt || Date.now(), { manual: true, doneBy: 'ai' }));
+        undo = () => up('goals', (g) => reopenGoal(g, v.id));
+      } else if (ev.key === 'goals' && v.op === 'reopen') {
+        up('goals', (g) => reopenGoal(g, v.id));
+        undo = () => up('goals', (g) => markDone(g, [v.id], Date.now(), { manual: true }));
+      } else if (ev.key === 'goals' && v.op === 'remove') {
+        up('goals', (g) => removeGoal(g, v.id).list);
+        undo = () => up('goals', (g) => restoreGoal(g, v.goal, v.index));
+      } else if (ev.key === 'goals') {
         up('goals', (g) => ((g || []).some((x) => x.id === v.id) ? g : [...(g || []), v]));
         undo = () => up('goals', (g) => (g || []).filter((x) => x.id !== v.id));
       } else if (ev.key === 'watchlist') {

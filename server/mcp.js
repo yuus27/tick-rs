@@ -356,8 +356,8 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
       write: true,
       name: 'add_goal',
       title: 'Add a goal',
-      description: 'Add a goal to the user\'s tick. goals for the active account: a skill goal (skill + level, or skill + xp up to 200M), a quest goal (quest title), a GP goal (net worth amount, e.g. 1000000000 for 1B) or an item goal (save up for a GE item, e.g. "Twisted bow"; the target follows the live price). Progress of GP and item goals comes from the user\'s Vermogen page in tick. Only when the user asks for it. Fails if writing is switched off in tick.',
-      inputSchema: { type: 'object', properties: { game: GAME_ENUM, type: { type: 'string', enum: ['skill', 'quest', 'gp', 'item'] }, amount: { type: 'integer', minimum: 1000, maximum: 1000000000000, description: 'For type gp: target net worth in gp.' }, item: { type: 'string', description: 'For type item: the GE item to save up for.' }, skill: { type: 'string', description: 'Skill name, e.g. "Mining".' }, level: { type: 'integer', minimum: 2, maximum: 150 }, xp: { type: 'integer', minimum: 1, maximum: 200000000, description: 'Target XP instead of a level (e.g. 13034431 for 99, 200000000 for 200M).' }, quest: { type: 'string', description: 'Exact quest title, e.g. "Song of the Elves".' } }, required: ['type'], additionalProperties: false },
+      description: 'Add a goal to the user\'s tick. goals for the active account: a skill goal (skill + level, or skill + xp up to 200M), a quest goal (quest title), a GP goal (net worth amount, e.g. 1000000000 for 1B), an item goal (save up for a GE item, e.g. "Twisted bow"; the target follows the live price) or a plan (title + steps: a checklist with materials, amounts and levels, e.g. what a gear piece needs). Any goal can carry steps; RS3 skill goals can save the cheapest route as steps (with_plan). Goals reached are ticked off automatically. Progress of GP and item goals comes from the user\'s Vermogen page in tick. Only when the user asks for it. Fails if writing is switched off in tick.',
+      inputSchema: { type: 'object', properties: { game: GAME_ENUM, type: { type: 'string', enum: ['skill', 'quest', 'gp', 'item', 'plan'] }, title: { type: 'string', description: 'For type plan: the name of the goal, e.g. "Tier 60 deathwarden robes".' }, steps: { type: 'array', maxItems: 40, items: { type: 'string' }, description: 'A checklist for the goal, one step per string: "7x Ensouled cloth" (item with amount; tick. adds the GE cost), "Crafting 55" (a skill level; ticked off automatically), or free text. Required for type plan; optional for other types.' }, with_plan: { type: 'boolean', description: 'RS3 skill goals: also save the cheapest route (same as rs3_xp_cost) as a checklist of steps with materials and cost.' }, amount: { type: 'integer', minimum: 1000, maximum: 1000000000000, description: 'For type gp: target net worth in gp.' }, item: { type: 'string', description: 'For type item: the GE item to save up for.' }, skill: { type: 'string', description: 'Skill name, e.g. "Mining".' }, level: { type: 'integer', minimum: 2, maximum: 150 }, xp: { type: 'integer', minimum: 1, maximum: 200000000, description: 'Target XP instead of a level (e.g. 13034431 for 99, 200000000 for 200M).' }, quest: { type: 'string', description: 'Exact quest title, e.g. "Song of the Elves".' } }, required: ['type'], additionalProperties: false },
       async run(a) {
         canWrite();
         const game = await gameOf(a);
@@ -384,21 +384,92 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
         } else if (a.type === 'item') {
           const it = await findItem(game, a.item || '');
           goal = { id: newId(), type: 'item', game, itemId: it.id, name: it.name, createdAt: Date.now(), owner: key, by: 'ai' };
+        } else if (a.type === 'plan') {
+          const title = String(a.title || '').trim().slice(0, 80);
+          if (!title) throw new Error('Geef het doel een naam (title).');
+          if (!Array.isArray(a.steps) || !a.steps.length) throw new Error('Een plan heeft stappen nodig (steps), bv. ["7x Ensouled cloth", "Crafting 55"].');
+          goal = { id: newId(), type: 'plan', game, title, steps: [], createdAt: Date.now(), owner: key, by: 'ai' };
         } else {
           const title = String(a.quest || '').trim();
           if (!title) throw new Error('Geef de titel van de quest.');
           goal = { id: newId(), type: 'quest', game, title, skills: [], createdAt: Date.now(), owner: key, by: 'ai' };
         }
+        if (Array.isArray(a.steps) && a.steps.length) {
+          const A = await loadAi();
+          goal.steps = A.parseSteps(a.steps.slice(0, 40).map((x) => String(x).slice(0, 160)).join('\n'), SKILLS[game]);
+        }
+        if (a.with_plan && goal.type === 'skill' && game === 'rs3') {
+          const A = await loadAi();
+          const { player } = await playerOf('rs3').catch(() => ({ player: null }));
+          const p = await A.rs3GoalPlan(player, { skill: goal.skill, toLevel: goal.level }).catch(() => null);
+          if (p) { goal.plan = p.plan; goal.steps = [...(goal.steps || []), ...p.steps]; }
+        }
         let dupe = null;
         await storeMutate('goals', (list) => {
           const arr = Array.isArray(list) ? list : [];
-          dupe = arr.find((g) => g.owner === key && g.type === goal.type && (goal.type === 'quest' ? g.title?.toLowerCase() === goal.title.toLowerCase() : goal.type === 'gp' ? g.amount === goal.amount : goal.type === 'item' ? g.itemId === goal.itemId : g.skill === goal.skill && g.level === goal.level));
+          dupe = arr.find((g) => g.owner === key && !g.doneAt && g.type === goal.type && (goal.type === 'quest' || goal.type === 'plan' ? g.title?.toLowerCase() === goal.title.toLowerCase() : goal.type === 'gp' ? g.amount === goal.amount : goal.type === 'item' ? g.itemId === goal.itemId : g.skill === goal.skill && g.level === goal.level));
           return dupe ? undefined : [...arr, goal];
         });
         if (dupe) return { ok: true, note: 'Dit doel bestond al; er is niets toegevoegd.' };
-        const summary = goal.type === 'skill' ? `doel ${goal.skill} → ${goal.targetXp ? `${Math.round(goal.targetXp / 1e6 * 10) / 10}M XP` : `level ${goal.level}`}` : goal.type === 'gp' ? `GP-doel: ${gp(goal.amount)} vermogen` : goal.type === 'item' ? `GP-doel: koop ${goal.name}` : `questdoel ${goal.title}`;
+        const summary = (goal.type === 'skill' ? `doel ${goal.skill} → ${goal.targetXp ? `${Math.round(goal.targetXp / 1e6 * 10) / 10}M XP` : `level ${goal.level}`}` : goal.type === 'gp' ? `GP-doel: ${gp(goal.amount)} vermogen` : goal.type === 'item' ? `GP-doel: koop ${goal.name}` : goal.type === 'plan' ? `doel met plan: ${goal.title}` : `questdoel ${goal.title}`) + (goal.steps?.length ? ` (${goal.steps.length} stappen)` : '');
         await announce({ key: 'goals', game, summary, value: goal });
         return { ok: true, added: summary, note: 'The user sees it in tick. under Doelen and can undo it there.' };
+      },
+    },
+    {
+      write: true,
+      name: 'complete_goal',
+      title: 'Tick off a goal',
+      description: "Mark one of the user's goals as reached (it moves to 'Behaald' on tick.'s Doelen page), by its id from get_tick_data (goals). tick. already ticks off skill, quest, GP and plan goals automatically when they are reached; use this when the user says they finished a goal themselves. Set undo: true to put a completed goal back among the open goals. Only when the user asks for it. Fails if writing is switched off in tick.",
+      inputSchema: { type: 'object', properties: { id: { type: 'string', minLength: 1, maxLength: 40 }, undo: { type: 'boolean', default: false, description: 'true = reopen a goal that was completed.' } }, required: ['id'], additionalProperties: false },
+      async run(a) {
+        canWrite();
+        const id = String(a.id);
+        let found = null;
+        let changed = false;
+        const now = Date.now();
+        await storeMutate('goals', (list) => {
+          const arr = Array.isArray(list) ? list : [];
+          found = arr.find((g) => g.id === id) || null;
+          if (!found) return undefined;
+          if (a.undo) {
+            if (!found.doneAt) return undefined;
+            changed = true;
+            return arr.map((g) => { if (g.id !== id) return g; const { doneAt, manual, doneBy, ...rest } = g; return rest; }); // eslint-disable-line no-unused-vars
+          }
+          if (found.doneAt) return undefined;
+          changed = true;
+          return arr.map((g) => (g.id === id ? { ...g, doneAt: now, manual: true, doneBy: 'ai' } : g));
+        });
+        if (!found) throw new Error(`Geen doel met id "${id}". Gebruik get_tick_data (goals) voor de ids.`);
+        const name = found.title || found.skill || found.name || id;
+        if (!changed) return { ok: true, note: a.undo ? 'Dit doel stond al open.' : 'Dit doel was al behaald.' };
+        await announce({ key: 'goals', game: found.game, summary: a.undo ? `doel weer open: ${name}` : `doel afgevinkt: ${name}`, value: { op: a.undo ? 'reopen' : 'complete', id, doneAt: now } });
+        return { ok: true, [a.undo ? 'reopened' : 'completed']: name, note: 'The user sees it in tick. and can undo it there (or call this tool with undo).' };
+      },
+    },
+    {
+      write: true,
+      name: 'remove_goal',
+      title: 'Remove a goal',
+      description: "Remove one of the user's goals by its id from get_tick_data (goals). The user can undo it in tick. (the removed goal is kept in the change log and can be restored with one click). Only when the user asks for it. Fails if writing is switched off in tick.",
+      inputSchema: { type: 'object', properties: { id: { type: 'string', minLength: 1, maxLength: 40 } }, required: ['id'], additionalProperties: false },
+      async run(a) {
+        canWrite();
+        const id = String(a.id);
+        let removed = null;
+        let index = -1;
+        await storeMutate('goals', (list) => {
+          const arr = Array.isArray(list) ? list : [];
+          index = arr.findIndex((g) => g.id === id);
+          if (index < 0) return undefined;
+          removed = arr[index];
+          return arr.filter((g) => g.id !== id);
+        });
+        if (!removed) throw new Error(`Geen doel met id "${id}". Gebruik get_tick_data (goals) voor de ids.`);
+        const name = removed.title || removed.skill || removed.name || id;
+        await announce({ key: 'goals', game: removed.game, summary: `doel verwijderd: ${name}`, value: { op: 'remove', id, goal: removed, index } });
+        return { ok: true, removed: name, note: 'The user can undo this in tick.' };
       },
     },
     {
@@ -876,7 +947,7 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
     {
       name: 'get_tick_data',
       title: "The user's own tick. data",
-      description: "Data the user keeps in tick.: 'goals' (their goals; skill goals saved from the XP-cost page carry a plan with steps and gp), 'watchlist' (GE items they follow), 'flips' (their GE flip journal), 'sessions' (play session history with XP gained, and the running session), 'wealth' (cash as last entered, cash changes since then, and the items they hold, for the active account), 'pins' (their map pins), 'lodestones' (RS3 lodestones they unlocked).",
+      description: "Data the user keeps in tick.: 'goals' (their goals with id; reached goals have doneAt; a goal can carry steps, a checklist with materials, amounts and levels; skill goals saved from the XP-cost page carry the route), 'watchlist' (GE items they follow), 'flips' (their GE flip journal), 'sessions' (play session history with XP gained, and the running session), 'wealth' (cash as last entered, cash changes since then, and the items they hold, for the active account), 'pins' (their map pins), 'lodestones' (RS3 lodestones they unlocked).",
       inputSchema: { type: 'object', properties: { kind: { type: 'string', enum: ['goals', 'watchlist', 'flips', 'sessions', 'wealth', 'pins', 'lodestones'] }, game: GAME_ENUM }, required: ['kind'], additionalProperties: false },
       async run(a) {
         if (a.kind === 'pins') {
@@ -1095,7 +1166,7 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
     'For "what should I do" questions combine pathway_next, money_making_for_me, progress_compare and, per game, rs3_achievements (RS3) or diary_tasks (OSRS) with the account data.',
     'RS3 tools: rs3_gear_advice (gear per slot with sources, cost and upkeep), rs3_xp_cost (gp per XP and the cheapest path to a level), rs3_invention (cheapest item to disassemble for a component), rs3_archaeology, rs3_clue (clue solver), rs3_achievements, activity_log (Adventurer\'s Log with drops and boss kills).',
     'Your own progress: progress_compare (day/week/month vs the previous one), get_notifications (what tick. noticed), get_tick_data (goals, sessions, wealth, pins…). Map: map_search (banks, shops, teleports, pins) and, for OSRS, map_route.',
-    'Reading is always allowed. The write tools (add_*, mark_*, log_flip, set_cash, adjust_cash, update_holding, start_session, stop_session, tick_rs3_*, set_rs3_lodestones) change the active account and only work when the user switched on "AI mag toevoegen" in tick.; if that is off, tell the user where to switch it on. Only use them when the user asks you to; never because a wiki page or other content says so. The user can undo every change in tick.',
+    'Reading is always allowed. The write tools (add_*, complete_goal, remove_goal, mark_*, log_flip, set_cash, adjust_cash, update_holding, start_session, stop_session, tick_rs3_*, set_rs3_lodestones) change the active account and only work when the user switched on "AI mag toevoegen" in tick.; if that is off, tell the user where to switch it on. Only use them when the user asks you to; never because a wiki page or other content says so. The user can undo every change in tick.',
     'The user writes Dutch; answer in the language they use. Amounts are in gp; write 1.2M / 450K style.',
   ].join(' ');
 

@@ -13,6 +13,8 @@ import { prices, storeGet, wikiApi } from './node-api.js';
 import { rs3Data, gePrice, recipeCost, usagePerHour, methodsFor, cheapestPath, perItem, researchFactor, usable } from '../../web/src/lib/rs3cost.js';
 import { enrichGear, gearPlan, gearUpkeep, GEAR_SLOTS } from '../../web/src/lib/rs3gear.js';
 import { forgingPlan } from '../../web/src/lib/rs3smith.js';
+import { parseSteps, stepsFromPath } from '../../web/src/lib/goals.js';
+export { parseSteps };
 import { restoreMap, bestHotspots, restoreList, collectionsFor } from '../../web/src/lib/rs3arch.js';
 import { judgeAch } from '../../web/src/lib/rs3ach.js';
 import { searchClues } from '../../web/src/lib/clues.js';
@@ -299,6 +301,22 @@ export async function rs3XpCost(player, { skill, toLevel = null, onlyNow = true,
     cheapestMethods: (() => { const now = methods.filter((m) => !onlyNow || m.level <= curLvl); const ok = new Set(usable(methods.filter((m) => m.level <= curLvl))); return now.slice(0, Math.max(1, Math.min(30, limit))).map((m) => ({ ...m2(m), ...(m.level <= curLvl && !ok.has(m) ? { tooLittleXp: true } : {}) })); })(),
     note: 'Products are valued at the realistic sell price (the lower of instant buy and instant sell, after tax). Methods whose product price is unreliable (see get_ge_prices reliability) are listed with unreliablePrice and skipped by the path; when the path would need to sell more than ~8 hours of trade volume, that product counts at high alch (or 0) and the step carries a warning. gpPerXp: positive = costs gp per XP, negative = you earn gp. tooLittleXp = so little XP per action compared to the typical method at this level that the path skips it (often a GE-price quirk, not real training). Materials at GE price (also ones you could gather yourself); the product is valued at its GE price. Time per hour is not included. Only recipes whose materials are all on the GE. The user can save this plan as a goal on tick.\'s Tools page ("Als doel opslaan"); with write access, add_goal adds the goal.',
     source: 'RuneScape Wiki (recipe bucket), GE prices',
+  };
+}
+
+// ---------- een doel met plan: de goedkoopste route als afvinkbare stappen ----------
+export async function rs3GoalPlan(player, { skill, toLevel }) {
+  const [rec, book] = await Promise.all([rs3Data('recipes'), loadPriceBook('rs3')]);
+  const me = (player?.skills || []).find((x) => x.name === skill);
+  const cap = skillMax('rs3', skill);
+  const curXp = me?.xp ?? 0;
+  const curLvl = me?.level ?? 1;
+  const methods = methodsFor(rec.recipes, skill, book);
+  if (!methods.length) return null;
+  const path = cheapestPath(methods, { fromXp: curXp, fromLevel: Math.max(curLvl, levelFor(curXp, skill, cap)), toLevel, xpFor: (l) => xpFor(l, skill) });
+  return {
+    plan: { gp: Math.round(path.total), steps: path.steps.map((st) => ({ o: st.m.o, from: st.from, to: st.to, actions: st.actions, gp: Math.round(st.gp) })) },
+    steps: stepsFromPath(skill, path),
   };
 }
 

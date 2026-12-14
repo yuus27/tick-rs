@@ -12,6 +12,7 @@ import WealthWatcher from './components/WealthWatcher.jsx';
 import { themeColors } from './lib/theme.js';
 import AutoSession from './components/AutoSession.jsx';
 import LevelWatcher from './components/LevelWatcher.jsx';
+import GoalWatcher from './components/GoalWatcher.jsx';
 import { MusicEngine } from './components/Music.jsx';
 import Watcher from './components/Watcher.jsx';
 import AskClaudeDialog from './components/AskClaude.jsx';
@@ -182,6 +183,7 @@ export default function App() {
     <>
       <Watcher />
       <LevelWatcher />
+      <GoalWatcher />
       <AutoSession />
       <MusicEngine section={route.parts[0] || ''} />
       <div className="ambient" aria-hidden="true"><div className="orb a" /><div className="orb b" /><div className="grain" /></div>

@@ -4,6 +4,15 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.21.0',
+    title: 'Doelen met een plan',
+    items: [
+      { icon: 'check', text: 'Gehaalde doelen (skill, quest, GP en plannen) vinkt tick. vanzelf af, met een melding "Doel behaald". Ze staan daarna onder Behaald, niet meer tussen je open doelen. Zelf afvinken, heropenen en verwijderen (met ongedaan maken) kan ook.', to: '#/goals' },
+      { icon: 'steps', text: 'Doelen met een plan: een checklist met materialen, aantallen en wat ze kosten, zoals "Tier 60-deathwarden-robes". Levels in je plan vinkt tick. zelf af. De route uit Kosten per XP kun je als plan opslaan.', to: '#/goals' },
+      { icon: 'spark', text: 'De AI kan een doel afvinken of verwijderen (allebei ongedaan te maken) en een doel met plan aanmaken.' },
+    ],
+  },
+  {
     v: '0.20.0',
     title: 'Vraag Claude',
     items: [

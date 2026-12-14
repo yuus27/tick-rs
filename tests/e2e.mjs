@@ -56,7 +56,7 @@ async function apiChecks() {
   const rpc = async (method, params) => (await fetch(BASE + '/api/mcp', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + mi.token }, body: JSON.stringify({ jsonrpc: '2.0', id: ++rid, method, params }) })).json();
   const tl = await rpc('tools/list');
   const names = (tl.result?.tools || []).map((x) => x.name);
-  if (names.length < 33) fail('mcp tools/list', `maar ${names.length} tools`);
+  if (names.length < 35 || !names.includes('complete_goal') || !names.includes('remove_goal')) fail('mcp tools/list', `maar ${names.length} tools`);
   const pl = await rpc('prompts/list');
   if ((pl.result?.prompts || []).length < 6) fail('mcp prompts/list', JSON.stringify(pl).slice(0, 120));
   const pg = await rpc('prompts/get', { name: 'skill_plan', arguments: { skill: 'Herblore' } });
@@ -74,6 +74,23 @@ async function apiChecks() {
   const pins = (await api('/api/store/pins')).body;
   if (on.result?.isError || !pins?.rs3?.some((x) => x.name === 'Test-pin')) fail('mcp add_map_pin', (on.result?.content?.[0]?.text || '').slice(0, 160));
   await put('pins', {});
+  // Doelen: een plan toevoegen, afvinken, heropenen en verwijderen
+  const call = async (name, args) => { const r = await rpc('tools/call', { name, arguments: args }); return { err: r.result?.isError, txt: r.result?.content?.[0]?.text || '' }; };
+  const goalsNow = async () => (await api('/api/store/goals')).body || [];
+  const ag = await call('add_goal', { type: 'plan', title: 'Tier 60-deathwarden-robes', steps: ['7x Ensouled cloth', '5x Ensouled thread', '125 Spirit rune', 'Crafting 55', 'Defence 60 om te dragen'] });
+  let gl = await goalsNow();
+  const tg = gl.find((g) => g.title === 'Tier 60-deathwarden-robes');
+  if (ag.err || !tg || tg.steps?.length !== 5 || tg.steps[0].qty !== 7 || tg.steps[3].skill !== 'Crafting' || tg.steps[3].level !== 55) fail('mcp add_goal plan', (ag.txt + JSON.stringify(tg || null)).slice(0, 200));
+  else {
+    const c1 = await call('complete_goal', { id: tg.id });
+    if (c1.err || !(await goalsNow()).find((g) => g.id === tg.id)?.doneAt) fail('mcp complete_goal', c1.txt.slice(0, 160));
+    const c2 = await call('complete_goal', { id: tg.id, undo: true });
+    if (c2.err || (await goalsNow()).find((g) => g.id === tg.id)?.doneAt) fail('mcp complete_goal undo', c2.txt.slice(0, 160));
+    const rm = await call('remove_goal', { id: tg.id });
+    if (rm.err || (await goalsNow()).some((g) => g.id === tg.id)) fail('mcp remove_goal', rm.txt.slice(0, 160));
+    const bad = await call('remove_goal', { id: 'bestaat-niet' });
+    if (!bad.err) fail('mcp remove_goal', 'geen fout bij een onbekend id');
+  }
   await api('/api/mcp/config', { method: 'POST', body: JSON.stringify({ enabled: false, write: false }) });
   if (!failures.some((f) => f.startsWith('mcp'))) console.log(`  AI-koppeling: ${names.length} tools, ${pl.result.prompts.length} snelle vragen`);
   const b = await api('/api/backup');

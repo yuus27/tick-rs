@@ -512,6 +512,12 @@ details.path-notes[open] summary { margin-bottom: 6px; }
 .ask-prompt { min-height: 170px; resize: vertical; font: 12.5px/1.5 var(--f-mono, monospace); white-space: pre-wrap; }
 .ask-btn { flex: none; }
 .rel-badge { font-size: 10px; padding: 1px 7px; cursor: help; }
+.goal-steps { padding: 10px 12px; border-radius: 12px; background: var(--bg2); border: 1px solid var(--line); }
+.goal-step { align-items: center; cursor: pointer; line-height: 1.4; }
+.goal-step input { accent-color: var(--acc); flex: none; }
+.goal-step.ok .grow { color: var(--mut); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--mut) 50%, transparent); }
+.goal-done summary { list-style: none; }
+.goal-done summary::-webkit-details-marker { display: none; }
 .ask-chip { height: auto; min-height: 34px; padding: 7px 13px; white-space: normal; text-align: left; line-height: 1.35; max-width: 100%; }
 .ask-q { resize: vertical; min-height: 58px; height: auto; padding-top: 9px; line-height: 1.45; font: inherit; }
 @media (max-width: 640px) { .firstrun:has(.ask-card) { padding: 10px; } .ask-card .seg { flex-wrap: wrap; } }

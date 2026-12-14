@@ -99,6 +99,12 @@ const pages = {
   'Optimal quest guide': { html: optimalHtml, sections: [] },
   'Money making guide': { html: moneyHtml, sections: [] },
   'Quest experience rewards': { html: questXpHtml, sections: [] },
+  'Slayer assignment/Chaeldar': { html: `<div class="mw-parser-output"><table class="wikitable"><tr><th rowspan="2">Monster</th><th colspan="2">Amount</th><th colspan="2">Combat level</th><th colspan="2">Slayer experience</th><th rowspan="2">Unlock requirements</th><th rowspan="2">Weighting</th></tr><tr><th>Min</th><th>Max</th><th>Min</th><th>Max</th><th>Min</th><th>Max</th></tr>
+<tr><td><a title="Aberrant spectre">Aberrant spectres</a></td><td>110</td><td>170</td><td>72</td><td>84</td><td>45.4</td><td>123.2</td><td><span class="scp" data-skill="Slayer" data-level="60"></span>, Morytania access</td><td>15</td></tr>
+<tr><td><a>Fire giants</a></td><td>110</td><td>170</td><td>21</td><td>138</td><td colspan="2">161.2</td><td>50 combat level</td><td>10</td></tr>
+<tr><td><a>Gargoyles</a></td><td>110</td><td>170</td><td>93</td><td>127</td><td colspan="2">197.4</td><td>75 Slayer, 55 combat level, Morytania access</td><td>15</td></tr>
+<tr><td><a>Trolls</a></td><td>110</td><td>170</td><td>1</td><td>138</td><td>7</td><td>900.1</td><td></td><td>10</td></tr>
+<tr><th colspan="8">Total weight</th><td>50</td></tr></table></div>`, sections: [] },
 };
 const exists = new Set(Object.keys(pages));
 
@@ -159,7 +165,7 @@ for (const r of __RS3) { if (!r[6] || items.some((x) => x.name === r[0])) contin
 for (const [n, p] of [['Tanzanite fang', 1300000], ['Magic fang', 1250000], ['Serpentine visage', 1900000], ["Zulrah's scales", 160], ['Onyx bolt tips', 9000], ['Jar of swamp', 120000], ['Pet snakeling', 0]]) { const id = __nextFake++; items.push({ id, name: n, limit: 8, members: true, highalch: 1, value: 1, icon: `${n}.png`, examine: '' }); if (p) latest[id] = { high: p, highTime: now - 60, low: p, lowTime: now - 60 }; }
 
 // ---------- RS3-datasets (server/rs3wiki.js) ----------
-for (const [n, p] of [['Rune bar', 4200], ['Ranarr potion (unf)', 7000], ['Snape grass', 800], ['Prayer potion (3)', 9500], ['Irit potion (unf)', 1800], ['Eye of newt', 5], ['Super attack (3)', 1500], ['Everlight silvthril', 320], ['Keramos', 150], ['Divine charge', 210000], ['Spider leg top', 3000000], ['Spider leg middle', 3000000], ['Spider leg bottom', 3000000], ["Araxxi's fang", 400000000], ['Bandos chestplate', 4000000], ['Death guard (tier 90)', 25000000], ['Mithril bar', 1200], ['Dragon bones', 2600], ['Black dragonhide', 3100], ['Magic logs', 900], ['Elder logs', 1300]]) {
+for (const [n, p] of [['Rune bar', 4200], ['Ranarr potion (unf)', 7000], ['Snape grass', 800], ['Prayer potion (3)', 9500], ['Irit potion (unf)', 1800], ['Eye of newt', 5], ['Super attack (3)', 1500], ['Everlight silvthril', 320], ['Keramos', 150], ['Divine charge', 210000], ['Spider leg top', 3000000], ['Spider leg middle', 3000000], ['Spider leg bottom', 3000000], ["Araxxi's fang", 400000000], ['Bandos chestplate', 4000000], ['Death guard (tier 90)', 25000000], ['Mithril bar', 1200], ['Dragon bones', 2600], ['Black dragonhide', 3100], ['Magic logs', 900], ['Elder logs', 1300], ['Death guard (tier 80)', 9000000], ['Lesser necroplasm', 30], ['Vial of water', 12], ['Ashes', 45], ['Regular ghostly ink', 980]]) {
   if (items.some((x) => x.name === n)) continue;
   const id = __nextFake++; items.push({ id, name: n, limit: 100, members: true, highalch: 1, value: 1, icon: `${n}.png`, examine: '' }); latest[id] = { high: p, highTime: now - 60, low: p, lowTime: now - 60 };
 }
@@ -169,7 +175,8 @@ const __rs3data = (q) => {
   if (q.startsWith("bucket('recipe')")) return { bucket: [
     __rec('Noxious scythe', 'Crafting', 90, 0, [['Spider leg top', 1], ['Spider leg middle', 1], ['Spider leg bottom', 1], ["Araxxi's fang", 1]]),
     __rec('Rune platebody', 'Smithing', 50, 375, [['Rune bar', 5]], { f: 'Anvil' }),
-    __rec('Death guard (tier 90)', 'Necromancy', 90, 0, [['Elder logs', 40]]),
+    __rec('Death guard (tier 90)', 'Smithing', 85, 0, [['Death guard (tier 80)', 1], ['Elder logs', 40]], { f: 'Kili' }),
+    __rec('Regular ghostly ink', 'Necromancy', 20, 21, [['Lesser necroplasm', 20], ['Vial of water', 1], ['Ashes', 1]]),
     __rec('Prayer potion (3)', 'Herblore', 38, 87.5, [['Ranarr potion (unf)', 1], ['Snape grass', 1]]),
     __rec('Super attack (3)', 'Herblore', 45, 100, [['Irit potion (unf)', 1], ['Eye of newt', 1]]),
     __rec('Mithril platebody', 'Smithing', 30, 250, [['Mithril bar', 5]]),
@@ -186,6 +193,7 @@ const __rs3data = (q) => {
       row('Torva platebody', 80, 'torso', 'melee', 'Power armour', 0, { b: 30, ar: 600 }), row('Bandos chestplate', 70, 'torso', 'melee', 'Power armour', 0, { b: 25, ar: 500 }), row('Malevolent cuirass', 90, 'torso', 'melee', 'Power armour', 0, { b: 40, ar: 700, tr: false }),
       row('Rune platebody', 50, 'torso', 'melee', 'Tank armour', 0, { ar: 400 }), row('Mithril platebody', 30, 'torso', 'melee', 'Tank armour', 0, { ar: 250 }),
       { ...row('Death guard (tier 90)', 90, 'main hand weapon', 'necromancy', '', 1341), json: JSON.stringify({ requirements: '<span class="skillreq" data-skill="Necromancy" data-level="90">90</span>, <span class="skillreq" data-skill="Prayer" data-level="60">60</span>' }) }, row('Omni guard', 95, 'main hand weapon', 'necromancy', '', 1415.5),
+      row('Death guard (tier 80)', 80, 'main hand weapon', 'necromancy', '', 1200), row('Deathwarden robe top (tier 70)', 70, 'torso', 'necromancy', 'Tank armour', 0, { ar: 500 }),
       { page_name: 'Torva helm', page_name_sub: 'Torva helm#broken', equipment_tier: 80, equipment_slot: 'head', combat_class: 'melee', equipment_type: 'Power armour', weapon_damage: '0' },
     ] };
   }

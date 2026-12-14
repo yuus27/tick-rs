@@ -15,6 +15,7 @@ import { timeseries } from '../lib/market.js';
 import { useAsync } from '../lib/api.js';
 import { AskButton } from '../components/AskClaude.jsx';
 import { useAskClaude } from '../lib/askClaude.js';
+import { completeGoal, reopenGoal, removeGoal, restoreGoal, toggleStep, parseSteps, stepDone, openCost } from '../lib/goals.js';
 
 // Hoeveel de prijs van een item de afgelopen week veranderde
 function WeekTrend({ game, id, price }) {
@@ -54,6 +55,34 @@ function Streak({ days = [] }) {
   );
 }
 
+// Afvinkbare checklist van een doel: materialen met aantal en kosten, en levels (die vinkt tick. zelf af)
+function Steps({ goal, levels, book, onToggle }) {
+  const steps = goal.steps || [];
+  if (!steps.length) return null;
+  const price = (n) => book?.byName?.[String(n).toLowerCase()]?.price ?? null;
+  const cost = openCost(goal, price, levels);
+  const done = steps.filter((st) => stepDone(st, levels)).length;
+  return (
+    <div className="col goal-steps" style={{ gap: 4 }}>
+      <span className="row between small"><span className="dim">Plan · {done}/{steps.length} klaar</span>{cost.gp > 0 && <span className="row dim" style={{ gap: 4 }}>nog nodig <Gp value={Math.round(cost.gp)} size={12} />{cost.unknown ? ` + ${cost.unknown} zonder prijs` : ''}</span>}</span>
+      {steps.map((st) => {
+        const ok = stepDone(st, levels);
+        const auto = !!(st.skill && st.level);
+        const p = st.item && st.qty ? price(st.item) : null;
+        return (
+          <label key={st.id} className={`row small goal-step ${ok ? 'ok' : ''}`} style={{ gap: 8 }} title={auto ? `Vinkt vanzelf af als je ${st.level} ${st.skill} hebt (nu ${levels[st.skill] ?? '?'})` : undefined}>
+            <input type="checkbox" checked={ok} disabled={auto} onChange={() => onToggle(st.id)} />
+            {auto && <SkillIcon skill={st.skill} size={13} />}
+            <span className="grow">{st.text}{auto && !ok ? <span className="dim"> (nu {levels[st.skill] ?? '?'})</span> : null}</span>
+            {p != null && <span className="dim mono"><Gp value={Math.round(p * st.qty)} size={11} /></span>}
+            {!p && st.gp ? <span className="dim mono">{st.gp < 0 ? '+' : ''}<Gp value={Math.abs(st.gp)} size={11} /></span> : null}
+          </label>
+        );
+      })}
+    </div>
+  );
+}
+
 export default function Goals() {
   const { game, cfg, goals, update, player, levels, settings, toast, questMap, rsn, wealth, journal } = useApp();
   const book = usePriceBook(game);
@@ -89,6 +118,11 @@ export default function Goals() {
       const eta = left > 0 && gpRate > 0 ? Date.now() + (left / gpRate) * 864e5 : null;
       return { ...g, target, price, have, left, prog, eta, done: left === 0 };
     }
+    if (g.type === 'plan') {
+      const steps = g.steps || [];
+      const ok = steps.filter((st) => stepDone(st, levels)).length;
+      return { ...g, prog: steps.length ? ok / steps.length : 0, done: steps.length > 0 && ok === steps.length };
+    }
     const reqs = (g.skills || []).map((r) => ({ ...r, mine: levels[r.skill] ?? null, ok: (levels[r.skill] ?? 1) >= r.level, left: Math.max(0, xpFor(r.level, r.skill) - (skills.find((x) => x.name === r.skill)?.xp ?? 0)) }));
     const st = questStatus(pq, g.title);
     const prog = st === 'done' ? 1 : reqs.length ? reqs.filter((r) => r.ok).length / reqs.length * 0.9 : 0;
@@ -112,7 +146,27 @@ export default function Goals() {
       update('goals', (g) => [...(g || []), { id: Date.now().toString(36), type: 'skill', game, skill, level: Math.min(goalMax(game, skill), levelFor(xp, skill, goalMax(game, skill))), targetXp: xp, startXp: s?.xp ?? 0, createdAt: Date.now() }]);
     }
   };
-  const del = (id) => update('goals', (g) => (g || []).filter((x) => x.id !== id));
+  const del = (id) => {
+    let removed = null;
+    update('goals', (g) => { const r = removeGoal(g, id); removed = r; return r.list; });
+    toast('Doel verwijderd', { kind: 'info', ms: 7000, action: { label: 'Ongedaan maken', run: () => removed?.goal && update('goals', (g) => restoreGoal(g, removed.goal, removed.index)) } });
+  };
+  const complete = (id) => {
+    update('goals', (g) => completeGoal(g, id).list);
+    toast('Doel afgevinkt', { kind: 'ok', ms: 7000, action: { label: 'Ongedaan maken', run: () => update('goals', (g) => reopenGoal(g, id)) } });
+  };
+  const reopen = (id) => { update('goals', (g) => reopenGoal(g, id)); toast('Doel staat weer open', 'ok'); };
+  const tick = (gid, stepId) => update('goals', (g) => toggleStep(g, gid, stepId));
+  const [planTitle, setPlanTitle] = useState('');
+  const [planText, setPlanText] = useState('');
+  const addPlan = (e) => {
+    e.preventDefault();
+    const steps = parseSteps(planText, cfg.skills);
+    if (!planTitle.trim() || !steps.length) { toast('Geef je doel een naam en minstens één stap', 'warn'); return; }
+    update('goals', (g) => [...(g || []), { id: Date.now().toString(36), type: 'plan', game, title: planTitle.trim().slice(0, 80), steps, createdAt: Date.now() }]);
+    setPlanTitle(''); setPlanText('');
+    toast('Doel met plan toegevoegd', 'ok');
+  };
   const addGp = (e) => {
     e.preventDefault();
     if (gpKind === 'gp') {
@@ -127,16 +181,20 @@ export default function Goals() {
     setGpVal('');
   };
   const itemOptions = useMemo(() => Object.values(book.data?.byId || {}).filter((x) => x.price >= 1e6).sort((a, b) => b.price - a.price).slice(0, 2500), [book.data]);
-  const avg = rows.length ? rows.reduce((a, r) => a + r.prog, 0) / rows.length : 0;
+  const active = rows.filter((r) => !r.doneAt);
+  const achieved = rows.filter((r) => r.doneAt).sort((a, b) => b.doneAt - a.doneAt);
+  const avg = active.length ? active.reduce((a, r) => a + r.prog, 0) / active.length : 0;
 
   // Vraag Claude: per doel, en voor de pagina als geheel
   const goalName = (r) => (r.type === 'skill' ? goalLabel(r).replace(' → ', ' ') : r.type === 'gp' ? `${short(r.amount)} vermogen` : r.type === 'item' ? `Koop ${r.name}` : r.title);
+  const stepLine = (r) => ((r.steps || []).length ? `; plan: ${r.steps.map((st) => `${stepDone(st, levels) ? '[x]' : '[ ]'} ${st.text}`).join(', ')}` : '');
   const goalLine = (r) => (r.type === 'skill' ? `${goalName(r)}: nu level ${r.cur ?? '?'}${r.left != null ? `, nog ${nl(r.left)} XP` : ''}${r.plan ? `, opgeslagen plan: ${r.plan.steps.map((st) => `${st.from}-${st.to} ${st.o}`).join('; ')}` : ''}`
     : r.type === 'gp' || r.type === 'item' ? `${goalName(r)}${r.price ? ` (prijs nu ${short(r.price)})` : ''}`
-      : `${r.title}: ${r.status === 'done' ? 'voltooid' : r.status === 'started' ? 'bezig' : 'nog niet begonnen'}${(r.reqs || []).length ? `; skill-eisen ${r.reqs.map((q) => `${q.skill} ${q.level} (ik: ${q.mine ?? '?'})`).join(', ')}` : ''}`);
+      : r.type === 'plan' ? `${r.title}${stepLine(r)}`
+      : `${r.title}: ${r.status === 'done' ? 'voltooid' : r.status === 'started' ? 'bezig' : 'nog niet begonnen'}${(r.reqs || []).length ? `; skill-eisen ${r.reqs.map((q) => `${q.skill} ${q.level} (ik: ${q.mine ?? '?'})`).join(', ')}` : ''}`) + (r.type !== 'plan' ? stepLine(r) : '');
   const askGoal = (r) => ({
     pagina: 'goals', titel: `Doel: ${goalName(r)}`,
-    vragen: r.type === 'quest' ? [`Wat heb ik nog nodig voor ${r.title} en wat is de snelste route daarheen?`] : r.type === 'skill' ? [`Wat is de snelste route naar ${goalName(r)}?`, `Wat is de goedkoopste route naar ${goalName(r)}?`] : [`Wat is de snelste manier om ${goalName(r)} te halen met mijn account?`],
+    vragen: r.type === 'plan' ? [`Wat is de slimste volgorde voor "${r.title}", en mis ik nog eisen?`] : r.type === 'quest' ? [`Wat heb ik nog nodig voor ${r.title} en wat is de snelste route daarheen?`] : r.type === 'skill' ? [`Wat is de snelste route naar ${goalName(r)}?`, `Wat is de goedkoopste route naar ${goalName(r)}?`] : [`Wat is de snelste manier om ${goalName(r)} te halen met mijn account?`],
     context: { Game: cfg.short, Doel: goalName(r), Soort: r.type, Voortgang: `${Math.round(r.prog * 100)}%` },
     data: [goalLine(r)],
     tools: r.type === 'skill' && game === 'rs3' ? ['rs3_xp_cost', 'get_tick_data'] : r.type === 'quest' ? ['read_wiki_page', 'list_quests'] : ['money_making_for_me', 'get_tick_data'],
@@ -144,13 +202,13 @@ export default function Goals() {
   useAskClaude(() => ({
     pagina: 'goals', titel: 'Doelen',
     vragen: ['In welke volgorde pak ik mijn doelen het best aan?', 'Welk doel kan ik deze week het makkelijkst halen?'],
-    context: { Game: cfg.short, 'Open doelen': rows.filter((r) => !r.done).length },
-    data: rows.filter((r) => !r.done).slice(0, 12).map(goalLine),
+    context: { Game: cfg.short, 'Open doelen': active.length },
+    data: active.slice(0, 12).map(goalLine),
     tools: ['get_tick_data'],
   }));
 
   // weekplan: openstaande XP per skill-doel, verdeeld over stappen
-  const plan = rows.flatMap((r) => r.type === 'skill' && !r.done && r.left ? [{ key: r.id, label: goalLabel(r), skill: r.skill, xp: r.left }] : (r.reqs || []).filter((q) => !q.ok).map((q) => ({ key: r.id + q.skill, label: `${q.skill} ${q.mine ?? '?'} → ${q.level} (voor ${r.title})`, skill: q.skill, xp: q.left })));
+  const plan = active.flatMap((r) => r.type === 'skill' && !r.done && r.left ? [{ key: r.id, label: goalLabel(r), skill: r.skill, xp: r.left }] : (r.reqs || []).filter((q) => !q.ok).map((q) => ({ key: r.id + q.skill, label: `${q.skill} ${q.mine ?? '?'} → ${q.level} (voor ${r.title})`, skill: q.skill, xp: q.left })));
 
   return (
     <div className="page">
@@ -159,7 +217,7 @@ export default function Goals() {
       <section className="row wrap" style={{ gap: 16, alignItems: 'stretch' }}>
         <div className="card accent rise col" style={{ flex: '1 1 280px', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
           <Ring value={avg} size={170} stroke={14}><span className="num" style={{ fontSize: 40 }}>{Math.round(avg * 100)}%</span><span className="small muted">gemiddeld</span></Ring>
-          <span className="muted small">{rows.filter((r) => r.done).length} van {rows.length} doelen gehaald</span>
+          <span className="muted small">{active.length} open · {achieved.length} behaald</span>
         </div>
         <div className="card rise col" style={{ flex: '2 1 420px', animationDelay: '.06s', gap: 16 }}>
           <h2 className="h">Nieuw skill-doel</h2>
@@ -181,6 +239,14 @@ export default function Goals() {
             <button className="btn primary" type="submit"><Icon name="plus" size={16} /> Toevoegen</button>
           </form>
           <span className="small muted">Je voortgang komt uit je <a href={href('wealth')}>Vermogen</a>{wnow ? ` (nu ${short(wnow.total)})` : ': vul daar eerst je cash in'}. Een item-doel loopt mee met de live GE-prijs.</span>
+          <h2 className="h" style={{ marginTop: 4 }}>Eigen doel met plan</h2>
+          <form onSubmit={addPlan} className="col" style={{ gap: 8 }}>
+            <input className="input" value={planTitle} onChange={(e) => setPlanTitle(e.target.value)} placeholder="bv. Tier 60-deathwarden-robes" aria-label="Naam van je doel" />
+            <textarea className="input" rows={4} value={planText} onChange={(e) => setPlanText(e.target.value)} style={{ resize: 'vertical', lineHeight: 1.5, paddingTop: 8 }} aria-label="Stappen, één per regel"
+              placeholder={'Eén stap per regel, bijvoorbeeld:\n7x Ensouled cloth\n5x Ensouled thread\n125 Spirit rune\nCrafting 55\nDefence 60 om te dragen'} />
+            <button className="btn primary" type="submit" style={{ alignSelf: 'flex-start' }}><Icon name="plus" size={16} /> Toevoegen</button>
+          </form>
+          <span className="small muted">Regels met een aantal (<span className="mono">7x Ensouled cloth</span>) tellen mee in de kosten tegen GE-prijs. Regels met een skill en level (<span className="mono">Crafting 55</span>) vinkt tick. zelf af zodra je dat level hebt. De rest vink je zelf af.</span>
           <Streak days={settings.days || []} />
         </div>
       </section>
@@ -188,23 +254,24 @@ export default function Goals() {
       {!rows.length && <div className="card"><Empty icon="target" title="Nog geen doelen" action={<a className="btn sm" href={href('quests')}>Kies een quest</a>}>Begin met een skill-doel hierboven of een quest uit de optimale route.</Empty></div>}
 
       <section className="grid g2">
-        {rows.map((r, i) => (
+        {active.map((r, i) => (
           <div key={r.id} className="card hover rise col" style={{ ...delay(i, 0.1, 0.05), gap: 14 }}>
             <div className="row between">
-              <a className="row" style={{ gap: 12, color: 'var(--tx)' }} href={r.type === 'skill' ? href('skills', r.skill) : r.type === 'gp' || r.type === 'item' ? href('wealth') : href('quests', r.title)}>
-                <span className="icon-tile" style={{ width: 44, height: 44 }}>{r.type === 'skill' ? <SkillIcon skill={r.skill} size={26} /> : r.type === 'gp' ? <Icon name="coins" size={20} style={{ color: 'var(--acc)' }} /> : r.type === 'item' ? <ItemIcon item={book.data?.byId?.[r.itemId] || { name: r.name, icon: `${r.name}.png` }} size={28} /> : <Icon name="quest" size={20} style={{ color: 'var(--acc)' }} />}</span>
+              <a className="row" style={{ gap: 12, color: 'var(--tx)' }} href={r.type === 'skill' ? href('skills', r.skill) : r.type === 'gp' || r.type === 'item' ? href('wealth') : r.type === 'plan' ? href('goals') : href('quests', r.title)}>
+                <span className="icon-tile" style={{ width: 44, height: 44 }}>{r.type === 'skill' ? <SkillIcon skill={r.skill} size={26} /> : r.type === 'gp' ? <Icon name="coins" size={20} style={{ color: 'var(--acc)' }} /> : r.type === 'plan' ? <Icon name="steps" size={20} style={{ color: 'var(--acc)' }} /> : r.type === 'item' ? <ItemIcon item={book.data?.byId?.[r.itemId] || { name: r.name, icon: `${r.name}.png` }} size={28} /> : <Icon name="quest" size={20} style={{ color: 'var(--acc)' }} />}</span>
                 <div className="col" style={{ gap: 1 }}>
-                  <span className="hname" style={{ fontSize: 17 }}>{r.type === 'skill' ? goalLabel(r).replace(' → ', ' ') : r.type === 'gp' ? `${short(r.amount)} vermogen` : r.type === 'item' ? `Koop ${r.name}` : r.title}</span>
-                  <span className="small muted">{r.type === 'skill' ? (r.cur ? `nu level ${r.cur}` : '–') : r.type === 'gp' || r.type === 'item' ? (r.have != null ? `nu ${short(r.have)}${r.type === 'item' ? ' cash' : ''}${r.type === 'item' && r.price ? ` · kost ${short(r.price)}` : ''}` : 'vul je cash in bij Vermogen') : r.status === 'done' ? 'voltooid' : r.status === 'started' ? 'bezig' : `${(r.reqs || []).filter((q) => !q.ok).length} skill-reqs open`}</span>
+                  <span className="hname" style={{ fontSize: 17 }}>{goalName(r)}</span>
+                  <span className="small muted">{r.type === 'plan' ? `${(r.steps || []).filter((st) => stepDone(st, levels)).length} van ${(r.steps || []).length} stappen klaar` : r.type === 'skill' ? (r.cur ? `nu level ${r.cur}` : '–') : r.type === 'gp' || r.type === 'item' ? (r.have != null ? `nu ${short(r.have)}${r.type === 'item' ? ' cash' : ''}${r.type === 'item' && r.price ? ` · kost ${short(r.price)}` : ''}` : 'vul je cash in bij Vermogen') : r.status === 'done' ? 'voltooid' : r.status === 'started' ? 'bezig' : `${(r.reqs || []).filter((q) => !q.ok).length} skill-reqs open`}</span>
                 </div>
               </a>
               <div className="row" style={{ gap: 6 }}>
                 {r.done && <span className="tag ok">Gehaald</span>}
                 {!r.done && <AskButton ask={() => askGoal(r)} title="Vraag Claude: wat is de snelste of goedkoopste route?" />}
+                <button className="btn sm icon ghost" onClick={() => complete(r.id)} aria-label="Afvinken" title="Afvinken: zet dit doel bij Behaald"><Icon name="check" size={14} /></button>
                 <button className="btn sm icon ghost" onClick={() => del(r.id)} aria-label="Verwijder doel"><Icon name="trash" size={14} /></button>
               </div>
             </div>
-            <div className="row between small"><span className="muted">{r.type === 'skill' ? (r.left != null ? `${nl(r.left)} XP te gaan` : 'stel je RSN in') : r.type === 'gp' || r.type === 'item' ? (r.left != null ? (r.left ? `nog ${short(r.left)} nodig` : 'je kunt het betalen') : '–') : 'requirements'}</span><span className="mono acc">{Math.round(r.prog * 100)}%</span></div>
+            <div className="row between small"><span className="muted">{r.type === 'skill' ? (r.left != null ? `${nl(r.left)} XP te gaan` : 'stel je RSN in') : r.type === 'gp' || r.type === 'item' ? (r.left != null ? (r.left ? `nog ${short(r.left)} nodig` : 'je kunt het betalen') : '–') : r.type === 'plan' ? 'stappen' : 'requirements'}</span><span className="mono acc">{Math.round(r.prog * 100)}%</span></div>
             <Bar value={r.prog} />
             {(r.type === 'gp' || r.type === 'item') && !r.done && r.have != null && (
               <div className="row between wrap small" style={{ gap: 8 }}>
@@ -212,7 +279,8 @@ export default function Goals() {
                 {r.type === 'item' && <WeekTrend game={game} id={r.itemId} price={r.price} />}
               </div>
             )}
-            {r.type === 'skill' && r.plan && !r.done && (
+            <Steps goal={r} levels={levels} book={book.data} onToggle={(sid) => tick(r.id, sid)} />
+            {r.type === 'skill' && r.plan && !r.steps?.length && !r.done && (
               <div className="col small" style={{ gap: 3 }}>
                 <span className="row between"><span className="dim">Plan (goedkoopste route)</span><span className="row" style={{ gap: 4 }}>{r.plan.gp <= 0 ? <span className="up">verdient</span> : <span className="dim">kost</span>}<Gp value={Math.abs(r.plan.gp)} size={12} /></span></span>
                 {r.plan.steps.slice(0, 4).map((st, i) => <span key={i} className="dim">{st.from}–{st.to}: {nl(st.actions)}× {st.o}</span>)}
@@ -227,6 +295,23 @@ export default function Goals() {
           </div>
         ))}
       </section>
+
+      {achieved.length > 0 && (
+        <details className="card goal-done">
+          <summary className="row between" style={{ cursor: 'pointer' }}><span className="h" style={{ fontSize: 16 }}>Behaald ({achieved.length})</span><span className="small dim">klik om te tonen</span></summary>
+          <div className="col" style={{ gap: 6, marginTop: 12 }}>
+            {achieved.map((r) => (
+              <div key={r.id} className="row small" style={{ gap: 10 }}>
+                <Icon name="check" size={14} style={{ color: 'var(--up)' }} />
+                <span className="grow trunc">{goalName(r)}</span>
+                <span className="dim">{new Date(r.doneAt).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', year: 'numeric' })}{r.manual ? ' · zelf afgevinkt' : ''}</span>
+                <button className="btn sm ghost" onClick={() => reopen(r.id)} title="Weer bij de open doelen zetten">Heropenen</button>
+                <button className="btn sm icon ghost" onClick={() => del(r.id)} aria-label="Verwijder doel"><Icon name="trash" size={14} /></button>
+              </div>
+            ))}
+          </div>
+        </details>
+      )}
 
       {plan.length > 0 && (
         <section className="card rise" style={{ animationDelay: '.2s' }}>

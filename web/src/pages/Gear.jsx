@@ -7,6 +7,7 @@ import { wikiFile } from '../lib/theme.js';
 import { usePriceBook } from '../lib/pricebook.js';
 import { SLOTS, SLOT_NL, STYLES, calcDps, gearOf, swap, fitsStyle } from '../lib/dps.js';
 import Rs3Gear from './Rs3Gear.jsx';
+import NecroGear from '../components/NecroGear.jsx';
 import { parseGp } from '../lib/wealth.js';
 import { Icon, PageHead, Empty, Gp, Skel, SkelRows, Toggle, ErrorBox, delay } from '../components/ui.jsx';
 
@@ -323,11 +324,19 @@ function reqOk(req, levels) {
 
 // ---------- RS3: tiers in plaats van DPS ----------
 export default function Gear() {
-  const { game, cfg } = useApp();
+  const { game, cfg, gear, update } = useApp();
+  // RS3: de gewone gear-advisor of het Necromancy-overzicht (Kili's uitrusting per tier)
+  const tab = game === 'rs3' && gear?.rs3?.tab === 'necro' ? 'necro' : 'advisor';
+  const setTab = (t) => update('gear', (g) => ({ ...(g || {}), rs3: { ...((g || {}).rs3 || {}), tab: t } }));
   return (
     <div className="page col" style={{ gap: 18 }}>
-      <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">uitrusting</span></>} title="Gear-advisor" sub={game === 'osrs' ? 'Welke upgrade levert de meeste DPS per GP op' : 'Per slot het beste binnen je levels, de volgende stappen en waar je ze haalt'} />
-      {game === 'osrs' ? <OsrsGear /> : <Rs3Gear />}
+      <PageHead
+        eyebrow={<><span>{cfg.label}</span><span className="dim">uitrusting</span></>}
+        title={tab === 'necro' ? 'Necromancy-uitrusting' : 'Gear-advisor'}
+        sub={game === 'osrs' ? 'Welke upgrade levert de meeste DPS per GP op' : tab === 'necro' ? 'Kili\'s uitrusting per tier: wat je hebt, wat de volgende stap kost en wat je nog mist' : 'Per slot het beste binnen je levels, de volgende stappen en waar je ze haalt'}
+        right={game === 'rs3' ? <div className="seg" role="tablist" aria-label="Weergave">{[['advisor', 'Gear-advisor'], ['necro', 'Necromancy']].map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}</div> : null}
+      />
+      {game === 'osrs' ? <OsrsGear /> : tab === 'necro' ? <NecroGear /> : <Rs3Gear />}
     </div>
   );
 }

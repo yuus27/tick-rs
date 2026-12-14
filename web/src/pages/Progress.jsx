@@ -136,6 +136,22 @@ function Records({ rec, c }) {
   );
 }
 
+// "Inclusief inhaal-synchronisatie": XP uit een tijd waarin tick. niet mat, die nu in één keer meetelt
+function CatchUpNote({ c }) {
+  const when = (t) => new Date(t).toLocaleString('nl-NL', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const parts = [['cur', c.P.curName.toLowerCase()], ['prev', c.P.prevName.toLowerCase()]].filter(([k]) => c.catchUp[k]);
+  return (
+    <div className="rsp-note small" role="note">
+      <b>Inclusief inhaal-synchronisatie.</b>{' '}
+      {parts.map(([k, name], i) => {
+        const x = c.catchUp[k];
+        return <span key={k}>{i ? ' ' : ''}Tussen {when(x.since)} en {when(x.until)} heeft tick. niet gemeten: {K(x.xp)} XP uit die tijd ({x.skills.slice(0, 4).join(', ')}{x.skills.length > 4 ? ', …' : ''}) telt mee voor {name}, maar kan deels van eerder zijn.</span>;
+      })}
+      {' '}Bij RS3 verdeelt tick. XP over de dagen met de level-ups uit je Adventurer's Log; wat daar niet in staat, blijft hier staan. Laat tick. openstaan (of start het met Windows) voor nauwkeurige dagen.
+    </div>
+  );
+}
+
 export default function Progress() {
   const { game, cfg, player, rsn, xphist, sessions, advlog, wealth, goals } = useApp();
   const book = usePriceBook(game);
@@ -143,9 +159,10 @@ export default function Progress() {
   const skills = player.data?.skills;
   // Na het wisselen van account of spel heel even niet rekenen met de stats van de vorige
   const fresh = !!skills?.length && skills.every((s) => s.name === 'Overall' || cfg.skills.includes(s.name));
-  const tl = useMemo(() => (fresh ? timeline(xphist, game, rsn, skills) : []), [xphist, game, rsn, skills, fresh]);
   const hist = useMemo(() => [...(sessions?.history || []), ...(sessions?.active ? [{ ...sessions.active, end: Date.now() }] : [])].filter((h) => h.game === game), [sessions, game]);
   const log = advlog?.[acctKey(game, rsn)] || null;
+  // Met het Adventurer's Log (RS3) verdeelt tick. XP uit een periode zonder metingen over de juiste dagen
+  const tl = useMemo(() => (fresh ? timeline(xphist, game, rsn, skills, Date.now(), Array.isArray(log) ? log : null) : []), [xphist, game, rsn, skills, fresh, log]);
   const c = useMemo(() => (tl.length ? compare(kind, { tl, game, log: Array.isArray(log) ? log : null, sessions: hist }) : null), [tl, kind, game, log, hist]);
   const rec = useMemo(() => records(tl), [tl]);
   const s = c ? story(c, rec) : null;
@@ -220,6 +237,7 @@ export default function Progress() {
               {extra && <Tile i={5} label="DOELEN GEHAALD" cur={extra.done.cur} soFar={extra.done.soFar} prev={extra.done.prev} at={atLbl} full={c.P.full} vs={c.P.prevName} />}
               {extra?.drops && <Tile i={6} label="DROPS" cur={extra.drops.cur.n} soFar={extra.drops.soFar.n} prev={extra.drops.prev.n} at={atLbl} full={c.P.full} vs={c.P.prevName} note={extra.drops.cur.value ? `samen ${K(extra.drops.cur.value)} GP` : "uit je Adventurer's Log"} />}
             </div>
+            {(c.catchUp?.cur || c.catchUp?.prev) && <CatchUpNote c={c} />}
 
             <div className="row wrap" style={{ gap: 20, alignItems: 'stretch' }}>
               <section className="rsp-panel col rise" style={{ flex: '999 1 600px', minWidth: 0 }}>

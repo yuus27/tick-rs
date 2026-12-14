@@ -9,10 +9,15 @@ import { loadMethods } from '../../web/src/lib/intel.js';
 import { judgeMethod, methodDetails, pool } from '../../web/src/lib/mmg.js';
 import { buildItems } from '../../web/src/lib/market.js';
 import { osrsCombat, rs3Combat } from '../../web/src/lib/xp.js';
-import { prices, storeGet, wikiApi } from './node-api.js';
+import { prices, storeGet, wikiApi, getJSON } from './node-api.js';
+import { necroOverview, missingText, NECRO_LINE_KEYS } from '../../web/src/lib/rs3necro.js';
+import { inkCalc, INKS_PER_HOUR, activeLimits } from '../../web/src/lib/rs3ink.js';
+import { slayerCompare, missingLabel, SLAYER_MASTERS, DEFAULT_MASTER, DEFAULT_SKIP_COST } from '../../web/src/lib/rs3slayer.js';
 import { rs3Data, gePrice, recipeCost, usagePerHour, methodsFor, cheapestPath, perItem, researchFactor, usable } from '../../web/src/lib/rs3cost.js';
 import { enrichGear, gearPlan, gearUpkeep, GEAR_SLOTS } from '../../web/src/lib/rs3gear.js';
 import { forgingPlan } from '../../web/src/lib/rs3smith.js';
+import { parseSteps, stepsFromPath } from '../../web/src/lib/goals.js';
+export { parseSteps };
 import { restoreMap, bestHotspots, restoreList, collectionsFor } from '../../web/src/lib/rs3arch.js';
 import { judgeAch } from '../../web/src/lib/rs3ach.js';
 import { searchClues } from '../../web/src/lib/clues.js';
@@ -302,6 +307,22 @@ export async function rs3XpCost(player, { skill, toLevel = null, onlyNow = true,
   };
 }
 
+// ---------- een doel met plan: de goedkoopste route als afvinkbare stappen ----------
+export async function rs3GoalPlan(player, { skill, toLevel }) {
+  const [rec, book] = await Promise.all([rs3Data('recipes'), loadPriceBook('rs3')]);
+  const me = (player?.skills || []).find((x) => x.name === skill);
+  const cap = skillMax('rs3', skill);
+  const curXp = me?.xp ?? 0;
+  const curLvl = me?.level ?? 1;
+  const methods = methodsFor(rec.recipes, skill, book);
+  if (!methods.length) return null;
+  const path = cheapestPath(methods, { fromXp: curXp, fromLevel: Math.max(curLvl, levelFor(curXp, skill, cap)), toLevel, xpFor: (l) => xpFor(l, skill) });
+  return {
+    plan: { gp: Math.round(path.total), steps: path.steps.map((st) => ({ o: st.m.o, from: st.from, to: st.to, actions: st.actions, gp: Math.round(st.gp) })) },
+    steps: stepsFromPath(skill, path),
+  };
+}
+
 // ---------- Invention: goedkoopste onderdeel ----------
 export async function rs3Invention(player, { component = null, limit = 10 } = {}) {
   const lv = levelsOf(player);
@@ -420,10 +441,10 @@ export async function activityLog(game, { kind = 'all', days = 30, limit = 40 } 
 export async function progressCompare(game, player, { period = 'week' } = {}) {
   const ctx = await ctxOf(game, player);
   const [xphist, sessions, advlog, wealth, goals] = await Promise.all(['xphist', 'sessions', 'advlog', 'wealth', 'goals'].map((k) => storeGet(k)));
-  const tl = timeline(xphist, game, ctx.rsn, player?.skills || []);
+  const log = Array.isArray(advlog?.[ctx.akey]) ? advlog[ctx.akey] : null;
+  const tl = timeline(xphist, game, ctx.rsn, player?.skills || [], Date.now(), log);
   if (!tl.length) return { note: 'tick. has no XP measurements for this account yet. It saves one every time it loads the player; the first comparison shows up after a day.' };
   const hist = [...(sessions?.history || []), ...(sessions?.active ? [{ ...sessions.active, end: Date.now() }] : [])].filter((h) => h.game === game);
-  const log = Array.isArray(advlog?.[ctx.akey]) ? advlog[ctx.akey] : null;
   const kind = ['day', 'week', 'month'].includes(period) ? period : 'week';
   const c = compare(kind, { tl, game, log, sessions: hist });
   const now = Date.now();
@@ -445,6 +466,84 @@ export async function progressCompare(game, player, { period = 'week' } = {}) {
     drops: log ? (({ cur, soFar, prev }) => ({ now: cur, prevSameMoment: soFar, prevFull: prev }))(three((a, b) => dropsBetween(log, a, b, kindOf, dropItem, (n) => priceOf(book, n)?.price ?? null))) : undefined,
     xpPerSkill: c.perSkill.filter((s2) => s2.cur || s2.prev).slice(0, 12).map((s2) => ({ skill: s2.skill, now: s2.cur, prevFull: s2.prev })),
     records: rec ? { bestDay: rec.day ? { date: iso(rec.day.start), xp: rec.day.total } : undefined, bestWeek: rec.week ? { from: iso(rec.week.start), xp: rec.week.total } : undefined, bestMonth: rec.month ? { from: iso(rec.month.start), xp: rec.month.total } : undefined, longestStreakDays: rec.longest, currentStreakDays: rec.current } : undefined,
-    note: c.partialPrev ? 'tick. started measuring during the previous period, so it is incomplete.' : undefined,
+    catchUpSync: c.catchUp?.cur || c.catchUp?.prev ? Object.fromEntries(['cur', 'soFar', 'prev'].filter((k) => c.catchUp[k]).map((k) => [{ cur: 'now', soFar: 'prevSameMoment', prev: 'prevFull' }[k], { label: 'inclusief inhaal-synchronisatie', xp: c.catchUp[k].xp, notMeasuredFrom: iso(c.catchUp[k].since), until: iso(c.catchUp[k].until), skills: c.catchUp[k].skills }])) : undefined,
+    note: [c.partialPrev ? 'tick. started measuring during the previous period, so it is incomplete.' : null, c.catchUp?.cur || c.catchUp?.prev ? 'catchUpSync: tick. did not measure for a while (the app was closed), so XP from that time landed in the period of the next measurement. Where the RS3 Adventurer\'s Log had level-ups from that time, tick. spread the XP over the right days; catchUpSync.xp is what could not be placed and may partly belong to an earlier period. Say so when you compare.' : null].filter(Boolean).join(' ') || undefined,
+  };
+}
+
+// ---------- Necromancy-uitrusting (Kili) ----------
+export async function rs3NecroGear(player, { line = null } = {}) {
+  const ctx = await ctxOf('rs3', player);
+  const [d, book, ach, all] = await Promise.all([rs3Data('gear'), loadPriceBook('rs3'), rs3Data('ach').catch(() => null), storeGet('rs3log')]);
+  const log = (all || {})[ctx.akey] || {};
+  const done = new Set(log.achDone || []);
+  const ids = new Set(player?.achIds || []);
+  if (ids.size && ach) for (const a of ach.achievements) if (a.id != null && ids.has(a.id)) done.add(a.n);
+  const lines = necroOverview(d, {
+    levels: ctx.levels,
+    questDone: (q) => { const st = questStatus(ctx.questMap, q); return st == null ? null : st === 'done'; },
+    taskDone: (t) => (done.has(t) ? true : null),
+    crafted: new Set(log.necroCrafted || []),
+    price: (n) => gePrice(book, n), cost: (r) => recipeCost(r, book),
+  });
+  const want = NECRO_LINE_KEYS.filter((k) => !line || k === line);
+  const tier = (r) => (!r ? null : {
+    tier: r.tier, status: { klaar: 'done (crafted and wearable)', maken: 'can craft now', controleren: 'levels ok; tick. cannot see the Kili task or quest (user can tick it off)', 'nog-niet': 'not yet' }[r.status],
+    missing: r.missing.map(missingText),
+    kiliTask: r.tasks.length ? r.tasks.map((t) => `${t.n}${t.done ? ' (done)' : ' (not ticked off)'}`).join(' or ') : undefined,
+    quests: r.quests.length ? r.quests.map((q) => `${q.n} (${q.done ? 'done' : q.done === false ? 'not done' : 'unknown'})`) : undefined,
+    upgradeMaterialsGp: r0(r.upgradeCost) ?? undefined, buyOnGeGp: r0(r.buyCost) ?? undefined,
+    pieces: r.pieces.map((p) => ({ item: p.n, craftedByUser: p.crafted, wear: p.wear.map((w) => `${w.level} ${w.skill} (you: ${w.have})`), make: p.craft ? { skills: p.craft.skills.map((w) => `${w.level} ${w.skill} (you: ${w.have})`), facility: p.craft.facility || undefined, materials: [...(p.prev ? [`1x ${p.prev}`] : []), ...p.craft.materials.map(([n, q]) => `${q}x ${n}`)], materialsGp: r0(p.craft.cost) ?? undefined } : undefined, gePrice: p.price ?? undefined, tradeable: p.tradeable })),
+  });
+  return {
+    necromancyLevel: ctx.levels.Necromancy ?? 1,
+    lines: want.filter((k) => lines[k].rows.length).map((k) => {
+      const L = lines[k];
+      return { line: k, name: `${L.label} (${L.sub})`, current: L.now ? L.now.tier : null, next: tier(L.next), tiers: L.rows.map((r) => ({ tier: r.tier, status: r.status, upgradeMaterialsGp: r0(r.upgradeCost) ?? undefined, buyOnGeGp: r0(r.buyCost) ?? undefined })) };
+    }),
+    note: "Necromancy gear can only be worn after the player has crafted that piece once; tick. only knows that from what the user ticked off ('craftedByUser'). Kili's Knowledge tasks are achievements: 'not ticked off' means tick. does not know, not that it is missing. Upgrades: tier 20 needs the quest Kili Row, 30–60 Kili's Knowledge I–IV, 70–90 Kili's Knowledge V–VII (the (power) version for Deathdealer) plus The Spirit of War. upgradeMaterialsGp = materials on top of the previous tier piece, at GE prices.",
+    source: 'RuneScape Wiki (gear and recipe buckets, Kili) + GE prices',
+  };
+}
+
+// ---------- Ghostly ink ----------
+export async function rs3GhostlyInk(player, { perHour = null } = {}) {
+  const ctx = await ctxOf('rs3', player);
+  const [book, rec, all] = await Promise.all([loadPriceBook('rs3'), rs3Data('recipes').catch(() => null), storeGet('rs3log')]);
+  const log = (all || {})[ctx.akey] || {};
+  const ph = Number(perHour) > 0 ? Number(perHour) : log.inkPerHour || INKS_PER_HOUR;
+  const rows = inkCalc(book, { levels: ctx.levels, recipes: rec?.recipes || [], perHour: ph });
+  const limits = Object.fromEntries((log.buys || []).map((b) => [b.item, book.byName[String(b.item).toLowerCase()]?.limit ?? null]));
+  return {
+    inksPerHour: ph,
+    inks: rows.map((r) => ({ ink: r.n, necromancyLevel: r.level, canMake: r.can, xpEach: r.xp, materials: r.parts.map((p) => `${p.q}x ${p.n} (${p.price != null ? `${p.price} gp` : 'no price'})`), costEach: r.missing.length ? undefined : r0(r.cost), sellEach: r0(r.sell) ?? undefined, profitEach: r0(r.profit) ?? undefined, profitPerHour: r0(r.profitPerHour) ?? undefined, xpPerHour: r.xpPerHour, gpPerXp: r.gpPerXp != null ? Math.round(r.gpPerXp * 10) / 10 : undefined, inksPerBuyLimitWindow: r.limitInks ?? undefined, minutesOfWorkPerWindow: r.limitMinutes != null ? Math.round(r.limitMinutes) : undefined, priceReliability: r.rel || undefined })),
+    buyLimitTimers: activeLimits(log.buys || [], limits).map((a) => ({ item: a.item, bought: a.used, left: a.left ?? undefined, freeAt: new Date(a.resetAt).toISOString() })),
+    note: 'Materials at instant-buy price, ink at the realistic sell price (lowest of instant buy/sell, minus tax). gpPerXp negative = profit per XP. Necroplasm has a GE buy limit of 50,000 per 4 hours (2,500 inks). The wiki assumes up to 2,600 inks per hour (2 ticks each, including banking).',
+    source: 'RuneScape Wiki (Making ghostly ink, recipes) + GE prices',
+  };
+}
+
+// ---------- Slayer-taken ----------
+export async function rs3SlayerTasks(player, { master = null, blocks = null, skips = null, limit = 40 } = {}) {
+  const ctx = await ctxOf('rs3', player);
+  const all = (await storeGet('rs3log')) || {};
+  const cfg = all[ctx.akey]?.slayer || {};
+  const m = SLAYER_MASTERS.find((x) => x.toLowerCase() === String(master || cfg.master || DEFAULT_MASTER).toLowerCase());
+  if (!m) return { error: `Unknown Slayer master. Choose one of: ${SLAYER_MASTERS.join(', ')}` };
+  const data = await getJSON(`/api/rs3/slayer/${encodeURIComponent(m)}`, 6 * 3600e3);
+  const combat = player?.combat ?? combatOf('rs3', ctx.levels);
+  const res = slayerCompare(data.tasks, {
+    levels: ctx.levels, combat, questStatus: (t) => questStatus(ctx.questMap, t),
+    blocks: Array.isArray(blocks) ? blocks : cfg.blocks || [], skips: Array.isArray(skips) ? skips : cfg.skips || [], xpKill: cfg.xp || {}, skipCost: cfg.skipCost ?? DEFAULT_SKIP_COST,
+  });
+  return {
+    master: m, slayerLevel: ctx.levels.Slayer ?? 1, combatLevel: combat,
+    averageSlayerXpPerTask: r0(res.avgXpPerTask), possibleTasks: res.poolSize, notYetAvailable: res.locked, uncertain: res.unknown,
+    skipsPerCompletedTask: res.skipsPerTask != null ? Math.round(res.skipsPerTask * 100) / 100 : null, slayerPointsSpentOnSkipsPerTask: res.pointsPerTask != null ? r0(res.pointsPerTask) : null,
+    bestToBlock: res.blockAdvice.map((b) => ({ task: b.n, chance: Math.round(b.p * 1000) / 10, xpPerTaskGain: r0(b.gain) })),
+    belowHalfAverage: res.skipAdvice.map((b) => ({ task: b.n, chance: Math.round(b.p * 1000) / 10, xpPerTask: r0(b.xpTask) })),
+    tasks: res.rows.slice(0, Math.max(1, Math.min(60, limit))).map((r) => ({ task: r.n, chancePct: Math.round(r.p * 1000) / 10, amount: r.amountRange, xpPerKill: r.xpKill, xpPerKillRange: r.xpRange, xpPerKillIsGuess: r.xpGuess || undefined, xpPerTask: r0(r.xpTask), available: r.eligible === true ? true : r.eligible === false ? false : 'unknown', missing: r.missing.length ? r.missing.map(missingLabel) : undefined, unknown: r.unknown.length ? r.unknown.map(missingLabel) : undefined, blocked: r.blocked || undefined, skip: r.skip || undefined })),
+    note: "Chance = weight / total weight of tasks the user can get (not blocked). XP per kill is the lowest wiki variant unless the user filled in their own; xpPerKillIsGuess means the wiki range is wide. This is Slayer XP per task, not per hour, and ignores task streaks. Blocks/skips default to what the user set in tick. (PvM page).",
+    source: data.source, sourceFrom: data.from,
   };
 }

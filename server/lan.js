@@ -8,6 +8,9 @@ import path from 'node:path';
 import os from 'node:os';
 import crypto from 'node:crypto';
 
+// De melding als iets alleen op de pc zelf kan (niet via je telefoon of een andere ingang)
+export const LOCAL_ONLY = 'Dit kan alleen op de computer waar tick. draait';
+
 const COOKIE = 'tick_lan';
 const DEFAULT_PORT = 5178;
 
@@ -42,7 +45,7 @@ export function setupLan(app, { dataDir }) {
     }
     // Geen AI-koppeling en geen LAN-instellingen vanaf het netwerk
     // (hoofdletterongevoelig, net als de routes van Express zelf: anders komt /api/MCP/info er wel door)
-    if (/^\/+api\/+(mcp|lan)(\/|$)/i.test(req.path)) return res.status(403).json({ error: 'Niet vanaf je telefoon' });
+    if (/^\/+api\/+(mcp|lan)(\/|$)/i.test(req.path)) return res.status(403).json({ error: LOCAL_ONLY, localOnly: true });
     req.tickLan = true;
     next();
   });
@@ -91,7 +94,7 @@ export function setupLan(app, { dataDir }) {
   const local = (req) => !req.tickLan && req.headers['x-tick'] === '1' && (!req.headers.origin || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(req.headers.origin));
 
   app.get('/api/lan/info', async (req, res) => {
-    if (!local(req)) return res.status(403).json({ error: 'forbidden' });
+    if (!local(req)) return res.status(403).json({ error: LOCAL_ONLY, localOnly: true });
     await ready;
     const urls = cfg.enabled && server ? lanUrls() : [];
     let qr = null;
@@ -104,7 +107,7 @@ export function setupLan(app, { dataDir }) {
     res.json({ enabled: cfg.enabled, running: !!server, port: cfg.port, urls, qr, error: lastError });
   });
   app.post('/api/lan/config', async (req, res) => {
-    if (!local(req)) return res.status(403).json({ error: 'forbidden' });
+    if (!local(req)) return res.status(403).json({ error: LOCAL_ONLY, localOnly: true });
     await ready;
     const on = !!req.body?.enabled;
     if (on && !cfg.token) cfg.token = newToken();
@@ -114,7 +117,7 @@ export function setupLan(app, { dataDir }) {
     res.json({ ok: true, running: !!server, error: lastError });
   });
   app.post('/api/lan/reset', async (req, res) => {
-    if (!local(req)) return res.status(403).json({ error: 'forbidden' });
+    if (!local(req)) return res.status(403).json({ error: LOCAL_ONLY, localOnly: true });
     await ready;
     cfg.token = newToken(); // oude koppelingen werken direct niet meer
     await save();

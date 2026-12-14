@@ -5,14 +5,12 @@ import { wikiFile, skillCapeFile } from '../lib/theme.js';
 import { playJingle } from './Music.jsx';
 import { recordSnapshot } from '../lib/xptrack.js';
 import { mergeLog, kindOf, dropItem } from '../lib/advlog.js';
-import { goalTargetXp, goalLabel } from '../lib/xptrack.js';
-import { questStatus } from '../lib/wiki.js';
 import { href } from '../lib/router.js';
 import { acctKey } from '../lib/store.jsx';
 
 // Ziet level-ups tussen twee keer ophalen van je stats en viert ze. Een nieuwe max (99/110/120) krijgt de skillcape.
 export default function LevelWatcher() {
-  const { player, game, rsn, cfg, toast, settings, update, xphist, advlog, notify, goals, questMap } = useApp();
+  const { player, game, rsn, cfg, toast, settings, update, xphist, advlog, notify } = useApp();
   const p = player.data;
 
   // RS3: Adventurer's Log-events bewaren (de API geeft er maar 20), zodat je PvM-log langer wordt
@@ -63,21 +61,6 @@ export default function LevelWatcher() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [p, game, rsn]);
 
-  // Doelen die je net hebt gehaald: datum onthouden (voor Progressie) en melden
-  useEffect(() => {
-    if (!p?.skills?.length || !rsn || !Array.isArray(goals)) return;
-    const owner = acctKey(game, rsn);
-    const xpOf = Object.fromEntries(p.skills.map((s) => [s.name, s.xp]));
-    const hit = goals.filter((g) => g.game === game && (!g.owner || g.owner === owner) && !g.doneAt && (
-      (g.type === 'skill' && xpOf[g.skill] != null && xpOf[g.skill] >= goalTargetXp(g)) ||
-      (g.type === 'quest' && questStatus(questMap, g.title) === 'done')));
-    if (!hit.length) return;
-    const now = Date.now();
-    const ids = new Set(hit.map((g) => g.id));
-    update('goals', (list) => (list || []).map((g) => (ids.has(g.id) && !g.doneAt ? { ...g, doneAt: now } : g)));
-    for (const g of hit) notify({ key: `goal:${g.id}`, kind: 'goal', game, title: `Doel gehaald: ${g.type === 'skill' ? goalLabel(g) : g.title}`, href: href('goals') });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [p, game, rsn, goals?.length, questMap]);
-
+  // Doelen afvinken gebeurt in GoalWatcher.jsx
   return null;
 }

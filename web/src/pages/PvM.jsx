@@ -7,6 +7,7 @@ import { wikiFile } from '../lib/theme.js';
 import { kcGains, sessionKph } from '../lib/xptrack.js';
 import { usePriceBook, priceOf } from '../lib/pricebook.js';
 import PvmUpkeep from '../components/PvmUpkeep.jsx';
+import SlayerCompare from '../components/SlayerCompare.jsx';
 import { mergeLog, kindOf, dropItem, killTally } from '../lib/advlog.js';
 import { useApp, acctKey } from '../lib/store.jsx';
 import { Icon, PageHead, Empty, Gp, Drawer, CountUp, Skel, delay } from '../components/ui.jsx';
@@ -201,6 +202,7 @@ export default function PvM({ boss }) {
       <div className="page col" style={{ gap: 18 }}>
         <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">Adventurer's Log</span></>} title="PvM-tracker" sub="Je drops en boss-kills, bewaard door tick." />
         <Rs3Log />
+        <SlayerCompare />
         <PvmUpkeep />
       </div>
     );

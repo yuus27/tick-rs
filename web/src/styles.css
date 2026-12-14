@@ -512,6 +512,13 @@ details.path-notes[open] summary { margin-bottom: 6px; }
 .ask-prompt { min-height: 170px; resize: vertical; font: 12.5px/1.5 var(--f-mono, monospace); white-space: pre-wrap; }
 .ask-btn { flex: none; }
 .rel-badge { font-size: 10px; padding: 1px 7px; cursor: help; }
+.ailog-row.undone .grow { text-decoration: line-through; color: var(--mut); }
+.goal-steps { padding: 10px 12px; border-radius: 12px; background: var(--bg2); border: 1px solid var(--line); }
+.goal-step { align-items: center; cursor: pointer; line-height: 1.4; }
+.goal-step input { accent-color: var(--acc); flex: none; }
+.goal-step.ok .grow { color: var(--mut); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--mut) 50%, transparent); }
+.goal-done summary { list-style: none; }
+.goal-done summary::-webkit-details-marker { display: none; }
 .ask-chip { height: auto; min-height: 34px; padding: 7px 13px; white-space: normal; text-align: left; line-height: 1.35; max-width: 100%; }
 .ask-q { resize: vertical; min-height: 58px; height: auto; padding-top: 9px; line-height: 1.45; font: inherit; }
 @media (max-width: 640px) { .firstrun:has(.ask-card) { padding: 10px; } .ask-card .seg { flex-wrap: wrap; } }
@@ -522,6 +529,10 @@ details.path-notes[open] summary { margin-bottom: 6px; }
 .rsp { --rsp-tx: #E8DCC4; --rsp-mut: #B5A68A; --rsp-up: #7CF07C; --rsp-down: #FF8A7A; }
 .rsp-panel { background: linear-gradient(180deg, #3b3328 0%, #2a241c 100%); border: 2px solid #0d0a07; border-radius: 6px; box-shadow: inset 0 0 0 1px #5e503d, inset 0 2px 0 #74634a, 0 10px 24px -10px rgba(0,0,0,.6); color: var(--rsp-tx); overflow: hidden; }
 .rsp-mut { color: var(--rsp-mut); }
+.rsp-note { padding: 12px 14px; border-radius: 12px; line-height: 1.5; background: color-mix(in srgb, #F5C26B 9%, transparent); border: 1px solid color-mix(in srgb, #F5C26B 30%, transparent); }
+.rsp-note b { color: #F5C26B; }
+.rsp-scroll .ask-btn { color: #3B2A14; border-color: rgba(59,42,20,.4); background: rgba(255,255,255,.25); }
+.rsp-scroll .ask-btn:hover { background: rgba(255,255,255,.45); }
 .rsp-title { padding: 12px 18px; border-bottom: 2px solid #0d0a07; background: linear-gradient(#4a3f30, #3a3126); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .rsp-title h2 { margin: 0; font-family: 'RuneScape Bold', var(--f-head); font-weight: 400; font-size: 21px; color: #FF981F; text-shadow: 1px 1px 0 #000; letter-spacing: .01em; }
 .rsp-tile { padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }

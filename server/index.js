@@ -47,9 +47,24 @@ const GAMES = {
 const RS3_SKILLS = ['Overall', 'Attack', 'Defence', 'Strength', 'Constitution', 'Ranged', 'Prayer', 'Magic', 'Cooking', 'Woodcutting', 'Fletching', 'Fishing', 'Firemaking', 'Crafting', 'Smithing', 'Mining', 'Herblore', 'Agility', 'Thieving', 'Slayer', 'Farming', 'Runecrafting', 'Hunter', 'Construction', 'Summoning', 'Dungeoneering', 'Divination', 'Invention', 'Archaeology', 'Necromancy'];
 
 // ---------- cache ----------
-const cache = new Map();
+// Begrensd op aantal én grootte: prijslijsten zijn al gauw een paar MB per stuk.
+const cache = new Map(); // key → { exp, data, size }
 const inflight = new Map();
-const MAX_CACHE = 900;
+const MAX_CACHE = 150;
+const MAX_CACHE_BYTES = 64 * 1024 * 1024;
+const STALE_KEEP_MS = 3600e3; // verlopen items nog een uur bewaren als noodkopie bij een storing
+let cacheBytes = 0;
+const dropCache = (key) => { const e = cache.get(key); if (e) { cacheBytes -= e.size; cache.delete(key); } };
+function putCache(key, data, ttlMs, size) {
+  dropCache(key);
+  cache.set(key, { exp: Date.now() + ttlMs, data, size });
+  cacheBytes += size;
+  while (cache.size > MAX_CACHE || (cacheBytes > MAX_CACHE_BYTES && cache.size > 1)) dropCache(cache.keys().next().value);
+}
+setInterval(() => {
+  const cutoff = Date.now() - STALE_KEEP_MS;
+  for (const [k, e] of cache) if (e.exp < cutoff) dropCache(k);
+}, 5 * 60e3).unref?.();
 
 class UpstreamError extends Error {
   constructor(status, message) { super(message); this.status = status; }
@@ -66,9 +81,9 @@ async function fetchCached(url, ttlMs, kind = 'json') {
     try {
       const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT, Accept: kind === 'json' ? 'application/json' : 'text/plain' }, signal: ctrl.signal });
       if (!res.ok) throw new UpstreamError(res.status, `Bron gaf ${res.status}`);
-      const data = kind === 'json' ? await res.json() : await res.text();
-      if (cache.size > MAX_CACHE) cache.delete(cache.keys().next().value);
-      cache.set(key, { exp: Date.now() + ttlMs, data });
+      const text = await res.text();
+      const data = kind === 'json' ? JSON.parse(text) : text;
+      putCache(key, data, ttlMs, text.length);
       return data;
     } catch (e) {
       if (hit) return hit.data; // verlopen cache is beter dan niets
@@ -121,7 +136,7 @@ app.get('/api/:game/prices/:ep', wrap(async (req, res) => {
   if (timestamp !== undefined) { if (!/^\d{1,11}$/.test(timestamp)) throw new UpstreamError(400, 'timestamp ongeldig'); q.set('timestamp', timestamp); }
   const qs = q.toString();
   // historische uur-snapshots veranderen niet meer: lang cachen
-  const ttl = timestamp !== undefined ? 24 * 3600e3 : PRICE_TTL[ep];
+  const ttl = timestamp !== undefined ? 2 * 3600e3 : PRICE_TTL[ep];
   const data = await fetchCached(`${g.prices}/${ep}${qs ? '?' + qs : ''}`, ttl);
   res.set('Cache-Control', 'no-store').json(data);
 }));

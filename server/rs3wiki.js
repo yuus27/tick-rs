@@ -199,6 +199,7 @@ export function compactClue(row) {
   const xs = arr(row.x_coordinate), ys = arr(row.y_coordinate);
   return {
     d: row.difficulty || '', ty: row.clue_type || '', ti: linkText(row.title), c: linkText(row.clue), so: linkText(row.solution),
+    ...(row.page_name ? { pg: row.page_name } : {}), ...(row.image ? { im: String(row.image).replace(/^File:/, '') } : {}),
     rq: linkText(row.requirements), lt: linkText(row.location_title), lo: linkText(row.location), tv: linkText(row.travel),
     ...(xs.length && ys.length ? { x: num(xs[0]), y: num(ys[0]), m: num(row.map_id) ?? -1, p: num(row.plane) || 0 } : {}),
   };
@@ -286,12 +287,14 @@ export function setupRs3Wiki({ app, wrap, UpstreamError, api, dataDir, root = nu
       return { achievements: compactAchievements(ach, req) };
     },
     clues: async () => {
-      const rows = await all("bucket('clue').select('page_name','difficulty','clue_type','title','clue','solution','requirements','location_title','location','travel','x_coordinate','y_coordinate','map_id','plane')");
+      const rows = await all("bucket('clue').select('page_name','difficulty','clue_type','title','clue','solution','requirements','location_title','location','travel','x_coordinate','y_coordinate','map_id','plane','image')");
       return { clues: rows.map(compactClue) };
     },
   };
 
-  const file = (name) => path.join(dir, `rs3-${name}.json`);
+  // Versie per dataset: verandert de vorm, dan begint de cache opnieuw (clues v2: paginanaam en kaartplaatje erbij)
+  const VERSION = { clues: 2 };
+  const file = (name) => path.join(dir, `rs3-${name}${VERSION[name] ? `-v${VERSION[name]}` : ''}.json`);
   const refresh = (name) => {
     const cur = mem.get(name);
     if (cur?.pending) return cur.pending;

@@ -20,7 +20,7 @@ import { parseSteps, stepsFromPath } from '../../web/src/lib/goals.js';
 export { parseSteps };
 import { restoreMap, bestHotspots, restoreList, collectionsFor } from '../../web/src/lib/rs3arch.js';
 import { judgeAch } from '../../web/src/lib/rs3ach.js';
-import { searchClues } from '../../web/src/lib/clues.js';
+import { searchClues, parseCoords, coordToTile, fmtCoords } from '../../web/src/lib/clues.js';
 import { timeline, compare, records, wealthBetween, goalsBetween, dropsBetween, threeWay } from '../../web/src/lib/progress.js';
 import { kindOf, dropItem, killTally } from '../../web/src/lib/advlog.js';
 import { snapshot, diff as sessionDiff } from '../../web/src/lib/session.js';
@@ -381,7 +381,8 @@ export async function rs3Clue({ text, type = '', difficulty = '', limit = 5 } = 
   const hits = searchClues(data.clues, text, { type: type || '', diff: difficulty || '' }).slice(0, Math.max(1, Math.min(15, limit)));
   return {
     matches: hits.map((c) => ({ clue: c.c, type: c.ty, difficulty: c.d, solution: c.so || undefined, location: c.lo || c.lt || undefined, requirements: c.rq || undefined, travel: c.tv || undefined, coordinates: c.x != null ? { x: c.x, y: c.y, plane: c.p, mapId: c.m } : undefined, area: c.ti || undefined })),
-    note: hits.length ? 'Anagrams also match on the same letters in another order. The user can open the spot on tick.\'s map (Clue-hulp page).' : 'No match. Try fewer or other words from the clue, or the anagram text exactly.',
+    ...(() => { const co = parseCoords(text); if (!co || hits.length) return {}; const t = coordToTile(co); return { computed: { coordinates: fmtCoords(co), x: t.x, y: t.y, plane: 0, mapId: 28, note: 'Not in the wiki clue list; tile computed with the sextant formula (origin 2440,3161; 1.875 tiles per minute), which matches all 71 known coordinate clues.' } }; })(),
+    note: hits.length ? 'Anagrams also match on the same letters in another order. Coordinates (e.g. "05 37 N 31 15 E") match on the exact spot. For map, compass and scan clues the user has dedicated tools on tick.\'s Clue-hulp page (map gallery, compass triangulation from lodestones, scan distance filter).' : 'No match. Try fewer or other words from the clue, or the anagram text exactly. For map, compass and scan clues, point the user to tick.\'s Clue-hulp page.',
     source: 'RuneScape Wiki (clue bucket)',
   };
 }

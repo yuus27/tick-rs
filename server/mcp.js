@@ -1080,7 +1080,7 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
     {
       name: 'rs3_clue',
       title: 'RS3 clue solver',
-      description: 'Solve an RS3 treasure trail step: pass (part of) the clue text or the anagram and get the solution, location, requirements and coordinates from the wiki. Anagrams also match when the letters are in another order.',
+      description: 'Solve an RS3 treasure trail step: pass (part of) the clue text or the anagram and get the solution, location, requirements and coordinates from the wiki. Anagrams also match when the letters are in another order. Coordinate clues: pass the numbers, e.g. "05 37 N 31 15 E" (exact spot, also computed when not in the list).',
       inputSchema: { type: 'object', properties: { text: { type: 'string', minLength: 2, description: 'Words from the clue, or the anagram.' }, type: { type: 'string', enum: ['anagram', 'cryptic', 'emote', 'coordinate', 'compass', 'scan', 'map', 'simple'] }, difficulty: { type: 'string', description: 'e.g. "easy", "medium", "hard", "elite", "master".' }, limit: { type: 'integer', minimum: 1, maximum: 15, default: 5 } }, required: ['text'], additionalProperties: false },
       async run(a) {
         const A = await loadAi();

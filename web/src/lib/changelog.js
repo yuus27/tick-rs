@@ -4,6 +4,16 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.22.0',
+    title: 'Een clue-hulp die echt helpt',
+    items: [
+      { icon: 'map', text: 'Clue-hulp per soort clue: vul bij coördinaten gewoon de graden en minuten in (of plak de tekst van je scroll) en zie meteen waar je moet graven, ook als de plek niet in de wiki-lijst staat.', to: '#/clues' },
+      { icon: 'map', text: 'Kaart-clues: kies uit de plaatjes van alle 25 kaarten de kaart die op de jouwe lijkt.', to: '#/clues' },
+      { icon: 'route', text: 'Kompas (elite en master): kies je lodestone, zet de naald zoals de pijl in de game, en tick. tekent de lijn op de kaart. Na twee of drie metingen weet je waar je moet zijn.', to: '#/clues' },
+      { icon: 'spark', text: 'Scans: kies het gebied van je scroll, klik waar je stond en vul in wat de orb zei. tick. houdt alleen de plekken over die passen.', to: '#/clues' },
+    ],
+  },
+  {
     v: '0.21.2',
     title: 'Combat level klopt weer',
     items: [

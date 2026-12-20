@@ -507,3 +507,16 @@ html[data-theme='ingame'][data-game='osrs'] .tk-how .input { background: rgba(25
 }
 select.input.sm { height: 34px; width: auto; max-width: 100%; background-position: calc(100% - 18px) 14px, calc(100% - 13px) 14px; }
 @media (max-width: 600px) { .tk-necro-sub { display: none; } }
+
+/* Clue-hulp: tabs per soort clue en de galerij met kaarten */
+.tk-cluetabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.tk-cluetab { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line2); background: var(--bg2); color: var(--tx2); cursor: pointer; text-align: left; transition: all .2s ease; }
+.tk-cluetab b { color: var(--tx); font-size: 15px; }
+.tk-cluetab span { font-size: 12px; color: var(--mut); }
+.tk-cluetab:hover { border-color: var(--acc); }
+.tk-cluetab.on { border-color: var(--acc); box-shadow: 0 0 0 1px var(--acc) inset; background: color-mix(in srgb, var(--acc) 10%, var(--bg2)); }
+.tk-cluemaps { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.tk-cluemap { display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: 12px; border: 1px solid var(--line2); background: var(--bg2); color: var(--tx2); cursor: pointer; text-align: left; font-size: 13px; transition: all .2s ease; }
+.tk-cluemap img { width: 100%; aspect-ratio: 497 / 330; object-fit: cover; border-radius: 8px; background: #2a2418; }
+.tk-cluemap:hover, .tk-cluemap.on { border-color: var(--acc); }
+.tk-cluemap.on { box-shadow: 0 0 0 1px var(--acc); }

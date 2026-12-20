@@ -4,6 +4,13 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.21.2',
+    title: 'Combat level klopt weer',
+    items: [
+      { icon: 'sword', text: 'Je RS3 combat level telde Necromancy niet mee als aanvalsstijl, waardoor tick. te laag uitkwam (bijv. 80 in plaats van 91). Nu volgt tick. de formule van de wiki, net als in-game.' },
+    ],
+  },
+  {
     v: '0.21.1',
     title: 'Slayer: Morytania is geen eis meer',
     items: [

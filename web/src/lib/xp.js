@@ -55,6 +55,7 @@ export function osrsCombat(lv) {
 // RS3: officiële formule (max 138), werkt zonder RuneMetrics
 export function rs3Combat(lv) {
   const g = (k) => lv?.[k] || 1;
-  const off = Math.max(g('Attack') + g('Strength'), 2 * g('Magic'), 2 * g('Ranged'));
+  // Sinds Necromancy (2023) telt die mee als vierde aanvalsstijl (RuneScape Wiki, Combat level)
+  const off = Math.max(g('Attack') + g('Strength'), 2 * g('Magic'), 2 * g('Ranged'), 2 * g('Necromancy'));
   return Math.floor((1.3 * off + g('Defence') + Math.max(10, g('Constitution')) + Math.floor(g('Prayer') / 2) + Math.floor(g('Summoning') / 2)) / 4);
 }

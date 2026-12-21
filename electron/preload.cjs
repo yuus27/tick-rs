@@ -5,6 +5,7 @@ contextBridge.exposeInMainWorld('tick', {
   desktop: true,
   toggleOnTop: () => ipcRenderer.invoke('tick:ontop'),
   isOnTop: () => ipcRenderer.invoke('tick:ontop:get'),
+  overlay: (clear) => ipcRenderer.invoke('tick:overlay', clear === true),
   pickFolder: () => ipcRenderer.invoke('tick:pickFolder'),
   openBackups: (dir) => ipcRenderer.invoke('tick:openBackups', dir),
   // Opent een nieuwe chat in Claude (web of desktopapp); de hoofdkant controleert de link

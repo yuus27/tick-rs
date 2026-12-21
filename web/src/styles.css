@@ -338,6 +338,9 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 
 /* ---------- desktop-app (Electron) ---------- */
 .desktop .top { padding-right: 160px; -webkit-app-region: drag; }
+/* Zijpaneel en smalle vensters: niets achter de vensterknoppen van Windows */
+.desktop .drawer { padding-top: 58px; }
+@media (max-width: 1300px) { html.desktop:not([data-ui='v3']) .top { flex-wrap: wrap; } html.desktop:not([data-ui='v3']) .top .search { flex: 1 0 calc(100% - 110px); max-width: none; } }
 .desktop .top input, .desktop .top button, .desktop .top a, .desktop .top label, .desktop .suggest { -webkit-app-region: no-drag; }
 .desktop .side .brand { -webkit-app-region: drag; }
 

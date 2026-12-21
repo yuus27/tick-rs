@@ -234,6 +234,10 @@ ipcMain.handle('tick:openBackups', async (_e, which) => {
   await fs.mkdir(dir, { recursive: true }).catch(() => {});
   return shell.openPath(dir);
 });
+// Nieuw ontwerp: de vensterknoppen doorzichtig over het beeld in plaats van op een donker vlak (alleen Windows)
+ipcMain.handle('tick:overlay', (_e, clear) => {
+  try { win?.setTitleBarOverlay?.(clear === true ? { color: '#00000000', symbolColor: '#FFFFFF', height: 44 } : { color: '#08090C', symbolColor: '#C4C9D1', height: 44 }); } catch { /* geen overlay op dit systeem */ }
+});
 ipcMain.handle('tick:ontop:get', () => !!win?.isAlwaysOnTop());
 // "Vraag AI": alleen een nieuwe chat in Claude of ChatGPT (zie isAiUrl), nooit een willekeurige URL van de pagina
 ipcMain.handle('tick:openClaude', async (_e, url) => {

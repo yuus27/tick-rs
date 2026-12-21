@@ -159,6 +159,7 @@ export default function App() {
     try { localStorage.setItem('tick.look', JSON.stringify({ theme: colors.theme, base: colors.base, game, acc: colors.accent, soft: colors.soft, ink: colors.ink })); } catch { /* geen opslag */ }
   }, [cfg, game, colors.theme, colors.base, colors.accent, colors.soft, colors.ink, colors.ground, v3]);
 
+  useEffect(() => { window.tick?.overlay?.(v3)?.catch?.(() => {}); }, [v3]);
   useEffect(() => { window.scrollTo({ top: 0 }); }, [route.path]);
   useEffect(() => { if (ready) prefetchPages(); }, [ready]);
 

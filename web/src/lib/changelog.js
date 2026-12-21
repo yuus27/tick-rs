@@ -4,6 +4,14 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.25.2',
+    title: 'Niets meer achter de vensterknoppen',
+    items: [
+      { icon: 'check', text: 'Nieuw ontwerp (preview): de knoppen rechtsboven vallen niet meer achter de vensterknoppen van Windows, en je kunt het venster weer aan de bovenbalk verslepen.' },
+      { icon: 'check', text: 'Oude ontwerp: de sluitknop van het zijpaneel en de bovenbalk op smalle vensters blijven nu ook vrij.' },
+    ],
+  },
+  {
     v: '0.25.1',
     title: 'Een plek voor elke skill',
     items: [

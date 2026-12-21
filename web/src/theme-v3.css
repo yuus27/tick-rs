@@ -144,3 +144,18 @@ html[data-ui='v3'] .v3-sky + header h1.title { font-size: 40px; }
   .v3-row > .btn { margin-left: 0; position: absolute; right: 14px; top: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .v3-cols section, .v3-nav, html[data-ui='v3'] body { transition: none; } html[data-ui='v3'] .page-enter, .v3-all { animation: none; } }
+
+/* Desktop-app: de vensterknoppen van Windows staan rechtsboven over de pagina (138 × 44). Houd die hoek vrij en maak de balk versleepbaar. */
+.desktop .v3-nav, .desktop .v3-allbar { -webkit-app-region: drag; }
+.desktop .v3-nav :is(a, button, input, label, select, textarea), .desktop .v3-nav .top > div, .desktop .v3-allbar :is(a, button) { -webkit-app-region: no-drag; }
+.desktop .v3-nav > .v3-row:first-child { padding-right: max(0px, calc(124px - max(0px, (100vw - 1520px) / 2))); }
+.desktop .v3-allbar { padding-right: 168px; }
+@media (max-width: 1760px) {
+  .desktop .v3-nav > .v3-row:first-child { flex-wrap: wrap; gap: 8px 22px; }
+  .desktop[data-ui='v3'] .v3-row > .top { flex: 1 0 calc(100% + 124px); margin-right: -124px; order: 5; }
+  .desktop[data-ui='v3'] .top .search { margin-left: 0; max-width: none; } .desktop .v3-row > .btn { margin-left: auto; }
+}
+
+/* Menu en pagina beginnen op dezelfde lijn, ook op brede schermen; knoppen houden hun maat en het zoekveld geeft mee */
+.v3-nav { padding-inline: max(clamp(16px, 3vw, 44px), calc((100% - 1520px) / 2 + 44px)); }
+html[data-ui='v3'] .top .btn, html[data-ui='v3'] .top .gameswitch { flex: none; } html[data-ui='v3'] .top .search { min-width: 120px; }

@@ -52,6 +52,8 @@ export function planRoute(quests, { skills, qp, statusOf, mode = 'zwak', count =
   const done = new Set();
   const status = (n) => (done.has(n) ? 'done' : statusOf(n));
   const readyNow = open.filter((q) => !q.nr && isReady(missingFor(q, st, status)));
+  // Per open quest wat er nu nog mist (null = de wiki houdt de eisen niet bij)
+  const missing = Object.fromEntries(open.map((q) => [q.n, q.nr ? null : missingFor(q, st, status)]));
   const route = [];
   while (route.length < count) {
     let best = null, top = 0;
@@ -67,5 +69,5 @@ export function planRoute(quests, { skills, qp, statusOf, mode = 'zwak', count =
     done.add(best.n);
   }
   const gains = Object.entries(st.lv).map(([skill, to]) => ({ skill, from: begin[skill] ?? 1, to })).filter((g) => g.to > g.from).sort((a, b) => (b.to - b.from) - (a.to - a.from));
-  return { route, gains, levels: gains.reduce((a, g) => a + g.to - g.from, 0), xp: route.reduce((a, q) => a + Object.values(q.xp).reduce((x, y) => x + y, 0), 0), qp: [qp0, st.qp], ready: readyNow.length, open: open.length };
+  return { route, missing, gains, levels: gains.reduce((a, g) => a + g.to - g.from, 0), xp: route.reduce((a, q) => a + Object.values(q.xp).reduce((x, y) => x + y, 0), 0), qp: [qp0, st.qp], ready: readyNow.length, open: open.length };
 }

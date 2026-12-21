@@ -21,7 +21,7 @@ function Chips({ s, compact }) {
     <div className="row wrap" style={{ gap: 6 }}>
       {qs.map((q) => {
         const miss = s.qMiss.includes(q);
-        return <a key={q} className={`tag ${miss ? 'no' : 'ok'}`} href={`#/quests/${encodeURIComponent(q)}`} title={miss ? 'Nog niet voltooid' : 'Voltooid'}><Icon name="quest" size={12} />{q}</a>;
+        return <a key={q} className={`tag ${miss ? 'no' : 'ok'}`} href={`#/quests/${encodeURIComponent(q)}`} title={miss ? 'Nog niet voltooid' : 'Completed'}><Icon name="quest" size={12} />{q}</a>;
       })}
       {s.levels.map((l) => {
         const miss = s.lMiss.find((x) => x.skill === l.skill);

@@ -65,11 +65,11 @@ function CumChart({ c }) {
   const area = lastI >= 0 ? `${dCur} L${X(lastI).toFixed(1)} 232 Z` : '';
   return (
     <svg viewBox="0 0 640 240" className="rsp-chart" role="img" aria-label={`XP opgebouwd: ${K(c.cur)} tegen ${K(c.prev)}`}>
-      {[232, 162, 92].map((y) => <line key={y} x1="8" y1={y} x2="632" y2={y} stroke={y === 232 ? '#4a3f30' : '#2f281f'} />)}
-      {pr.some((v) => v != null) && <path d={path(pr)} fill="none" stroke="#8a7c64" strokeWidth="2.5" strokeDasharray="6 6" />}
-      {area && <path d={area} fill="rgba(255,200,61,.16)" />}
-      {lastI >= 0 && <path d={dCur} fill="none" stroke="#FFC83D" strokeWidth="3.5" strokeLinejoin="round" />}
-      {lastI >= 0 && <circle cx={X(lastI)} cy={Y(cu[lastI])} r="6" fill="#FFFF00" stroke="#000" strokeWidth="2" />}
+      {[232, 162, 92].map((y) => <line key={y} x1="8" y1={y} x2="632" y2={y} stroke={y === 232 ? 'var(--rsp-axis, #4a3f30)' : 'var(--rsp-grid, #2f281f)'} />)}
+      {pr.some((v) => v != null) && <path d={path(pr)} fill="none" stroke="var(--rsp-prev, #8a7c64)" strokeWidth="2.5" strokeDasharray="6 6" />}
+      {area && <path d={area} fill="var(--rsp-area, rgba(255,200,61,.16))" />}
+      {lastI >= 0 && <path d={dCur} fill="none" stroke="var(--rsp-cur, #FFC83D)" strokeWidth="3.5" strokeLinejoin="round" />}
+      {lastI >= 0 && <circle cx={X(lastI)} cy={Y(cu[lastI])} r="6" fill="var(--rsp-dot, #FFFF00)" stroke="var(--rsp-dotline, #000)" strokeWidth="2" />}
     </svg>
   );
 }
@@ -118,16 +118,16 @@ function SkillRows({ rows }) {
 
 function Records({ rec, c }) {
   const rows = [];
-  if (rec?.day) rows.push({ what: 'Beste dag', when: `${DAYS[new Date(rec.day.start).getDay()]} ${dm(rec.day.start)}`, val: K(rec.day.total), isNew: c.P.kind === 'day' && rec.day.start === c.P.cur });
-  if (rec?.week) rows.push({ what: 'Beste week', when: `${dm(rec.week.start)} t/m ${dm(rec.week.end - 864e5)}`, val: K(rec.week.total), isNew: c.P.kind === 'week' && rec.week.start === c.P.cur });
-  if (rec?.month) { const d = new Date(rec.month.start); rows.push({ what: 'Beste maand', when: `${['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'][d.getMonth()]} ${d.getFullYear()}`, val: K(rec.month.total), isNew: c.P.kind === 'month' && rec.month.start === c.P.cur }); }
-  if (rec) rows.push({ what: 'Langste reeks', when: rec.current ? `nu ${rec.current} dag${rec.current === 1 ? '' : 'en'} op rij` : 'dagen op rij met XP', val: nl(rec.longest), plain: true });
+  if (rec?.day) rows.push({ what: 'Best day', when: `${DAYS[new Date(rec.day.start).getDay()]} ${dm(rec.day.start)}`, val: K(rec.day.total), isNew: c.P.kind === 'day' && rec.day.start === c.P.cur });
+  if (rec?.week) rows.push({ what: 'Best week', when: `${dm(rec.week.start)} t/m ${dm(rec.week.end - 864e5)}`, val: K(rec.week.total), isNew: c.P.kind === 'week' && rec.week.start === c.P.cur });
+  if (rec?.month) { const d = new Date(rec.month.start); rows.push({ what: 'Best month', when: `${['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'][d.getMonth()]} ${d.getFullYear()}`, val: K(rec.month.total), isNew: c.P.kind === 'month' && rec.month.start === c.P.cur }); }
+  if (rec) rows.push({ what: 'Longest streak', when: rec.current ? `nu ${rec.current} dag${rec.current === 1 ? '' : 'en'} op rij` : 'dagen op rij met XP', val: nl(rec.longest), plain: true });
   if (!rows.length) return <span className="small rsp-mut">Records verschijnen zodra tick. een paar dagen heeft gemeten.</span>;
   return (
     <div className="col">
       {rows.map((r) => (
         <div key={r.what} className="rsp-rec">
-          <Icon name={r.plain ? 'clock' : 'star'} size={18} style={{ color: r.plain ? 'var(--rsp-mut)' : '#FFC83D', flex: 'none' }} />
+          <Icon name={r.plain ? 'clock' : 'star'} size={18} style={{ color: r.plain ? 'var(--rsp-mut)' : 'var(--rsp-cur, #FFC83D)', flex: 'none' }} />
           <div className="col grow" style={{ gap: 1, minWidth: 0 }}><span style={{ fontWeight: 600 }}>{r.what}</span><span className="small rsp-mut">{r.when}</span></div>
           <div className="col" style={{ alignItems: 'flex-end', gap: 1 }}><span className="rsp-num">{r.val}</span>{r.isNew && <span className="rsp-new">NIEUW RECORD</span>}</div>
         </div>
@@ -202,7 +202,7 @@ export default function Progress() {
   return (
     <div className="page col rsp" style={{ gap: 20 }}>
       <PageHead
-        eyebrow={<><span>{cfg.label}</span><span className="dim">{rsn ? `progressie van ${rsn}` : 'progressie'}</span></>}
+        eyebrow={<><span>{cfg.label}</span><span className="dim">{rsn ? `progress van ${rsn}` : 'progress'}</span></>}
         title="Hoe ver ben je gekomen?"
         sub={c ? `${c.P.curName}${c.P.range ? ` (${c.P.range})` : ''}, vergeleken met ${c.P.vsShort}` : 'Je XP, levels en quests, vergeleken met de dag, week of maand ervoor'}
         right={<div className="rsp-seg" role="group" aria-label="Periode">{[['day', 'Dag'], ['week', 'Week'], ['month', 'Maand']].map(([k, l]) => <button key={k} type="button" aria-pressed={kind === k} className={kind === k ? 'on' : ''} onClick={() => setKind(k)}>{l}</button>)}</div>}
@@ -222,27 +222,27 @@ export default function Progress() {
               </div>
               {ratio != null && c.cur > 0 && (
                 <div className="rsp-mult">
-                  <span className="rsp-multv" style={{ color: ratio >= 1 ? '#1F6A1F' : '#8A2A12' }}>{ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1).replace('.', ',')}×</span>
+                  <span className="rsp-multv" style={{ color: ratio >= 1 ? 'var(--rsp-good, #1F6A1F)' : 'var(--rsp-bad, #8A2A12)' }}>{ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1).replace('.', ',')}×</span>
                   <span>zoveel XP als {beat ? `heel ${c.P.vsShort}` : `${c.P.vsShort} op dit moment`}</span>
                 </div>
               )}
             </section>
 
             <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 148px), 1fr))', gap: 14 }}>
-              <Tile i={0} label="XP VERDIEND" cur={c.cur} soFar={c.prevSoFar} prev={c.prev} fmt={K} at={atLbl} full={c.P.full} vs={c.P.prevName} note={c.partialPrev ? 'deels gemeten' : null} />
-              <Tile i={1} label="LEVELS OMHOOG" cur={c.levels.cur} soFar={c.levels.soFar} prev={c.prev == null ? null : c.levels.prev} at={atLbl} full={c.P.full} vs={c.P.prevName} />
-              <Tile i={2} label="QUESTS" cur={c.quests.cur} soFar={c.quests.soFar} prev={c.quests.prev} at={atLbl} full={c.P.full} vs={c.P.prevName} note={game === 'rs3' && Array.isArray(log) && log.length ? null : 'uit je sessies'} />
-              <Tile i={3} label="SPEELTIJD" cur={c.play.cur} soFar={c.play.soFar} prev={c.play.prev} fmt={dur} at={atLbl} full={c.P.full} vs={c.P.prevName} note="uit je sessies" />
-              {extra && <Tile i={4} label="GP ERBIJ" cur={extra.gp.cur} soFar={extra.gp.soFar} prev={extra.gp.prev} fmt={gpK} at={atLbl} full={c.P.full} vs={c.P.prevName} note={extra.hasW ? 'uit Vermogen' : 'vul je cash in bij Vermogen'} />}
-              {extra && <Tile i={5} label="DOELEN GEHAALD" cur={extra.done.cur} soFar={extra.done.soFar} prev={extra.done.prev} at={atLbl} full={c.P.full} vs={c.P.prevName} />}
-              {extra?.drops && <Tile i={6} label="DROPS" cur={extra.drops.cur.n} soFar={extra.drops.soFar.n} prev={extra.drops.prev.n} at={atLbl} full={c.P.full} vs={c.P.prevName} note={extra.drops.cur.value ? `samen ${K(extra.drops.cur.value)} GP` : "uit je Adventurer's Log"} />}
+              <Tile i={0} label="XP gained" cur={c.cur} soFar={c.prevSoFar} prev={c.prev} fmt={K} at={atLbl} full={c.P.full} vs={c.P.prevName} note={c.partialPrev ? 'deels gemeten' : null} />
+              <Tile i={1} label="Levels gained" cur={c.levels.cur} soFar={c.levels.soFar} prev={c.prev == null ? null : c.levels.prev} at={atLbl} full={c.P.full} vs={c.P.prevName} />
+              <Tile i={2} label="Quests" cur={c.quests.cur} soFar={c.quests.soFar} prev={c.quests.prev} at={atLbl} full={c.P.full} vs={c.P.prevName} note={game === 'rs3' && Array.isArray(log) && log.length ? null : 'uit je sessies'} />
+              <Tile i={3} label="Play time" cur={c.play.cur} soFar={c.play.soFar} prev={c.play.prev} fmt={dur} at={atLbl} full={c.P.full} vs={c.P.prevName} note="uit je sessies" />
+              {extra && <Tile i={4} label="GP gained" cur={extra.gp.cur} soFar={extra.gp.soFar} prev={extra.gp.prev} fmt={gpK} at={atLbl} full={c.P.full} vs={c.P.prevName} note={extra.hasW ? 'uit Wealth' : 'vul je cash in bij Wealth'} />}
+              {extra && <Tile i={5} label="Goals reached" cur={extra.done.cur} soFar={extra.done.soFar} prev={extra.done.prev} at={atLbl} full={c.P.full} vs={c.P.prevName} />}
+              {extra?.drops && <Tile i={6} label="Drops" cur={extra.drops.cur.n} soFar={extra.drops.soFar.n} prev={extra.drops.prev.n} at={atLbl} full={c.P.full} vs={c.P.prevName} note={extra.drops.cur.value ? `samen ${K(extra.drops.cur.value)} GP` : "uit je Adventurer's Log"} />}
             </div>
             {(c.catchUp?.cur || c.catchUp?.prev) && <CatchUpNote c={c} />}
 
             <div className="row wrap" style={{ gap: 20, alignItems: 'stretch' }}>
               <section className="rsp-panel col rise" style={{ flex: '999 1 600px', minWidth: 0 }}>
                 <div className="rsp-title">
-                  <h2>XP opgebouwd</h2>
+                  <h2>XP gained</h2>
                   <div className="row" style={{ gap: 14 }}>
                     <span className="rsp-legend"><i className="cur" />{c.P.curName}</span>
                     <span className="rsp-legend"><i className="prev" />{c.P.prevName}</span>
@@ -267,11 +267,11 @@ export default function Progress() {
 
             <div className="row wrap" style={{ gap: 20, alignItems: 'stretch' }}>
               <section className="rsp-panel col rise" style={{ flex: '1 1 480px', minWidth: 0 }}>
-                <div className="rsp-title"><h2>{c.P.barsTitle}</h2><span className="small rsp-mut">goud = nu, grijs = ervoor</span></div>
+                <div className="rsp-title"><h2>{c.P.barsTitle}</h2><span className="small rsp-mut">kleur = nu, grijs = ervoor</span></div>
                 <div style={{ padding: '16px 18px 14px' }}><Bars c={c} /></div>
               </section>
               <section className="rsp-panel col rise" style={{ flex: '1 1 480px', minWidth: 0, animationDelay: '.05s' }}>
-                <div className="rsp-title"><h2>Waar zit de groei</h2><span className="small rsp-mut">XP per skill, nu tegen ervoor</span></div>
+                <div className="rsp-title"><h2>Where you grew</h2><span className="small rsp-mut">XP per skill, nu tegen ervoor</span></div>
                 <div style={{ padding: '16px 18px' }}><SkillRows rows={c.perSkill} /></div>
               </section>
             </div>

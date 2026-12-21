@@ -2,9 +2,10 @@ import { useMemo, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { useAsync } from '../lib/api.js';
 import { playerQuestPoints, questList, optimalRoute, questStatus } from '../lib/wiki.js';
-import { Icon, PageHead, Skel, SkelRows, Empty, ErrorBox, Ring, delay, CountUp } from '../components/ui.jsx';
+import { Icon, PageHead, Skel, SkelRows, Empty, ErrorBox, Ring, Bar, delay, CountUp } from '../components/ui.jsx';
+import { isPreview } from '../lib/places.js';
 import { href } from '../lib/router.js';
-import { normTitle } from '../lib/format.js';
+import { nl, normTitle } from '../lib/format.js';
 
 function BulkPaste({ list, onDone }) {
   const { setQuestsBulk, toast } = useApp();
@@ -28,7 +29,7 @@ function BulkPaste({ list, onDone }) {
 }
 
 export default function Quests() {
-  const { game, cfg, player, rsn, questMap, questSource, manualQuests, setQuest, setQuestsBulk, toast } = useApp();
+  const { game, cfg, player, rsn, questMap, questSource, manualQuests, setQuest, setQuestsBulk, toast, settings } = useApp();
   const list = useAsync(() => questList(game), [game]);
   const pq = questMap;
   const known = useMemo(() => [...(list.data || []).map((q) => q.title), ...(manualQuests ? [] : Object.keys(pq || {}))], [list.data, pq, manualQuests]);
@@ -49,6 +50,7 @@ export default function Quests() {
   const total = countable.length || Object.keys(pq || {}).length;
   const done = list.data ? countable.filter((x) => st(x.title) === 'done').length : Object.values(pq || {}).filter((v) => v === 'done').length;
   const qp = playerQuestPoints(player, list.data, pq);
+  const v3 = isPreview(settings) && total > 0 && qp != null;
   const hasProgress = !manualQuests || Object.keys(pq).length > 0;
 
   const routeItems = useMemo(() => (route.data || []).map((t, i) => ({ t, i: i + 1, s: st(t), meta: byTitle[normTitle(t)] })), [route.data, pq, byTitle]);
@@ -91,8 +93,8 @@ export default function Quests() {
     <div className="page">
       <PageHead
         eyebrow={<><span>{cfg.label}</span>{!manualQuests ? <span className="tag ok">voortgang via {questSource}</span> : <span className="tag acc">handmatige questlijst · vink af wat je gedaan hebt</span>}</>}
-        title="Quests"
-        sub="Requirements, quick guides en de meest efficiënte volgorde, afgezet tegen jouw account"
+        title={v3 ? (total === done ? 'Alle quests gedaan' : `Nog ${nl(total - done)} quests te gaan`) : 'Quests'}
+        sub={v3 ? `${nl(done)} van de ${nl(total)} quests gedaan, goed voor ${nl(qp)} quest points.` : 'Requirements, quick guides en de meest efficiënte volgorde, afgezet tegen jouw account'}
         right={manualQuests && <button className={`btn ${bulk ? '' : 'primary'}`} onClick={() => setBulk((b) => !b)}><Icon name={bulk ? 'x' : 'plus'} size={15} /> {bulk ? 'Sluiten' : 'Snel invullen'}</button>}
       />
 
@@ -106,11 +108,12 @@ export default function Quests() {
         </section>
       )}
 
-      <section className="grid g4">
+      {v3 && <Bar value={done / total} label={`${done} van ${total} quests gedaan`} />}
+      <section className={`grid g4 ${v3 ? 'v3-hide' : ''}`}>
         <div className="card accent rise row" style={{ gap: 18 }}>
           <Ring value={total ? done / total : 0} size={96} stroke={9}><span className="num" style={{ fontSize: 22 }}>{total ? Math.round(done / total * 100) : 0}%</span></Ring>
           <div className="col" style={{ gap: 2 }}>
-            <span className="small muted">Voltooid</span>
+            <span className="small muted">Completed</span>
             <span className="num" style={{ fontSize: 28 }}><CountUp value={hasProgress || manualQuests ? done : null} /> <span className="muted" style={{ fontSize: 16 }}>/ {total || '–'}</span></span>
           </div>
         </div>
@@ -120,7 +123,7 @@ export default function Quests() {
           <div className="small dim">{player.data?.questPoints != null ? 'officieel, via de Adventurer’s Log' : 'berekend uit de questlijst'}</div>
         </div>
         <a className="card hover rise col" style={{ ...delay(2, 0, 0.06), gap: 6, color: 'var(--tx)' }} href={nextIdx >= 0 && routeItems[nextIdx] ? href('quests', routeItems[nextIdx].t) : href('quests')}>
-          <span className="small muted">Volgende in de optimale route</span>
+          <span className="small muted">Next in the optimal route</span>
           <span className="hname trunc" style={{ fontSize: 18 }}>{nextIdx >= 0 && routeItems[nextIdx] ? routeItems[nextIdx].t : route.loading ? <Skel h={20} w="80%" /> : '–'}</span>
           <span className="small acc row" style={{ gap: 6 }}>Open guide <Icon name="arrow" size={14} /></span>
         </a>
@@ -133,8 +136,8 @@ export default function Quests() {
 
       <div className="row wrap between rise" style={{ animationDelay: '.12s' }}>
         <div className="seg" role="tablist">
-          <button className={view === 'route' ? 'on' : ''} onClick={() => setView('route')}>Optimale route</button>
-          <button className={view === 'all' ? 'on' : ''} onClick={() => setView('all')}>Alle quests</button>
+          <button className={view === 'route' ? 'on' : ''} onClick={() => setView('route')}>Optimal route</button>
+          <button className={view === 'all' ? 'on' : ''} onClick={() => setView('all')}>All quests</button>
         </div>
         {view === 'all' ? (
           <div className="row wrap">
@@ -153,7 +156,7 @@ export default function Quests() {
         <section className="card rise" style={{ animationDelay: '.16s' }}>
           <div className="row between" style={{ marginBottom: 14 }}>
             <div className="col" style={{ gap: 2 }}>
-              <h2 className="h">Optimale questvolgorde</h2>
+              <h2 className="h">Optimal quest order</h2>
               <span className="small muted">Volgens de “Optimal quest guide” van de wiki: unlocks en XP-beloningen op het juiste moment{manualQuests ? '. Klik een vakje om af te vinken.' : ''}</span>
             </div>
             <a className="btn sm ghost" href={href('wiki', 'Optimal quest guide')}><Icon name="book" size={14} /> Bron</a>
@@ -196,7 +199,7 @@ export default function Quests() {
           {!!filtered.length && (
             <div className="scroll-x">
               <table className="dt">
-                <thead><tr><th style={{ width: 52 }}>{manualQuests ? 'Klaar' : ''}</th><th>Quest</th><th>Moeilijkheid</th><th>Lengte</th><th className="r">QP</th><th>Type</th></tr></thead>
+                <thead><tr><th style={{ width: 52 }}>{manualQuests ? 'Klaar' : ''}</th><th>Quest</th><th>Difficulty</th><th>Length</th><th className="r">QP</th><th>Type</th></tr></thead>
                 <tbody>
                   {filtered.map((x) => (
                     <tr key={x.title} onClick={() => { window.location.hash = href('quests', x.title); }} style={{ cursor: 'pointer' }}>

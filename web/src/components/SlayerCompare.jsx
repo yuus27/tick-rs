@@ -96,7 +96,7 @@ export default function SlayerCompare() {
 
           <div style={{ overflowX: 'auto' }}>
             <table className="dt tk-slayer">
-              <thead><tr><th>Taak</th><th>Kans</th><th>Aantal</th><th title="Slayer-XP per kill; de wiki geeft de laagste en hoogste variant">XP/kill</th><th>XP/taak</th><th>Eisen</th><th /></tr></thead>
+              <thead><tr><th>Taak</th><th>Kans</th><th>Amount</th><th title="Slayer-XP per kill; de wiki geeft de laagste en hoogste variant">XP/kill</th><th>XP/taak</th><th>Eisen</th><th /></tr></thead>
               <tbody>
                 {res.rows.filter((r) => showAll || r.eligible !== false).map((r) => (
                   <tr key={r.n} className={r.blocked ? 'off' : r.eligible === false ? 'locked' : ''}>

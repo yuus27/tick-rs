@@ -74,8 +74,8 @@ function BossDetail({ boss, kc, kills7, kph, onClose }) {
       </div>
       <div className="grid" style={{ gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
         <div className="card col" style={{ padding: 14, gap: 2, background: 'var(--bg2)' }}><span className="small muted">Kill count</span><span className="num acc" style={{ fontSize: 26 }}>{nl(kc)}</span></div>
-        <div className="card col" style={{ padding: 14, gap: 2, background: 'var(--bg2)' }}><span className="small muted">Laatste 7 dagen</span><span className="num" style={{ fontSize: 26 }}>{kills7 != null ? `+${nl(kills7)}` : '–'}</span></div>
-        <div className="card col" style={{ padding: 14, gap: 2, background: 'var(--bg2)' }}><span className="small muted">Kills per uur</span><span className="num" style={{ fontSize: 26 }}>{kph ? kph.perHour.toFixed(1) : '–'}</span><span className="small dim">{kph ? 'uit je sessies' : 'speel met een sessie erbij'}</span></div>
+        <div className="card col" style={{ padding: 14, gap: 2, background: 'var(--bg2)' }}><span className="small muted">Last 7 days</span><span className="num" style={{ fontSize: 26 }}>{kills7 != null ? `+${nl(kills7)}` : '–'}</span></div>
+        <div className="card col" style={{ padding: 14, gap: 2, background: 'var(--bg2)' }}><span className="small muted">Kills per hour</span><span className="num" style={{ fontSize: 26 }}>{kph ? kph.perHour.toFixed(1) : '–'}</span><span className="small dim">{kph ? 'uit je sessies' : 'speel met een sessie erbij'}</span></div>
         <div className="card col" style={{ padding: 14, gap: 2, background: 'var(--bg2)' }}><span className="small muted">GP per kill</span><span className="num" style={{ fontSize: 26 }}>{info ? <Gp value={info.ev} size={20} /> : '–'}</span>{info && kph && <span className="small dim"><Gp value={info.ev * kph.perHour} size={12} /> per uur</span>}</div>
       </div>
 
@@ -83,7 +83,7 @@ function BossDetail({ boss, kc, kills7, kph, onClose }) {
       {!drops.loading && !info && <Empty icon="info" title="Geen droptabel gevonden">De wiki heeft voor {boss} geen losse droptabel (bij raids en minigames staan de beloningen op een aparte pagina).</Empty>}
       {info && (
         <div className="col" style={{ gap: 8 }}>
-          <div className="row between"><h3 className="h">Zeldzame drops</h3><span className="small dim">{log.size ? 'Met je collection log uit WikiSync' : 'Zet "collection log" aan in de WikiSync-plugin om te zien wat je al hebt'}</span></div>
+          <div className="row between"><h3 className="h">Rare drops</h3><span className="small dim">{log.size ? 'Met je collection log uit WikiSync' : 'Zet "collection log" aan in de WikiSync-plugin om te zien wat je al hebt'}</span></div>
           <div className="col" style={{ gap: 6 }}>
             {info.uniq.slice(0, 18).map((u) => (
               <div key={u.item} className="list-row" style={{ gap: 10, alignItems: 'center' }}>
@@ -132,8 +132,8 @@ function Rs3Log() {
   return (
     <>
       <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
-        <div className="card stat col rise"><span className="lbl">Drops in je log</span><span className="val num"><CountUp value={counts.drop || 0} /></span><span className="small dim">{dropValue ? <>samen <Gp value={dropValue} size={12} /></> : 'waarde volgt zodra er drops zijn'}</span></div>
-        <div className="card stat col rise" style={{ animationDelay: '.04s' }}><span className="lbl">Boss-kills in je log</span><span className="val num"><CountUp value={kills.reduce((a, k) => a + k.n, 0)} /></span><span className="small dim">{kills.length ? `${kills.length} boss${kills.length === 1 ? '' : 'es'}` : 'nog geen kills gelogd'}</span></div>
+        <div className="card stat col rise"><span className="lbl">Drops in your log</span><span className="val num"><CountUp value={counts.drop || 0} /></span><span className="small dim">{dropValue ? <>samen <Gp value={dropValue} size={12} /></> : 'waarde volgt zodra er drops zijn'}</span></div>
+        <div className="card stat col rise" style={{ animationDelay: '.04s' }}><span className="lbl">Boss kills in your log</span><span className="val num"><CountUp value={kills.reduce((a, k) => a + k.n, 0)} /></span><span className="small dim">{kills.length ? `${kills.length} boss${kills.length === 1 ? '' : 'es'}` : 'nog geen kills gelogd'}</span></div>
         <div className="card stat col rise" style={{ animationDelay: '.08s' }}><span className="lbl">Bijgehouden sinds</span><span className="val num" style={{ fontSize: 24 }}>{since ? new Date(Date.parse(since)).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' }) : '–'}</span><span className="small dim">{log.length} events bewaard door tick.</span></div>
       </div>
       {kills.length > 0 && (
@@ -214,7 +214,7 @@ export default function PvM({ boss }) {
       {!rsn ? <Empty icon="info" title="Stel je RSN in">Dan haalt tick. je kill counts uit de hiscores.</Empty> : player.loading && !player.data ? <Skel h={220} /> : (
         <>
           <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
-            <div className="card stat col rise"><span className="lbl">Boss-kills totaal</span><span className="val num"><CountUp value={totalKc} /></span><span className="small dim">{bosses.length} bosses</span></div>
+            <div className="card stat col rise"><span className="lbl">Total boss kills</span><span className="val num"><CountUp value={totalKc} /></span><span className="small dim">{bosses.length} bosses</span></div>
             <div className="card stat col rise" style={{ animationDelay: '.04s' }}><span className="lbl">Kills, 7 dagen</span><span className="val num">{week != null ? `+${nl(week)}` : '–'}</span><span className="small dim">{g7 ? 'uit je geschiedenis in tick.' : 'tick. houdt dit vanaf nu bij'}</span></div>
             <div className="card stat col rise" style={{ animationDelay: '.08s' }}><span className="lbl">Clues</span><span className="val num">{clues.find((c) => c.tier === 'all')?.n ?? '–'}</span><span className="small dim">{clues.filter((c) => c.tier !== 'all').sort((a, b) => CLUE_ORDER.indexOf(a.tier) - CLUE_ORDER.indexOf(b.tier)).map((c) => `${c.tier} ${c.n}`).join(' · ')}</span></div>
           </div>

@@ -107,12 +107,12 @@ function XpCalc() {
           <span className="small dim mono">{nl(curXp)} XP</span>
         </div>
         <div className="card col" style={{ padding: 14, gap: 4, background: 'var(--bg2)' }}>
-          <span className="small muted">Doel</span>
+          <span className="small muted">Goal</span>
           <span className="num" style={{ fontSize: 24 }}>{chosen?.label || '–'}</span>
           <span className="small dim mono">{nl(targetXp)} XP</span>
         </div>
         <div className="card accent col" style={{ padding: 14, gap: 4 }}>
-          <span className="small muted">XP nodig</span>
+          <span className="small muted">XP needed</span>
           <span className="num acc" style={{ fontSize: 28 }}><CountUp value={need} ms={600} /></span>
           <span className="small dim">{Math.round(prog * 1000) / 10}% van het doel</span>
         </div>
@@ -126,7 +126,7 @@ function XpCalc() {
       <Bar value={prog} label={`${short(curXp)} / ${short(targetXp)} XP`} />
 
       <div className="col" style={{ gap: 8 }}>
-        <span className="eyebrow">Jouw tempo</span>
+        <span className="eyebrow">Your pace</span>
         {paces.length ? (
           <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 10 }}>
             {paces.map((p, i) => (
@@ -234,7 +234,7 @@ function DryCalc() {
       <div className="grid" style={{ gridTemplateColumns: 'repeat(3, minmax(0,1fr))', gap: 10 }}>
         <label className="field">Drop rate 1/<input className="input mono" type="number" min="1" value={rate} onChange={(e) => setRate(Math.max(1, Number(e.target.value) || 1))} /></label>
         <label className="field">Kills<input className="input mono" type="number" min="0" value={kills} onChange={(e) => setKills(Math.max(0, Number(e.target.value) || 0))} /></label>
-        <label className="field">Aantal drops<input className="input mono" type="number" min="1" value={n} onChange={(e) => setN(Math.max(1, Number(e.target.value) || 1))} /></label>
+        <label className="field">Number of drops<input className="input mono" type="number" min="1" value={n} onChange={(e) => setN(Math.max(1, Number(e.target.value) || 1))} /></label>
       </div>
       <div className="row between" style={{ alignItems: 'baseline' }}>
         <span className="muted">Kans dat je er nu {n === 1 ? 'eentje' : n} had</span>
@@ -263,11 +263,11 @@ function TaxCalc() {
     <section className="card rise col" style={{ gap: 14, animationDelay: '.1s' }}>
       <h2 className="h">GE-tax calculator <span className="small muted" style={{ fontWeight: 500 }}>· {cfg.taxLabel}</span></h2>
       <div className="grid" style={{ gridTemplateColumns: 'repeat(3, minmax(0,1fr))', gap: 10 }}>
-        <label className="field">Koopprijs<input className="input mono" type="number" value={buy} onChange={(e) => setBuy(Number(e.target.value) || 0)} /></label>
-        <label className="field">Verkoopprijs<input className="input mono" type="number" value={sell} onChange={(e) => setSell(Number(e.target.value) || 0)} /></label>
-        <label className="field">Aantal<input className="input mono" type="number" value={qty} onChange={(e) => setQty(Number(e.target.value) || 0)} /></label>
+        <label className="field">Buy price<input className="input mono" type="number" value={buy} onChange={(e) => setBuy(Number(e.target.value) || 0)} /></label>
+        <label className="field">Sell price<input className="input mono" type="number" value={sell} onChange={(e) => setSell(Number(e.target.value) || 0)} /></label>
+        <label className="field">Amount<input className="input mono" type="number" value={qty} onChange={(e) => setQty(Number(e.target.value) || 0)} /></label>
       </div>
-      {[['Tax per stuk', nl(tax) + (tax === 5_000_000 ? ' (cap)' : ''), 'var(--acc)'], ['Ontvangen per stuk', nl(sell - tax)], ['Marge per stuk', (per > 0 ? '+' : '') + nl(per), per > 0 ? 'var(--up)' : 'var(--down)'], ['Break-even verkoop', nl(be)], ['Totaal tax', nl(tax * qty), 'var(--mut)']].map(([l, v, c]) => (
+      {[['Tax per stuk', nl(tax) + (tax === 5_000_000 ? ' (cap)' : ''), 'var(--acc)'], ['Ontvangen per stuk', nl(sell - tax)], ['Margin each', (per > 0 ? '+' : '') + nl(per), per > 0 ? 'var(--up)' : 'var(--down)'], ['Break-even sell price', nl(be)], ['Total tax', nl(tax * qty), 'var(--mut)']].map(([l, v, c]) => (
         <div key={l} className="row between" style={{ padding: '8px 2px', borderBottom: '1px solid #161A21' }}><span className="muted">{l}</span><span className="mono" style={{ fontWeight: 600, color: c }}>{v}</span></div>
       ))}
       <div className="row between" style={{ padding: '14px 16px', borderRadius: 14, background: net >= 0 ? 'rgba(74,222,154,.07)' : 'rgba(255,138,101,.08)', border: `1px solid ${net >= 0 ? 'rgba(74,222,154,.25)' : 'rgba(255,138,101,.3)'}` }}>

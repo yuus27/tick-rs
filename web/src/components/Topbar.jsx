@@ -9,7 +9,7 @@ import { AskTopButton } from './AskClaude.jsx';
 import { href, navigate, wikiHref } from '../lib/router.js';
 
 const PAGES = [
-  ['Dashboard', ''], ['Progressie', 'progress'], ['Nu spelen', 'play'], ['Stappenplan', 'path'], ['Kaart', 'map'], ['Diaries', 'diaries'], ['Achievements', 'diaries'], ['Sessies', 'sessions'], ['Unlock-radar', 'radar'], ['GE-terminal', 'ge'], ['Markt-radar', 'market'], ['Vermogen', 'wealth'], ['Quests', 'quests'], ['Skill guides', 'skills'], ['Wiki', 'wiki'], ['Money-making', 'money'], ['PvM-tracker', 'pvm'], ['Gear-advisor', 'gear'], ['Doelen', 'goals'], ['Calculators', 'tools'], ['Invention', 'invention'], ['Archaeology', 'archaeology'], ['Clue-hulp', 'clues'], ['Instellingen', 'settings'], ['Diagnose', 'diag'],
+  ['Dashboard', ''], ['Progress', 'progress'], ['Play now', 'play'], ['Pathway', 'path'], ['Map', 'map'], ['Diaries', 'diaries'], ['Achievements', 'diaries'], ['Sessions', 'sessions'], ['Unlock radar', 'radar'], ['GE-terminal', 'ge'], ['Market radar', 'market'], ['Wealth', 'wealth'], ['Quests', 'quests'], ['Skill guides', 'skills'], ['Wiki', 'wiki'], ['Money making', 'money'], ['PvM-tracker', 'pvm'], ['Gear-advisor', 'gear'], ['Goals', 'goals'], ['Boss ladder', 'bosses'], ['Patch impact', 'patch'], ['Titles', 'titles'], ['Calculators', 'tools'], ['Invention', 'invention'], ['Archaeology', 'archaeology'], ['Clue helper', 'clues'], ['Instellingen', 'settings'], ['Diagnose', 'diag'],
 ];
 
 export default function Topbar() {

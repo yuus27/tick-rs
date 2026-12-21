@@ -8,9 +8,9 @@ import { Icon } from './ui.jsx';
 import { DEFAULT_PROFILE, buildPrompt, aiLink, currentAsk, openAi, askClaude, TARGETS, targetOf } from '../lib/askClaude.js';
 
 const PAGE_TITLES = {
-  '': 'Dashboard', progress: 'Progressie', play: 'Nu spelen', path: 'Stappenplan', map: 'Kaart', diaries: 'Achievements', sessions: 'Sessies', radar: 'Unlock-radar',
-  ge: 'GE-terminal', market: 'Markt-radar', wealth: 'Vermogen', quests: 'Quests', skills: 'Skill guides', wiki: 'Wiki', money: 'Money-making', pvm: 'PvM',
-  gear: 'Gear-advisor', goals: 'Doelen', tools: 'Calculators', invention: 'Invention', archaeology: 'Archaeology', clues: 'Clue-hulp', settings: 'Instellingen', diag: 'Diagnose',
+  '': 'Dashboard', progress: 'Progress', play: 'Play now', path: 'Pathway', map: 'Map', diaries: 'Achievements', sessions: 'Sessions', radar: 'Unlock radar',
+  ge: 'GE-terminal', market: 'Market radar', wealth: 'Wealth', quests: 'Quests', skills: 'Skill guides', wiki: 'Wiki', money: 'Money making', pvm: 'PvM',
+  gear: 'Gear-advisor', goals: 'Goals', tools: 'Calculators', invention: 'Invention', archaeology: 'Archaeology', clues: 'Clue helper', settings: 'Instellingen', diag: 'Diagnose',
 };
 
 // Is de AI-koppeling aan? (Alleen op de pc zelf te zien; op de telefoon antwoordt de server met 403.)

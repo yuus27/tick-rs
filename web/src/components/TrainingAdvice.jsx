@@ -7,7 +7,7 @@ import { Icon, Skel, Empty, ErrorBox, delay } from './ui.jsx';
 
 const MONTHS = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
 const date = (d) => { const x = new Date(d); return Number.isNaN(+x) ? d : `${x.getDate()} ${MONTHS[x.getMonth()]} ${x.getFullYear()}`; };
-const GP = { profit: ['Winst', 'ok'], cost: ['Kost GP', 'warn'], none: ['Geen kosten', ''] };
+const GP = { profit: ['Profit', 'ok'], cost: ['Kost GP', 'warn'], none: ['Geen kosten', ''] };
 
 function Missing({ list }) {
   const hard = list.filter((x) => !x.unknown);
@@ -107,7 +107,7 @@ export default function TrainingAdvice({ skill, level, xp, onFallback }) {
 
       {main && (
         <section className="card accent tr-main rise">
-          <span className="tr-kind"><Icon name={KIND[main.kind]?.icon || 'star'} size={13} /> {blocked ? 'Beste wat je nu kunt' : 'Beste keuze voor jou nu'}</span>
+          <span className="tr-kind"><Icon name={KIND[main.kind]?.icon || 'star'} size={13} /> {blocked ? 'Beste wat je nu kunt' : 'Best choice for you now'}</span>
           <h2 className="tr-title">{main.title}</h2>
           <span className="row small muted" style={{ gap: 6 }}><Icon name="map" size={14} /> {main.where}</span>
           <p className="tr-why">{main.why}</p>

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
+import { isPreview } from '../lib/places.js';
 import { href } from '../lib/router.js';
 import { snapshot, diff } from '../lib/session.js';
 import { useSession } from '../lib/useSession.js';
@@ -30,7 +31,7 @@ function Gains({ d, ms }) {
         <Stat label="XP" value={d.xp ? <>+<CountUp value={d.xp} format={short} /></> : '–'} sub={xph ? `${short(xph)} XP/u` : null} cls={d.xp ? 'up' : ''} />
         <Stat label="Levels" value={d.levels ? `+${d.levels}` : '0'} sub={d.skills.filter((s) => s.to > s.from).map((s) => s.skill).slice(0, 3).join(', ') || null} cls={d.levels ? 'acc' : ''} />
         <Stat label="Quests" value={d.quests.length} sub={d.quests.slice(0, 2).join(', ') || null} />
-        <Stat label="GE-winst" value={d.flips ? <Gp value={d.gp} sign size={22} /> : '–'} sub={d.flips ? `${d.flips} flip${d.flips === 1 ? '' : 's'} uit je journaal` : 'geen flips gelogd'} cls={d.gp > 0 ? 'up' : d.gp < 0 ? 'down' : ''} />
+        <Stat label="GE profit" value={d.flips ? <Gp value={d.gp} sign size={22} /> : '–'} sub={d.flips ? `${d.flips} flip${d.flips === 1 ? '' : 's'} uit je journaal` : 'geen flips gelogd'} cls={d.gp > 0 ? 'up' : d.gp < 0 ? 'down' : ''} />
       </div>
       {d.kills?.length > 0 && (
         <div className="card col" style={{ gap: 8 }}>
@@ -82,7 +83,7 @@ export default function Sessions() {
 
   return (
     <div className="page">
-      <PageHead eyebrow={<><span className={`dot ${active ? 'live' : ''}`} /><span>{cfg.label}</span></>} title="Sessies" sub={game === 'rs3' && window.tick?.games ? 'tick. start en stopt je RS3-sessies vanzelf als je RuneScape opent en sluit, en meet wat je eraan overhoudt: XP, levels, quests en GE-winst.' : 'Start een sessie als je gaat spelen. tick. meet wat je eraan overhoudt: XP, levels, quests en GE-winst.'} />
+      <PageHead eyebrow={<><span className={`dot ${active ? 'live' : ''}`} /><span>{cfg.label}</span></>} title={isPreview(settings) && totals.xp ? `+${short(totals.xp)} XP in ${hist.length} ${hist.length === 1 ? 'sessie' : 'sessies'}` : 'Sessions'} sub={isPreview(settings) && totals.xp ? `${fmtDur(totals.ms)} gespeeld, gemiddeld ${short(perHour(totals.xp, totals.ms) || 0)} XP per uur. Je ging ${nl(totals.levels)} levels omhoog${totals.quests ? ` en deed ${nl(totals.quests)} quests` : ''}.` : game === 'rs3' && window.tick?.games ? 'tick. start en stopt je RS3-sessies vanzelf als je RuneScape opent en sluit, en meet wat je eraan overhoudt: XP, levels, quests en GE-winst.' : 'Start een sessie als je gaat spelen. tick. meet wat je eraan overhoudt: XP, levels, quests en GE-winst.'} />
 
       {!rsn && <div className="card accent row wrap between"><span>Zonder RSN kan tick. je voortgang niet meten.</span><a className="btn primary sm" href="#/settings">RSN instellen</a></div>}
 
@@ -102,15 +103,15 @@ export default function Sessions() {
         {active && <span className="small dim">Tip: de hiscores werken je XP pas bij als je uitlogt of van wereld wisselt. WikiSync (RuneLite / Plugin Hub) gaat sneller.</span>}
       </section>
 
-      <section className="grid rise" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12, animationDelay: '.1s' }}>
-        <Stat label="Sessies" value={hist.length} sub={fmtDur(totals.ms) + ' gespeeld'} />
-        <Stat label="XP totaal" value={totals.xp ? '+' + short(totals.xp) : '–'} sub={totals.ms ? `${short(perHour(totals.xp, totals.ms) || 0)} XP/u gemiddeld` : null} />
+      <section className="grid rise v3-hide" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12, animationDelay: '.1s' }}>
+        <Stat label="Sessions" value={hist.length} sub={fmtDur(totals.ms) + ' gespeeld'} />
+        <Stat label="Total XP" value={totals.xp ? '+' + short(totals.xp) : '–'} sub={totals.ms ? `${short(perHour(totals.xp, totals.ms) || 0)} XP/u gemiddeld` : null} />
         <Stat label="Levels" value={totals.levels} sub={`${totals.quests} quests`} />
-        <Stat label="GE-winst" value={totals.gp ? <Gp value={totals.gp} size={22} /> : '–'} cls={totals.gp > 0 ? 'up' : ''} />
+        <Stat label="GE profit" value={totals.gp ? <Gp value={totals.gp} size={22} /> : '–'} cls={totals.gp > 0 ? 'up' : ''} />
       </section>
 
       <section className="card rise col" style={{ gap: 10, animationDelay: '.15s' }}>
-        <h2 className="h">Geschiedenis</h2>
+        <h2 className="h">History</h2>
         {!hist.length && <Empty icon="clock" title="Nog geen sessies">Start je eerste sessie hierboven of via de knop rechtsboven.</Empty>}
         {hist.slice(0, 50).map((h, i) => {
           const ms = h.end - h.start;

@@ -58,8 +58,8 @@ function OsrsDiaries() {
         <>
           <section className="row wrap" style={{ gap: 12 }}>
             <div className="card col rise" style={{ flex: '1 1 200px', gap: 4 }}><span className="small muted">Nu te doen</span><span className="num acc" style={{ fontSize: 30 }}>{all.filter((t) => t.status === 'ready').length}</span><span className="small dim">taken waarvoor je alles hebt</span></div>
-            <div className="card col rise" style={{ flex: '1 1 200px', gap: 4, animationDelay: '.05s' }}><span className="small muted">Bijna</span><span className="num" style={{ fontSize: 30, color: 'var(--blue)' }}>{all.filter((t) => t.status === 'near').length}</span><span className="small dim">hooguit een paar levels weg</span></div>
-            <div className="card col rise" style={{ flex: '1 1 200px', gap: 4, animationDelay: '.1s' }}><span className="small muted">Voltooid</span><span className="num up" style={{ fontSize: 30 }}>{all.filter((t) => t.status === 'done').length}<span className="muted" style={{ fontSize: 15 }}> / {all.length}</span></span><span className="small dim">{judged.reduce((a, r) => a + TIERS.filter((t) => r.counts[t].complete).length, 0)} tiers compleet</span></div>
+            <div className="card col rise" style={{ flex: '1 1 200px', gap: 4, animationDelay: '.05s' }}><span className="small muted">Almost</span><span className="num" style={{ fontSize: 30, color: 'var(--blue)' }}>{all.filter((t) => t.status === 'near').length}</span><span className="small dim">hooguit een paar levels weg</span></div>
+            <div className="card col rise" style={{ flex: '1 1 200px', gap: 4, animationDelay: '.1s' }}><span className="small muted">Completed</span><span className="num up" style={{ fontSize: 30 }}>{all.filter((t) => t.status === 'done').length}<span className="muted" style={{ fontSize: 15 }}> / {all.length}</span></span><span className="small dim">{judged.reduce((a, r) => a + TIERS.filter((t) => r.counts[t].complete).length, 0)} tiers compleet</span></div>
           </section>
 
           {closest.length > 0 && (

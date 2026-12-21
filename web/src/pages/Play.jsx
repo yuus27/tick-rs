@@ -14,9 +14,9 @@ const MOODS = [
   ['quest', 'Questen', 'quest'],
   ['afk', 'AFK / chill', 'clock'],
   ['actief', 'Actief / bossen', 'flame'],
-  ['geld', 'Geld verdienen', 'coins'],
+  ['geld', 'Money making', 'coins'],
 ];
-const KIND = { quest: 'Quest', skill: 'Training', money: 'Geld', run: 'Run', ge: 'GE', combo: 'Combo' };
+const KIND = { quest: 'Quest', skill: 'Training', money: 'Money', run: 'Run', ge: 'GE', combo: 'Combo' };
 // Een plek op de kaart voor een blok: de quest zelf, of de trainingsmethode als die een wiki-pagina is
 const stopPage = (b) => (b.kind === 'quest' ? b.title : b.kind === 'skill' && b.method ? b.method : null);
 const fmtT = (m) => `${Math.floor(m / 60)}:${String(Math.round(m % 60)).padStart(2, '0')}`;
@@ -150,7 +150,7 @@ export default function Play() {
         <div className="card rise col" style={{ flex: '999 1 560px', minWidth: 0, gap: 4, animationDelay: '.1s' }}>
           <div className="row wrap between" style={{ marginBottom: 12, gap: 10 }}>
             <div className="col" style={{ gap: 2 }}>
-              <h2 className="h">Jouw sessie</h2>
+              <h2 className="h">Your session</h2>
               <span className="small muted">{blocks.length} blokken · {fmtT(total)} van {fmtT(time)}{total > time + 10 ? ' (iets over je tijd)' : ''}</span>
             </div>
             <div className="row" style={{ gap: 8 }}>
@@ -201,9 +201,9 @@ export default function Play() {
 
         <div className="col" style={{ flex: '1 1 300px', gap: 16 }}>
           <div className="card accent rise col" style={{ gap: 12, animationDelay: '.15s' }}>
-            <h3 className="h">Wat deze sessie oplevert</h3>
+            <h3 className="h">What this session gives you</h3>
             <div className="row between"><span className="muted">Quests</span><span className="num" style={{ fontSize: 22 }}><CountUp value={sessQuests.length} />{qp ? <span className="muted" style={{ fontSize: 14 }}> · {qp} QP</span> : null}</span></div>
-            <div className="row between"><span className="muted">Verwachte GP</span><span className="num up" style={{ fontSize: 22 }}>{gp ? '+' + short(gp) : '–'}</span></div>
+            <div className="row between"><span className="muted">Expected GP</span><span className="num up" style={{ fontSize: 22 }}>{gp ? '+' + short(gp) : '–'}</span></div>
             {levelGain.length > 0 && (
               <div className="col" style={{ gap: 6 }}>
                 <span className="muted small">Verwachte level-ups</span>
@@ -214,7 +214,7 @@ export default function Play() {
           </div>
 
           <div className="card rise col" style={{ gap: 12, animationDelay: '.2s' }}>
-            <h3 className="h">Jouw account nu</h3>
+            <h3 className="h">Your account now</h3>
             {!snap && <Skel h={120} />}
             {snap && <>
               <div className="col" style={{ gap: 6 }}>
@@ -223,14 +223,14 @@ export default function Play() {
               </div>
               {snap.nextRoute && (
                 <a href={`#/quests/${encodeURIComponent(snap.nextRoute.title)}`} className="col" style={{ gap: 3, color: 'var(--tx)' }}>
-                  <span className="small muted">Volgende in de optimale route</span>
+                  <span className="small muted">Next in the optimal route</span>
                   <span style={{ fontWeight: 600 }}>{snap.nextRoute.title}</span>
                   <span className={`small ${snap.nextRoute.ok ? 'up' : ''}`} style={{ color: snap.nextRoute.ok ? undefined : 'var(--acc)' }}>{snap.nextRoute.ok ? 'Je kunt hem nu doen' : snap.nextRoute.miss?.length ? `Mist nog: ${snap.nextRoute.miss.slice(0, 3).join(', ')}` : 'Requirements nog niet bekend'}</span>
                 </a>
               )}
               {snap.levelUps.length > 0 && (
                 <div className="col" style={{ gap: 6 }}>
-                  <span className="small muted">Bijna een level-up</span>
+                  <span className="small muted">Close to a level-up</span>
                   {snap.levelUps.map((u) => (
                     <div key={u.skill} className="row" style={{ gap: 8 }}>
                       <SkillIcon skill={u.skill} size={16} />
@@ -273,7 +273,7 @@ export default function Play() {
             {tab === 'combos' && <IdeaCard title="Trainen → quest" icon="route" items={adv.combos} onAdd={addIdea} inPlan={inPlan} empty="Geen quests waar je net een paar levels voor mist." render={(it) => <Reasons items={it.reasons} max={3} />} />}
             {tab === 'near' && <IdeaCard title="Wat je nog mist" icon="lock" items={adv.nearQuests} inPlan={inPlan} empty="Niets in de buurt." render={(it) => <span className="small dim">Mist: {[...it.missSk.map((m) => `${m.skill} ${m.cur}/${m.level}`), ...it.missQ].slice(0, 4).join(', ')}</span>} />}
             {tab === 'money' && <>
-              <IdeaCard title="Geld" icon="coins" items={adv.money} onAdd={addIdea} inPlan={inPlan} empty="Geen methodes die je nu kunt doen." render={(it) => <Reasons items={it.reasons} max={3} />} />
+              <IdeaCard title="Money" icon="coins" items={adv.money} onAdd={addIdea} inPlan={inPlan} empty="Geen methodes die je nu kunt doen." render={(it) => <Reasons items={it.reasons} max={3} />} />
               <IdeaCard title="Korte runs" icon="clock" items={[...adv.runs, ...adv.ge]} onAdd={addIdea} inPlan={inPlan} empty="Geen runs gevonden." render={(it) => <Reasons items={it.reasons} max={2} />} />
             </>}
           </div>

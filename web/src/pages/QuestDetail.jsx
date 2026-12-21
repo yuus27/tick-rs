@@ -111,7 +111,7 @@ export default function QuestDetail({ title }) {
         <div className="col" style={{ gap: 8, minWidth: 0 }}>
           <div className="eyebrow"><a href={href('quests')} className="row" style={{ gap: 6, color: 'var(--mut)' }}><Icon name="back" size={14} /> Quests</a>
             {ridx >= 0 && <span className="tag acc">Stap {ridx + 1} in de optimale route</span>}
-            {myStatus === 'done' && <span className="tag ok">Voltooid</span>}
+            {myStatus === 'done' && <span className="tag ok">Completed</span>}
             {myStatus === 'started' && <span className="tag">Bezig</span>}
           </div>
           <h1 className="title">{view?.display || title}</h1>
@@ -152,7 +152,7 @@ export default function QuestDetail({ title }) {
 
             <div className="card rise col" style={{ flex: '2 1 420px', animationDelay: '.06s', gap: 14 }}>
               <div className="row between">
-                <h2 className="h">Skill-requirements</h2>
+                <h2 className="h">Skill requirements</h2>
                 {hasLevels && <span className="small muted">jouw levels via hiscores</span>}
               </div>
               {!skills.length && <span className="muted small">Geen skill-requirements gevonden voor deze quest.</span>}
@@ -196,7 +196,7 @@ export default function QuestDetail({ title }) {
           {(prev || next) && (
             <div className="row wrap between rise">
               {prev ? <a className="btn ghost" href={href('quests', prev)}><Icon name="back" size={15} /> <span className="btn-txt">{prev}</span></a> : <span />}
-              {next && <a className="btn" href={href('quests', next)}><span className="btn-txt">Volgende in route: {next}</span> <Icon name="arrow" size={15} /></a>}
+              {next && <a className="btn" href={href('quests', next)}><span className="btn-txt">Next in route: {next}</span> <Icon name="arrow" size={15} /></a>}
             </div>
           )}
 

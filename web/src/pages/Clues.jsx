@@ -13,10 +13,10 @@ import {
 import ClueMap from '../components/ClueMap.jsx';
 import { PageHead, SkelRows, ErrorBox, Empty, Icon } from '../components/ui.jsx';
 
-const TYPES = { anagram: 'Anagram', cryptic: 'Cryptic', emote: 'Emote', coordinate: 'Coördinaat', compass: 'Kompas', scan: 'Scan', map: 'Kaart', simple: 'Simpel' };
+const TYPES = { anagram: 'Anagram', cryptic: 'Cryptic', emote: 'Emote', coordinate: 'Coördinaat', compass: 'Kompas', scan: 'Scan', map: 'Map', simple: 'Simpel' };
 const TABS = [
   ['coord', 'Coördinaten', 'Graden en minuten'],
-  ['map', 'Kaart', 'Een getekende kaart'],
+  ['map', 'Map', 'Een getekende kaart'],
   ['compass', 'Kompas', 'Elite en master'],
   ['scan', 'Scan', 'Elite en master'],
   ['text', 'Tekst', 'Anagram, cryptic, emote'],
@@ -360,11 +360,11 @@ export default function Clues() {
   const [tab, setTabState] = useState(loadTab);
   const setTab = (t) => { setTabState(t); try { localStorage.setItem('tick.cluetab', t); } catch { /* geen opslag */ } };
 
-  if (!on) return <div className="page"><PageHead eyebrow={<span>{cfg.label}</span>} title="Clue-hulp" /><Empty icon="info" title="Nu alleen voor RS3">De clue-hulp gebruikt de clue-data van de RS3-wiki. Schakel bovenaan naar RS3.</Empty></div>;
+  if (!on) return <div className="page"><PageHead eyebrow={<span>{cfg.label}</span>} title="Clue helper" /><Empty icon="info" title="Nu alleen voor RS3">De clue-hulp gebruikt de clue-data van de RS3-wiki. Schakel bovenaan naar RS3.</Empty></div>;
   const clues = data.data?.clues || [];
   return (
     <div className="page col" style={{ gap: 18 }}>
-      <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">{data.data ? `${clues.length} clue-stappen` : 'treasure trails'}</span></>} title="Clue-hulp" sub="Kies wat voor clue je hebt" />
+      <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">{data.data ? `${clues.length} clue-stappen` : 'treasure trails'}</span></>} title="Clue helper" sub="Kies wat voor clue je hebt" />
       <div className="tk-cluetabs" role="tablist">
         {TABS.map(([k, t, s]) => (
           <button key={k} role="tab" aria-selected={tab === k} className={`tk-cluetab ${tab === k ? 'on' : ''}`} onClick={() => setTab(k)}>

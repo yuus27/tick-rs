@@ -3,6 +3,8 @@ import { useApp } from '../../lib/store.jsx';
 import { useQuestPlan } from '../../lib/useQuestPlan.js';
 import { useSession } from '../../lib/useSession.js';
 import { lastDay } from '../../lib/focus.js';
+import { useBosses } from '../../lib/useBosses.js';
+import { bossName } from '../../lib/bosses.js';
 import { useFocus } from '../../lib/useFocus.js';
 import { artUrl, figureUrl } from '../../lib/places.js';
 import { wikiFile } from '../../lib/theme.js';
@@ -27,6 +29,9 @@ export default function Home({ nextGoal, goalRows, skills, views, closest, wnow,
   const q = plan?.route[0];
   const j = q?.jumps[0];
   const flip = flips[0];
+  const { plan: ladder, value } = useBosses(!!rsn);
+  const boss = ladder?.next || null;
+  const gp = boss ? value(boss.b).ev : null;
   return (
     <div className="page v3-home">
       <section className="v3-hero">
@@ -42,18 +47,19 @@ export default function Home({ nextGoal, goalRows, skills, views, closest, wnow,
       {notice}
       <section className="v3-now">
         {game === 'rs3' && q ? (
-          <a href={href('questroute')} className="v3-quest">{q.im && <img src={wikiFile('rs3', q.im)} alt="" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.style.display = 'none'; }} />}<span><small>Volgende quest</small><b>{q.n}</b>{j && (j.to > j.from ? <>{j.skill} van {j.from} naar <strong className="up">{j.to}</strong></> : `${nl(j.xp)} ${j.skill}-XP`)}</span></a>
-        ) : <a href={href('quests')}><small>Quests</small><b>Volgende quest</b>Bekijk de beste volgorde</a>}
-        <a href={href('wealth')}><small>Vermogen</small><b>{wnow ? `${short(wnow.total, 1)} gp` : 'Nog niet ingevuld'}</b>{wnow ? `Waarvan ${short(wnow.cashNow, 1)} in cash` : 'Vul je cash in, dan houdt tick. het bij'}</a>
-        <a href={flip ? `${href('ge')}?item=${flip.id}` : href('ge')}><small>Beste flip nu</small><b>{flip ? flip.name : 'Prijzen laden'}</b>{flip && `Tot ${short(flip.profit)} per vier uur`}</a>
-        <a href={href('sessions')}><small>{day?.label || 'Sessies'}</small><b>{day ? `+${short(day.xp)} XP` : 'Nog geen sessie'}</b>{day?.jump ? `${day.jump.skill} ging van ${day.jump.from} naar ${day.jump.to}` : 'tick. meet je XP terwijl je speelt'}</a>
+          <a href={href('questroute')} className="v3-quest">{q.im && <img src={wikiFile('rs3', q.im)} alt="" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.style.display = 'none'; }} />}<span><small>Next quest</small><b>{q.n}</b>{j && (j.to > j.from ? <>{j.skill} van {j.from} naar <strong className="up">{j.to}</strong></> : `${nl(j.xp)} ${j.skill}-XP`)}</span></a>
+        ) : <a href={href('quests')}><small>Quests</small><b>Next quest</b>Bekijk de beste volgorde</a>}
+        <a href={href('wealth')}><small>Wealth</small><b>{wnow ? `${short(wnow.total, 1)} gp` : 'Nog niet ingevuld'}</b>{wnow ? `Waarvan ${short(wnow.cashNow, 1)} in cash` : 'Vul je cash in, dan houdt tick. het bij'}</a>
+        {boss ? <a href={href('bosses', boss.b.key)}><small>Next boss</small><b>{bossName(boss.b)}</b>{gp != null ? `Gemiddeld ${short(gp)} per kill` : 'Bekijk wat hij oplevert'}</a>
+          : <a href={flip ? `${href('ge')}?item=${flip.id}` : href('ge')}><small>Best flip now</small><b>{flip ? flip.name : 'Prijzen laden'}</b>{flip && `Tot ${short(flip.profit)} per vier uur`}</a>}
+        <a href={href('sessions')}><small>{day?.label || 'Sessions'}</small><b>{day ? `+${short(day.xp)} XP` : 'Nog geen sessie'}</b>{day?.jump ? `${day.jump.skill} ging van ${day.jump.from} naar ${day.jump.to}` : 'tick. meet je XP terwijl je speelt'}</a>
       </section>
       {skills.length > 0 && <nav className="v3-levels" aria-label="Je levels">{cfg.skills.map((n) => views[n]).filter(Boolean).map((v) => <a key={v.name} href={href('skills', v.name)} title={`${v.name}${v.toNext != null ? `: nog ${nl(v.toNext)} XP` : ''}`}><SkillIcon skill={v.name} size={24} /><span className="sr-only">{v.name}</span><b className={v.realMaxed ? 'acc' : v.shown <= 1 ? 'dim' : ''}>{v.shown ?? '–'}</b></a>)}</nav>}
       <section className="v3-two">
-        <div><h2 className="h">Je doelen</h2>
+        <div><h2 className="h">Your goals</h2>
           {goalRows.map((r) => <a key={r.g.id} href={r.to} className="v3-goal"><span>{r.label}</span><span>{Math.round(r.prog * 100)}%</span><Bar value={r.prog} /></a>)}
-          <a className="btn sm" href={href('goals')} style={{ alignSelf: 'flex-start' }}>{goalRows.length ? 'Alle doelen' : 'Maak je eerste doel'}</a></div>
-        <div><h2 className="h">Nieuw in de game</h2>
+          <a className="btn sm" href={href('goals')} style={{ alignSelf: 'flex-start' }}>{goalRows.length ? 'All goals' : 'Maak je eerste doel'}</a></div>
+        <div><h2 className="h">Game updates</h2>
           {(updates.data || []).map((u) => <a key={u.title} className="v3-upd" href={wikiHref(u.title)}><span>{u.title.replace(/^Update:/, '')}</span><span className="muted">{new Date(u.date).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' })}</span></a>)}</div>
       </section>
     </div>

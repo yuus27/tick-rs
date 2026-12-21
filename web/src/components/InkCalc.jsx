@@ -55,14 +55,14 @@ export default function InkCalc() {
                 <a href={href('wiki', r.n)}><b>{r.n}</b></a>
                 <span className="small dim">{r.level} Necromancy{r.can ? '' : ` (jij ${levels?.Necromancy ?? 1})`} · {r.xp} XP · 20× {r.plasm.toLowerCase()} + vial of water + ashes</span>
                 <span className="row wrap" style={{ gap: 6 }}>
-                  {r === best && <span className="tag ok">Beste winst voor jou</span>}
+                  {r === best && <span className="tag ok">Best profit for you</span>}
                   {REL[r.rel] && <span className={`tag ${REL[r.rel][1]}`} title={r.relWhy.join(', ')}>{REL[r.rel][0]}</span>}
                   {r.missing.length > 0 && <span className="tag">geen prijs: {r.missing.join(', ')}</span>}
                 </span>
               </div>
               <div className="tk-ink-nums">
-                <span><span className="small dim">Kosten</span>{r.missing.length ? '–' : <Gp value={Math.round(r.cost)} size={13} />}</span>
-                <span><span className="small dim">Verkoop</span>{r.sell != null ? <Gp value={Math.round(r.sell)} size={13} /> : '–'}</span>
+                <span><span className="small dim">Cost</span>{r.missing.length ? '–' : <Gp value={Math.round(r.cost)} size={13} />}</span>
+                <span><span className="small dim">Sell</span>{r.sell != null ? <Gp value={Math.round(r.sell)} size={13} /> : '–'}</span>
                 <span><span className="small dim">Per uur</span>{r.profitPerHour != null ? <Gp value={Math.round(r.profitPerHour)} size={13} sign /> : '–'}</span>
                 <span><span className="small dim">GP/XP</span>{r.gpPerXp != null ? <span className={r.gpPerXp <= 0 ? 'up' : 'down'}>{r.gpPerXp <= 0 ? '+' : '−'}{nl(Math.abs(Math.round(r.gpPerXp * 10) / 10))}</span> : '–'}</span>
                 <span><span className="small dim">XP/u</span>{nl(r.xpPerHour)}</span>

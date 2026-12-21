@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useApp, acctKey } from '../lib/store.jsx';
+import { isPreview } from '../lib/places.js';
 import { href } from '../lib/router.js';
 import { nl, short, ago } from '../lib/format.js';
 import { usePriceBook, sellValue, isStale } from '../lib/pricebook.js';
@@ -47,7 +48,7 @@ function WealthChart({ hist, range }) {
   const up = pts[pts.length - 1].v >= pts[0].v;
   return (
     <div className="col" style={{ gap: 6 }}>
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" style={{ width: '100%', height: 180 }} role="img" aria-label="Vermogen per dag">
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" style={{ width: '100%', height: 180 }} role="img" aria-label="Wealth per day">
         <defs>
           <linearGradient id="wg" x1="0" x2="0" y1="0" y2="1">
             <stop offset="0" stopColor={up ? 'var(--up)' : 'var(--down)'} stopOpacity=".35" />
@@ -80,7 +81,7 @@ function FlipDashboard() {
   if (!s.count) {
     return (
       <section className="card col" style={{ gap: 8 }}>
-        <h2 className="h">Flip-dashboard</h2>
+        <h2 className="h">Flip dashboard</h2>
         <Empty icon="book" title="Nog geen flips gelogd" action={<a className="btn sm" href={href('ge')}>Naar het flip-journaal</a>}>Log je flips in de GE-terminal (of importeer ze uit Flipping Utilities). Dan zie je hier je winst per dag, je beste items en hoeveel tax je betaalt.</Empty>
       </section>
     );
@@ -88,11 +89,11 @@ function FlipDashboard() {
   return (
     <section className="card col" style={{ gap: 14 }}>
       <div className="row between wrap" style={{ gap: 8 }}>
-        <div className="col" style={{ gap: 2 }}><h2 className="h">Flip-dashboard</h2><span className="small muted">Uit je flip-journaal, alle accounts samen</span></div>
+        <div className="col" style={{ gap: 2 }}><h2 className="h">Flip dashboard</h2><span className="small muted">Uit je flip-journaal, alle accounts samen</span></div>
         <a className="btn sm ghost" href={href('ge')}>Flip loggen <Icon name="arrow" size={14} /></a>
       </div>
       <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 10 }}>
-        {[['Vandaag', s.day], ['Deze week', s.week], ['Deze maand', s.month], ['Totaal', s.total]].map(([l, v]) => (
+        {[['Vandaag', s.day], ['Deze week', s.week], ['Deze maand', s.month], ['Total', s.total]].map(([l, v]) => (
           <div key={l} className="col" style={{ gap: 2, padding: 12, borderRadius: 12, background: 'var(--bg2)', border: '1px solid var(--line)' }}>
             <span className="small muted">{l}</span>
             <span className={`num ${v > 0 ? 'up' : v < 0 ? 'down' : ''}`} style={{ fontSize: 24 }}>{signed(v)}</span>
@@ -107,7 +108,7 @@ function FlipDashboard() {
       </div>
       <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 14 }}>
         <div className="col" style={{ gap: 6, minWidth: 0 }}>
-          <span className="small dim">Beste items</span>
+          <span className="small dim">Best items</span>
           {s.best.length ? s.best.map((it, i) => (
             <div key={it.name} className="list-row rise" style={{ ...delay(i, 0, 0.03), gap: 10 }}>
               <ItemIcon item={{ name: it.name, icon: `${it.name}.png` }} size={24} />
@@ -118,7 +119,7 @@ function FlipDashboard() {
           )) : <span className="small dim">Nog geen winstgevende flips.</span>}
         </div>
         <div className="col" style={{ gap: 6, minWidth: 0 }}>
-          <span className="small dim">Verliezers</span>
+          <span className="small dim">Losses</span>
           {s.worst.length ? s.worst.map((it) => (
             <div key={it.name} className="list-row" style={{ gap: 10 }}>
               <ItemIcon item={{ name: it.name, icon: `${it.name}.png` }} size={24} />
@@ -172,7 +173,7 @@ function Holdings({ w, book, save }) {
   return (
     <section className="card col" style={{ gap: 12 }}>
       <div className="col" style={{ gap: 2 }}>
-        <h2 className="h">Bezittingen</h2>
+        <h2 className="h">Items</h2>
         <span className="small muted">{book?.daily
           ? 'Items die je bewaart (bijv. gear of een investering). Voor RS3 bestaan geen live prijzen: tick. gebruikt de dagprijs van Jagex.'
           : 'Items die je bewaart (bijv. gear of een investering). tick. telt ze tegen wat je krijgt als je ze nu verkoopt: de laatste instant sell, min 2% tax.'}</span>
@@ -180,7 +181,7 @@ function Holdings({ w, book, save }) {
       <form onSubmit={add} className="row wrap" style={{ gap: 8 }}>
         <input className="input grow" list="wealth-items" placeholder="Item, bv. Twisted bow" value={name} onChange={(e) => setName(e.target.value)} aria-label="Item" style={{ minWidth: 200 }} />
         <datalist id="wealth-items">{options.map((o) => <option key={o.id} value={o.name} />)}</datalist>
-        <input className="input mono" style={{ width: 110 }} value={qty} onChange={(e) => setQty(e.target.value)} aria-label="Aantal" placeholder="Aantal" />
+        <input className="input mono" style={{ width: 110 }} value={qty} onChange={(e) => setQty(e.target.value)} aria-label="Amount" placeholder="Amount" />
         <button className="btn" type="submit" disabled={!book?.byName?.[name.trim().toLowerCase()]}><Icon name="plus" size={15} /> Toevoegen</button>
       </form>
       {list.length > 0 && (
@@ -299,6 +300,7 @@ function GeSyncCard({ w, rsn, save }) {
 
 export default function Wealth() {
   const { game, cfg, rsn, wealth, journal, settings, update, toast } = useApp();
+  const v3 = isPreview(settings);
   const key = rsn ? acctKey(game, rsn) : null;
   const w = key ? wealth?.[key] : null;
   const book = usePriceBook(game);
@@ -334,7 +336,7 @@ export default function Wealth() {
   const now = useMemo(() => (w && book.data ? wealthNow(w, journal, game, key, settings, book.data) : null), [w, book.data, journal, game, key, settings]);
   const g = useMemo(() => (now ? growth(w, now, journal, game, key, settings, per) : null), [w, now, journal, game, key, settings, per]);
   useAskClaude(() => ({
-    pagina: 'wealth', titel: 'Vermogen',
+    pagina: 'wealth', titel: 'Wealth',
     vragen: ['Hoe laat ik mijn vermogen het snelst groeien met mijn account?', 'Welke van mijn bezittingen kan ik beter verkopen of houden?'],
     context: { Cash: now?.cashNow, Bezittingen: now?.items, Vermogen: now?.total },
     data: now ? [
@@ -355,7 +357,7 @@ export default function Wealth() {
 
   return (
     <div className="page col" style={{ gap: 18 }}>
-      <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">{rsn ? `vermogen van ${rsn}` : 'vermogen'}</span></>} title="Vermogen" sub="Je cash, je bezittingen en je flips: waar je GP vandaan komt en waar het heen gaat" />
+      <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">{rsn ? `wealth van ${rsn}` : 'wealth'}</span></>} title={v3 && now ? `${short(now.total)} gp` : 'Wealth'} sub={v3 && now ? `${short(now.cashNow)} in cash en ${short(now.items)} in items.${g7 ? ` ${signed(g7.delta)} in de laatste 7 dagen.` : ''}` : 'Je cash, je bezittingen en je flips: waar je GP vandaan komt en waar het heen gaat'} />
       {!rsn ? <Empty icon="info" title="Stel eerst je RSN in">Je vermogen hoort bij een account.</Empty> : !w || w.cash == null ? (
         <section className="card accent col" style={{ gap: 14, maxWidth: 720 }}>
           <span className="icon-tile" style={{ width: 52, height: 52 }}><Icon name="coins" size={24} /></span>
@@ -368,17 +370,17 @@ export default function Wealth() {
         </section>
       ) : !now ? <Skel h={240} /> : (
         <>
-          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 12 }}>
-            <div className="card stat col rise accent"><span className="lbl">Vermogen</span><span className="val num"><Gp value={now.total} size={26} /></span><span className="small dim">cash + bezittingen</span></div>
+          <div className="grid v3-hide" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 12 }}>
+            <div className="card stat col rise accent"><span className="lbl">Wealth</span><span className="val num"><Gp value={now.total} size={26} /></span><span className="small dim">cash + items</span></div>
             <div className="card stat col rise" style={{ animationDelay: '.04s' }}><span className="lbl">Cash</span><span className="val num"><CountUp value={now.cashNow} format={short} /></span><span className="small dim">{now.flipCount || now.adjCount ? `${signed(now.flipsSince + now.adjTotal)} uit ${[now.flipCount && `${now.flipCount} flip${now.flipCount === 1 ? '' : 's'}`, now.adjCount && `${now.adjCount} wijziging${now.adjCount === 1 ? '' : 'en'}`].filter(Boolean).join(' en ')} sinds je invoer` : `ingevuld ${ago(w.cashAt)} geleden`}</span></div>
-            <div className="card stat col rise" style={{ animationDelay: '.08s' }}><span className="lbl">Bezittingen</span><span className="val num"><CountUp value={now.items} format={short} /></span><span className="small dim">{(w.holdings || []).length ? `${w.holdings.length} item${w.holdings.length === 1 ? '' : 's'}, ${book.data?.daily ? 'tegen de dagprijs' : 'tegen verkoopwaarde nu'}` : 'nog niets toegevoegd'}</span></div>
-            <div className="card stat col rise" style={{ animationDelay: '.12s' }}><span className="lbl">Laatste 7 dagen</span><span className={`val num ${g7 ? (g7.delta >= 0 ? 'up' : 'down') : ''}`}>{g7 ? signed(g7.delta) : '–'}</span><span className="small dim">{g7 ? `≈ ${signed(g7.perDay)} per dag` : 'tick. meet vanaf vandaag'}</span></div>
+            <div className="card stat col rise" style={{ animationDelay: '.08s' }}><span className="lbl">Items</span><span className="val num"><CountUp value={now.items} format={short} /></span><span className="small dim">{(w.holdings || []).length ? `${w.holdings.length} item${w.holdings.length === 1 ? '' : 's'}, ${book.data?.daily ? 'tegen de dagprijs' : 'tegen verkoopwaarde nu'}` : 'nog niets toegevoegd'}</span></div>
+            <div className="card stat col rise" style={{ animationDelay: '.12s' }}><span className="lbl">Last 7 days</span><span className={`val num ${g7 ? (g7.delta >= 0 ? 'up' : 'down') : ''}`}>{g7 ? signed(g7.delta) : '–'}</span><span className="small dim">{g7 ? `≈ ${signed(g7.perDay)} per dag` : 'tick. meet vanaf vandaag'}</span></div>
           </div>
 
-          <div className="grid" style={{ gridTemplateColumns: 'minmax(0, 2fr) minmax(260px, 1fr)', gap: 16 }}>
+          <div className="grid wealth-main" style={{ gridTemplateColumns: 'minmax(0, 2fr) minmax(260px, 1fr)', gap: 16 }}>
             <section className="card col" style={{ gap: 10 }}>
               <div className="row between wrap" style={{ gap: 8 }}>
-                <h2 className="h">Vermogen per dag</h2>
+                <h2 className="h">Wealth per day</h2>
                 <div className="seg" role="group" aria-label="Periode">
                   {[[30, '30 d'], [90, '90 d'], ['all', 'Alles']].map(([k, l]) => <button key={k} type="button" className={range === k ? 'on' : ''} onClick={() => setRange(k)}>{l}</button>)}
                 </div>
@@ -405,7 +407,7 @@ export default function Wealth() {
                   <button className="btn sm grow" type="button" onClick={addDelta(-1)}><Icon name="minus" size={14} /> Uitgegeven</button>
                 </div>
               </form>
-              {rate != null && <span className="small">Tempo: <b className={rate >= 0 ? 'up' : 'down'}>{signed(rate)}</b> per dag (laatste 30 dagen)</span>}
+              {rate != null && <span className="small">Pace: <b className={rate >= 0 ? 'up' : 'down'}>{signed(rate)}</b> per dag (laatste 30 dagen)</span>}
             </section>
           </div>
 
@@ -416,14 +418,14 @@ export default function Wealth() {
             </div>
             {!g ? <span className="small dim">Kom morgen terug: dan kan tick. je eerste dag vergelijken.</span> : (
               <div className="col" style={{ gap: 8 }}>
-                {[['book', 'Flips', g.flips, 'winst uit je flip-journaal'], ...(w.ge?.on || g.ge ? [['coins', 'GE-handel', g.ge, 'aan- en verkopen via GE-sync (netto)']] : []), ['chart', 'Prijzen van je bezittingen', g.prices, 'je items werden meer of minder waard'], ['sword', 'Spelen', g.rest, 'bossen, skillen, drops, uitgaven en wat je zelf bijtelde']].map(([ic, l, v, sub]) => (
+                {[['book', 'Flips', g.flips, 'winst uit je flip-journaal'], ...(w.ge?.on || g.ge ? [['coins', 'GE-handel', g.ge, 'aan- en verkopen via GE-sync (netto)']] : []), ['chart', 'Prijzen van je items', g.prices, 'je items werden meer of minder waard'], ['sword', 'Spelen', g.rest, 'bossen, skillen, drops, uitgaven en wat je zelf bijtelde']].map(([ic, l, v, sub]) => (
                   <div key={l} className="list-row" style={{ gap: 12 }}>
                     <span className="icon-tile" style={{ width: 36, height: 36 }}><Icon name={ic} size={16} /></span>
                     <div className="col grow" style={{ gap: 0 }}><span style={{ fontWeight: 600 }}>{l}</span><span className="small dim">{sub}</span></div>
                     <span className={v > 0 ? 'up' : v < 0 ? 'down' : 'dim'} style={{ fontWeight: 700, fontSize: 16 }}>{signed(v)}</span>
                   </div>
                 ))}
-                <div className="row between" style={{ padding: '4px 12px' }}><span className="muted">Totaal</span><b className={g.delta >= 0 ? 'up' : 'down'}>{signed(g.delta)}</b></div>
+                <div className="row between" style={{ padding: '4px 12px' }}><span className="muted">Total</span><b className={g.delta >= 0 ? 'up' : 'down'}>{signed(g.delta)}</b></div>
               </div>
             )}
           </section>

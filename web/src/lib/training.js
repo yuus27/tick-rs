@@ -5,7 +5,7 @@ import { xpFor, levelFor } from './xp.js';
 import { skillMax } from './games.js';
 
 export const KIND = {
-  best: { label: 'Beste keuze', short: 'Beste', icon: 'star' },
+  best: { label: 'Best choice', short: 'Beste', icon: 'star' },
   afk: { label: 'AFK', short: 'AFK', icon: 'clock' },
   cheap: { label: 'Goedkoop', short: 'Goedkoop', icon: 'coins' },
   iron: { label: 'Ironman', short: 'Ironman', icon: 'shield' },

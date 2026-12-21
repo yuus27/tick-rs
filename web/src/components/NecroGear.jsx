@@ -85,7 +85,7 @@ export default function NecroGear() {
             </div>
             {L.next && (
               <div className="tk-necro-next col" style={{ gap: 6 }}>
-                <span className="row wrap" style={{ gap: 8 }}><span className="eyebrow acc">Volgende stap</span><b>Tier {L.next.tier}</b><span className={`tag ${STATUS[L.next.status][1]}`}>{STATUS[L.next.status][0]}</span></span>
+                <span className="row wrap" style={{ gap: 8 }}><span className="eyebrow acc">Next step</span><b>Tier {L.next.tier}</b><span className={`tag ${STATUS[L.next.status][1]}`}>{STATUS[L.next.status][0]}</span></span>
                 {L.next.missing.length > 0 ? (
                   <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>
                     {L.next.missing.map((m, i) => <li key={i}>{missingText(m)}</li>)}
@@ -97,7 +97,7 @@ export default function NecroGear() {
                 </span>
               </div>
             )}
-            {!L.next && <span className="tag ok" style={{ alignSelf: 'flex-start' }}>Hoogste tier gehaald</span>}
+            {!L.next && <span className="tag ok" style={{ alignSelf: 'flex-start' }}>Highest tier unlocked</span>}
             <div className="tk-necro-tiers">
               {L.rows.map((r) => {
                 const id = `${k}:${r.tier}`;

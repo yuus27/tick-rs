@@ -110,7 +110,7 @@ export function ItemDrawer({ item, onClose, natureLow, inline = false }) {
         <div className="col" style={{ gap: 2 }}><span className="small muted">Instant sell (koop hier)</span><span className="num" style={{ fontSize: 26 }}>{nl(item.low)}</span><span className="small dim">{ago(item.lowTime)} geleden</span></div>
         {guide.data?.price != null && (
           <div className="col" style={{ gap: 2 }} title="De prijs die de GE in-game laat zien. Jagex rekent die één keer per dag uit, dus hij loopt achter op de echte handel.">
-            <span className="small muted">Gidsprijs in-game</span><span className="num dim" style={{ fontSize: 26 }}>{nl(guide.data.price)}</span><span className="small dim">daggemiddelde van Jagex</span>
+            <span className="small muted">In-game guide price</span><span className="num dim" style={{ fontSize: 26 }}>{nl(guide.data.price)}</span><span className="small dim">daggemiddelde van Jagex</span>
           </div>
         )}
       </div>
@@ -125,14 +125,14 @@ export function ItemDrawer({ item, onClose, natureLow, inline = false }) {
 
       <div className="grid" style={{ gridTemplateColumns: 'repeat(2, minmax(0,1fr))', gap: 10 }}>
         {[
-          ['Marge na tax', item.margin != null ? (item.margin > 0 ? '+' : '') + nl(item.margin) : '–', item.margin > 0 ? 'var(--up)' : 'var(--down)'],
+          ['Margin after tax', item.margin != null ? (item.margin > 0 ? '+' : '') + nl(item.margin) : '–', item.margin > 0 ? 'var(--up)' : 'var(--down)'],
           ['Tax per stuk', nl(item.tax), 'var(--acc)'],
           ['ROI', pct(item.roi, 2)],
-          ['Break-even verkoop', nl(breakeven)],
-          ['Buy limit / 4u', item.limit ? nl(item.limit) : 'onbekend'],
-          ['Volume (1u)', nl(item.vol)],
-          ['Winst/4u (realistisch)', item.profit != null ? <Gp value={item.profit} sign size={16} /> : '–', 'var(--up)'],
-          ['Realistische verkoopprijs', item.realSell != null ? nl(item.realSell) : '–'],
+          ['Break-even sell price', nl(breakeven)],
+          ['Buy limit / 4h', item.limit ? nl(item.limit) : 'onbekend'],
+          ['Volume (1h)', nl(item.vol)],
+          ['Profit/4h (realistic)', item.profit != null ? <Gp value={item.profit} sign size={16} /> : '–', 'var(--up)'],
+          ['Realistic sell price', item.realSell != null ? nl(item.realSell) : '–'],
           ['Prijs betrouwbaar?', item.rel === 'ok' ? 'Ja' : item.relWhy?.join('; ') || '–', item.rel === 'ok' ? 'var(--up)' : item.rel === 'laag' ? '#F5C26B' : 'var(--down)'],
           ...(game === 'osrs' ? [['High alch', item.highalch ? `${nl(item.highalch)} (${alchProfit != null ? (alchProfit > 0 ? '+' : '') + nl(alchProfit) : '–'})` : '–', alchProfit > 0 ? 'var(--up)' : undefined]] : []),
         ].map(([l, v, c]) => (
@@ -236,10 +236,10 @@ export default function GE({ query }) {
       <div className="v3-gemain">
       <section className="grid g4">
         {[
-          ['Items met data', items.filter((i) => i.high != null).length, (v) => nl(v), 'via wiki real-time prijzen'],
+          ['Items with data', items.filter((i) => i.high != null).length, (v) => nl(v), 'via wiki real-time prijzen'],
           ['Watchlist', (watchlist?.[game] || []).length, (v) => nl(v), 'met prijsalerts'],
-          ['Journaal-winst (7d)', counts.prof7, (v) => (v >= 0 ? '+' : '') + short(v), `${counts.flips} flips gelogd`],
-          ['Tax betaald', counts.taxPaid, (v) => short(v), 'gold sink, al verrekend'],
+          ['Journal profit (7d)', counts.prof7, (v) => (v >= 0 ? '+' : '') + short(v), `${counts.flips} flips gelogd`],
+          ['Tax paid', counts.taxPaid, (v) => short(v), 'gold sink, al verrekend'],
         ].map(([l, v, f, s], i) => (
           <div key={l} className="card rise stat" style={delay(i, 0.04, 0.05)}>
             <div className="lbl">{l}</div>
@@ -269,9 +269,9 @@ export default function GE({ query }) {
               <thead>
                 <tr>
                   <th style={{ minWidth: 250 }}>Item</th>
-                  <th className="r">Koop</th><th className="r">Verkoop</th><th className="r">Tax</th>
-                  {head('margin', 'Marge')}{head('roi', 'ROI')}<th className="r">Limit</th>{head('vol', 'Vol/u')}
-                  {preset === 'alch' && !q ? <th className="r">Alch-winst</th> : head('profit', 'Winst/4u')}
+                  <th className="r">Buy</th><th className="r">Sell</th><th className="r">Tax</th>
+                  {head('margin', 'Margin')}{head('roi', 'ROI')}<th className="r">Limit</th>{head('vol', 'Vol/h')}
+                  {preset === 'alch' && !q ? <th className="r">Alch-winst</th> : head('profit', 'Profit/4h')}
                 </tr>
               </thead>
               <tbody>
@@ -301,7 +301,7 @@ export default function GE({ query }) {
           </div>
         )}
         <div className="row wrap between small dim" style={{ padding: '12px 16px', borderTop: '1px solid var(--line)' }}>
-          <span>Winst/4u = marge × min(buy limit, uurvolume). Koop = instant-sell-prijs, verkoop = instant-buy-prijs.</span>
+          <span>Profit/4h = marge × min(buy limit, uurvolume). Koop = instant-sell-prijs, verkoop = instant-buy-prijs.</span>
           <span>Bron: RuneScape Wiki real-time prices</span>
         </div>
       </section>
@@ -336,8 +336,8 @@ function Journal({ byId }) {
     <section className="card rise" style={{ animationDelay: '.2s' }}>
       <div className="row wrap between" style={{ marginBottom: 14 }}>
         <div className="col" style={{ gap: 2 }}>
-          <h2 className="h">Flip-journaal</h2>
-          <span className="small muted">Totaal {mine.length} flips · netto <span className={total >= 0 ? 'up' : 'down'}>{(total >= 0 ? '+' : '') + short(total)}</span></span>
+          <h2 className="h">Flip journal</h2>
+          <span className="small muted">Total {mine.length} flips · netto <span className={total >= 0 ? 'up' : 'down'}>{(total >= 0 ? '+' : '') + short(total)}</span></span>
         </div>
         {game === 'osrs' && <button className="btn sm" onClick={() => setImp(true)}><Icon name="refresh" size={14} /> Importeer uit Flipping Utilities</button>}
       </div>
@@ -345,9 +345,9 @@ function Journal({ byId }) {
       <form onSubmit={add} className="grid ge-logform" style={{ gridTemplateColumns: 'minmax(180px,2fr) repeat(3, minmax(100px,1fr)) auto', gap: 10, marginBottom: 14 }}>
         <input className="input" list="ge-items" placeholder="Item" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} aria-label="Item" />
         <datalist id="ge-items">{Object.values(byId).slice(0, 4000).map((i) => <option key={i.id} value={i.name} />)}</datalist>
-        <input className="input mono" type="number" placeholder="Aantal" value={form.qty} onChange={(e) => setForm({ ...form, qty: e.target.value })} aria-label="Aantal" />
-        <input className="input mono" type="number" placeholder="Koopprijs" value={form.buy} onChange={(e) => setForm({ ...form, buy: e.target.value })} aria-label="Koopprijs" />
-        <input className="input mono" type="number" placeholder="Verkoopprijs" value={form.sell} onChange={(e) => setForm({ ...form, sell: e.target.value })} aria-label="Verkoopprijs" />
+        <input className="input mono" type="number" placeholder="Amount" value={form.qty} onChange={(e) => setForm({ ...form, qty: e.target.value })} aria-label="Amount" />
+        <input className="input mono" type="number" placeholder="Buy price" value={form.buy} onChange={(e) => setForm({ ...form, buy: e.target.value })} aria-label="Buy price" />
+        <input className="input mono" type="number" placeholder="Sell price" value={form.sell} onChange={(e) => setForm({ ...form, sell: e.target.value })} aria-label="Sell price" />
         <button className="btn primary" type="submit"><Icon name="plus" size={16} /> Log</button>
       </form>
       {mine.length > 0 && (
@@ -371,7 +371,7 @@ function Journal({ byId }) {
       {!mine.length ? <Empty icon="book" title="Nog geen flips">Log je trades om te zien welke items en strategieën echt geld opleveren.</Empty> : (
         <div className="scroll-x">
           <table className="dt">
-            <thead><tr><th>Item</th><th className="r">Aantal</th><th className="r">Koop</th><th className="r">Verkoop</th><th className="r">Tax</th><th className="r">Winst</th><th>Wanneer</th><th /></tr></thead>
+            <thead><tr><th>Item</th><th className="r">Amount</th><th className="r">Buy</th><th className="r">Sell</th><th className="r">Tax</th><th className="r">Profit</th><th>Wanneer</th><th /></tr></thead>
             <tbody>
               {mine.slice(0, 80).map((j) => {
                 const p = (j.sell - tax(j.sell) - j.buy) * j.qty;

@@ -8,7 +8,7 @@ import { short } from '../lib/format.js';
 import { newlyReached, markDone } from '../lib/goals.js';
 import { href } from '../lib/router.js';
 
-const nameOf = (g) => (g.type === 'skill' ? goalLabel(g) : g.type === 'gp' ? `${short(g.amount)} vermogen` : g.type === 'item' ? `Koop ${g.name}` : g.title);
+const nameOf = (g) => (g.type === 'skill' ? goalLabel(g) : g.type === 'gp' ? `${short(g.amount)} wealth` : g.type === 'item' ? `Buy ${g.name}` : g.title);
 
 // Vinkt doelen af zodra je ze gehaald hebt (skill, quest, GP, item en plannen), onthoudt de datum (voor Progressie)
 // en meldt het: een toast "Doel behaald" en een regel in de bel.

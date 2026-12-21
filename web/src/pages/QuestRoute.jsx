@@ -61,7 +61,7 @@ export default function QuestRoute() {
             : <p className="qr-big"><SkillIcon skill={j.skill} size={38} /><span>{nl(j.xp)} {j.skill}-XP</span></p>)}
           <p className="qr-text">{[...first.jumps.map((x) => `${nl(x.xp)} ${x.skill}-XP`).slice(0, 3), ...choice(first), first.qp ? `${first.qp} quest point${first.qp === 1 ? '' : 's'}` : null].filter(Boolean).join(', ')}. Je hebt alle levels en eerdere quests die nodig zijn.</p>
           {first.m?.length > 0 && <p className="qr-text">Controleer zelf nog: {first.m.join('; ')}.</p>}
-          <div className="row wrap" style={{ gap: 10 }}><a className="btn primary" href={href('quests', first.n)}>Bekijk de stappen</a><a className="btn qr-ghost" href={href('quests')}>Alle quests</a></div>
+          <div className="row wrap" style={{ gap: 10 }}><a className="btn primary" href={href('quests', first.n)}>Bekijk de stappen</a><a className="btn qr-ghost" href={href('quests')}>All quests</a></div>
         </div>
         {plan.gains.length > 0 && (
           <div className="qr-gains">

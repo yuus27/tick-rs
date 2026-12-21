@@ -265,7 +265,7 @@ function OsrsGear() {
 
             <section className="card col" style={{ gap: 10 }}>
               <div className="row between wrap" style={{ gap: 10 }}>
-                <h2 className="h">Beste upgrade per GP</h2>
+                <h2 className="h">Best upgrade per GP</h2>
                 <div className="row wrap" style={{ gap: 10 }}>
                   <input className="input mono" style={{ width: 150, height: 36 }} placeholder="Budget, bv. 50m" value={budget} onChange={(e) => { setBudget(e.target.value); set((o) => ({ ...o, budget: e.target.value })); }} aria-label="Budget" />
                   <label className="row" style={{ gap: 8 }}><Toggle on={onlyWearable} onChange={setOnlyWearable} label="Alleen wat ik kan dragen" /><span className="small">Alleen wat ik kan dragen</span></label>

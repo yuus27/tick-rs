@@ -197,6 +197,8 @@ const __rs3data = (q) => {
       { page_name: 'Torva helm', page_name_sub: 'Torva helm#broken', equipment_tier: 80, equipment_slot: 'head', combat_class: 'melee', equipment_type: 'Power armour', weapon_damage: '0' },
     ] };
   }
+  if (q.startsWith("bucket('infobox_title')")) { const t = (name, position, source, notes, c, comma = '') => ({ page_name: name, json: JSON.stringify({ name, position, source, notes, category: 'Test', title: position === 'Prefix' ? `<span><span style="color:${c}">${name}</span> [Name]</span>` : `<span>[Name]${comma} <span style="color:${c}">${name}</span></span>` }) }); return { bucket: [t('Duke', 'Prefix', 'Quest', '[[New Foundations]]', '#C86400'), t('Duchess', 'Prefix', 'Quest', '[[New Foundations]]', '#c86400'), t('the Red', 'Suffix', 'Quest', '[[Demon Slayer]]', '#F50202'), t('the Blue', 'Suffix', 'Quest', '[[Demon Slayer]]', '#4040FF'), t('Don', 'Prefix', 'Quest', '[[Haunted Mine]]', '#C12006'), t('of the Elves', 'Suffix', 'Quest', '[[Watchtower]]', '#00FFFF'), t('Attacker', 'Prefix', 'Minigames / D&Ds', '[[Barbarian Assault]]', '#C12006')] }; }
+  if (q.startsWith("bucket('dropsline')") && q.includes("where('page_name'")) { const n = q.match(/where\('page_name','(.*?)'\)/)[1].replace(/\\/g, ''); const d = (i, r, lo = 1, hi = lo, v = 'Normal') => ({ item_name: i, drop_json: JSON.stringify({ 'Dropped from': `${n}#${v}`, Rarity: r, 'Quantity Low': lo, 'Quantity High': hi, Rolls: 1, 'Dropped item': i }) }); return { bucket: [d('Dragon bones', 'Always', 2), d('Nature rune', '10/128', 100, 200), d('Abyssal whip', '1/500'), d('Boss trophy', '1/10'), d('Abyssal whip', '1/100', 1, 1, 'Hard mode')] }; }
   if (q.startsWith("bucket('dropsline')") && q.includes('infobox_bonuses')) {
     const d = (item, from, r) => ({ item_name: item, page_name: from, drop_json: JSON.stringify({ 'Dropped from': from + '#Normal', Rarity: r, 'Dropped item': item }) });
     return { bucket: [d('Bandos chestplate', 'General Graardor', '1/384'), d('Torva platebody', 'Nex', '1/50'), d('Omni guard', 'Rasial, the First Necromancer', '1/500'), d('Zaros godsword', 'Nex: Angel of Death', '1/320'), d('Rune platebody', 'Steel dragon', '1/128')] };
@@ -250,7 +252,9 @@ const __rs3data = (q) => {
   ] };
   return null;
 };
+const __upd = [['Update:Whip Rebalance', 3], ['Update:Winter Patch Notes', 10]];
 const __bucket = (u) => {
+  if (String(u.searchParams.get('query')).startsWith("bucket('update')")) return { bucket: __upd.map(([page_name, d]) => ({ page_name, date: Math.floor(Date.now() / 864e5 - d) * 86400 })) };
   const q = u.searchParams.get('query') || '';
   if (u.host === 'runescape.wiki' && q.includes('.offset(')) { const r = __rs3data(q); if (r) return r; }
   if (q.includes("'dropsline'")) {
@@ -346,6 +350,7 @@ globalThis.fetch = async (input, init) => {
   if (u.host === 'raw.githubusercontent.com' && u.pathname.includes('/data/training/')) return new Response('nf', { status: 404 });
   if (u.host.endsWith('runescape.wiki') && u.pathname === '/api.php' && u.searchParams.get('action') === 'bucket') return json(__bucket(u));
   if (u.host.endsWith('runescape.wiki') && u.pathname === '/api.php' && u.searchParams.get('prop') === 'wikitext') { const t = u.searchParams.get('page'); return json({ parse: { title: t, wikitext: { '*': __wt[t] || 'Een item.' } } }); }
+  if (u.host === 'runescape.wiki' && String(u.searchParams.get('titles')).startsWith('Update:')) return json({ query: { pages: __upd.map(([title], i) => ({ title, revisions: [{ slots: { main: { content: `[[File:${title.slice(7)} update header.png|580px]]\n${i ? 'We gave [[Dragon bones]] a fix.' : 'The [[Abyssal whip]] now hits harder. Nature runes too.'}` } } }] })) } });
   if (u.host === 'runescape.wiki' && u.searchParams.get('titles') === 'Module:Questreq/data') return json({ query: { pages: [{ revisions: [{ slots: { main: { content: 'local quests = {\n["Watchtower"] = {},\n["Haunted Mine"] = {},\n["Fishing Contest"] = {},\n["Mourning\'s End Part II"] = {"Watchtower"},\n}' } } }] }] } });
   if (u.host === 'runescape.wiki' && u.searchParams.get('cmtitle') === 'Category:Seasonal quests') return json({ query: { categorymembers: [{ title: 'Great Egg-spectations' }] } });
   if (u.host === 'runescape.wiki' && u.searchParams.get('prop') === 'pageimages' && u.searchParams.get('piprop') === 'name') return json({ query: { pages: (u.searchParams.get('titles') || '').split('|').map((t) => ({ title: t, pageimage: t.replace(/ /g, '_') + '.png' })) } });

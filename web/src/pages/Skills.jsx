@@ -61,8 +61,8 @@ export default function Skills() {
         <section className="grid g4">
           <div className="card rise stat"><div className="lbl">Total level</div><div className="val num"><CountUp value={player.data.total?.level} /></div></div>
           <div className="card rise stat" style={delay(1, 0, 0.06)}><div className="lbl">Total XP</div><div className="val num"><CountUp value={player.data.total?.xp} format={(v) => short(v)} /></div></div>
-          <div className="card rise stat" style={delay(2, 0, 0.06)}><div className="lbl">Skills op {capLabel}</div><div className="val num"><CountUp value={maxed} /> <span className="muted" style={{ fontSize: 18 }}>/ {cfg.skills.length}</span></div></div>
-          <div className="card rise stat" style={delay(3, 0, 0.06)}><div className="lbl">XP tot all-{capLabel}</div><div className="val num"><CountUp value={remaining} format={(v) => short(v)} /></div></div>
+          <div className="card rise stat" style={delay(2, 0, 0.06)}><div className="lbl">Skills at {capLabel}</div><div className="val num"><CountUp value={maxed} /> <span className="muted" style={{ fontSize: 18 }}>/ {cfg.skills.length}</span></div></div>
+          <div className="card rise stat" style={delay(3, 0, 0.06)}><div className="lbl">XP to all-{capLabel}</div><div className="val num"><CountUp value={remaining} format={(v) => short(v)} /></div></div>
         </section>
       )}
 

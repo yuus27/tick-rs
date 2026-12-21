@@ -27,7 +27,7 @@ export default function TopNav({ section }) {
           <a className="v3-brand" href="#/" aria-label="tick. overzicht">tick.</a>
           <nav className="v3-tabs" aria-label="Hoofdmenu">
             {PLACES.map((p) => <a key={p.key} href={`#/${p.pages[0][0]}`} className={tab === p.key ? 'on' : ''} aria-current={tab === p.key ? 'true' : undefined}>{p.label}</a>)}
-            <button type="button" onClick={() => setMenu(true)} aria-haspopup="dialog" aria-expanded={menu}>Alles</button>
+            <button type="button" onClick={() => setMenu(true)} aria-haspopup="dialog" aria-expanded={menu}>All pages</button>
           </nav>
           <Topbar />
           <a className={`btn sm icon ${section === 'settings' ? 'primary' : ''}`} href="#/settings" aria-label="Instellingen" title="Instellingen"><Icon name="gear" size={16} /></a>

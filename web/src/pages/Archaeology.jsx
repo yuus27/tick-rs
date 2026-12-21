@@ -42,21 +42,21 @@ export default function Archaeology() {
         <>
           <div className="grid g2" style={{ alignItems: 'start' }}>
             <section className="card col" style={{ gap: 8 }}>
-              <h2 className="h">Beste hotspots</h2>
+              <h2 className="h">Best hotspots</h2>
               {hotspots.map((h) => (
                 <div key={h.n} className="list-row row between" style={{ gap: 10, padding: '8px 4px' }}>
                   <span className="col" style={{ gap: 1, minWidth: 0 }}>
                     <a href={href('wiki', h.n)} style={{ fontWeight: 600 }}>{h.n}</a>
                     <span className="small dim">{h.d || h.s} · level {h.l} · {h.mat.slice(0, 3).join(', ')}</span>
                   </span>
-                  <span className="row" style={{ gap: 8 }}><span className="mono small">{h.x.toLocaleString("nl-NL", { maximumFractionDigits: 1 })} XP</span><ShowOnMap page={h.n} label={h.n} className="btn sm ghost">Kaart</ShowOnMap></span>
+                  <span className="row" style={{ gap: 8 }}><span className="mono small">{h.x.toLocaleString("nl-NL", { maximumFractionDigits: 1 })} XP</span><ShowOnMap page={h.n} label={h.n} className="btn sm ghost">Map</ShowOnMap></span>
                 </div>
               ))}
               {!hotspots.length && <span className="small dim">Geen hotspots gevonden.</span>}
               <span className="small dim">XP per keer graven, van de wiki. Hoger is meestal beter, maar je mattock en outfit tellen ook mee.</span>
             </section>
             <section className="card col" style={{ gap: 8 }}>
-              <h2 className="h">Restaureren</h2>
+              <h2 className="h">Restoring</h2>
               {!restoreRows ? <SkelRows n={4} h={40} /> : restoreRows.map((r) => (
                 <div key={r.o} className="list-row row between" style={{ gap: 10, padding: '8px 4px' }}>
                   <span className="col" style={{ gap: 1, minWidth: 0 }}>
@@ -71,7 +71,7 @@ export default function Archaeology() {
           </div>
 
           <section className="card col" style={{ gap: 10 }}>
-            <div className="row between wrap"><h2 className="h">Collecties</h2><span className="small dim">Vink aan welke artefacten je hebt; tick. laat zien wat je nog mist</span></div>
+            <div className="row between wrap"><h2 className="h">Collections</h2><span className="small dim">Vink aan welke artefacten je hebt; tick. laat zien wat je nog mist</span></div>
             {collections.slice(0, 30).map((c) => (
               <div key={c.n} className={`tk-grow ${openCol === c.n ? 'open' : ''}`}>
                 <button type="button" className="tk-grow-main" onClick={() => setOpenCol(openCol === c.n ? null : c.n)} aria-expanded={openCol === c.n}>

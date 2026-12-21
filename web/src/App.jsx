@@ -54,6 +54,9 @@ const PAGES = {
   Archaeology: () => import('./pages/Archaeology.jsx').catch(reloadOnce),
   Clues: () => import('./pages/Clues.jsx').catch(reloadOnce),
   QuestRoute: () => import('./pages/QuestRoute.jsx').catch(reloadOnce),
+  Bosses: () => import('./pages/Bosses.jsx').catch(reloadOnce),
+  Patch: () => import('./pages/Patch.jsx').catch(reloadOnce),
+  Titles: () => import('./pages/Titles.jsx').catch(reloadOnce),
   Wrapped: () => import('./pages/Wrapped.jsx').catch(reloadOnce),
 };
 const GE = lazy(PAGES.GE);
@@ -83,6 +86,9 @@ const Invention = lazy(PAGES.Invention);
 const Archaeology = lazy(PAGES.Archaeology);
 const Clues = lazy(PAGES.Clues);
 const QuestRoute = lazy(PAGES.QuestRoute);
+const Bosses = lazy(PAGES.Bosses);
+const Patch = lazy(PAGES.Patch);
+const Titles = lazy(PAGES.Titles);
 const Wrapped = lazy(PAGES.Wrapped);
 
 function prefetchPages() {
@@ -129,6 +135,9 @@ function View({ route }) {
     case 'archaeology': return <Archaeology />;
     case 'clues': return <Clues />;
     case 'questroute': return <QuestRoute />;
+    case 'bosses': return <Bosses boss={b} />;
+    case 'patch': return <Patch />;
+    case 'titles': return <Titles />;
     case 'wrapped': return <Wrapped />;
     default: return <div className="page"><div className="card"><ErrorBox error={new Error('Pagina bestaat niet')} /></div></div>;
   }
@@ -204,7 +213,7 @@ export default function App() {
       <MusicEngine section={route.parts[0] || ''} />
       {!v3 && <div className="ambient" aria-hidden="true"><div className="orb a" /><div className="orb b" /><div className="grain" /></div>}
       <div className="shell">
-        {v3 && !['questroute', 'wrapped', 'map'].includes(section) && <div className={`v3-place ${section === '' || section === 'skills' ? 'tall' : ''}`} aria-hidden="true"><img key={artUrl(game, place, skillPlace)} src={artUrl(game, place, skillPlace)} alt="" onError={hideImg} /></div>}
+        {v3 && !['questroute', 'wrapped', 'map', 'patch'].includes(section) && <div className={`v3-place ${['', 'skills', 'bosses'].includes(section) ? 'tall' : ''}`} aria-hidden="true"><img key={artUrl(game, place, skillPlace)} src={artUrl(game, place, skillPlace)} alt="" onError={hideImg} /></div>}
         {!v3 && <Sidebar section={section} />}
         <div className="content">
           {v3 ? <TopNav section={section} /> : <Topbar />}

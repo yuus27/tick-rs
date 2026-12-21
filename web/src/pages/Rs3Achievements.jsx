@@ -57,9 +57,9 @@ export default function Rs3Achievements() {
       {data.error ? <ErrorBox error={data.error} onRetry={data.reload} /> : !judged ? <SkelRows n={6} h={48} /> : (
         <>
           <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12 }}>
-            <div className="card stat col"><span className="lbl">Behaald</span><span className="val num">{nl(totals.done)}</span><span className="small dim">van {nl(totals.total)}</span></div>
+            <div className="card stat col"><span className="lbl">Completed</span><span className="val num">{nl(totals.done)}</span><span className="small dim">van {nl(totals.total)}</span></div>
             <div className="card stat col"><span className="lbl">RuneScore</span><span className="val num">{nl(totals.rsDone)}</span><span className="small dim">van {nl(totals.rs)}</span></div>
-            <div className="card stat col"><span className="lbl">Nu te halen</span><span className="val num acc">{nl(totals.ready)}</span><span className="small dim">je voldoet aan alle eisen</span></div>
+            <div className="card stat col"><span className="lbl">Available now</span><span className="val num acc">{nl(totals.ready)}</span><span className="small dim">je voldoet aan alle eisen</span></div>
           </div>
           {!synced && !mine && doneSet.size === 0 && <span className="small dim">Jagex geeft je achievements niet door aan andere apps. Vink af wat je al hebt; tick. onthoudt het per account. Gebruik je WikiSync in de RS3-client, dan komt het vanzelf.</span>}
           <section className="card col" style={{ gap: 10 }}>
@@ -73,7 +73,7 @@ export default function Rs3Achievements() {
                 {[['ready', 'Nu te halen'], ['locked', 'Nog niet'], ['done', 'Behaald'], ['all', 'Alles']].map(([k, l]) => <button key={k} type="button" className={view === k ? 'on' : ''} onClick={() => setView(k)}>{l}</button>)}
               </div>
               <input className="input" style={{ maxWidth: 260 }} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Zoek een achievement…" aria-label="Zoek een achievement" />
-              {view === 'all' && <span className="row" style={{ gap: 8 }}><span className="small">Behaalde verbergen</span><Toggle on={hideDone} onChange={setHideDone} label="Behaalde verbergen" /></span>}
+              {view === 'all' && <span className="row" style={{ gap: 8 }}><span className="small">Hide completed</span><Toggle on={hideDone} onChange={setHideDone} label="Hide completed" /></span>}
             </div>
             <div className="col" style={{ gap: 4 }}>
               {list.map((a) => {
@@ -104,7 +104,7 @@ export default function Rs3Achievements() {
               {!list.length && <span className="small dim">Niets in deze weergave.</span>}
             </div>
           </section>
-          <span className="small dim">{nl(totals.total)} achievements met hun eisen van de RuneScape Wiki. "Nu te halen" = je hebt de skills en quests die de wiki noemt; sommige achievements hebben ook iets nodig wat niet in de eisen staat.</span>
+          <span className="small dim">{nl(totals.total)} achievements met hun eisen van de RuneScape Wiki. "Available now" = je hebt de skills en quests die de wiki noemt; sommige achievements hebben ook iets nodig wat niet in de eisen staat.</span>
         </>
       )}
     </div>

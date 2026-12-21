@@ -109,7 +109,7 @@ export default function BuyVsGrind() {
         </label>
         <div className="col" style={{ gap: 6, padding: 14, borderRadius: 14, background: 'var(--bg2)', border: '1px solid var(--line)' }}>
           <span className="small muted">Jouw GP per uur</span>
-          <div className="seg" style={{ alignSelf: 'flex-start' }}><button style={{ padding: '0 9px', whiteSpace: 'nowrap' }} className={gpSrc === 'best' ? 'on' : ''} onClick={() => setGpSrc('best')}>Beste methode</button><button style={{ padding: '0 9px', whiteSpace: 'nowrap' }} className={gpSrc === 'manual' ? 'on' : ''} onClick={() => setGpSrc('manual')}>Zelf</button></div>
+          <div className="seg" style={{ alignSelf: 'flex-start' }}><button style={{ padding: '0 9px', whiteSpace: 'nowrap' }} className={gpSrc === 'best' ? 'on' : ''} onClick={() => setGpSrc('best')}>Best method</button><button style={{ padding: '0 9px', whiteSpace: 'nowrap' }} className={gpSrc === 'manual' ? 'on' : ''} onClick={() => setGpSrc('manual')}>Zelf</button></div>
           {gpSrc === 'best' ? <span className="small" title={best?.name}>{best ? <><b className="acc">{short(best.profit)}</b> · {best.name}</> : money.loading ? 'laden…' : 'geen methode gevonden'}</span>
             : <input className="input mono" style={{ height: 36 }} type="number" value={manualGp} onChange={(e) => setManualGp(e.target.value)} aria-label="GP per uur" />}
         </div>
@@ -123,17 +123,17 @@ export default function BuyVsGrind() {
           <div className="row between"><span style={{ fontWeight: 700 }}>Kopen</span>{winner === 'buy' && <span className="tag ok">Sneller</span>}</div>
           <div className="row between small"><span className="muted">{nl(actions)}× {method.items.map(([n, q]) => `${q !== 1 ? q + '× ' : ''}${n}`).join(' + ')}</span><span className="mono">{Number.isFinite(unit) ? `${nl(unit)} gp/actie` : 'prijs onbekend'}</span></div>
           <div className="row between"><span className="muted">Totale kosten</span><span className="num" style={{ fontSize: 22 }}>{cost != null ? <CountUp value={cost} format={(v) => short(v)} ms={700} /> : '–'}</span></div>
-          <div className="row between small"><span className="muted">Geld verdienen</span><span className="mono">{earnH != null ? `${earnH.toLocaleString('nl-NL', { maximumFractionDigits: 1 })} u` : '–'}</span></div>
+          <div className="row between small"><span className="muted">Money making</span><span className="mono">{earnH != null ? `${earnH.toLocaleString('nl-NL', { maximumFractionDigits: 1 })} u` : '–'}</span></div>
           <div className="row between small"><span className="muted">Trainen</span><span className="mono">{trainH.toLocaleString('nl-NL', { maximumFractionDigits: 1 })} u</span></div>
           <div className="bar" style={{ height: 10 }}><i style={{ width: `${((buyH || 0) / maxH) * 100}%`, background: winner === 'buy' ? 'var(--up)' : 'var(--acc)' }} /></div>
-          <div className="row between"><span style={{ fontWeight: 600 }}>Totaal</span><span className="num" style={{ fontSize: 26 }}>{buyH != null ? `${buyH.toLocaleString('nl-NL', { maximumFractionDigits: 1 })} uur` : '–'}</span></div>
+          <div className="row between"><span style={{ fontWeight: 600 }}>Total</span><span className="num" style={{ fontSize: 26 }}>{buyH != null ? `${buyH.toLocaleString('nl-NL', { maximumFractionDigits: 1 })} uur` : '–'}</span></div>
         </div>
         <div className="col" style={{ gap: 12, padding: 18, borderRadius: 16, background: 'var(--bg2)', border: `1px solid ${winner === 'grind' ? 'color-mix(in srgb, var(--up) 45%, transparent)' : 'var(--line)'}` }}>
           <div className="row between"><span style={{ fontWeight: 700 }}>Grinden (gratis)</span>{winner === 'grind' && <span className="tag ok">Sneller</span>}</div>
           <span className="small muted">{freeH == null ? 'Vul hierboven de XP/u van je gratis methode in (bv. bones uit kills, Wintertodt, Mahogany Homes).' : `${nl(xp)} XP ÷ ${nl(Number(freeRate))} XP/u`}</span>
           <div className="grow" />
           <div className="bar" style={{ height: 10 }}><i style={{ width: `${((freeH || 0) / maxH) * 100}%`, background: winner === 'grind' ? 'var(--up)' : 'var(--blue)' }} /></div>
-          <div className="row between"><span style={{ fontWeight: 600 }}>Totaal</span><span className="num" style={{ fontSize: 26 }}>{freeH != null ? `${freeH.toLocaleString('nl-NL', { maximumFractionDigits: 1 })} uur` : '–'}</span></div>
+          <div className="row between"><span style={{ fontWeight: 600 }}>Total</span><span className="num" style={{ fontSize: 26 }}>{freeH != null ? `${freeH.toLocaleString('nl-NL', { maximumFractionDigits: 1 })} uur` : '–'}</span></div>
         </div>
       </div>
       {winner && (

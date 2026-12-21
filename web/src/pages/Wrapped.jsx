@@ -37,9 +37,9 @@ export default function Wrapped() {
     } catch { toast('De afbeelding kon niet worden gemaakt', 'warn'); } finally { setBusy(false); }
   };
   const facts = [
-    ['Levels omhoog', nl(w.levels)], ['Quests voltooid', nl(w.quests)], ['Sessies', nl(w.sessions)],
-    ['Langste sessie', `${(w.longest.ms / 36e5).toLocaleString('nl-NL', { maximumFractionDigits: 1 })} uur`, day(w.longest.at)],
-    ...(w.gp ? [['GE-winst', `${short(w.gp)} gp`]] : []),
+    ['Levels gained', nl(w.levels)], ['Quests completed', nl(w.quests)], ['Sessions', nl(w.sessions)],
+    ['Longest session', `${(w.longest.ms / 36e5).toLocaleString('nl-NL', { maximumFractionDigits: 1 })} uur`, day(w.longest.at)],
+    ...(w.gp ? [['GE profit', `${short(w.gp)} gp`]] : []),
   ];
   return (
     <div className="page">

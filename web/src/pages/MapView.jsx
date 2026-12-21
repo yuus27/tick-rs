@@ -29,7 +29,7 @@ const WikiTiles = L.TileLayer.extend({
 });
 
 const STATUS = {
-  done: { label: 'Voltooid', color: '#4ADE9A' },
+  done: { label: 'Completed', color: '#4ADE9A' },
   started: { label: 'Bezig', color: '#6CB4FF' },
   none: { label: 'Nog niet gestart', color: null }, // accentkleur van het spel
 };
@@ -672,7 +672,7 @@ export default function MapView({ query }) {
 
               <div className="tk-mapbox col" style={{ gap: 8 }}>
                 <button className="tk-mappick row between" onClick={() => setPickOpen((v) => !v)} aria-expanded={pickOpen}>
-                  <span className="col" style={{ gap: 0, minWidth: 0 }}><span className="small dim">Kaart</span><b className="ellipsis">{mapName(current) || '…'}</b></span>
+                  <span className="col" style={{ gap: 0, minWidth: 0 }}><span className="small dim">Map</span><b className="ellipsis">{mapName(current) || '…'}</b></span>
                   <Icon name={pickOpen ? 'x' : 'search'} size={15} />
                 </button>
                 {pickOpen && (

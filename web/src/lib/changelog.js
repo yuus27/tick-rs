@@ -4,6 +4,17 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.26.0',
+    title: 'Boss ladder, Patch impact en Titles',
+    items: [
+      { icon: 'sword', text: 'Boss ladder (RS3): 31 bosses op een rij, welke jij aankunt, wat je nog mist en wat een kill gemiddeld oplevert. Elke boss heeft een eigen pagina met drops, kansen en eisen.', to: '#/bosses' },
+      { icon: 'chart', text: 'Patch impact (RS3): zie per game-update wat er met de prijs van jouw items gebeurde, en welke items de update zelf noemt.', to: '#/patch' },
+      { icon: 'star', text: 'Titles (RS3): je naam in de echte titelkleuren, en welke quest je volgende titles oplevert.', to: '#/titles' },
+      { icon: 'spark', text: 'Nieuw ontwerp (preview): Wealth, Goals, Quests, Sessions en Progress zijn omgebouwd, en de andere pagina\'s kregen dezelfde rustige stijl.' },
+      { icon: 'check', text: 'Gametermen zijn nu Engels, zoals in de game zelf: Wealth, Goals, Progress, Money making, Buy, Sell en Margin. De uitleg blijft Nederlands.' },
+    ],
+  },
+  {
     v: '0.25.2',
     title: 'Niets meer achter de vensterknoppen',
     items: [

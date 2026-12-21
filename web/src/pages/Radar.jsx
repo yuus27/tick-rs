@@ -12,14 +12,14 @@ export default function Radar() {
     if ((goals || []).some((g) => g.type === 'skill' && g.game === game && g.skill === r.skill && g.level === r.to)) return;
     const s = (player.data?.skills || []).find((x) => x.name === r.skill);
     update('goals', (g) => [...(g || []), { id: Date.now().toString(36), type: 'skill', game, skill: r.skill, level: r.to, startXp: s?.xp ?? 0, createdAt: Date.now() }]);
-    toast(`Doel: ${r.skill} ${r.to}`, 'ok');
+    toast(`Goal: ${r.skill} ${r.to}`, 'ok');
   };
 
   return (
     <div className="page">
       <PageHead
         eyebrow={<><span>{cfg.label}</span><span className="dim">quest-requirements {it.reqSource ? `via “${it.reqSource}”` : 'uit questpagina’s'} · money making guide</span></>}
-        title="Unlock-radar"
+        title="Unlock radar"
         sub="Waar levert een paar levels het meeste nieuwe op? Gesorteerd op unlocks per XP."
       />
 
@@ -28,8 +28,8 @@ export default function Radar() {
       <section className="grid g3">
         {[
           ['Quests die je nu kunt doen', it.doable.length, 'skill-requirements gehaald', 'var(--up)'],
-          ['Bijna (≤ 8 levels weg)', it.near.length, 'max. 2 skills te kort', 'var(--acc)'],
-          ['Unlock-kansen', it.radar.length, 'skill-drempels met nieuwe content'],
+          ['Almost (≤ 8 levels weg)', it.near.length, 'max. 2 skills te kort', 'var(--acc)'],
+          ['Unlock chances', it.radar.length, 'skill-drempels met nieuwe content'],
         ].map(([l, v, s, c], i) => (
           <div key={l} className="card rise stat" style={delay(i, 0.04, 0.06)}>
             <div className="lbl">{l}</div>
@@ -45,7 +45,7 @@ export default function Radar() {
       {it.ready && (
         <>
           <section className="col" style={{ gap: 12 }}>
-            <div className="row between"><h2 className="h">Grootste unlocks voor de minste moeite</h2><span className="small muted">alleen content waarvoor maar één skill ontbreekt</span></div>
+            <div className="row between"><h2 className="h">Biggest unlocks for the least effort</h2><span className="small muted">alleen content waarvoor maar één skill ontbreekt</span></div>
             {!it.radar.length && <div className="card"><Empty icon="target" title="Niets in zicht">Geen enkele drempel opent op zichzelf nieuwe quests of methodes. Kijk bij “Bijna” hieronder.</Empty></div>}
             <div className="grid g2">
               {it.radar.slice(0, 10).map((r, i) => (
@@ -58,7 +58,7 @@ export default function Radar() {
                         <span className="small muted mono">+{r.to - r.cur} level{r.to - r.cur === 1 ? '' : 's'} · {nl(r.xp)} XP</span>
                       </div>
                     </div>
-                    {i === 0 && <span className="tag acc">Beste deal</span>}
+                    {i === 0 && <span className="tag acc">Best deal</span>}
                   </div>
                   <div className="row wrap" style={{ gap: 6 }}>
                     {r.nq > 0 && <span className="tag ok">{r.nq} quest{r.nq === 1 ? '' : 's'}</span>}
@@ -102,7 +102,7 @@ export default function Radar() {
               <span className="small dim">Voorwaarde-quests staan in de route al vóór deze quest; check ze op de questpagina.</span>
             </div>
             <div className="card rise col" style={{ animationDelay: '.25s' }}>
-              <div className="row between"><h2 className="h">Bijna</h2><span className="small muted">een paar levels te kort</span></div>
+              <div className="row between"><h2 className="h">Almost</h2><span className="small muted">een paar levels te kort</span></div>
               {!it.near.length && <Empty icon="target" title="Niets bijna">Geen quests binnen 8 levels.</Empty>}
               <div className="col" style={{ gap: 2 }}>
                 {it.near.slice(0, 14).map((q, i) => (

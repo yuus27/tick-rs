@@ -4,15 +4,15 @@ import { nl } from '../../lib/format.js';
 
 const FAMILIES = [
   ['Combat', '#ff8d78', ['Attack', 'Strength', 'Defence', 'Constitution', 'Hitpoints', 'Ranged', 'Prayer', 'Magic', 'Necromancy', 'Slayer', 'Summoning']],
-  ['Verzamelen', '#8be08f', ['Mining', 'Fishing', 'Woodcutting', 'Farming', 'Hunter', 'Divination', 'Archaeology']],
-  ['Maken', '#ffc861', ['Smithing', 'Crafting', 'Fletching', 'Construction', 'Cooking', 'Firemaking', 'Herblore', 'Runecrafting', 'Runecraft', 'Invention']],
-  ['Overig', '#86c8ff', ['Agility', 'Thieving', 'Dungeoneering', 'Sailing']],
+  ['Gathering', '#8be08f', ['Mining', 'Fishing', 'Woodcutting', 'Farming', 'Hunter', 'Divination', 'Archaeology']],
+  ['Artisan', '#ffc861', ['Smithing', 'Crafting', 'Fletching', 'Construction', 'Cooking', 'Firemaking', 'Herblore', 'Runecrafting', 'Runecraft', 'Invention']],
+  ['Support', '#86c8ff', ['Agility', 'Thieving', 'Dungeoneering', 'Sailing']],
 ];
 
 export default function Skyline({ rows, total }) {
   const by = Object.fromEntries(rows.map((r) => [r.name, r]));
   const known = new Set(FAMILIES.flatMap((f) => f[2]));
-  const fams = FAMILIES.map(([l, c, n]) => [l, c, [...n, ...(l === 'Overig' ? rows.map((r) => r.name).filter((x) => !known.has(x)) : [])].map((x) => by[x]).filter(Boolean)]);
+  const fams = FAMILIES.map(([l, c, n]) => [l, c, [...n, ...(l === 'Support' ? rows.map((r) => r.name).filter((x) => !known.has(x)) : [])].map((x) => by[x]).filter(Boolean)]);
   const max = Math.max(...rows.map((r) => r.shown || 1), 60);
   const near = rows.filter((r) => r.toNext != null && r.shown > 1).sort((a, b) => a.toNext - b.toNext).slice(0, 4);
   const best = [...rows].sort((a, b) => (b.xp ?? 0) - (a.xp ?? 0))[0];
@@ -20,7 +20,7 @@ export default function Skyline({ rows, total }) {
     <section className="v3-sky">
       <div className="v3-skytop">
         <div><h1>{nl(total)}</h1><p>totaal level{best?.shown ? `, met ${best.name} ${best.shown} als sterkste skill` : ''}</p></div>
-        {near.length > 0 && <div className="v3-near"><h2>Zo een level erbij</h2>{near.map((r) => <a key={r.name} href={href('skills', r.name)}><SkillIcon skill={r.name} size={22} /><b>{r.name} {r.shown + 1}</b><span>nog <b className="acc">{nl(r.toNext)}</b> XP</span></a>)}</div>}
+        {near.length > 0 && <div className="v3-near"><h2>Almost a level</h2>{near.map((r) => <a key={r.name} href={href('skills', r.name)}><SkillIcon skill={r.name} size={22} /><b>{r.name} {r.shown + 1}</b><span>nog <b className="acc">{nl(r.toNext)}</b> XP</span></a>)}</div>}
       </div>
       <div className="v3-fams">
         {fams.map(([l, c, list]) => (

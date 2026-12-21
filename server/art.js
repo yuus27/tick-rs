@@ -3,6 +3,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { SKILL_PLACES } from './shared/skillplaces.js';
+import { RS3_BOSSES } from './shared/rs3bosses.js';
 
 const RS3 = 'https://runescape.wiki/images/', OSRS = 'https://oldschool.runescape.wiki/images/';
 export const ART = {
@@ -10,6 +11,7 @@ export const ART = {
   'rs3-vandaag-start': [RS3, 'Lumbridge.png'], 'rs3-geld': [RS3, 'Grand_Exchange_(Varrock).png'], 'rs3-avontuur': [RS3, "War's_Retreat.png"], 'rs3-skills': [RS3, 'Max_Guild.png'],
   'osrs-vandaag': [OSRS, 'Prifddinas.png'], 'osrs-geld': [OSRS, 'Grand_Exchange.png'], 'osrs-avontuur': [OSRS, 'Darkmeyer.png'], 'osrs-skills': [OSRS, 'Farming_Guild.png'],
   'osrs-held': [OSRS, 'TzKal-Zuk.png'],
+  ...Object.fromEntries(RS3_BOSSES.map((b) => [`rs3-boss-${b.key}`, [RS3, b.img]])),
   ...Object.fromEntries(Object.entries(SKILL_PLACES).flatMap(([s, p]) => [[`rs3-skill-${s.toLowerCase()}`, [RS3, p.img]], ...(p.fig ? [[`rs3-figuur-${s.toLowerCase()}`, [RS3, p.fig]]] : [])])),
 };
 const MAX = 12 * 1024 * 1024;
@@ -23,7 +25,7 @@ export function setupArt({ app, wrap, UpstreamError, dataDir, userAgent, fetchIm
     try { const b = await fs.readFile(file); if (isPng(b)) return b; } catch { /* nog niet bewaard */ }
     const [base, name] = ART[key];
     let res;
-    try { res = await fetchImpl(base + encodeURIComponent(name), { headers: { 'User-Agent': userAgent }, signal: AbortSignal.timeout(30000) }); } catch { throw new UpstreamError(502, 'De wiki is niet bereikbaar'); }
+    try { res = await fetchImpl(base + encodeURIComponent(name.replace(/ /g, '_')), { headers: { 'User-Agent': userAgent }, signal: AbortSignal.timeout(30000) }); } catch { throw new UpstreamError(502, 'De wiki is niet bereikbaar'); }
     if (!res.ok) throw new UpstreamError(502, `Wiki gaf ${res.status}`);
     const b = Buffer.from(await res.arrayBuffer());
     if (!isPng(b) || b.length > MAX) throw new UpstreamError(502, 'Geen bruikbaar plaatje');

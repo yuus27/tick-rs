@@ -19,7 +19,7 @@ const MODES = [
   ['f2p', 'Free-to-play', 'Alleen F2P-methodes'],
   ['iron', 'Ironman', 'Zonder GE: alles zelf verzamelen'],
   ['quest', 'Questing', 'Quests met XP-beloning voor deze skill'],
-  ['main', 'Overzicht', 'Skillpagina: unlocks en mechanics'],
+  ['main', 'Overview', 'Skillpagina: unlocks en mechanics'],
 ];
 
 export { parseRange };
@@ -203,7 +203,7 @@ export default function SkillGuide({ skill, query }) {
   const ask = () => ({
     pagina: 'skills', titel: `Skill guide ${known}`,
     vragen: [TEMPLATES.skill_plan.vraag({ skill: known, level: target }), `Wat is nu de beste manier om ${known} te trainen op level ${lvl ?? '?'}, en wat heb ik daarvoor nodig?`],
-    context: { Game: cfg.short, Skill: known, 'Huidig level': lvl, 'Doel-level': target },
+    context: { Game: cfg.short, Skill: known, 'Huidig level': lvl, 'Goal level': target },
     data: [`${known}: level ${lvl ?? '?'}${xp != null ? `, ${nl(xp)} XP` : ''}; doel ${target}${toTarget != null ? ` (nog ${nl(toTarget)} XP)` : ''}`],
     tools: game === 'rs3' ? ['rs3_xp_cost', 'read_wiki_page'] : ['read_wiki_page'],
   });
@@ -211,7 +211,7 @@ export default function SkillGuide({ skill, query }) {
 
   const addGoal = () => {
     update('goals', (g) => [...(g || []), { id: Date.now().toString(36), type: 'skill', game, skill: known, level: target, startXp: xp, createdAt: Date.now() }]);
-    toast(`Doel: ${known} ${target}`, 'ok');
+    toast(`Goal: ${known} ${target}`, 'ok');
   };
 
   return (
@@ -236,7 +236,7 @@ export default function SkillGuide({ skill, query }) {
             </div>
             <span className="mono small acc">{toTarget != null ? `${nl(toTarget)} XP` : `${nl(xpFor(target, known))} XP totaal`}</span>
           </div>
-          <button className={`btn ${inGoals ? '' : 'primary'}`} onClick={addGoal} disabled={inGoals}><Icon name={inGoals ? 'check' : 'target'} size={16} /> {inGoals ? 'Staat in doelen' : `Doel: ${target}`}</button>
+          <button className={`btn ${inGoals ? '' : 'primary'}`} onClick={addGoal} disabled={inGoals}><Icon name={inGoals ? 'check' : 'target'} size={16} /> {inGoals ? 'Staat in doelen' : `Goal: ${target}`}</button>
           <AskButton ask={() => ({ ...ask(), vraag: TEMPLATES.skill_plan.vraag({ skill: known, level: target }) })} label={`Plan naar ${target}`} title={`Vraag AI: plan naar level ${target}`} />
         </div>
       </header>

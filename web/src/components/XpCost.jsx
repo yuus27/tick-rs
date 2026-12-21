@@ -24,7 +24,7 @@ function Forging({ plan }) {
       {plan.note && <span className="small warn-txt">{plan.note}</span>}
       <div style={{ overflowX: 'auto' }}>
         <table className="dt tk-calc-table">
-          <thead><tr><th>Levels</th><th>Maak</th><th className="r">XP/bar</th><th className="r">Bars</th><th className="r">Kosten</th><th className="r">Opbrengst</th><th className="r">Netto</th><th className="r">XP/u (wiki)</th><th className="r">Uren</th></tr></thead>
+          <thead><tr><th>Levels</th><th>Maak</th><th className="r">XP/bar</th><th className="r">Bars</th><th className="r">Cost</th><th className="r">Opbrengst</th><th className="r">Netto</th><th className="r">XP/u (wiki)</th><th className="r">Uren</th></tr></thead>
           <tbody>
             {plan.segments.map((g) => (
               <tr key={g.metal}>
@@ -43,7 +43,7 @@ function Forging({ plan }) {
           </tbody>
         </table>
       </div>
-      <span className="small dim">Totaal: {nl(plan.bars)} bars, {plan.net == null ? 'kosten of opbrengst nog onbekend (zie hierboven)' : <>{plan.net < 0 ? 'je verdient' : 'kost je'} ongeveer <Gp value={Math.abs(Math.round(plan.net))} size={12} /></>}, zo'n {plan.hours.toLocaleString('nl-NL', { maximumFractionDigits: 1 })} uur. Bron: <a href={href('wiki', 'Pay-to-play Smithing training')}>Pay-to-play Smithing training</a>.</span>
+      <span className="small dim">Total: {nl(plan.bars)} bars, {plan.net == null ? 'kosten of opbrengst nog onbekend (zie hierboven)' : <>{plan.net < 0 ? 'je verdient' : 'kost je'} ongeveer <Gp value={Math.abs(Math.round(plan.net))} size={12} /></>}, zo'n {plan.hours.toLocaleString('nl-NL', { maximumFractionDigits: 1 })} uur. Bron: <a href={href('wiki', 'Pay-to-play Smithing training')}>Pay-to-play Smithing training</a>.</span>
     </div>
   );
 }
@@ -93,7 +93,7 @@ export default function XpCost() {
     <section className="card col" style={{ gap: 14, marginBottom: 18 }}>
       <div className="row between wrap" style={{ gap: 10 }}>
         <div className="col" style={{ gap: 2 }}>
-          <h2 className="h">Kosten per XP</h2>
+          <h2 className="h">Cost per XP</h2>
           <span className="small muted">Alle recepten van de wiki met live GE-prijzen: wat elke XP je kost (of oplevert), en de goedkoopste route naar je doel.</span>
         </div>
         <div className="row wrap" style={{ gap: 8 }}>
@@ -135,7 +135,7 @@ export default function XpCost() {
               <AskButton label="Vraag AI" title="Vraag AI: klopt deze route, en is er een betere?" ask={() => ({
                 pagina: 'tools', titel: `Kosten per XP: ${sk} ${curLvl}–${toLevel}`,
                 vragen: [`Wat is de snelste en de goedkoopste route van ${curLvl} naar ${toLevel} ${sk}?`, `Klopt deze route van tick., en is er een betere?`],
-                context: { Skill: sk, 'Huidig level': curLvl, 'Doel-level': toLevel },
+                context: { Skill: sk, 'Huidig level': curLvl, 'Goal level': toLevel },
                 data: [`Route van tick.: ${path.steps.map((st) => `${st.from}-${st.to} ${st.m.o} (${st.actions}x${st.m.valueNote ? ', ' + st.m.valueNote : ''})`).join('; ')}; totaal ${path.total <= 0 ? 'opbrengst' : 'kosten'} ~${Math.round(Math.abs(path.total) / 1000)}K`,
                   ...(forging ? forging.segments.map((g) => `Forging ${g.from}-${g.to}: ${g.bars} ${g.bar}s (${g.xpPerBar} XP per bar), maak ${g.product || '?'}${g.items != null ? ` (${g.items} stuks)` : ''}`) : [])],
                 tools: ['rs3_xp_cost', 'get_ge_prices', 'read_wiki_page'],

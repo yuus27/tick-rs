@@ -3,10 +3,10 @@ import { SKILL_PLACES } from '../../../server/shared/skillplaces.js';
 
 export { SKILL_PLACES };
 export const PLACES = [
-  { key: 'vandaag', label: 'Vandaag', pages: [['', 'Overzicht'], ['goals', 'Doelen'], ['play', 'Nu spelen'], ['path', 'Stappenplan'], ['radar', 'Unlock-radar'], ['progress', 'Voortgang'], ['sessions', 'Sessies'], ['wrapped', 'Wrapped']] },
-  { key: 'geld', label: 'Geld', pages: [['ge', 'GE-terminal'], ['market', 'Markt-radar'], ['wealth', 'Vermogen'], ['money', 'Geld verdienen']] },
-  { key: 'avontuur', label: 'Avontuur', pages: [['quests', 'Quests'], ['questroute', 'Quest-route', 'rs3'], ['pvm', 'PvM'], ['gear', 'Gear'], ['map', 'Kaart'], ['clues', 'Clues', 'rs3'], ['diaries', { rs3: 'Achievements', osrs: 'Diaries' }], ['wiki', 'Wiki']] },
-  { key: 'skills', label: 'Skills', pages: [['skills', 'Alle skills'], ['archaeology', 'Archaeology', 'rs3'], ['invention', 'Invention', 'rs3'], ['tools', 'Calculators']] },
+  { key: 'vandaag', label: 'Today', pages: [['', 'Overview'], ['goals', 'Goals'], ['play', 'Play now'], ['path', 'Pathway'], ['radar', 'Unlock radar'], ['progress', 'Progress'], ['sessions', 'Sessions'], ['wrapped', 'Wrapped']] },
+  { key: 'geld', label: 'Money', pages: [['ge', 'GE-terminal'], ['market', 'Market radar'], ['patch', 'Patch impact', 'rs3'], ['wealth', 'Wealth'], ['money', 'Money making']] },
+  { key: 'avontuur', label: 'Adventure', pages: [['quests', 'Quests'], ['questroute', 'Quest route', 'rs3'], ['bosses', 'Boss ladder', 'rs3'], ['pvm', 'PvM'], ['gear', 'Gear'], ['map', 'Map'], ['clues', 'Clues', 'rs3'], ['diaries', { rs3: 'Achievements', osrs: 'Diaries' }], ['titles', 'Titles', 'rs3'], ['wiki', 'Wiki']] },
+  { key: 'skills', label: 'Skills', pages: [['skills', 'All skills'], ['archaeology', 'Archaeology', 'rs3'], ['invention', 'Invention', 'rs3'], ['tools', 'Calculators']] },
 ];
 const COLORS = {
   rs3: { vandaag: ['#ffd98a', '#0f150c'], geld: ['#ffb35c', '#170b09'], avontuur: ['#c9a2ff', '#130a20'], skills: ['#9af0c4', '#0b1726'] },

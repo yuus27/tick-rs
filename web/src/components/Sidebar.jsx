@@ -6,37 +6,40 @@ import { initials, nl } from '../lib/format.js';
 import { osrsCombat, rs3Combat } from '../lib/xp.js';
 
 const GROUPS = [
-  { title: 'Overzicht', items: [
+  { title: 'Overview', items: [
     { key: '', label: 'Dashboard', icon: 'home' },
-    { key: 'progress', label: 'Progressie', icon: 'chart' },
-    { key: 'play', label: 'Nu spelen', icon: 'spark' },
-    { key: 'path', label: 'Stappenplan', icon: 'steps' },
-    { key: 'radar', label: 'Unlock-radar', icon: 'route' },
-    { key: 'goals', label: 'Doelen', icon: 'target' },
+    { key: 'progress', label: 'Progress', icon: 'chart' },
+    { key: 'play', label: 'Play now', icon: 'spark' },
+    { key: 'path', label: 'Pathway', icon: 'steps' },
+    { key: 'radar', label: 'Unlock radar', icon: 'route' },
+    { key: 'goals', label: 'Goals', icon: 'target' },
   ] },
-  { title: 'Geld', items: [
+  { title: 'Money', items: [
     { key: 'ge', label: 'GE-terminal', icon: 'chart', badge: 'LIVE' },
-    { key: 'market', label: 'Markt-radar', icon: 'bell' },
-    { key: 'wealth', label: 'Vermogen', icon: 'bank' },
-    { key: 'money', label: 'Money-making', icon: 'coins' },
+    { key: 'market', label: 'Market radar', icon: 'bell' },
+    { key: 'patch', label: 'Patch impact', icon: 'chart', only: 'rs3' },
+    { key: 'wealth', label: 'Wealth', icon: 'bank' },
+    { key: 'money', label: 'Money making', icon: 'coins' },
   ] },
-  { title: 'Spel', items: [
+  { title: 'Game', items: [
     { key: 'quests', label: 'Quests', icon: 'quest' },
-    { key: 'questroute', label: 'Quest-route', icon: 'route', only: 'rs3' },
+    { key: 'questroute', label: 'Quest route', icon: 'route', only: 'rs3' },
     { key: 'skills', label: 'Skill guides', icon: 'skills' },
     { key: 'diaries', label: 'Diaries', rs3: 'Achievements', icon: 'star' },
+    { key: 'titles', label: 'Titles', icon: 'star', only: 'rs3' },
+    { key: 'bosses', label: 'Boss ladder', icon: 'sword', only: 'rs3' },
     { key: 'pvm', label: 'PvM', icon: 'sword' },
     { key: 'gear', label: 'Gear-advisor', icon: 'shield' },
-    { key: 'map', label: 'Kaart', icon: 'map' },
+    { key: 'map', label: 'Map', icon: 'map' },
     { key: 'wiki', label: 'Wiki', icon: 'book' },
   ] },
-  { title: 'Hulpmiddelen', items: [
-    { key: 'sessions', label: 'Sessies', icon: 'clock' },
+  { title: 'Tools', items: [
+    { key: 'sessions', label: 'Sessions', icon: 'clock' },
     { key: 'wrapped', label: 'Wrapped', icon: 'spark' },
     { key: 'tools', label: 'Calculators', icon: 'calc' },
     { key: 'invention', label: 'Invention', icon: 'bolt', only: 'rs3' },
     { key: 'archaeology', label: 'Archaeology', icon: 'flag', only: 'rs3' },
-    { key: 'clues', label: 'Clue-hulp', icon: 'search', only: 'rs3' },
+    { key: 'clues', label: 'Clue helper', icon: 'search', only: 'rs3' },
   ] },
 ];
 const NAV = GROUPS.flatMap((g) => g.items);

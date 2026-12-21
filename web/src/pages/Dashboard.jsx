@@ -122,7 +122,7 @@ export default function Dashboard() {
       const target = g.type === 'gp' ? g.amount : book.data?.byId?.[g.itemId]?.buy ?? book.data?.byId?.[g.itemId]?.price;
       const have = wnow ? (g.type === 'item' ? wnow.cashNow : wnow.total) : null;
       prog = target && have != null ? Math.max(0, Math.min(1, have / target)) : 0;
-      label = g.type === 'gp' ? `${short(g.amount)} vermogen` : `Koop ${g.name}`;
+      label = g.type === 'gp' ? `${short(g.amount)} wealth` : `Buy ${g.name}`;
       if (target && have != null && target > have) sub = `Nog ${short(target - have)} GP`;
     } else {
       const reqs = g.skills || [];
@@ -154,7 +154,7 @@ export default function Dashboard() {
     ['Total level', p?.total?.level, (v) => nl(v), p?.total?.rank ? `rank ${nl(p.total.rank)}` : cfg.short],
     ['Total XP', p?.total?.xp, (v) => short(v), p ? `${skills.filter((s) => s.level >= skillMax(game, s.name)).length} skills gemaxt` : cfg.short],
     ['Combat level', combat, (v) => nl(v), 'berekend uit je stats'],
-    ['Quests voltooid', qDone, (v) => nl(v), qTotal ? `van ${qTotal} · ${p.questSource}` : qDone != null ? 'handmatig bijgehouden' : 'vink ze af op Quests'],
+    ['Quests completed', qDone, (v) => nl(v), qTotal ? `van ${qTotal} · ${p.questSource}` : qDone != null ? 'handmatig bijgehouden' : 'vink ze af op Quests'],
   ];
 
   if (v3) {
@@ -219,7 +219,7 @@ export default function Dashboard() {
       <section className="grid g2">
         <div className="card rise col" style={{ animationDelay: '.25s' }}>
           <div className="row between">
-            <h2 className="h">Beste flips nu</h2>
+            <h2 className="h">Best flips now</h2>
             <a href={href('ge')} className="small" style={{ fontWeight: 600 }}>GE-terminal →</a>
           </div>
           {!m.mapping && !m.error && <div className="col" style={{ gap: 8 }}>{[0, 1, 2, 3].map((i) => <Skel key={i} h={50} />)}</div>}
@@ -243,10 +243,10 @@ export default function Dashboard() {
 
         <div className="card rise col" style={{ animationDelay: '.3s' }}>
           <div className="row between">
-            <h2 className="h">Jouw doelen</h2>
+            <h2 className="h">Your goals</h2>
             <a href={href('goals')} className="small" style={{ fontWeight: 600 }}>Alle doelen →</a>
           </div>
-          {!myGoals.length && <Empty icon="target" title="Nog geen doelen" action={<a className="btn sm primary" href={href('goals')}>Doel toevoegen</a>}>Maak van een quest of skill-level een doel; tick. knipt het op in stappen.</Empty>}
+          {!myGoals.length && <Empty icon="target" title="Nog geen doelen" action={<a className="btn sm primary" href={href('goals')}>Add goal</a>}>Maak van een quest of skill-level een doel; tick. knipt het op in stappen.</Empty>}
           <div className="col" style={{ gap: 12 }}>
             {goalRows.map(({ g, prog, label, to }, i) => (
               <a key={g.id} href={to} className="list-row rise" style={{ ...delay(i, 0.35, 0.06), flexDirection: 'column', alignItems: 'stretch', gap: 8 }}>
@@ -265,7 +265,7 @@ export default function Dashboard() {
               <h2 className="h">Skills</h2>
               <span className="small muted">Balk = voortgang naar volgend {virtual ? 'virtueel ' : ''}level (gemaxt: naar 200M XP) · klik voor de skill guide</span>
             </div>
-            {closest.length > 0 && <span className="small muted">Bijna level-up: {closest.map((c) => <b key={c.name} style={{ color: 'var(--tx)' }}> {c.name}</b>)}</span>}
+            {closest.length > 0 && <span className="small muted">Closest to level: {closest.map((c) => <b key={c.name} style={{ color: 'var(--tx)' }}> {c.name}</b>)}</span>}
           </div>
           <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(172px, 1fr))', gap: 10 }}>
             {skills.map((s, i) => (
@@ -286,7 +286,7 @@ export default function Dashboard() {
 
       <section className="grid g2">
         <div className="card rise col" style={{ animationDelay: '.4s' }}>
-          <h2 className="h">Game-updates</h2>
+          <h2 className="h">Game updates</h2>
           {updates.loading && <div className="col" style={{ gap: 8 }}>{[0, 1, 2].map((i) => <Skel key={i} h={36} />)}</div>}
           {updates.data && !updates.data.length && <span className="muted small">Geen updates gevonden.</span>}
           <div className="col" style={{ gap: 2 }}>

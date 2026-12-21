@@ -58,7 +58,7 @@ export default function Money() {
     <div className="page">
       <PageHead
         eyebrow={<><span className="dot live" /><span>{cfg.label}</span><span className="dim">money making guide · {J.loading ? `requirements per methode checken…` : `${J.checked} methodes gecontroleerd op vereist + aanbevolen + quests`}</span></>}
-        title="Money-making"
+        title="Money making"
         sub="Wat levert het meest op met jóuw stats en quests?"
         right={<div className="seg">{MODES.map(([k, l, t]) => <button key={k} title={t} className={mode === k ? 'on' : ''} onClick={() => setMode(k)}>{l}</button>)}</div>}
       />

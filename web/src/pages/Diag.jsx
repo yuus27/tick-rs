@@ -49,7 +49,7 @@ function buildTests(game, cfg, rsn) {
       const withQp = l.filter((q) => q.qp > 0).length;
       return { ok: l.length > 100 && withQp > 50, warn: (l.length > 0 && l.length <= 100) || withQp <= 50, msg: `${l.length} quests · ${f2p} F2P · ${mem} members · ${withLen} met lengte · ${withQp} met QP`, sample: l.slice(0, 3) };
     }],
-    ['Optimale route', async () => {
+    ['Optimal route', async () => {
       const r = await optimalRoute(game, (ctx.quests || []).map((q) => q.title));
       ctx.route = r;
       return { ok: r.length > 50, warn: r.length > 0 && r.length <= 50, msg: `${r.length} stappen · eerste: ${r.slice(0, 4).join(' → ')}` };
@@ -118,7 +118,7 @@ function buildTests(game, cfg, rsn) {
       }
       return { ok: found >= 4, warn: found > 0 && found < 4, msg: `${found}/${top.length} subpagina’s uitgelezen`, sample: res };
     }],
-    ['Game-updates', async () => {
+    ['Game updates', async () => {
       const u = await recentUpdates(game, 3);
       return { ok: u.length > 0, warn: !u.length, msg: u.length ? u.map((x) => `${x.title.replace(/^Update:/, '')} (${(x.date || '').slice(0, 10)})`).join(' · ') : 'geen updates gevonden' };
     }],

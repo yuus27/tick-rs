@@ -70,7 +70,7 @@ function ItemDetail({ x, levels }) {
           {x.drops.map((d) => (
             <div key={d.m} className="row between" style={{ gap: 8 }}>
               <a href={href('wiki', d.m)}>{d.m}</a>
-              <span className="row" style={{ gap: 8 }}>{d.r && <span className="small mono dim">{d.r}</span>}<ShowOnMap page={d.m} label={d.m} className="btn sm ghost">Kaart</ShowOnMap></span>
+              <span className="row" style={{ gap: 8 }}>{d.r && <span className="small mono dim">{d.r}</span>}<ShowOnMap page={d.m} label={d.m} className="btn sm ghost">Map</ShowOnMap></span>
             </div>
           ))}
         </div>

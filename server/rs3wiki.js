@@ -6,10 +6,14 @@
 //   /api/rs3/data/clues        clue-stappen met oplossing en plek op de kaart
 //   /api/rs3/data/ach          achievements met categorie, RuneScore en eisen
 //   /api/rs3/data/quests       quests met XP-beloning, eisen, vereiste quests en plaatje (voor de quest-route)
+//   /api/rs3/data/bosses       droptabel per boss van de ladder (kans, hoeveelheid)
+//   /api/rs3/data/updates      de laatste game-updates met datum, kopafbeelding en tekst
+//   /api/rs3/data/titles       alle titles met kleur, plek voor of na je naam en waar ze vandaan komen
 //   /api/rs3/slayer/<master>   de takenlijst van een Slayer master (gewicht, aantal, XP, eisen)
 // De datasets zijn groot, dus tick. bewaart ze op schijf en ververst ze op de achtergrond (na 3 dagen).
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { RS3_BOSSES } from './shared/rs3bosses.js';
 import { SLAYER_MASTERS, parseSlayerTable } from './shared/rs3slayer.js';
 
 const TTL = 3 * 24 * 3600e3;
@@ -257,6 +261,54 @@ export function compactQuests(rows, rewards, reqs, seasonal, images) {
   return out;
 }
 
+// Kans uit de wiki-notatie: "1/128", "2 × 1/500", "Always". Onbekend ("Varies") = null.
+export function dropChance(r) {
+  const t = String(r ?? '').replace(/,/g, '').replace(/<[^>]*>/g, ' ');
+  if (/always/i.test(t)) return 1;
+  const m = t.match(/([\d.]+)\s*\/\s*([\d.]+)/);
+  if (!m || !Number(m[2])) return null;
+  return Math.min(1, Number(m[1]) / Number(m[2]));
+}
+// Droptabel van één boss: [{ n: item, p: kans per rol, q: gemiddelde hoeveelheid × rollen, lo, hi }] en hoeveel rijen geen kans hebben
+export function compactBossDrops(rows, groups) {
+  const by = new Map();
+  let unknown = 0;
+  for (const r of rows) {
+    const d = parse(r.drop_json);
+    const n = d?.['Dropped item'] || r.item_name;
+    if (!d || !n || n === 'undefined') continue;
+    if (!groups.includes(String(d['Dropped from'] || '').split('#')[1] || '')) continue;
+    const p = dropChance(d.Rarity);
+    if (p == null) { unknown++; continue; }
+    const lo = num(d['Quantity Low']) || 1, hi = num(d['Quantity High']) || lo, rolls = num(d.Rolls) || 1;
+    const k = `${n}|${p}`;
+    const cur = by.get(k);
+    if (cur) { cur.q += ((lo + hi) / 2) * rolls; cur.lo = Math.min(cur.lo, lo); cur.hi = Math.max(cur.hi, hi); } else by.set(k, { n, p, q: ((lo + hi) / 2) * rolls, lo, hi });
+  }
+  return { drops: [...by.values()], unknown };
+}
+
+// Update-pagina: kopafbeelding en leesbare tekst (om jouw items in terug te vinden)
+export function compactUpdate(title, date, wikitext) {
+  const t = String(wikitext || '');
+  const im = t.match(/\[\[File:([^\]|]+ update header\.\w+)/i)?.[1];
+  const text = linkText(t.replace(/\[\[(?:File|Category):[^\]]*\]\]/gi, ' ').replace(/\[https?:\/\/\S+\s+([^\]]*)\]/g, '$1').replace(/[{}|=]/g, ' '));
+  return { n: title.replace(/^Update:/, ''), t: (num(date) || 0) * 1000, ...(im ? { im } : {}), text: text.slice(0, 60000) };
+}
+
+// Title: { n, pre (vóór je naam), c: kleur, q: quest, src, cat, how }
+export function compactTitle(json, quests) {
+  const j = parse(json);
+  if (!j?.name) return null;
+  const links = [...String(j.notes || '').matchAll(/\[\[([^\]|#]+)/g)].map((m) => m[1].trim());
+  const q = j.source === 'Quest' ? links.find((l) => quests.has(l)) : null;
+  const c = String(j.title || '').match(/color:\s*(#[0-9a-f]{6}|#[0-9a-f]{3})\b/i)?.[1];
+  return {
+    n: linkText(j.name), ...(j.position === 'Prefix' ? { pre: 1 } : {}), ...(c ? { c } : {}), ...(/\],/.test(String(j.title || '').replace(/<[^>]*>/g, '')) ? { co: 1 } : {}), ...(q ? { q } : {}),
+    src: linkText(j.source), cat: linkText(j.category), how: linkText(j.notes),
+  };
+}
+
 // ---------- ophalen met schijf-cache ----------
 
 export function setupRs3Wiki({ app, wrap, UpstreamError, api, dataDir, root = null, userAgent, fetchImpl = fetch }) {
@@ -360,6 +412,32 @@ export function setupRs3Wiki({ app, wrap, UpstreamError, api, dataDir, root = nu
       }
       return { quests: compactQuests(rows, rewards, reqs, seasonal, images) };
     },
+    bosses: async () => {
+      const out = {};
+      const todo = [...RS3_BOSSES];
+      // Een paar tegelijk, zodat de wiki geen dertig verzoeken in één keer krijgt
+      await Promise.all(Array.from({ length: 5 }, async () => {
+        for (let b = todo.shift(); b; b = todo.shift()) out[b.key] = compactBossDrops(await all(`bucket('dropsline').select('item_name','drop_json').where('page_name','${esc(b.page)}')`), b.grp);
+      }));
+      if (!Object.values(out).some((x) => x.drops.length)) throw new UpstreamError(502, 'De droptabellen konden niet worden gelezen');
+      return { bosses: out };
+    },
+    updates: async () => {
+      const j = await getJson(`${api}?action=bucket&format=json&query=${encodeURIComponent("bucket('update').select('page_name','date').where('type','Game update').orderBy('date','desc').limit(8).run()")}`);
+      const rows = arr(j?.bucket).filter((r) => r.page_name);
+      if (!rows.length) throw new UpstreamError(502, 'De game-updates konden niet worden gelezen');
+      const c = await getJson(`${api}?action=query&format=json&formatversion=2&prop=revisions&rvprop=content&rvslots=main&titles=${encodeURIComponent(rows.map((r) => r.page_name).join('|'))}`);
+      const text = new Map((c?.query?.pages || []).map((p) => [p.title, p.revisions?.[0]?.slots?.main?.content]));
+      return { updates: rows.map((r) => compactUpdate(r.page_name, r.date, text.get(r.page_name))) };
+    },
+    titles: async () => {
+      const [rows, qs] = await Promise.all([all("bucket('infobox_title').select('page_name','json')"), all("bucket('quest').select('page_name')")]);
+      const quests = new Set(qs.map((r) => r.page_name));
+      const seen = new Set();
+      const titles = [];
+      for (const r of rows) { const t = compactTitle(r.json, quests); const k = t && `${t.n}|${t.how}`; if (t && !seen.has(k)) { seen.add(k); titles.push(t); } }
+      return { titles };
+    },
     clues: async () => {
       const rows = await all("bucket('clue').select('page_name','difficulty','clue_type','title','clue','solution','requirements','location_title','location','travel','x_coordinate','y_coordinate','map_id','plane','image')");
       return { clues: rows.map(compactClue) };
@@ -368,6 +446,8 @@ export function setupRs3Wiki({ app, wrap, UpstreamError, api, dataDir, root = nu
 
   // Versie per dataset: verandert de vorm, dan begint de cache opnieuw (clues v2: paginanaam en kaartplaatje erbij)
   const VERSION = { clues: 2 };
+  // Updates verouderen snel: na een uur eerst ophalen, en alleen bij een storing de oude tonen
+  const FRESH = { updates: 3600e3 };
   const file = (name) => path.join(dir, `rs3-${name}${VERSION[name] ? `-v${VERSION[name]}` : ''}.json`);
   const refresh = (name) => {
     const cur = mem.get(name);
@@ -386,6 +466,9 @@ export function setupRs3Wiki({ app, wrap, UpstreamError, api, dataDir, root = nu
     let e = mem.get(name);
     if (!e?.data) {
       try { const disk = JSON.parse(await fs.readFile(file(name), 'utf8')); if (disk?.data) { e = { ...(mem.get(name) || {}), ...disk }; mem.set(name, e); } } catch { /* nog niet bewaard */ }
+    }
+    if (e?.data && FRESH[name] && Date.now() - e.savedAt > FRESH[name]) {
+      try { return (await (e.pending || refresh(name))).data; } catch { return e.data; }
     }
     if (e?.data) {
       if (Date.now() - e.savedAt > TTL && !e.pending) refresh(name).catch(() => {});

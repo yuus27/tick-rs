@@ -7,6 +7,8 @@ import { MAX_XP } from '../lib/xp.js';
 import { skillView, virtualOn } from '../lib/vlevels.js';
 import { SKILL_COLORS } from '../lib/games.js';
 import { wikiFile, skillCapeFile } from '../lib/theme.js';
+import Skyline from '../components/v3/Skyline.jsx';
+import { isPreview } from '../lib/places.js';
 import { useTraining, advise } from '../lib/training.js';
 
 export default function Skills() {
@@ -39,8 +41,10 @@ export default function Skills() {
   const remaining = rows.reduce((a, r) => a + (r.toCap || 0), 0);
   const capLabel = game === 'rs3' ? 'max' : '99';
 
+  const v3 = isPreview(settings) && !!player.data;
   return (
     <div className="page">
+      {v3 && <Skyline rows={rows} total={player.data.total?.level} />}
       <PageHead
         eyebrow={<><span>{cfg.label}</span><span className="tag">F2P · P2P · Ironman · Questing</span></>}
         title="Skill guides"
@@ -53,7 +57,7 @@ export default function Skills() {
 
       {!rsn && <div className="card accent rise row wrap between"><span>Vul je RSN in om je levels en voortgang te zien.</span><a className="btn primary sm" href="#/settings">Naar instellingen</a></div>}
 
-      {player.data && (
+      {player.data && !v3 && (
         <section className="grid g4">
           <div className="card rise stat"><div className="lbl">Total level</div><div className="val num"><CountUp value={player.data.total?.level} /></div></div>
           <div className="card rise stat" style={delay(1, 0, 0.06)}><div className="lbl">Total XP</div><div className="val num"><CountUp value={player.data.total?.xp} format={(v) => short(v)} /></div></div>

@@ -438,7 +438,11 @@ export default function Settings() {
         <AccountsCard g="osrs" />
         <AccountsCard g="rs3" />
       </section>
-      <ThemeCard />
+      <section className="card row wrap between" style={{ gap: 16 }}>
+        <div className="col" style={{ gap: 4, maxWidth: 640 }}><h3 className="h">Nieuw ontwerp (preview)</h3><span className="small muted">Elk deel van tick. is een plek in Gielinor, met de navigatie bovenin. Je data verandert niet en je kunt altijd terug. Overzicht, Skills en de GE-terminal zijn volledig vernieuwd; de andere pagina's hebben alleen de nieuwe stijl.</span></div>
+        <Toggle on={settings.ui === 'v3'} onChange={(v) => update('settings', (s) => ({ ...s, ui: v ? 'v3' : 'v2' }))} label="Nieuw ontwerp (preview)" />
+      </section>
+      {settings.ui !== 'v3' && <ThemeCard />}
       <section className="grid g2">
         <div className="card col" style={{ gap: 14 }}>
           <h3 className="h">Geluid</h3>

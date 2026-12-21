@@ -165,6 +165,18 @@ try {
   // Ook de lichte en de minimale thema's
   await pages(browser, 'osrs', false, { theme: 'ingame', base: 'dag' });
   await pages(browser, 'rs3', true, { theme: 'strak', base: 'schemer', accent: 'robijn' });
+  // Het nieuwe ontwerp (preview): alle pagina's, beide games, ook mobiel, en de weg terug
+  await pages(browser, 'rs3', false, { ui: 'v3', theme: 'v3', base: 'nacht' });
+  await pages(browser, 'osrs', true, { ui: 'v3', theme: 'v3', base: 'nacht' });
+  await pages(browser, 'rs3', true, { ui: 'v3', theme: 'v3', base: 'nacht' });
+  await seed('rs3');
+  const pg = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await pg.goto(`${BASE}/#/`);
+  await pg.click('text=Probeer het nieuwe ontwerp');
+  if (await pg.waitForSelector('.v3-nav', { timeout: 8000 }).catch(() => null) == null) fail('preview', 'schakelt niet in');
+  await pg.click('text=Terug naar het oude ontwerp');
+  if (await pg.waitForSelector('aside.side', { timeout: 8000 }).catch(() => null) == null) fail('preview', 'kan niet terug');
+  await pg.close();
 } finally {
   await browser.close();
 }

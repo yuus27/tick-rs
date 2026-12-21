@@ -17,6 +17,8 @@ import { usePriceBook } from '../lib/pricebook.js';
 import { wealthNow } from '../lib/wealth.js';
 import { acctKey } from '../lib/store.jsx';
 import { AskButton } from '../components/AskClaude.jsx';
+import V3Home from '../components/v3/Home.jsx';
+import { isPreview } from '../lib/places.js';
 import { useAskClaude, TEMPLATES } from '../lib/askClaude.js';
 
 function Onboarding() {
@@ -92,7 +94,8 @@ export default function Dashboard() {
   const qDone = p?.quests || (manualQuests && Object.keys(questMap).length) ? Object.values(questMap).filter((v) => v === 'done').length : null;
   const qTotal = p?.quests ? Object.keys(p.quests).length : null;
   const myGoals = (goals || []).filter((g) => g.game === game).slice(0, 4);
-  const hasGp = myGoals.some((g) => g.type === 'gp' || g.type === 'item');
+  const v3 = isPreview(settings);
+  const hasGp = v3 || myGoals.some((g) => g.type === 'gp' || g.type === 'item');
   const book = usePriceBook(hasGp ? game : null);
   const wkey = rsn ? acctKey(game, rsn) : null;
   const wnow = useMemo(() => (hasGp && wealth?.[wkey]?.cash != null && book.data ? wealthNow(wealth[wkey], journal, game, wkey, settings, book.data) : null), [hasGp, wealth, wkey, book.data, journal, game, settings]);
@@ -153,6 +156,11 @@ export default function Dashboard() {
     ['Combat level', combat, (v) => nl(v), 'berekend uit je stats'],
     ['Quests voltooid', qDone, (v) => nl(v), qTotal ? `van ${qTotal} · ${p.questSource}` : qDone != null ? 'handmatig bijgehouden' : 'vink ze af op Quests'],
   ];
+
+  if (v3) {
+    const notice = !rsn ? <Onboarding /> : player.error ? <p className="v3-note">{player.error.status === 404 ? <>{rsn} staat niet in de {cfg.short}-hiscores. <a href="#/settings">Pas je RSN aan</a></> : <>De {cfg.short}-hiscores zijn even niet bereikbaar. <button type="button" className="btn sm" onClick={loadPlayer}>Probeer opnieuw</button></>}</p> : null;
+    return <V3Home {...{ nextGoal, goalRows, skills, views, closest, wnow, flips, updates, notice }} />;
+  }
 
   return (
     <div className="page">

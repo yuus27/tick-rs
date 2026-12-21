@@ -3,7 +3,9 @@
 //          of "strak" (minimaal).
 //  basis:  nacht (standaard), schemer of dag (licht).
 //  accent: automatisch per game, of een vaste kleur.
-export const themeOf = (settings) => (settings?.theme === 'strak' ? 'strak' : 'ingame');
+import { isPreview, placeColors, placeOf } from './places.js';
+
+export const themeOf = (settings) => (settings?.theme === 'strak' || isPreview(settings) ? 'strak' : 'ingame');
 
 export const BASES = [
   { key: 'nacht', label: 'Nacht', hint: 'Diep donker' },
@@ -29,7 +31,13 @@ const hexToRgb = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) 
 const lum = (h) => { const [r, g, b] = hexToRgb(h).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
 
 // De accentkleuren die de app als CSS-variabelen zet
-export function themeColors(settings, game, cfg) {
+export function themeColors(settings, game, cfg, section) {
+  // Nieuw ontwerp (preview): kleur en ondergrond horen bij de plek waar je bent
+  if (isPreview(settings)) {
+    const c = placeColors(game, placeOf(section).key);
+    const [r, g, b] = hexToRgb(c.accent);
+    return { theme: 'strak', base: 'nacht', accent: c.accent, soft: `rgba(${r},${g},${b},.15)`, ink: c.ground, ground: c.ground };
+  }
   const theme = themeOf(settings);
   const base = baseOf(settings);
   const light = base === 'dag';

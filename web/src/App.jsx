@@ -14,6 +14,8 @@ import AutoSession from './components/AutoSession.jsx';
 import LevelWatcher from './components/LevelWatcher.jsx';
 import GoalWatcher from './components/GoalWatcher.jsx';
 import LimitWatcher from './components/LimitWatcher.jsx';
+import TopNav, { hideImg } from './components/v3/TopNav.jsx';
+import { isPreview, placeOf, artUrl } from './lib/places.js';
 import { MusicEngine } from './components/Music.jsx';
 import Watcher from './components/Watcher.jsx';
 import AskClaudeDialog from './components/AskClaude.jsx';
@@ -134,7 +136,9 @@ function View({ route }) {
 export default function App() {
   const { ready, cfg, game, toasts, settings, dismissToast } = useApp();
   const route = useRoute();
-  const colors = themeColors(settings, game, cfg);
+  const v3 = isPreview(settings);
+  const place = placeOf(route.parts[0]).key;
+  const colors = themeColors(settings, game, cfg, route.parts[0]);
 
   // useLayoutEffect: de kleuren staan er al vóór het tekenen, zodat een overgang (View Transition) het nieuwe thema vastlegt
   useLayoutEffect(() => {
@@ -146,11 +150,12 @@ export default function App() {
     root.dataset.theme = colors.theme;
     root.dataset.base = colors.base;
     root.dataset.game = game;
+    if (v3) { root.dataset.ui = 'v3'; r.setProperty('--ground', colors.ground); } else { delete root.dataset.ui; r.removeProperty('--ground'); }
     root.style.colorScheme = colors.base === 'dag' ? 'light' : 'dark';
     document.title = `tick. · ${cfg.short}`;
     // Onthouden voor de volgende start, zodat het laadscherm meteen in het goede thema staat
     try { localStorage.setItem('tick.look', JSON.stringify({ theme: colors.theme, base: colors.base, game, acc: colors.accent, soft: colors.soft, ink: colors.ink })); } catch { /* geen opslag */ }
-  }, [cfg, game, colors.theme, colors.base, colors.accent, colors.soft, colors.ink]);
+  }, [cfg, game, colors.theme, colors.base, colors.accent, colors.soft, colors.ink, colors.ground, v3]);
 
   useEffect(() => { window.scrollTo({ top: 0 }); }, [route.path]);
   useEffect(() => { if (ready) prefetchPages(); }, [ready]);
@@ -194,11 +199,12 @@ export default function App() {
       <LimitWatcher />
       <AutoSession />
       <MusicEngine section={route.parts[0] || ''} />
-      <div className="ambient" aria-hidden="true"><div className="orb a" /><div className="orb b" /><div className="grain" /></div>
+      {!v3 && <div className="ambient" aria-hidden="true"><div className="orb a" /><div className="orb b" /><div className="grain" /></div>}
       <div className="shell">
-        <Sidebar section={section} />
+        {v3 && !['questroute', 'wrapped', 'map'].includes(section) && <div className={`v3-place ${section === '' || section === 'skills' ? 'tall' : ''}`} aria-hidden="true"><img key={`${game}-${place}`} src={artUrl(game, place)} alt="" onError={hideImg} /></div>}
+        {!v3 && <Sidebar section={section} />}
         <div className="content">
-          <Topbar />
+          {v3 ? <TopNav section={section} /> : <Topbar />}
           <Boundary k={route.path + game}>
             <div key={route.path + '|' + game} className="page-enter">
               <Suspense fallback={<PageLoading />}>

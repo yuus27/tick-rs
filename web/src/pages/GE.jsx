@@ -8,6 +8,8 @@ import { wikiHref } from '../lib/router.js';
 import FUImport from '../components/FUImport.jsx';
 import { AskButton } from '../components/AskClaude.jsx';
 import { useAskClaude } from '../lib/askClaude.js';
+import { isPreview } from '../lib/places.js';
+import { wikiFile } from '../lib/theme.js';
 import { REL_LABEL } from '../lib/geprice.js';
 
 const ROI_MIN_MARGIN = 10; // gp per stuk
@@ -45,7 +47,18 @@ export function geAsk(game, item) {
   };
 }
 
-export function ItemDrawer({ item, onClose, natureLow }) {
+// Nieuw ontwerp: het gekozen item staat vast naast de tabel, met de grote afbeelding van de wiki
+function ItemPanel({ item, game, children }) {
+  return <aside className="v3-item" aria-label={item.name}><img key={item.id} src={wikiFile(game, `${item.name} detail.png`)} alt="" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.style.display = 'none'; }} />{children}</aside>;
+}
+const WIDE = '(min-width: 1240px)';
+function useWide(on) {
+  const [w, setW] = useState(() => on && window.matchMedia(WIDE).matches);
+  useEffect(() => { if (!on) { setW(false); return undefined; } const m = window.matchMedia(WIDE); const f = () => setW(m.matches); f(); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, [on]);
+  return w;
+}
+
+export function ItemDrawer({ item, onClose, natureLow, inline = false }) {
   const { game, cfg, watchlist, update, toast, settings } = useApp();
   const ranges = RANGES[game];
   const [range, setRange] = useState(ranges[1][0]);
@@ -71,6 +84,7 @@ export function ItemDrawer({ item, onClose, natureLow }) {
   };
 
   if (!item) return null;
+  const Wrap = inline ? ItemPanel : Drawer;
   const pts = ts.data || [];
   const askItem = () => geAsk(game, item);
   const fmtT = (t) => { const d = new Date(t * 1000); return d.toLocaleString('nl-NL', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); };
@@ -78,7 +92,7 @@ export function ItemDrawer({ item, onClose, natureLow }) {
   const breakeven = item.low != null ? Math.ceil(item.low / (1 - (game === 'osrs' ? 0.02 : (settings.rs3TaxPct || 0) / 100))) : null;
 
   return (
-    <Drawer open={!!item} onClose={onClose}>
+    <Wrap open={!!item} onClose={onClose} item={item} game={game}>
       <div className="row between">
         <div className="row" style={{ gap: 14, minWidth: 0 }}>
           <ItemIcon item={item} size={32} />
@@ -146,7 +160,7 @@ export function ItemDrawer({ item, onClose, natureLow }) {
           <span className="small dim">Alerts werken zolang tick. open staat. Je krijgt een melding in de app en (als je dat toestaat) van Windows.</span>
         </div>
       )}
-    </Drawer>
+    </Wrap>
   );
 }
 
@@ -201,7 +215,10 @@ export default function GE({ query }) {
     return { flips: myJ.length, prof, prof7, taxPaid };
   }, [journal, game, cfg, settings]);
 
+  const v3 = isPreview(settings);
+  const wide = useWide(v3);
   const selItem = sel != null ? byId[sel] : null;
+  const shownItem = selItem || (wide ? rows[0] : null);
   useAskClaude(() => (selItem ? geAsk(game, selItem) : { pagina: 'ge', titel: 'GE-terminal', vragen: ['Welke flips zijn nu het meest betrouwbaar met mijn budget?'], context: { Game: cfg.short }, tools: ['get_ge_prices', 'get_tick_data'] }));
   const loading = !m.mapping && !m.error;
   const roiHidden = sort === 'roi';
@@ -211,10 +228,12 @@ export default function GE({ query }) {
     <div className="page">
       <PageHead
         eyebrow={<><span className="dot live" /><span>{cfg.label}</span><span className="dim">live · ververst elke minuut{m.updatedAt ? ` · bijgewerkt ${ago(m.updatedAt)} geleden` : ''}</span></>}
-        title="GE-terminal"
+        title={v3 && !loading && preset === 'flips' && !q && sort === 'profit' && rows[0]?.profit > 0 ? `Tot ${short(rows[0].profit, 1)} winst per vier uur` : 'GE-terminal'}
         sub={`Marges ná tax (${cfg.taxLabel}), buy limits en realistische winst per 4 uur`}
       />
 
+      <div className={wide ? 'v3-ge' : 'v3-plain'}>
+      <div className="v3-gemain">
       <section className="grid g4">
         {[
           ['Items met data', items.filter((i) => i.high != null).length, (v) => nl(v), 'via wiki real-time prijzen'],
@@ -257,7 +276,7 @@ export default function GE({ query }) {
               </thead>
               <tbody>
                 {rows.map((i) => (
-                  <tr key={i.id} className={sel === i.id ? 'sel' : ''} onClick={() => setSel(i.id)} style={{ cursor: 'pointer' }}>
+                  <tr key={i.id} className={shownItem?.id === i.id ? 'sel' : ''} onClick={() => setSel(i.id)} style={{ cursor: 'pointer' }}>
                     <td>
                       <div className="row" style={{ gap: 12 }}>
                         <ItemIcon item={i} />
@@ -289,7 +308,9 @@ export default function GE({ query }) {
 
       <Journal byId={byId} />
 
-      <ItemDrawer item={selItem} onClose={() => setSel(null)} natureLow={natureLow} />
+      </div>
+      <ItemDrawer item={shownItem} onClose={() => setSel(null)} natureLow={natureLow} inline={wide} />
+      </div>
     </div>
   );
 }

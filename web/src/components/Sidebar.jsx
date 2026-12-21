@@ -59,7 +59,7 @@ function useIndicator(navRef, section) {
 }
 
 export default function Sidebar({ section }) {
-  const { game, setGame, cfg, rsn, player, levels, accounts, switchAccount, settings } = useApp();
+  const { game, setGame, cfg, rsn, player, levels, accounts, switchAccount, settings, update } = useApp();
   const [pick, setPick] = useState(false);
   const meRef = useRef(null);
   useEffect(() => {
@@ -131,6 +131,7 @@ export default function Sidebar({ section }) {
         ))}
       </div>
 
+      <button type="button" className="btn sm" onClick={() => update('settings', (s) => ({ ...s, ui: 'v3' }))} title="Je kunt altijd terug"><Icon name="spark" size={14} /> Probeer het nieuwe ontwerp</button>
       <div className="me" ref={meRef}>
         {pick && (
           <div className="acct-pop" role="menu" aria-label="Account kiezen">

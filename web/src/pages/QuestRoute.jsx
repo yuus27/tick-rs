@@ -1,9 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { useApp } from '../lib/store.jsx';
-import { useAsync } from '../lib/api.js';
-import { rs3Data } from '../lib/rs3cost.js';
-import { questStatus } from '../lib/wiki.js';
-import { planRoute, lengthNl } from '../lib/questroute.js';
+import { useQuestPlan } from '../lib/useQuestPlan.js';
+import { lengthNl } from '../lib/questroute.js';
 import { SkillIcon, Skel, ErrorBox, Empty, PageHead } from '../components/ui.jsx';
 import { wikiFile } from '../lib/theme.js';
 import { href } from '../lib/router.js';
@@ -31,19 +29,10 @@ function extra(q) {
 }
 
 export default function QuestRoute() {
-  const { game, player, questMap, manualQuests, rsn, settings, update } = useApp();
-  const data = useAsync(() => rs3Data('quests'), []);
+  const { game, player, rsn, settings, update } = useApp();
   const [mode, setModeS] = useState(settings.questRoute || 'zwak');
   const setMode = (m) => { setModeS(m); update('settings', (s) => ({ ...s, questRoute: m })); };
-  const known = !manualQuests || Object.keys(questMap || {}).length > 0;
-  const plan = useMemo(() => {
-    if (!data.data?.quests || !player.data || !known) return null;
-    const cache = new Map();
-    const statusOf = (n) => { if (!cache.has(n)) cache.set(n, questStatus(questMap, n)); return cache.get(n); };
-    // Zonder officiële teller: quest points optellen uit je voltooide quests
-    const qp = player.data.questPoints ?? data.data.quests.reduce((a, q) => a + (statusOf(q.n) === 'done' ? q.qp || 0 : 0), 0);
-    return planRoute(data.data.quests, { skills: player.data.skills || [], qp, statusOf, mode });
-  }, [data.data, player.data, questMap, known, mode]);
+  const { plan, data } = useQuestPlan(mode);
 
   if (game !== 'rs3') return <div className="page"><PageHead title="Quest-route" /><div className="card"><Empty icon="route" title="Alleen voor RS3">Voor OSRS staat de optimale volgorde op de pagina Quests.</Empty></div></div>;
   if (!plan) {

@@ -4,6 +4,14 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.25.0',
+    title: 'Probeer het nieuwe ontwerp',
+    items: [
+      { icon: 'spark', text: 'Preview van een nieuw ontwerp: elk deel van tick. is een plek in Gielinor, met de navigatie bovenin. Zet het aan met de knop onderin de zijbalk of via Instellingen. Je data verandert niet en je kunt altijd terug.', to: '#/settings' },
+      { icon: 'skills', text: 'In de preview: een vernieuwd Overzicht, je skills als skyline en een GE-terminal met het gekozen item naast de tabel. De andere pagina\'s hebben de nieuwe stijl.' },
+    ],
+  },
+  {
     v: '0.24.0',
     title: 'Quest-route en Wrapped',
     items: [

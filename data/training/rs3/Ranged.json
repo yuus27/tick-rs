@@ -1,16 +1,16 @@
 {
  "skill": "Ranged",
- "checked": "2026-12-10",
- "status": "geverifieerd",
+ "checked": "2026-12-21",
+ "status": "te controleren",
  "methods": [
   {
    "id": "shattered_r",
    "from": 1,
-   "to": 66,
+   "to": 60,
    "kind": "best",
    "title": "Shattered Worlds",
    "where": "Minigame (Shattered Worlds)",
-   "why": "Veilig en zonder kosten: tot ongeveer 66 is dit voor mains én ironmen een fijne route. Gebruik Revolution en vermijd de mutator Feeling Pumped.",
+   "why": "Veilig en zonder kosten, voor mains én ironmen. De ironman-gids van de wiki gebruikt het tot ongeveer 66, dus vind je Mhekarnahz nog te zwaar, dan kun je hier gewoon mee doorgaan. Gebruik Revolution en vermijd de mutator Feeling Pumped.",
    "effort": "gemiddeld",
    "iron": true,
    "gp": {
@@ -159,5 +159,11 @@
    ]
   }
  ],
- "notes": "Vanaf 45 zijn chinchompa's het snelste ranged-wapen tegen groepen. Gebruik overloads of extreme potions als je ze hebt."
+ "notes": "Vanaf 45 zijn chinchompa's het snelste ranged-wapen tegen groepen. Gebruik overloads of extreme potions als je ze hebt.",
+ "log": [
+  {
+   "date": "2026-12-21",
+   "text": "Shattered Worlds is nu het advies tot 60, daarna Flesh-hatcher Mhekarnahz tot 70. Vind je die boss te zwaar, dan kun je Shattered Worlds tot ongeveer 66 blijven doen."
+  }
+ ]
 }

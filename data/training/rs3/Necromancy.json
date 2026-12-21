@@ -1,6 +1,6 @@
 {
  "skill": "Necromancy",
- "checked": "2026-12-10",
+ "checked": "2026-12-21",
  "status": "geverifieerd",
  "methods": [
   {
@@ -64,11 +64,11 @@
   {
    "id": "undead",
    "from": 27,
-   "to": 90,
+   "to": 70,
    "kind": "best",
    "title": "Combat (bij voorkeur tegen undead)",
    "where": "Bijvoorbeeld bloodvelds rond 60",
-   "why": "Necromancy doet extra schade tegen undead. Upgrade je gear elke 10 levels (behalve T80-armour). Bloodvelds rond 60 geven zo’n 200K XP per uur AFK. Doe tussendoor rituelen voor souls.",
+   "why": "Necromancy doet extra schade tegen undead. Bloodvelds in de Slayer Tower geven vanaf 60 minstens 200K XP per uur AFK met aggression potions. Upgrade je gear elke 10 levels (behalve T80-armour) en doe tussendoor rituelen voor souls.",
    "effort": "actief",
    "iron": true,
    "xph": [
@@ -102,11 +102,11 @@
   {
    "id": "bogolins",
    "from": 70,
-   "to": 120,
-   "kind": "alt",
+   "to": 90,
+   "kind": "best",
    "title": "Sanguine bogolins",
    "where": "Globin Village, ten zuiden van Fenmoor (Havenhythe)",
-   "why": "Sterke combat-XP vanaf 70 en bruikbaar tot 120: 50% meer XP en altijd agressief. Je hebt het grootste deel van Heralds of Crimson nodig. Ze slaan hard, dus zorg voor goede sustain.",
+   "why": "Vanaf 70 veel sneller dan gewone monsters: ze geven 50% meer combat-XP dan andere monsters met evenveel life points en zijn altijd agressief. De Necromancy-gids van de wiki noemt ze vanaf 80, maar met T70-gear en goede sustain kun je er eerder heen. Je hebt het grootste deel van Heralds of Crimson nodig.",
    "effort": "actief",
    "iron": true,
    "xph": [
@@ -153,7 +153,37 @@
      "wiki": "Necromancy training"
     }
    ]
+  },
+  {
+   "id": "afk_hi",
+   "from": 90,
+   "to": 120,
+   "kind": "afk",
+   "title": "AFK-combat op hoog level",
+   "where": "Diverse plekken (zie uitleg)",
+   "why": "Geen zin in rituelen? Dan zijn er AFK-plekken met veel XP: ravenous ghouls in de Slayer Tower (tot ~850K per uur, blood essence nodig), abyssal beasts ten zuiden van de Lava Maze (tot ~1,3M, 105 Slayer) en armoured phantoms (tot ~1,6M, 113 Slayer). Sanguine bogolins blijven ook prima tot 120.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    850000,
+    1600000
+   ],
+   "gp": {
+    "type": "profit",
+    "note": "Vooral abyssal beasts leveren goed geld op"
+   },
+   "src": [
+    {
+     "wiki": "Necromancy training"
+    }
+   ]
   }
  ],
- "notes": "Speel bij 70 je T70-gear vrij (tank: Deathwarden, power: Deathdealer). Rituelen vullen ook je well of souls."
+ "notes": "Speel bij 70 je T70-gear vrij (tank: Deathwarden, power: Deathdealer). Rituelen vullen ook je well of souls.",
+ "log": [
+  {
+   "date": "2026-12-21",
+   "text": "Sanguine bogolins zijn nu het advies van 70 tot 90: veel sneller dan gewone undead. Vanaf 90 staat naast rituelen een AFK-optie met ghouls, abyssal beasts en armoured phantoms."
+  }
+ ]
 }

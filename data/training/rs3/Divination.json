@@ -1,6 +1,6 @@
 {
  "skill": "Divination",
- "checked": "2026-12-04",
+ "checked": "2026-12-21",
  "status": "geverifieerd",
  "methods": [
   {
@@ -48,17 +48,40 @@
   {
    "id": "hom",
    "from": 70,
-   "to": 99,
-   "kind": "afk",
+   "to": 77,
+   "kind": "best",
    "title": "Hall of Memories",
    "where": "Onder de Memorial to Guthix",
-   "why": "De AFK-keuze: 93–205K XP per uur, meer als je actief speelt.",
-   "effort": "afk",
+   "why": "Van 70 tot 77 de aanrader van de wiki. AFK op memories van je eigen level haal je rond 93K XP per uur; als je 2-tickt ongeveer 140K. Vanaf 77 is Colossi sneller.",
+   "effort": "gemiddeld",
    "iron": true,
    "xph": [
     93000,
-    310000
+    140000
    ],
+   "src": [
+    {
+     "wiki": "Pay-to-play Divination training"
+    }
+   ]
+  },
+  {
+   "id": "hom_afk",
+   "from": 77,
+   "to": 120,
+   "kind": "afk",
+   "title": "Hall of Memories (AFK)",
+   "where": "Onder de Memorial to Guthix",
+   "why": "Na 77 de rustige keuze naast Colossi: volgens de wiki 110K XP per uur of meer, oplopend tot zo’n 225K op 99. Je hoeft er weinig voor te doen.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    110000,
+    225000
+   ],
+   "gp": {
+    "type": "none"
+   },
    "src": [
     {
      "wiki": "Pay-to-play Divination training"
@@ -104,13 +127,9 @@
    "kind": "alt",
    "title": "Dungeoneering Divination",
    "where": "Daemonheim",
-   "why": "Solo te doen, 350–500K XP per uur.",
+   "why": "Solo te doen vanaf 85, in Daemonheim. De wiki noemt 350–500K XP per uur, maar dat is mét boosts; zonder boosts ligt het lager. Met een sterk team kan het nog veel hoger.",
    "effort": "actief",
    "iron": true,
-   "xph": [
-    350000,
-    500000
-   ],
    "src": [
     {
      "wiki": "Pay-to-play Divination training"
@@ -124,7 +143,7 @@
    "kind": "afk",
    "title": "Incandescent wisps",
    "where": "Ten westen van Castle Wars",
-   "why": "Rond 290–500K XP per uur, rustiger dan Colossi.",
+   "why": "Rond 290K XP per uur, tot zo’n 500K als je ook energy bijkoopt. Rustiger dan Colossi. Met een extreme divination potion kun je ze al vanaf 81 oogsten.",
    "effort": "afk",
    "iron": true,
    "xph": [
@@ -138,5 +157,11 @@
    ]
   }
  ],
- "notes": "Gebruik Experience-modus bij de rift; enhanced experience kost veel energy."
+ "notes": "Gebruik Experience-modus bij de rift; enhanced experience kost veel energy.",
+ "log": [
+  {
+   "date": "2026-12-21",
+   "text": "Van 70 tot 77 is de Hall of Memories nu het advies (93–140K XP per uur); daarna neemt Colossi het over. Bij Dungeoneering Divination staat geen XP per uur meer: dat cijfer was met boosts."
+  }
+ ]
 }

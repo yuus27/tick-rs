@@ -79,7 +79,7 @@
    "kind": "alt",
    "title": "Exalted Quarry",
    "where": "Ten zuiden van Heathervein, Havenhythe",
-   "why": "Nieuw in 2026: essence veins (65), essence deposits (85) en large essence deposits (105). Wat je mijnt (lumps, chunks, slabs) verwerk je in de essence processor tot essence voor Runecrafting. Praat eerst met Azur op de onderste verdieping. De XP per uur staat nog niet op de wiki.",
+   "why": "Nieuw in 2026: essence veins (65), essence deposits (85) en large essence deposits (105). Wat je mijnt verwerk je in de essence processor tot essence voor Runecrafting. Dat geeft ook Crafting-XP: lumps vanaf 51 (300 XP), chunks vanaf 71 (450) en slabs vanaf 91 Crafting (600). Praat eerst met Azur. De XP per uur staat nog niet op de wiki.",
    "effort": "gemiddeld",
    "iron": true,
    "gp": {
@@ -94,6 +94,9 @@
    "src": [
     {
      "wiki": "Exalted Quarry"
+    },
+    {
+     "wiki": "Exalted essence"
     }
    ]
   },
@@ -217,6 +220,12 @@
      "wiki": "Pay-to-play Mining training"
     }
    ]
+  }
+ ],
+ "log": [
+  {
+   "date": "2026-12-21",
+   "text": "Bij de Exalted Quarry staat nu dat het verwerken van je brokken ook Crafting-XP geeft: lumps vanaf 51, chunks vanaf 71 en slabs vanaf 91 Crafting."
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
  "skill": "Woodcutting",
- "checked": "2026-12-10",
+ "checked": "2026-12-21",
  "status": "geverifieerd",
  "methods": [
   {
@@ -106,16 +106,16 @@
   {
    "id": "ivy",
    "from": 68,
-   "to": 99,
-   "kind": "afk",
+   "to": 80,
+   "kind": "best",
    "title": "Choking ivy",
    "where": "Diverse plekken (bijvoorbeeld Varrock)",
-   "why": "Lage intensiteit en geen logs om te banken: de AFK-keuze tot 99. Rond 107–135K XP per uur in de 70, tot 160K in de Crwys-wijk met Voice of Seren en zo’n 170K op 99.",
+   "why": "Volgens de wiki de beste keuze van 68 tot 80: weinig moeite en geen logs om te banken. Rond 107–135K XP per uur, en tot zo'n 160K in de Crwys-wijk van Prifddinas (Plague's End) als de Voice of Seren daar is.",
    "effort": "afk",
    "iron": true,
    "xph": [
     107000,
-    170000
+    135000
    ],
    "gp": {
     "type": "none"
@@ -130,10 +130,10 @@
    "id": "crystal",
    "from": 80,
    "to": 85,
-   "kind": "alt",
+   "kind": "best",
    "title": "Acadia met Crystallise",
    "where": "Menaphos",
-   "why": "Rond 155K XP per uur.",
+   "why": "Vanaf 80 het snelst tot je op 85 petrified bark kunt hakken: rond 155K XP per uur. Je moet Crystallise elke 30 seconden opnieuw casten, dus je zit er actief bij. Liever AFK? Blijf dan bij choking ivy.",
    "effort": "actief",
    "iron": true,
    "xph": [
@@ -143,6 +143,29 @@
     "quests": [
      "The Light Within"
     ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Woodcutting training"
+    }
+   ]
+  },
+  {
+   "id": "ivy_afk",
+   "from": 80,
+   "to": 99,
+   "kind": "afk",
+   "title": "Choking ivy (AFK)",
+   "where": "Diverse plekken (bijvoorbeeld Varrock)",
+   "why": "De rustige keuze na 80: ivy blijft tot 99 goed bruikbaar en loopt op tot zo’n 170K XP per uur. Trager dan Crystallise en petrified bark, maar je hoeft bijna niets te doen.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    135000,
+    170000
+   ],
+   "gp": {
+    "type": "none"
    },
    "src": [
     {
@@ -229,5 +252,24 @@
    ]
   }
  ],
- "notes": "Hawthorn's hatchet (tier 103, 2026) is de nieuwe beste bijl."
+ "notes": "Hawthorn's hatchet (tier 103, 2026) is de nieuwe beste bijl.",
+ "temp": [
+  {
+   "title": "Kerstdorp: sparren hakken",
+   "note": "In het kerstdorp (portaal bij de GE) hak je fir trees en hearty fir trees. De gespleten logs gebruik je voor de andere kersttaken. De XP hangt af van je level.",
+   "from": "2026-12-08",
+   "until": "2027-01-03",
+   "src": [
+    {
+     "wiki": "2026 Christmas event"
+    }
+   ]
+  }
+ ],
+ "log": [
+  {
+   "date": "2026-12-21",
+   "text": "Tussen 68 en 85 is het advies nu duidelijk: choking ivy tot 80, daarna acadia met Crystallise tot je op 85 petrified bark kunt hakken. Ivy blijft de AFK-optie."
+  }
+ ]
 }

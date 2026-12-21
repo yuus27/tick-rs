@@ -212,5 +212,18 @@
    ]
   }
  ],
- "notes": "Sinds 2 december 2026 zijn visplekken per methode opgesplitst en vang je vroege vis (crayfish, shrimp, sardine, mackerel, cod) sneller. Over de nieuwe Fenmoor-visplekken is nog te weinig bekend."
+ "notes": "Sinds 2 december 2026 zijn visplekken per methode opgesplitst en vang je vroege vis (crayfish, shrimp, sardine, mackerel, cod) sneller. Over de nieuwe Fenmoor-visplekken is nog te weinig bekend.",
+ "temp": [
+  {
+   "title": "Kerstdorp: ijsvissen",
+   "note": "In het kerstdorp (portaal bij de GE) vis je op ijs: icy shrimp vanaf 1 (15 XP), trout vanaf 20 (50), swordfish vanaf 50 (100) en shark vanaf 76 (110 XP per vis). De vis lever je in voor Christmas spirit.",
+   "from": "2026-12-08",
+   "until": "2027-01-03",
+   "src": [
+    {
+     "wiki": "2026 Christmas event"
+    }
+   ]
+  }
+ ]
 }

@@ -266,7 +266,7 @@ export default function Goals() {
               </a>
               <div className="row" style={{ gap: 6 }}>
                 {r.done && <span className="tag ok">Gehaald</span>}
-                {!r.done && <AskButton ask={() => askGoal(r)} title="Vraag Claude: wat is de snelste of goedkoopste route?" />}
+                {!r.done && <AskButton ask={() => askGoal(r)} title="Vraag AI: wat is de snelste of goedkoopste route?" />}
                 <button className="btn sm icon ghost" onClick={() => complete(r.id)} aria-label="Afvinken" title="Afvinken: zet dit doel bij Behaald"><Icon name="check" size={14} /></button>
                 <button className="btn sm icon ghost" onClick={() => del(r.id)} aria-label="Verwijder doel"><Icon name="trash" size={14} /></button>
               </div>

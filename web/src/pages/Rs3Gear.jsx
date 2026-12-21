@@ -205,7 +205,7 @@ export default function Rs3Gear() {
               const p = plan[k];
               return (
                 <section key={k} className="card col tk-gslot" style={{ gap: 8 }}>
-                  <div className="row between"><h2 className="h" style={{ fontSize: 15 }}>{label}</h2><span className="row" style={{ gap: 6 }}><span className="small dim">{p.total} opties</span>{p.ups.length > 0 && <AskButton ask={() => askSlot(k, label)} title={`Vraag Claude: beste upgrade voor je ${label.toLowerCase()} voor je budget?`} />}</span></div>
+                  <div className="row between"><h2 className="h" style={{ fontSize: 15 }}>{label}</h2><span className="row" style={{ gap: 6 }}><span className="small dim">{p.total} opties</span>{p.ups.length > 0 && <AskButton ask={() => askSlot(k, label)} title={`Vraag AI: beste upgrade voor je ${label.toLowerCase()} voor je budget?`} />}</span></div>
                   {p.now ? <ItemRow x={p.now} levels={levels} label="Nu" open={open === k + p.now.n} onToggle={() => setOpen(open === k + p.now.n ? null : k + p.now.n)} /> : <span className="small dim">Nog niets binnen je levels met deze herkomst.</span>}
                   {p.ups.map((x, i) => <ItemRow key={x.n} x={x} levels={levels} label={i === 0 ? 'Volgende' : null} open={open === k + x.n} onToggle={() => setOpen(open === k + x.n ? null : k + x.n)} />)}
                   {!p.ups.length && p.now && <span className="tag ok" style={{ alignSelf: 'flex-start' }}>Beste die er is</span>}

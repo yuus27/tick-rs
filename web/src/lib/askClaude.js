@@ -1,4 +1,4 @@
-// "Vraag Claude": vanaf elke pagina met één klik naar Claude, met een prompt die de juiste context al heeft.
+// "Vraag AI": vanaf elke pagina met één klik naar Claude of ChatGPT (ook de Codex-app), met een prompt die de juiste context al heeft.
 //
 // Een pagina registreert met useAskClaude(builder) wat er nu te vragen valt. De builder geeft terug:
 //   { pagina, titel, vragen: ['…'], vraag, context: { Skill: 'Smithing', 'Doel-level': 55 }, data: ['regel', …], tools: ['rs3_xp_cost'] }
@@ -106,25 +106,47 @@ export function buildPrompt({ pagina = '', titel = '', vraag = '', context = {},
   return scrub(parts.join('\n\n'), secrets);
 }
 
-// Link naar Claude: de webversie of de desktopapp (claude://, vult de prompt alleen in, verstuurt niets).
-// Te lang voor een URL? Dan kopiëren en een lege chat openen.
-export function claudeLink(prompt, { target = 'web', max = URL_MAX } = {}) {
-  const base = target === 'desktop' ? 'claude://claude.ai/new' : 'https://claude.ai/new';
-  const url = `${base}?q=${encodeURIComponent(prompt)}`;
-  if (url.length > max) return { url: base, tooLong: true, length: url.length };
+// Waar de vraag heen kan. Alle links vullen de vraag alleen in; je verstuurt hem zelf.
+//   desktop    Claude-desktopapp  claude://claude.ai/new?q=…   (tick-tools via de AI-koppeling)
+//   web        claude.ai          https://claude.ai/new?q=…
+//   chatgpt    ChatGPT-app/Codex  codex://new?prompt=…         (zelfde koppeling via ~/.codex/config.toml; OpenAI-docs:
+//                                 "the text is placed in the composer, the link does not send it")
+//   chatgptweb chatgpt.com        https://chatgpt.com/?q=…
+export const TARGETS = {
+  desktop: { label: 'Claude-app', app: 'Claude', tools: true, base: 'claude://claude.ai/new', param: 'q', empty: 'claude://claude.ai/new' },
+  web: { label: 'claude.ai', app: 'Claude', tools: false, base: 'https://claude.ai/new', param: 'q', empty: 'https://claude.ai/new' },
+  chatgpt: { label: 'ChatGPT-app', app: 'ChatGPT', tools: true, base: 'codex://new', param: 'prompt', empty: 'codex://threads/new' },
+  chatgptweb: { label: 'chatgpt.com', app: 'ChatGPT', tools: false, base: 'https://chatgpt.com/', param: 'q', empty: 'https://chatgpt.com/' },
+};
+export const targetOf = (t) => TARGETS[t] || TARGETS.web;
+
+// Link naar de gekozen AI. Te lang voor een URL? Dan kopiëren en een lege chat openen.
+export function aiLink(prompt, { target = 'web', max = URL_MAX } = {}) {
+  const t = targetOf(target);
+  const url = `${t.base}?${t.param}=${encodeURIComponent(prompt)}`;
+  if (url.length > max) return { url: t.empty, tooLong: true, length: url.length };
   return { url, tooLong: false, length: url.length };
 }
+export const claudeLink = aiLink; // oude naam
 
-export const isClaudeUrl = (u) => /^(https:\/\/claude\.ai\/new|claude:\/\/claude\.ai\/new)(\?q=[^#\s]*)?$/.test(String(u || ''));
+// Alleen deze links mag tick. openen (ook de desktop-brug controleert dit, zie electron/urls.mjs)
+const AI_URL = /^(?:(?:https:\/\/claude\.ai\/new|claude:\/\/claude\.ai\/new)(?:\?q=[^#\s]*)?|codex:\/\/new\?prompt=[^#\s&]*|codex:\/\/threads\/new|https:\/\/chatgpt\.com\/(?:\?q=[^#\s&]*)?)$/;
+export const isAiUrl = (u) => AI_URL.test(String(u || ''));
+export const isClaudeUrl = isAiUrl;
 
 // Openen: in de desktop-app via de brug (shell.openExternal in Electron), anders via de browser
-export async function openClaude(url) {
-  if (!isClaudeUrl(url)) throw new Error('Geen geldige Claude-link');
-  if (window.tick?.openClaude) return window.tick.openClaude(url);
-  if (url.startsWith('claude://')) { window.location.href = url; return true; }
+export async function openAi(url) {
+  if (!isAiUrl(url)) throw new Error('Geen geldige link naar Claude of ChatGPT');
+  if (window.tick?.openClaude) {
+    const ok = await window.tick.openClaude(url);
+    if (ok === false) throw new Error('de desktop-app weigerde deze link');
+    return true;
+  }
+  if (!/^https:/.test(url)) { window.location.href = url; return true; }
   window.open(url, '_blank', 'noopener,noreferrer');
   return true;
 }
+export const openClaude = openAi;
 
 // ---------- registratie per pagina ----------
 let current = null;

@@ -124,7 +124,7 @@ export default function QuestDetail({ title }) {
             </button>
           )}
           <button className={`btn ${inGoals ? '' : 'primary'}`} onClick={addGoal} disabled={!view}><Icon name={inGoals ? 'check' : 'target'} size={16} /> {inGoals ? 'In je doelen' : 'Maak er een doel van'}</button>
-          <AskButton ask={ask} label="Vraag Claude" title="Vraag Claude: wat heb ik nodig en hoe pak ik dit aan?" />
+          <AskButton ask={ask} label="Vraag AI" title="Vraag AI: wat heb ik nodig en hoe pak ik dit aan?" />
           <a className="btn ghost" href={`${cfg.wikiBase}/w/${encodeURIComponent((view?.title || title).replace(/ /g, '_'))}`} target="_blank" rel="noopener noreferrer"><Icon name="ext" size={15} /> Wiki</a>
         </div>
       </header>

@@ -80,7 +80,7 @@ export default function NecroGear() {
               <h2 className="h" style={{ fontSize: 16 }}>{L.label} <span className="small dim">{L.sub}</span></h2>
               <span className="row" style={{ gap: 8 }}>
                 <span className="tag">{L.now ? `Nu: tier ${L.now.tier}` : 'Nog niets klaar'}</span>
-                <AskButton ask={() => lineAsk(L)} title={`Vraag Claude: volgende stap voor ${L.label}`} />
+                <AskButton ask={() => lineAsk(L)} title={`Vraag AI: volgende stap voor ${L.label}`} />
               </span>
             </div>
             {L.next && (

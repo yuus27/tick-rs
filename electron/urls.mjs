@@ -18,11 +18,14 @@ export function backupDirFor(which, { dataDir, configuredDir }) {
   return own;
 }
 
-// "Vraag Claude": alleen een nieuwe chat op claude.ai of in de Claude-desktopapp (claude://) mag geopend worden,
-// met hooguit een vooraf ingevulde vraag (?q=). De desktopapp vult die alleen in en verstuurt niets zelf.
+// "Vraag AI": alleen een nieuwe chat mag geopend worden, met hooguit een vooraf ingevulde vraag:
+// claude.ai of de Claude-desktopapp (claude://, ?q=), de ChatGPT-desktopapp/Codex (codex://new?prompt= of codex://threads/new)
+// en chatgpt.com (?q=). Geen paden of werkmappen (codex ?path=), geen andere pagina's.
 export const CLAUDE_URL_MAX = 16000;
-export function isClaudeUrl(url) {
+const AI_URL = /^(?:(?:https:\/\/claude\.ai\/new|claude:\/\/claude\.ai\/new)(?:\?q=[^#\s]*)?|codex:\/\/new\?prompt=[^#\s&]*|codex:\/\/threads\/new|https:\/\/chatgpt\.com\/(?:\?q=[^#\s&]*)?)$/;
+export function isAiUrl(url) {
   const u = String(url || '');
   if (u.length > CLAUDE_URL_MAX) return false;
-  return /^(https:\/\/claude\.ai\/new|claude:\/\/claude\.ai\/new)(\?q=[^#\s]*)?$/.test(u);
+  return AI_URL.test(u);
 }
+export const isClaudeUrl = isAiUrl;

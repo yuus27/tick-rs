@@ -4,6 +4,14 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.23.0',
+    title: 'Vraag AI: ook met ChatGPT',
+    items: [
+      { icon: 'chat', text: 'De knop Vraag AI (Ctrl+J) opent je vraag nu ook in ChatGPT: in de ChatGPT-desktopapp met Codex (met de tick-tools, via dezelfde AI-koppeling) of op chatgpt.com. tick. onthoudt welke app je kiest.', to: '#/settings' },
+      { icon: 'spark', text: 'Alle vraag-knoppen (skill guides, quests, GE, doelen, gear, Necromancy, Slayer en meer) werken met Claude en ChatGPT.' },
+    ],
+  },
+  {
     v: '0.22.0',
     title: 'Een clue-hulp die echt helpt',
     items: [

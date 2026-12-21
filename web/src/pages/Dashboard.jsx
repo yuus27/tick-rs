@@ -161,7 +161,7 @@ export default function Dashboard() {
           <div className="eyebrow"><span className="dot live" /><span>{cfg.label}</span><span className="dim">live{p ? ` · stats ${ago(p.fetchedAt)} geleden` : ''}</span></div>
           <h1 className="title">{greeting()}{rsn ? <>, <span className="acc">{rsn}</span></> : ''}</h1>
           <p className="sub">{new Date().toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' })} · je account in één oogopslag</p>
-          {p && <div className="row"><AskButton ask={() => ({ ...ask(), vraag: ask().vragen[0] })} label="Plan voor mijn volgende sessie" title="Vraag Claude: een plan voor je volgende sessie" /></div>}
+          {p && <div className="row"><AskButton ask={() => ({ ...ask(), vraag: ask().vragen[0] })} label="Plan voor mijn volgende sessie" title="Vraag AI: een plan voor je volgende sessie" /></div>}
           {p && (
             <div className="orbs" style={{ marginTop: 4 }}>
               <Orb kind="hp" src={cfg.skillIcon(hpName)} value={levels[hpName]} label={hpName} />

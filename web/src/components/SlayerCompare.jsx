@@ -64,7 +64,7 @@ export default function SlayerCompare() {
             </select>
           </label>
           <label className="row small" style={{ gap: 6 }} title="Wat overslaan je kost in Slayer-punten">Punten per overslaan <input className="input" type="number" min="0" max="500" value={skipCost} onChange={(e) => set({ skipCost: Math.max(0, Math.min(500, Number(e.target.value) || 0)) })} style={{ width: 70, height: 32 }} aria-label="Punten per overslaan" /></label>
-          <AskButton ask={ask} title={`Vraag Claude over taken van ${master}`} />
+          <AskButton ask={ask} title={`Vraag AI over taken van ${master}`} />
         </span>
       </div>
 

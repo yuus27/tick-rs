@@ -44,7 +44,7 @@ export default function InkCalc() {
         </div>
         <span className="row" style={{ gap: 8 }}>
           <label className="row small" style={{ gap: 6 }}>Inkt per uur <input className="input" type="number" min="100" max="4000" step="100" value={perHour} onChange={(e) => setLog({ inkPerHour: Math.max(100, Math.min(4000, Number(e.target.value) || INKS_PER_HOUR)) })} style={{ width: 90, height: 32 }} aria-label="Inkt per uur" /></label>
-          <AskButton ask={ask} title="Vraag Claude over ghostly ink" />
+          <AskButton ask={ask} title="Vraag AI over ghostly ink" />
         </span>
       </div>
       {!rows ? <Skel h={120} /> : (

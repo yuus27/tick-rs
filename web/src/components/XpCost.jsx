@@ -132,7 +132,7 @@ export default function XpCost() {
             </ol>
             <div className="row" style={{ gap: 8, marginTop: 8 }}>
               <button className="btn sm primary" onClick={saveGoal} disabled={!path.steps.length}><Icon name="target" size={13} /> Als doel opslaan</button>
-              <AskButton label="Vraag Claude" title="Vraag Claude: klopt deze route, en is er een betere?" ask={() => ({
+              <AskButton label="Vraag AI" title="Vraag AI: klopt deze route, en is er een betere?" ask={() => ({
                 pagina: 'tools', titel: `Kosten per XP: ${sk} ${curLvl}–${toLevel}`,
                 vragen: [`Wat is de snelste en de goedkoopste route van ${curLvl} naar ${toLevel} ${sk}?`, `Klopt deze route van tick., en is er een betere?`],
                 context: { Skill: sk, 'Huidig level': curLvl, 'Doel-level': toLevel },

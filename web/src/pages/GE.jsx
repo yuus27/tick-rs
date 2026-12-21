@@ -133,7 +133,7 @@ export function ItemDrawer({ item, onClose, natureLow }) {
         <button className={`btn ${watched ? '' : 'primary'}`} onClick={toggleWatch}><Icon name="star" size={16} fill={watched ? 'currentColor' : 'none'} /> {watched ? 'Op watchlist' : 'Watch'}</button>
         <button className="btn" onClick={logFlip}><Icon name="book" size={16} /> Log flip</button>
         <a className="btn ghost" href={wikiHref(item.name)} onClick={onClose}><Icon name="book" size={16} /> Wiki</a>
-        <AskButton ask={askItem} label="Goede koop of flip?" title="Vraag Claude: is dit een goede koop of flip?" />
+        <AskButton ask={askItem} label="Goede koop of flip?" title="Vraag AI: is dit een goede koop of flip?" />
       </div>
 
       {watched && (

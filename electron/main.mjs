@@ -235,7 +235,7 @@ ipcMain.handle('tick:openBackups', async (_e, which) => {
   return shell.openPath(dir);
 });
 ipcMain.handle('tick:ontop:get', () => !!win?.isAlwaysOnTop());
-// "Vraag Claude": alleen claude.ai/new of claude://claude.ai/new, nooit een willekeurige URL van de pagina
+// "Vraag AI": alleen een nieuwe chat in Claude of ChatGPT (zie isAiUrl), nooit een willekeurige URL van de pagina
 ipcMain.handle('tick:openClaude', async (_e, url) => {
   if (!isClaudeUrl(url)) return false;
   await shell.openExternal(url);

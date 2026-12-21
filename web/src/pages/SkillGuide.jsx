@@ -237,7 +237,7 @@ export default function SkillGuide({ skill, query }) {
             <span className="mono small acc">{toTarget != null ? `${nl(toTarget)} XP` : `${nl(xpFor(target, known))} XP totaal`}</span>
           </div>
           <button className={`btn ${inGoals ? '' : 'primary'}`} onClick={addGoal} disabled={inGoals}><Icon name={inGoals ? 'check' : 'target'} size={16} /> {inGoals ? 'Staat in doelen' : `Doel: ${target}`}</button>
-          <AskButton ask={() => ({ ...ask(), vraag: TEMPLATES.skill_plan.vraag({ skill: known, level: target }) })} label={`Plan naar ${target}`} title={`Vraag Claude: plan naar level ${target}`} />
+          <AskButton ask={() => ({ ...ask(), vraag: TEMPLATES.skill_plan.vraag({ skill: known, level: target }) })} label={`Plan naar ${target}`} title={`Vraag AI: plan naar level ${target}`} />
         </div>
       </header>
 

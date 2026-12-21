@@ -368,7 +368,7 @@ function McpCard() {
   );
 }
 
-// "Vraag Claude": je vaste instructies (coachprofiel) en hoe de knop standaard opent
+// "Vraag AI": je vaste instructies (coachprofiel) en in welke app (Claude of ChatGPT) de knop standaard opent
 function ClaudeCard() {
   const { settings, update, toast } = useApp();
   const c = settings.claude || {};
@@ -376,15 +376,15 @@ function ClaudeCard() {
   const set = (patch) => update('settings', (s) => ({ ...s, claude: { ...(s.claude || {}), ...patch } }));
   const dirty = text !== (c.profile ?? DEFAULT_PROFILE);
   const seg = (key, opts) => (
-    <div className="seg" role="group">
+    <div className="seg" role="group" style={{ flexWrap: 'wrap', maxWidth: '100%' }}>
       {opts.map(([v, l, t]) => <button key={v} type="button" title={t} className={(c[key] || 'auto') === v ? 'on' : ''} onClick={() => set({ [key]: v })}>{l}</button>)}
     </div>
   );
   return (
     <section className="card col" style={{ gap: 12 }}>
       <div className="col" style={{ gap: 2 }}>
-        <h3 className="h">Claude</h3>
-        <span className="small muted">De knop <b>Vraag Claude</b> (bovenin, of Ctrl+J) maakt een vraag met de context van de pagina waar je bent. Je vaste instructies hieronder staan bovenaan elke vraag.</span>
+        <h3 className="h">Vraag AI (Claude of ChatGPT)</h3>
+        <span className="small muted">De knop <b>Vraag AI</b> (bovenin, of Ctrl+J) maakt een vraag met de context van de pagina waar je bent, voor Claude of ChatGPT (ook de Codex-app). Je vaste instructies hieronder staan bovenaan elke vraag.</span>
       </div>
       <label className="field">Coachprofiel
         <textarea className="input" rows={5} value={text} onChange={(e) => setText(e.target.value)} style={{ resize: 'vertical', lineHeight: 1.5 }} />
@@ -395,11 +395,11 @@ function ClaudeCard() {
       </div>
       <div className="row wrap between" style={{ gap: 10 }}>
         <span className="small">Soort vraag</span>
-        {seg('mode', [['auto', 'Automatisch', 'Met tick-tools als je de Claude-app gebruikt en de AI-koppeling aan staat, anders een momentopname'], ['mcp', 'Met tick-tools', 'Korte vraag; Claude haalt alles zelf op met de tick-tools'], ['snapshot', 'Momentopname', 'Stuurt een korte momentopname van je data mee (max. ~2.500 tekens)']])}
+        {seg('mode', [['auto', 'Automatisch', 'Met tick-tools als je een desktopapp gebruikt (Claude of ChatGPT) en de AI-koppeling aan staat, anders een momentopname'], ['mcp', 'Met tick-tools', 'Korte vraag; de AI haalt alles zelf op met de tick-tools'], ['snapshot', 'Momentopname', 'Stuurt een korte momentopname van je data mee (max. ~2.500 tekens)']])}
       </div>
       <div className="row wrap between" style={{ gap: 10 }}>
         <span className="small">Openen in</span>
-        {seg('openIn', [['auto', 'Automatisch', 'De Claude-app als je tick. op de pc gebruikt en de AI-koppeling aan staat, anders claude.ai'], ['desktop', 'Claude-app', 'De Claude-desktopapp (claude://). Vult je vraag in; je verstuurt hem zelf.'], ['web', 'claude.ai', 'claude.ai in je browser (ook op je telefoon)']])}
+        {seg('openIn', [['auto', 'Automatisch', 'Op de pc met de AI-koppeling aan: de Claude-app (of de ChatGPT-app als je geen Claude hebt), anders claude.ai'], ['desktop', 'Claude-app', 'De Claude-desktopapp (claude://). Vult je vraag in; je verstuurt hem zelf.'], ['web', 'claude.ai', 'claude.ai in je browser (ook op je telefoon)'], ['chatgpt', 'ChatGPT-app', 'De ChatGPT-desktopapp met Codex (codex://new). Vult je vraag in; je verstuurt hem zelf. Gebruikt dezelfde AI-koppeling.'], ['chatgptweb', 'chatgpt.com', 'chatgpt.com in je browser (ook op je telefoon), zonder tick-tools']])}
       </div>
       <span className="small dim">Sleutels, je koppelcode, paden en IP-adressen gaan nooit mee. Cash en bezittingen alleen vanaf Vermogen en de GE-terminal, en dan afgerond.</span>
     </section>

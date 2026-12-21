@@ -1,7 +1,7 @@
 // "Vraag Claude": de prompt met en zonder tick-tools, de lengtegrenzen en dat er geen geheimen in komen
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildPrompt, claudeLink, snapshotBlock, scrub, roughGp, cleanContext, isClaudeUrl, DEFAULT_PROFILE, URL_MAX, SNAPSHOT_MAX, TEMPLATES } from '../web/src/lib/askClaude.js';
+import { buildPrompt, claudeLink, aiLink, isAiUrl, snapshotBlock, scrub, roughGp, cleanContext, isClaudeUrl, DEFAULT_PROFILE, URL_MAX, SNAPSHOT_MAX, TEMPLATES } from '../web/src/lib/askClaude.js';
 
 const NOW = new Date('2026-12-14T16:40:00Z');
 const FAKE_TOKEN = 'Xq7_9vLkP2mN4rT8wYz1aB3cD5eF6gH0';
@@ -70,6 +70,22 @@ test('sjablonen: dezelfde vragen als de MCP-prompts, met en zonder tools', () =>
   assert.match(TEMPLATES.skill_plan.text({ skill: 'Herblore', level: 90 }), /rs3_xp_cost/);
   assert.doesNotMatch(TEMPLATES.skill_plan.vraag({ skill: 'Herblore', level: 90 }), /rs3_xp_cost|get_/);
   for (const [k, t] of Object.entries(TEMPLATES)) assert.ok(t.vraag && t.text, `sjabloon ${k} mist een variant`);
+});
+
+test('ChatGPT en de Codex-app: links vullen de vraag in, en te lang = lege chat', () => {
+  assert.equal(aiLink('Hoi & co', { target: 'chatgpt' }).url, 'codex://new?prompt=Hoi%20%26%20co');
+  assert.equal(aiLink('x', { target: 'chatgptweb' }).url, 'https://chatgpt.com/?q=x');
+  assert.equal(aiLink('é'.repeat(3000), { target: 'chatgpt' }).url, 'codex://threads/new');
+  assert.equal(aiLink('é'.repeat(3000), { target: 'chatgptweb' }).url, 'https://chatgpt.com/');
+  for (const u of ['codex://new?prompt=x', 'codex://threads/new', 'https://chatgpt.com/?q=x', 'https://chatgpt.com/']) assert.ok(isAiUrl(u), u);
+  // Geen werkmap, geen andere pagina's of parameters
+  for (const u of ['codex://new?path=C%3A%5C', 'codex://new?prompt=x&path=C%3A%5C', 'codex://settings', 'https://chatgpt.com/g/xyz?q=x', 'https://chatgpt.com/?q=x&model=o1', 'http://chatgpt.com/?q=x', 'https://chatgpt.com.evil.io/?q=x']) assert.ok(!isAiUrl(u), u);
+});
+
+test('desktop-app: de brug opent alleen links naar een nieuwe chat (Claude, ChatGPT)', async () => {
+  const { isAiUrl: brug } = await import('../electron/urls.mjs');
+  assert.ok(brug('codex://new?prompt=Hoi') && brug('https://chatgpt.com/?q=Hoi') && brug('codex://threads/new'));
+  assert.ok(!brug('codex://new?path=C%3A%5CUsers') && !brug('codex://settings') && !brug('https://chatgpt.com/c/123'));
 });
 
 test('desktop-app: de brug opent alleen Claude-links', async () => {

@@ -9,24 +9,24 @@ const OUT = 'docs/screenshots';
 const NAME_RE = new RegExp(RSN.replace(/[_ ]/g, '[ _]'), 'gi');
 
 const SHOTS = [
-  { game: 'osrs', path: '#/', file: 'dashboard-osrs', h: 900 },
-  { game: 'osrs', path: '#/play', file: 'nu-spelen', h: 1300, deep: true },
+  { game: 'rs3', path: '#/', file: 'overzicht', h: 900, slow: true },
+  { game: 'rs3', path: '#/bosses', file: 'boss-ladder', h: 1000, slow: true },
+  { game: 'rs3', path: '#/bosses/hermod', file: 'boss', h: 1000, slow: true },
+  { game: 'rs3', path: '#/questroute', file: 'quest-route', h: 1000, slow: true },
+  { game: 'rs3', path: '#/patch', file: 'patch-impact', h: 1050, slow: true },
+  { game: 'rs3', path: '#/titles', file: 'titles', h: 1000, slow: true },
+  { game: 'rs3', path: '#/skills', file: 'skills', h: 900 },
+  { game: 'rs3', path: '#/wealth', file: 'wealth', h: 900, slow: true },
+  { game: 'rs3', path: '#/goals', file: 'goals', h: 900 },
   { game: 'rs3', path: '#/money', file: 'money-making', h: 1000 },
-  { game: 'osrs', path: '#/quests', file: 'quests', h: 1000 },
-  { game: 'osrs', path: '#/quests/Tribal%20Totem', file: 'quest-guide', h: 1000 },
-  { game: 'osrs', path: '#/skills/Woodcutting', file: 'skill-guide', h: 1000 },
+  { game: 'rs3', path: '#/', file: 'telefoon', h: 844, w: 390, slow: true },
+  { game: 'osrs', path: '#/', file: 'overzicht-osrs', h: 900, slow: true },
+  { game: 'osrs', path: '#/play', file: 'play-now', h: 1000, deep: true },
   { game: 'osrs', path: '#/ge', file: 'ge-terminal', h: 1000 },
-  { game: 'osrs', path: '#/market', file: 'markt-radar', h: 1000, slow: true },
-  { game: 'rs3', path: '#/radar', file: 'unlock-radar', h: 1000 },
-  { game: 'osrs', path: '#/wiki/Abyssal%20whip', file: 'wiki', h: 1000 },
-  { game: 'osrs', path: '#/path', file: 'stappenplan', h: 1100, slow: true },
-  { game: 'osrs', path: '#/map', file: 'kaart', h: 1000, slow: true },
-  { game: 'osrs', path: '#/diaries', file: 'diaries', h: 1200, slow: true },
-  { game: 'osrs', path: '#/sessions', file: 'sessies', h: 1000 },
+  { game: 'osrs', path: '#/quests', file: 'quests', h: 1000 },
+  { game: 'osrs', path: '#/map', file: 'map', h: 1000, slow: true },
+  { game: 'osrs', path: '#/gear', file: 'gear', h: 1100, slow: true },
   { game: 'osrs', path: '#/pvm', file: 'pvm', h: 1000 },
-  { game: 'osrs', path: '#/gear', file: 'gear-advisor', h: 1300, slow: true },
-  { game: 'osrs', path: '#/', file: 'telefoon', h: 844, w: 390 },
-  { game: 'rs3', path: '#/', file: 'dashboard-rs3', h: 900 },
 ];
 
 const put = (key, value) => fetch(`${BASE}/api/store/${key}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(value) });
@@ -50,7 +50,10 @@ async function settle(page, { deep, slow }) {
 await put('goals', [
   { id: 'demo1', type: 'skill', game: 'osrs', skill: 'Woodcutting', level: 60, startXp: 0, createdAt: Date.now() },
   { id: 'demo2', type: 'quest', game: 'osrs', title: 'Monkey Madness I', skills: [], createdAt: Date.now() },
-  { id: 'demo3', type: 'skill', game: 'rs3', skill: 'Mining', level: 30, startXp: 0, createdAt: Date.now() },
+  { id: 'demo3', type: 'skill', game: 'rs3', skill: 'Necromancy', level: 80, startXp: 900000, createdAt: Date.now() },
+  { id: 'demo4', type: 'skill', game: 'rs3', skill: 'Prayer', level: 80, startXp: 700000, createdAt: Date.now() },
+  { id: 'demo5', type: 'gp', game: 'rs3', amount: 150000000, createdAt: Date.now() },
+  { id: 'demo6', type: 'plan', game: 'rs3', title: 'Versla Hermod', steps: [{ id: 'a', skill: 'Necromancy', level: 70, text: 'Necromancy 70' }, { id: 'b', text: 'Tier 70 power armour', done: true }, { id: 'c', text: 'Versla Hermod, één keer' }], createdAt: Date.now() },
 ]);
 
 // Voorbeeld-sessies, zodat de sessiegeschiedenis iets laat zien
@@ -60,8 +63,17 @@ await put('sessions', { active: null, history: [
   sess(0, 95, [{ skill: 'Woodcutting', xp: 48210, from: 61, to: 63 }, { skill: 'Firemaking', xp: 12400, from: 58, to: 58 }], [], 3, 412000),
   sess(1, 140, [{ skill: 'Attack', xp: 61200, from: 70, to: 71 }, { skill: 'Strength', xp: 58800, from: 72, to: 73 }, { skill: 'Hitpoints', xp: 39900, from: 74, to: 74 }, { skill: 'Slayer', xp: 21300, from: 66, to: 67 }], ['The Grand Tree'], 0, 0),
   sess(2, 60, [{ skill: 'Agility', xp: 22100, from: 52, to: 53 }], ['Monkey Madness I'], 5, 1180000),
+  { ...sess(0, 128, [{ skill: 'Necromancy', xp: 214000, from: 72, to: 74 }, { skill: 'Slayer', xp: 18400, from: 50, to: 51 }], [], 0, 0), id: 'demo-rs3', game: 'rs3' },
   sess(4, 75, [{ skill: 'Fishing', xp: 31500, from: 68, to: 69 }, { skill: 'Cooking', xp: 18900, from: 72, to: 72 }], [], 2, 260000),
 ] });
+
+// Voorbeeld-bezittingen en een maand aan standen, voor Wealth en Patch impact
+const day = (d) => new Date(now - d * 24 * H).toLocaleDateString('sv-SE');
+await put('wealth', { [`rs3:${RSN.toLowerCase()}`]: {
+  cash: 77000000, cashAt: now - 2 * H,
+  holdings: [{ id: 6733, name: "Archers' ring", qty: 1 }, { id: 6568, name: 'Obsidian cape', qty: 1 }, { id: 33502, name: 'Amulet of fury (t)', qty: 1 }],
+  hist: Array.from({ length: 30 }, (_, i) => ({ d: day(30 - i), t: now - (30 - i) * 24 * H, total: Math.round(52e6 + i * 1.1e6 + Math.sin(i * 1.3) * 1.6e6) })),
+} });
 
 // Voorbeelduitrusting voor de gear-advisor: midgame ranged tegen Generaal Graardor
 try {
@@ -77,7 +89,7 @@ await fs.mkdir(OUT, { recursive: true });
 let lastGame = null;
 for (const s of SHOTS) {
   if (s.game !== lastGame) {
-    await put('settings', { game: s.game, osrsName: RSN, rs3Name: RSN, notify: false, acct: { osrs: { members: true, iron: false }, rs3: { members: true, iron: false } } });
+    await put('settings', { ui: 'v3', seenVersion: '99.0.0', onboarded: true, game: s.game, osrsName: RSN, rs3Name: RSN, notify: false, acct: { osrs: { members: true, iron: false }, rs3: { members: true, iron: false } } });
     lastGame = s.game;
   }
   const page = await browser.newPage({ viewport: { width: s.w || 1440, height: s.h }, deviceScaleFactor: s.w ? 3 : 2, ...(s.w ? { isMobile: true, hasTouch: true } : {}) });

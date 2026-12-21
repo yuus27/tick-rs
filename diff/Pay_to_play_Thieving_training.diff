@@ -1,0 +1,58 @@
+--- Pay-to-play Thieving training @ 37328864 (2026-12-06T18:08:52Z)
++++ Pay-to-play Thieving training @ 37359349 (2026-12-20T12:06:19Z)
+@@ -75,7 +75,7 @@
+ |39,200
+ |-
+ |38
+-|[[Master Farmer]]<ref group="p" name="†"/>
++|[[Master Farmer]]<ref group="p" name="†"/><ref group="p" name="♦"/>
+ |39,000
+ |-
+ |40
+@@ -109,6 +109,7 @@
+ <references group="p">
+ <ref name="*">These targets have simple stackable loot, reducing the need to bank while training.</ref>
+ <ref name="†"> These targets give useful loot for some players, but the inventory may fill without a [[Thieving cape]] or regular banking.</ref>
++<ref name="♦">Master Farmers now only have 27 seed drops, making it a no bank method.</ref>
+ </references>
+ 
+ ===Levels 62-76: Safecracking in Misthalin===
+@@ -191,7 +192,7 @@
+ |Draynor
+ |Draynor Manor, ground floor
+ |2
+-|run north to Manor, enter west room
++|Run north to Manor, enter west room
+ |-
+ |[[Al Kharid]]
+ |{{FloorNumber|2}} of [[Zeke]]'s scimitar shop west of the lodestone (requires {{scm|Thieving|69}})
+@@ -341,7 +342,7 @@
+ |Completion of [[Lost City]] is required. 
+ |}
+ 
+-===Levels 95-108: Vault of Hereditas heists===
++===Levels 95-110: Vault of Hereditas heists===
+ [[File:Vault of Hereditas.png|right|250px]]
+ At level 95 Thieving, players can begin [[heists]]. Heists are active, route- and timing-focused content where players build up loot by stealing from chests/safes and other sources while avoiding guards, traps, and hazards. Experience rates vary depending on completion speed, route choice, and mistakes. Heists award loot points into the [[stolen goods]] bag received on entry. The bag holds up to 500 loot points. 
+ Upon exiting a heist, stolen goods are removed and Thieving experience and item rewards are granted based on loot obtained. If the heist is exited without looting the relevant rare chest, loot points are halved for experience and rewards. Logging out within a heist resets progress and deletes any loot.
+@@ -350,15 +351,17 @@
+ 
+ See [[Vault of Hereditas/Strategies]] for route details and recommended setups. Safes require {{sc|Thieving|102}} to open; the [[stethoscope]] or [[master thief's stethoscope]] increases safe opening speed. [[Crevice (Vault of Hereditas)|Crevices]] require {{sc|Agility|72}} and are required for some loot sources/shortcuts. The base experience is 400 per loot; the total loot points available is 535 (with slightly more possible via multiple loot procs). There is a 500-point cap, so not all sources must be looted to reach this. Loot point penalties for being caught/expelled are reduced by the [[Thieving master cape]] perk. 
+ 
+-At level 95, players could earn roughly 180,000 base experience per run, equivalent to about 1,200,000–1,350,000 experience per hour if completing runs in 8–9 minutes. When incorporating safes at level 98 with boosting, players couldearn roughly 315,000 base experience per run, equivalent to about 1,900,000 experience per hour if completing runs in 10 minutes. These numbers are not accurate as of December 2026 however after the update made changes to Thieving, and base experience now at level 102 is roughly 200,000 per run after fully looting everything.
++At level 95, players can earn roughly 150,000 base experience per run, equivalent to about 900,000 experience per hour if completing runs in 10 minutes. When incorporating safes at level 98 with boosting, players can earn roughly 250,000 base experience per run, equivalent to about 1,000,000 experience per hour if completing runs in 15 minutes. From level 102, with everything fully looted, base experience nears 360,000 per 15 minute run, equalling 1,440,000 xp/hr.
+ 
+-===Levels 108-120+: Asuran Arsenal heists===
++===Levels 110-120+: Asuran Arsenal heists===
+ [[File:Asuran Arsenal.png|right|250px]]
+ The [[Asuran Arsenal]] is a heist requiring level 108 Thieving to access; the requirement is not boostable. It is located on the far south-east shore of [[Anachronia]] in the [[Anachronia Swamp Fortress|Swamp Fortress]]. Players must speak to [[Liara]] outside the entrance to unlock it. Unlike the Vault of Hereditas heist, the Asuran Arsenal contains traps and hazards that can cause damage as well as a loss of loot. Logging out or dying will reset progress and delete any loot; deaths here are unsafe.
+ 
++It is not recommended to do the Asuran Arsenal from level 108 despite having access, because safes cannot be looted even with boosts, meaning the xp rate drops significantly from level 108 at the Vault of Hereditas.
++
+ See [[Asuran Arsenal/Strategies]] for route details and recommended setups. Safes require {{sc|Thieving|114}} to open; the [[stethoscope]] or [[master thief's stethoscope]] increases safe opening speed. [[Rubble (Asuran Arsenal)|Rubble]], [[Crevice (Asuran Arsenal)|crevices]], and the [[Railing (Asuran Arsenal)|railing]] require {{sc|Agility|75}}, {{sc|Agility|85}}, and {{sc|Agility|97}} respectively, and are required for some loot sources/shortcuts. The base experience is 450 per loot. Total loot points available is 625; omitting the optional {{floornumber|2}} and {{floornumber|3}} side rooms can still reach 505 points (cap with minimal additional looting/backtracking).
+ 
+-At level 108, players can earn roughly 230,000 base experience per run, equivalent to about 1,600,000 xp/hr if completing runs in 8.5–9 minutes. When incorporating safes at level 110 with boosting, players can earn roughly 340,000 base experience per run, equivalent to about 2,260,000 experience per hour if completing runs in 9 minutes.
++At levels 108 and 109, players can earn roughly 200,000 base experience per run, equivalent to about 1,200,000 xp/hr if completing runs in around 10 minutes. When incorporating safes at level 110 with boosting, players can earn roughly 420,000 base experience per run, equivalent to about 1,680,000 experience per hour if completing runs in 15 minutes.
+ 
+ ==Alternative methods==
+ ===Pickpocketing (levels 62-120+)===

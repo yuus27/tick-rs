@@ -1,0 +1,318 @@
+{{External|os}}
+{{See also|Free-to-play Cooking training}}
+{{Official world|name=Community Cooking Training|p2p=99}}{{HasCalculator|Calculator:Cooking}}{{toc|right|limit=2}}
+[[File:Cooking.png|left]]
+This is a guide that aims to assist players in '''training [[Cooking]] in [[members|pay to play]]''' by using the most effective and efficient techniques and methods.
+
+This guide may not always be up to date (mainly concerning GE prices). Remember to check the [[Grand Exchange]] prices before purchasing ingredients.
+
+==Methods==
+{{#vardefine:fph|1400}}
+{| class="wikitable sticky-header"
+!Levels
+! width="190px" |Food to cook
+!Base experience per item
+!XP/hour 
+!GP/XP
+!Cost to next step
+!Level to stop burning
+!Notes
+|-
+|1 - 15
+|{{plink|Raw shrimps}}<br>{{plink|Raw anchovies}}<br>{{plink|Raw chicken}}<br>
+|30
+|{{formatnum:{{#expr:{{#var:fph}}*30}}}}
+| {{Coins|(({{GEP|Shrimps}}-{{GEP|Raw shrimps}})/30)}}<br>
+{{Coins|(({{GEP|Anchovies}}-{{GEP|Raw anchovies}})/30)}}<br>
+{{Coins|(({{GEP|Cooked chicken}}-{{GEP|Raw chicken}})/30)}}
+| {{Coins|(({{GEP|Shrimps}}-{{GEP|Raw shrimps}})*125)}}<br>
+{{Coins|(({{GEP|Anchovies}}-{{GEP|Raw anchovies}})*125)}}<br>
+{{Coins|(({{GEP|Cooked chicken}}-{{GEP|Raw chicken}})*125)}}
+|33 (Shrimp)<br>
+34 (Anchovies)<br>
+34 (Chicken)
+|You need ~125 of any item to get to level 15, with an estimated burn rate of 40%.
+|-
+|15-28
+|{{plink|Trout}}
+|70
+|{{formatnum:{{#expr:{{#var:fph}}*70}}}}
+|{{Coins|(({{GEP|Trout}}-{{GEP|Raw trout}})/70)}}
+|{{Coins|(({{GEP|Trout}}-{{GEP|Raw trout}})*125)}}
+|49
+|You need ~125 trout to get to level 28.
+|-
+|28-52
+|{{plink|Sweetcorn}}
+|104
+|{{formatnum:{{#expr:{{#var:fph}}*104}}}}
+|{{Coins|(({{GEP|Cooked sweetcorn}}-{{GEP|Sweetcorn}})/104)}}
+|{{Coins|(({{GEP|Cooked sweetcorn}}-{{GEP|sweetcorn}})*2500)}}
+|53
+|You need ~1000 sweetcorn to get to level 52.
+|-
+|52-66
+|{{plink|Desert sole}}
+|142.5
+|{{formatnum:{{#expr:{{#var:fph}}*142.5}}}}
+|{{Coins|(({{GEP|Desert sole}}-{{GEP|Raw desert sole}})/142.5)}}
+|{{Coins|(({{GEP|Desert sole}}-{{GEP|Raw desert sole}})*13070)}}
+|81 with cooking gauntlets
+|Desert soles can be fished in Menaphos Port District. These are a potential method for 99.
+|-
+|66-80
+|{{plink|Ghostly sole}}
+|160
+|{{formatnum:{{#expr:{{#var:fph}}*160}}}}
+|{{Coins|(({{GEP|Ghostly sole}}-{{GEP|Raw ghostly sole}})/160)}}
+|{{Coins|(({{GEP|Ghostly sole}}-{{GEP|Raw ghostly sole}})*9,312)}}
+|95{{Fact|text=Source needed, not in guide}}
+|Ghostly sole can be fished from the [[ghostly sole spot]] found in the [[City of Um]] graveyard.
+|-
+|80-90
+|{{plink|Beltfish}}
+|165
+|{{formatnum:{{#expr:{{#var:fph}}*165}}}}
+|{{Coins|(({{GEP|Beltfish}}-{{GEP|Raw beltfish}})/165)}}
+|{{Coins|(({{GEP|beltfish}}-{{GEP|Raw beltfish}})*20366)}}
+|90 with cooking gauntlets
+| High burn rate without cooking gauntlets. Highly suggested to switch to sharks at level 85 if using a range + cooking gauntlets.
+|-
+|90-93
+|{{plink|Shark}}
+|210
+|{{formatnum:{{#expr:{{#var:fph}}*210}}}}
+|{{Coins|(({{GEP|Shark}}-{{GEP|Raw shark}})/210)}}
+|{{Coins|(({{GEP|Shark}}-{{GEP|Raw shark}})*8807)}}
+|94 with cooking gauntlets
+|Players will burn approximately 1% of Sharks with 93 Cooking and cooking gauntlets.
+144/5,940, 2.4% sharks were burnt during training from 90-93.
+|-
+|93-95
+|{{plink|Rocktail}}
+|225
+|{{formatnum:{{#expr:{{#var:fph}}*225}}}}
+|{{Coins|(({{GEP|Rocktail}}-{{GEP|Raw rocktail}})/225)}}
+|{{Coins|(({{GEP|Rocktail}}-{{GEP|Raw rocktail}})*7005)}}
+|94 with cooking gauntlets
+|Without cooking gauntlets, players will never stop burning rocktails.
+|-
+|95-99
+|{{plink|Blue blubber jellyfish}}
+|235
+|{{formatnum:{{#expr:{{#var:fph}}*235}}}}
+|{{Coins|(({{GEP|blue blubber jellyfish}}-{{GEP|Raw blue blubber jellyfish}})/235)}}
+|{{Coins|(({{GEP|blue blubber jellyfish}}-{{GEP|Raw blue blubber jellyfish}})*18140)}}
+|97 with cooking gauntlets
+|Blue blubber jellyfish have a very low burn chance, when using cooking gauntlets and a range players can expect no burns from 95-97.
+|-
+|99+
+|{{plink|Sailfish}}
+|270
+|{{formatnum:{{#expr:{{#var:fph}}*270}}}}
+|{{Coins|(({{GEP|Sailfish}}-{{GEP|Raw sailfish}})/270)}}<br>{{Coins|(({{GEP|Sailfish}}-{{GEP|Raw sailfish}})/297)}} on a fire
+|99 to 120 will be:<br>{{Coins|(({{GEP|Sailfish}}-{{GEP|Raw sailfish}})*337922)}} or {{Coins|(({{GEP|Sailfish}}-{{GEP|Raw sailfish}})*307202)}} on a fire
+|99 with cooking gauntlets or Cooking cape
+|Make sure to have the [[cooking cape]] or [[cooking gauntlets]] equipped so you do not burn any.
+|}
+
+== Cooking on bonfires==
+[[Bonfire]]s are a great way of training Cooking for both [[members]] and non-members. Cooking on a bonfire will earn a player 10% more experience (excluding the bonfires in [[Prifddinas]], the [[Yeti Town]] and [[Menaphos]]). Additionally, they can be placed by players, and so are often closer to a bank than ranges.
+
+==Recommended places to cook==
+Below is a comprehensive list of commonly used locations to cook (any other location close to a bank can be used too). If you still wish to use a regular range, oven or similar, a list of some places more suited for cooking follows.
+
+===Ranges===
+{| class="wikitable sticky-header"
+! colspan="2" | Location
+!Tiles to Bank
+!Information
+!Requirements
+|-
+|[[Kitchen]] (Fort Forinthry)
+|{{Map|x=3316|y=3570|mtype=square}}
+|0
+|
+*Closest range to a bank
+*3% lower burn chance at tier 2
+*5% increased base Cooking experience while cooking in the tier 3 Kitchen. 
+*While skilling in the kitchen, you earn rested experience from the [[Town Hall (Fort Forinthry)|Town Hall]].
+|Partial completion of [[Murder on the Border]] is required, while upgrading the kitchen to tier 2 and 3 requires full completion of the quest.
+|-
+|[[Cooks' Guild]]
+|{{Map|mtype=pins|x=3145|y=3453|jagexcoord=t}}
+|3
+|A player must have earned [[Varrock armour 3]] to use the bank located inside the Cooks' Guild.
+|[[Hard Varrock achievements]]
+|-
+|[[Rogues' Den]]
+|{{Map|mapID=-1|mtype=pins|plane=0|x=3034|y=4961|jagexcoord=t}}
+|2-6
+|Banker moves around. The range is a fire
+|{{NA}}
+|-
+|[[Nardah]]
+|{{Map|mtype=pins|x=3434|y=2885|jagexcoord=t}}
+|8
+|Closest range to a non-moving bank with no requirements
+| {{NA}}
+|-
+|[[Lumbridge]]
+|{{Map|mtype=pins|x=3209|y=3215|jagexcoord=t}}
+|18
+|The [[Culinaromancer's Chest]] in the cellar is a bank and a food store, that both can be used in conjunction with the range in the kitchen just above. This range has a lower burning rate than most other ranges, so it can be good to cook here if you still burn some food.
+|Must have progressed [[Recipe for Disaster]] to the point where Aris stops time.
+|}
+
+=== Permanent bonfire locations ===
+The bonfire has a right-click 'Configure' option so that the player does not have to use food on the bonfire, rather they can just click on it with raw food in their inventory.
+
+{| class="wikitable sticky-header"
+! colspan="2" | Location
+!Tiles to Bank
+!Information
+!Requirements
+|- 
+|[[Max Guild]]
+|{{Map|mtype=pins|x=2267|y=3301|jagexcoords=t}}
+|1
+|There is a bank chest right next to the bonfire for quick access.
+|
+*[[Max cape]] obtained
+|- 
+|[[Prifddinas]]
+|{{Map|mtype=pins|x=2197|y=3370|jagexcoords=t}}
+|3
+|Just next to the Prifddinas lodestone and extremely close to a bank.
+|
+*[[Plague's End]] completed
+|-
+|[[Yeti Town]]
+|{{Map|mtype=pins|mapID=-1|x=5022|y=9639|jagexcoords=t}}
+|5
+|Located at Yeti Town, close to the bank. You can enter from the [[Taverley lodestone]].
+|
+*Completion of [[Violet is Blue]]
+|- 
+|[[Menaphos]]
+|{{Map|mtype=pins|x=3155|y=2790|jagexcoords=t}}
+|14
+| Located in the Worker's District of Menaphos just east of a bank.
+|
+*[[The Jack of Spades]] completed
+* Tier 6 Reputation with the [[Menaphos Worker district]]
+|}
+
+==Alternative methods==
+Below are some alternate methods to level Cooking without burning fish; however, it will most likely be slower than the method above. It is recommended to use the above method to attain level 50 Cooking before beginning. It is possible to get 1,960 Cooking xp with 1 inventory of trout.
+
+===Clan Citadel===
+If you are in a clan with a cooking plot ([[barbecue]]) a substantial amount of Cooking experience can be gained weekly.
+
+===Gunnarsgrunn cooking===
+This method does not cost or make money. Players sometimes fish at spots in [[Barbarian Village]] and then immediately drop the [[salmon]] and [[trout]] they catch. It is possible to cut nearby trees, start a fire, and cook these dropped fish; eating or dropping the cooked fish, especially using a keybound slot on the action bar, is an effective way to clear the inventory for more dropped raw fish. Note that this method depends heavily on the presence of other players, and is not possible on accounts in [[Ironman Mode]].
+
+===Wine===
+While this method makes you lose a lot of money ({{NoCoins|{{formatnum:{{#expr:{{GEP|Jug of wine}}*14-{{GEP|Grapes}}*14+{{GEP|Jug of water}}*14}}}}|c}} per inventory), it is very fast experience at upwards of 700,000 experience per hour. 14 [[grapes]] are used with 14 [[Jug of water|jugs of water]] to make 14 [[unfermented wine]]s which, after 12 seconds, become [[jugs of wine]] granting 200 experience each, up to 2,800 experience if no [[Jug of bad wine|jugs of bad wine]] are made. Wine is made very fast, and can ferment in the bank. As wine only requires level 35 Cooking to make, it becomes very difficult to fail.
+
+Alternatively, using [[Grapes of Guthix]], [[Grapes of Saradomin]],  or [[Grapes of Zamorak]], farmed from [[godly grapevine seed]]s at a [[hops patch]], provide the same experience as regular grapes but require level 92 Cooking to ferment. These grapes produce [[Wine of Guthix]], [[Wine of Saradomin]], or [[Wine of Zamorak]] respectively.
+
+===Bait and Switch===
+Players with access to [[Bait and Switch]] relic power can fish in [[Menaphos Port district]] or [[VIP skilling area]] for passive Cooking experience. Fishing in Menaphos VIP skilling area and equipping full [[shark outfit]] set on "consume all" caught fish will result in about 90,000 Cooking experience per hour and roughly equal Fishing experience without unlocking other boosts. Alternatively, the [[Ghostly sole spot]] in [[Um]] never moves and is the most AFK option for gaining Cooking experience.
+
+== Useful equipment ==
+{{clear|left}}
+{| class="wikitable sortable align-center-1 align-center-4 align-center-6"
+! colspan="2" style="min-width: 200px;" | Item
+! Effect
+! Slot
+! class="unsortable" | Description
+! Requirements
+|- class="sortbottom"
+! colspan="6" | High priority
+|-
+| data-sort-value="Sous chef's outfit" | {{plinkp|Sous chef's toque}} {{plinkp|Sous chef's jacket}} {{plinkp|Sous chef's mitts}} {{plinkp|Sous chef's trousers}} {{plinkp|Sous chef's shoes}}
+| [[Sous chef's outfit]]
+| +1 to 6% XP
+| {{nowrap|{{plinkp|Head slot|size=30}} {{plinkp|Torso slot|size=30}} {{plinkp|Hands slot|size=30}}<br>{{plinkp|Legs slot|size=30}} {{plinkp|Feet slot|size=30}}}}
+| Provides a 1% experience boost per piece of the outfit worn. Wearing a full set will give an extra 1% bonus experience, for 6% bonus experience in total. 
+| {{sc|Cooking|29}}
+|-
+| {{plinkp|Modified sous chef's toque}}
+| [[Modified sous chef's toque]]
+| 5% chance to double food
+| {{plinkp|Head slot|size=30}} 
+| Grants 5% chance to make an extra portion of food, alongside a 1% experience boost in Cooking.
+| {{sc|Cooking|29}}
+|-
+| {{plinkp|Cooking gauntlets}}
+| [[Cooking gauntlets]]
+| Lower chance to burn food
+| {{plinkp|Hands slot|size=30}}
+| When equipped, prevent burning food at levels lower than without them equipped. Provides +1% XP if the [[sous chef's mitts]] are owned.
+| [[Family Crest]]
+|-
+| data-sort-value="Cooking urns" | {{nowrap|{{plinkp|Cracked cooking urn}} {{plinkp|Fragile cooking urn}}<br>{{plinkp|Plain cooking urn}} {{plinkp|Strong cooking urn}}<br>{{plinkp|Decorated cooking urn}} {{plinkp|Exquisite cooking urn}}}}
+| [[Urns#Cooking|Cooking urns]]
+| +20% XP
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| When carried in the inventory, these will fill automatically when cooking, providing a 20% bonus on the experience required to fill them. Cannot be used at the same time as effigies. 
+| 2 to 81 {{sc|Crafting}}
+|- class="sortbottom"
+! colspan="6" | Low priority
+|-
+| {{plinkp|Urn enhancer}}
+| [[Urn enhancer]]
+| +25% XP from urns
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| Increases experience urns give by 25%, consuming a small amount of [[charge pack|charges]] for each urn teleported.
+| {{sc|Invention|24}}<br>[[Nomad's Elegy]]
+|-
+| {{plinkp|Extreme cooking potion}}
+| [[Extreme cooking potion]]
+| Lower chance to burn food, access to higher level cooking recipes
+| {{NA}}
+| Temporarily increases the player's Cooking level to up to +17 at level 82 Cooking and above, reducing the chance to burn food and allowing higher level food to be cooked.
+| {{sc|Herblore|104}} (boostable)
+|-
+| {{plinkp|Cooking cape}}
+| [[Cooking cape]]
+| Prevent burning food
+| {{plinkp|Back slot|size=30}}
+| When worn, prevents food from burning.
+| {{sc|Cooking|99}}
+|-
+| {{plinkp|Bait and Switch|size=32}}
+| [[Bait and Switch]]
+| Cook fish
+| {{plinkp|Relic power|pic=Monolith energy icon|size=30}}
+| Automatically cook all fish caught for 50% of the normal Cooking XP.
+| {{sc|Archaeology|99}}<br>[[Icthlarin's Little Helper]]
+|-
+| data-sort-value="Effigies" | {{nowrap|{{plinkp|Volatile effigy}} {{plinkp|Explosive effigy}}}}
+| [[Effigy Incubator#Effigies|Effigies]]
+| Extra experience granted
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| Similar to urns, can be filled while gaining Cooking experience. Once filled, grant experience (volatile) or bonus experience (explosive) in a chosen skill, including Cooking. Cannot be used at the same time as urns.
+| {{sc|Crafting|85}} or {{sc|Smithing|85}}<br>[[Sins of the Father]]
+|-
+| {{plinkp|Scripture of Elidinis}}
+| [[Scripture of Elidinis]]
+| Extra experience granted
+| {{plinkp|Pocket slot|size=30}}
+| Periodically spawn a soul that when caught, grants experience on average to that of a [[small XP lamp]]. Experience awarded stacks additively with other generic experience boosts, including outfits. At level 99, this equates to roughly 100k experience per hour.
+| {{NA}}
+|-
+|}
+
+===Generic experience boosts===
+Most experience-boosting effects that apply to all skills also apply to Cooking. This includes but is not limited to the following boosts: 
+{{Generic experience boosts|inspire=genius}}
+
+== Quests for Cooking experience ==
+{{Main|Quests/Experience rewards#Cooking}}
+<!-- Edit at Template:Cooking Experience Rewards table -->
+{{Cooking Experience Rewards table}}
+
+{{Training guides}}
+[[Category:Cooking]]

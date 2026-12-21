@@ -1,0 +1,16 @@
+--- Pay-to-play Cooking training @ 37320413 (2026-12-03T03:48:36Z)
++++ Pay-to-play Cooking training @ 37332145 (2026-12-08T00:30:06Z)
+@@ -268,13 +268,6 @@
+ | Increases experience urns give by 25%, consuming a small amount of [[charge pack|charges]] for each urn teleported.
+ | {{sc|Invention|24}}<br>[[Nomad's Elegy]]
+ |-
+-| {{plinkp|Brawling gloves (Cooking)}}
+-| [[Brawling gloves (Cooking)]] 
+-| +50 to 75% XP
+-| {{plinkp|Hands slot|size=30}}
+-| When worn, provide +50% Cooking experience. This increases to +75% with tier 4 of the [[Infernal Puzzle Box]] unlocked. They start with up to 1,202 charges, use one charge for each piece of food cooked, and degrade to dust once all charges are used.
+-| {{NA}}
+-|-
+ | {{plinkp|Extreme cooking potion}}
+ | [[Extreme cooking potion]]
+ | Lower chance to burn food, access to higher level cooking recipes

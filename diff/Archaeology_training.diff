@@ -1,0 +1,46 @@
+--- Archaeology training @ 37323242 (2026-12-04T05:21:30Z)
++++ Archaeology training @ 37341984 (2026-12-12T22:21:19Z)
+@@ -88,7 +88,7 @@
+ With at least level 40 Archaeology the [[Qualification - Assistant|assistant qualification]] can be unlocked by meeting the achievements listed below and talking to [[Acting Guildmaster Reiniger]] (doing so will also complete the [[Secrets of the Monolith]] mystery):
+ 
+ {{Checklist| 
+-* {{Achievement|Qualification - Intern}}
++* {{Achievement|Archaeology 101 (achievement)}}
+ * {{Achievement|Archaeology 40}}
+ * {{Achievement|Mystery Solver I}}
+ * {{Achievement|Collectors Assemble I}}
+@@ -98,7 +98,7 @@
+ 
+ If you have completed all the content available up to this point you should meet all the requirements to complete the qualification. If you have not obtained enough materials to restore each [[artefact]] that you've discovered at this point, you should purchase materials from [[Grand Exchange]]. Avoid [[material caches]] unless absolutely necessary.
+ 
+-With this qualification unlocked you can purchase the first set of upgrades from the [[Archaeology Guild Shop]]. You should purchase the upgrades to the [[soil box]]'s capacity, [[material storage container]]s' capacity, and base [[mattock]] precision. You can also claim two [[material manual]]s, two [[hi-spec monocle]]s, two [[tarpaulin sheet]]s, and two cups of [[archaeologist's tea]] from Acting Guildmaster Reiniger.
++With this qualification unlocked you can purchase the first set of upgrades from the [[Archaeology Guild Shop]]. You should purchase the upgrades to the [[soil box]]'s capacity, [[material storage container]]s' capacity, and base [[mattock]] precision. You can also claim two [[material manual]]s, three [[hi-spec monocle]]s, three [[tarpaulin sheet]]s, and three cups of [[archaeologist's tea]] from Acting Guildmaster Reiniger.
+ 
+ You can now also begin sending out teams to complete [[research]]. Recruit [[Katarina (student)|Katarina]] and [[Dorian (student)|Dorian]] to your research team by speaking to them around the [[Varrock Dig Site]]. You will need to give them the restored [[Zarosian training dummy]] and [[opulent wine goblet]] which you obtained earlier. You should complete the following special research, which is available at level 40:
+ 
+@@ -377,7 +377,7 @@
+ * {{Achievement|The Researcher III}}
+ }}
+ 
+-If you have completed all the artefact collections and mysteries up until this point you will have completed a total of 32/20 unique artefact collections and 22/15 mysteries required for the qualification. However, you are not likely to have found and restored enough artefacts at this point to be able to complete the qualification straight away. You can either opt to continue training and unlock the qualification once you hit the required number of artefacts or return to complete quick collections of artefacts to meet the requirement. Completion of [[Green Gobbo Goodies I]] or [[Green Gobbo Goodies II]] is recommended if you wish to do this. For more information see [[#Levels 70-91|here]]. 
++If you have completed all the artefact collections and mysteries up until this point you will have completed a total of 32/20 unique artefact collections and 22/15 mysteries required for the qualification. However, you are not likely to have found and restored enough artefacts at this point to be able to complete the qualification straight away. You can either opt to continue training and unlock the qualification once you hit the required number of artefacts or return to complete quick collections of artefacts to meet the requirement. Completion of [[Green Gobbo Goodies I]] or [[Green Gobbo Goodies II]] is recommended if you wish to do this. For more information see [[#Levels 70-90|the introduction to the level 70-90 section]].
+ 
+ When you have unlocked the professor qualification you can complete the [[Mysterious Monolith: Symbology]] special research and automatically unlock [[Drew]], [[Helen]], and [[Easty]] for your research team. You can now purchase another set of upgrades from the [[Archaeology Guild Shop]]: to the [[soil box]]'s capacity, [[material storage]] containers' capacity, and base mattock [[precision]]. You can also purchase an additional [[Relic powers|relic]] loadout slot if you wish. Four [[material manual]]s, four [[hi-spec monocle]]s, four [[tarpaulin sheet]]s, and four cups of [[archaeologist's tea]] may be claimed from Acting Guildmaster Reiniger by talking to her after completing the qualification.
+ 
+@@ -666,14 +666,14 @@
+ |-
+ | 90 || {{plinkt|Elder rune mattock|txt=Elder rune}} || 70 || 6 || Smithing || {{NA}} || {{coins|{{GEP|Elder rune mattock}}}}
+ |-
+-| 99 || {{plinkt|Mattock of Time and Space|txt=Time and Space}} || 80 || 7 || {{plink|Crystal mattock}} + {{plink|Imcando mattock}} + {{plink|energised meteorite shard}}||{{plink|Augmented Mattock of Time and Space|txt=Augmented}} || {{coins|{{GEP|Dragon mattock|2}}+1000000+{{GEP|chronotes|250000}}}}
++| 99 || {{plinkt|Mattock of time and space|txt=Time and Space}} || 80 || 7 || {{plink|Crystal mattock}} + {{plink|Imcando mattock}} + {{plink|energised meteorite shard}}||{{plink|Augmented Mattock of Time and Space|txt=Augmented}} || {{coins|{{GEP|Dragon mattock|2}}+1000000+{{GEP|chronotes|250000}}}}
+ |-
+ | 99 || {{plinkt|Guildmaster Tony's mattock|txt=Guildmaster Tony's}} || 85 || 9 || [[Display case]] opened with a [[shadowy key]] obtained from [[ancient casket]] ||{{plink|Augmented Guildmaster Tony's mattock|txt=Augmented}} || {{coins|{{GEP|Guildmaster Tony's mattock}}}}
+ |}
+ 
+ {{Main|Optimal skilling perk setup#Gathering skill perk setups}}
+ [[File:Tool gizmo detail.png|left|40px]]
+-Players with at least level 22 [[Invention]] can discover how to augment certain [[mattocks]]. This allows the player to create augmented mattocks by using an [[augmentor]] on the [[dragon mattock]], [[crystal mattock]], [[imcando mattock]], [[Mattock of Time and Space]] or [[Guildmaster Tony's mattock]]. At that level players can discover how to make [[tool gizmo]]s allowing mattocks to use [[perks]] by adding them to the augmented mattock. The following perks may be useful to players training Archaeology:
++Players with at least level 22 [[Invention]] can discover how to augment certain [[mattocks]]. This allows the player to create augmented mattocks by using an [[augmentor]] on the [[dragon mattock]], [[crystal mattock]], [[imcando mattock]], [[Mattock of time and space]] or [[Guildmaster Tony's mattock]]. At that level players can discover how to make [[tool gizmo]]s allowing mattocks to use [[perks]] by adding them to the augmented mattock. The following perks may be useful to players training Archaeology:
+ 
+ <tabber>
+ Recommended perks=

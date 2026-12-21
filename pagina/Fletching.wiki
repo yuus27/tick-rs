@@ -1,0 +1,1818 @@
+{{External|rsc|os}}
+{{Otheruses|def=no|a list of all requirements and unlockables within the Fletching skill|Fletching/Level up table}}
+{{Has skill guide|members=Pay-to-play Fletching training|free=Free-to-play Fletching training|iron=Ironman Mode/Strategies/Fletching}}
+{{Infobox Skill
+|release = [[25 March]] [[2002]]
+|update = Latest RuneScape News (25 March 2002)
+|members = No
+|type = Artisan
+|max = 110
+}}
+[[File:Fletching detail.png|left]]
+{{Listen
+| title = Fletching level up (1-49)
+| desc = Sound that plays after gaining a Fletching level.
+| format = ogg
+| filename = Fletching Level Up! (1-49).ogg
+}}
+{{Listen
+| title = Fletching level up (50-99)
+| desc = The sound that plays after gaining a Fletching level.
+| format = ogg
+| filename = Fletching Level Up! (50-110).ogg
+}}
+'''Fletching''' is an artisan skill that involves the making of bows and arrows. The products of this [[skill]] are primarily used in the [[Ranged]] skill. It also provides material with relatively high [[High Level Alchemy|alchemy]] prices, so its products are often used to train [[Magic]] as well.
+
+At higher Fletching levels, the skill can be trained without losing any coins, although a decent amount of working capital is very useful.
+
+{{Skill minimum rank|Fletching}} {{Skill 99s|Fletching}} {{Skill 120s|date=no|Fletching}}
+
+{{Clear|left}}
+==Materials used==
+[[File:Fletching animation.gif|160px|thumb|right|A [[player]] uses the Fletching skill to carve a log.]]
+Fletching requires various items, depending on what a player wishes to create. These items are relatively universal, with slight differences based on exactly what is made. All sorts of fletching require [[logs]], a [[knife]], and other various supplies, which can be found below.
+
+===General===
+{| class="wikitable align-center-1"
+! colspan="2" | Item
+! Notes
+|-
+| {{plinkt|Knife}}
+| Knives are used to whittle wood into unstrung bows/crossbows or shafts. Every player has a knife on their [[tool belt]].
+|-
+| {{plinkt|Beaver|pic=Beaver pouch}} (members only)
+| The beaver acts as a knife (for fletching '''only'''). To fletch with a beaver you use your log on your beaver. You will need 33 [[Summoning]] to summon this familiar.
+|-
+| {{plinkt|Chisel}}
+| Used to turn cut gems and wolf bones into bolt tips.
+|-
+| {{plinkt|Logs}}
+| Logs are obtained from [[Woodcutting#Trees|trees]] via the [[Woodcutting]] skill or bought from fellow players or the Grand Exchange.
+|-
+| {{plinkt|Sacred clay fletching knife}}
+| The Sacred Clay Fletching Knife is obtained from [[Stealing Creation]] with 20 [[Stealing Creation#Rewards|Points]]. They are used to cut logs, like an ordinary knife. They can be operated to give 24,450 [[bonus experience]].
+|-
+| {{plinkt|Volatile clay fletching knife}}
+| The Volatile Clay Fletching Knife is obtained from [[Stealing Creation]] with 20 [[Stealing Creation#Rewards|Points]]. They are used to cut logs, like an ordinary knife. They can be operated to give 29,340 bonus experience. When transforming, it becomes a random [[volatile tool]] and uses 10% of its bonus experience.
+|-
+| {{plinkt|Crystal knife}}
+| The Crystal Knife is obtained in [[Prifddinas]] with the use of a [[crystal tool seed]] and either using [[crystal singing]] with 150 [[harmonic dust]] (this requires 80 [[Smithing]]), or paying [[Ilfeen]], [[Eluned]], [[Islwyn]] or [[Rhodri Dail]] to do so without using dust. It gives a 5% chance of getting double [[shaft]]s from fletching [[logs]], and it gives a 5% chance of giving a strung bow instead of an unstrung bow when fletching unstrung bows. The charges will be used up after 28 uses (with double efficiency when used in Prifddinas, up to 56 uses), at which point it will revert into a crystal tool seed again and must be recreated.
+|-
+| {{plinkt|Fenshell knife}}
+| The Fenshell knife can be randomly obtained from [[Fenmoor Totems#Rewards|Fenmoor totem reward bundles]] during the fletching activity. When wielded, it provides a 7% chance to save resources when fletching. Additionally, it increases the speed of fletching Fenmoor totems by {{Ticks|1|long}}. 
+|-
+| {{plinkt|Fletcher's outfit|pic=Fletcher's headwear}}
+| The Fletcher's outfit is obtained from [[Stealing Creation]] for 100 [[Stealing Creation#Rewards|Points]] per outfit piece. Each piece provides a 1% experience boost with an additional 1% for the entire outfit giving 6% in total.
+|-
+| {{plinkt|Amulet of Offerings}}
+| The Amulet of Offerings is an [[Items|item]] rewarded upon completion of the [[Ode of the Devourer]] quest. Wearing it grants a [[passive effect]] called ''Artisan's Acolyte'', providing a 3% bonus to any [[Crafting]] and [[Fletching]] experience gained, which stacks with the [[Artisan's outfit|artisan's]] and [[fletcher's outfit]]s, respectively.
+|}
+
+===Making weapons===
+====Bows====
+[[File:Stringing a Bow.gif|160px|thumb|A player stringing a longbow]]
+{| class="wikitable align-center-1"
+! colspan="2" | Item
+! Notes
+|-
+| {{plinkt|Bowstring}}s
+| Bowstrings are one of the materials used to make bows. They can be spun from flax.
+|-
+| {{plinkt|Fungal bowstring|txt=Fungal bowstrings}}
+| Fungal bowstrings are a stackable variant of bowstring. They can be spun from [[tempered fungal shaft]]s.
+|-
+| {{plinkt|Chima bowstring|txt=Chima bowstrings}}
+| Chima bowstrings are a stackable variant of bowstring. They can be spun from [[chima moss]].
+|-
+| {{plinkt|Flax}}
+| Flax can be picked in [[Seers' Village]], north of the POH portal in [[Taverley]], on the Lunar Isle, directly south-east of The Grand Tree, and in [[Lletya]]. Also if you have completed [[Throne of Miscellania]] you can have your subjects pick flax for you, Also upon completion of the quest you can pick Flax yourself on Miscellania. It can be spun into a bowstring on a [[spinning wheel]]. There is a spinning wheel on the {{FloorNumber|1}} of the house north of the churchyard. Spinning flax gains 15 [[Crafting]] experience. There is also one on [[Neitiznot]], which is the closest one to a bank. Another spinning wheel can also be found on the {{FloorNumber|1}} of [[Lumbridge Castle]], which is just downstairs from a bank. Flax plants give multiple flax per plant but do not last forever. They require time to "grow" or spawn again. Flax is a common way of making money. Flax can be picked and sold ({{GEPrice|Flax}} coins each), or they can be spun into bowstrings to sell for more.
+|}
+
+====Crossbows====
+[[File:Crossbow stringing.gif|160px|thumb|A player strings a crossbow with a crossbow string.]]
+{| class="wikitable align-center-1"
+! colspan="2" | Item
+! Notes
+|-
+| {{plinkt|Crossbow string}}s
+| Crossbow strings are one of materials used to make crossbows. They can be spun from [[sinew]] and tree roots below magic trees.
+|-
+| {{plinkt|Crossbow stock|pic=Wooden stock}}s
+| Fletched from logs and are used in the production of [[crossbows]]. Most can also be purchased at the crossbow stall in [[Keldagrim]]. These are also available in the dungeon under [[White Wolf Mountain]]. This requires the '[[Fishing Contest]]' quest.
+|-
+| {{plinkt|Metal Limb|pic=Blurite limbs}}
+| [[Smithing|Smithed]] from metal bars, metal limbs are used in the production of [[crossbows]]. Most can also be purchased at the crossbow stall in [[Keldagrim]]. These are also available in the dungeon under [[White Wolf Mountain]]. This requires the [[Fishing Contest]] quest.
+|-
+| {{plinkt|Sinew}}
+| Sinew can be made by using a piece of [[raw beef]] or [[raw bear meat]] with a range and choosing to make sinew.
+|}
+
+===Making projectiles===
+====Common====
+The following items are used to make multiple types of projectiles:
+{| class="wikitable align-center-1"
+! colspan="2" | Item
+! Arrows
+! Bolts
+! Darts
+! Notes
+|-
+| {{plinkt|Feather}}s
+| {{yes}}
+| {{yes}}
+| {{yes}}
+| Feathers can be acquired by killing [[chicken]]s. Chickens drop an average of about five feathers each. Feathers can also be bought in various places such as [[Shantay Pass]], [[Fishing Guild]], [[Lumbridge]] Fishing Shop, [[Port Sarim]], [[Shilo Village (location)|Shilo Village]], Ava's Arrow Shop, and various other places. Each shop has a player stock of 1000 feathers, and feathers can be bought for 6 gp, or {{GEPrice|feather}} each from the Grand Exchange. You can use coloured feathers for this too, but they are more expensive most of the time. You can get coloured feathers from hunting.
+|}
+
+====Arrows====
+{| class="wikitable align-center-1"
+! colspan="2" | Item
+! Notes
+|-
+| {{plinkt|Rune arrowheads|txt=Arrowheads|link=Arrowheads}}
+| Arrowheads can be bought in a shop or [[smithing|smithed]]. 75 metal arrowheads can be made from each metal bar.
+|-
+| {{plinkt|Rune nails|txt=Nails|link=Nails}}
+| Smithed from metal bars, nails are used in the production of [[Brutal arrows]].
+|-
+| {{plinkt|Sharp shell shard}}s
+| Sharp shell shards are obtained by hatching [[good egg]]s in the [[fast incubator]], or disposing of [[bad egg]]s in the [[fast compost bin]], as part of the [['Accidental' Fletching and Firemaking]] activity. They are used to create [[Dinarrows]].
+|-
+| {{plinkt|Wolf bone arrowheads}}
+| These can be made by using wolf bones with a chisel. They are used to create [[Ogre arrows]].
+|-
+| {{plinkt|Shaft}}s
+| Shafts can be made by using a [[knife]] on some [[logs]]. 15 shafts can be made from each pile of normal logs, or more from higher level logs.
+|-
+| {{plinkt|Elder shaft}}s
+| Elder shafts are fletched out of [[elder logs]] at level 90 Fletching, at 15 shafts per log.
+|-
+| {{plinkt|Grenwall spikes}}
+| Grenwall Spikes can be used as an alternative for shafts. These can be obtained by hunting [[Grenwall]]s.
+|-
+| {{plinkt|Tempered fungal shaft}}s
+| Tempered fungal shafts are obtained by participating in [['Accidental' Fletching and Firemaking#Zygomite Carestyling|Zygomite Carestyling]], requiring 82 Firemaking or Fletching and completion of [[Extinction]]. They are used to create [[headless dinarrows]].
+|-
+| {{plinkt|Dinosaur 'propellant'}}
+| Dinosaur 'propellants' is made by burning [[Potterington Blend 102 Fertiliser|Potterington Blend #102 Fertiliser]] at level 95 [[Firemaking]], giving 18-23. They are used to create [[headless dinarrows]].
+|}
+
+====Bolts====
+[[File:Adding gem bolt tips.gif|160px|thumb|Adding bolt tips to bolts]]
+{| class="wikitable align-center-1"
+! colspan="2" | Item
+! Notes
+|-
+| {{plinkt|Barbed bolt tips}}
+| Barbed tips are rewards from the [[Ranging Guild]] activity.
+|-
+| {{plinkt|Dragonstone bolt tips|txt=Gem bolt tips|link=Gem bolt tips}}
+| Gem bolt tips are attached to finished bolts (use feathers with unfinished bolts) to make gem tipped bolts. They can be made by using the gem with a chisel. Every standard gem in ''RuneScape'', including the Shilo Gems, ([[Opal]], [[Jade (gem)|Jade]], [[Red Topaz]], [[Sapphire]], [[Emerald]], [[Ruby]], [[Diamond]], [[Dragonstone]], [[Onyx]] and [[Hydrix]]) can be made into gem tips, needing higher fletching levels progressing upwards. Finished bolts can be enchanted using Magic.
+|-
+| {{plinkt|Pearl bolt tips}}
+| Pearl bolt tips can be made by using an oyster pearl with a chisel.
+|-
+| {{plinkt|Rune bolts (unf)|txt=Unfinished Bolts|link=Unfinished Bolt}}
+| Unfinished bolts can be smithed from metal bars. Each bar can smith 50 of these.
+|}
+
+====Darts====
+{| class="wikitable align-center-1"
+! colspan="2" | Item
+! Notes
+|-
+| {{plinkt|Rune dart tip|txt=Dart tips|link=Dart tip}}
+|Dart tips can be [[smithing|smithed]] from metal bars ([[The Tourist Trap]] quest required). 50 dart tips can be made from each bar.
+|}
+
+==Making the items==
+===Bows===
+To fletch bows, players must use a [[knife]] on a log to whittle a [[shortbow (bow type)|shortbow]] or [[longbow (bow type)|longbow]] of that wood. Then, either a piece of [[bowstring]] or [[fungal bowstring]] must be attached to the unstrung bow. Bows, especially [[yew longbow]]s and [[magic longbow]]s, are frequently [[High Alchemy|high alched]] as a means of income or [[Magic]] experience. Yew longbows are often made by many fletchers because of their high profit and experience.
+
+A general rule of thumb for fletchers is to wait until you hear 3 "plucks" of the log being strung to know when you are done. This is an especially helpful tip for those who tend to be multitasking on other things when fletching. The plucking noise only applies to unstrung bows being strung though. Generally, however, each 5 logs that are fletched result in one plucking sound. Since 14 is the number most commonly used for fletching (14 of one type of log, 14 bowstrings), around 3 plucks are needed. Of course, if you are just cutting the logs with your knife then all you need to do is wait until you do not hear any more animation of the cutting to check back on your character. You can make 5000 unstrung bows in 3.13 hours.
+
+{|class="wikitable sortable sticky-header align-center-1"
+!colspan=2|Bow
+!Level
+!Experience<br>(unstrung)
+!Experience<br>(to string)
+!Total<br>[[experience]]
+!Members?
+|-
+|{{plinkt|Shortbow}}
+|1
+|5
+|5
+|10
+|{{Members|No}}
+|-
+|{{plinkt|Longbow}}
+|5
+|7.5
+|7.5
+|15
+|{{Members|No}}
+|-
+|{{plinkt|Oak shortbow}}
+|10
+|10
+|10
+|20
+|{{Members|No}}
+|-
+|{{plinkt|Oak longbow}}
+|15
+|14.7
+|14.7
+|29.4
+|{{Members|No}}
+|-
+|{{plinkt|Willow shortbow}}
+|20
+|16.5
+|16.5
+|33
+|{{Members|No}}
+|-
+|{{plinkt|Willow longbow}}
+|25
+|25
+|25
+|50
+|{{Members|No}}
+|-
+|{{plinkt|Ogre composite bow}}{{Refn|Partial completion of [[Zogre Flesh Eaters]].|group="n"}}
+|30
+|45
+|45
+|90
+|{{Members|Yes}}
+|-
+|{{plinkt|Maple shortbow}}
+|40
+|41.5
+|41.5
+|83
+|{{Members|No}}
+|-
+|{{plinkt|Maple longbow}}
+|45
+|46
+|46
+|92
+|{{Members|No}}
+|-
+|{{plinkt|Acadia shortbow}}
+|50
+|50
+|50
+|100
+|{{Members|No}}
+|-
+|{{plinkt|Acadia longbow}}
+|55
+|58.3
+|58.3
+|116.6
+|{{Members|No}}
+|-
+|{{plinkt|Yew shortbow}}
+|70
+|75
+|75
+|150
+|{{Members|Yes}}
+|-
+|{{plinkt|Yew longbow}}
+|75
+|80
+|80
+|160
+|{{Members|Yes}}
+|-
+|{{plinkt|Magic shortbow}}
+|80
+|83.3
+|83.3
+|166.6
+|{{Members|Yes}}
+|-
+|{{plinkt|Magic longbow}}
+|85
+|91.5
+|91.5
+|183
+|{{Members|Yes}}
+|-
+|{{plinkt|Elder shortbow}}
+|90
+|101.2
+|101.2
+|202.4
+|{{Members|Yes}}
+|-
+|{{plinkt|Elder longbow}}
+|95
+|116.4
+|116.4
+|232.8
+|{{Members|Yes}}
+|-
+|{{plinkt|Eternal magic shortbow}}
+|100
+|90
+|50
+|140
+|{{Members|Yes}}
+|-
+|{{plinkt|Eternal magic longbow}}
+|105
+|106
+|58.5
+|164.5
+|{{Members|Yes}}
+|}
+{{Reflist|group="n"}}
+
+====Eternal magic shortbow upgrades====
+The [[eternal magic shortbow]] can be upgraded through a process that requires increasingly more [[eternal magic logs]] and progress on the [[unfinished fletching item]]s. The intermediate items are untradable and can't be used as [[weapons]] until the [[eternal magic shortbow Mk. 5]] which has tier 90 [[combat]] stats.
+
+The eternal magic shortbow Mk. 5 can be fletched into an [[eternal magic shortbow (martial)]], requiring no more eternal magic logs, but sacrificing the item upon completion.
+
+{{Eternal magic shortbow upgrades}}
+
+===Crossbows===
+To make a [[Crossbows|crossbow]], players must first use a knife with a log to make a [[crossbow stock]]. Then, players need to add some [[crossbow limbs]] (Made via [[Smithing]]). Finally, players must string it with a [[crossbow string]].
+
+{|class="wikitable sortable sticky-header align-center-1"
+!colspan=2|Crossbow
+!Stock Material
+!Level Needed
+!Exp for Stock/Stringing
+!Exp For Limbs
+!Total Exp
+!Members?
+|-
+|{{plinkt|Bronze crossbow}}
+|[[Logs|Wooden]]
+|3
+|6
+|12
+|24
+|{{Members|No}}
+|-
+|{{plinkt|Bronze 2h crossbow}}
+|[[Logs|Wooden]]
+|3
+|6
+|12
+|24
+|{{Members|No}}
+|-
+|{{plinkt|Off-hand bronze crossbow}}
+|[[Logs|Wooden]]
+|3
+|6
+|12
+|24
+|{{Members|No}}
+|-
+|{{plinkt|Iron crossbow}}
+|[[Oak logs|Oak]]
+|13
+|8
+|16
+|24
+|{{Members|No}}
+|-
+|{{plinkt|Iron 2h crossbow}}
+|[[Oak logs|Oak]]
+|13
+|8
+|16
+|24
+|{{Members|No}}
+|-
+|{{plinkt|Off-hand iron crossbow}}
+|[[Oak logs|Oak]]
+|13
+|8
+|16
+|24
+|{{Members|No}}
+|-
+|{{plinkt|Steel crossbow}}
+|[[Willow logs|Willow]]
+|23
+|14
+|28
+|42
+|{{Members|No}}
+|-
+|{{plinkt|Steel 2h crossbow}}
+|[[Willow logs|Willow]]
+|23
+|14
+|28
+|42
+|{{Members|No}}
+|-
+|{{plinkt|Off-hand steel crossbow}}
+|[[Willow logs|Willow]]
+|23
+|14
+|28
+|42
+|{{Members|No}}
+|-
+|{{plinkt|Blurite crossbow}} {{Refn|Completed [[The Knight's Sword]].|name="blurite"|group="n"}}
+|[[Oak logs|Oak]]
+|24
+|16
+|32
+|64
+|{{Members|No}}
+|-
+|{{plinkt|Blurite 2h crossbow}} {{NamedRef|name="blurite"|group="n"}}
+|[[Oak logs|Oak]]
+|24
+|16
+|32
+|64
+|{{Members|No}}
+|-
+|{{plinkt|Off-hand blurite crossbow}} {{NamedRef|name="blurite"|group="n"}}
+|[[Oak logs|Oak]]
+|24
+|16
+|32
+|64
+|{{Members|No}}
+|-
+|{{plinkt|Mithril crossbow}}
+|[[Teak logs|Teak]]
+|33
+|21
+|42
+|63
+|{{Members|No}}
+|-
+|{{plinkt|Mithril 2h crossbow}}
+|[[Teak logs|Teak]]
+|33
+|21
+|42
+|63
+|{{Members|No}}
+|-
+|{{plinkt|Off-hand mithril crossbow}}
+|[[Teak logs|Teak]]
+|33
+|21
+|42
+|63
+|{{Members|No}}
+|-
+|{{plinkt|Adamant crossbow}}
+|[[Maple logs|Maple]]
+|43
+|29
+|58
+|87
+|{{Members|No}}
+|-
+|{{plinkt|Adamant 2h crossbow}}
+|[[Maple logs|Maple]]
+|43
+|29
+|58
+|87
+|{{Members|No}}
+|-
+|{{plinkt|Off-hand adamant crossbow}}
+|[[Maple logs|Maple]]
+|43
+|29
+|58
+|87
+|{{Members|No}}
+|-
+|{{plinkt|Rune crossbow}}
+|[[Acadia logs|Acadia]]
+|53
+|35.5
+|71
+|106.5
+|{{Members|No}}
+|-
+|{{plinkt|Rune 2h crossbow}}
+|[[Acadia logs|Acadia]]
+|53
+|35.5
+|71
+|106.5
+|{{Members|No}}
+|-
+|{{plinkt|Off-hand rune crossbow}}
+|[[Acadia logs|Acadia]]
+|53
+|35.5
+|71
+|106.5
+|{{Members|No}}
+|-
+|{{plinkt|Orikalkum crossbow}}
+|[[Mahogany logs|Mahogany]]
+|63
+|43
+|86
+|129
+|{{Members|Yes}}
+|-
+|{{plinkt|Orikalkum 2h crossbow}}
+|[[Mahogany logs|Mahogany]]
+|63
+|43
+|86
+|129
+|{{Members|Yes}}
+|-
+|{{plinkt|Off-hand orikalkum crossbow}}
+|[[Mahogany logs|Mahogany]]
+|63
+|43
+|86
+|129
+|{{Members|Yes}}
+|-
+|{{plinkt|Dragon crossbow}}
+|[[Mahogany logs|Mahogany]]
+|63
+|100
+|200
+|400
+|{{Members|Yes}}
+|-
+|{{plinkt|Dragon 2h crossbow}}
+|[[Mahogany logs|Mahogany]]
+|63
+|100
+|200
+|400
+|{{Members|Yes}}
+|-
+|{{plinkt|Off-hand dragon crossbow}}
+|[[Mahogany logs|Mahogany]]
+|63
+|100
+|200
+|400
+|{{Members|Yes}}
+|-
+|{{plinkt|Blisterwood stake-thrower crossbow}} {{Refn|Partially complete [[The Lord of Vampyrium]].|name="blisterwood"|group="n"}}
+|[[Blisterwood logs|Blisterwood]]
+|70
+|50
+|50
+|150
+|{{Members|Yes}}
+|-
+|{{plinkt|Necronium crossbow}}
+|[[Yew logs|Yew]]
+|73
+|51
+|102
+|153
+|{{Members|Yes}}
+|-
+|{{plinkt|Necronium 2h crossbow}}
+|[[Yew logs|Yew]]
+|73
+|51
+|102
+|153
+|{{Members|Yes}}
+|-
+|{{plinkt|Off-hand necronium crossbow}}
+|[[Yew logs|Yew]]
+|73
+|51
+|102
+|153
+|{{Members|Yes}}
+|-
+|{{plinkt|Bane crossbow}}
+|[[Magic logs|Magic]]
+|83
+|57
+|114
+|171
+|{{Members|Yes}}
+|-
+|{{plinkt|Bane 2h crossbow}}
+|[[Magic logs|Magic]]
+|83
+|57
+|114
+|171
+|{{Members|Yes}}
+|-
+|{{plinkt|Off-hand bane crossbow}}
+|[[Magic logs|Magic]]
+|83
+|57
+|114
+|171
+|{{Members|Yes}}
+|-
+|{{plinkt|Elder crossbow}}
+|[[Elder logs|Elder]]
+|93
+|71.5
+|143
+|214.5
+|{{Members|Yes}}
+|-
+|{{plinkt|Elder 2h crossbow}}
+|[[Elder logs|Elder]]
+|93
+|71.5
+|143
+|214.5
+|{{Members|Yes}}
+|-
+|{{plinkt|Off-hand elder crossbow}}
+|[[Elder logs|Elder]]
+|93
+|71.5
+|143
+|214.5
+|{{Members|Yes}}
+|-
+|{{plinkt|Eldritch crossbow}}
+|[[Eldritch crossbow stock|Eldritch]]
+|96
+|600
+|{{NA}}
+|600
+|{{Members|Yes}}
+|-
+|{{plinkt|Primal crossbow}}
+|[[Eternal magic logs|Eternal magic]]
+|103
+|45
+|90
+|180
+|{{Members|Yes}}
+|-
+|{{plinkt|Primal 2h crossbow}}
+|[[Eternal magic logs|Eternal magic]]
+|103
+|45
+|90
+|180
+|{{Members|Yes}}
+|-
+|{{plinkt|Off-hand primal crossbow}}
+|[[Eternal magic logs|Eternal magic]]
+|103
+|45
+|90
+|180
+|{{Members|Yes}}
+|}
+{{Reflist|group="n"}}
+
+====Primal crossbow upgrades====
+The [[primal crossbow]] and the [[off-hand primal crossbow]] can be upgraded into the [[primal crossbow Mk. 5]] and the [[off-hand primal crossbow Mk. 5]] through a process that requires increasingly more [[eternal magic logs]] and progress on the [[unfinished fletching item]]. The intermediate items are non-equipable and non-tradeable.
+
+The upgrade must be started at a [[fletching workbench]], but the unfinished fletching items may be fletched anywhere.
+
+Finally, the Mk. 5 crossbows can be fletched into [[primal crossbow (martial)]] and [[off-hand primal crossbow (martial)]], requiring no more eternal magic logs but sacrificing the items in the process.
+
+{{Primal crossbow upgrades}}
+{{Off-hand primal crossbow upgrades}}
+
+===Projectiles===
+====Shaft====
+{|class="wikitable sortable sticky-header align-center-1"
+!colspan=2|Item
+!colspan=2|Logs
+!Level Needed
+!Experience
+!Experience for 15
+!Experience per Log
+!Members?
+|-
+|{{plinkt|Shaft}}s ×15
+|{{plinkt|Logs}}
+|1
+|0.33
+|5
+|5
+|{{Members|No}}
+|-
+|{{plinkt|Ogre arrow shaft}}s ×4
+|{{plinkt|Achey tree logs}}
+|5
+|1.6
+|24
+|6.4
+|{{Members|Yes}}
+|-
+|{{plinkt|Shaft}}s ×20
+|{{plinkt|Oak logs}}
+|10
+|0.375
+|5.625
+|7.5
+|{{Members|No}}
+|-
+|{{plinkt|Shaft}}s ×25
+|{{plinkt|Willow logs}}
+|20
+|0.4
+|6
+|10
+|{{Members|No}}
+|-
+|{{plinkt|Shaft}}s ×30
+|{{plinkt|Teak logs}}
+|30
+|0.37
+|5.6
+|11.2
+|{{Members|No}}
+|-
+|{{plinkt|Shaft}}s ×35
+|{{plinkt|Maple logs}}
+|40
+|0.37
+|5.36
+|12.5
+|{{Members|No}}
+|-
+|{{plinkt|Shaft}}s ×40
+|{{plinkt|Acadia logs}}
+|50
+|0.34
+|5.14
+|13.7
+|{{Members|No}}
+|-
+|{{plinkt|Shaft}}s ×45
+|{{plinkt|Mahogany logs}}
+|60
+|0.33
+|5
+|15
+|{{Members|Yes}}
+|-
+|{{plinkt|Shaft}}s ×50
+|{{plinkt|Yew logs}}
+|70
+|0.35
+|5.25
+|17.5
+|{{Members|Yes}}
+|-
+|{{plinkt|Shaft}}s ×55
+|{{plinkt|Magic logs}}
+|80
+|0.36
+|5.5
+|20
+|{{Members|Yes}}
+|-
+|{{plinkt|Shaft}}s ×60
+|{{plinkt|Elder logs}}
+|90
+|0.38
+|5.63
+|22.5
+|{{Members|Yes}}
+|-
+|{{plinkt|Elder shaft}}s ×15
+|{{plinkt|Elder logs}}
+|90
+|1.5
+|22.5
+|22.5
+|{{Members|Yes}}
+|-
+|{{plinkt|Eternal magic shaft}}s ×30
+|{{plinkt|Eternal magic logs}}
+|100
+|0.83
+|12.5
+|25
+|{{Members|Yes}}
+|}
+
+====Arrows====
+To fletch regular arrows, use a [[knife]] on [[logs]] to create shafts. Each regular log yields 15 shafts, and higher level logs yield more. Add [[feather]]s and arrowheads.
+
+[[Achey logs]] can be whittled into [[ogre arrow]] shafts. Each achey log yields between 2 and 6 arrow shafts. '''Four feathers''' are needed for each shaft. The shafts may be tipped with [[wolf bone]] arrowheads or with [[nails]]. Ogre shafts tipped with nails are called "[[Brutal arrows|brutals]]" and are especially useful for killing [[Zogre]]s. Any type of metal may be used for the nails.
+
+The following table shows experience per item made, although a batch of items are always made at a time.
+
+{|class="wikitable sortable sticky-header align-center-1"
+!colspan=2|Arrow
+!Level Needed
+!Experience
+!Experience for 15
+!Members?
+|-
+|{{plinkt|Headless shaft}}
+|1
+|1
+|15
+|{{Members|No}}
+|-
+|{{plinkt|Bronze arrow}}
+|1
+|1.3
+|19.5
+|{{Members|No}}
+|-
+|{{plinkt|Flighted ogre arrow}} {{Refn|Partially completed [[Big Chompy Bird Hunting]].|name="big chompy"|group="n"}}
+|5
+|1.35
+|20.25
+|{{Members|Yes}}
+|-
+|{{plinkt|Ogre arrow}} {{NamedRef|name="big chompy"|group="n"}}
+|5
+|1
+|15
+|{{Members|Yes}}
+|-
+|{{plinkt|Bronze brutal}} {{Refn|Partially completed [[Zogre Flesh Eaters]].|name="zogre flesh"|group="n"}}
+|7
+|1.4
+|21
+|{{Members|Yes}}
+|-
+|{{plinkt|Iron arrow}}
+|10
+|2.5
+|37.5
+|{{Members|No}}
+|-
+|{{plinkt|Steel arrow}}
+|20
+|5
+|75
+|{{Members|No}}
+|-
+|{{plinkt|Iron brutal}} {{NamedRef|name="zogre flesh"|group="n"}}
+|18
+|2.6
+|39
+|{{Members|Yes}}
+|-
+|{{plinkt|Mithril arrow}}
+|30
+|7.5
+|112.5
+|{{Members|No}}
+|-
+|{{plinkt|Steel brutal}} {{NamedRef|name="zogre flesh"|group="n"}}
+|33
+|5.1
+|76.5
+|{{Members|Yes}}
+|-
+|{{plinkt|Black brutal}} {{NamedRef|name="zogre flesh"|group="n"}}
+|38
+|1.1
+|16
+|{{Members|Yes}}
+|-
+|{{plinkt|Adamant arrow}}
+|40
+|10
+|150
+|{{Members|No}}
+|-
+|{{plinkt|Mithril brutal}} {{NamedRef|name="zogre flesh"|group="n"}}
+|49
+|7.6
+|114
+|{{Members|Yes}}
+|-
+|{{plinkt|Rune arrow}}
+|50
+|12.5
+|187.5
+|{{Members|No}}
+|-
+|{{plinkt|Broad arrow}}s{{Refn|Broad arrows can be made after buying the requisite knowledge with [[Slayer points]] from a [[slayer master]].|group="n"}}
+|52
+|15
+|225
+|{{Members|Yes}}
+|-
+|{{plinkt|Fragment arrows}}
+|60
+|0.5
+|7.5
+|{{Members|Yes}}
+|-
+|{{plinkt|Orikalkum arrow}}
+|60
+|15
+|225
+|{{Members|Yes}}
+|-
+|{{plinkt|Dragon arrow}}
+|60
+|15
+|225
+|{{Members|Yes}}
+|-
+|{{plinkt|Adamant brutal}}{{NamedRef|name="zogre flesh"|group="n"}}
+|62
+|10.1
+|151.5
+|{{Members|Yes}}
+|-
+|{{plinkt|Necronium arrow}}
+|70
+|16.2
+|243
+|{{Members|Yes}}
+|-
+|{{plinkt|Rune brutal}} {{NamedRef|name="zogre flesh"|group="n"}}
+|77
+|12.5
+|187.5
+|{{Members|Yes}}
+|-
+|{{plinkt|Bane arrow}}
+|80
+|17.5
+|262.5
+|{{Members|Yes}}
+|-
+|{{plinkt|Elder rune arrow}}
+|90
+|18.7
+|280.5
+|{{Members|Yes}}
+|-
+|{{plinkt|Elder headless shaft}}
+|90
+|1
+|15
+|{{Members|Yes}}
+|-
+|{{plinkt|Black stone arrows}} {{Refn|Black stone arrows can be made after purchasing the recipe for 350,000 [[Dungeoneering token]]s from the [[Daemonheim Rewards]] shop.|group="n"}}
+|92
+|12.6
+|189
+|{{Members|Yes}}
+|-
+|{{plinkt|Bik arrow}}
+|95
+|19
+|285
+|{{Members|Yes}}
+|-
+|{{plinkt|Dark arrow}}
+|95
+|17.5
+|262.5
+|{{Members|Yes}}
+|-
+|{{plinkt|Deathspore arrows}}
+|95
+|20
+|300
+|{{Members|Yes}}
+|-
+|{{plinkt|Dinarrow}}
+|95
+|20
+|300
+|{{Members|Yes}}
+|-
+|{{plinkt|Ful arrow}}
+|95
+|19
+|285
+|{{Members|Yes}}
+|-
+|{{plinkt|Headless dinarrow}}
+|95
+|1
+|15
+|{{Members|Yes}}
+|-
+|{{plinkt|Jas dragonbane arrow}}
+|95
+|19
+|285
+|{{Members|Yes}}
+|-
+|{{plinkt|Splintering arrows}}
+|95
+|20
+|300
+|{{Members|Yes}}
+|-
+|{{plinkt|Stalker arrow}}
+|95
+|17.5
+|262.5
+|{{Members|Yes}}
+|-
+|{{plinkt|Wen arrow}}
+|95
+|19
+|285
+|{{Members|Yes}}
+|-
+|{{plinkt|Primal arrow}}
+|100
+|20
+|300
+|{{Members|Yes}}
+|}
+{{Reflist|group="n"}}
+
+====Bolts====
+[[Bolts]] are made by using a metal bar at an anvil while you have a [[hammer]] in your inventory. This grants [[Smithing]] experience. The bolts created in this process are unfinished and still require fletching (they need feathers). This part provides the Fletching experience. Bolts are also the fastest way to acquire experience, and you will not lose much money. It is also great combined with Smithing
+
+The following table shows experience per item made and per 10 items made (the amount made per fletching action).
+
+{|class="wikitable sortable sticky-header align-center-1"
+!colspan=2|Bolt
+!Required Fletching Level
+!Experience (''per bolt'')
+!Experience (''per 10 bolts'')
+!Profit (per bolt)
+!Members?
+|-
+|{{plinkt|Bronze bolts}}
+|3
+|0.5
+|5
+| {{Coins|({{GEP|Bronze bolts}}-({{GEP|Bronze bolts (unf)}}+{{GEP|Feather}}))}}
+|{{Members|No}}
+|-
+|{{plinkt|Opal bolts}}
+|11
+|1.6
+|16
+| {{Coins|({{GEP|Opal bolts}}-({{GEP|Opal bolt tips}}+{{GEP|Bronze bolts}}))}}
+|{{Members|No}}
+|-
+|{{plinkt|Iron bolts}}
+|13
+|1.5
+|15
+| {{Coins|({{GEP|Iron bolts}}-({{GEP|Iron bolts (unf)}}+{{GEP|Feather}}))}}
+|{{Members|No}}
+|-
+|{{plinkt|Steel bolts}}
+|23
+|3.5
+|35
+| {{Coins|({{GEP|Steel bolts}}-({{GEP|Steel bolts (unf)}}+{{GEP|Feather}}))}}
+|{{Members|No}}
+|-
+|{{plinkt|Blurite bolts}}{{Refn|Completed [[The Knight's Sword]].|name="blurite"|group="n"}}
+|24
+|1
+|10
+|{{NA|rowspan=2}}
+|{{Members|No}}
+|-
+|{{plinkt|Jade bolts}}{{NamedRef|name="blurite"|group="n"}}
+|26
+|2.4
+|24
+|{{Members|No}}
+|-
+|{{plinkt|Kebbit bolts}}
+|32
+|0.83
+|8.3
+| {{Coins|({{GEP|Kebbit bolts}}-({{GEP|Kebbit spike}}/6))}}
+|{{Members|Yes}}
+|-
+|{{plinkt|Mithril bolts}}
+|33
+|5
+|50
+| {{Coins|({{GEP|Mithril bolts}}-({{GEP|Mithril bolts (unf)}}+{{GEP|Feather}}))}}
+|{{Members|No}}
+|-
+|{{plinkt|Pearl bolts}}
+|41
+|3.2
+|32
+| {{Coins|({{GEP|Pearl bolts}}-({{GEP|Pearl bolt tips}}+{{GEP|Iron bolts}}))}}
+|{{Members|No}}
+|-
+|{{plinkt|Adamant bolts}}
+|43
+|7
+|70
+| {{Coins|({{GEP|Adamant bolts}}-({{GEP|Adamant bolts (unf)}}+{{GEP|Feather}}))}}
+|{{Members|No}}
+|-
+|{{plinkt|Silver bolts}}
+|43
+|2.5
+|25
+| {{Coins|({{GEP|Silver bolts}}-({{GEP|Silver bolts (unf)}}+{{GEP|Feather}}))}}
+|{{Members|No}}
+|-
+|{{plinkt|Topaz bolts}}
+|48
+|3.9
+|39
+| {{Coins|({{GEP|Topaz bolts}}-({{GEP|Topaz bolt tips}}+{{GEP|Steel bolts}}))}}
+|{{Members|No}}
+|-
+|{{plinkt|Barbed bolts}}
+|51
+|9.5
+|95
+| {{Coins|({{GEP|Barbed bolts}}-({{GEP|Barbed bolt tips}}+{{GEP|Bronze bolts}}))}}
+|{{Members|Yes}}
+|-
+|{{plinkt|Rune bolts}}
+|53
+|10
+|100
+| {{Coins|({{GEP|Rune bolts}}-({{GEP|Rune bolts (unf)}}+{{GEP|Feather}}))}}
+|{{Members|No}}
+|-
+|{{plinkt|Broad-tipped bolts}}{{Refn|Broad bolts may be made after buying the knowledge with [[Slayer points]] from [[slayer masters]].|group="n"}}
+|55
+|3
+|30
+| {{Coins|({{GEP|Broad-tipped bolts}}-({{GEP|Unfinished broad bolts}}+{{GEP|Feather}}))}}
+|{{Members|Yes}}
+|-
+|{{plinkt|Sapphire bolts}}
+|56
+|4.7
+|47
+| {{Coins|({{GEP|Sapphire bolts}}-({{GEP|Sapphire bolt tips}}+{{GEP|Mithril bolts}}))}}
+|{{Members|No}}
+|-
+|{{plinkt|Emerald bolts}}
+|58
+|5.5
+|55
+| {{Coins|({{GEP|Emerald bolts}}-({{GEP|Emerald bolt tips}}+{{GEP|Mithril bolts}}))}}
+|{{Members|No}}
+|-
+|{{plinkt|Mithril grapple (unf)}}
+|59
+|11
+|110
+| {{Coins|({{GEP|Mithril grapple (unf)}}-({{GEP|Mithril bolts}}+{{GEP|Mithril grapple tip}}))}}
+|{{Members|No}}
+|-
+|{{plinkt|Fragment bolts}}
+|60
+|0.5
+|5
+|{{NA}}
+|{{Members|Yes}}
+|-
+|{{plinkt|Orikalkum bolts}}
+|63
+|11.2
+|112
+| {{Coins|({{GEP|Orikalkum bolts}}-({{GEP|Orikalkum bolts (unf)}}+{{GEP|Feather}}))}}
+|{{Members|Yes}}
+|-
+|{{plinkt|Ruby bolts}}
+|63
+|6.3
+|63
+| {{Coins|({{GEP|Ruby bolts}}-({{GEP|Ruby bolt tips}}+{{GEP|Adamant bolts}}))}}
+|{{Members|No}}
+|-
+|{{plinkt|Diamond bolts}}
+|65
+|7
+|70
+| {{Coins|({{GEP|Diamond bolts}}-({{GEP|Diamond bolt tips}}+{{GEP|Adamant bolts}}))}}
+|{{Members|No}}
+|-
+|{{plinkt|Dragon bolts}}
+|71
+|8.2
+|82
+| {{Coins|({{GEP|Dragon bolts}}-({{GEP|Dragonstone bolt tips}}+{{GEP|Rune bolts}}))}}
+|{{Members|Yes}}
+|-
+|{{plinkt|Necronium bolts}}
+|73
+|12.5
+|125
+| {{Coins|({{GEP|Necronium bolts}}-({{GEP|Necronium bolts (unf)}}+{{GEP|Feather}}))}}
+|{{Members|Yes}}
+|-
+|{{plinkt|Onyx bolts}}
+|73
+|9.4
+|94
+| {{Coins|({{GEP|Onyx bolts}}-({{GEP|Onyx bolt tips}}+{{GEP|Rune bolts}}))}}
+|{{Members|Yes}}
+|-
+|{{plinkt|Ascendri bolts}}
+|80
+|10.6
+|106
+| {{Coins|({{GEP|Ascendri bolts}}-({{GEP|Hydrix bolt tips}}+{{GEP|Ascension bolts}}))}}
+|{{Members|Yes}}
+|-
+|{{plinkt|Bane bolts}}
+|83
+|13.7
+|137
+| {{Coins|({{GEP|Bane bolts}}-({{GEP|Bane bolts (unf)}}+{{GEP|Feather}}))}}
+|{{Members|Yes}}
+|-
+|{{plinkt|Long kebbit bolts}}
+|83
+|1.32
+|13.2
+| {{Coins|({{GEP|Long kebbit bolts}}-({{GEP|Long kebbit spike}}/6))}}
+|{{Members|Yes}}
+|-
+|{{plinkt|Opal bakriminel bolts}}
+|89
+|11.4
+|114
+| {{Coins|({{GEP|Opal bakriminel bolts}}-({{GEP|Bakriminel bolts}}+{{GEP|Opal bolt tips}}))}}
+|{{Members|Yes}}
+|-
+|{{plinkt|Ascension bolts}}
+|90
+|20
+|200
+| {{Coins|({{GEP|Ascension bolts}}-({{GEP|Ascension shard}}))}}
+|{{Members|Yes}}
+|-
+|{{plinkt|Sapphire bakriminel bolts}}
+|90
+|11.5
+|115
+| {{Coins|({{GEP|Sapphire bakriminel bolts}}-({{GEP|Bakriminel bolts}}+{{GEP|Sapphire bolt tips}}))}}
+|{{Members|Yes}}
+|-
+|{{plinkt|Jade bakriminel bolts}}
+|91
+|11.6
+|116
+| {{Coins|({{GEP|Jade bakriminel bolts}}-({{GEP|Bakriminel bolts}}+{{GEP|Jade bolt tips}}))}}
+|{{Members|Yes}}
+|-
+|{{plinkt|Pearl bakriminel bolts}}
+|92
+|11.7
+|117
+| {{Coins|({{GEP|Pearl bakriminel bolts}}-({{GEP|Bakriminel bolts}}+{{GEP|Pearl bolt tips}}))}}
+|{{Members|Yes}}
+|-
+|{{plinkt|Elder rune bolts}}
+|93
+|15
+|150
+| {{Coins|({{GEP|Elder rune bolts}}-({{GEP|Elder rune bolts (unf)}}+{{GEP|Feather}}))}}
+|{{Members|Yes}}
+|-
+|{{plinkt|Bakriminel bolts}}{{Refn|Players can only fletch Bakriminel bolts within two squares of a [[bloodwood tree]] requiring 85 [[Woodcutting]] to cut, therefore one must bring [[Bakriminel bolt tips]] to the tree.|group="n"}}
+|93
+|13
+|130
+| {{Coins|({{GEP|Bakriminel bolts}}-200)}}
+|{{Members|Yes}}
+|-
+|{{plinkt|Emerald bakriminel bolts}}
+|93
+|11.8
+|118
+| {{Coins|({{GEP|Emerald bakriminel bolts}}-({{GEP|Bakriminel bolts}}+{{GEP|Emerald bolt tips}}))}}
+|{{Members|Yes}}
+|-
+|{{plinkt|Red topaz bakriminel bolts}}
+|94
+|11.9
+|119
+| {{Coins|({{GEP|Red topaz bakriminel bolts}}-({{GEP|Bakriminel bolts}}+{{GEP|topaz bolt tips}}))}}
+|{{Members|Yes}}
+|-
+|{{plinkt|Ruby bakriminel bolts}}
+|95
+|12
+|120
+| {{Coins|({{GEP|Ruby bakriminel bolts}}-({{GEP|Bakriminel bolts}}+{{GEP|Ruby bolt tips}}))}}
+|{{Members|Yes}}
+|-
+|{{plinkt|Diamond bakriminel bolts}}
+|96
+|12.1
+|121
+| {{Coins|({{GEP|Diamond bakriminel bolts}}-({{GEP|Bakriminel bolts}}+{{GEP|Diamond bolt tips}}))}}
+|{{Members|Yes}}
+|-
+|{{plinkt|Dragonstone bakriminel bolts}}
+|97
+|12.4
+|124
+| {{Coins|({{GEP|Dragonstone bakriminel bolts}}-({{GEP|Bakriminel bolts}}+{{GEP|Dragonstone bolt tips}}))}}
+|{{Members|Yes}}
+|-
+|{{plinkt|Onyx bakriminel bolts}}
+|98
+|12.5
+|125
+| {{Coins|({{GEP|Onyx bakriminel bolts}}-({{GEP|Bakriminel bolts}}+{{GEP|Onyx bolt tips}}))}}
+|{{Members|Yes}}
+|-
+|{{plinkt|Hydrix bakriminel bolts}}
+|99
+|12.6
+|126
+| {{Coins|({{GEP|Hydrix bakriminel bolts}}-({{GEP|Bakriminel bolts}}+{{GEP|Hydrix bolt tips}}))}}
+|{{Members|Yes}}
+|-
+|{{plinkt|Primal bolts}}
+|103
+|16.2
+|162
+| {{Coins|({{GEP|Primal bolts}}-({{GEP|Primal bolts (unf)}}+{{GEP|Feather}}))}}
+|{{Members|Yes}}
+|}
+{{Reflist|group="n"}}
+
+====Darts====
+You can fletch darts by adding feathers to dart tips. Smithing [[dart tip]]s requires completion of [[The Tourist Trap]].
+
+{|class="wikitable sortable align-center-1"
+!colspan=2|Dart
+!Level needed
+!Experience per dart
+!Members?
+|-
+|{{plinkt|Bronze dart}}s
+|11
+|1.8
+|{{Members|No}}
+|-
+|{{plinkt|Off-hand bronze dart}}s
+|11
+|1.8
+|{{Members|Yes}}
+|-
+|{{plinkt|Iron dart}}s
+|22
+|3.8
+|{{Members|No}}
+|-
+|{{plinkt|Off-hand iron dart}}s
+|22
+|3.8
+|{{Members|Yes}}
+|-
+|{{plinkt|Steel dart}}s
+|37
+|7.5
+|{{Members|No}}
+|-
+|{{plinkt|Off-hand steel dart}}s
+|37
+|7.5
+|{{Members|Yes}}
+|-
+|{{plinkt|Mithril dart}}s
+|52
+|11.2
+|{{Members|No}}
+|-
+|{{plinkt|Off-hand mithril dart}}s
+|52
+|11.2
+|{{Members|Yes}}
+|-
+|{{plinkt|Adamant dart}}s
+|67
+|15
+|{{Members|No}}
+|-
+|{{plinkt|Off-hand adamant dart}}s
+|67
+|15
+|{{Members|Yes}}
+|-
+|{{plinkt|Rune dart}}s
+|81
+|18.8
+|{{Members|No}}
+|-
+|{{plinkt|Off-hand rune dart}}s
+|81
+|18.8
+|{{Members|Yes}}
+|-
+|{{plinkt|Death Lotus dart}}s{{Refn|Unlock the Death Lotus darts scroll in a [[player-owned port]].|name="death lotus"|group="n"}}
+|92
+|10
+|{{Members|Yes}}
+|-
+|{{plinkt|Off-hand Death Lotus dart}}s{{NamedRef|name="death lotus"|group="n"}}
+|92
+|10
+|{{Members|Yes}}
+|-
+|{{plinkt|Dragon dart}}s
+|95
+|25
+|{{Members|Yes}}
+|-
+|{{plinkt|Off-hand dragon dart}}s
+|95
+|25
+|{{Members|Yes}}
+|}
+{{Reflist|group="n"}}
+
+====Thrown weapon====
+{|class="wikitable sortable align-center-1"
+!colspan=2|Thrown weapon
+!Level needed
+!Experience per item
+|-
+|{{plinkt|Blisterwood stake}}{{Refn|Partially complete [[The Lord of Vampyrium]].|name="blisterwood"|group="n"}}
+|70
+|10
+|-
+|{{plinkt|Off-hand blisterwood stake}}{{NamedRef|name="blisterwood"|group="n"}}
+|70
+|10
+|-
+|{{plinkt|Sagaie}}{{Refn|Requires level 83 [[Woodcutting]] to obtain materials.|group="n"}}
+|83
+|40
+|-
+|{{plinkt|Bolas}}{{Refn|Requires level 80 [[Slayer]] to obtain materials.|group="n"}}
+|87
+|50
+|-
+|{{plinkt|Upgraded bone blowpipe}}{{Refn|Requires level 87 [[Crafting]] also.|group="n"}}
+|87
+|1000
+|}
+{{Reflist|group="n"}}
+
+===Scrimshaw===
+{{Main|Scrimshaw}}
+
+{|class="wikitable sortable align-center-1"
+!colspan=2|Scrimshaw
+!Level needed
+!Experience Given
+|-
+|{{plinkt|Log-splitting scrimshaw}}
+|85
+|4,000
+|-
+|{{plinkt|Rock-crushing scrimshaw}}
+|85
+|4,000
+|-
+|{{plinkt|Whopper-baiting scrimshaw}}
+|85
+|4,000
+|-
+|{{plinkt|Memory-crushing scrimshaw}}
+|85
+|4,000
+|-
+|{{plinkt|Tree-shaking scrimshaw}}
+|90
+|4,000
+|-
+|{{plinkt|Gem-finding scrimshaw}}
+|90
+|4,000
+|-
+|{{plinkt|Casket-salvaging scrimshaw}}
+|90
+|4,000
+|-
+|{{plinkt|Energy-gathering scrimshaw}}
+|90
+|4,000
+|-
+|{{plinkt|Scrimshaw of vampyrism}}
+|92
+|4,000
+|-
+|{{plinkt|Scrimshaw of the elements}}
+|92
+|4,000
+|-
+|{{plinkt|Scrimshaw of cruelty}}
+|92
+|4,000
+|-
+|{{plinkt|Scrimshaw of ranging}}
+|95
+|4,000
+|-
+|{{plinkt|Scrimshaw of magic}}
+|95
+|4,000
+|-
+|{{plinkt|Scrimshaw of attack}}
+|95
+|4,000
+|-
+|{{plinkt|Superior scrimshaw of sacrifice}}
+|95
+|4,000
+|-
+|{{plinkt|Superior scrimshaw of aggression}}
+|95
+|4,000
+|-
+|{{plinkt|Superior scrimshaw of corruption}}
+|95
+|4,000
+|}
+
+===Others===
+{|class="wikitable sortable align-center-1"
+!colspan=2|Item
+!Level needed
+!Experience Given
+|-
+|{{plinkt|Blisterwood staff}}{{Refn|Completed [[The Branches of Darkmeyer]].|name="darkmeyer"|group="n"}}
+|70
+|100
+|-
+|{{plinkt|Blisterwood polearm}}{{NamedRef|name="darkmeyer"|group="n"}}
+|70
+|100
+|-
+|{{plinkt|Blisterwood sickle}}{{Refn|Completed [[The Lord of Vampyrium]].|name="vampyrium"|group="n"}}
+|70
+|100
+|-
+|{{plinkt|Off-hand blisterwood sickle}}{{NamedRef|name="vampyrium"|group="n"}}
+|70
+|100
+|-
+|{{plinkt|Blisterwood wand}}{{NamedRef|name="vampyrium"|group="n"}}
+|70
+|100
+|-
+|{{plinkt|Blisterwood orb}}{{NamedRef|name="vampyrium"|group="n"}}
+|70
+|100
+|-
+|{{plinkt|Sana's fyrtorch}}
+|80
+|10,000
+|-
+|{{plinkt|Fungal bowstring}}
+|82
+|75
+|-
+|{{plinkt|Tempered fungal shaft}}{{Refn|Completed [[Extinction]].|name="extinction"|group="n"}}
+|82
+|196.1
+|-
+|{{plinkt|Bundle of bamboo}}
+|96
+|100
+|-
+|{{plinkt|Tortle trap}}
+|96
+|100
+|-
+|{{plinkt|Pernix's quiver}}
+|99
+|1,000
+|}
+{{Reflist|group="n"}}
+
+==Other methods of skilling==
+===Fenmoor Totems===
+[[Fenmoor Totems]] are a combined Fletching and [[Woodcutting]] activity located in [[Fenmoor]] in [[Havenhythe]]. The activity involves obtaining petrified roots, bark and logs from one of three giant petrified trees located around Fenmoor, and then using them to fletch Totems to aid the bogolins in their fight to hold back the Sanguine blight. The activity awards Totem reward bundles (with the tier of the bundle depending on the size of the Totem completed), Woodcutting and Fletching experience, as well as optional Firemaking experience.
+
+To begin the activity, players must first speak to Mossteeth, who will explain the steps involved.
+
+Once enough wood has been gathered, any of the three totem carving hotspots can be interacted with to start carving a toad, mollusc or elemental totem. Carving will consume petrified wood in the inventory and the totem deposit pile located nearby, awarding Fletching experience and continuing until the there's no more suitable wood or the totem is completed. Higher tier wood can be used in the carving of lower tier totems; wood will be prioritised lowest to highest usable tier, and pull from the backpack before the deposit pile. 
+
+{{Main|Fenmoor Totems}}
+{|class="wikitable sortable"
+!colspan=2|Item
+!Level needed
+!Experience given
+|-
+| {{plinkt|Finished totem (toad)|size=50|txt=Toad totem}}
+| 65
+| 310 per root, 430 per bark, 705 per log
+|-
+| {{plinkt|Finished totem (mollusc)|size=50|txt=Mollusc totem}}
+| 85
+| 430 per bark, 705 per log
+|-
+| {{plinkt|Finished totem (elemental)|size=50|txt=Elemental totem}}
+| 105
+| 705 per log
+|}
+
+The amount of experience gained per type of resource is independent of the type of totem it is used on. Petrified bark gives 430xp whether it is used on the Toad totem or on the Mollusc totem. Petrified logs give 705xp whichever type of totem they are used on.
+
+==Temporary boosts==
+{{Main|Temporary skill boost}}
+{| class="wikitable sortable"
+!colspan=2|Item
+! Level boost
+! Requirements
+! class="unsortable" | Notes
+|-
+| {{plinkt|Spicy stew|txt=Orange spicy stew}}
+| -6 to +6
+| [[Freeing Evil Dave]]
+| 
+|-
+| {{plinkt|Fletching potion}}
+| +3
+| {{NA}}
+| Tradeable, requires level 58 [[Herblore]] to make
+|-
+| {{plinkt|God banner|pic=Banner of Seren (tier 4)}}
+| +2
+| Completed [[God Emissaries/Tasks#Skilling tasks|skilling tasks]] given by [[God Emissaries]]
+| Can be activated once a day, for a 30 minute duration.
+|-
+| {{plinkt|Fletching cape}}
+| rowspan="2" | +1
+| 99 Fletching
+| rowspan="2" |
+|-
+| {{plinkt|Fletching master cape}}
+| 120 Fletching
+|-
+|}
+
+==Cape of Accomplishment==
+[[File:Fletching Emote.gif|160px|thumb|A player wearing a Fletching cape and performing the Skillcape emote.]][[File:Fletching hood.png]] [[File:Fletching cape.png]] [[File:Fletching cape (t).png]] Once players have reached [[level 99]] Fletching, [[Hickton]] in [[Catherby]] will sell the [[Fletching cape]] for 99,000 coins.
+
+==Skilling pet (Flo)==
+[[File:Flo chathead.png|left|36px]]
+{{Main|Flo}}
+Like all skills, there is a [[skilling pet]] obtainable from training this skill. The pet for the Fletching skill is called Flo.
+
+{{Clear|left}}
+
+==Quests with a Fletching requirement==
+{{list|c=2
+|{{Quest skill requirement|Fletching|icon=yes}}
+}}
+
+==Quests for Fletching experience==
+{{Main|Quest experience rewards#Fletching}}
+<!-- Edit at Template:Fletching Experience Rewards table -->
+{{Fletching Experience Rewards table}}
+
+==Achievements==
+* {{Achievement|Bakriminel Minds}}
+* {{Achievement|Fletch Quest}}
+
+==Transcript==
+{{Hastranscript}}
+
+==See also==
+* [[Fletching training]], a guide to training Fletching
+* [[Quest experience rewards#Fletching|Quest experience rewards - Fletching]]
+* [[Grand Exchange Market Watch/Fletching]]
+* [[Fletching/Experience table]], a list of all Fletching experience sources
+* [[Fletching/Level up table]], a list of all requirements and unlockables within the Fletching skill
+* [[Calculators#Fletching|Fletching Calculators]]
+
+==Update history==
+{{UH|
+* {{UL|type=hotfix|date=23 July 2026}}
+** Fixed an issue where the Fletching interface wasn't opening on the correct arrow when creating Broad arrows and other special arrows.
+
+* {{UL|type=update|update=Patch Notes: Mid-Game Rebalance|date=20 July 2026}}
+** Re-tiered requirements for core weapons (shortbows, longbows, crossbows and 2h crossbows) and ammunition (arrows and bolts).
+*** Yew shortbows and longbows are retiered to level 70 and, as a result, have become members only items. Free-to-play players will still have level 40 and 50 Ranged options through Maple and Acadia bows.
+** Added in additional shortbows, longbows, crossbows, 2h crossbows, arrows and bolts to fill in holes in the levelling.
+** Shieldbows are being retired and replaced wholesale with their equivalent tier longbows.
+** Standardised metal usage in crossbow creation.
+** Primal ammunition has also been unified to be created in the same way as regular arrows and bolts.
+*** Unfeathered bolts are created by bars and feathered like regular bolts.
+*** Primal bolts are made in increments of 50 unfinished bolts per bar, bringing them in line with all other bolt creation quantities.
+*** The bolt and arrow proficiency levelling benefits have been removed, but their XP when you first unlock them has a higher baseline.
+
+* {{UL|type=patch|update=Black Celestial Robes Market Pack & RC Patches|date=10 March 2025}}
+** [[Log shavings]] used in the masterwork bow creation process are now in a separate Fletching category from their respective wood, as they were previously selected as the default recipe due to their high Fletching level.
+** Fixed an issue where any recipe requiring logs as an ingredient incorrectly combined logs in the wood box with those in the backpack when determining total available materials. This feature now only applies when upgrading fletched equipment (Mk. 1 to Mk. 5 and martial recipes).
+
+* {{UL|type=patch|update=January Patch Week - This Week In RuneScape|date=20 January 2025}}
+** The description of [[Log shavings|Masterwork Bow Shavings]] and [[Heedi]] now mention [[eternal magic sap]] to aid in discovering this step of the Masterwork Bow creation process.
+
+* {{UL|type=update|update=110 Woodcutting and Fletching Launching Today! - This Week In RuneScape|date=9 December 2024}}
+** Max level increased to 110.
+
+* {{UL|type=patch|update=Dead and Buried Launch & Soul Dye Update - This Week In RuneScape|date=17 July 2023}}
+** Fletching buffs for saving resources and auto-stringing [[unstrung bow]]s now have additive percentage chance when multiple buffs with the same effect are active, instead of rolling for each buff separately and choosing the first one to proc (e.g. [[Crystal knife]] and [[Wergali incense]]). This more accurately represents the desired outcome of stacking random chance buffs and provides an increased probability for the effect to proc.
+
+* {{UL|type=patch|update=Tales of Pride - This Week In RuneScape|date=13 June 2022}}
+** The Fletching requirement to imbue Dinarrows with Resonant Anima now accounts for stat boosts.
+** The Fletching requirement to make Headless Arrows now accounts for stat boosts.
+
+* {{UL|type=ninja|update=This Week In RuneScape: Ninja Strike 26 - Souped Up Statues|date=13 September 2021}}
+** Changed the buy limit for the following (tradeable) items:
+*** Arrowheads, headless arrows, feathers, arrow shafts (10,000 to 100,000)
+*** Dart tips (5,000 to 100,000)
+*** Elder arrow shafts (100 to 25,000)
+*** Elder headless arrows (20,000 to 25,000)
+
+* {{UL|type=patch|update=This Week In RuneScape - 10/08/20#patch-notes|date=10 August 2020}}
+** Animation has been added when feathering dart tips.
+
+* {{UL|type=hotfix|update=Patch Notes (6 April 2020)|date=6 April 2020}}
+**  Fixed an issue where players couldn't fletch [[Bakriminal bolt]]s if they already had some in their inventory.
+
+* {{UL|type=ninja|update=Patch Notes (9 October 2017)|date=9 October 2017}}
+** Free players can now fletch equipment with wield requirements up to level 50: bronze, blurite, iron, steel, silver, mithril, adamant and rune crossbows, arrows, darts and bolts (up to diamond bolts inclusive); normal, oak, willow, maple, teak, yew and magic shortbows and shieldbows, and up to bovistrangler in Daemonheim. The exception is when such equipment is either locked behind members' content or situated outside of the free to play area (such as smithing dart tips, which requires Tourist Trap).
+** Free players can now pick and spin flax into bowstrings.
+** Free players can now spin sinew into crossbow strings.
+** Free players can now cut gems, from opal through to diamond.
+** Free players can now craft mithril grapples.
+** Dungeoneering equipment up to and including T50 (Zephyrium, Bovistrangler, Spinoleather, Duskweed, Empowered Water staff) is now equippable and craftable by free players.
+
+* {{UL|type=update|update=Free to Play Content Additions & NovtumberFest|date=9 October 2017}}
+** Fletching is now a free-to-play skill.
+
+* {{UL|type=hotfix|update=Patch Notes (27 February 2017)|date=27 February 2017}}
+** When fletching items with no strung component, such as [[Bundle of bamboo|bamboo bundles]], players will now receive the finished product.
+
+* {{UL|type=patch|update=Patch Notes (6 June 2016)|date=6 June 2016}}
+** Fletching various logs into [[arrow shaft]]s now awards the assisting player with XP.
+
+* {{UL|type=ninja|update=Patch Notes (18 May 2015)|date=18 May 2015}}
+** Players can now use keys [1-3] to choose the preferred action when crafting logs.
+
+* {{UL|type=patch|update=Patch Notes (5 May 2015)|date=5 May 2015}}
+** Players can no longer fletch while balancing on a serenity post.
+
+* {{UL|type=ninja|update=Patch Notes (20 April 2015)|date=20 April 2015}}
+** Players can now cut oak, willow, maple, yew, magic and elder logs into increasing quantities of arrow shafts.
+
+* {{UL|type=patch|update=Patch Notes (6 November 2013)|date=6 November 2013}}
+** The player will now consistently hold [[magic logs]] when fletching.
+
+* {{UL|type=patch|update=Patch Notes (17 June 2013)|date=17 June 2013}}
+** The Fletching animations on female characters has been fixed.
+
+* {{UL|type=patch|update=Patch Notes (14 January 2013)|date=14 January 2013}}
+** An animation has been implemented for adding feathers to bolts and arrows.
+
+* {{UL|type=patch|update=Patch Notes (19 December 2012)|date=19 December 2012}}
+** Thigat is now spelled correctly on the Fletching interface.
+
+* {{UL|type=patch|update=Patch Notes (29 May 2012)|date=29 May 2012}}
+** Clicking "fletch logs" on a free world no longer stops the "make-x" menu from reappearing.
+
+* {{UL|type=patch|update=Patch Notes (31 August 2011)|date=31 August 2011}}
+** Using feathers to fletch now remembers which type of feather you used, should you have multiple feathers in your inventory.
+
+* {{UL|type=patch|update=Patch Notes (17 January 2011)|date=17 January 2011}}
+** An animation has been added for when players fletch dramen staves.
+
+* {{UL|type=patch|update=Patch Notes (25 February 2009)|date=25 February 2009}}
+** Fletching while your cannon is firing does not work – you should now receive a message about this when you try.
+
+*{{UL|type=update|update=Enchanting Rings|date=20 April 2004}}
+** Experience from stringing bows increased.
+
+* {{UL|update=Latest RuneScape News (25 March 2002)|date=25 March 2002}}
+** '''Fletching''' skill added to game.
+** New '''fletching''' skill is online! The long anticipated fletching skill is now available to members. For more information about fletching take a look in the new-section in our online manual.
+}}
+
+==Trivia==
+* Fletching was originally a members-only skill, but was made free to play on [[9 October]] [[2017]] as part of an {{UD|Free to Play Content Additions & NovtumberFest|expansion on free content}}.
+* In real life, "fletching" refers to aerodynamic stabilizers (such as feathers) that are attached to arrows. To "fletch" an arrow means to attach feathers to it. It is technically inaccurate that bows are "fletched" in RuneScape, since there is no point at which feathers are attached to a bow. Bows are instead described as being "crafted" by a bowyer.
+
+{{skills}}
+[[pt:Arco e Flecha]]
+[[Category:Fletching| ]]

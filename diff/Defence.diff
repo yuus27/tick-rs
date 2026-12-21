@@ -1,0 +1,31 @@
+--- Defence @ 37159349 (2026-08-19T12:22:59Z)
++++ Defence @ 37345105 (2026-12-15T20:09:52Z)
+@@ -16,7 +16,7 @@
+ *A player's Defence level determines which equipment they are able to wear, as most pieces of [[armour]] or other equipment have a Defence level requirement.
+ *Defence affects players' (and monsters') base armour rating, with every level increasing it at a rate of <math>F(a) = 0.0008a^3 + 4a + 40</math>, where ''a'' is the player's Defence level. Having a higher armour rating increases the chance of completely blocking an opponent's attack.
+ **Additionally, every Defence level reduces melee, magic, ranged, and necromancy damage the player takes by 0.1%, up to 9.9% at level 99 Defence.
+-*Access to powerful abilities like [[Resonance]], [[Barricade]] and [[Immortality]].
++*Access to powerful abilities like [[Resonance]], [[Barricade]], and [[Immortality]].
+ 
+ Defence is thus a vital skill for enduring attacks for long periods of time.
+ {{Listen
+@@ -35,9 +35,9 @@
+ [[File:Attack 0.gif|frame|A monster's Defence level allows it to resist an attack from a player.]]
+ Defence plays an important role in all forms of combat. The higher a player's Defence level, the more likely the opponent is to miss an attack, dealing 0 damage.
+ 
+-Defence can be trained in combat using any of the four combat styles: [[Magic]], [[Melee]], [[Ranged]] or [[Necromancy]]. This is determined by opening the [[Settings]] interface > Gameplay tab > Skills & Experience drop-down > Combat XP menu, then selecting to train Defence for each combat style, or train a combination of defence and the skill related to that combat style. For melee attacks, Defence can be trained by itself or alongside [[Attack]] and [[Strength]]. For the other three combat styles, Defence can be trained by itself or alongside the combat style skill.
++Defence can be trained in combat using any of the four combat styles: [[Magic]], [[Melee]], [[Ranged]], or [[Necromancy]]. This is determined by opening the Ribbon > Combat Options menu while wielding a weapon corresponding to that style then selecting to train Defence. Players can also choose to train a combination of Defence and the skill related to that combat style. For melee attacks, Defence can be trained by itself or alongside [[Attack]] and [[Strength]]. For the other three combat styles, Defence can be trained by itself or alongside the combat style skill.
+ 
+-If using legacy combat mode, the Combat XP selection may also be made in the Combat tab. 
++If using Classic combat mode, the Combat XP selection may also be made in the Combat tab. 
+ 
+ Experience is gained when the player kills the enemy, and its amount depends on the enemy's stats. Combat experience is added in one block, 1/4 of which is given to [[Constitution]] and the rest is split equally between the selected skills in the Combat XP menu.
+ 
+@@ -48,7 +48,6 @@
+ Experience lamps, gained through tasks and random events can be used to grant experience to any skill. Players can also trade points gained in certain [[minigames]] for experience in Defence level. Other ways to get reward experience in Defence is through the [[Dragonkin lamp]], [[penguin points]], [[Tears of Guthix]] and by completing [[Court Cases]] with a successful defence.
+ 
+ ===Other ways to gain experience===
+-*The [[brawling gloves (melee)]] provide 50% bonus experience whilst training on any of the [[Melee]] skills (Defence, [[Strength]] and [[Attack]]) using the melee combat style. The gloves last for around 100,000 combat experience, and disintegrate after the player receives all this bonus experience.
+ *A player can train Defence on the [[Warriors' Guild#Catapult room|Catapult room]] at the [[Warriors' Guild]], the player will receive 10 experience per successful defence.
+ *Harvesting the fruit from a [[Prickly pear]] will grant defence experience related to your defence level.
+ *Players receive combat experience from the damage dealt by their Summoning familiars, the skill that receives the experience varies depending on the familiar, except that Constitution always receive 13.3% of the damage done by the familiar.

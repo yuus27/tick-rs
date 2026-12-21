@@ -1,0 +1,738 @@
+{{External|os|rsc=Mining Training}}
+{{Otheruses|members' methods of training the Mining skill|non-members methods of training Mining|Free-to-play Mining training}}
+{{toc|right|limit=2}}
+[[File:Mining.png|left]]
+This guide describes the most effective [[members|pay-to-play]] methods to train the [[Mining]] skill.
+
+Levelling up the Mining skill increases the chance of the player getting critical swings, which deal greater amounts of damage to rocks and thereby increase the rate of receiving ores and larger experience drops. A higher Mining level gives chances of receiving double ores from certain types of rocks and increases the frequency of rockertunities, which also grant extra damage when used. As players level up, they are also able to use better pickaxes.
+
+Tip: Players can drop ores by adding the ore to their [[action bar]] and pressing the associated keybind to drop the ore. As opposed to dropping items directly from the inventory using their right-click drop option, dropping ores via the action bar does not interrupt mining. Players who do wish to keep the ores that they mine can make use of the [[ore boxes|ore box]] and expansions to its capacity to decrease the frequency of trips to the bank. [[Sign of the porter|Signs of the porter]] can also be used to send ores to the bank as they are mined.
+
+==Methods==
+===Summary===
+See [[Calculator:Mining|here]] to calculate how many ores will be obtained during training.
+
+* AFK + Rockertunities: Clicking only rockertunities, or only when the stamina bar is about to deplete (for rocks that don't have rockertunities).
+* Semi-AFK: Clicking on any rock when the stamina bar is about to deplete. 
+
+''These are baseline exp rates, assuming the player only has access to the best pickaxe for their tier.''
+
+
+{| class="wikitable"
+! Levels
+! Method
+! AFK + Rockertunities Exp/h
+! Semi-AFK Exp/h
+|-
+| 1-10 
+| [[Copper ore|Copper]]/[[Tin ore|Tin]]
+| 5,025
+| 4,050
+|-
+| 10-20 
+| [[Iron ore|Iron]]
+| 13,845
+| 10,530
+|-
+| 20-30 
+| [[Coal]]
+| 26,447
+| 20,115
+|- 
+| 30-40
+| [[Mithril ore|Mithril]]
+| 38,022
+| 30,645
+|-
+| 40-50
+| [[Adamantite ore|Adamantite]]/[[Luminite]]
+| 49,077
+| 39,555
+|-
+| 50-60
+| [[Runite ore|Runite]]
+| 64,077
+| 48,735
+|-
+| 60-70
+| [[Orichalcite ore|Orichalcite]]/[[Drakolith]]
+| 74,202
+| 59,805
+|-
+| 70-80
+| [[Phasmatite]]/[[Necrite ore|Necrite]]
+| 95,317
+| 72,495
+|- 
+| 80-90
+| [[Banite ore|Banite]]
+| 104,520
+| 84,240
+|-
+| 89-97+
+| [[Corrupted ore]]
+| 146,400
+| 146,400
+|-
+| 90-97
+| [[Light animica]]/[[Dark animica]]
+| 124,072
+| 94,365
+|-
+| 97-99+
+| [[Alaea crablet]]
+| 207,000
+| 207,000
+|-
+| 100+
+| [[Primal ores]]
+| 143,420
+| 109,080
+|}
+
+===Levels 1-10: Copper/Tin===
+[[File:Copper ore detail.png|left|100px]]
+Players should begin by mining [[copper rock]]s and [[tin rock]]s. Mines containing these rocks include the [[Lumbridge south-east mine]], [[Burthorpe mine]], and the [[Varrock south-east mine]]. With level 1-10 Mining, players should gain an experience rate equivalent to around 5,000 experience an hour, and should achieve level 10 Mining after around 10 minutes. 
+
+Players can choose to continually mine from the same rock, but should switch to rocks with rockertunities when these spawn for maximal experience. 
+{{Clear}}
+
+===Levels 10-20: Iron===
+[[File:Iron ore detail.png|left|102x102px]]
+At level 10, players can start mining from [[iron rocks]]; these can be found in the [[Lumbridge south-west mine]], [[Varrock south-west mine]], and [[Piscatoris south mine]]. Players should gain around 15,000 experience an hour at these levels.
+
+At level 15, players unlock the [[Mining#Stamina|"energetic mining"]] mechanic which slows down mining while not actively paying attention. Players deal 100% damage at full stamina, 90% damage at 1 or higher stamina, and 20% damage at 0 stamina. This means that fully [[AFK]] players will mine ores and gain experience approximately 5 times more slowly. This guide assumes that from level 15 onwards the player is maintaining a moderate level of activity (between 1-99 stamina, and clicking rockertunities as they arise); players who maintain 100 stamina by clicking after every swing may be able to gain approximately 10% higher experience rates.
+{{Clear}}
+
+===Levels 20-30: Coal===
+[[File:Coal detail.png|left|100px]]
+From level 20-30 Mining, players should mine [[coal rock]]s. The [[Lumbridge south-west mine]], [[Falador west mine]], and [[Gunnarsgrunn mine]] contain coal rocks. At these levels players should be able to gain around 25,000 experience an hour.
+{{Clear}}
+
+===Levels 30-40: Mithril===
+[[File:Mithril ore detail.png|left|100px]]
+With level 30 Mining, players can begin mining [[mithril rock]]s for around 40,000 experience an hour. Mithril rocks can be found at the [[Varrock south-east mine]], [[Varrock south-west mine]], and [[Karamja Volcano mine]].
+{{Clear}}
+
+===Levels 40-50: Adamantite/Luminite===
+[[File:Luminite detail.png|left|101x101px]]
+At level 40, players may choose to mine [[adamantite rock]]s or [[luminite rock]]s. Both ores give around 45,000 experience an hour. Luminite rocks are located at the [[Ourania Battlefield mine]], [[Dwarven luminite mine]], [[Anachronia Western Ruins mine]], and the [[Mining Guild resource dungeon]]. Adamantite rocks can be found at the [[Rimmington mine]], Anachronia Western Ruins mine, and [[Varrock south-east mine]].  
+{{Clear}}
+
+===Levels 50-60: Runite===
+[[File:Runite ore detail.png|left|100px]]
+[[Runite rock]]s can be mined with at least level 50 Mining. The rocks can be mined in the [[Fight Arena south-east mine]] and [[South Crandor mining site|south]] and [[north Crandor mining site]]s. It can also be mined in the [[Mining Guild]] but only with level 60 mining. This gives around 60,000 experience an hour. Fight Arena offers the better per hour rate.
+{{Clear}}
+
+===Levels 60-70: Orichalcite/Drakolith===
+[[File:Orichalcite ore detail.png|left|100px]]
+At level 60, players may mine either [[orichalcite rock]]s or [[drakolith rock]]s. Orichalcite ore rocks may only be found in the [[Mining Guild]], [[Wilderness (level 9) south-west mine]] and [[Anachronia canyon mine]]. Drakolith rocks can be found at the [[Tai Bwo Wannai mine]], [[Heroes' Guild mine]], [[Mining Guild resource dungeon]], [[Wilderness (level 14) volcano mine]], Anachronia canyon mine and [[Al Kharid resource dungeon]]. By mining either type of rock the player will gain around 70,000 experience an hour. 
+{{Clear}}
+
+===Levels 70-80: Phasmatite/Necrite===
+[[File:Necrite ore detail.png|left|102x102px]]
+At level 70, players can mine either [[phasmatite rock]]s or [[necrite rock]]s for around 90,000 experience an hour. Necrite rocks can be found in the [[Uzer mine]], [[Wilderness (level 35) hobgoblin mine]] and [[Al Kharid resource dungeon]]; phasmatite rocks are located in the [[Port Phasmatys south mine]], [[Haunted Mine - Level 2]], [[Haunted Mine - Level 6]], and [[Dwarven Mine resource dungeon]] after completion of the [[hard Daemonheim achievements]].
+
+With low [[quest point]]s, only the level 35 wilderness hobgoblin mine may be accessible. It can be reached using the [[wilderness lodestone]], and has a bank nearby at the forgotten cemetery (and with higher combat, the lava maze).
+
+[[File:Necrite123A.jpg|thumb|The rockertunities among those rocks in Wilderness (level 35) hobgoblin mine]]
+Due to the mechanics behind [[Mining#Rockertunities|rockertunities]], mining from the southern-most rock shown (A) will only produce rockertunities in rocks 1, 2, and 3. This allows lower-level players to avoid aggression from dark beasts on the west side of the mines, abyssal creatures do not wander this far north, and overall allows a more compact and safer experience for most players.
+
+Rockertunities on rock 1 may be difficult to see depending on graphics settings. If no opportunities are seen, a quick hit to check rock 1 is an effective reset.
+
+Banking in this location is quite easy. [[Ian (cape merchant)|Ian]] is directly to the west, with good protection from dark beasts. [[Edmond (cape merchant)|Edmond]] occasionally wanders from the east into the mining area, and [[Darren]] is the closest directly to the north, however there are aggressive [[glacor]]s.
+
+===Levels 80-89: Banite===
+[[File:Banite ore detail.png|left|100px]]
+From level 80, players can mine [[banite rock]]s for around 105,000 experience an hour. It can be mined from the [[Wilderness (Level 54) Pirates' Hideout mine]] west of the [[Mage Arena]], from the [[Arctic (azure) habitat mine]], from the [[Glacor cavern mine]] after [[Ritual of the Mahjarrat]], from the [[Tarshak's Sanctum (Abomination Mine)]] after [[Hero's Welcome]], from the [[Jatizso dungeon elite mine]] after completing the [[elite Fremennik achievements]], or from the mines west of [[Heathervein]] after it becomes accessible during [[Heralds of Crimson]]. 
+
+The Pirates' Hideout mine is next to a [[forge]] and [[anvil]] to deposit ores into the [[metal bank]] and has no requirements to access, making it the most convenient location for training. The Heathervein mines are nearby a [[forge]], [[anvil]], and [[furnace]].  [[Hallvar]] in the [[Jatizso dungeon elite mine]] can note banite ore. For players with a [[Dungeoneering cape]], the Brimhaven metal dragons teleport can be used to quickly access the Abomination mine. 
+{{Clear}}
+
+===Levels 89-97+: Corrupted ore===
+[[File:Corrupted ore detail.png|left|100px]]
+Starting at level 89, players who have completed [[Plague's End]] can mine [[corrupted ore]] for around 150,000 experience an hour. Corrupted ore is mined from [[Seren stone]]s in the [[Trahaearn Clan]]'s district of [[Prifddinas]]. Although corrupted ore is not a core rock and thus is ineligible for rockertunities or levelling bonuses, it has a 1.2 experience multiplier. This means that it will generally grant better experience per hour than banite or animica, which have multipliers of 0.82 and 0.84, respectively. Up to 270,000 experience an hour or more can be achieved at level 110 Mining with buffs.
+
+Corrupted ore stacks and uses no stamina, which makes it an excellent choice for AFK mining. Corrupted ore is untradeable, but can be smelted for [[Pay-to-play Smithing training#Corrupted ore|fairly quick Smithing experience]].
+{{Clear}}
+
+===Levels 90-97: Light/Dark animica===
+[[File:Light animica detail.png|left|101x101px]]
+From level 90-97, players can mine either [[light animica rock|light]] or [[dark animica rock]]s for around 100,000 experience per hour. This jumps to around 160,000 experience per hour with level 99 Mining. Light animica rocks can be found in the [[Anachronia south-west mine]], the [[Lletya mine]], and at the entrance to the [[Smoke Dungeon]]. Dark animica rocks are found in the [[Anachronia Swamp mine]] and the [[Empty Throne Room mine]].
+
+During the [[Voice of Seren]] in [[Trahaearn district]], rocks in the [[Trahaearn runite mine]], [[Trahaearn adamantite mine]], [[Trahaearn mithril mine]], and [[Trahaearn coal mine]] can randomly harmonise into a mixture of light and dark animica, potentially creating better arrangements for rockertunities, and giving 20% extra ores.
+{{Clear}}
+
+===Levels 97-99+: Alaea crablets===
+[[File:Alaea sea salt detail.png|left|80px]]
+[[File:Alaea crablet.png|right|150px]]
+At level 97 Mining, players can begin mining alaea crablets. [[Alaea crablet]]s are a rare Mining resource that can be found randomly on [[Uncharted Isles]]. Each day the player may mine for around 35 minutes at each colony of alaea crablets, gaining around 90,000 experience per colony before it is depleted. The daily cap resets at 00:00 UTC.
+
+Uncharted Isles can be explored from [[The Arc]] region, which requires completion of the [[Impressing the Locals]] quest to access. Completion of the [[Flag Fall]] miniquest, which allows the player to claim an uncharted isle and return to it, is also recommended to hunt alaea crablets effectively. To find alaea crablets, the player must first gain some [[chimes]] from skilling in The Arc so that they can purchase the supplies required to voyage to Uncharted Isles. Supplies can be purchased from [[Rosie (supplies)|Rosie]]. When the player finds an Uncharted Isle inhabited by colonies of alaea crablets then they can claim the island using a [[claim island flag]]. Once an uncharted isle is claimed the player may return to it for the price of three supplies per voyage: five supplies per day can be claimed for free from the box next to Rosie. Up to three colonies of alaea crablets may be present on an Uncharted Isle, if the player opts to go on a long voyage.
+
+[[File:Rosie's supplies.png|right|150px]]
+Alaea crablets yield [[alaea sea salt]]. When selling the alaea sea salt gained from mining alaea crablets players can expect to gain enough chimes to cover the cost of purchasing supplies to go on additional long voyages to find more alaea crablets and thus mine from them indefinitely. Purchasing the supplies cost reductions and commodity sell price increases unlocks from the [[Waiko Reward Shop]], in addition to having a claimed island with as many alaea crablet colonies as possible, will further increase the viability of searching for crablets to mine continuously. At level 99 mining alaea crablets gives an experience rate of around 190,000 Mining experience an hour.
+
+The experience from mining alaea crablets can further be bolstered by completing contracts given by [[The Tengu|Sojobo]] on [[Waiko]] or via a [[contract contact]] on an uncharted isle. Players may complete up to three contracts daily and may purchase upgrades from [[Boni]] for a maximum of seven daily contracts. Doing contracts, however, requires [[chimes]] to be able to re-roll contracts until satisfactory alaea crablet ones are assigned.
+
+===Level 100+: Primal rocks===
+[[File:Promethium ore detail.png|left|80px]]
+At level 100, players can begin mining for [[primal ores]] found all around [[Daemonheim]]. If not using a [[primal ore box]], a useful spot for training is at the [[promethium rock]]s on [[Daemonheim Peninsula Island]] due to the [[bank deposit box]] located on the island (the deposit box requires completion of the [[medium Daemonheim achievements]] to access). From level 105 mining onwards, experience rates here are at least 250,000 XP per hour using the aforementioned items and boosts. It is recommended to start mining these ores at level 103 Mining for the double ore chance.
+
+==Alternative methods of gaining experience==
+===Shooting Star===
+[[File:Star sprite.png|left|width=101x101]]
+[[Shooting Star]] is a [[Distractions and Diversions|Distraction and Diversion]] where players hunt for [[crashed star]]s which have fallen from space to the surface of Gielinor, where they can be mined in order to liberate the [[star sprite]] trapped within. Crashed stars can range in sizes from 1 to 10, with the player's Mining level required to be at least 10x the star's size in order to mine it (for instance, a size 8 star requires level 80 Mining minimum). While mining them, they will gradually break down to smaller sizes while providing [[stardust]] and Mining experience proportional to the star's current size. Once a size 1 star has been fully mined, a star sprite will emerge from the remains and provide players with a small reward of [[gold stone spirit]]s, coins, [[cosmic rune]]s and [[astral rune]]s, as well as a 15-minute mining boost which grants a 25% chance to receive double ores from most rocks in the game (although this does not provide double experience).
+
+Crashed stars appear in waves across all worlds approximately every 90 minutes, with each world's exact landing time deviating by around 15 minutes maximum. Both the starting size of the crashed star and the region it lands in is randomised per world every wave. Rough estimates of this information can be obtained in advance by looking through a [[Telescope (Observatory, Shooting Star)|telescope]] located in either the [[Wizards' Tower]], [[Varrock Palace]] library, the [[Observatory]], a [[wooden telescope]] built in a [[player-owned house]], or using a [[portable telescope]] purchased from [[Wizard Rosalina]] with stardust. More precise readings of the star's size and landing time can be obtained from a [[Teak telescope|teak]] or [[mahogany telescope]], or from the upgraded portable telescope.
+
+Whoever is first to tag a crashed star after it lands will receive a small amount of mining experience. There is a two-minute period after a star lands where it cannot be mined until it has sufficiently cooled. When mining crashed stars, each swing will always provide the same amount of base experience, [[Mining#Stamina|stamina]] will not deplete, and breaking through layers of the star will not interrupt the mining progress, making mining crashed stars a very relaxed way to gain experience once you've located one. [[Mining#Critical swing|Critical swing]]s can occur but will not provide additional experience or extra stardust. Experience gained will fill up [[mining urns]]. The [[Furnace (perk)|Furnace]] perk can activate during the activity and grant additional Mining experience but will result in not receiving stardust for each swing it activates.
+
+{| class="wikitable text-align-right"
+! Star size
+! Mining level required
+! Base experience per swing
+! Layer duration
+! Maximum swings
+! Layer experience
+! Starting size cumulative experience
+|-
+| 10
+| 100
+| 739.5
+| {{Ticks|150|long}}
+| 38
+| 28,101
+| 156,146
+|-
+| 9
+| 90
+| 519.7
+| {{Ticks|200|long}}
+| 50
+| 25,985
+| 128,045
+|-
+| 8
+| 80
+| 384
+| {{Ticks|250|long}}
+| 63
+| 24,192
+| 102,060
+|-
+| 7
+| 70
+| 294
+| {{Ticks|300|long}}
+| 75
+| 22,050
+| 77,868
+|-
+| 6
+| 60
+| 216
+| {{Ticks|350|long}}
+| 88
+| 19,008
+| 55,818
+|-
+| 5
+| 50
+| 150
+| {{Ticks|400|long}}
+| 100
+| 15,000
+| 36,810
+|-
+| 4
+| 40
+| 96
+| {{Ticks|450|long}}
+| 113
+| 10,848
+| 21,810
+|-
+| 3
+| 30
+| 54
+| {{Ticks|500|long}}
+| 125
+| 6,750
+| 10,962
+|-
+| 2
+| 20
+| 24
+| {{Ticks|550|long}}
+| 138
+| 3,312
+| 4,212
+|-
+| 1
+| 10
+| 6
+| {{Ticks|600|long}}
+| 150
+| 900
+| 900
+|}
+
+It is advised to hunt for crashed stars with the largest size that you are able to mine, as they provide the most cumulative experience as well as the most stardust. Larger-sized crashed stars that have been broken down to a smaller size can be mined by players with lower mining levels.
+
+===Cabbage Facepunch Bonanza===
+[[File:Cabbage detail.png|left|90px]]
+[[Cabbage Facepunch Bonanza]] is an instanced minigame which can be played to gain renown points that can be exchanged for [[bonus experience]] in Mining. There are no requirements to play the minigame and players cannot bring any items into it. After learning how the game works and how to maximise points gained players can expect an average of 170 renown points per game depending on luck and other players. If a player is able to gain 170 renown per game, with each game lasting approximately 12 and a half minutes, 816 renown can be gained an hour. Each renown can be exchanged for between 2.2 with level 1, and 121.9, with level 99, Mining bonus experience; so players can gain between 1,795 and 99,470 bonus experience in Mining an hour. Each day players gain double renown for the first 600 renown that they obtain; therefore 1632 renown can be obtained in an hour, equivalent to between 3,590 and 198,941 bonus experience in Mining.
+
+A game of Cabbage Facepunch Bonanza is composed of 10 rounds, during which players must repeatedly travel back and forth across an arena. Players have one minute and 10 seconds to cross the arena and enter the safe area each round. While crossing the arena players must avoid obstacles: wooden barricades block some routes through the arena and jets of fire appear intermittently in channels in the arena floor, dealing damage to any players who travel through them. [[gorilla guard]]s and [[cabbage cauldron]]s also deal damage to players who come within proximity of them. An incremental amount of score is awarded to the player for each round that they survive i.e. players gain one score for surviving round 1, up to 10 score for surviving round 10. Players can gain an additional two score and have 10% of their maximum [[life points]] restored for each [[cabbage trophy]] that they find while in the arena. Cabbage trophies can be found by harvesting cabbage leaf patches and wishing-cabbage patches, mining cabbage vein ore and killing the weak, non-aggressive [[monkey minion]]s. Multiple players can gain cabbage trophies and their health-restoring effects from the same source. At the end of the minigame the player is awarded an amount of renown which is equivalent to the score that they achieved during the game.
+
+[[File:Cabbage Facepunch Bonanza arena.png|right|300px]]
+If a player does not reach the safe zone before the end of a round or loses all of their life points then they will be turned into a gorilla guard. As a gorilla guard, the player is severely limited in their ability to increase their score. Once per round a gorilla guard can lay a trap in the arena, which awards two scores. Gorillas can also attack non-gorilla players; all gorilla guards will receive two scores if a player is successfully killed. Gorilla guards do not take damage from obstacles in the arena.
+
+{| class="wikitable"
+!Mining level
+!Bonus experience granted per renown point
+|-
+|1
+|2.2
+|-
+|5
+|7.1
+|-
+|10
+|13.2
+|-
+|15
+|19.3
+|-
+|20
+|25.4
+|-
+|25
+|31.5
+|-
+|30
+|37.6
+|-
+|35
+|43.7
+|-
+|40
+|49.8
+|-
+|45
+|55.9
+|-
+|50
+|62.0
+|-
+|55
+|68.1
+|-
+|60
+|74.2
+|-
+|65
+|80.4
+|-
+|70
+|86.5
+|-
+|75
+|92.6
+|-
+|80
+|98.7
+|-
+|85
+|104.2
+|-
+|90
+|110.8
+|-
+|95
+|117.0
+|-
+|99
+|121.9
+|}
+
+===Stealing Creation===
+[[File:Volatile clay pickaxe detail.png|80px|left]]
+Players can use reward points from the [[Stealing Creation]] minigame to purchase [[proto-tool]]s and [[volatile clay tools]]. These items can be transformed into a selection of skill related tools, including [[sacred clay pickaxe]]s and [[volatile clay pickaxe]]s. These pickaxes can be right-clicked to grant Mining [[bonus experience]] (it is not necessary for the pickaxes to be wielded to gain bonus experience). Players are advised to play Stealing Creation within a group of players co-operating in non-combat games to deplete all sources of clay available more quickly. Once all the clay available in a game has been depleted the game will end early, allowing players to gain reward points in shorter amounts of time.
+
+Both proto-tools and volatile clay tools cost 20 reward points per tool to purchase. When converting a proto-tool the player can choose which skilling tool it will become, but converting a volatile clay tool creates a random skilling tool. A volatile clay pickaxe grants 29,340 Mining bonus experience, while sacred clay pickaxes grant 24,450 Mining bonus experience. A skilling tool created from a volatile clay tool can be reverted back to the volatile clay tool and then converted again to potentially give a different tool. This may be done up to 10 times (the volatile clay tool is destroyed upon the 10th reversion); each reversion causing the tool formed from the volatile clay tool to have 10% less bonus experience available to be granted. Both sacred clay and volatile pickaxes retain their form after being drained of bonus experience, and players can then use 20 reward points to recharge the depleted tools rather than purchasing new tools. Because of this players can maximise the amount of Mining bonus experience that they obtain from their reward points by initially purchasing a volatile clay tool and then transforming and reverting the skilling tools created until a volatile clay pickaxe is obtained. Players can then continue recharging the volatile clay pickaxe, claiming 29,340 Mining bonus experience from it each time they obtain 20 reward points.
+
+Players with at least level 80 in [[Mining]], [[Hunter]], [[Fishing]] and [[Woodcutting]] will be able to gather clay from all possible locations in a game of Stealing Creation. With these levels players can gather enough clay during a game of Stealing Creation to gain 24 reward points per game that they play. Assuming games of Stealing Creation are completed in around 12 and a half minutes, players can complete 4.8 games of Stealing Creation per hour and earn 115.2 reward points per hour - enabling them to obtain 140,832 Mining bonus experience an hour.
+
+===Barbarian Assault===
+Players can gain Mining bonus experience as a reward from playing the [[Barbarian Assault]] minigame. At level 99 Mining it is possible to gain 1,900,000 bonus experience per hour playing hard mode Barbarian Assault waves 6-9, at a cost of six [[Barbarian assault ticket - hard wave 10]] per hour. Players may as an alternative gain 1,300,000 bonus experience per hour playing hard mode waves 1-9 without having to pay for the tickets.
+
+In order to play Hard mode Barbarian Assault the normal mode of the minigame must be completed at least once. It is highly recommended for players to reach maximum role levels before starting playing for bonus experience.
+
+===Daeyalt ore===
+[[File:Meiyerditch mine.png|thumb|right]]
+Players with a Mining level of 20 can mine [[daeyalt ore]] in the [[Meiyerditch mine]] during or after the quest [[The Darkness of Hallowvale]]. In order to reach the mine, players can travel to [[Meiyerditch]] and get caught by one of the [[Vyrewatch]], asking to be sent to the mines. The mines can also be accessed by navigating to the north-east corner of Meiyerditch. Players can expect around 45,000-55,000 experience per hour.
+
+The ore is stackable, and daeyalt is also a [[Mining#Core mechanics|non-core rock]], meaning it generates no geodes, rockertunity, or other mechanics that could fill the inventory. This makes it possible to mine here completely [[AFK]] for approximately 10,000-12,000 experience per hour. This also leaves inventory space to other useful items such as [[Mining urn]]s and [[Torstol incense sticks]] which would increase experience.
+
+In order to leave the mine, players without [[River of Blood]] completed must fill a mine cart with 15 daeyalt ore (or teleport away).
+
+===Menaphos worker district mine===
+The [[Menaphos worker district mine]] is located in the [[Menaphos Worker district]] and contains 3 [[mineral deposit]]s, requiring level 50 Mining to mine. Players can gain up to 75,000 experience per hour mining sandstone. Players with Tier 7 or higher overall reputation can also use the [[VIP skilling area]] for close access to a bank.
+
+===Solid crystal===
+Players with a Mining level of 75, during or after completion of the quest [[The Light Within]] can mine [[solid crystal]] in the forests of [[Tarddiad]]. In order to reach the crystals, players have to travel to and use the [[World Gate]]. The crystals are scattered around the forest and are marked on the map. It is recommended to have [[Angof]] turn the [[Crystal Shapeshifter]]s in the region non-aggressive.
+
+Solid crystals produce stacking [[crystal fragments]] rather than normal ores, reducing the amount of banking or item dropping required. The fragments can by taken to Angof and turned into [[Tarddian crystal]]s which are used to repair or buy [[crystal equipment| crystal armour]] from [[Angof's Crystal Armour Shop]]. Active mining can obtain 90,000 experience an hour, along with 500-1,100 fragments (equal to 160-350 Tarddian crystals) per hour depending on how many pieces of crystal armour are worn.
+
+== Useful equipment ==
+
+=== Pickaxes ===
+Higher-level pickaxes deal greater amounts of damage to rocks and thereby increase the rate of receiving ores and larger experience drops. Pickaxes may be used from the player's inventory, [[tool belt]], or whilst equipped. This guide assumes that the best possible pickaxe is being used.
+{{Clear|left}}
+{{MiningPicks|short=y}}
+
+===Augmented pickaxes=== 
+{{Main|Optimal skilling perk setup#Gathering skill perk setups}}
+[[File:Tool gizmo detail.png|left|50px]]
+Players with at least level 22 [[Invention]] can discover how to augment pickaxes. This allows the player to create [[augmented dragon pickaxe]]s, [[augmented crystal pickaxe]]s, [[augmented Imcando pickaxe]]s, [[augmented pickaxe of earth and song|augmented pickaxes of earth and song]], and [[augmented pickaxe of life and death|augmented pickaxes of life and death]] by using [[augmentor]]s on their regular pickaxe counterpart. At 22 Invention, players can also discover how to make [[tool gizmo]]s. A tool gizmo may be added to an augmented pickaxe to give it [[perks]]. The following perks may be useful to players training Mining:
+
+<tabber>
+Recommended perks=
+{| class="wikitable"
+! Best perk combination<br>(link to perk calculator)
+! Best rank effect
+|-
+| {{perk setup row|perks=Careless[5],Naturalist[5]|Offcut|Offcut|Offcut|Offcut|Offcut|Offcut|Offcut|Offcut|Offcut|gizmo=tool|level=120|potion=extreme|text=Probability: (calculating) at 120}}
+| rowspan="2" | '''Careless 5''': Increases mining damage by 10% in exchange for 50% more stamina drain.<br>'''Naturalist 5''': 2.5% chance for a random mining buff when an ore is gained. Use this combo if chasing [[rockertunities]] or mining non-[[core ores]].<br>'''Explosive''': Increases mining damage by 20% in exchange for no rockertunities. No effect on non-core ores.<br>If running out of stamina when mining core ores AFK, use a lower rank of Careless instead.
+|-
+| {{perk setup row|perks=Careless[5],Explosive|Manufactured|Manufactured|Manufactured|Offcut|Offcut|Offcut|Offcut|Offcut|Offcut|gizmo=tool|level=120|potion=extreme|text=Probability: (calculating) at 120}}
+|-
+| {{perk setup row|perks=Furnace[4],Wise[2]|Vintage|Vintage|Vintage|Vintage|Vintage|Vintage|Seren|Seren|Seren|gizmo=tool|level=120|potion=extreme|text=Probability: (calculating) at 120}}
+| '''Furnace 4''': 20% chance to consume a mined resource and double the experience gain from mining it.<br/>'''Wise 2''': 2% increase in experience gain, capped at 50,000 per day.<br>If not using [[Tagga's corehammer]], a [[Wise]] 4 off-hand weapon such as an [[enhanced Excalibur]] should be used, and the {{Perk calclink|perks=Furnace[4],Naturalist[3]|Vintage|Vintage|Vintage|Vintage|Vintage|Offcut|Offcut|Offcut|Offcut|gizmo=tool|level=120|potion=extreme|text=Furnace 4, Naturalist 3 ((calculating) at 120)}} should be used if Naturalist 5 is not used in the combo with Careless 5.
+|}
+|-|
+Possible perks=
+{| class="wikitable"
+! Name
+! Effect
+! Max rank
+|-
+| {{perk link|Careless}}
+| While mining, increases your damage by 2% per rank, at the cost of reducing your stamina by an additional 10% per rank.  
+| 5
+|-
+| {{perk link|Explosive}}
+| While mining core rocks, mining damage is increased by 20%, but rockertunities no longer spawn.  
+| 1
+|-
+| {{perk link|Furnace (perk)}}
+| Has a 5% chance per rank of granting double experience, without any progress.  
+| 4
+|-
+| {{perk link|Honed}}
+| Has a 2% chance per rank of mining an additional ore.
+| 6
+|-
+| {{perk link|Imp Souled}}
+| Has a 3% chance per rank to bank what you have gathered for the cost of 30 [[prayer points]].
+| 6
+|-
+| {{perk link|Naturalist}}
+| When successfully gathering from a Mining resource, gives a 0.5% chance per rank to activate a random Mining specific buff.
+
+Possible perks include:
+* [[Mining geode enhancer (status)|Mining geode enhancer]] (+10% chance)
+* [[Mining critical enhancer (status)|Mining critical chance enhancer]] (+10% chance)
+* [[Shooting Star (status)|Star sprite buff]] (25% chance at extra ore)
+| 5
+|-
+| {{perk link|Polishing}}
+| Has a 3% chance per rank of transmuting a gathered resource to a higher tier.
+| 4
+|-
+| {{perk link|Refined}}
+| Increases the chance of finding a geode by 2% per rank.
+| 4
+|-
+| {{perk link|Fortune}}
+| Has a 0.5% chance per rank on gathering skills and 0.1% chance per rank on production skills to double and bank what you have gathered or produced.
+| 3
+|}
+</tabber>
+
+To use an augmented pickaxe's perks, the player must have charges in their [[charge pack]]. Use of charges can be reduced by researching charge drain improvements or by adding the [[efficient]] perk to the item.
+
+The Wise perk can also be put on an off-hand weapon or shield, and it will give the bonus experience regardless, enabling players to have two useful perks on their pickaxe in combination with their skilling outfit.
+
+=== Other Mining equipment ===
+{| class="wikitable sortable align-center-1 align-center-4 align-center-6"
+! colspan="2" style="min-width: 200px;" | Item
+! Effect
+! Slot
+! class="unsortable" | Description
+! Requirements
+|- class="sortbottom"
+! colspan="6" | High priority
+|-
+| data-sort-value="Ore box" | {{plinkp|Ore box|pic=Primal ore box}}
+| [[Ore boxes]]
+| Store ores and stone spirits
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| Stores metal ores and [[stone spirits]]. They can store up to 150 of each ore when fully upgraded. Only one ore box can be used at a time. The ore box can be added to the action bar, and clicking it there allows filling of the box without interrupting mining.
+| None
+|-
+| data-sort-value="Sign of the porter" | {{plinkp|Sign of the porter|pic=Sign of the porter VII}}<br>{{plinkp|Grace of the elves}}
+| [[Sign of the porter]]<br>[[Grace of the elves]]
+| Automatic banking of ore
+| {{nowrap|{{plinkp|Pocket slot|size=30}}/{{plinkp|Inventory|pic=Backpack icon|size=30}}}}<br>{{plinkp|Neck slot|size=30}}
+| Signs of the porter can be used to automatically transport mined ores to the [[metal bank]]. The grace of the elves can store up to 500 porter charges (or 2,000 if the [[Dark Facet of Grace]] has been unlocked). Additionally, it will regularly spawn [[Seren spirit]]s while training Mining.
+| None
+|-
+| data-sort-value="Golden mining suit" | {{nowrap|{{plinkp|Golden mining helmet}} {{plinkp|Golden mining top}}<br>{{plinkp|Golden mining gloves}} {{plinkp|Golden mining trousers}}<br>{{plinkp|Golden mining boots}}}}
+| [[Golden mining suit]]
+| +1 to 6% XP
+| {{nowrap|{{plinkp|Worn equipment|pic=Head slot|size=30}} {{plinkp|Worn equipment|pic=Torso slot|size=30}}<br>{{plinkp|Worn equipment|pic=Hands slot|size=30}} {{plinkp|Worn equipment|pic=Legs slot|size=30}}<br>{{plinkp|Worn equipment|pic=Feet slot|size=30}}}}
+|
+* Provides a 1% experience boost per piece of the outfit worn. Wearing a full set will give an extra 1% bonus experience, for 6% bonus experience in total.
+* Provides the double ore chance from the [[Varrock armour]] if owned.
+| [[King of the Dwarves]]
+|-
+| data-sort-value="Golem outfits" | {{plinkp|Sapphire golem outfit|pic=Sapphire golem head}} {{plinkp|Emerald golem outfit|pic=Emerald golem head}} {{plinkp|Ruby golem outfit|pic=Ruby golem head}}
+| [[Golem outfit]]s
+| +5% critical swing chance<br>+1 to 6% XP (golden mining suit)
+| {{plinkp|Head slot|size=30}} {{plinkp|Torso slot|size=30}}<br>{{plinkp|Legs slot|size=30}} {{plinkp|Gloves slot|size=30}}<br>{{plinkp|Feet slot|size=30}}
+| Wearing a full [[Sapphire golem outfit|sapphire]], [[Emerald golem outfit|emerald]], or [[ruby golem outfit]] provides the following benefits:
+* 5% increased critical swing chance.
+* Provides the double ore chance from the [[Varrock armour]].
+* Uses [[golden mining suit]] bonus experience if owned.
+Wearing the full [[magic golem outfit]] provides the additional benefits:
+* +1 [[Mining#Rockertunities|rockertunity]] multiplier.
+* Removes aggression from [[living rock creature]]s.
+| {{sc|Mining|80}}<br>{{sc|Invention|20}}
+|-
+| data-sort-value="Mining urns" | {{nowrap|{{plinkp|Cracked mining urn}} {{plinkp|Fragile mining urn}}<br>{{plinkp|Plain mining urn}} {{plinkp|Strong mining urn}}<br>{{plinkp|Decorated mining urn}} {{plinkp|Exquisite mining urn}}}}
+| [[Urns#Mining|Mining urns]]
+| +20% XP
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| When carried in the inventory, these will fill automatically when mining, providing a 20% bonus on the experience required to fill them. Cannot be used at the same time as effigies.
+| 1 to {{sc|Crafting|102}}
+|-
+| {{plinkp|Urn enhancer}}
+| [[Urn enhancer]]
+| +25% XP from urns
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| Increases experience urns give by 25%, consuming a small amount of [[charge pack|charges]] for each urn teleported.
+| {{sc|Invention|24}}<br>[[Nomad's Elegy]]
+|-
+| data-sort-value="Stone spirits" | {{plinkp|Copper stone spirit}} {{plinkp|Tin stone spirit}} {{plinkp|Iron stone spirit}} {{plinkp|Coal stone spirit}} {{plinkp|Silver stone spirit}} {{plinkp|Mithril stone spirit}} {{plinkp|Adamantite stone spirit}}  {{plinkp|Luminite stone spirit}} {{plinkp|Gold stone spirit}} {{plinkp|Runite stone spirit}}  {{plinkp|Orichalcite stone spirit}} {{plinkp|Drakolith stone spirit}} {{plinkp|Necrite stone spirit}} {{plinkp|Phasmatite stone spirit}} {{plinkp|Banite stone spirit}} {{plinkp|Light animica stone spirit}} {{plinkp|Dark animica stone spirit}}{{plinkp|Primal stone spirit}}
+| [[Stone spirits]]
+| Additional ores
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| Double every ore mined, in exchange for one stone spirit of the ores type. No additional experience is awarded for the extra ore. When combined with a [[sign of the porter]], one spirit is consumed, one porter charge is consumed, and two ores are banked. They can be stored in an ore box for convenience.
+| None
+|-
+| {{plinkp|Perfect juju mining potion}} {{plinkp|Perfect plus potion}}
+| [[Perfect juju mining potion]]
+| Refresh stamina<br>10% chance to gain stone spirits
+| {{plinkp|Herblore|size=30}}
+| While under the effect of the potion, consuming a [[stone spirits|stone spirit]] to generate an additional ore completely refills the mining stamina bar. Also grants a 10% chance to gain a stone spirit of the type of ore mined.
+| None
+|-
+| {{plinkp|Desert wyrm pouch}}  
+| [[Desert wyrm]]
+| +1 damage per swing
+| {{plinkp|Summoning|size=30}}
+| Grants +1 Mining damage per swing while summoned.
+| {{sc|Summoning|18}}
+|-
+| {{plinkp|Void ravager pouch}}  
+| [[Void ravager]]
+| +3 damage per swing
+| {{plinkp|Summoning|size=30}}
+| Grants +3 Mining damage per swing while summoned.
+| {{sc|Summoning|34}}
+|-
+| {{plinkp|Obsidian golem pouch}}  
+| [[Obsidian golem]]
+| +7 damage per swing
+| {{plinkp|Summoning|size=30}}
+| Grants +7 Mining damage per swing while summoned.
+| {{sc|Summoning|73}}
+|-
+| data-sort-value="Gargoyle" | {{plinkp|Binding contract (gargoyle)}}  
+| [[Gargoyle (familiar)|Gargoyle familiar]]
+| +12 damage per swing
+| {{plinkp|Summoning|size=30}}
+| Grants +12 Mining damage per swing while summoned.
+| {{sc|Summoning|75}}
+|-
+| {{plinkp|Lava titan pouch}}  
+| [[Lava titan]]
+| +10 damage per swing
+| {{plinkp|Summoning|size=30}}
+| Grants +10 Mining damage per swing while summoned.
+| {{sc|Summoning|83}}
+|- class="sortbottom"
+! colspan="6" | Additional mining damage
+|-
+| {{plinkp|Ring of Whispers}}
+| [[Ring of Whispers]]
+| +3 invisible Mining level
+| {{plinkp|Ring slot|size=30}}
+| Grants an invisible +3 Mining level while worn, increasing damage dealt with each swing.
+| [[Sliske's Endgame]]
+|-
+| {{plinkp|Tagga's corehammer}}
+| [[Tagga's corehammer]]
+| +10% critical swing chance<br>+35 critical swing damage
+| {{plinkp|Worn equipment|pic=Off-hand slot|size=30}}
+| When equipped, the corehammer provides the ''Shattering Strikes'' effect:
+* The player has +10% critical swing chance and +35 critical swing damage while mining.
+* While mining [[Ores#Core ores|core ore]], the player has a chance to receive [[deathspore arrow tips]] used in the creation of [[deathspore arrows]].
+| {{sc|Mining|80}}
+|-
+| {{plinkp|Rock-crushing scrimshaw}}
+| [[Rock-crushing scrimshaw]]<sup>([[Superior rock-crushing scrimshaw|Superior]])</sup>
+| +2 to 3% critical swing chance
+| {{plinkp|Pocket slot|size=30}}
+| Grants 2% (3%) critical swing chance while Mining.
+| {{sc|Mining|70}} (normal)<br>{{sc|Mining|80}} {{sc|Fletching|80}} (superior)
+|-
+| data-sort-value="Powerful Beast perk" | {{plinkp|Asciatops (player-owned farm)}}
+| [[Anachronia Dinosaur Farm#Perks|Powerful Beast perk]]
+| +3 to 6% critical swing chance
+| {{plinkp|Perks (player-owned farm)|pic=Farm totem}}
+| Increases the chance of a critical swing while Mining by 3% (6%).
+| {{sc|Farming|110}}
+|-
+| data-sort-value="Skillchompas" | {{plinkp|Cobalt skillchompa}}{{plinkp|Viridian skillchompa}}{{plinkp|Azure skillchompa}}{{plinkp|Crimson skillchompa}}{{plinkp|Crystal skillchompa}}
+| [[Skillchompa]]s
+| +30 to 70 critical swing damage
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}<br>{{plinkp|Main hand slot|size=30}}
+| Grant 30 to 70 additional damage when landing a critical swing while mining, consuming a skillchompa in the process. They also act as the type of pickaxe they're equivalent to.
+| 31 to {{sc|Mining|71}}
+|-
+| data-sort-value="Pontifex rings" | {{plinkp|Pontifex observation ring}} {{plinkp|Pontifex shadow ring}} {{plinkp|Enriched pontifex shadow ring}}
+| [[Pontifex observation ring]]
+| Increased rockertunities frequency
+| {{plinkp|Ring slot|size=30}}
+| Increases the frequency of rockertunities appearing. Can be upgraded after [[Extinction]] to increase this frequency even further. Also acts as a tier 1, 2, or 3 [[luck]] item, depending on upgrades.
+| [[Azzanadra's Quest]]
+|-
+| {{plinkp|Brooch of the Gods}}
+| [[Brooch of the Gods]]
+| +1 rockertunity multiplier<br>Urn/effigy storage
+| {{plinkp|Pocket slot|size=30}}
+| Increases [[rockertunity]] multiplier by 1 while Mining. It can also store up to 1,000 effigies and [[decorated mining urn]]s. If [[Invention]] has been unlocked it will also regularly spawn [[divine blessing]]s which give Invention [[materials]].
+| None
+|-
+| {{plinkp|Powerburst of opportunity}}
+| [[Powerburst of opportunity]]
+| Increase rockertunity multiplier
+| {{plinkp|Herblore|size=30}}
+| May be sipped every 2 minutes to double the effect of [[Rockertunity|rockertunities]] for the next 15 seconds.
+| None
+|-
+| data-sort-value="Strength boosts" | {{plinkp|Strength potion}} {{plinkp|Elder overload potion}} {{plinkp|Dragon battleaxe}}
+| [[Strength#Temporary boosts|Strength boosts]]
+| Temporary +1-3 mining damage
+| {{plinkp|Herblore|size=30}}<br>{{plinkp|Inventory|pic=Backpack icon|size=30}}
+| Temporarily increases [[Strength]] between 1 and 25, depending on the boost used. As 1/10 of the player's Strength level is added to the player's mining damage, this can temporarily increases mining damage per swing by 1 to 3, depending on the player's Strength level.
+
+The [[dragon battleaxe]]'s special attack can be used to temporarily increase the player's strength level, without any additional costs. Legacy combat mode or the [[Persistent Rage]] relic power can be used to replenish adrenaline passively.
+| None
+|- class="sortbottom"
+! colspan="6" | Additional XP
+|-
+| data-sort-value="Crystallise" | {{ilinkp|Crystallise}}
+| [[Crystallise]]
+| +20% XP
+| {{plinkp|Magic|size=30}}
+| [[Crystallise]] can be cast on any core rock to increase the Mining experience gained from it by 20% for 30 seconds, but prevents gaining any resources from it. Only one rock can be crystallised at a time.
+| {{sc|Magic|88}}<br>[[The Light Within]]
+|-
+| {{plinkp|Light Form|size=30}}
+| [[Light Form]]
+| Crystallise grants +40% XP
+| {{plinkp|Prayer|size=30}}
+| Further increases additional Mining experience gained from a crystallised rocks to 40% (up from 20%). At level 99 Prayer, players will need to consume around 53 doses of [[prayer potion]] per hour to keep Light Form activated. Use of [[prayer renewal]] potions can be used to help regain Prayer points. Additionally, players can use [[grace of the elves]] to further cut [[Light Form]]'s cost in half. Summoning a [[holy scarab]] will reduce the Prayer drain rate by 50% for 64 minutes.
+| [[The Light Within]]
+|-
+| {{plinkp|Insatiable spirit necklace}}
+| [[Insatiable spirit necklace]]
+| Use additional stone spirit per ore and grant extra experience
+| {{plinkp|Neck slot|size=30}}
+| Every time an ore is mined, one additional stone spirit of the corresponding type is consumed and 10% of the ore's original XP is granted. Has 50 charges.
+| None
+|-
+| data-sort-value="Effigies" | {{nowrap|{{plinkp|Explosive effigy}} {{plinkp|Volatile effigy}}}}
+| [[Effigy Incubator#Effigies|Effigies]]
+| Extra experience granted
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| Similar to urns, can be filled while gaining Mining experience. Once filled, grant experience (volatile) or bonus experience (explosive) in a chosen skill, including Mining. Cannot be used at the same time as urns. These will give more experience than using urns after level 90 and more experience than urns with an enhancer after level 95.
+| {{sc|Crafting|85}} or {{sc|Smithing|85}}<br>[[Sins of the Father]]
+|-
+| {{plinkp|Mining accumulator}}
+| [[Mining accumulator]]s
+| Extra experience granted
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| When carried in the inventory, these will gain 1% charge each time that the player performs a critical swing while mining. Can be consumed when full, providing 2,500 Mining experience.
+| {{sc|Invention|50}}
+|- class="sortbottom"
+! colspan="6" | Additional GP
+|-
+| data-sort-value="Varrock armour " | {{plinkp|Varrock armour 1}} {{plinkp|Varrock armour 2}} {{plinkp|Varrock armour 3}} {{plinkp|Varrock armour 4}}
+| [[Varrock armour]]
+| Additional ores
+| {{plinkp|Worn equipment|pic=Torso slot|size=30}}
+| While mining with the armour equipped, players have a chance of mining two ores at the same time. Completing the [[New Varrock achievements#Easy achievements|easy New Varrock Achievements]] set during [[Dimension of Disaster]] grants access to the armour's benefits without having it equipped. Completing the [[New Varrock achievements#Medium achievements|medium set]] doubles the effects of the Varrock armour.
+| [[Easy Varrock achievements]]
+|-
+| {{plinkp|Mining cape}} {{plinkp|Mining cape (t)}}
+| [[Mining cape]]
+| 5% chance of double ore
+| {{plinkp|Worn equipment|pic=Back slot|size=30}}
+| Grants a 5% chance of receiving double ores on core rocks, awarding experience equal to the level requirement for mining that type of rock.
+| {{sc|Mining|99}}
+|-
+| data-sort-value="Waterfiend familiar" | {{plinkp|Binding contract (waterfiend)}}
+| [[Waterfiend (familiar)|Waterfiend familiar]]
+| +5% ores
+| {{plinkp|Summoning|size=30}}
+| Grants a 5% chance to duplicate gained resources, including [[ores]], and store it within itself. Duplicated resources don't grant any additional experience. The familiar can carry up to 32 items, despite showing only 20. Its special move, [[Waterfiend scroll (Straight Flush)|Straight Flush]] can be used to teleport all ores stored to the player's [[metal bank]].
+| {{sc|Summoning|50}}
+|-
+| data-sort-value="Living Mountain perk" | {{plinkp|Scimitops (player-owned farm)}}
+| [[Anachronia Dinosaur Farm#Perks|Living Mountain perk]]
+| +1 to 2% chance of finding geodes
+| {{plinkp|Perks (player-owned farm)|pic=Farm totem}}
+| Increases the chance of finding a geode while Mining by 1% (2%).
+| {{sc|Farming|104}}
+|-
+| {{plinkp|Luck#Luck enhancers|pic=Luck of the Dwarves}}
+| [[Luck#Luck enhancers|Luck enhancers]]
+| +0.5 to 2% chance to find metamorphic geodes
+| Varies
+| By default, all base ores from level 60 have a 1% chance of awarding a metamorphic geode in place of an igneous geode whilst mining. [[Luck#Luck enhancers|Luck enhancers]] increase the odds of receiving a metamorphic geode. Wearing a charged [[amulet of glory]] increases the chance of finding geodes by 1%.  
+| None
+|}
+
+===Generic experience boosts===
+Most experience-boosting effects that apply to all skills also apply to Mining. This includes but is not limited to the following boosts: 
+{{Generic experience boosts|inspire=effort}}
+
+==Quests for Mining experience==
+{{Main|Quests/Experience rewards#Mining}}
+<!-- Edit at Template:Mining Experience Rewards table -->
+{{Mining Experience Rewards table}}
+
+==Money-making using the Mining skill==
+Refer to the list of [[money making guides]] for in-depth explanations of methods to earn money while training Mining.
+
+==References==
+{{reflist}}
+
+{{Training guides}}
+[[Category:Mining]]

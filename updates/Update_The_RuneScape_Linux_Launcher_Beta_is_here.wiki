@@ -1,0 +1,85 @@
+{{Update|date=15 December 2026|category=Technical|toc=t|link=https://rs.runescape.com/news/19772-the-runescape-linux-launcher-beta-is-here}}
+
+[[File:The RuneScape Linux Launcher Beta is here! update header.png|580px|frameless|center]]
+
+We're excited to share some good news for Linux players… RuneScape is now playable through the Linux Launcher Beta!
+
+<div style="text-align: center;">
+[[File:The RuneScape Linux Launcher Beta is here! (1) update image.png|580px|frameless|center]]
+</div>
+
+We actually snuck this launcher out yesterday as part of a soft-launch to gauge its stability. We are pleased enough with how it's running to officially launch it today, but we do want to thank everyone who found it yesterday and shared their experiences. Your feedback has already helped us and will shape how the launcher continues to evolve.
+
+This launch is a milestone on a long road to better support platforms like Linux, and we are treating it as a beta. This is the latest iteration of the launcher that we will continue to build upon and improve, much like our ongoing work to fully support Vulkan. Our first move was to get the Linux launcher up and running in 2026. Our next steps in 2027 will be to triage and tackle issues our Linux players are reporting, such as the NVIDIA/Wayland issue.
+
+{{UB|Index:|header=3}}
+* [[#start|How to get Started]]
+* [[#issues|Known issues, workarounds and improvements to be made]]
+* [[#vulkan|Linux and Vulkan]]
+* [[#report|Found a bug?]]
+{{Anchor|start}}
+{{UB|How to get started|header=3}}
+
+# Download the [https://www.runescape.com/play Linux Launcher Beta here].
+# Launch it and log in with your Jagex Account.
+# Select RuneScape and hit Play.
+{{Anchor|issues}}
+{{UB|Known issues, workarounds and improvements to be made|header=3}}
+
+{{UB|A quick note on distros|header=3}}
+
+The Linux Launcher Beta is tested mainly on up-to-date Ubuntu installations. Other distros will likely work too, but they haven't received the same level of testing and we can't promise the same experience just yet. Our [https://support.runescape.com/hc/en-gb/articles/48552961415697-Jagex-Launcher-Linux-Beta-FAQs support article] has steps for installing missing libs on certain distros, but if you run into any further problems, please do [https://rs.game/Linux-Launcher-Beta-Report report them on Discord].
+
+{{UB|NVIDIA setups using Wayland|header=3}}
+
+We're aware that the game can fall back to software rather than hardware rendering on NVIDIA setups using Wayland. In short, the client is not detecting the GPU, which results in software rendering and very low frame rates.
+
+'''<span style="text-decoration: underline;">Workaround:</span>'''
+
+# Using file explorer, navigate to ~/.local/share/applications/
+# Clone/copy and paste the .desktop file for the launcher (jagex-launcher.desktop )
+# Rename the new file to jagex-launcher-zink.desktop
+# Open the new file in a text editor
+# Edit the Name= field to "Jagex Launcher (Zink)"; e.g:
+** Name=Jagex Launcher (Zink)
+
+# Edit the Exec= field to add env MESA_LOADER_DRIVER_OVERRIDE=zink GALLIUM_DRIVER=zink to the beginning; e.g:
+** Exec=env MESA_LOADER_DRIVER_OVERRIDE=zink GALLIUM_DRIVER=zink …
+
+# Save the file
+# Fully quit any running instance of the Jagex Launcher, then open the new shortcut and play.
+
+'''Workaround Extra Notes:'''
+* Don't edit the original "Jagex Launcher" shortcut as the launcher rewrites it every time it starts, so changes there get lost.
+* Only one launcher can run at a time. If one is already open, even in the background/tray, starting the new shortcut just opens the old one.
+* If the launcher file moves or is renamed after an update or reinstall, then the Exec= will need to be updated to the new path.
+
+{{UB|Graphics settings not being saved|header=3}}
+
+We're aware that manual changes to the graphics settings can be lost whenever the client is closed and reopened.
+
+{{UB|Client Freeze on Exit|header=3}}
+
+We're aware that the client can freeze when closed using the window's close button.
+
+{{UB|Further issues|header=3}}
+
+Beyond the above, we're tracking more issues that players have reported across their various environments, but the above are the most commonly observed that we wanted to note here.
+
+This week is the final update week for RuneScape in 2026 before we return early in January, refreshed from the Christmas break and eager to get back to work. With that in mind, our team will be monitoring and investigating issues now already, but we will only be in a position to launch resolutions safely in the new year.
+{{Anchor|vulkan}}
+{{UB|Linux and Vulkan|header=3}}
+
+Earlier this year we launched the [https://rs.runescape.com/news/19561-tektalk-vulkan-beta-is-nearly-here Vulkan Beta], which we are continuing to iterate upon. For now we want to ensure that Vulkan on Windows is in a more polished state before we turn our attention to officially bringing it to Linux.
+{{Anchor|report}}
+{{UB|Found a bug? Let us know!|header=3}}
+
+It's a beta, so some things may not work as expected. Please report any problems using the [https://rs.game/Linux-Launcher-Beta-Report bug-reports-forms on Discord] and include your distro and version plus any error message you see. You can also use the dedicated [https://discord.com/channels/303835144073248770/1580519552943661076 Linux channel] and today's [https://www.reddit.com/r/runescape/comments/1yljlvl/the_runescape_linux_launcher_beta_is_here/ Reddit announcement] to check in with other players and discuss what you're encountering.
+
+{{UB|Got more questions?|header=3}}
+
+Check out the support centre's [https://support.runescape.com/hc/en-gb/articles/48552961415697-Jagex-Launcher-Linux-Beta-FAQs Jagex Linux Launcher Beta: FAQs] page.
+
+Thanks for your patience, Linux players, and see you in Gielinor!
+
+{{UB|- The Jagex Team|header=3}}

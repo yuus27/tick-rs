@@ -1,0 +1,236 @@
+[[File:Abyss combat training spot locations.png|alt=Abyss map with hot spots for aggressive creatures|thumb|Abyss map with hot spots for aggressive creatures]]
+'''Training combat skills in the Abyss''' is an AFK training method which can grant around 500,000 - 600,000 experience per hour. In the south-west and south-east corners of the [[Abyss]], there are 15+ creatures that are [[aggressiveness|aggressive]] and will attack the player when they spawn. The creatures become non-aggressive after 10 minutes, but the aggression timer can be reset by running to the opposite corner of the Abyss and back.
+
+There is a safe-spot in the far south-west corner behind a tendril, which can be used for [[server|world hopping]] in order to help find a free world given the popularity of this training method, or for [[equipment siphon|siphoning]] equipment using [[Invention]].
+
+To maximise experience per hour, players should use area-of-effect (AoE) [[abilities]] to quickly deal damage to surrounding monsters.
+
+==Suggestions==
+===Skills===
+* {{scm|Combat|70}} all combat stats. 
+* {{scm|Defence|70}} for [[God Wars Dungeon]] tier 70 power armour.
+** If using [[Necromancy]], {{scm|Crafting|65}} is also required for crafting [[deathdealer robe armour]].
+* {{scm|Prayer|92}} ([[Soul Split]] when needed)
+
+===Other===
+* {{ilink|Vampyrism}}, {{plink|Blood amulet of fury}}, or a [[bunyip]] for health sustain and regeneration.
+* Having [[Invention]] unlocked to use [[scavenging]] and AoE/damage perks.
+* {{plink|Charming imp}} to pick up the vast amount of charm drops; having it on the tool belt to save inventory space.
+** Consider setting the imp to consume [[abyssal charm|abyssal]], [[gold charm|gold]], and [[green charm]]s for [[Summoning]] experience.
+* {{Ability clickpic|Sacrifice}} [[Sacrifice]] for extra healing.
+* {{plink|Scrimshaw of sacrifice}} for a 50% increase to combat experience.
+* At least {{plink|Underworld Grimoire 1}} to collect ashes for profit or use in [[Necromancy]] [[rituals]].
+* {{ilink|Penance}} could be used for sustaining [[Prayer points]].
+
+==Abilities==
+Abilities that deal damage to multiple enemies around the player are most useful here, rather than single target damage abilities.
+
+<tabber>
+Two-handed melee=
+[[File:Melee-icon.png|24px]] '''Revolution++'''
+<br>
+{{Action bar|Meteor Strike|Hurricane|Adaptive Strike|Tuska's Wrath|Dismember|Sacrifice|Devotion|Berserk|Assault|revolution=9}}
+|-|
+
+Ranged=
+[[File:Ranged.png|24px]] '''Revolution++'''
+<br>
+Using [[Corruption Shot]] will increase experience per hour by up to 30%.
+{{Action bar|Corruption Shot|Ricochet|Death's Swiftness|Bombardment|Snap Shot|Rapid Fire|Piercing Shot|Sacrifice|Snipe|revolution=9}}
+
+If you don't own Corruption shot, the following bar will result in 20% less experience per hour.
+{{Action bar|Greater Death's Swiftness|Greater Ricochet|Sacrifice|Imbue: Shadows|Shadow Tendrils|Galeshot|Rapid Fire|Deadshot|Snap Shot|Piercing Shot|revolution=10}}
+* Replace [[Greater Death's Swiftness]] with [[Death's Swiftness]] if the greater version is not yet unlocked.
+* Replace [[Greater Ricochet]] with [[Ricochet]] if the greater version is not yet unlocked.
+|-|
+
+Magic=
+[[File:Magic.png|24px]] '''Revolution++'''
+<br>
+Using [[Corruption Blast]] will increase experience per hour by up to 30%.
+
+{{Action bar|Corruption Blast|Chain|Dragon Breath|Sunshine|Wild Magic|Asphyxiate|Sonic Wave|Impact|Combust||||||revolution=9}}
+|-|
+
+Necromancy=
+[[File:Necromancy.png|24px]] '''Revolution++'''
+<br>
+{{Action bar|Spectral Scythe|Soul Strike|Soul Sap|Blood Siphon|Bloat|revolution=5}}
+|-|
+</tabber>
+
+==Equipment==
+<tabber>
+Melee=
+{{Recommended equipment
+|style = Abyss melee training
+|helm1 = {{plink|Masterwork melee helm}}
+|helm2 = {{plink|Bandos helmet}}
+|helm3 = {{plink|Tetsu helm}}
+|neck1 = {{plink|Am-zi}} / {{plink|Am-hej}} with [[Vampyrism]]
+|neck2 = {{plink|Blood amulet of fury}}
+|neck3 = {{plink|Dragon Rider amulet}}
+|cape1 = {{plink|Igneous Kal-Zuk}} / {{plink|Igneous Kal-Ket}}
+|cape2 = {{plink|TokHaar-Kal-Ket}}
+|cape3 = {{plink|Completionist cape}} / {{plink|Max cape}}
+|cape4 = {{plink|Fire cape}}
+|cape5 = {{plink|Cape of accomplishment|pic=Strength cape}}
+|body1 = {{plink|Bandos chestplate}}
+|body2 = {{plink|Tetsu body}}
+|body5 = (Optional switch) Augmented version of the body with the perk [[Scavenging 2]] or [[Scavenging 3]]
+|legs1 = {{plink|Bandos tassets}}
+|legs2 = {{plink|Tetsu platelegs}}
+|legs5 = (Optional switch) Bring augmented version of legs [[Crackling 3]]
+|2hweapon1 = {{plink|Noxious scythe}}
+|2hweapon2 = {{plink|Laniakea's spear}}
+|2hweapon3 = {{plink|Masuta's warspear}}
+|2hweapon4 = {{plink|Attuned crystal halberd}}
+|2hweapon5 = {{plink|Crystal halberd}}
+|gloves1 = {{plink|Gloves of passage}}
+|gloves2 = {{plink|Torva gloves}}
+|gloves3 = {{plink|Bandos gloves}}
+|boots1 = {{plink|Torva boots}}
+|boots2 = {{plink|Bandos boots}}
+|ring1 = {{plink|Asylum surgeon's ring}}
+|ring2 = {{plink|Luck of the Dwarves}}
+|pocket1 = {{plink|Superior scrimshaw of sacrifice}}
+|pocket2 = {{plink|Scrimshaw of sacrifice}}
+|pocket3 = {{plink|Illuminated Book of Wisdom}}
+|pocket4 = {{plink|Saradomin's Book of Wisdom}}
+}}
+
+|-|
+Magic=
+{{Recommended equipment
+|style = Abyss magic training
+|helm1 = {{plink|Hood of subjugation}}
+|helm2 = {{plink|Seasinger's hood}}
+|neck1 = {{plink|Blood amulet of fury}}
+|cape1 = {{plink|Igneous Kal-Zuk}} / {{plink|Igneous Kal-Mej}}
+|cape2 = {{plink|TokHaar-Kal-Mej}}
+|cape3 = {{plink|Completionist cape}} / {{plink|Max cape}}
+|cape4 = {{plink|God capes|txt=God cape|pic=Saradomin cape}}
+|cape5 = {{plink|Cape of accomplishment|pic=Defence cape}}
+|body1 = {{plink|Garb of subjugation}}
+|body2 = {{plink|Seasinger's robe top}}
+|body5 = (Optional switch) Augmented version of the body with the perk [[Scavenging 2]] or [[Scavenging 3]]
+|legs1 = {{plink|Gown of subjugation}}
+|legs2 = {{plink|Seasinger's robe bottom}}
+|legs5 = (Optional switch) Bring augmented version of legs [[Crackling 3]]
+|weapon1 = {{plink|Seismic wand}} and {{plink|Seismic singularity}}
+|weapon2 = {{plink|Wand of the Cywir elders}} and {{plink|Orb of the Cywir elders}}
+|weapon3 = {{plink|Abyssal wand}} and {{plink|Abyssal orb}}
+|2hweapon1 = {{plink|Noxious staff}}
+|2hweapon2 = {{plink|Staff of light}}
+|2hweapon3 = {{plink|Crystal staff}}
+|ammo1 = {{plink|Large rune pouch}}
+|gloves1 = {{plink|Virtus gloves}}
+|gloves2 = {{plink|Gloves of subjugation}}
+|boots1 = {{plink|Virtus boots}}
+|boots2 = {{plink|Boots of subjugation}}
+|ring1 = {{plink|Asylum surgeon's ring}}
+|ring2 = {{plink|Luck of the Dwarves}}
+|pocket1 = {{plink|Superior scrimshaw of sacrifice}}
+|pocket2 = {{plink|Scrimshaw of sacrifice}}
+|pocket3 = {{plink|Illuminated Book of Wisdom}}
+|pocket4 = {{plink|Saradomin's Book of Wisdom}}
+}}
+
+|-|
+Ranged=
+
+{{Recommended equipment
+|style = Abyss range training
+|helm1 = {{plink|Armadyl helmet}}
+|helm2 = {{plink|Death Lotus hood}}
+|neck1 = {{plink|Blood amulet of fury}}
+|cape1 = {{plink|Igneous Kal-Zuk}} / {{plink|Igneous Kal-Xil}}
+|cape2 = {{plink|TokHaar-Kal-Xil}}
+|cape3 = {{plink|Completionist cape}} / {{plink|Max cape}}
+|cape4 = {{plink|Ava's alerter}}
+|cape5 = {{plink|Cape of accomplishment|pic=Defence cape}}
+|body1 = {{plink|Armadyl chestplate}}
+|body2 = {{plink|Death Lotus chestplate}}
+|body5 = (Optional switch) Augmented version of the body with the perk [[Scavenging 2]] or [[Scavenging 3]]
+|legs1 = {{plink|Armadyl chainskirt}}
+|legs2 = {{plink|Death Lotus chaps}}
+|legs5 = (Optional switch) Bring augmented version of legs [[Crackling 3]]
+|weapon1 = {{plink|Red chinchompa}} and {{plink|Off-hand ascension crossbow}}
+|weapon2 = {{plink|Red chinchompa}} and {{plink|Off-hand chaotic crossbow}}
+|weapon3 = {{plink|Red chinchompa}} and {{plink|Off-hand Armadyl crossbow}}
+|gloves1 = {{plink|Pernix gloves}}
+|gloves2 = {{plink|Armadyl gloves}}
+|boots1 = {{plink|Pernix boots}}
+|boots2 = {{plink|Armadyl boots}}
+|ring1 = {{plink|Asylum surgeon's ring}}
+|ring2 = {{plink|Luck of the Dwarves}}
+|pocket1 = {{plink|Superior scrimshaw of sacrifice}}
+|pocket2 = {{plink|Scrimshaw of sacrifice}}
+|pocket3 = {{plink|Illuminated Book of Wisdom}}
+|pocket4 = {{plink|Saradomin's Book of Wisdom}}
+}}
+
+|-|
+Necromancy=
+{{Recommended equipment
+|style = Abyss necromancy training
+|helm1 = {{plink|Deathwarden hood (tier 90)|txt=Deathwarden hood (T90)}}/{{plink|Deathdealer hood (tier 90)|txt=Deathdealer hood (T90)}}
+|helm2 = {{plink|Deathwarden hood (tier 80)|txt=Deathwarden hood (T80)}}/{{plink|Deathdealer hood (tier 80)|txt=Deathdealer hood (T80)}}
+|helm3 = {{plink|Deathwarden hood (tier 70)|txt=Deathwarden hood (T70)}}/{{plink|Deathdealer hood (tier 70)|txt=Deathdealer hood (T70)}}
+|helm4 = {{plink|Deathwarden hood (tier 60)|txt=Deathwarden hood (T60)}}
+|helm5 = {{plink|Deathwarden hood (tier 50)|txt=Deathwarden hood (T50)}}
+|neck1 = {{plink|Blood amulet of fury}}
+|neck2 = {{plink|Essence of Finality amulet}}
+|neck3 = {{plink|Reaper necklace}}
+|neck4 = {{plink|Amulet of souls}}
+|neck5 = {{plink|Amulet of fury (t)}}
+|cape1 = {{plink|Igneous Kal-Zuk}} / {{plink|Igneous Kal-Mor}}
+|cape2 = {{plink|TokHaar-Kal-Mor}}
+|cape3 = {{plink|Cape of Accomplishment|pic=Necromancy cape}}
+|cape4 = {{plink|Obsidian cape}}
+|cape5 = {{plink|Jerrod's cape}}
+|body1 = {{plink|Deathwarden robe top (tier 90)|txt=Deathwarden tobe top (T90)}}/{{plink|Deathdealer robe top (tier 90)|txt=Deathdealer tobe top (T90)}}
+|body2 = {{plink|Deathwarden robe top (tier 80)|txt=Deathwarden robe top (T80)}}/{{plink|Deathdealer robe top (tier 80)|txt=Deathdealer tobe top (T80)}}
+|body3 = {{plink|Deathwarden robe top (tier 70)|txt=Deathwarden robe top (T70)}}/{{plink|Deathdealer robe top (tier 70)|txt=Deathdealer tobe top (T70)}}
+|body4 = {{plink|Deathwarden robe top (tier 60)|txt=Deathwarden robe top (T60)}}
+|body5 = {{plink|Deathwarden robe top (tier 50)|txt=Deathwarden robe top (T50)}}
+|legs1 = {{plink|Deathwarden robe bottom (tier 90)|txt=Deathwarden robe bottom (T90)}}/{{plink|Deathdealer robe bottom (tier 90)|txt=Deathdealer robe bottom (T90)}}
+|legs2 = {{plink|Deathwarden robe bottom (tier 80)|txt=Deathwarden robe bottom (T80)}}/{{plink|Deathdealer robe bottom (tier 80)|txt=Deathdealer robe bottom (T80)}}
+|legs3 = {{plink|Deathwarden robe bottom (tier 70)|txt=Deathwarden robe bottom (T70)}}/{{plink|Deathdealer robe bottom (tier 70)|txt=Deathdealer robe bottom (T70)}}
+|legs4 = {{plink|Deathwarden robe bottom (tier 60)|txt=Deathwarden robe bottom (T60)}}
+|legs5 = {{plink|Deathwarden robe bottom (tier 50)|txt=Deathwarden robe bottom (T50)}}
+|weapon1 = {{plink|Death guard (tier 90)}}
+|weapon2 = {{plink|Death guard (tier 80)}}
+|weapon3 = {{plink|Death guard (tier 70)}}
+|weapon4 = {{plink|Death guard (tier 60)}}
+|weapon5 = {{plink|Death guard (tier 50)}}
+|2hweapon1 = {{plink|Skull lantern (tier 90)}}
+|2hweapon2 = {{plink|Skull lantern (tier 80)}}
+|2hweapon3 = {{plink|Skull lantern (tier 70)}}
+|2hweapon4 = {{plink|Skull lantern (tier 60)}}
+|2hweapon5 = {{plink|Skull lantern (tier 50)}}
+|ammo1 = {{plink|Tirannwn quiver 4}} / {{plink|Pernix's quiver}}
+|gloves1 = {{plink|Deathwarden gloves (tier 90)|txt=Deathwarden gloves (T90)}}/{{plink|Deathdealer gloves (tier 90)|txt=Deathdealer gloves (T90)}}
+|gloves2 = {{plink|Deathwarden gloves (tier 80)|txt=Deathwarden gloves (T80)}}/{{plink|Deathdealer gloves (tier 80)|txt=Deathdealer gloves (T80)}}
+|gloves3 = {{plink|Deathwarden gloves (tier 70)|txt=Deathwarden gloves (T70)}}/{{plink|Deathdealer gloves (tier 70)|txt=Deathdealer gloves (T70)}}
+|gloves4 = {{plink|Deathwarden gloves (tier 60)|txt=Deathwarden gloves (T60)}}
+|gloves5 = {{plink|Deathwarden gloves (tier 50)|txt=Deathwarden gloves (T50)}}
+|boots1 = {{plink|Deathwarden boots (tier 90)|txt=Deathwarden boots (T90)}}/{{plink|Deathdealer boots (tier 90)|txt=Deathdealer boots (T90)}}
+|boots2 = {{plink|Deathwarden boots (tier 80)|txt=Deathwarden boots (T80)}}/{{plink|Deathdealer boots (tier 80)|txt=Deathdealer boots (T80)}}
+|boots3 = {{plink|Deathwarden boots (tier 70)|txt=Deathwarden boots (T70)}}/{{plink|Deathdealer boots (tier 70)|txt=Deathdealer boots (T70)}}
+|boots4 = {{plink|Deathwarden boots (tier 60)|txt=Deathwarden boots (T60)}}
+|boots5 = {{plink|Deathwarden boots (tier 50)|txt=Deathwarden boots (T50)}}
+|ring1 = {{plink|Reaver's ring}} 
+|ring2 = {{plink|Ring of death}} 
+|ring3 = {{plink|Asylum surgeon's ring}}
+|ring4 = {{plink|Sixth-Age circuit}}
+|ring5 = {{plink|Luck of the Dwarves}}
+|pocket1 = {{plink|Erethdor's grimoire}}
+|pocket2 = {{plink|Scripture of Wen}}
+|pocket3 = {{plink|Zamorak's Book of Chaos}}
+|pocket4 = {{plink|Underworld Grimoire 2}}
+|pocket5 = {{plink|Underworld Grimoire 1}}
+}}
+</tabber>
+
+[[Category:Guides]]

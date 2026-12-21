@@ -1,0 +1,24 @@
+{{Incomplete|The FAQ was not archived}}
+{{Game update FAQ|6 October|2010|}}
+;<center><u><span style="font-size:150%;color:red">Recent Update - FAQ</span></u></center>
+
+
+----
+
+
+This sticky has been created in response to the most commonly asked questions regarding the most recent game update.
+
+
+Whilst we continue to gather feedback, we will add any other frequently asked questions regarding this update to this thread.
+
+Be sure to come back regularly! {{=)}}
+
+
+----
+
+
+;<u>"Why did you choose Attack and Strength as fairly high requirements? Didn't you think of Mages or Rangers?"</u>
+
+Attack and strength were a continuation of the requirements from the first quest, as many of the other skill requirements were a step up from the second quest. Attack and Strength were chosen because Void Knights value them more than other forms of combat and also because the Boss battle was intended as a melee fight. You can, of course, attempt to use Mage and Ranged, but that was how it was originally designed. It isn't a slight against Mage and Ranged, it's just how things panned out this time. ~ Mod Nancy
+
+Quests will continue to use a range of levels and skills. The quest also had a high magic level. ~ Mod Mark

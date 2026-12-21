@@ -1,0 +1,412 @@
+{{External|os}}
+{{Otheruses|def=no|the Free-to-play guide|Free-to-play Magic training}}
+{{Otheruses|training Magic using pay-to-play methods|Magic, the skill|Magic}}
+{{toc|right|limit=2}}
+[[File:Magic.png|left]]
+This guide is for '''pay-to-play Magic training''' and aims to help players find the most effective and efficient methods of [[Magic]] training. This guide aims to offer training methods for any level.
+
+While ranges are given, many methods are cost effective across many levels. 
+
+==Combat training==
+As with any style of combat, you may choose to train it predominantly through [[Slayer]]. This has several benefits, such as the damage bonus from a [[full slayer helmet]], less crowded areas, and unique monsters to kill.
+
+===Levels 1/20-30===
+It is recommended to use the [[Pay-to-play Magic training#Levels_1-20:_Balthazar_Beauregard's_Big_Top_Bonanza|Circus DnD]] to train to level 20, but if combat is preferred the following can be fought from level 1.
+
+{{Members training monster
+| image = [[File:Troll brute.png|center|70px]]
+| name = [[Troll brute]]s
+| combat = 7
+| lifepoints = 700
+| experience = 35 (and {{Skill XP|Constitution|11.5}})
+| advantages = * Gives good experience when compared to the difficulty of killing them.
+* Are weak to [[Air spells]].
+* Easily accessible in a cave north of the [[Burthorpe]] lodestone.
+
+| disadvantages = * Can be very boring and most of their drops are worthless.
+| notes =
+These can be accessed in a cave north of the [[Burthorpe]] lodestone.<br>
+These drops are generally not worth picking up, as picking them up will slow down kill times.
+| drops = Grimy herbs, food
+}}
+
+===Levels 30-40===
+{{Members training monster
+| image = [[File:Zombie_(Wilderness%2C_1).png|center|70px]]
+| name = [[Zombie (Wilderness)]]
+| combat = 22
+| lifepoints = 800
+| experience = 40 (and {{Skill XP|Constitution|13.2}})
+| advantages = * Weak to Fire Spells
+* Easy to kill
+* Have a low max hit
+* Many located close together in the [[Wilderness]] just north-east of the [[Wilderness Crater lodestone]].
+* Aggressive
+| disadvantages = * None
+| notes =
+Located in the [[Wilderness]] just north-east of the [[Wilderness Crater lodestone]].
+| drops = [[Herb drop table]] and [[charms]]
+}}
+
+===Levels 40-50===
+{| class="wikitable sortable"
+! class="unsortable" | Image
+! Monster
+! data-sort-type="number" | Combat
+! data-sort-type="number" | Life points
+! Experience
+! data-sort-type="number" | XP/hour
+! Requirements
+! class="unsortable" | Drops
+! class="unsortable" | Advantages
+! class="unsortable" | Disadvantages
+! class="unsortable" | Notes
+{{Members training monster row
+|image=[[File:Crocodile.png|center|100px]]
+|name=[[Crocodile]]s
+|combat=77
+|lifepoints=2,900
+|experience=145 (and {{Skill XP|Constitution|47.8}})
+|drops=None
+|advantages=* Weak to Air Spells
+* Low Defence
+* Low max hit
+|disadvantages=* No drops
+* Found in the desert south-west of [[Pollnivneach]], so any kind of [[Desert heat#Protection|heat protection]] is highly recommended
+|notes=Located in the desert south-west of Pollnivneach.
+}}
+{{Members training monster row
+|image=[[File:Fetid zombie.png|center|70px]]
+|name=[[Fetid zombie]]s
+|combat=66
+|lifepoints=5,000
+|experience=250 (and {{Skill XP|Constitution|82.5}})
+|drops=Low level herb seeds
+|advantages=* Weak to Air Spells
+* Can be assigned as a slayer task from [[The Raptor]]
+* Low Defence
+* Permanently Aggressive
+* Can be afked for >15 minutes as the player can not be forcefully logged out in the wilderness while in combat
+|disadvantages=* Found in the wilderness north-west of [[Fort Forinthry]]
+*[[Blood amulet of fury]] is highly recommended along with protect from melee and prayer restoration sources. [[Vampyrism gloves]] can also be used to provide some healing.
+}}
+|}
+
+===Levels 50-60===
+{| class="wikitable sortable"
+! class="unsortable" | Image
+! Monster
+! data-sort-type="number" | Combat
+! data-sort-type="number" | Life points
+! Experience
+! data-sort-type="number" | XP/hour
+! Requirements
+! class="unsortable" | Drops
+! class="unsortable" | Advantages
+! class="unsortable" | Disadvantages
+! class="unsortable" | Notes
+{{Members training monster row
+|image=[[File:Bloodveld.png|center|40px]]
+|name=[[Bloodveld]]s
+|combat=58
+|lifepoints=10,250
+|experience=512.5 (and {{Skill XP|Constitution|169.1}})
+|xphour=200,000
+|drops=[[Coins]], lots of grimy herbs
+|advantages=* Drops a decent amount of charms, and high-alchable items
+* Drops some food to extend trips
+|disadvantages=
+|notes= *Experience rates require [[Chain]]
+|requirements={{Skillreq|Slayer|50}}}}
+{{Members training monster row
+|image=[[File:Ankou.png|center|40px]]
+|name=[[Ankou]]s
+|combat=61
+|lifepoints=7,250
+|experience=362 (and {{Skill XP|Constitution|119.6}})
+|xphour=180,000
+|drops=[[Coins]], [[mystic cloth]], lots of grimy herbs and herb seeds
+|advantages=
+* Can increase experience rates by using [[salve amulet]] or [[salve amulet (e)]]
+|disadvantages=* Far away from a bank, experience rates depend on banking infrequently
+* Can hit hard on lower level players
+|notes= *Experience rates require [[Chain]]
+* The northwest room in the [[Stronghold of Security]] also contains ghosts, increasing experience rates
+}}
+{{Members training monster row
+|image=[[File:Ivar, King of Bones.png|100px]]
+|name=[[Ivar, King of Bones]]
+|combat=206
+|lifepoints=40,000
+|experience=2,000 (and {{Skill XP|Constitution|660}})
+|xphour=128,000
+|drops=Unique drops such as [[bonecrusher maul]], [[Magic skull mask]] and [[colossal bone]]
+|advantages=* Provides 400 prayer xp each kill with [[colossal bone]]
+* Weak to air spells
+* Fast teleport with War's Retreat
+* Introduces new boss mechanics
+|disadvantages=*Requires food at lower defence levels
+|notes=It is faster to exit and rejoin the instance than to wait for the boss to respawn
+|requirements={{Questreq bullet|Visions of Havenhythe}}}}
+{{Members training monster row
+|image=[[File:Bandit.png|50px]]
+|name=[[Bandit (Kharidian Desert Bandit Camp)]]
+|combat=54
+|lifepoints=1,950
+|experience=97.5 ( and {{Skill XP|Constitution|32.1}}))
+|xphour=100,000
+|drops=No notable drops
+|advantages=* Very AFK: they are permanently aggressive if wearing a [[God Wars Dungeon/God Protection#God equipment|Saradominist or Zamorakian item]]. The easiest to obtain is the [[ring of devotion]].
+* Require very little food
+|disadvantages=Lower xp per hour than more active options
+}}
+|}
+
+===Level 60-70===
+{{Seealso|Abyss/Combat_training}}
+{| class="wikitable sortable"
+! class="unsortable" | Image
+! Monster
+! data-sort-type="number" | Combat
+! data-sort-type="number" | Life points
+! Experience
+! data-sort-type="number" | XP/hour
+! Requirements
+! class="unsortable" | Drops
+! class="unsortable" | Advantages
+! class="unsortable" | Disadvantages
+! class="unsortable" | Notes
+{{Members training monster row
+|image=[[File:Flesh-hatcher Mhekarnahz.png|center|80px]]
+|name=[[Flesh-hatcher Mhekarnahz]]
+|combat=368
+|lifepoints=125,000
+|experience=9,375 (and {{Skill XP|Constitution|3,093.7}})
+|drops=[[Dragon harpoon]] and a wide range of valuable supplies and salvage
+|advantages=* 50% combat experience boost
+|disadvantages=* Cannot be fully AFKed
+|xphour=230,000|requirements={{Skillreq|Dungeoneering|40}}}}
+{{Members training monster row
+|image=[[File:Abyssal walker.png|center|60px]]
+|name=[[Abyss#Outer ring|Abyssal creatures]]
+|combat=72 / 77 / 79
+|lifepoints=2,600 / 2,750
+|experience=350 (and {{Skill XP|Constitution|115}})
+|drops=[[Green charm]]s and [[ashes]]
+|advantages=* Much more AFK than [[Flesh-hatcher Mhekarnahz]]
+|disadvantages=* Poor drops besides [[charm]]s
+|xphour=170,000
+|requirements={{Questreq bullet|Enter the Abyss (miniquest)}}}}
+|}
+
+===Levels 70+===
+[[Sanguine bogolin]]s become the fastest experience per hour from this level at least until high level [[Slayer]] monsters like [[abyssal beast]]s are unlocked.
+
+At level 70 {{Ability link|Corruption Blast}} can be unlocked. This is expensive but significantly increases experience rates and should be prioritized.
+{| class="wikitable sortable"
+! class="unsortable" | Image
+! Monster
+! data-sort-type="number" | Combat
+! data-sort-type="number" | Life points
+! Experience
+! data-sort-type="number" | XP/hour
+! Requirements
+! class="unsortable" | Drops
+! class="unsortable" | Advantages
+! class="unsortable" | Disadvantages
+! class="unsortable" | Notes
+{{Members training monster row
+|image=[[File:Sanguine bogolin (level 81).png|center|80px]]
+|name=[[Sanguine bogolin]]s
+|combat=81, 85, 89
+|lifepoints=8,800, 9,000, 9,450
+|experience=660 (and {{Skill XP|Constitution|217.8}}), 675 (and {{Skill XP|Constitution|222.7}}), or 708.7 (and {{Skill XP|Constitution|233.8}})
+|drops=[[Crimson ichor]]
+|advantages= * Aggressive
+* Large population in a small area.
+* Crimson ichor drops are worth a lot.
+|disadvantages=* Frequently crowded
+* Requires multiple quests to access.
+* Hits hard and accurately
+* Cannons cannot be used in [[Fenmoor]].
+|requirements=Completion of the majority of {{Questreq bullet|Heralds of Crimson}}
+|xphour= 625,000-800,000
+|notes=}}
+{{Members training monster row
+|image=[[File:Abyssal walker.png|center|60px]]
+|name=[[Abyss#Outer ring|Abyssal creatures]]
+|combat=72 / 77 / 79
+|lifepoints=2,600 / 2,750
+|experience=350 (and {{Skill XP|Constitution|115}})
+|drops=[[Green charm]]s and [[ashes]]
+|advantages=* Fully AFK at this level.
+|disadvantages=* Poor drops besides [[charm]]s
+|xphour=400,000
+|requirements={{Questreq bullet|Enter the Abyss (miniquest)}}
+|notes= 
+}}
+{{Members training monster row
+|image=[[File:Exiled kalphite guardian.png|center|80px]]
+|name=[[Exiled kalphite guardian|Exiled kalphites]]
+|combat=98
+|lifepoints=7,000
+|experience=350 (and {{Skill XP|Constitution|115}})
+|drops=[[Crimson charm]]s and [[Blue charm]]s
+|advantages= *Permanently aggressive
+|disadvantages=* Lower experience rates than other methods. Only recommended if actively training [[Summoning]]
+|xphour=230,000
+|notes= * Use [[charming potions]] to double charm drops
+* Best spot is outside the entrance to the [[Exiled kalphite queen]]'s boss room.
+}}
+|}
+
+==== Shattered Worlds ====
+{{Main|Shattered Worlds}} At worlds 50+, Shattered Worlds can be a very good source of experience. In general, each world offers better experience per kill than the one before it until the player no longer has enough resources to continue. In addition to experience, shattered worlds awards the player with [[Shattered anima]] for rewards like [[Bladed Dive]] and [[slayer mask]]s. It is recommended that players train around worlds 70-80, bringing their own armour and weapons, for the fastest experience rates.
+
+===Level 80+===
+{{See also|Vyrewatch/Strategies}}
+{| class="wikitable sortable"
+! class="unsortable" | Image
+! Monster
+! data-sort-type="number" | Combat
+! data-sort-type="number" | Life points
+! Experience
+! data-sort-type="number" | XP/hour
+! Requirements
+! class="unsortable" | Drops
+! class="unsortable" | Advantages
+! class="unsortable" | Disadvantages
+! class="unsortable" | Notes
+{{Members training monster row
+|image=[[File:Force muspah.png|center|70px]]
+|name=[[Muspah]]s
+|combat=150
+|lifepoints=20,000
+|experience=1,000 (and {{Skill XP|Constitution|330}})
+|drops=[[Muspah spine]]s, various dragon items and alchables
+|advantages=* [[Ancient Magicks]] spells do double damage
+* Permanently aggressive
+* Very good source of money
+* Instanced, so no time is wasted looking for an open world
+|disadvantages=* Without [[Soul Split]] players may find it difficult to survive for long periods of time without banking. If [[Soul Split]] is not available then [[Vampyrism]] and a [[blood amulet of fury]] may be sufficient.
+|requirements={{Questreq bullet|Fate of the Gods}}|xphour=520,000}}
+{{Members training monster row
+|image=[[File:Vyrelord.png|center|50px]]
+|name=[[Vyrelord]]s and [[Vyrelady|Vyreladies]]
+|combat=98
+|lifepoints=11,370
+|experience=568.5 (and {{Skill XP|Constitution|187.6}})
+|drops=Alchables, herbs
+|advantages= * Permanently aggressive. Fully AFK with decent health restoration.
+* Kills restore [[prayer points]] and give [[Prayer]] and [[Firemaking]] experience
+|disadvantages=* Very crowded 
+|xphour=450,000
+|requirements={{Questreq bullet|River of Blood}}
+|notes=* Requires the [[Sunspear (magic)]] to deal damage}}
+{{Members training monster row
+|image=[[File:Ravenous ghoul.png|center|70px]]
+|name=[[Ravenous ghoul]]
+|combat=105
+|lifepoints=14,500
+|experience=725 (and {{Skill XP|Constitution|239.2}})
+|drops=
+|advantages=* Permanently aggressive while wearing [[blood essence]]
+|disadvantages=* Very crowded 
+* Difficult to sustain without [[Soul split]]
+|xphour=550,000
+|requirements={{Questreq bullet|River of Blood}} for [[blood essence]]
+|notes=* Use a [[demon horn necklace]] and [[bone crusher]] to fully sustain prayer.
+}}
+|}
+
+===Level 99+===
+
+{{Members training monster
+|image = [[File:The Magister.png|center|70px]]
+|name = [[The Magister]]
+|combat = 899
+|lifepoints = 200,000
+|experience = 10,000 (and {{Skill XP|Constitution|3,300}})
+|drops = [[Phylactery]], [[Vital spark]], [[Gloves of passage]]
+|advantages = * Fast kills can result in a large amount of experience per hour.
+* Potentially lucrative drops such as materials to create tier 92 khopeshes and ability codexes.
+* Counts as a [[Soul devourer]] on task giving 8,000 [[Slayer]] experience, with [[Tuska's wrath]] dealing up to 15,000 damage making kills faster as well.
+* For those with required Slayer level, with high combat, Herblore, and equipment, kills can give much higher experience hour than other methods, making it ideal for those going for high virtual levels.
+|disadvantages = 
+* Requires 1 [[Key to the Crossing]] for every kill which can be expensive, especially when coupled with non-valuable drops.
+* Requires 95 [[Slayer]] to kill; this can be boosted, but must last for the whole fight.
+* High intensity and many high level skills are required to achieve maximum experience rates (i.e. [[Overload]]s, [[Turmoil]], etc).
+|notes = Magister is more effective for players training Magic beyond level 99}}
+
+{{Members training monster
+|image = [[File:Abyssal_beast.png|center|70px]]
+|name = [[Abyssal beast]]
+|combat = 119
+|lifepoints = 39,000
+|experience = 1,950 (and {{Skill XP|Constitution|643.5}})
+|drops = [[Jaws of the Abyss]], [[Onyx bolts (e)]], [[Salvage]]
+|advantages = * One of the best AFK combat training methods in the game.
+* Wilderness [[Abyssal beast]]s do not lose aggression; no [[Aggression potion]] or [[Scrimshaw of aggression]] needed.
+* Use of the [[Advanced gold accumulator]] and [[Spring cleaner]] is recommended; raw gold drops can offset supply costs and even result in profit.
+|disadvantages = 
+* Requires 105 [[Slayer]] to kill; this can be boosted, but must last for the whole fight.
+* Full efficiency AFK training requires best-in-slot gear and perks, a style-matched multicannon variant with the [[Restocking Cannon]] upgrade unlocked, and the [[Stone of Jas (status)]] buff from the Glaacor cave (if training in the [[Wilderness]].
+|notes = Demon Hunter gear can speed up kills, and therefore xp/hr, as long as they don't drop your accuracy.|xphour=1,000,000 - 1,600,000}}
+
+==Non-combat training methods==
+{{HasCalculator|Calculator:Magic}}
+Note: this section only includes methods that are reasonably competitive with combat training at the same level, either in speed, profit, or AFK time.
+
+=== Levels 1-20: Balthazar Beauregard's Big Top Bonanza ===
+The magic performance at [[Balthazar Beauregard's Big Top Bonanza]] rewards variable but significant experience, easily reaching level 20 by participating a single time.
+
+===Levels 43-45: Superheat Item===
+{{ilinkp|Superheat Item}} At level 43, [[Superheat Item]] can be used to train Magic and [[Smithing]] simultaneously. A minimum of level 30 [[Smithing]] is recommended for this method in order to make [[steel bar]]s. Further, this method also requires the Smithing level needed to make the bar conventionally. Profit is possible, though prices will have to be evaluated daily. With 50 Smithing, you can smelt [[Rune bar|Rune Bars]] instead for more Smithing experience.
+
+===Level 55+: High Level Alchemy===
+{{ilinkp|High Level Alchemy}} [[High Level Alchemy]] provides relatively slow experience but is very profitable for its level. Rates range from 65,000 to 78,000 experience per hour. See the [[Grand Exchange Market Watch/Alchemy]] for up-to-date information on which items are best to use.
+
+===Level 77+: Superglass Make===
+{{ilinkp|Superglass Make}} From level 77 players may train magic and crafting simultaneously by casting [[Superglass Make]]. Using a [[Action bar#Action bar slots|keybind]] and a [[bank preset]] it can be cast once per tick, for a maximum of 468,000 experience per hour. This requires significant stockpiling of [[buckets of sand]] and [[soda ash]] in advance, as both have a buy limit of 10,000.
+
+===Level 91+: Sift Soil===
+{{ilinkp|Sift Soil}} [[Sift Soil]] is a very effective training method due to its low cost (with [[mud battlestaff]] or equivalent, it only costs 1 [[astral rune]] per cast) and can be [[Money making guide/Screening soil using Sift Soil|highly profitable]] with a high [[Archaeology]] level. With the [[master archaeologist's outfit]], each cast only takes 1 tick, yielding potentially over 500,000 experience per hour. Sift Soil also is a low-intensity method, as up to 100 soil can be screened by it, one at a time, yielding experience for each.
+
+==Other methods of gaining experience==
+===Balthazar Beauregard's Big Top Bonanza===
+{{Main|Balthazar Beauregard's Big Top Bonanza}}
+Past level 20 the [[circus]] still grants significant experience per hour once a week.
+
+==Useful items, equipment, and buffs==
+=== Equipment ===
+{{Main|Magic_armour | Magic_weapons}}
+In general, players should wear the best [[Magic_armour#Power armours|power armour]] they can. At low levels it may be worth it to use [[Magic_weapons#Elemental staves| elemental staves]] to save on the cost of runes, but at higher levels it is more important to maximize damage output. 
+
+=== Consumables ===
+Boosting magic levels with [[extreme magic potion]]<nowiki/>s is worth the cost except at very low levels; they are cheap enough that using weaker potions is not worth it. Using [[super restore]]<nowiki/>s or [[prayer potion]]<nowiki/>s to maintain [[Prayers|damage-boosting prayer]]<nowiki/>s is also usually worth the cost.
+
+===Relic powers===
+{{Main|Optimal PvM Relic Power Setup}}
+[[Relic powers]] can be unlocked through the [[Archaeology]] skill to unlock permanent passive buffs which can enhance Magic training when utilising combat training methods. Only 3 Relic powers can be active at one time.
+===Generic experience boosts===
+Most experience-boosting effects that apply to all skills also apply to Magic. This includes but is not limited to the following boosts: 
+{{Generic experience boosts|inspire=awe}}
+
+==Quests for Magic training==
+===Quests for Magic experience===
+{{Main|Quests/Experience rewards#Magic}}
+<!-- Edit at Template:Magic Experience Rewards table -->
+{{Magic Experience Rewards table}}
+
+===Quests for Defence experience===
+{{Main|Quests/Experience rewards#Defence}}
+<!-- Edit at Template:Defence Experience Rewards table -->
+{{Defence Experience Rewards table}}
+
+===Quests for Constitution experience===
+{{Main|Quests/Experience rewards#Constitution}}
+<!-- Edit at Template:Constitution Experience Rewards table -->
+{{Constitution Experience Rewards table}}
+
+{{Training guides}}
+[[Category:Magic]]

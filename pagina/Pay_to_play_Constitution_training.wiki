@@ -1,0 +1,20 @@
+{{See also|Free-to-play Constitution training}}
+[[Constitution]] is primarily trained through [[combat]]. Any of the [[Combat triangle|combat styles]], melee, ranged, magic, or necromancy can be used to train constitution.
+
+* [[Pay-to-play melee training|Melee training]]
+* [[Pay-to-play Magic training|Magic training]]
+* [[Pay-to-play Ranged training|Ranged training]]
+* [[Necromancy training]]
+
+Members can also play [[Soul Wars]] and spend their [[zeal]] on Constitution experience, allowing Constitution to be trained without gaining experience in other skills. [[Pest Control]] can also be played for experience from killing [[pest]]s and from spending [[void knight commendations]] on Constitution experience.
+
+Historically, Constitution was trained by skillers (accounts that wish to remain at the lowest possible [[Combat level]]) because it did not contribute to the combat level calculation. However as this is no longer the case, there is very little reason for any account to train Constitution without training other combat skills at the same time.
+
+Constitution is generally considered to be one of the easiest skills to train, as it is trained whenever the player is in combat.
+
+==Quests for Constitution experience==
+{{Main|Quests/Experience rewards#Constitution}}
+<!-- Edit at Template:Constitution Experience Rewards table -->
+{{Constitution Experience Rewards table}}
+
+{{Training guides}}

@@ -1,0 +1,295 @@
+--- Pay-to-play Hunter training @ 37320899 (2026-12-03T06:18:36Z)
++++ Pay-to-play Hunter training @ 37339678 (2026-12-12T03:51:22Z)
+@@ -1,103 +1,98 @@
+ {{External|os}}
+-{{R2Rbox/havenhythe1|110 Hunter release}}
+ {{ToC|right|limit=2}}
+ [[File:Hunter.png|left]]
+-This guide describes the most effective methods to train the [[Hunter]] skill. The experience rate estimates in this guide do not incorporate the use of any experience boosting items or bonus experience. They also assume that players are not banking any products that they obtain from hunting. Hunter is a gathering skill which involves using equipment such as [[box traps]] and [[bird snares]] to catch creatures and obtain products such as animals' [[fur (disambiguation)|fur]], [[feather (disambiguation)|feathers]], and [[bones]]. As players level up the Hunter skill they gain the ability to catch creatures which award greater amounts of experience when they are caught. Levelling up the Hunter skill also allows players to lay more traps at once when hunting using traps.
++This guide describes effective methods to train the [[Hunter]] skill. The experience rate estimates in this guide do not incorporate the use of any experience boosting items or bonus XP. They also assume that players are not banking any products that they obtain from hunting. Hunter is a gathering skill which involves using equipment such as [[box traps]] and [[bird snares]] to catch creatures and obtain products such as animals' [[fur (disambiguation)|fur]], [[feather (disambiguation)|feathers]], and [[bones]]. As players level up the Hunter skill they gain the ability to catch creatures which award greater amounts of XP when they are caught. Levelling up the Hunter skill also allows players to lay more traps at once when hunting using traps.
+ 
+ {|class="wikitable"
+-![[File:Hunter-icon.png|Hunter]] level
+-!Concurrent traps
++! [[File:Hunter-icon.png|Hunter]] level
++! Concurrent traps
+ |-
+-|1
+-|2
++| 1
++| 2
+ |-
+-|30
+-|3
++| 30
++| 3
+ |-
+-|60
+-|4
++| 60
++| 4
+ |-
+-|80
+-|5
++| 80
++| 5
+ |-
+-|80+{{plinkp|Volcanic trapper outfit|pic=Volcanic trapper head}}
+-|6
++| 80+{{plinkp|Volcanic trapper outfit|pic=Volcanic trapper head}}
++| 6
+ |}
+ 
+ ==Methods==
+ ===Summary===
+-{{Outdated|[[2026 early-game rebalance]] has changed the xp rates for early-game hunter. The values below need to be updated.}}
+-
+ See [[Calculator:Hunter|here]] to calculate how many creatures will be caught during training.
+ 
+ {| class="wikitable"
+-!Levels
+-!Method
+-!Experience per hour
+-!Alternative methods
+-|-
+-|1-11
+-|[[Crimson swift]]
+-|6,000
+-|Complete the [[Natural history quiz]] in the Varrock Museum to go from 1-9.
+-|-
+-|11-19
+-|[[Cerulean twitch]]s
+-|23,000
+-|[[Plain whirligig]] at 16 hunter for 12,000 experience per hour.
++! Levels
++! Method
++! Experience per hour
++! Alternative methods
++|-
++| 1-11
++| [[Crimson swift]]
++| 6,000
++| Complete the [[Natural history quiz]] in the Varrock Museum to go from 1-9.
++|-
++| 11-19
++| [[Cerulean twitch]]s
++| 23,000
++| [[Plain whirligig]] at 16 hunter for 12,000 XP/hour.
+ |
+ |-
+-|19-30
+-|[[Tropical wagtail]]s
++| 19-30
++| [[Tropical wagtail]]s
++| 17,500
++| [[Cobalt skillchompa (Hunter)]] at 27 Hunter for 30,000-35,000 XP/hour.
++|-
++| 30-50
++| [[Gliding whirligig]]s
++| 50,000-75,000
++| Starting at 32 Hunter catching [[Jackalope (Hunter)]] is 100,000+ XP/hour - Complete [[Eagle's Peak]] and catch a [[Ferret (Hunter)]].
++|-
++| 50-59
++| [[Swift whirligig]]s
++| 60,000-70,000
++| From 53 Hunter, hunt [[Viridian skillchompa|viridian skillchompas]] for 40,000-50,000 XP/hour.
++|-
++| 59-63
++| [[Red salamander (Hunter)|Red salamanders]]
++| 72,000
+ |
+-17,500
+-|[[Cobalt skillchompa (Hunter)]] at 27 Hunter for 30,000-35,000 experience per hour. 
+ |-
+-|30-50
+-|[[Gliding whirligig]]s
+-|50,000-75,000
+-|Starting at 32 Hunter catching [[Jackalope (Hunter)]] is 100,000+ experience per hour. (Note: Complete [[Eagle's Peak]] and catch a [[Ferret (Hunter)]])
+-|-
+-|50-59
+-|[[Swift whirligig]]s
+-|60,000-70,000
++| 63-70
++| [[Carnivorous chinchompa|Carnivorous chinchompas]]
++| 82,000
++| From 67 Hunter, trap [[Black salamander (Hunter)|Black salamander]] (Wilderness) for 110,000-186,000 XP/hour.
++|-
++| 70-88
++| [[Hasty whirligig]]
++| 130,000-200,000
++| From 72 Hunter, catch [[charm sprite]]s for 100,000 experience per hour. This increases up to 162,000 experience per hour with the [[enhanced yaktwee stick]].<br>From 73 Hunter, trap [[plover bird]]s for 95,000-114,000 experience per hour. (This is a less intensive option)<br>From 75 Hunter, do [[Big Game Hunter]] for 90,000-400,000 XP/hour (profitable option)
++From 79 Hunter (specifically >1,950,000xp) [[fungal spore]] and [[enriched fungal spore]] with [[extreme hunter]] boost for 450,000-500,000 XP/hour. Use [[Sign of the porter|porters]] or keybind drop.<br>From 80 Hunter, trap [[jadinko]]s on [[Anachronia]] 60,000-120,000 up to 190,000-380,000 XP/hour.
++|-
++| 88-90
++| [[Charming moth|Charming moths]]
++| 180,000-240,000
++| From 89 Hunter, hunt [[Crimson skillchompa (creature)|crimson skillchompas]] for 150,000-200,000 XP/hour.
++|-
++| 90-96
++| [[Speedy whirligig]]s
++| 224,000-272,000
+ |
+-From 53 Hunter, hunt [[Viridian skillchompa|viridian skillchompas]] for 40,000-50,000 experience per hour.
+-|-
+-|59-63
+-|[[Red salamander (Hunter)|Red salamanders]]
+-|72,000
+-|
+-|-
+-|63-70
+-|[[Carnivorous chinchompa|Carnivorous chinchompas]]
+-|82,000
+-|From 67 Hunter, trap [[Black salamander (Hunter)|Black salamander]] (Wilderness) for 110,000-186,000 experience per hour.
+-|-
+-|70-88
+-|[[Hasty whirligig]]
+-|130,00-200,000
+-|From 72 Hunter, catch [[charm sprite]]s for 100,000 experience per hour. This increases up to 162,000 experience per hour with the [[enhanced yaktwee stick]].<br>From 73 Hunter, trap [[plover bird]]s for 95,000-114,000 experience per hour. (This is a less intensive option)<br>From 75 Hunter, do [[Big Game Hunter]] for 90,000-400,000 experience per hour (This is a very profitable option)
+-From 79 Hunter (specifically >1,950,000xp) [[fungal spore]] and [[enriched fungal spore]] with [[extreme hunter]] boost for 450,000-500,000 experience per hour; use [[Sign of the porter|porters]] or keybind drop.<br>From 80 Hunter, trap [[jadinko]]s on [[Anachronia]] 60,000-120,000 up to 190,000-380,000 experience per hour
+-|-
+-|88-90
+-|[[Charming moth|Charming moths]]
+-|180,000-240,000
+-|From 89 Hunter, hunt [[Crimson skillchompa (creature)|crimson skillchompas]] for 150,000-200,000 experience per hour
+-|-
+-|90-96
+-|[[Speedy whirligig]]s
+-|224,000-272,000
+-|
+-Hunt [[Crystal skillchompa (Hunter)|crystal skillchompas]] at 97 Hunter for 250,000-300,000 experience per hour as well as moderate profit.<br>
+-Catch [[Black warlock]]s barehanded from 95-99 for 150,000-180,000 experience per hour. (This is a less intensive option) 
++Hunt [[Crystal skillchompa (Hunter)|crystal skillchompas]] at 97 Hunter for 250,000-300,000 XP/hour as well as moderate profit.<br>
++Catch [[Black warlock]]s barehanded from 95-99 for 150,000-180,000 XP/hour (less intensive option).
+ 
+-From 92 Hunter,  [[fungal spore]] and [[enriched fungal spore]] for 500,000-575,000 experience per hour; use [[Sign of the porter|porters]] or keybind drop.<br>
+-From 96 Hunter, trap [[ornate tortle]]s for 280,000-420,000 experience per hour (500,000+ with [[Contract|Contracts]])
++From 92 Hunter, [[fungal spore]] and [[enriched fungal spore]] for 500,000-575,000 experience per hour; use [[Sign of the porter|porters]] or keybind drop.<br>
++From 96 Hunter, trap [[ornate tortle]]s for 280,000-420,000 XP/hour (500,000+ with [[Contract]]s)
+ |-
+-|96-110+
+-|[[Havenhythe Big Game Hunter]]
+-|420,000-2,464,500
++| 96-110
++| [[Havenhythe Big Game Hunter]]
++| 420,000-2,400,000
+ |
+ |}
+ 
+@@ -176,9 +171,9 @@
+ 
+ Turning [[Energy|run mode]] off (i.e. keeping walking) is advised when spam-clicking on scarabs (to stack them), if a player is missing a lot due to their small size, which causes the character to move.
+ 
+-===Levels 53-67/75/80: Chinchompas and skillchompas===
++===Levels 53-80: Chinchompas and skillchompas===
+ [[File:Viridian skillchompa detail.png|left|60x60px]]
+-Players with level 53 Hunter can begin to hunt [[Chinchompa (Hunter)|chinchompas]] or [[Viridian skillchompa (Hunter)|viridian skillchompas]] using [[box traps]]. This gives around 50,000-72,000 experience an hour while using 3 traps at level 53-60 Hunter. Once the player can use 4 traps, with level 60 Hunter, this gives around 60,000-82,000 experience per hour. Up to 6 skillchompas can be caught per trap, which scales with Agility level. However, this does not increase the experience rewarded. Chinchompas will always give one per catch and are not affected by Agility level. Once trapped, chinchompas and skillchompas become stackable [[Cobalt skillchompa|items]]. Viridian skillchompas can be caught at the [[Port Phasmatys Hunter area]], which is found south of [[Port Phasmatys]]. Chinchompas can be caught in the [[Piscatoris Hunter area]] north of the [[Eagles' Peak]] lodestone. [[Ironmen]] may prefer to use this method all the way to 75/77 in order to collect [[baby chinchompa]]s or ammunition for ranged combat (chinchompas).
++Players with level 53 Hunter can begin to hunt [[Chinchompa (Hunter)|chinchompas]] or [[Viridian skillchompa (Hunter)|viridian skillchompas]] using [[box traps]]. This gives around 50,000-72,000 experience an hour while using 3 traps at level 53-60 Hunter. Once the player can use 4 traps, with level 60 Hunter, this gives around 60,000-82,000 XP/hr. Up to 6 skillchompas can be caught per trap, which scales with Agility level. However, this does not increase the experience rewarded. Chinchompas will always give one per catch and are not affected by Agility level. Once trapped, chinchompas and skillchompas become stackable [[Cobalt skillchompa|items]]. Viridian skillchompas can be caught at the [[Port Phasmatys Hunter area]], which is found south of [[Port Phasmatys]]. Chinchompas can be caught in the [[Piscatoris Hunter area]] north of the [[Eagles' Peak]] lodestone. [[Ironmen]] may prefer to use this method all the way to 75/77 in order to collect [[baby chinchompa]]s or ammunition for ranged combat (chinchompas).
+ 
+ Players may also start catching [[carnivorous chinchompa]]s at 63 Hunter with similar experience per hour. These are located north of the Oo'glog lodestone in the Feldip Hunter Area.
+ 
+@@ -192,24 +187,25 @@
+ 
+ Catching a red salamander completes [[It's My Newt]] from the [[Ardougne achievements]].
+ 
+-===Levels 67-73/80: Black salamanders===
++===Levels 67-80: Black salamanders===
+ [[File:Black salamander (Hunter).png|left|90x90px]]
+ With at least level 67 Hunter players can hunt [[Black salamander (Hunter)|black salamanders]] to gain between 110,000 to 186,000 experience per hour. Black salamanders can be caught using up to 4 [[net traps]] in the [[Boneyard Hunter area]] found in the [[Wilderness]]. Players may reach this location by using the Wilderness lodestone and walking east of the [[Chaos Temple (Wilderness)|Chaos Temple]]. Black salamanders become a level 70 Ranged [[Black salamander|weapon]] when caught. This can be a profitable method with each weapon worth {{NoCoins|{{GEP|Black salamander}}|c}}. Players must bring a [[small fishing net]] and a [[rope]] for each trap, or 4 nets and 4 ropes if wanting to plant 4 traps. When a salamander is caught, players simply click on the trap. If the trap fails, the rope and net will fall to the ground. Players can quickly pick these up using [[area loot]] and pressing the spacebar. For best experience rates, players should right click a Black salamander in their inventory and select "Release all" to clear their inventory. An alternative but slower option, for those who have unlocked [[Invention]], is to disassemble the black salamanders.
+ 
+ Hunting black salamanders has a chance of rolling the Wilderness loot table, which includes the [[dark onyx core]].
+ 
+-===Levels 75-77/110: Big Game Hunter===
++===Levels 75-110: Big Game Hunter (BGH)===
+ [[File:Big Game Hunter map.png|thumb|Directions to the Big Game Hunter dinosaurs]]
+ [[File:Bagrada rex.png|left|120px]]
+-Players who have at least Hunter level 75 and [[Slayer]] level 55, can begin hunting [[Arcane apoterrasaur]] dinosaurs on [[Anachronia]] within the [[Anachronia Big Game Hunter]] single-player activity (commonly known as ''"BGH"''). It is the most profitable hunting method in the game, providing boss-drop like reward chests as well as a chance to obtain the [[Dragon mattock]], currently worth {{NoCoins|{{GEP|Dragon mattock}}|c}}. Tier 3 dinosaurs also have a chance to drop pieces of the [[Terrasaur maul]]. Players can perform this activity right up to level 110. Each kill takes around 2 to 5 minutes, and each dinosaur can be killed 5 or more times before it goes on cooldown and cannot be killed for an hour. Between one to three dinosaurs of the same type can spawn in each encounter (commonly referred to as a single, double or triple hunt).
++Players who have at least Hunter level 75 and [[Slayer]] level 55, can begin hunting [[Arcane apoterrasaur]] dinosaurs on [[Anachronia]] within the [[Anachronia Big Game Hunter]] single-player activity. It is the most profitable hunting method in the game, providing boss-drop like reward chests as well as a chance to obtain the [[Dragon mattock]], currently worth {{NoCoins|{{GEP|Dragon mattock}}|c}}. Tier 3 dinosaurs also have a chance to drop pieces of the [[Terrasaur maul]]. Players can perform this activity right up to level 110. Each kill takes around 2 to 5 minutes, and each dinosaur can be killed 5 or more times before it goes on cooldown and cannot be killed for an hour. Between one to three dinosaurs of the same type can spawn in each encounter (commonly referred to as a single, double or triple hunt).
+ 
+ There are nine different species of dinosaur to hunt on Anachronia, shown in the table below.
+-*Each species is found in a separate "arena", which is a fairly open space in the overworld.
+-*Arenas are spread out around Anachronia, as shown on the map.
+-*Players must have certain level requirements in [[Hunter]] and [[Slayer]] for each dinosaur, both of which can be boosted.
+-*Each dinosaur also requires a specific bait to be lured and caught.
+-*Experience is awarded after completing a hunt / kill.
+-*When facing multiple dinosaurs in one encounter, the experience rates are higher.
++* Each species is found in a separate "arena", which is a fairly open space in the overworld.
++* Arenas are spread out around Anachronia, as shown on the map.
++* Players must have certain level requirements in [[Hunter]] and [[Slayer]] for each dinosaur, both of which can be boosted.
++* Each dinosaur also requires a specific bait to be lured and caught.
++* XP is awarded after completing a hunt / kill.
++* When facing multiple dinosaurs in one encounter, XP rates are higher.
++* Highly recommend access to [[Mobile]] perk.
+ 
+ {{Big Game Hunter dinosaurs}}
+ 
+@@ -218,7 +214,7 @@
+ 
+ {{Havenhythe Big Game Hunter creatures}}
+ 
+-===Levels 77-96/110: Grenwalls using Crystallise===
++===Levels 77-96: Grenwalls using Crystallise===
+ [[File:Hunting grenwalls using Crystallise.png|thumb|A player hunting grenwalls]]
+ [[File:Grenwall.png|left|90x90px]]
+ Players who have at least level 77 Hunter can hunt [[grenwall]]s using [[box traps]], after completing the [[Regicide]] quest to gain access to [[Isafdar]]. This method requires access to [[Crystallise]] (unlocked at level 88 [[Magic]] after completing [[The Light Within]] quest) and [[Light Form]] (unlocked at level 80 [[Prayer]], also after completing The Light Within quest) as well as completion of the [[Tirannwn achievements#Medium achievements|medium Tirannwn achievements]], which allows players to trap grenwalls without bait.
+@@ -231,7 +227,7 @@
+ 
+ Grenwalls can also be caught in the private grenwall Hunter area, at the cost of one [[grenwall quota ticket]] per catch. The quota tickets can be purchased using [[competence points]], which are gained by participating in the [[Big Chinchompa]] minigame. The portal to reach the Hunter area can be reached using the [[grenwall portal]], which is located upstairs in a treehouse within the south-eastern part of the Gnome Stronghold.
+ 
+-===Levels 80-96/110: Jadinkos on Anachronia===
++===Levels 80-96: Jadinkos on Anachronia===
+ [[File:Carrion jadinko.png|left|120x120px]]
+ At level 80 Hunter, players can start training on [[jadinko]]s on [[Anachronia]] using [[marasamaw plant]]s. If the player has the Hunter level for it, jadinkos should always be hunted on Anachronia rather than at [[Herblore Habitat]]. The experience rates per hour here vary depending on the type of jadinko you are catching. When hunting a jadinko at its minimum required level, approximately 300 jadinkos can be caught per hour. At level 99 Hunter, using a [[Combined Catalyst fragment]] and the [[Hunter cape]] perk to reset traps quicker, this number increases to approximately 600 jadinkos per hour. Using no further experience boosting items or urns, this puts the base rate between 60,000-120,000 ([[common jadinko]]s) and 190,000-380,000 ([[carrion jadinko]]s) experience per hour. Players can buy [[Zamorak's favour]] to gain an extra 10% experience when hunting Jadinkos within the Herblore Habitat and Anachronia.
+ 
+@@ -242,7 +238,7 @@
+ 
+ Each type of butterfly also has an Agility requirement, starting at level of 75 Agility, up to level 90 Agility for the highest level butterfly.
+ 
+-===Levels 88-96/110: Charming moths===
++===Levels 88-110: Charming moths===
+ [[File:Charming moth.png|thumb|upright=0.45|A charming moth]]
+ With level 88 Hunter (and level 83 Agility), players can start hunting [[charming moth]]s. Just like butterflies, they are caught and released bare-handed and will continue to be chased automatically. They disappear randomly upon being caught, with each one lasting between roughly 5 seconds and 5+ minutes. 
+ 
+@@ -253,12 +249,12 @@
+ * With no items whatsoever, players can gain around 180,000–240,000 Hunter experience and 34,000–45,000 Agility experience per hour.
+ * With the use of experience and catch-boosting items, this can increase up to 900,000 Hunter experience per hour.
+ 
+-===Levels 88/92-110: Decaying guards===
+-Players with at least level 88 Hunter can gather [[fungal spore]]s from [[decaying Lumbridge guard]]s and [[decaying Varrock guard]]s within the [[Croesus Front]] (outside the boss arena). Players with level 92 Hunter can gather [[enriched fungal spore]]s from the same nodes while they are glowing, which grant greatly increased experience but are only active occasionally.
++===Levels 88-110: Decaying guards===
++Players with at least level 88 Hunter can gather [[fungal spore]]s from [[decaying Lumbridge guard]]s and [[decaying Varrock guard]]s within the [[Croesus Front]] (outside the boss arena). Players with level 92 Hunter can gather [[enriched fungal spore]]s from the same nodes while they are glowing, which grant greatly increased experience but are only active occasionally. [[Enriched pontifex shadow ring]] is helpful and gives +2 XP/action.
+ 
+ Over 575,000 experience can be gained per hour at level 99 with this method and the player character will repeatedly gather at a node until it depletes or becomes enriched. However, achieving such high experience rates requires the use of 1,200 or more [[sign of the porter]] charges per hour, preferably through [[grace of the elves]]. Banking is not recommended due to the high gathering rate and low value of spores. A viable more labour-intensive alternative would be to use [[magic notepaper]] on the spores, or to place the spores on the [[action bar]] and hold down the key to drop all of them. 
+ 
+-If the Decree of Mortality buff from the [[Memorial to Guthix]] is active, the player will obtain [[memory shard]]s as they gather from the decaying guards, which can then be used to create [[signs of the porter]] to bank the fungal spores. Creating [[sign of the porter IV|signs of the porter IV]] yields the most efficient number of porter charges per memory shard. Due to the rate at which memory shards are obtained, this method, when combined with a [[grace of the elves]], can allow the player to train without needing to obtain additional porters and yields a slight profit and [[Elder Trove]]s.
++If the Decree of Mortality buff from the [[Memorial to Guthix]] is active, the player will obtain [[memory shard]]s as they gather from the decaying guards, which can then be used to create [[signs of the porter]] to bank the fungal spores. Creating [[sign of the porter IV]] yields the most efficient number of porter charges per memory shard. Due to the rate at which memory shards are obtained, this method, when combined with a [[grace of the elves]], can allow the player to train without needing to obtain additional porters and yields a slight profit and [[Elder Trove]]s.
+ 
+ Using a [[magic butterfly net]] marginally increases the catch rate of spores, but drastically reduces experience and is not recommended if seeking experience. It is recommended to use the [[enhanced yaktwee stick]] instead.
+ 
+@@ -415,13 +411,6 @@
+ |- class="sortbottom"
+ ! colspan="6" | Additional experience
+ |-
+-| {{plinkp|Scripture of Elidinis}}
+-| [[Scripture of Elidinis]]
+-| Extra experience granted
+-| {{plinkp|Pocket slot|size=30}}
+-| Periodically spawn a soul that when caught, grants experience on average to that of a [[small XP lamp]]. Experience awarded stacks additively with other generic experience boosts, including outfits. At level 99, this equates to roughly 100k experience per hour.
+-| None
+-|-
+ | data-sort-value="Crystallise" | {{ilinkp|Crystallise}}
+ | [[Crystallise]]
+ | +10% XP
+@@ -450,13 +439,6 @@
+ | Grants a 2% experience boost when hunting.
+ | {{sc|Hunter|72}}
+ |-
+-| {{plinkp|Brawling gloves (Hunter)}}
+-| [[Brawling gloves (Hunter)]]
+-| +50 to 75% XP
+-| {{plinkp|Worn equipment|pic=Hands slot|size=30}}
+-| When worn, provide +50% Hunter experience. This increases to +75% with tier 4 of the [[Infernal Puzzle Box]] unlocked. They start with 336 charges, use one charge for each instance of Hunter experience gained, and degrade to dust once all charges are used. 
+-| None
+-|-
+ | {{plinkt|Zamorak's favour}}
+ | +10% XP from jadinkos
+ | {{plinkp|Herblore|size=30}}

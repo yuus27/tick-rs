@@ -1,0 +1,227 @@
+--- Pay-to-play Smithing training @ 37332261 (2026-12-08T00:39:41Z)
++++ Pay-to-play Smithing training @ 37359483 (2026-12-20T17:38:54Z)
+@@ -1035,221 +1035,10 @@
+ The [[Clan Citadel]] can offer a furnace (provided that the clan the player is in has one), which provides constant and free Smithing experience while doing their cap rate. As players maximise their caps every week to a fealty rank of 3, they will get an extra experience bonus when skilling in the citadel. Depending on the player's fealty rank and cap limit, they can reach to upwards of 342k Smithing experience per week, more with various bonuses. However, the furnace requires charcoal from the kiln and regular/precious ore from the mine in order to function properly.
+ 
+ ==Useful equipment==
+-{| class="wikitable sortable align-center-1 align-center-4 align-center-6"
+-! colspan="2" style="min-width: 200px;" | Item
+-! Effect
+-! Slot
+-! class="unsortable" | Description
+-! Requirements
+-|- class="sortbottom"
+-! colspan="6" | High priority
+-|-
+-| data-sort-value="Blacksmith's outfit" | {{nowrap|{{plinkp|Blacksmith's helmet}} {{plinkp|Blacksmith's top}}<br>{{plinkp|Blacksmith's apron}} {{plinkp|Blacksmith's gloves}}<br>{{plinkp|Blacksmith's boots}}}}
+-| [[Blacksmith's outfit]]
+-| +1 to 6% XP
+-| {{nowrap|{{plinkp|Head slot}} {{plinkp|Torso slot|size=30}}<br>{{plinkp|Hands slot|size=30}} {{plinkp|Legs slot|size=30}}<br>{{plinkp|Feet slot|size=30}}}}
+-| Provides a 1% experience boost per piece of the outfit worn. Wearing a full set will give an extra 1% bonus experience, for 6% bonus experience in total. 
+-| None
+-|-
+-| data-sort-value="Perfect juju smithing potion" | {{nowrap|{{plinkp|Perfect juju smithing potion}} {{plinkp|Perfect plus potion}}}}
+-| [[Perfect juju smithing potion]], [[Perfect plus potion]]
+-| +5% chance for double progress
+-| {{plinkp|Herblore|size=30}}
+-| Grants a 5% increased chance for double progress when smithing.
+-| None
+-|-
+-| {{plinkp|Augmented crystal hammer}}
+-| [[Augmented crystal hammer]]
+-| +1% chance for double progress
+-| {{plinkp|Main hand slot|size=30}}
+-| Grants a 1% increased chance for double progress when smithing. Can make use of [[#Augmented hammer perks|useful perks]] for Smithing.
+-| {{sc|Invention|22}}<br>[[Roving Elves]]
+-|-
+-| {{plinkt|Powerburst of masterstroke}}
+-| Increase progress
+-| {{plinkp|Herblore|size=30}}
+-| May be sipped every 2 minutes to multiply smithing progress by 10 for each of the next 4 hammer swings within 30 seconds. Using this as often as possible grants up to a {{#expr:4*30*9/3000*100 round 0}}% increase in XP rates. <!-- max 3000 actions/h, 4*30 of which grant additional 9x progress -->
+-| None
+-|-
+-| data-sort-value="Smithing urns" | {{nowrap|{{plinkp|Cracked smithing urn}} {{plinkp|Fragile smithing urn}}<br>{{plinkp|Plain smithing urn}} {{plinkp|Strong smithing urn}}<br>{{plinkp|Decorated smithing urn}} {{plinkp|Exquisite smithing urn}}}}
+-| [[Urns#Smithing|Smithing urns]]
+-| +20% XP from urns,<br>+25% XP from exquisite urns
+-| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+-| When carried in the inventory, these will fill automatically when smelting or smithing, providing 20% of the experience required to fill them (25% bonus for exquisite urns). Cannot be used at the same time as effigies.
+-| 4 to {{sc|Crafting|105}}
+-|-
+-| {{plinkp|Urn enhancer}}
+-| [[Urn enhancer]]
+-| +25% extra XP from urns
+-| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+-| Increases the experience urns give by 25% (25% for regular urns, 31.4% for exquisite urns), consuming a small amount of [[charge pack|charges]] for each urn teleported.
+-| {{sc|Invention|24}}<br>[[Nomad's Elegy]]
+-|-
+-| {{plinkp|Luminite injector}}
+-| [[Luminite injector]]
+-| +1 progress per swing
+-| {{N/A}}
+-| Gives all players inside the [[Artisans' Workshop]] an additional +1 base progress to their bar per swing (+2 progress at high heat). This is usually active on world 70 Artisans' Workshop.
+-| None
+-|- class="sortbottom"
+-! colspan="6" | Additional experience
+-|-
+-| {{plinkp|Scripture of Elidinis}}
+-| [[Scripture of Elidinis]]
+-| Extra experience granted
+-| {{plinkp|Pocket slot|size=30}}
+-| Periodically spawn a soul that when caught, grants experience on average to that of a [[small XP lamp]]. Experience awarded stacks additively with other generic experience boosts, including outfits. At level 99, this equates to roughly 100k experience per hour.
+-| None
+-|-
+-| {{plinkp|Amulet of the expert}}
+-| [[Amulet of the expert]]
+-| Extra progress per action while smithing [[burial equipment]]
+-| {{plinkp|Neck slot|size=30}}
+-| Each action generates 20% extra progress. Has 250 charges.
+-| None
+-|-
+-| {{plinkp|Smithing cape}}
+-| [[Smithing cape]]
+-| Extra progress after re-heating
+-| {{plinkp|Back slot|size=30}}
+-| Whenever an unfinished Smithing item is reheated, the next strike generates +5 base progress. This stacks with both the autoheater item and the [[Superheat Item]] spell, providing increased bonuses.
+-| {{sc|Smithing|99}}
+-|-
+-| {{ilinkp|Superheat Item|size=30}}
+-| [[Superheat Item]]
+-| Smelt ore into bars<br>Re-heat smithing items
+-| {{plinkp|Magic|size=30}}
+-| This spell can aid smelting and add extra magic XP. It is less obvious that this spell can aid smithing. The reheating of an item does not interrupt smithing and triggers the smithing cape perk above. It also removes the need to click the forge, incidentally saving time (even without the cape). The spell can be put on the action bar to make it easier to use. This spell also synergizes with the Powerburst of masterstroke above, making the boosted strikes even greater.
+-| {{sc|Magic|43}}
+-|-
+-| {{plinkp|Gofannon amulet}}
+-| [[Gofannon amulet]]
+-| Bonus experience
+-| {{N/A}}
+-| Offers up to 183,500 bonus experience, depending on how many mini-quests from [[Doric's Tasks quest series|Doric's]] and [[Boric's Tasks quest series]] have been completed.
+-| [[What's Mine is Yours]]<br>[[Doric's Tasks quest series]]<br>[[Boric's Tasks quest series]]
+-|- class="sortbottom"
+-! colspan="6" | Cost reductions / Increased profit
+-|-
+-| {{plinkp|Scroll of efficiency}}
+-| [[Scroll of efficiency]]
+-| Chance to save bars
+-| {{N/A}}
+-| Grants a 2% chance per bar to refund that bar when Smithing.
+-| {{sc|Smithing|55}}<br>{{sc|Dungeoneering|55}}
+-|-
+-| data-sort-value="Varrock armour" | {{nowrap|{{plinkp|Varrock armour 1}} {{plinkp|Varrock armour 2}}<br>{{plinkp|Varrock armour 3}} {{plinkp|Varrock armour 4}}}}
+-| [[Varrock armour]]
+-| Chance at extra progress and to smith extra bars
+-| {{plinkp|Torso slot|size=30}}
+-| Provides a chance for increased progression and to receive extra bars from smelting. The higher the tier of the armour, the more metals it affects. Improved bonuses after completing [[New Varrock achievements]].
+-| [[Varrock achievements]]
+-|- class="sortbottom"
+-! colspan="6" | AFK
+-|-
+-| {{plinkp|Smithing autoheater}}
+-| [[Smithing autoheater]]
+-| Automatically re-heat items
+-| {{nowrap|{{plinkp|Pocket slot|size=30}}/{{plinkp|Inventory|pic=Backpack icon|size=30}}}}
+-| Automatically sets the heat back to 30% when reaching 0%, at the cost of 5 pieces of [[coal]].
+-| {{sc|Smithing|35}}<br>{{sc|Dungeoneering|35}}
+-|-
+-| {{plinkp|Advanced smithing autoheater}}
+-| [[Advanced smithing autoheater]]
+-| Automatically re-heat items
+-| {{nowrap|{{plinkp|Pocket slot|size=30}}/{{plinkp|Inventory|pic=Backpack icon|size=30}}}}
+-| Its overheat mode automatically sets the heat back to 60% when reaching 0%, at the cost of 50 pieces of [[coal]].
+-| {{sc|Smithing|70}}<br>{{sc|Dungeoneering|70}}
+-|-
+-| {{plinkp|Superheat Form|size=30}}
+-| [[Superheat Form]]
+-| Smelt faster<br>Reduce low heat penalty
+-| {{plinkp|Prayer|size=30}}
+-| Makes smelting 0.6 seconds faster, while low and medium heat items act as medium and high heat items respectively while smithing. The [[grace of the elves]] necklace halves the drain rate of prayer points of Superheat Form while worn. Combining the use of a grace of the elves necklace with an [[Ancient elven ritual shard]] allows the player to completely sustain prayer points without the need for any other prayer point regeneration. The [[Dark Facet of Grace]] eliminates the drain on prayer points when applied to the necklace. Alternatively, the [[Orthen furnace core]] eliminates the drain as well, without need for the necklace.
+-| {{sc|Prayer|91}}<br>[[The Light Within]]
+-|-
+-| {{plinkp|Orthen furnace core}}
+-| [[Orthen furnace core]]
+-| Spawn [[forge phoenix]]es, grant the [[Furnace Core]] buff
+-| {{plinkp|Off-hand slot|size=30}}
+-| Grants the [[Furnace Core]] buff whenever the [[Breakdown]] perk activates, increasing Smithing experience by 5% for 5 minutes. Prevents the [[Superheat Form]] curse from draining prayer points. [[Forge phoenix]]es will occasionally spawn while Smithing, granting extra rewards.
+-| {{sc|Archaeology|102}}<br>{{sc|Smithing|99}}
+-|-
+-| {{plinkp|Smelting gauntlets}}
+-| [[Smelting gauntlets]]
+-| Send smelted bars to the metal bank<br>Queue 60 bars at a time
+-| {{plinkp|Hands slot|size=30}}
+-| Automatically sends smelted bars to the [[metal bank]] and increases the maximum number of bars that can be made at a time from 28 to 60 using the Make-X interface.
+-| [[Family Crest]]
+-|- class="sortbottom"
+-! colspan="6" | Other
+-|-
+-| {{plinkp|Brooch of the Gods}}
+-| [[Brooch of the Gods]]
+-| Increased experience for ceremonial swords and pipes
+-| {{plinkp|Pocket slot|size=30}}
+-| Grants +20% experience from smithing [[ceremonial sword]]s and repairing pipes at the [[Artisans' Workshop]]. It also allows for the storing of smithing urns which can free up some inventory space. If [[Invention]] has been unlocked, it will also regularly spawn [[divine blessing]]s which give [[materials|component]]s.
+-| None
+-|-
+-| {{plinkp|Falador shield 4}}
+-| [[Falador shield 4]]
+-| +5% respect
+-| {{plinkp|Off-hand slot|size=30}}
+-| Provides a 5% increase to respect gained in the [[Artisans' Workshop]] when worn.
+-| [[Elite Falador achievements]]
+-|}
++{{Useful Equipment/Smithing}}
+ 
+-===Augmented hammer perks===
+-{{See also|Optimal skilling perk setup}}
+-[[File:Tool gizmo detail.png|right|80px]]
+-Players with at least level 22 Invention can discover how to create [[hammer-tron]]s. This also unlocks the ability to create [[augmented crystal hammer]]s by using [[augmentor]]s on [[crystal hammer]]s. A [[tool gizmo]] may be added to an augmented hammer to give it [[perks]]. The following perks may be useful to players training Smithing.
+-
+-====Recommended perks====
+-{| class="wikitable"
+-! Best perk combination<br>(link to perk calculator)
+-! Best rank effect
+-|-
+-| {{Perk setup row|perks=Careless[5]|Offcut|Offcut|Offcut|Offcut|Offcut|Offcut|Offcut|Offcut|Offcut|ancient=y|level=120|gizmo=tool|potion=extreme|text=Probability: (calculating) at 120}}
+-| Increases base progress by 50%, but 50% more heat is lost per swing.
+-|-
+-| {{perk setup row|perks=Rapid[4]|Shifting|Shifting|Shifting|Shifting|Shifting|Shifting|Shifting|Shifting|Shifting|gizmo=tool|text=Probability: (calculating) at 120}}
+-| 20% chance of making double progress, but heat is lost twice as fast on every swing.
+-|-
+-| {{perk setup row|perks=Tinker[4]|Fungal|Fungal|Fungal|Fungal|Fungal|Fungal|Clockwork|Clockwork|Clockwork|gizmo=tool|text=Probability: (calculating) at 120}}
+-| 8% chance of making double progress.
+-|}
+-For active smithing, use Careless 5 with Rapid 4. For more AFK smithing, use Careless 5 with Tinker 4. For a rare and expensive best-in-slot combo, use a {{Perk calclink|perks=Careless[5],Tinker[2]|Fungal|Fungal|Offcut|Offcut|Offcut|Offcut|Offcut|Offcut|Clockwork|ancient=y|level=110|gizmo=tool|potion=none|text=Careless 5, Tinker 2 ((calculating) at 120)}} combo with Rapid 4.
+-
+-====Possible perks====
+-{|class="wikitable"
+-! Name
+-! Effect
+-! Maximum rank
+-|-
+-| {{perk link|Breakdown}}
+-| 0.8% chance per rank to give the same components that would have been gained for disassembling the item, with the item remaining intact.
+-| 6
+-|-
+-| {{perk link|Careless}}
+-| While smithing increases your base progress per strike by 10% per rank, at the cost of reducing heat by an additional 10% per rank.
+-| 5
+-|-
+-| {{perk link|Rapid}}
+-| 5% chance per rank of making double progress, but heat is lost twice as fast on every swing.
+-| 4
+-|-
+-| {{perk link|Tinker}}
+-| 2% chance per rank of making double progress.
+-| 4
+-|-
+-! colspan="3" | [[Ancient invention]]
+-|-
+-| {{perk link|Fortune}}
+-| Has a 0.5% chance per rank on gathering skills and 0.1% chance per rank on production skills to double and bank what you have gathered or produced.
+-| 3
+-|}
+-
+-To use an augmented hammer’s perks, the player must have charges in their [[charge pack]]. Use of an augmented crystal hammer costs at most 0.31 [[divine charge]]s from the player’s charge pack per second. This cost can be reduced by researching charge drain improvements or by adding the [[efficient]] perk to the item.
++===Useful invention perks===
++{{Useful Perks/Smithing}}
+ 
+ ===Generic experience boosts===
+ Most experience-boosting effects that apply to all skills also apply to Smithing. This includes but is not limited to the following boosts: 

@@ -1,0 +1,402 @@
+{{External|os|rsc=Woodcutting training}}
+{{Otheruses|members' methods of training the Woodcutting skill|non-members methods of training Woodcutting|Free-to-play Woodcutting training}}
+{{toc|right|limit=2}}
+[[File:Woodcutting.png|left]]
+This guide describes the most effective pay to play methods to train the [[Woodcutting]] skill. Woodcutting is a gathering skill which typically involves collecting logs from different types of trees using a [[hatchet]]. Levelling up the Woodcutting skill increases the rate at which players gain resources and experience while woodcutting. As players level up they are also able to use better hatchets which are more efficient.
+
+==Methods==
+===Summary===
+{| class="wikitable"
+! Level
+! Method
+! Woodcutting experience per hour
+! Alternative
+|-
+| 1-10
+| [[Tree|Regular trees]]
+| 11,000
+|
+|-
+| 10-20
+| [[Oak]]
+| 14,000
+|
+|-
+| 20-30
+| [[Willow]]
+| 19,000
+|
+|-
+| 30-40
+| [[Teak]]
+| 34,000 
+|
+|-
+| 40-50
+| [[Maple]]
+| 40,000
+|
+|-
+| 50-65
+| [[Acadia tree|Acadia]]
+| 60,000-85,000
+|
+|-
+| 65-68
+| Petrified roots
+| 95,000
+| 
+|-
+| 68-80
+| [[Choking ivy]]
+| 107,000-135,000 (up to 160,000 with Voice of Seren)
+| 
+|-
+| 80-85
+| Acadia trees with [[Crystallise]]
+| 155,000  
+| Continue at choking ivy
+|-
+| 85-105
+| [[Petrified bark (tree)|Petrified bark]]
+| 220,000-260,000
+| Continue at choking ivy until level 99, this gives up to around 170,000 experience an hour<br>At level 100 cut [[eternal magic tree]]s for around 210,000 experience an hour
+|-
+| 105-110+
+| [[Petrified wood]]
+| 375,000-430,000
+| Continue at eternal magic trees for up to around 250,000 experience an hour at level 110.
+|}
+
+===Levels 1–10: Regular trees===
+[[File:Logs detail.png|left|100px]]
+[[File:Tree.png|100px|right]]
+At level 1 Woodcutting begin training on regular [[tree]]s. You should claim a [[dwarven army axe]] from [[Major Mary Rancour]] and use while training on regular trees. The base experience rate is around 11,000 Woodcutting experience per hour at these levels. 
+
+Regular trees are located just about everywhere throughout Gielinor. Train in locations with many regular trees available, such as south-west of the [[Grand Exchange]] in [[Varrock]], west of the [[Cooks' Guild]]. Following an update in January 2025, more than one set of logs can be obtained from a regular tree before it is felled. 
+
+===Levels 10–20: Oak trees===
+[[File:Oak logs detail.png|left|100px]]
+[[File:Oak tree.png|right|100px]]
+At level 10 Woodcutting players can start training on [[oak]] trees. Between level 10 and 20 Woodcutting players can gain around 14,000 Woodcutting experience per hour cutting oak trees. 
+
+Oak trees are found in many locations throughout RuneScape. Examples of good training locations include east of [[Draynor Village]] bank, south-west of [[Varrock|Varrock's]] west bank and north of the [[Yanille]] lodestone.
+
+===Levels 20–30: Willow trees===
+[[File:Willow logs detail.png|left|100px]]
+[[File:Willow tree.png|100px|right]]
+At level 20 Woodcutting begin training on [[willow]] trees. Between level 20 and 30 Woodcutting you can gain around 19,000 experience an hour. 
+
+One of the best locations to cut willow trees is just south-west of the bank in [[Draynor Village]], where a large group of willow trees can be found on the coastline.
+
+===Levels 30–40: Teak trees===
+[[File:Teak logs detail.png|left|100px]]
+[[File:Teak tree.png|50px|right]]
+At level 30 Woodcutting start to train on [[teak]] trees, which give around 34,000 experience an hour. While cutting teaks there is a 2% chance of obtaining [[special teak logs]], which can be used in [[Construction]] to convert teak logs into teak planks for free or traded to a [[Sawmill Operator]] for {{coins|1300}} each. 
+
+The most accessible place to cut teak trees is [[Musa Point]]. For easier log banking there is a group of teak trees on [[Ape Atoll]] located near a bank deposit box. However this requires completion [[Deadliest Catch]] and starting [[Monkey Madness]].
+
+===Levels 40–50: Maple trees===
+[[File:Maple logs detail.png|left|100px]]
+[[File:Maple.png|100px|right]]
+At level 40 Woodcutting players can begin chopping [[maple tree]]s. These give around 40,000 base experience per hour. One of the best locations to cut maple trees is in [[Seers' Village]], where several maple trees are found close to a bank. If you have completed the [[Medium Seers' Village achievements]] then you can wear then [[Seer's headband 2]] to gain an additional 10% experience each time that you cut some maple logs.
+
+===Levels 50–65: Acadia trees=== 
+[[File:Acadia logs detail.png|left|100px]]
+[[File:Acadia tree.png|right|200px]]
+With at least level 50 Woodcutting you should cut [[acadia tree]]s. This gives around 60,000 base experience an hour at level 50 and up to 85,000 experience an hour at level 68. The most accessible place to cut acadia trees is west of [[Het's Oasis]]. 
+
+They can also be cut in [[Menaphos Imperial district]] after partial completion of [[The Jack of Spades]] quest. While cutting acadia trees in Menaphos, players will gain Menaphos [[Reputation (Menaphos)|reputation]], which unlocks rewards within the city. At rank 2 reputation for the Imperial District, players can use a nearby bank deposit box. Until rank 2 has been achieved, it is advised to place the acadia logs in the action bar and drop them from there (players must still right click the action bar slot, but dropping them in this fashion does not interrupt cutting the tree, even if the animation pauses momentarily).
+
+The Menaphos [[VIP skilling area]] is unlocked at tier 7 overall reputation; acadia trees in this area deplete at half the rate of other acadia trees. At tier 8 Imperial District reputation, the player's success chance while cutting acadia trees is increased by up to 10%.
+
+===Levels 65–68: Petrified roots===
+[[File:Petrified roots detail.png|left|100px]]
+At level 65 you can cut [[petrified roots]] from trees as part of the [[Fenmoor Totems]] activity. This gives around 95,000 experience an hour at level 65. Partial completion of [[Heralds of Crimson]] is required to access the area and you will need to speak to [[Mossteeth]] before you can start chopping the trees. 
+
+Cut the patches of petrified roots at the active petrified tree. There are three petrified trees in the area, one of which is active at a time. The active tree is indicated by it leaking green sap. The active tree changes every 20 minutes. Use the bark obtained to keep the nearby [[swamp brazier]] lit or drop it. Having the brazier lit gives the [[Dry Heat]] buff, which increases the chance of a successful cut from 33% to 50%. Very rarely a [[petrified knot]] can be obtained while woodcutting; these can be used on braziers to grant the empowered Dry Heat buff. This prevents the Dry Heat buff from being depleted for 5 minutes for every player on the world. It may be beneficial to use world 16, the official world for Fenmoor Totems, to receive this buff more frequently.
+
+===Levels 68–81: Choking ivy===
+[[File:Choking ivy.png|left|150px]]
+[[File:IvyRespawn.gif|right|100px]]
+At level 68 you can start training at [[choking ivy]]. This is a low intensity training method as no logs are obtained while cutting the ivy. It can be growing on walls in multiple locations including [[Varrock Palace]], north of [[Falador]] and in the [[Woodcutters' Grove]] east of [[Fort Forinthry]]. 
+
+Players who have access to [[Prifddinas]] are recommended to train at the choking ivy located in the [[Crwys district]] to take advantage of the [[Voice of Seren]] effect. When the Voice of Seren is active in the Crwys district, base experience gained from chopping choking ivy there will be increased by 20%. Level 75 Woodcutting is required for [[Plague's End]] to unlock Prifddinas and chop choking ivy there.
+
+Training at ivy gives around 107,000-135,000 experience an hour with level 68-80 Woodcutting. Up to around 160,000 experience an hour can be gained when trying in the Crwys district with the Voice of Seren active. 
+
+===Levels 80-85: Acadia trees with Crystallise===
+[[File:Crystallise.gif|right|200px]]
+With at least level 80 Woodcutting you can complete [[The Light Within]] quest and unlock [[Crystallise]] and [[Light Form]]. Crystallise is a Seren spell which can be cast on acadia trees to increase the amount of Woodcutting experience gained while cutting them by 20%. Activating the Light Form prayer alongside cutting a crystallised tree further increases the amount of experience gained up to 40%. Crystallise must be recast every 30 seconds. No resources are gained from a tree affected by Crystallise, and the tree will not deplete while the spell is active. 
+
+Cutting acadia trees while using Crystallise gives around 155,000 experience an hour. For a less intensive training option continue cutting choking ivy. 
+
+===Levels 85-105: Petrified bark===
+[[File:Petrified bark detail.png|left|100px]]
+At level 85 you can cut [[Petrified bark (tree)|petrified bark]]. This gives around 220,000-260,000 experience an hour. 
+
+For a more AFK training method the best option is to continue cutting choking ivy until level 100. This can give up to around 170,000 experience an hour at level 99 Woodcutting. 
+[[File:Eternal magic tree.png|100px|right]]
+At level 100 you can switch to cutting [[eternal magic tree]]s for less intense training. These give around 210,000 experience an hour. Each tree remain standing for a minimum of 5 minutes, indicated by a green bar over the tree. At levels 100–102 each successful cut gives 635 base Woodcutting experience. This increases by 2% to 647.7 at level 103. When chopping eternal magic trees, there is a chance for the cut to be a ''Perfect Cut''. A Perfect Cut guarantees a log from that swing and increases the base experience by 5% for that log at Woodcutting levels 100–108. A [[sharpening stone]] can be consumed to increases the chance of Perfect Cut by 5% for 20 minutes. Each sharpening stone costs {{NoCoins|{{GEP|sharpening stone}}}}.
+
+Periodically when cutting these trees a call to action mechanic occurs where a ray of light and falling leaves will appear on one side of the tree. Chopping the tree on this side of the tree will grant [[Lumberjack's Intuition]] buff for 30 seconds. This buff provides multiple benefits including a guaranteed Perfect Cut on the first hit; 10% higher chance to perform a Perfect Cut (increased to 11% at level 104); and 5% increased experience when a log is obtained (increased to 6% at level 104). The above experience rate assumes that you are not following this mechanic.
+
+===Levels 105-110+: Petrified wood===
+At level 105 return to [[Fenmoor Totems]] and cut [[petrified wood]] from the active petrified tree. This gives around 375,000-430,000 experience an hour. 
+
+Alternatively, continue training at eternal magic trees. This gives up to around 250,000 experience an hour at level 110. From level 109 the chance of a ''Perfect Cut'' occurring increases to 10%. At level 110 Woodcutting, there is a chance to receive a [[perfect eternal magic branch]] when cutting eternal magic trees. Two of these are used in the creation of the [[masterwork bow]], but additional branches can be given to [[Heedi]] for Woodcutting experience equivalent to a [[medium prismatic lamp]].
+
+==Alternative methods of gaining experience==
+===Golden bamboo (96+)===
+[[File:Golden bamboo detail.png|left|100px]]
+[[Golden Bamboo (tree)|Golden bamboo trees]] are a rare Woodcutting resource that can be found randomly on [[Uncharted Isles]]. Golden bamboo can be cut with level 96 Woodcutting. Uncharted Isles can be explored from the [[The Arc]] region, which requires completion of the [[Impressing the Locals]] quest to access. Completion of the [[Flag Fall]] miniquest, which allows the player to claim an uncharted isle and return to it, is also required to woodcut golden bamboo effectively. To find golden bamboo trees, the player must first gain some [[chimes]] from skilling in The Arc so that they can purchase the supplies required to voyage to Uncharted Isles. Supplies can be purchased from [[Rosie (supplies)]]. When the player finds an Uncharted Isle with golden bamboo trees then they can claim the island using a [[claim island flag]]. Once an uncharted isle is claimed the player may return to it for the price of 3 supplies per voyage: 5 supplies can be claimed per day for free from the box next to Rosie. Up to 3 golden bamboo trees may be present on an Uncharted Isle, if the player opts to go on a long voyage. 
+[[File:Rosie's supplies.png|right|150px]]
+Each day the player may cut approximately 100 [[golden bamboo]] per tree before it is depleted. The daily cap resets at 00:00 UTC. Depleting one tree takes around 30 minutes. When selling the golden bamboo gained from woodcutting players can expect to gain enough chimes to cover the cost of purchasing supplies to go on additional long voyages to find more golden bamboo trees and thus woodcut from them indefinitely. Purchasing the supplies cost reductions and commodity sell price increases unlocks from the [[Waiko Reward Shop]], in addition to having a claimed island with as many golden bamboo trees as possible, will further increase the viability of searching for more trees to woodcut continuously. 
+
+The experience from woodcutting golden bamboo can further be bolstered by completing contracts given by [[The Tengu|Sojobo (contracts)]] on [[Waiko]] or via a [[contract contact]] on an Uncharted Isle. Players may complete up to 3 contracts daily, and may purchase upgrades from [[Boni]] for a maximum of 7 daily contracts. Doing contracts, however, requires [[chimes]] to be able to reroll contracts until satisfactory golden bamboo ones are assigned.
+
+At level 99, woodcutting golden bamboo gives an experience rate equivalent to around 300,000 Woodcutting experience an hour; Assuming it is cut continuously and not accounting for any time spent finding further bamboo. At 110 Woodcutting, utilising urns, [[perfect juju woodcutting potion]]s, a [[beaver]] familiar, a [[log splitting scrimshaw]], [[nature's sentinel outfit]], and [[Sana's fyrtorch]] with the best available hatchet (with [[Honed]] and or [[Naturalist]] perks), experience rates can exceed 775,000 Woodcutting experience per hour. 
+
+==Useful equipment==
+===Hatchets===
+[[Hatchets]] are the primary tool used for Woodcutting. In addition to Woodcutting level requirements, hatchets require certain [[Attack]] levels to be wielded. However, players are able to use a hatchet without equipping it, as hatchets held in the [[inventory]] or [[tool belt]] are automatically used to cut wood. Adding a hatchet of a higher tier to the tool belt will replace the current one, placing the previous one back in the player's inventory. 
+
+Certain hatchets can be [[Augmentation|augmented]] with at least level 22 [[Invention]]. The first augmentable hatchet available is the dragon hatchet at level 60 Woodcutting. It is recommended to use augmentable hatchets if possible, as they are 3 tiers more powerful than non-augmentable hatchets with the same level requirement (e.g. the [[dragon hatchet]] is functionally equivalent to a level 63 hatchet). Hatchets can only be added to the tool belt if they are not augmented, but can be freely removed from the tool belt for the purpose of augmentation at any time. 
+
+A [[tool gizmo]] may be added to an augmented hatchet to give it [[perks]]. For recommended perks for Woodcutting training see [[optimal skilling perk setup]]. To use an augmented hatchet's perks, the player must have charges in their [[charge pack]]. The charge drain can be reduced by researching charge drain improvements or by adding the [[Efficient]] perk (or [[Enhanced Efficient]]) to the item.
+
+{| class="wikitable"
+! {{sc|Woodcutting}} level
+! Hatchet
+! Cutting power (tier)
+! Augmentable
+! Source
+|-
+! rowspan="2" | 1
+| {{plink|Dwarven army axe}}
+| 1
+| {{no}}
+| Obtained from [[Major Mary Rancour]]. 
+|-
+| {{plink|Bronze hatchet}}
+| 5
+| {{no}}
+| {{coins|{{GEPrice|Bronze hatchet}}}}
+|-
+! rowspan="1" |  10
+| {{plink|Iron hatchet}}
+| 10
+| {{no}}
+| {{coins|{{GEPrice|Iron hatchet}}}}
+|-
+! rowspan="1" | 20
+| {{plink|Steel hatchet}}
+| 20
+| {{no}}
+| {{coins|{{GEPrice|Steel hatchet}}}}
+|-
+! rowspan="1" | 25
+| {{plink|Black hatchet}}
+| 25
+| {{no}}
+| {{coins|{{GEPrice|Black hatchet}}}}
+|-
+! rowspan="1" | 30
+| {{plink|Mithril hatchet}}
+| 30
+| {{no}}
+| {{coins|{{GEPrice|Mithril hatchet}}}}
+|-
+! rowspan="1" |  40
+| {{plink|Adamant hatchet}}
+| 40
+| {{no}}
+| {{coins|{{GEPrice|Adamant hatchet}}}}
+|-
+! rowspan="1" |   50
+| {{plink|Rune hatchet}}
+| 50
+| {{no}}
+| {{coins|{{GEPrice|Rune hatchet}}}}
+|-
+! rowspan="3" |  60 
+| {{plink|Dragon hatchet}}
+| 63
+| {{yes}}
+| {{coins|{{GEPrice|Dragon hatchet}}}}
+|-
+| {{plink|Inferno adze}}
+| 63
+| {{no}}
+| Lighting all beacons simultaneously in the [[All Fired Up (minigame)|All Fired Up]] minigame. Requires level 92 Firemaking.
+|- 
+| {{plink|Orikalkum hatchet}}
+| 60
+| {{no}}
+| {{coins|{{GEPrice|Orikalkum hatchet}}}}
+|-
+! rowspan="2" |  70
+| {{plink|Crystal hatchet}}
+| 73
+| {{yes}}
+| Bringing a {{plink|dragon hatchet}} and 4,000 {{plink|harmonic dust}} to [[Lady Ithell]] in [[Prifddinas]]. Although the crystal hatchet has a level 70 Woodcutting requirement, level 75 is required to complete [[Plague's End]] and access Prifddinas. 
+|-
+| {{plink|Necronium hatchet}}
+| 70
+| {{no}}
+| {{coins|{{GEPrice|Necronium hatchet}}}}
+|-
+! rowspan="2" |  80
+| {{plink|Imcando hatchet}}
+| 83
+| {{Yes}}
+| Obtain the four imcando hatchet fragments via [[Imcando hatchet#Obtaining fragments|special bird's nests]] (see the page for tips on how to obtain the nests faster). These nests can only be received after upgrading the [[grove]] cabin at [[Fort Forinthry]] to tier 3, which requires completion of [[Unwelcome Guests]] and level 60 [[Construction]].
+The fragments, along with a {{plink|Dragon hatchet}}, {{Coins|1000000}}, and a {{plink|Redberry pie}}, can be combined by [[Thurgo]] to create the imcando hatchet.
+|- 
+| {{plink|Bane hatchet}}
+| 80
+| {{no}}
+| {{coins|{{GEPrice|Bane hatchet}}}}
+|-
+! rowspan="2" |  90
+| {{plink|Hatchet of ember and glade}}
+| 93
+| {{yes}}
+| Smithed from a {{plink|crystal hatchet}}, {{plink|imcando hatchet}}, and a {{plink|Shard of the Lumberjack}}. The hatchet can only be smithed at the [[dragonkin anvil]] and level 90 [[Smithing]] is required.
+The shard of the lumberjack can be purchased {{Coins|1000000}} after completion of the quests [[Birthright of the Dwarves]] and [[While Guthix Sleeps]].
+|- 
+| {{plink|Elder rune hatchet}}
+| 90
+| {{no}}
+| {{coins|{{GEPrice|Elder rune hatchet}}}}
+|-
+! rowspan="3" | 100
+| {{plink|Hatchet of bloom and blight}}
+| 103 
+(105 with {{sc|Woodcutting|106}})
+| {{yes}}
+| Created by upgrading the {{plink|Hatchet of ember and glade}}, requiring 100 [[Smithing]] and [[Fletching]] and 90 [[Necromancy]]. See [[Hatchet of bloom and blight#Creation]] for full details. 
+|-
+| {{plink|Hawthorn's hatchet}}
+| 103 
+(105 with {{sc|Woodcutting|106}})
+| {{yes}}
+| {{coins|{{GEPrice|Hawthorn's hatchet}}}}
+|- 
+| {{plink|Primal hatchet}}
+| 100 
+(102 with {{sc|Woodcutting|106}})
+| {{no}}
+| {{coins|{{GEPrice|Primal hatchet}}}}
+|}
+
+===Log banking or burning===
+If you want to keep the logs that you get while training you could use [[signs of the porter]] to automatically transport logs to their [[bank]]. The [[grace of the elves]] can store up to 500 porter charges; or up to 2,000 if the [[Dark Facet of Grace]] has been unlocked. Alternatively, [[wood boxes]] can be used to store logs while training and prolong the time before needing to deposit logs at a bank. Although there is no Woodcutting level requirement to use any tier of wood box, every 10 levels advanced (starting from level 5) will increase the storage capacity of all tiers of wood boxes by 10, up to a maximum of 100 extra capacity at level 95 Woodcutting.
+
+Another option is to use the [[Always Adze]] [[Relic powers|relic power]] or the [[Superheat Form]] prayer to automatically burn logs for [[Firemaking]] experience as they are obtained. Always Adze requires level 83 [[Archaeology]] to unlock. Superheat Form requires completion of [[The Light Within]] and level 91 [[Prayer]] to use. There are various methods to negate the prayer points drained by using the prayer; see [[Superheat Form#Prayer drain and restoration|here]] for more information. These methods do not work on all trees; notably ivy and petrified trees are unaffected. 
+
+=== Other Woodcutting equipment ===
+{| class="wikitable sticky-header align-left-1"
+! Item
+! Description
+! Requirements
+|-
+! colspan="3" | High priority
+|-
+| {{plink|Lumberjack outfit|pic=Lumberjack top}}
+| Provides a 1% experience boost for each of the four outfit pieces equipped. Wearing the full set provides a 5% experience boost.
+| {{sc|Woodcutting|44}}<br>[[In Aid of the Myreque]]
+|-
+| {{plink|Sentinel outfits|pic=Willow sentinel chest}} <br> {{plink|Nature's sentinel outfit|pic=Nature's sentinel chest}}
+| Wearing a full sentinel outfit or the nature's sentinel outfit provides the following benefits:
+* Five daily teleports to [[Oaken sentinel outfit#Set effects|various Woodcutting locations]] (20 with the nature's sentinel outfit)
+* 5% increased success chance while woodcutting (7% with the nature's sentinel outfit)
+* An option to automatically burn logs when cut (25% chance and stacks additively with the [[inferno adze]])
+* Gives the lumberjack outfit's bonus experience effect if that outfit is owned
+| {{sc|Woodcutting|80}}<br>{{sc|Invention|20}}
+|-
+| {{plink|Sana's fyrtorch}}
+| 
+* +6% chance of successfully cutting logs 
+* 20% chance to receive an extra log, which provides extra experience. 
+| {{sc|Woodcutting|80}}<br>Can be bought for {{NoCoins|{{GEP|Sana's fyrtorch}}}}
+|-
+| {{plink|Bogolin sogtorch}}
+| 
+* +6% chance of successfully cutting logs 
+* Additional +4% success rate whilst in [[Fenmoor]] (for a total of 10%) 
+| [[Heralds of Crimson]] (partial)<br>Can be bought for {{NoCoins|{{GEP|Bogolin sogtorch}}}}
+|-
+| {{plink|Urns#Woodcutting|txt=Woodcutting urns|pic=Exquisite woodcutting urn}} 
+| Urns are automatically filled by cutting logs and teleported away when they become full, granting additional experience. An {{plink|urn enhancer}} increases the experience urns give by 25%, consuming a small amount of [[charge pack|charges]] for each urn teleported. The urn enhancer requires {{sc|Invention|24}} and completion of [[Nomad's Elegy]]. Urns can be stored in a [[brooch of the Gods]]. 
+| 4 to 106 {{sc|Crafting}}
+|-
+| {{plink|Perfect juju woodcutting potion}}<br>{{plink|Perfect plus potion}}
+| Grants a 5% chance of getting two logs at once when woodcutting, doubling the experience received.
+| None
+|-
+| {{plink|Beaver pouch|txt=Beaver}}
+| Grants an invisible +2 Woodcutting level boost while summoned.
+| {{sc|Summoning|33}}
+|-
+! colspan="3" | Low priority
+|-
+| {{plink|Ring of Whispers}}
+| Grants an invisible +3 Woodcutting level while worn.
+| [[Sliske's Endgame]]
+|-
+| {{plink|Lumberjack's courage}}
+| Grants the buff [[Lumberjack's courage (status)]] which increases Woodcutting experience from gaining a log by 20%. The effect lasts for 20 minutes and can be stacked up to 60 minutes.
+| Can be bought for {{NoCoins|{{GEP|Lumberjack's courage}}}} each
+|-
+| {{plink|Skillchompa|pic=Crystal skillchompa}}
+| Grant 10% more base experience for each successful action, or 5% of the experience of a successful action when failing to cut a tree. One skillchompa is consumed every action, successful or not. They also act as the type of hatchet they're equivalent to.
+| 31 to {{sc|Woodcutting|71}}
+|-
+| {{plink|Log-splitting scrimshaw}}<br>{{plink|Superior log-splitting scrimshaw}}
+| +15% chance (+20% with superior) to destroy a log while Woodcutting, granting additional Woodcutting experience depending on the log.
+| {{sc|Woodcutting|70}}<br>Regular scrimshaws can be bought for {{NoCoins|{{GEP|Log-splitting scrimshaw}}}} each and last for 3 hours
+|-
+| {{plink|Insatiable spirit necklace}}
+| When used in combination with [[wood spirits]] the necklace grants an extra 10% of the resource's base experience each time that a resource is gained, consuming two wood spirits. The necklace is destroyed after 50 uses. 
+|-
+| {{plink|Woodcutting accumulator}}
+| When carried in the inventory, these will gain charge when failing to cut logs. Can be consumed when full, providing 2,500 experience.
+| {{sc|Invention|50}}<br>Can be bought for {{NoCoins|{{GEP|Woodcutting accumulator}}}} each<br>
+If woodcutting accumulators are bought on the GE, this gives them a cost of {{NoCoins|{{GEP|Woodcutting accumulator}} / 2500}} coins/XP.
+|-
+| {{plink|Cadantine incense sticks}}
+| Each potency level of cadantine incense sticks provides a 2.5% chance to not exhaust a tree, up to a maximum 10% chance. 
+| {{sc|Firemaking|65}}
+|}
+
+===Generic experience boosts===
+Most experience-boosting effects that apply to all skills also apply to Woodcutting. This includes but is not limited to the following boosts: 
+{{Generic experience boosts|inspire=effort}}
+
+==Quests for Woodcutting experience==
+{{Main|Quests/Experience rewards#Woodcutting}}
+<!-- Edit at Template:Woodcutting Experience Rewards table -->
+{{Woodcutting Experience Rewards table}}
+
+==Money-making using the Woodcutting skill==
+{| class="wikitable sortable autosort=2,d align-right-2 align-right-4"
+|+ Woodcutting [[money making guide]]s
+!Method
+!Profit
+!Skill
+!Experience
+!Members
+|-
+{{#dpl:
+|namespace=
+|uses=Template:Mmgtable
+|titlematch=%Cutting%log%
+|include={Mmgtable}/row2
+|format=,,\n
+|allowcachedresults=true
+}}
+|}
+
+{{Training guides}}
+[[Category:Woodcutting]]

@@ -1,0 +1,351 @@
+{{See also|Free-to-play Dungeoneering training}}
+{{toc|right|limit=2}}
+[[File:Dungeoneering.png|left]]
+This guide covers the most efficient methods of training [[Dungeoneering]] as a [[member]].
+
+To skip some early levels, you can obtain a total of 50,000 Dungeoneering XP by finding [[necklace trinket]]s after the short quest [[You Are It]]. Finding the trinkets has no level requirement if you know the locations already.
+
+==Completing dungeons==
+[[File:Dungeoneering party interface.png|thumb|175px|The party interface; click 'Form party' to continue]]
+Dungoneering mostly revolves around completing runs of dungeons. They can be completed solo or as a group; an efficient group can complete dungeons faster and increase experience per hour. Other players training Dungoneering can usually be found on world 77.
+
+Travel to [[Daemonheim]] to get started. The easiest way to reach it for the first time is by walking north from [[Fort Forinthry]] along the [[Wilderness]] coast. When you arrive, speak to the [[Dungeoneering tutor]] who will provide you with a [[ring of kinship]] and provide a short tutorial. You can get to Daemonheim quickly in the future by right-clicking the ring and clicking Teleport.
+
+To run a dungeon, you should first right-click the ring of kinship and click ''Open Party Interface'' and then ''Form Party'', or join an existing party. The interface allows you to select the [[floor]] and [[complexity]]; floors have themes (which determine what monsters spawn) and specific level requirements, and the complexity determines how simple the dungeon is. When you first start Dungoneering, you will only be able to do floor 1, low complexity.
+
+Once your party is ready, click on one of the entrances to the left or right of the doorway immediately after the [[Fremennik banker]] to enter the dungeon. There are supplies and food on the table next to you when you arrive. You should bind and equip a weapon (talk to the [[Smuggler]] for bind setups) and then complete the dungeon by progressing through each room until you reach and kill the boss. Some doors require keys to unlock, which can be found on the floor in other rooms in the dungeon, and some require proficiency in a skill. Being a higher level in a skill reduces the failure rate of trying to open that skill's door.
+
+After you complete a floor, you will receive experience, [[Dungoneering tokens]] and unlock access to the next floor, which you can run provided you have the level requirement. Running a floor for the first time grants bonus experience, so you should always run your highest floor. Higher floors are more difficult but grant more experience. Dungoneering tokens can be spent to upgrade [[#Passive effects|passive effects]] that are active while you are in a dungeon, and in the [[Daemonheim Rewards]] for useful items such as [[chaotic equipment]] and many useful tools for the [[tool belt]] like the [[charming imp]] or [[bonecrusher]].
+
+You will be able to choose the size of the dungeon when you enter; larger dungeons provide more experience but can take significantly longer. It is recommended to run small size dungeons until at least floor 18 to be most efficient.
+
+Being proficient in [[#Other skills in dungeons|other skills]] is a good idea as dungeons can contain a variety of skill doors. These doors can be opened successfully by any player, but the chance increases the closer you are to the level of the door. If your skill level is higher than the level required for the door, you are guaranteed to succeed in opening it. Other skills also allow you to craft better weapons, armour, and tools while in a dungeon. You can train skills in a dungeon in the same way as you would outside of one, usually at far higher experience rates, though any resources gathered cannot be brought out.
+
+===Tips===
+* Always complete floors at '''high complexity''' once it becomes available, as low complexity has a large experience penalty.
+* As you reach higher Dungeoneering levels, '''try and rush the lower floors''' - avoid wasting too much time on bonus rooms.
+* Add the highest tier of tools you find to your [[Dungeoneering/Tool belt|tool belt]] when you find them. Tools you do not have the requirement for can still be added and will act as the highest tier for your level.
+* [[Dungeoneering#Binding items|Bind]] the best weapons and armour that you find. More bind slots are unlocked at higher Dungoneering levels. You can also bind runes, arrows, and other ammo in a separate slot. Completing [[Salt in the Wound]] allows you to bind more ammo.
+* Binding [[law rune]]s is a good idea so that you can use the [[Group Gatestone Teleport]] spell (the [[Daemonheim achievements#Medium achievements|medium Daemonheim achievements]] also provide some).
+* For the best experience on deeper floors, run them as large dungeons with a party size of 5 and party size difficulty of 5 (referred to as 5:5). If you are solo, medium sized dungeons are likely more efficient. Open as many doors as possible, even if they're not on the critical path for the boss room.
+* [[Guardian door]]s require killing all monsters in the room, while any other type of door does not. Unless you need the combat XP or food, there's no need to clear rooms of monsters.
+* Dying adds a -6% experience penalty per death (up to -24%), so prioritise survival and picking up food.
+* Consider picking up food as you go along, in case you come across a harder boss such as the [[Skeletal trio]] or [[Runebound behemoth]].
+* You can create potions with [[Herblore]], like [[defence potion (Dungeoneering)|defence potion]]s, to boost stats before facing the boss. This is only worth it if the floor is particularly challenging. Potions can be bound if you have completed the [[medium Daemonheim achievements]].
+* Inspect a room before entering it. Do not enter a room unless you know you can open the doors or there is a key inside of it.
+* All players in the dungeon can see your chat messages even if you are on the other side of the dungeon.
+* The critical path of a large dungeon typically consists of only 5 to 8 key doors, though this does not include the keys found on the ground.
+
+===Buffs===
+Each time you complete a floor, you will be awarded with a passive buff for future dungeons. The buffs are granted in this order, cycling back to the start after the floor XP boost:
+
+# +1% Death Penalty Reduction
+# +2% Extra Resource Chance
+# +1% Skilling XP Boost
+# +1% Damage Reduction 
+# +10% Floor XP Boost or +5% Large Floor XP Boost
+
+If you re-complete a floor you have already completed, another floor of the same theme (e.g Frozen) will be marked off, and if there are no more unticked floors for a theme then no buff will be awarded. Once every floor available to you at your current level has been marked off, the buffs are reset.
+
+Some players will play through all the floors available to them in order, such that by the time they reach the highest floors available to them they have the most floor buffs they can get, including a big floor XP boost. Other players may choose to only play the highest theme that is available to them, which would give more base XP for the floors that they complete, but less stacking XP boost.
+
+===Passive effects===
+{{Main|Ring of kinship/Passive effects}}
+The ring of kinship can be used to upgrade passive effects, which will greatly help your experience in dungeons. The effects include more accuracy with specific combat styles, more resources from gathering, and damage reduction. Each effect has ten tiers that increase the potency of it, with each tier costing Dungoneering tokens to unlock. To upgrade effects, right-click the ring of kinship and click ''Passive effects''. All unlocked effects are active at the same time.
+
+You should aim to regularly check your passive effects and upgrade them when you have enough Dungoneering tokens to do so.
+
+===Bind setups===
+You can bind items to your character, which means that these items can always be obtained at the start of the dungeon. 14 items (or 16 items with [[hard Daemonheim achievements]]) can be bound, excluding ammo. To bind an item, right-click it and click ''Bind''. All players can bind one item by default, increasing to a maximum of 5 at 120 Dungoneering. A single off-hand item can additionally be bound, along with up to two stacks of ammo. After the [[medium Daemonheim achievements]], a potion can be bound.
+
+Bound items can be managed by talking to the [[Smuggler]] in the starting room. You can drag bound items into loadout slots, and you can switch between loadouts at any time. There are 4 loadouts that you can use. You can destroy bound items by dragging them to the trashcan icon in the manage interface.
+
+All equipment up to tier 90 can be created by players with the necessary skill levels on any floor, while tier 99 equipment can only be found as drops from certain bosses or traded between players using the [[Smuggler#Storage|Smuggler's storage]] system.
+
+Effective binds can make the difference between quick, efficient dungeons and slow dungeons with multiple deaths, so it is important to make good use of them.
+
+<tabber>
+|-|
+Hybrid loadout=
+An efficient bind setup to use consists of a hybrid between Range and Magic combat, with Range being the primary style while Magic is used against monsters with strong Ranged defences, such as primal warriors and melee skeletons. Compared to a single-style setup, you do not need 3-4 defensive binds to survive, and it significantly speeds up getting through guardian doors. If you have significantly higher melee stats than magic, you may prefer to bind a melee weapon over a magic weapon.
+
+Suggested ammo binds when using this loadout are arrows (if using a bow) and law or cosmic runes for teleports. As you only have one bind slot for off-hand items, it is suggested that you use at least one two-handed weapon from each style, e.g. a bow if you're using dual-wield magic or a staff if you're using knives.
+
+When using Ranged, prioritise upgrading the '''Sniper''' role for increased accuracy if using a bow, or '''Keen-Eye''' (to reduce enemy defence)/'''Desperado''' (for increased damage) if using knives. When using Magic, upgrade the '''Blitzer''' role first for increased accuracy. If you are using melee, consider upgrading the '''Berserker''' role instead.
+
+* '''Levels 1-20:''' Bind the best ranged weapon you can access. At 90 Ranged, the best bow is the craftable [[grave creeper longbow]]. Longbows are superior to shortbows as they have higher attack range. [[Primal knife|Primal knives]], dropped by [[Icy Bones]], are also a strong option, though their [[Off-hand primal knife|off-hand]] counterparts will not be available to you until level 77 Dungeoneering.
+
+* '''Levels 20-50:''' At this level range you can access the [[Sagittare]] boss, which drops the tier 99 [[sagittarian longbow]]. Add a defensive bind when you unlock your second slot. This should be the best leather body you can bind ([[tyrannoleather body]] at 90+ Ranged and Defence, as you cannot currently access the [[Hope devourer]] boss that drops the tier 99 body). If you encounter a rare slayer drop, such as a [[shadow silk hood]] or a [[blood necklace]], you may prefer to swap out the body for it.
+
+*'''Levels 50-90:''' Your priority shifts to a magic weapon, or melee if your melee levels are much higher than your Magic level. The best staff available at this point is the [[celestial catalytic staff]], dropped from the [[unholy cursebearer]], while the best dual-wield set you can have consists of the [[celestial catalytic wand]] and [[Celestial catalytic orb|orb]], dropped by [[Astea Frostweb]] and [[Lexicus Runewright]] respectively. If you choose to use a melee, any primal weapon will suffice (such as a [[primal maul]]). If using knives, the [[Necrolord]] boss you can encounter from level 77 Dungeoneering drops [[Off-hand primal knife|off-hand primal knives]].
+
+* '''Levels 90+:''' At this point, it is most efficient to bind offensive and/or utility items. A blood necklace is a good choice, as its damage boost and healing can speed up floors. A shadow silk hood is another common utility bind.
+|-|Melee loadout=
+When using melee, it is recommended to upgrade the '''Berserker''' or '''Tactician''' role for increased accuracy when using two-handed or one-handed weapons respectively.
+
+* '''Levels 1-20:''' Nearly any melee weapon can be used effectively. At this level, bind the best two-handed weapon or dual-wield set that you can. For ammo, bind either the best arrows you can use or law runes for teleporting. [[Celestial surgebox]] is not recommended as an ammo bind, as it only provides air runes whereas the wooden staves provide all elemental runes.
+
+* '''Levels 20-50:''' Your second bind slot should be used for an armour bind, such as either the best available platebody, or a [[shadow silk hood]]. The hood should only be bound if you have less than 80 Defence, as it is only useful in certain situations, gives no defence for bosses and the majority of guardian doors, and is frequently disabled by mages. If you find the [[blood necklace]], it will provide a substantial melee bonus. You may choose to bind this over a platebody, as it is significantly difficult to obtain.
+
+* '''Levels 50-90:''' Choosing another armour bind for your third slot can often help improve the efficiency of [[Dungeoneering/Doors|guardian doors]] and bosses. The best available platebody used together with a shadow silk hood can improve your survivability, but an offensive item will increase damage. Recommended binds are a blood necklace, platelegs/plateskirt, and an off-hand weapon, which will allow the use of dual-wield abilities such as [[Flurry]] and [[Bladed Dive]].
+
+* '''Level 90+:''' As most players begin to maximise efficiency at Dungeoneering at this level, their fourth and fifth slots are usually devoted to offensive binds of additional combat styles and can be a wide range of extra items, such as a shortbow, staff, or blood necklace if not already bound.
+|-|Ranged loadout=
+When using ranged, it is recommended to upgrade the '''Desperado''' role for increased damage.
+
+* '''Levels 1-20:''' Bind the best bow (with arrows) or knives you can use. Longbows have a higher attack range than shortbows.
+
+* '''Levels 20-50:''' Your second bind should either be the best leather body you can wear or the [[shadow silk hood]]. The leather body will provide a much-needed life point boost and resist magic attacks, but the shadow silk hood could potentially reduce a decent amount of much-unwanted melee/ranged damage to you. At level 45 Dungeoneering, you can fight [[Sagittare]] and potentially obtain his [[Sagittarian longbow]] and arrows.
+
+* '''Levels 50-90:''' The third bind could be either leather chaps or the shadow silk hood. At level 71 Dungeoneering, you can fight the [[Skeletal trio]] and potentially obtain a [[Sagittarian shortbow]] and arrows. If using knives, at level 77 you will be able to fight [[Necrolord]] and obtain his [[Off-hand primal knife|off-hand primal knives]]. Alternatively, if you come across a Soulgazer and are lucky enough to obtain the [[hexhunter bow (Dungeoneering)|hexhunter bow]], bind that instead, as it provides a significant damage boost against magic-classed enemies while being only slightly weaker than other ranged weapons. The [[blood necklace]] provides a ranged bonus.
+
+* '''Level 90:''' At this point the only binds left for a ranger are different leather armour pieces, or the previous things they didn't bind beforehand.
+
+* '''Level 120:''' At this point, you should have at least found one hexhunter bow (a possible replacement for a shortbow) and/or a blood necklace.
+|-|Magic loadout=
+When using magic, it is recommended to upgrade the '''Blitzer''' ring class for increased accuracy.
+
+* '''Levels 1-20:''' Bind the best staff or wand/orb set you can use. All staves and wands carved from branches within Daemonheim provide an unlimited amount of each elemental rune. The [[doomcore staff]] and [[celestial catalytic staff]] also share these properties. At this level range, Astea Frostweb drops the [[celestial catalytic wand]], but you will need at least level 39 Dungeoneering to find a corresponding off-hand.
+
+* '''Levels 20-50:''' The next bind should either be the best robe top you can wear, or the [[shadow silk hood]]. The robe top will provide a much needed life point boost and help resist melee attacks, but the shadow silk hood could potentially reduce a decent amount of much unwanted ranged damage to you. At level 29 Dungeoneering, you unlock the ability to fight the [[Unholy cursebearer]] to potentially obtain its [[celestial catalytic staff]] drop, the highest level staff in-game with a level 99 Magic requirement as well as providing unlimited elemental runes. If using dual wield, at level 39 you will be able to access [[Lexicus Runewright]], who drops the [[celestial catalytic orb]].
+
+* '''Levels 50-90:''' The third bind could either be a robe bottom or the shadow silk hood. Alternatively, the [[blood necklace]] can be bound for its magic bonus and healing ability.
+
+* '''Level 90-120:''' At this point, the only options left for a magic setup are the different robe pieces, or the previously mentioned items which aren't currently bound.
+|-|Necromancy loadout=
+{{Sectstub}}
+</tabber>
+
+===Helpful terminology===
+{{Main|Dungeoneering/Abbreviations|l1=Abbreviations}}
+When playing in a group, it is useful to know some common abbreviations and terminology that people will use to describe items, bosses, and puzzles. An expanded list can be found on [[Dungeoneering/Abbreviations]], but some of the most common terms include:
+
+{| class="wikitable"
+|-
+!Abbreviation
+!Meaning
+|-
+|g1/g2
+|Personal gates 1 and 2; used to denote which gate has been used for a particular door
+|-
+|gd
+|Guardian door
+|-
+|gt
+|"Group teleport," or "[[group gatestone]]"
+|-
+|de
+|"Dead end"
+|-
+|[X] g/ gtd [X]/g8d [X]/gated [X]
+|Personal gatestone dropped at X location, usually with regards to a key or skill door.
+|-
+|ht/base
+|Cast [[Home teleport]] OR used to direct team to a location using the home/base as a reference point.
+|-
+|mgt [destination]<br />''or''<br />mgt [player]
+|"Move group teleport." Move the group gatestone to the target destination or player. Target player should drop a personal gate stone at their current location, teleport to the group gatestone, pick it up, and return to their personal gatestone.
+|-
+|hgt
+|"Hold group teleport/gatestone"
+|-
+|gt [skill]/ggs [skill]
+|Teleport to the group gatestone and open the skill door mentioned (usually level and skill are announced, i.e. "gt 99 [[Construction|con]]"). The abbreviation "ggs" is usually only used by lower level dungeoneers.
+|-
+|path [door]
+|Open the door (i.e. "crimson wedge" or "cw") and "path" it (follow it until it dead-ends).
+|-
+|crit/critical path
+|Critical path (the path that leads to the boss)
+|-
+|bon/b path/bo
+|Bonus path
+|-
+|b/boss
+|Boss (called as soon as it is found), although it is recommended to specify the boss encountered; see [[Dungeoneering/Abbreviations#Boss abbreviations|Boss abbreviations]].
+|}
+
+===Tier 99 item hunting===
+After reaching level 99 in a combat skill, you may want to look for tier 99 equipment.
+
+The only way to acquire tier 99 equipment is to kill specific boss monsters and obtain its drop. However, the chances of the drop being tier 99 is quite low if soloing the floors necessary to find the boss in the first place. The chances can be increased by inviting more people and increasing the difficulty. You can also select the boss you'd like to fight if you have completed the [[Daemonheim achievements]]. Some tips for finding tier 99 items are:
+
+* Join a large size floor of the theme you want that someone is advertising. If the floor has maxed settings (high complexity, large dungeon size, 5 party size difficulty), it is highly likely the boss will drop a tier 99 item. However as it can take a lot of time to complete a large size floor, the boss may not be the boss you wanted to kill, and there might be another person hunting these items, this may not be the best option.
+* Another method could be to host an "item hunt party". You will advertise the item you want to hunt (e.g. "Arrow hunt" or "Maul hunt") and acquire four other people that wish to help. You will typically run small sized dungeons, with maximum complexity and difficulty, rushing them to try and find the item. If you are the host and one of the other members happens to get the drop instead, ask them politely for the item and they might trade it to you.
+* [[Dungeoneering/Hard mode|Hard mode]] floors will have a much higher chance of tier 99 equipment being dropped from the boss, at the cost of more time spent clearing the floor.
+
+===Other skills in dungeons===
+You do not need any additional skills to do Dungoneering, however having higher levels in other skills can greatly improve your efficiency, not least as it will increase your chance at succeeding in passing through a skill door. It is also possible to train some skills efficiently at higher experience rates than outside of Daemonheim, especially gathering skills like [[Divination]].
+
+* {{scl|Defence|link=Dungeoneering/Defence}}: The [[shadow silk hood]] requires level 45 and is useful for running past groups of monsters. Higher defence levels allow you to equip higher tier armour, up to tier 99. Monsters are stronger in deeper floors and at higher party sizes.
+
+* {{scl|Herblore|link=Dungeoneering/Herblore}}: Potions can be created in a dungeon. The highest level potion, the [[strong survivalist's potion]], requires 99 Herblore.
+
+* {{scl|Fishing|link=Dungeoneering/Fishing}}: Fishing spots can be found in a dungeon, though fishing can be slow. The highest level, [[cave moray]], required 90 Fishing. Players who unlock baitless fly fishing in the [[Aquarium]] also unlock it in Daemonheim. Fishing is required to complete the pondskater room and the fish ferret puzzle room.
+
+* {{scl|Cooking|link=Dungeoneering/Cooking}}: Raw food can be cooked. Level 90 is required for [[cave moray]]s, but higher levels will significantly decrease burning. Creating fires with higher tier logs in [[Daemonheim]] reduces the burning chance, so using a gravecreeper fire will have a much lower chance of burning compared to tangle gum. For efficiency, your Cooking level should be near or equal to your Fishing level. Cooking is also required in several puzzle rooms. Players who own the [[Cooking cape]] and place it on the [[skillcape rack]] in [[Anachronia base camp]] will have 0% burn rate.
+
+* {{scl|Prayer|link=Dungeoneering/Prayer}}: Level 43 Prayer allows for the use of [[protection prayers]]. Having access to [[Soul Split]] is especially useful for survivability and can reduce the amount of food required.
+
+* {{scl|Magic|link=Dungeoneering/Magic}}: Level 32 for the [[Create Gatestone]] spell and 64 for the [[Group Gatestone Teleport]]. These two spells are almost essential in larger dungeons, and it is recommended to have least 64 Magic before starting Dungeoneering.
+
+* {{scl|Fletching|link=Dungeoneering/Fletching}}: Fletching can be used to craft weapons and armour. If you have at least 40 Magic and 48 Fletching, you can craft catalytic staves and wands from their unimbued spinebeam equivalents.
+
+* {{scl|Runecrafting|link=Dungeoneering/Runecrafting}}: You can craft [[cosmic rune]]s at 27 Runecrafting, and [[law rune]]s at 54 Runecrafting for teleport spells. At level 44, you could craft [[fire rune]]s and [[nature rune]]s to [[High level Alchemy|alchemise]] drops for more coins than the smuggler will buy them for.
+
+* {{scl|Slayer|link=Dungeoneering/Slayer}}: Slayer monsters appear more frequently with larger parties. Having a higher Slayer level allows you to fight unique monsters such as the [[Night spider]] for a chance at a [[shadow silk hood]], and [[Soulgazer]]s for their [[hexhunter bow (Dungeoneering)|hexhunter bow]], a tier 98 ranged weapon that is extremely powerful. The [[blood necklace]] from [[Edimmu (Dungeoneering)|Edimmu]] is also very useful.
+
+* {{scl|Construction|link=Dungeoneering/Construction}}: Construction allows you to build new facilities in the starting room. The highest requirement is 75 Construction, which lets you construct a prayer altar.
+
+* {{scl|Summoning|link=Dungeoneering/Summoning}}: The highest Summoning level requirement is 99, for creating [[sachem skinweaver]]s, understanding the Hoardstalker in a puzzle room and for dismissing rogue familiars. Summoning familiars are not used in most cases unless a [[Warped Gulega]] is encountered, as most boss monsters will die fairly quickly with sufficient gear.
+
+* {{scl|Divination|link=Dungeoneering/Divination}}: Many portents can be transmuted in a dungeon, such as the [[portent of passage X]] at 97 Divination. granting you 100% chance to open doors that are within 20 levels higher than your current skill level. You can also use the ''Time-worn Memories'' buff from [[Memorial to Guthix]], unlocked with the [[Elder Sword engram]], to quadruple the experience you gain from converting memories while in a dungeon.
+
+* {{scl|Archaeology|link=Dungeoneering/Archaeology}}: You can use [[relic powers]] to enhance individual skills and combat inside Daemonheim, including the [[Deathless]] and [[Inspire Love]] relic powers at level 91 and 116 Archaeology respectively. The Deathless relic power allows the player to die within Daemonheim without penalty while the Inspire Love relic power gives a 2% boost to Dungeoneering experience points.
+
+==Alternative methods of gaining experience==
+===Sinkholes===
+[[File:Sinkhole entrance.png|right|150px]]
+{{Main|Sinkholes}}
+The Sinkholes [[Distraction and Diversion]] is a short, five-player raid that can be completed twice daily. It allows players to receive [[Sinkholes/Lamp experience|Dungeoneering experience from reward lamps]], in addition to [[Dungeoneering token|tokens]]. It can be difficult to find public groups to complete them, so Sinkholes now require active coordination with other players (or being simultaneously logged into more than one account) to begin.
+
+===Elite Dungeons===
+[[File:Dragonkin Laboratory.png|thumb|The Dragonkin Laboratory]]
+{{Main|Elite Dungeons}}
+Elite Dungeons provide large amounts of Dungeoneering experience and tokens for killing certain enemies within them, but require high level (80+) combat stats to do efficiently. With a team of three, it is possible to get upwards of 130,000 Dungeoneering experience per hour killing only early mobs and mini-bosses. This method is particularly good if trying to gather large amounts of Dungeoneering tokens and/or fragments for the elite skilling outfit. For players with high combat stats, this is the fastest method of gaining Dungeoneering tokens and experience for early Dungeoneering levels.
+
+* [[Temple of Aminishi]] ([[Temple of Aminishi/Strategies|strategy guide]])
+* [[Dragonkin Laboratory]] ([[Dragonkin Laboratory/Strategies|strategy guide]])
+* [[The Shadow Reef]] ([[The Shadow Reef/Strategies|strategy guide]])
+* [[The Zamorakian Undercity]] ([[The Zamorakian Undercity/Strategies|strategy guide]])
+
+If you are new to Elite Dungeons, the Dragonkin Laboratory is widely regarded as the most beginner friendly.
+
+===Resource dungeons===
+{{Main|Resource dungeon}}
+Entering a resource dungeon for the first time grants Dungoneering experience, with higher level dungeons rewarding more. You can leave or teleport out after entering it. For lower levels (1-20), it is guaranteed that you will level up 1-5 levels per visit to a unique dungeon. You can check which resource dungeons you haven't entered yet by viewing the [[Very Resourceful]] achievement through the [[Hero]] interface.
+
+===Daemonheim Dig Site===
+{{Main|Daemonheim Dig Site}}
+Starting at level 77 [[Archaeology]], players can complete the [[Dragonkin V]] collection to be awarded with two [[large dungeoneering token box]]es. The token boxes can then be opened and traded for [[Dungeoneering experience]] at the [[Daemonheim Rewards]] shop at a rate of 1:1. It is recommended to only open enough token boxes until the next level is reached as the amount of tokens obtained by opening the token boxes will scale with the player's Dungeoneering level.
+
+At level 87 Archaeology, players can optionally complete the [[Dragonkin VI]] collection, which also awards two large dungeoneering token boxes.
+
+At level 120 Dungeoneering and 99 Archaeology, using all possible boosts and trading in all tokens for experience, this method can achieve over 100,000 Dungeoneering experience per hour with no combat involved.
+
+==Useful items==
+{| class="wikitable sortable align-center-1 align-center-4 align-center-6"
+! colspan="2" style="min-width: 200px;" | Item
+! Effect
+! Slot
+! class="unsortable" | Description
+! Requirements
+|- class="sortbottom"
+! colspan="6" | High priority
+|-
+| data-sort-value="Gorajan trailblazer outfit" | {{nowrap|{{plinkp|Frozen gorajan trailblazer head}} {{plinkp|Furnished gorajan trailblazer head}}<br>{{plinkp|Abandoned gorajan trailblazer head}} {{plinkp|Occult gorajan trailblazer head}}}}
+| [[Gorajan trailblazer outfit]]s
+| Various
+| {{nowrap|{{plinkp|Head slot|size=30}} {{plinkp|Torso slot|size=30}}<br>{{plinkp|Legs slot|size=30}} {{plinkp|Gloves slot|size=30}}<br>{{plinkp|Feet slot|size=30}}}}
+| Wearing a full [[Frozen gorajan trailblazer outfit|frozen]], [[Furnished gorajan trailblazer outfit|furnished]], [[Abandoned gorajan trailblazer outfit|abandoned]], or [[occult gorajan trailblazer outfit]] provides the following benefits:
+* 5% experience boost to all skills within [[Daemonheim]].<ref group="b">This includes experience received at the end of a floor. It stacks multiplicatively with the 5% base experience boost from the outfit for a total of about +10.2% Dungeoneering experience at the end of a floor.</ref>
+* 5% base experience boost for the floor (also increases tokens earned).
+* 5% reduced depletion rate on skilling nodes.
+* "Ice walking boots" passive effect that stops the player from slipping on ice within frozen floors.
+* 10% chance of not using up a [[Dungeoneering lock melter]].
+* 3 additional daily [[Sinkholes|Sinkhole]] teleports.
+| {{sc|Dungeoneering|80}}<br>{{sc|Invention|20}}
+|-
+| data-sort-value="Warped gorajan trailblazer outfit" | {{nowrap|{{plinkp|Warped gorajan trailblazer head}} {{plinkp|Warped gorajan trailblazer body}}<br>{{plinkp|Warped gorajan trailblazer legs}} {{plinkp|Warped gorajan trailblazer hands}}<br>{{plinkp|Warped gorajan trailblazer feet}}}}
+| [[Warped gorajan trailblazer outfit]]
+| Various
+| {{nowrap|{{plinkp|Head slot|size=30}} {{plinkp|Torso slot|size=30}}<br>{{plinkp|Legs slot|size=30}} {{plinkp|Gloves slot|size=30}}<br>{{plinkp|Feet slot|size=30}}}}
+| Wearing the full [[warped gorajan trailblazer outfit]] provides the following benefits:
+* 7% discount on the [[Daemonheim Rewards]] shop.
+* 7% experience boost to all skills within [[Daemonheim]].<ref group="b">This includes experience received at the end of a floor. It stacks multiplicatively with the 7% base experience boost from the outfit for a total of about +14.5% Dungeoneering experience at the end of a floor.</ref>
+* 7% base experience boost for the floor (also increases tokens earned).
+* 7% reduced depletion rate on skilling nodes.
+* 7% damage boost to all combat in Daemonheim.
+* +3 level boost to all stats while Dungeoneering (excluding Dungeoneering and [[Dungeoneering/Summoning|Summoning]]). This functions similar to [[perfect plus potion]]s, reapplying the boost every 15 seconds.
+* Increased spawn rate of [[Dungeoneering/Slayer|slayer creatures]].
+* "Ice walking boots" effect that allows the player to walk freely on ice in the icy floor puzzle and [[Plane-freezer Lakhrahnaz]]'s boss room.
+* Ability to skip a puzzle room in a dungeon once per party per floor by clicking on a locked door in a puzzle room.
+* 20% chance of not using up a [[Dungeoneering lock melter]].
+* 3 additional daily [[Sinkholes]] teleports.
+* Dungeoneering lamps from Sinkholes give 10% additional experience.
+| Full [[Frozen gorajan trailblazer outfit|frozen]], [[Furnished gorajan trailblazer outfit|furnished]], [[Abandoned gorajan trailblazer outfit|abandoned]], and [[occult gorajan trailblazer outfit]]s
+|-
+| data-sort-value="Daemonheim achievements" | [[File:Daemonheim - Easy achievement icon.png|link=Easy Daemonheim achievements]]<br>[[File:Daemonheim - Medium achievement icon.png|link=Medium Daemonheim achievements]]<br>[[File:Daemonheim - Hard achievement icon.png|link=Hard Daemonheim achievements]]<br>[[File:Daemonheim - Elite achievement icon.png|link=Elite Daemonheim achievements]]
+| [[Daemonheim achievements]]
+| Various
+| Passive
+| Grants various effects within [[Daemonheim]]. Useful benefits include getting teleport runes at the start of each dungeon with the [[medium Daemonheim achievements]], or an extra gatestone teleport with the [[elite Daemonheim achievements]].
+| [[Daemonheim achievements]]
+|-
+| {{plinkp|Shadow's Grace|size=32}}
+| [[Shadow's Grace]]
+| Improved mobility
+| {{plinkp|Relic power|pic=Monolith energy icon|size=30}}
+| Reduces the cooldown of [[Surge]], [[Escape]], [[Dive]], [[Bladed Dive]] and [[Barge]] by 50%. This allows for greater mobility inside Daemonheim, where augmented items cannot be used.
+| {{sc|Archaeology|67}}
+|- class="sortbottom"
+! colspan="6" | Low priority
+|-
+| {{plinkp|Perfect juju dungeoneering potion}}<br>{{plinkp|Perfect plus potion}}
+| [[Perfect juju dungeoneering potion]]<br>[[Perfect plus potion]]
+|
+* +5% damage
+* Increase journal page chance
+* +2 invisible skill levels for opening doors
+| {{plinkp|Herblore|size=30}}
+| Increases damage within [[Daemonheim]] by 5%, increases the chance of obtaining [[Dungeoneering journals|journal pages]], and grants a hidden two-level boost for opening [[Dungeoneering/Doors|skill doors]] to all skills. The potion cannot be taken into Daemonheim, but its effect will still function if a dose is taken before entering Daemonheim.
+| None
+|- 
+| {{plinkp|Deathless|size=32}}
+| [[Deathless]]
+| No penalties from deaths
+| {{plinkp|Relic power|pic=Monolith energy icon|size=30}}
+| Prevents any penalties received from death in dungeons.
+| {{sc|Archaeology|91}}
+|-
+| {{plinkp|Dungeoneering lock melter}}
+| [[Dungeoneering lock melter]]
+| Bypass a door's requirement
+| {{nowrap|{{plinkp|Inventory|pic=Backpack icon|size=30}}/{{plinkp|Pocket slot|size=30}}}}
+| Allows the player to unlock any non-key dungeon door that they do not meet the requirements to open. Consumed upon use.
+| {{sc|Invention|70}}
+|-
+| {{plinkp|Perfect juju herblore potion}}<br>{{plinkp|Perfect plus potion}}
+| [[Perfect juju herblore potion]]<br>[[Perfect plus potion]]
+| +10% chance to find combination potion recipes
+| {{plinkp|Herblore|size=30}}
+| Increases the chance of finding a [[Unreadable page|combination potion recipe]] by 10% within [[Daemonheim]]. The potion cannot be taken into Daemonheim, but its effect will still function if a dose is taken before entering Daemonheim.
+| None
+|-
+| {{plinkp|Dungeoneering master cape}}<br/>{{plinkp|Dungeoneering cape}}
+| [[Dungeoneering cape]]
+| Wearable cape
+| {{plinkp|Back slot|size=30}}
+| Can be worn within [[Daemonheim]] as a back slot item, providing the user with the regular cape stats within the dungeon.
+| {{sc|Dungeoneering|99}}
+|-
+| {{plinkp|Elder overload salve|link=Stat boosting potion}}
+| [[Stat boosting potion]]s
+| Increased stats
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| [[Overload]]s and other stat boosting potions can be consumed before entering a floor and their effects will persist inside.
+| None
+|}
+<references group="b"/>
+
+===Generic experience boosts===
+Most experience-boosting effects that apply to all skills also apply to Dungeoneering. This includes but is not limited to the following boosts: 
+{{Generic experience boosts|inspire=love}}
+
+==Quests for Dungeoneering experience==
+{{Main|Quests/Experience rewards#Dungeoneering}}
+<!-- Edit at Template:Dungeoneering Experience Rewards table -->
+{{Dungeoneering Experience Rewards table}}
+
+{{Dungeoneering}}
+{{Training guides}}

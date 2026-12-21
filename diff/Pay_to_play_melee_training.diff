@@ -1,0 +1,17 @@
+--- Pay-to-play melee training @ 37296977 (2026-11-26T08:04:28Z)
++++ Pay-to-play melee training @ 37358484 (2026-12-20T03:15:18Z)
+@@ -1,6 +1,5 @@
+ {{External|os}}
+ {{Otheruses|the members' guide|the free players' guide|Free-to-play melee training}}
+-{{Incomplete|Needs to be updated considerably due to changes to combat XP in 2023. Additionally, with Attack and Strength having gone to 120 as of the [[Combat Style Modernisation]] update, the guide only mentions levels 1-99; levels 99-120 (and beyond) would be appreciated.}}
+ {{toc|right|limit=2}}
+ [[File:Strength.png|left]]
+ This article provides information for [[members]] about effective ways to train the [[Attack]], [[Strength]], [[Defence]], and [[Constitution]] skills through [[melee]] combat. It contains some general training tips and suggestions for suitable [[bestiary|monsters]] to kill at a wide range of [[combat level]]s. In this article, monsters are sorted according to the level of the skill being trained, not their recommended overall combat level. 
+@@ -103,7 +102,6 @@
+ *** [[Super restore]]s and [[Prayer potion]]s, which directly restore prayer.
+ * The [[Saradomin godsword (passive)|Saradomin godsword]]'s passive effect (requires 70 [[Agility]]), Healing Blade, has a 25% chance of healing the player 3% life points and 3% prayer points every hit or special attack Healing Blade, which deals 75-275% ability damage and restores life points by half of the damage dealt and prayer points by 2.5% of it.
+ * [[Summoning familiars]] with healing effects, such as the [[bunyip]] and the [[unicorn stallion]].
+-* As a last resort, the [[Regenerate]] ability can be used to regenerate some hitpoints at the cost of adrenaline.
+ 
+ To reduce the amount of healing required, the following can be used:
+ *[[Protection prayers]], to reduce damage taken by 50%.

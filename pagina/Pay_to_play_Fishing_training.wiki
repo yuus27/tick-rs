@@ -1,0 +1,488 @@
+{{External|os|rsc=Fishing training}}
+{{Otheruses|members' methods of training the Fishing skill|non-members methods of training Fishing|Free-to-play Fishing training}}
+{{toc|right|limit=2}}
+[[File:Fishing.png|left]]
+This guide describes the most effective pay-to-play methods to train the [[Fishing]] skill. The experience rate estimates in this guide do not incorporate the use of any experience boosting items or bonus experience. They also assume that players do not bank the raw fish that they catch. Banking fish decreases the amount of experience players can gain per hour and, as most raw fish are not very valuable, is usually not worth the time taken from Fishing training. Players using the Evolution of Combat mode can drop raw fish by adding the raw fish to their [[action bar]] and pressing the associated keybind to drop the fish. As opposed to dropping items directly from the inventory using their right-click drop option, dropping raw fish via the action bar does not interrupt fishing.
+
+Fishing is a gathering skill which involves catching [[Fish|raw fish]] at [[fishing spot]]s. Fishing requires a range of tools such as [[crayfish cage]]s and [[fishing rod]]s, most of which can be bought from [[fishing shops]]. Players can add these tools to their [[tool belt]] by right-clicking them and selecting "Add to tool belt", so that they do not take up backpack space<ref>Before the [[Update:December 2nd Mega-Patch Notes|December 2nd Mega-Patch]] on [[2 December]] [[2026]], most tools were added to the tool belt automatically, so most older accounts already have them.</ref>. Catching some kinds of fish also requires players to use various types of bait, one of which is used up each time that a fish is caught. Levelling up the Fishing skill increases the rate at which players catch fish and gain experience while fishing.
+
+
+==Methods==
+===Summary===
+See [[Calculator:Fishing|here]] to calculate how many raw fish will be obtained during training.
+
+{| class="wikitable"
+!Levels
+!Method
+!Experience per hour
+!Notes
+!Alternative methods
+|-
+|1-20
+|Crayfish
+|11,500
+|
+|
+|-
+|20-40+
+|Fly fishing
+|17,000-57,000
+|
+|Players can gain equal experience rates through barbarian fishing between levels 58-70 Fishing.
+|-
+|45-70+
+|[[Wendlewick fish farm]]
+|60,000 (level 45) to 250,000 experience an hour at level 84
+|60,000 experience an hour at level 45, 90,000 at level 55, and more once shark and giant crayfish are unlocked at level 79 and 84.
+|Players may want to AFK Desert sole in Menaphos port district for 20-30k experience per hour.
+|-
+|70-93
+|Crystallise fly fishing
+|Up to 118,000 experience an hour with level 99
+|
+|If they do not have access to crystallise, players can train using barbarian fishing to gain around 63,000 experience an hour, with level 70 Fishing.<br />Start fishing in Menaphos at level 72 Fishing, for up to 85,000 experience an hour at level 99 Fishing.
+|-
+|66-99+
+|[[Raw ghostly sole|Ghostly Sole]]
+|Up to 100,000 experience per hour with level 99 Fishing.
+|
+|Ghostly Sole is slightly lower experience per hour; however, it is the longest AFK Fishing training method.
+|-
+|92-99+
+|[[Croesus Front]], Colonised Guards
+|Up to 200,000 experience per hour at level 99 Fishing with boosts
+|
+|
+|-
+|93-94
+|Prifddinas waterfall fishing
+|Up to 119,000 experience an hour, at level 99 Fishing.
+|
+|
+|-
+|94-99+
+|Fishing Frenzy
+|Over 285,000 experience an hour, at level 99 Fishing.
+|
+|Continue fishing at Prifddinas Waterfall<br />Start fishing wobbegongs at level 96 Fishing for up to 137,000 experience an hour, at level 99 Fishing.
+|}
+
+===Levels 1-20===
+[[File:Raw crayfish detail.png|right|60px]]
+At level 1 Fishing players should begin catching [[raw crayfish]]. Fishing crayfish gives around 11,500 Fishing experience an hour between levels 1 and 20 Fishing. Assuming a player has no previous experience in the Fishing skill, they should be able to achieve these levels in around 23 minutes. Locations to catch crayfish include east of [[Lumbridge Church]] and along the northern shore of the lake in [[Taverley]]. No bait is required when catching crayfish.
+{{clear}}
+
+===Levels 20-70===
+[[File:Raw trout detail.png|right|120px]]
+At level 20 Fishing players should start training by fly fishing [[raw trout]]. At level 30 Fishing players gain the ability to catch [[raw salmon]] and will begin to catch a mix of both trout and salmon while fly fishing. This gives between 17,000 and 57,000 Fishing experience per hour, with level 20-70 Fishing. [[Feather|Feathers]] are the required bait for fly fishing. Up to 1,000 feathers per day can be purchased from many fishing shops for 6 coins each. Vendors also stock 5 [[feather pack]]s, each containing 2,000 feathers at a cost of 15,000 coins each (7.5 per feather). There are several locations where players can fly fish trout and salmon, including east of [[Gunnarsgrunn]], at the [[River Lum]] in [[Lumbridge]], and in [[Shilo Village (location)|Shilo Village]] (if the [[Shilo Village]] quest has been completed). To fly fish, players must use the "lure" option, as opposed to the "bait", on fishing spots found in these locations.
+
+From level 58 Fishing onward players may begin to catch both [[leaping trout]] and [[leaping salmon]] using [[Barbarian training|barbarian fishing]] techniques. Catching these fish gives the same amount of Fishing experience per fish caught as catching raw trout and raw salmon. Also, fish are caught at a similar rate using both barbarian fishing techniques and through fly fishing. This means that the two methods give a similar experience rates between levels 58 and 70 Fishing. Barbarian fishing requires level 30 in both [[Strength]] and [[Agility]] and grants small amounts of Strength and Agility experience for each fish caught. This method also allows the use of bait in place of feathers which works out cheaper when purchasing from the Grand Exchange.
+
+{| class="wikitable"
+!Level
+!Experience per hour (fly fishing)
+|-
+|20
+|17,000
+|-
+|25
+|19,000
+|-
+|30
+|30,000
+|-
+|35
+|34,000
+|-
+|40
+|36,000
+|-
+|45
+|39,000
+|-
+|50
+|42,000
+|-
+|55
+|46,000
+|-
+|60
+|50,000
+|-
+|65
+|55,000
+|-
+|69
+|57,000
+|}
+''Note: Using strong fishing urns at 70 Fishing can yield up to 70,000 experience an hour.''
+
+===Levels 66-99+===
+At level 66 Fishing, players gain the ability to catch [[ghostly sole]] ([[Necromancy!]] quest required). Found in the [[City of Um]], there is one [[ghostly sole spot]] located at the [[Reflection Pool]] on the southern side of the map. This ghostly sole spot does not change location, or disappear, so players can use this as full "lobby timer AFK" method when paired with [[Sign of the porter|signs of the porter]] or the [[fury shark outfit]]'s consume option. For players that do not wish to use porters or don't have the fury shark outfit unlocked, there is a [[City of Um bank|bank]] close to the west. If you map a fish to a hotbar keybind you can drop the fish. Holding this key down does not stop the fishing interaction even after dropping the fish. Players can also use the 3rd teleport option on the [[passing bracelet]] "City of Um: Reflection Pool" to teleport a few steps from the fishing spot. At level 99 players can expect between 90,000 to 100,000 base experience.
+
+===Levels 70-93===
+At level 70 Fishing, players should continue to train by fly fishing raw trout and salmon if they are able to use the [[Crystallise]] spell and [[Light Form]] prayer to increase the experience gained from Fishing spots. This gives up to 118,000 experience an hour, with level 99 Fishing. If you use the Crystallise spell every 30 seconds, you can expect a maximum of 11,400 Magic experience per hour on top of the Fishing experience.
+
+=== Levels 70-72 ===
+[[File:Leaping sturgeon detail.png|right|100px]]
+At level 70 players gain the ability to catch [[leaping sturgeon]] and should begin training by barbarian fishing [[leaping trout]], [[leaping salmon]] and [[leaping sturgeon]] if they are unable to use Crystallise and Light Form. This gives around 63,000 experience an hour at level 70 Fishing. Players are also awarded 5, 6 or 7 experience each in both Strength and Agility each time they catch a leaping trout, leaping salmon or leaping sturgeon respectively. Barbarian fishing requires completion of the part of [[barbarian training]] which allows players to use a [[heavy fishing rod]]. Additionally level 45 Strength and Agility is required in order to catch all three types of fish. Feathers (costing {{coins|{{GEPrice|Feather}}}}) or [[fishing bait]] (costing {{coins|{{GEPrice|Fishing bait}}}}) are required to catch these fish. The only location where these fish can be caught is the lake near the hut of [[Otto Godblessed]] at the top of [[Baxtorian Falls]].
+
+=== Levels 72-93 ===
+[[File:Raw beltfish detail.png|right|100px]]
+At level 72 Fishing players can fish [[Raw desert sole|desert sole]], [[Raw catfish|catfish]], and [[raw beltfish|beltfish]] from fishing spots in [[Menaphos]]' [[port district|Port District]] or [[VIP skilling area]]. Partial completion of [[The Jack of Spades]] quest is required to be able to access Menaphos. Although fishing here is not as fast as fly fishing with Crystallise and doesn't give bonus Strength and Agility experience like Barbarian fishing, the player can gain [[Reputation (Menaphos)|reputation]] and the fishing spots are very close to a bank or deposit box (unlocked at tier 2 Ports reputation). The VIP skilling area is unlocked at tier 7 overall reputation: the fishing spots within this area deplete at half the rate of the fishing spots in the port district. At tier 8 reputation within the Port District the player's success chance while fishing is increased. Fishing in Menaphos yields around 85,000 experience an hour at level 99 Fishing without the reputation effects unlocked, and 120,000 with a full Fury Shark outfit and tier 8 reputation in the Port district.
+
+=== Levels 88-99+ ===
+[[File:Colonised Varrock guard (regular, 2).png|right|127px]]
+With at least 88, but preferably 92 [[Fishing]] for all nodes, players can begin training at the [[Croesus Front]] in [[Senntisten]], where colonised guards can be found and fished. While not the fastest experience per hour, if the player owns a full [[shark outfit]] (to consume the caught [[fungal algae]] and [[enriched fungal algae]]) and the upgraded [[Pontifex shadow ring]] (for various benefits) this method can be fairly relaxed and profitable. Depending on the level of attention paid, and luck with enriched spawns, the player can expect between 120,000 and 200,000 experience per hour at level 99 Fishing with boosts. With the Pontifex Shadow ring either worn or in the bank (requires the player to overcharge the ring with 5000 resonant anima of each [[Elder God Wars]] faction), the player will receive an [[Elder Trove]] in their inventory every 6 to 12 minutes, which can contain various rewards. Additionally the player will receive [[Resonant anima of Bik]] while fishing.
+
+This method is also useful for players, especially ironmen, who are looking to obtain a [[Pernix's quiver]] (be aware: you need to wear the fully upgraded Pontifex ring, unless the passive effect is unlocked, when opening the Troves).
+
+===Levels 93-94===
+[[File:Large crystal urchin detail.png|right|100px]]
+With at least level 93 Fishing players can begin training by [[Prifddinas Waterfall Fishing]]. As the waterfall is located within [[Prifddinas]], between the [[Crwys]] and [[Meilyr]] districts, completion of [[Plague's End]] is required to access it. Level 90 [[Ranged]], [[Agility]] and [[Strength]] are also required to use the grapple shortcut to get to the top of the waterfall. Players will need to bring a [[mithril grapple]] and a [[crossbow]] in order to use the grapple shortcut, if they have not previously built a [[Hidey-holes (Grapple)|hidey-hole]] at the waterfall. Alternatively, a player may use an [[enhanced grappling hook]] from their [[tool belt]].
+
+With level 93 Fishing players can fish at the low-level area to obtain [[small crystal urchin]]s. At level 95 players can fish at the mid-level area to gain [[medium crystal urchin]]s. With 97 Fishing players can fish at the high-level area to obtain [[large crystal urchin]]s.
+
+The crystal urchins that are obtained from fishing at the waterfall can be exchanged for [[crystal urchin point]]s to spend on rewards at the [[Prifddinas Waterfall Fishing Shop]]. With level 99 Fishing, a player can obtain a base rate of around 130,000 experience an hour from fishing at the high-level area. With buffs this can go up to 200,000 experience an hour. Additionally the player will obtain 317 large crystal urchins which would give them 951 crystal urchin points. 3,000 Fishing experience can be purchased for 300 crystal urchin points, so players can gain an additional 9,000 experience an hour, for a total of 139,000 base experience an hour.
+
+===Levels 94-99+===
+[[File:Fish (Fishing frenzy).png|right|250px]]
+With level 94 Fishing players can fish at [[Fishing Frenzy]] spots at the [[Deep Sea Fishing hub]]. This gives over 285,000 experience an hour at level 99 Fishing. The hub can be accessed by talking to [[Goomah]] at the [[Fishing Guild]]. Fishing Frenzy grants no fish. It has a streak mechanic where players must continually click on the rapidly moving spots in order to increase and maintain their streak. Streak is increased when experience is gained from the fishing spots and gives an experience bonus while participating in fishing frenzy. 1% experience boost is gained for every 10 streak; up to a maximum of 20% experience boost at 200 streak. The streak will be halved if the player is inactive for 6 seconds, and lost if the player logs out or leaves the area.
+
+While participating in Fishing Frenzy players may encounter NPCs that award fishing experience including: [[Seagull (Deep Sea Fishing)|seagulls]], [[Seasinger (Deep Sea Fishing, random event)|seasingers]], [[Captain Deathbeard]], [[Fisherman (Deep Sea Fishing)|fishermen]], and [[Pelican (Deep Sea Fishing)|pelicans]]. These can be interacted with to gain a small amount of Fishing experience; up to 1,940 at level 99. It is not advised that players engage in the area's random events, as doing so will cause them to lose their streak. Players may also randomly find helpful items while fishing, including:
+* [[Barrel of bait]], granting a 5-10% chance to gain an extra catch for 3 minutes.
+* [[Broken fishing rod]], granting a 5-10% bonus catch rate for 3-30 minutes.
+* [[Tangled fishbowl]], granting 5% extra fishing experience for 3-30 minutes.
+* [[Fishing notes]], grants up to 9,703 experience when used at level 99 Fishing.
+
+=== Levels 96-99+ ===
+For a less intensive training method players could continue fishing at Prifddinas waterfall. At level 96 Fishing players may also choose to fish wobbegongs.
+
+[[File:Raw wobbegong detail.png|right|150px]]
+[[Raw wobbegong]]s are a rare Fishing resource that can be found randomly on [[Uncharted Isles]]. Uncharted Isles can be explored from the [[The Arc]] region, which requires completion of the [[Impressing the Locals]] quest to access. Completion of the [[Flag Fall]] miniquest, which allows the player to claim an uncharted isle and return to it, is also required to fish wobbegongs effectively. To find wobbegongs, the player must first gain some [[chimes]] from skilling in The Arc so that they can purchase the supplies required to voyage to Uncharted Isles. Supplies can be purchased from [[Rosie (supplies)]]. When the player finds an Uncharted Isle with wobbegong fishing spots then they can claim the island using a [[claim island flag]]. Once an uncharted isle is claimed the player may return to it for the price of 3 supplies per voyage: 5 supplies can be claimed per day for free from the box next to Rosie. Up to 3 wobbegong fishing spots may be present on an Uncharted Isle, if the player opts to go on a long voyage.
+[[File:Rosie's supplies.png|right|150px]]
+Raw wobbegongs can be fished using a [[fishing rod]] with level 96 Fishing. Each day the player may catch approximately 100 [[raw wobbegong]]s per fishing spot before it is depleted. The daily cap resets at 00:00 UTC. Depleting one wobbegong fishing spot takes around 30 minutes and gives around 68,500 experience. It is recommended to have 96 [[Cooking]] to convert the wobbegongs into [[wobbegong oil|oil]] which sells more compared to the raw wobbegong themselves. Purchasing the supplies cost reductions and commodity sell price increases unlocks from the [[Waiko Reward Shop]], in addition to having a claimed island with as many fishing spots as possible, will further increase the viability of searching for wobbegong fishing spots to fish continuously. However, wobbegong spots are fairly rare among other resources, with the chance of two wobbegong nodes being extremely low compared to two alaea or bamboo nodes.
+
+At level 99, fishing wobbegongs gives an experience rate equivalent to around 137,000 Fishing experience an hour. The experience from fishing raw wobbegongs can further be bolstered by completing contracts given by [[The Tengu|Sojobo (contracts)]] on [[Waiko]] or [[The Whaler|Hubbub (contracts)]] on [[Whale's Maw]] or via a [[contract contact]] on an uncharted isle. Players may complete up to 3 contracts daily, and may purchase upgrades from [[Boni]] for a maximum of 7 daily contracts. Doing contracts, however, requires [[chimes]] to be able to reroll contracts until satisfactory wobbegong ones are assigned.
+
+==Alternative methods of gaining experience==
+===Stealing Creation===
+[[File:Volatile clay harpoon detail.png|right|120px]]
+Players can use reward points from the [[Stealing Creation]] minigame to purchase [[proto-tool]]s and [[volatile clay tool]]s. These items can be transformed into a selection of skill related tools, including [[sacred clay harpoon]]s and [[volatile clay harpoon]]s. These harpoons can be right-clicked to grant Fishing [[bonus experience]] (it is not necessary for the harpoons to be wielded to gain bonus experience). Players are advised to play Stealing Creation within a group of players co-operating in non-combat games to deplete all sources of clay available more quickly. Once all the clay available in a game has been depleted the game will end early, allowing players to gain reward points in shorter amounts of time.
+
+Both proto-tools and volatile clay tools cost 20 reward points per tool to purchase. When converting a proto-tool the player can choose which skilling tool it will become, but converting a volatile clay tool creates a random skilling tool. A volatile clay harpoon grants 29,340 Fishing bonus experience, while sacred clay harpoons grant 24,450 Fishing bonus experience. A skilling tool created from a volatile clay tool can be reverted back to the volatile clay tool and then converted again to potentially give a different tool. This may be done up to 10 times (the volatile clay tool is destroyed upon the 10th reversion); each reversion causing the tool formed from the volatile clay tool to have 10% less bonus experience available to be granted. Both sacred clay and volatile harpoons retain their form after being drained of bonus experience, and players can then use 20 reward points to recharge the depleted tools rather than purchasing new tools. Because of this players can maximise the amount of Fishing bonus experience that they obtain from their reward points by initially purchasing a volatile clay tool and then transforming and reverting the skilling tools created until a volatile clay harpoon is obtained. Players can then continue recharging the volatile clay harpoon, claiming 29,340 Fishing bonus experience from it each time they obtain 20 reward points.
+
+Players with at least level 80 in Woodcutting, [[Hunter]], Fishing and [[Mining]] will be able to gather clay from all possible locations in a game of Stealing Creation. With these levels players can gather enough clay during a game of Stealing Creation to gain 24 reward points per game that they play. Assuming games of Stealing Creation are completed in around 12 and a half minutes, players can complete 4.8 games of Stealing Creation per hour and earn 115.2 reward points per hour - enabling them to obtain 140,832 Fishing bonus experience an hour.
+
+===Giant Oyster===
+[[File:Sea cucumber detail.png|left|50px]]
+[[File:Oyster (Giant Oyster, open).png|right|125px]]
+[[Giant Oyster]] is a monthly [[Distraction and Diversion]] that can be completed by players who have finished the [[Beneath Cursed Tides]] quest. Players can return to [[Sunken Tutorial Island]] by speaking to [[Wizard Myrtle]]. Once in the area, fish from the Fishing spot to obtain a [[sea cucumber]]. While attempting to fish the sea cucumber the player will gain Fishing experience, dependent on their Fishing level, 30 times. Players can gain up to 6,966 experience per attempt, at level 99 Fishing, giving a total of up to 208,980 experience for using the Fishing spot 30 times. This activity can be completed in approximately 1-2 minutes.
+
+===Fishing Contracts===
+With at least 90 [[Fishing]], players can go to the Arc and obtain fishing contracts, requiring players to catch a specific amount of fish (around 35-95) in return for chimes and experience. Players with 90 Fishing will only be assigned to catch [[raw tarpon]]s, while 91 can be assigned [[raw seerfish]], 92 [[raw sillago]]s, and 96 [[raw wobbegong]]s. For this reason, players should start contracts with [[The Whaler]] so that they will only be assigned fishing contracts.
+
+[[Waiko]] contains several fishing spots for tarpons and seerfish, while [[Whale's Maw]]'s fishing spots contain seerfish and sillago. Whale's Maw also contains a bank deposit which is unlocked by paying 750 chimes at Waiko's reward shop, and it's recommended to fish there to easily deposit the caught fish.
+
+Contracts assigning players to catch sillago should be skipped, as they are significantly uncommon compared to seerfish. Players should aim for seerfish or wobbegong tasks since they are faster to complete. Up to three contracts can be done each day and reset at 00:00 UTC.
+
+===Minnow shoals===
+At level 68 Fishing, players can catch [[magnetic minnow]] at the [[Deep Sea Fishing hub]]. Providing only 48,000 experience per hour, this method is slower than ghostly sole, but does not require any quest and may be useful for [[skill pure]]s. Minnows are stackable and [[minnow shoal]]s change location infrequently, making this a reasonably relaxed method until the [[Croesus Front]] at level 92.
+
+===Menaphos fishing===
+With level 52 Fishing and completion of [[The Jack of Spades]], players that wish to gain [[Reputation (Menaphos)|Menaphos Reputation]] while training fishing may begin catching [[Raw desert sole|desert sole]] in the [[Menaphos Port district|Port district]] of [[Menaphos]]. At level 60 Fishing, players begin catching [[Raw catfish|catfish]], and at level 72, [[Raw beltfish|beltfish]]. Before 99, no experience boosts are included, and only The Jack of Spades is assumed to be completed. At 99+, all boosts are used with a crystal fishing rod [[Augmentation|augmented]] at level 20 with [[Furnace (perk)|Furnace]] 4, and [[Pharaoh's Folly]] is assumed to have been completed.
+{| class="wikitable"
+!Level
+!Experience per hour
+!Reputation per hour
+|-
+|52
+|38,600
+|2,400
+|-
+|60
+|63,000
+|4,000
+|-
+|72
+|84,000
+|5,700
+|-
+|99+
+|180,000
+|13,000
+|}
+
+== Useful equipment ==
+{| class="wikitable sortable align-center-1 align-center-4 align-center-6"
+! colspan="2" style="min-width: 200px;" | Item
+! Effect
+! Slot
+! class="unsortable" | Description
+! Requirements
+|- class="sortbottom"
+! colspan="6" | ''High priority''
+|-
+| data-sort-value="Fishing outfit" | {{plinkp|Fishing hat}} {{plinkp|Fishing jacket}}<br>{{plinkp|Fishing waders}} {{plinkp|Fishing boots}}
+| [[Fishing outfit]]
+| +1 to 5% XP
+| {{plinkp|Head slot|size=30}} {{plinkp|Torso slot|size=30}}<br>{{plinkp|Legs slot|size=30}} {{plinkp|Feet slot|size=30}}
+| Provides a 1% experience boost per piece of the outfit worn. Wearing a full set will give an extra 1% bonus experience, for 5% bonus experience in total.
+| {{NA}}
+|-
+| data-sort-value="Shark outfits" | {{plinkp|Shark head}} {{plinkp|Burnt shark head}} {{plinkp|Tiger shark head}}
+| [[Shark outfit]]s
+| +5% success rate<br>+1 to 5% XP (fishing outfit)
+| {{plinkp|Head slot|size=30}} {{plinkp|Torso slot|size=30}}<br>{{plinkp|Legs slot|size=30}} {{plinkp|gloves slot|size=30}}<br>{{plinkp|Feet slot|size=30}}
+| Wearing a full [[shark outfit|shark]], [[burnt shark outfit|burnt shark]], or [[tiger shark outfit]] provides the following benefits:
+* Ability to toggle between receiving fish while fishing, or having fish be destroyed as they are caught (right-click Consume options on the head slot item).
+* 5% increased success chance while [[Fishing]].
+* [[Living rock creatures]] in the [[Living Rock Caverns]] will not be [[aggressive]].
+* Uses [[fishing outfit]] bonus experience if owned.
+| {{sc|Fishing|80}}<br>{{sc|Invention|20}}
+|-
+| data-sort-value="Fury shark outfit" | {{plinkp|Fury shark head}} {{plinkp|Fury shark body}}<br>{{plinkp|Fury shark legs}} {{plinkp|Fury shark hands}}<br>{{plinkp|Fury shark feet}}
+| [[Fury shark outfit]]
+| +7% success rate<br>+1 to 5% XP (fishing outfit)
+| {{nowrap|{{plinkp|Head slot|size=30}} {{plinkp|Torso slot|size=30}}}}<br>{{plinkp|Legs slot|size=30}} {{plinkp|gloves slot|size=30}}<br>{{plinkp|Feet slot|size=30}}
+| Wearing the full [[Fury shark outfit]] provides the following benefits:
+* Ability to toggle between receiving fish while fishing, or having fish be destroyed as they are caught (right-click Consume options on the head slot item).
+* 7% increased success chance while [[Fishing]].
+* 10% chance of catching two fish at once while fishing, giving double experience.
+* 60-70% chance of not using bait when a fish is caught.
+* [[Living rock creatures]] in the [[Living Rock Caverns]] will not be [[aggressive]].
+* Uses [[fishing outfit]] bonus experience if owned.
+| Full [[shark outfit|shark]], [[burnt shark outfit|burnt shark]], and [[tiger shark outfit]]s
+|-
+| data-sort-value="Fishing urns" | {{plinkp|Cracked fishing urn}} {{plinkp|Fragile fishing urn}}<br>{{plinkp|Plain fishing urn}} {{plinkp|Strong fishing urn}}<br>{{plinkp|Decorated fishing urn}} {{plinkp|Exquisite fishing urn}}
+| [[Urns#Fishing|Fishing urns]]
+| +20-25% XP
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| When carried in the inventory, these will fill automatically by catching fish, providing a 20% bonus on the experience required to fill them (25% for Exquisite fishing urns). Cannot be used at the same time as effigies.
+| 2 to 76 {{sc|Crafting}}
+|-
+| {{plinkp|Perfect juju fishing potion}} {{plinkp|Perfect plus potion}}
+| [[Perfect juju fishing potion]]
+| +10% success rate
+| {{plinkp|Herblore|size=30}}
+| Grants +10% chance of successfully catching fish.
+| {{NA}}
+|-
+|
+|[[Fishing potion]] / [[Super fishing potion]]
+| +3/+5 Fishing level boost
+|{{plinkp|Herblore|size=30}}
+|
+|
+|-
+| {{plinkp|Granite crab pouch|txt=Granite crab}}
+| [[Granite crab]]
+| +1 invisible Fishing level<br>+1% success rate
+| {{plinkp|Summoning|size=30}}
+| Grants an invisible +1 Fishing level boost and +1% chance of successfully catching fish while summoned.
+| {{sc|Summoning|16}}
+|-
+| {{plinkp|Ibis pouch|txt=Ibis}}
+| [[Ibis]]
+| +3 invisible Fishing level<br>+2% success rate
+| {{plinkp|Summoning|size=30}}
+| Grants an invisible +3 Fishing level boost and +2% chance of successfully catching fish while summoned.
+| {{sc|Summoning|56}}
+|-
+| {{plinkp|Granite lobster pouch|txt=Granite lobster}}
+| [[Granite lobster]]
+| +4 invisible Fishing level<br>+3% success rate
+| {{plinkp|Summoning|size=30}}
+| Grants an invisible +4 Fishing level boost and +3% chance of successfully catching fish while summoned.
+| {{sc|Summoning|74}}
+|- class="sortbottom"
+! colspan="6" | ''Low priority''
+|-
+| {{plinkp|Urn enhancer}}
+| [[Urn enhancer]]
+| +25% XP from urns
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| Increases experience urns give by 25%, consuming a small amount of [[charge pack|charges]] for each urn teleported.
+| {{sc|Invention|24}}<br>[[Nomad's Elegy]]
+|-
+| {{plinkp|Fishing accumulator}}
+| [[Fishing accumulator]]s
+| Additional XP
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| When carried in the inventory, these will gain charge when failing to catch fish. Can be consumed when full, providing 2,500 experience.
+| {{sc|Invention|60}}
+|-
+| {{plinkp|Dragon harpoon}}
+| [[Dragon harpoon]]
+| +9% success rate
+| {{plinkp|Main hand slot|size=30}}
+| Grants +9% chance of successfully catching fish at fishing spots that require the use of a harpoon. It can be [[Augmented dragon harpoon|augmented]] to make use of [[Invention]] [[perks]]. Has a [[special attack]] called [[fishstabber]] that boosts fishing level by +3.
+| {{sc|Fishing|60}}<br>{{sc|Attack|60}}
+|-
+| {{plinkp|Crystal fishing rod}}
+| [[Crystal fishing rod]]
+| +8% success rate
+| {{plinkp|Main hand slot|size=30}}
+| Grants +8% chance of successfully catching fish at fishing spots that require the use of a fishing rod. It can be [[Augmented crystal fishing rod|augmented]] to make use of [[Invention]] [[perks]].
+| {{sc|Fishing|93}}<br>{{sc|Agility|90}}{{sc|Ranged|90}}{{sc|Strength|90}}<br>[[Plague's End]]
+|-
+| {{plinkp|Fishing rod-o-matic}}
+| [[Fishing rod-o-matic]]
+| +3% success rate
+| {{plinkp|Main hand slot|size=30}}
+| Grants +3% chance of successfully catching fish at any fishing spot. It can make use of [[Invention]] [[perks]].
+| {{sc|Invention|22}}
+|-
+| {{plinkp|Enhanced fishing rod-o-matic}}
+| [[Enhanced fishing rod-o-matic]]
+| +4% success rate
+| {{plinkp|Main hand slot|size=30}}
+| Grants +4% chance of successfully catching fish at any fishing spot. It can make use of [[Invention]] [[perks]].
+| {{sc|Invention|93}}
+|-
+| {{plinkp|Tavia's fishing rod}}
+| [[Tavia's fishing rod]]
+| +14% success rate
+| {{plinkp|Main hand slot|size=30}}
+| Grants +14% chance of successfully catching fish at fishing spots that require the use of a fishing rod. It can be [[Augmented Tavia's fishing rod|augmented]] to make use of [[Invention]] [[perks]].
+| {{NA}}
+|-
+| {{plinkp|Whopper-baiting scrimshaw}}
+| [[Whopper-baiting scrimshaw]]<sup>([[Superior whopper-baiting scrimshaw|Superior]])</sup>
+| Additional XP
+| {{plinkp|Pocket slot|size=30}}
+| Grants 15% (20%) chance chance to attract a big fish while Fishing, granting additional Fishing experience depending on the fish.
+| {{sc|Fishing|70}} (normal)<br>{{sc|Fishing|80}} (superior)
+|-
+| data-sort-value="Aquarium" | {{plinkp|Aquarium|pic=Fremennik longboat decoration}}
+| [[Aquarium]]
+| +2% XP and convenience
+| {{plinkp|Construction|size=30}}
+| [[Golden fish egg]]s can unlock perks at the [[prawnbroker]] to fish without the need for baits, and specific decorations can be earned and placed to grant +2% XP to specific fishing spots.
+| {{sc|Construction|63}}
+|-
+| data-sort-value="Crystallise" | {{ilinkp|Crystallise}}
+| [[Crystallise]]
+| +20% XP
+| {{plinkp|Magic|size=30}}
+| [[Crystallise]] requires level 88 [[Magic]] and 6 [[water rune|water]], [[fire rune|fire]], [[chaos rune|chaos]] and [[soul rune]]s to cast. Crystallise can be cast on a fishing spot to increase the Fishing experience gained from it by 20% for 30 seconds, but prevents gaining any resources from the fishing spot. Players can cast the spell around 120 times an hour, costing {{nocoins|{{GEP|water rune|720}} + {{GEP|fire rune|720}} + {{GEP|chaos rune|720}} + {{GEP|soul rune|720}}}} in runes.
+| {{sc|Magic|88}}<br>[[The Light Within]]
+|-
+| {{plinkp|Light Form|size=30}}
+| [[Light Form]]
+| Crystallise grants +40% XP
+| {{plinkp|Prayer|size=30}}
+| Ancient Curse that enhances the effects of Seren-aligned spells while it is activated, to further increase additional Fishing experience gained from a crystallised fishing spot to 40% (up from 20%). At level 99 Prayer, players will need to consume around 53 doses of [[prayer potion]] per hour to keep Light Form activated. Use of [[prayer renewal]] potions can be used to help regain Prayer points. Additionally, players can equip the [[Grace of the Elves]] to further cut the prayer drain in half -- or remove the prayer drain entirely with the [[Dark Facet of Grace]] enhancement.
+
+Alternatively, summoning a [[holy scarab]] will reduce the Prayer drain rate by 50% for 64 minutes.
+| [[The Light Within]]
+|-
+| data-sort-value="Skillchompas" | {{nowrap|{{plinkp|Cobalt skillchompa}}{{plinkp|Viridian skillchompa}}<br>{{plinkp|Azure skillchompa}}{{plinkp|Crimson skillchompa}}<br>{{plinkp|Crystal skillchompa}}}}
+| [[Skillchompa]]s
+| +10% XP
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}<br>{{plinkp|Main hand slot|size=30}}
+| Grant 10% more base experience for each successful action, or 5% of the experience of a successful action when failing to catch a fish. One skillchompa is consumed every action, successful or not.
+| 31 to {{sc|Fishing|71}}
+|-
+| {{plinkp|Ring of Whispers}}
+| [[Ring of Whispers]]
+| +3 invisible Fishing level
+| {{plinkp|Ring slot|size=30}}
+| Grants an invisible +3 Fishing level while worn.
+| [[Sliske's Endgame]]
+|-
+| {{plinkp|Bait and Switch|size=32}}
+| [[Bait and Switch]]
+| Cook fish
+| {{plinkp|Relic power|pic=Monolith energy icon|size=30}}
+| Automatically cook all fish caught for 50% of the normal Cooking XP.
+| {{sc|Archaeology|99}}<br>[[Icthlarin's Little Helper]]
+|-
+| data-sort-value="Effigies" | {{nowrap|{{plinkp|Volatile effigy}} {{plinkp|Explosive effigy}}}}
+| [[Effigy Incubator#Effigies|Effigies]]
+| Extra experience granted
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| Similar to urns, can be filled while gaining Fishing experience. Once filled, grant experience (volatile) or bonus experience (explosive) in a chosen skill, including Fishing. Cannot be used at the same time as urns.
+| {{sc|Crafting|85}} or {{sc|Smithing|85}}<br>[[Sins of the Father]]
+|-
+| {{plinkp|Shark's tooth necklace}}
+| [[Shark's tooth necklace]]
+| +5% XP with sharks
+| {{plinkp|Neck slot|size=30}}
+| Grants a 5% [[Fishing]] boost to base experience when fishing [[Raw shark|sharks]], [[Raw baron shark|baron sharks]], [[Raw great white shark|great white sharks]], and [[Raw wobbegong|wobbegongs]].
+| {{sc|Fishing|15}}<br>{{sc|Crafting|91}}
+|-
+| {{plinkp|Fishing cape}} {{plinkp|Fishing master cape}}
+| [[Fishing cape]]
+| +5% chance for an additional catch
+| {{plinkp|Back slot|size=30}}
+| The Fishing cape's perk provides a 5% chance to gain an additional catch. No experience is given for the additional catch.
+| {{sc|Fishing|99}}
+|}
+
+===Augmented tools===
+{{Main|Optimal skilling perk setup#Gathering skill perk setups}}
+[[File:Tool gizmo detail.png|left|50px]]
+Players with level 22 [[Invention]] can discover how to create the [[fishing rod-o-matic]]. This allows the player to manufacture a fishing rod-o-matic, which can be used to fish at any fishing spot. It also gives the player the ability to create an [[augmented crystal fishing rod]] by using an [[augmentor]] on a crystal fishing rod. The augmented crystal fishing rod can only be used to fish at fishing spots at which a crystal fishing rod can be used; however, it grants this rod's 5% increased catch rate effect. At the same Invention level players can discover how to make [[tool gizmo]]s. A tool gizmo may be added to a fishing rod-o-matic, augmented crystal fishing rod or augmented Tavia's fishing rod to give it [[perks]]. The following perks may be useful to players training Fishing:
+
+{| class="wikitable"
+! Name
+! Effect
+! Max rank
+|-
+|{{perk link|Furnace (perk)}}
+|Has a 5% chance per rank of consuming a gathered resource for an extra 100% XP.
+|4
+|-
+|{{perk link|Honed}}
+|Has a 2% per rank higher chance of successfully gathering items.
+|6
+|-
+|{{perk link|Naturalist}}
+|Has a 0.5% chance per rank to gain a random [[Deep Sea Fishing]] buff on gather. Lasts 60 seconds.
+
+Possible buffs include:
+* [[Deep Sea Fishing catch rate|10% bonus catch rate]]
+* [[Deep Sea Fishing additional catch|10% chance to gain extra catch]]
+* [[Deep Sea Fishing XP boost|5% XP boost]]
+|5
+|}
+
+To use an augmented fishing rod’s perks the player must have charges in their [[charge pack]]. Use of these tools costs at most 0.31 [[divine charge]]s from the player’s charge pack per second. Assuming players purchase divine charges from the Grand Exchange to power their charge packs, it would cost {{Nocoins|{{GEP|Divine charge}}/2.69|c}} an hour to use an augmented fishing rod. This cost can be reduced by researching charge drain improvements or by adding the [[efficient]] perk to the item.
+
+===Generic experience boosts===
+Most experience-boosting effects that apply to all skills also apply to Fishing. This includes but is not limited to the following boosts:
+{{Generic experience boosts|inspire=effort}}
+
+==Quests for Fishing experience==
+{{Main|Quests/Experience rewards#Fishing}}
+<!-- Edit at Template:Fishing Experience Rewards table -->
+{{Fishing Experience Rewards table}}
+
+==Money-making using the Fishing skill==
+{| class="wikitable sortable autosort=2,d" 
+! Method
+! Profit
+! [[wikipedia:Return on investment|ROI]]
+! Skill
+! Category
+! style="width: 65px" |Intensity
+! style="width: 30px" |Members
+|-
+{{#dpl:
+|namespace=
+|uses=Template:Mmgtable
+|titleregexp=(?i).*(fish).*
+|notcategory=Obsolete money making guides
+|category=Money making guides
+|include={Mmgtable}/row
+|format=,
+|allowcachedresults=true
+}}
+|}
+
+==Notes==
+{{Reflist}}
+
+{{Training guides}}
+[[Category:Fishing]]

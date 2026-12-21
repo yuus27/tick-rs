@@ -1,0 +1,547 @@
+{{External|os}}
+{{ToC|right|limit=2}}
+[[File:Hunter.png|left]]
+This guide describes effective methods to train the [[Hunter]] skill. The experience rate estimates in this guide do not incorporate the use of any experience boosting items or bonus XP. They also assume that players are not banking any products that they obtain from hunting. Hunter is a gathering skill which involves using equipment such as [[box traps]] and [[bird snares]] to catch creatures and obtain products such as animals' [[fur (disambiguation)|fur]], [[feather (disambiguation)|feathers]], and [[bones]]. As players level up the Hunter skill they gain the ability to catch creatures which award greater amounts of XP when they are caught. Levelling up the Hunter skill also allows players to lay more traps at once when hunting using traps.
+
+{|class="wikitable"
+! [[File:Hunter-icon.png|Hunter]] level
+! Concurrent traps
+|-
+| 1
+| 2
+|-
+| 30
+| 3
+|-
+| 60
+| 4
+|-
+| 80
+| 5
+|-
+| 80+{{plinkp|Volcanic trapper outfit|pic=Volcanic trapper head}}
+| 6
+|}
+
+==Methods==
+===Summary===
+See [[Calculator:Hunter|here]] to calculate how many creatures will be caught during training.
+
+{| class="wikitable"
+! Levels
+! Method
+! Experience per hour
+! Alternative methods
+|-
+| 1-11
+| [[Crimson swift]]
+| 6,000
+| Complete the [[Natural history quiz]] in the Varrock Museum to go from 1-9.
+|-
+| 11-19
+| [[Cerulean twitch]]s
+| 23,000
+| [[Plain whirligig]] at 16 hunter for 12,000 XP/hour.
+|
+|-
+| 19-30
+| [[Tropical wagtail]]s
+| 17,500
+| [[Cobalt skillchompa (Hunter)]] at 27 Hunter for 30,000-35,000 XP/hour.
+|-
+| 30-50
+| [[Gliding whirligig]]s
+| 50,000-75,000
+| Starting at 32 Hunter catching [[Jackalope (Hunter)]] is 100,000+ XP/hour - Complete [[Eagle's Peak]] and catch a [[Ferret (Hunter)]].
+|-
+| 50-59
+| [[Swift whirligig]]s
+| 60,000-70,000
+| From 53 Hunter, hunt [[Viridian skillchompa|viridian skillchompas]] for 40,000-50,000 XP/hour.
+|-
+| 59-63
+| [[Red salamander (Hunter)|Red salamanders]]
+| 72,000
+|
+|-
+| 63-70
+| [[Carnivorous chinchompa|Carnivorous chinchompas]]
+| 82,000
+| From 67 Hunter, trap [[Black salamander (Hunter)|Black salamander]] (Wilderness) for 110,000-186,000 XP/hour.
+|-
+| 70-88
+| [[Hasty whirligig]]
+| 130,000-200,000
+| From 72 Hunter, catch [[charm sprite]]s for 100,000 experience per hour. This increases up to 162,000 experience per hour with the [[enhanced yaktwee stick]].<br>From 73 Hunter, trap [[plover bird]]s for 95,000-114,000 experience per hour. (This is a less intensive option)<br>From 75 Hunter, do [[Big Game Hunter]] for 90,000-400,000 XP/hour (profitable option)
+From 79 Hunter (specifically >1,950,000xp) [[fungal spore]] and [[enriched fungal spore]] with [[extreme hunter]] boost for 450,000-500,000 XP/hour. Use [[Sign of the porter|porters]] or keybind drop.<br>From 80 Hunter, trap [[jadinko]]s on [[Anachronia]] 60,000-120,000 up to 190,000-380,000 XP/hour.
+|-
+| 88-90
+| [[Charming moth|Charming moths]]
+| 180,000-240,000
+| From 89 Hunter, hunt [[Crimson skillchompa (creature)|crimson skillchompas]] for 150,000-200,000 XP/hour.
+|-
+| 90-96
+| [[Speedy whirligig]]s
+| 224,000-272,000
+|
+Hunt [[Crystal skillchompa (Hunter)|crystal skillchompas]] at 97 Hunter for 250,000-300,000 XP/hour as well as moderate profit.<br>
+Catch [[Black warlock]]s barehanded from 95-99 for 150,000-180,000 XP/hour (less intensive option).
+
+From 92 Hunter, [[fungal spore]] and [[enriched fungal spore]] for 500,000-575,000 experience per hour; use [[Sign of the porter|porters]] or keybind drop.<br>
+From 96 Hunter, trap [[ornate tortle]]s for 280,000-420,000 XP/hour (500,000+ with [[Contract]]s)
+|-
+| 96-110
+| [[Havenhythe Big Game Hunter]]
+| 420,000-2,400,000
+|
+|}
+
+;Tips
+*If you plan to collect your own flowers for whirligigs such as for Ironmen other methods may be preferable as this slows down xp per hour considerably.  
+*Player may prefer to place a trap item on the action bar, allowing for easier deployment of traps.
+*Many interactions with traps cause the player to automatically walk next to or on top of the trap. It is often faster to manually walk to the correct tile, and interact with the trap afterwards.
+*Many interactions with traps cause the player to automatically walk away from the trap. Deploying or checking another trap can stop the player from automatically walking away.
+*Broken traps can be picked up using area loot.
+
+===Levels 1-11: Catching crimson swift===
+[[File:Crimson swift.png|left|60x60px]]
+[[Crimson swift]] can be hunted in Taverley, north of the Druids. If utilising this method from level 1, it will take 138 crimson swift to obtain level 16.
+
+===Levels 11-19: Catching cerulean twitches===
+[[File:Cerulean twitch.png|left|60x60px]]
+[[Cerulean twitches]] can be found in the [[Rellekka Hunter area]] ([[fairy ring]] code {{fairycode|DKS}}) on the south-eastern shoreline of the hunter area. They are light blue birds which can be caught using the [[Hunter]] skill at level 11 Hunter, using a [[bird snare]] and giving 61 experience points per catch. Players can gain approximately 23,000 experience/hour.
+
+=== Levels 19-30: Tropical wagtails ===
+[[File:Tropical wagtail.png|70x70px|left]]
+[[File:Tropical wagtail hunter spots.png|thumb|right|Best spots to place traps to hunt tropical wagtails, slightly north of the [[Monastery of Ascension]].]]
+With level 19 Hunter players can start hunting [[tropical wagtail]]s, laying 2 [[bird snares]] at the same time. With level 19-24 Hunter players can gain approximately 40,000 experience an hour hunting tropical wagtails. This increases to 55,000-66,000 experience per hour at level 30 when players can use three bird snares; and up to 90,000 experience per hour at level 60+ when players can use four bird snares. Upon successfully catching a tropical wagtail players will receive [[bones]], [[raw bird meat]] and [[stripy feathers]]. Tropical wagtails are located in the [[Feldip Hunter area]]. Good places to catch them are located slightly north of the [[Monastery of Ascension]]. The best way to catch them easily is to place the snares close to their spawn points. Players can wear a [[jungle camo top]] (costing {{NoCoins|{{GEP|Jungle camo top}}|c}}) and [[jungle camo legs]] (costing {{NoCoins|{{GEP|Jungle camo legs}}|c}}) to increase their success rate while hunting in this area.
+
+=== Levels 30-50: Catching gliding whirligigs ===
+[[File:Gliding whirligig.png|left|60x60px]]
+Players can hunt [[gliding whirligig]]s at Het's Oasis. It is possible to achieve over 70,000 XP/hr. Gliding whirligigs reward a [[gliding whirligig shell]], worth {{NoCoins|{{GEP|Gliding whirligig shell}}|c}}.
+
+Catching whirligigs gives a chance to receive [[Piece of Het|pieces of Het]]. A total of 200 pieces are required to repair the [[statue of Het]]. Repairing the statue gives the player the [[Blessing of Het (status)|Blessing of Het]], which grants +10% experience gained from catching whirligigs.
+
+Gliding whirligigs require [[Roses (Het's Oasis)|roses]] to be hunted. The roses must be placed in the [[flower basket]]s, which must first be constructed. Building each basket requires five [[teak planks]] and ten [[steel nails]]. Each basket can hold 32 flowers of the same type. Approximately 100-200 roses are consumed each hour, with each costing {{NoCoins|{{GEP|Roses (Het's Oasis)}}|c}}. If 3 extra whirligigs are stacked per attempt, approximately 500-600 roses are needed to reach level 50.
+
+=== Levels 50-70: Catching swift whirligigs ===
+[[File:Swift whirligig.png|left|60x60px]]
+Players can hunt [[swift whirligig]]s at Het's Oasis. Before the 5% experience increase at 1,500 whirligigs caught, it is possible to achieve over 125,000 XP/hr. With the experience increase unlocked, it is possible to achieve over 130,000 XP/hr. Swift whirligigs reward a [[swift whirligig shell]], worth {{NoCoins|{{GEP|Swift whirligig shell}}|c}}. It is recommended to use area looting to avoid spending time gathering the shells, until the automatic looting upgrade is purchased at 2,500 whirligigs caught. 
+
+At 3000 whirligigs caught, the stack limit of the crocodiles increases from 3 to 5 whirligigs. This drastically increases the experience per hour to over 200,000 XP/hr.
+
+Swift whirligigs require [[irises]] to be hunted. The irises must be placed in the [[flower basket]]s, which must first be constructed. Building each basket requires five [[teak planks]] and ten [[steel nails]]. Each basket can hold 32 flowers of the same type. Approximately 100-200 irises are consumed each hour, with each costing {{NoCoins|{{GEP|Irises}}|c}}. If 3 extra whirligigs are stacked per attempt, approximately 2000 irises are needed to reach level 70.
+
+=== Levels 70-90: Catching hasty whirligigs ===
+[[File:hasty whirligig.png|left|60x60px]]
+Players can hunt [[hasty whirligig]]s at Het's Oasis. Assuming that all necessary unlocks at [[Dundee's Crocodile Upgrades]] have been purchased, and that Het's statue has been fully repaired for a 10% experience bonus to [[Het's Oasis]] skilling activities, a player will receive a passive 16% increase to experience received for each whirligig. 
+
+Players can expect ~125,000 XP/hr base, or up to ~200,000 XP/hr when using all Dundee’s upgrades along with the 10% bonus from Het’s statue. Hasty whirligigs reward a [[hasty whirligig shell]], worth {{NoCoins|{{GEP|hasty whirligig shell}}|c}}.
+
+Hasty whirligigs require [[hydrangeas]] to be hunted. The hydrangeas must be placed in the [[flower basket]]s, which must first be constructed. Building each basket requires five [[teak planks]] and ten [[steel nails]]. Each basket can hold 32 flowers of the same type. Approximately 100-200 hydrangeas are consumed each hour, with each costing {{NoCoins|{{GEP|Hydrangeas}}|c}}. If 5 extra whirligigs are stacked per attempt, approximately 6500-7000 hydrangeas are needed to reach level 90.
+
+===Levels 90-110+: Catching speedy whirligigs===
+[[File:speedy whirligig.png|left|60x60px]]
+[[Speedy whirligig]]s can be hunted at [[Het's Oasis]] from level 90. [[Hollyhocks]] will need to be placed in the flower boxes in order to attract them.
+
+Assuming that all necessary unlocks at [[Dundee's Crocodile Upgrades]] have been purchased, and that Het's statue has been fully repaired for a 10% experience bonus to [[Het's Oasis]] skilling activities, a player will receive a passive 16% increase to experience received for each whirligig.
+
+It is recommended to unlock all the available upgrades through increased scarab stacks. The only upgrades that don't directly affect experience gains are the chance at double loot, and the golden crocodile cosmetic. [[Speedy whirligig]]s award a base of 500 per catch/stack. With passive bonuses from [[Dundee's Crocodile Upgrades]] and Het's statue they will award 580 base xp per catch and 145 xp per stack.
+
+Crocodile catch speeds are approximately 5-8 seconds assuming catching the closest whirligigs. It is possible to obtain a full stack count every catch even if the crocodile fails to catch a scarab. Stacked catches award experience immediately on a successful stack, even if the crocodile fails.
+Stacked catches can be failed, however if scarabs are clicked continuously you can gain more stacks until the limit is reach. Stack counts reset immediately on a failed catch, or when the crocodile returns to shore on a successful catch. While possible to maintain a faster catch rate it is assumed a 7 second average on crocodile catches as flowers will need to be refilled. 
+
+At 580 experience per catch and 145 experience per stack, with 5 stacks this results in 1305 experience every 7 seconds. This will also be a crocodile catch rate of approximately 514 per hour. If this rate can be maintained steadily with maximum stack counts it will be possible to achieve a base experience rate of 670,000 per hour. This rate may be obtained as long as intensity of training is maintained even with catch failures. This is an intense training method and requires constant rapid clicking to maintain the experience gain rate.
+
+==Alternative methods of gaining experience==
+===Levels 5-110: Birdhouse runs===
+{{Main|Birdhouses}}
+{{Outdated|[[Return to RuneScape]] buffed birdhouse XP by 50-90% depending on birdhouse tier. The estimated rates below are conservative projections based on the previous estimates and buffed rates and need to be retested. The XP rates listed here also disagree with the rates on [[Birdhouses]].}}
+
+From level 5 Hunter, players with at least 5 Crafting and 10 Fletching can start doing birdhouse runs on [[Havenhythe]]. This is an active training method which involves running between the 8 birdhouse locations and looting the birdhouse, then setting up a new one, adding seeds, and repeating. Movement abilities such as [[Dive]] and [[Surge]] are recommended for faster runs, but not required to start. Each lap of 8 birdhouses takes around 3 minutes to complete.
+
+XP rates for this method start around 5,000 XP/hr at level 5, scaling up to around 340,000 XP/hr at level 101. However, this method allows the player to also gather large quantities of [[raw bird meat]], [[bird nests]], and [[feathers]] while training.
+
+===Levels 16-19: Catching plain whirligigs===
+[[File:Plain whirligig.png|left|60x60px]]
+Players can hunt [[Plain whirligig|plain whirligigs]] at [[Het's Oasis]]. It is possible to achieve over 12,000 XP/hr.
+It is recommended to use the south-east pond because it does not have any trees that may be clicked on by mistake. Plain whirligigs reward a [[plain whirligig shell]], worth {{NoCoins|{{GEP|Plain whirligig shell}}|c}}. It is recommended to use area looting to avoid spending time gathering the shells.
+
+The method consists of handling the crocodiles [[Frito]] or [[Chito]] and directing them to catch whirligigs by clicking on them. The first whirligig clicked on causes the crocodile to chase after it, and while this is happening three more whirligigs can be 'stacked' by clicking on them while the crocodile is travelling to and from the targeted whirligig. Stacked whirligigs give the same experience as the initial target, but do not reward the shell. Clicking the closest whirligig causes the crocodile to return quicker, thus increasing the amount of whirligigs caught an hour. Failure is possible, but the crocodile redirects to the next clicked whirligig. An attempt may be queued every game-tick (0.6 seconds). Players may benefit from reducing the graphics to minimum settings, as the water the whirligigs reside in has a sun glare that can make it difficult to see.
+
+Turning [[Energy|run mode]] off (i.e. keeping walking) is advised when spam-clicking on scarabs (to stack them), if a player is missing a lot due to their small size, which causes the character to move.
+
+===Levels 53-80: Chinchompas and skillchompas===
+[[File:Viridian skillchompa detail.png|left|60x60px]]
+Players with level 53 Hunter can begin to hunt [[Chinchompa (Hunter)|chinchompas]] or [[Viridian skillchompa (Hunter)|viridian skillchompas]] using [[box traps]]. This gives around 50,000-72,000 experience an hour while using 3 traps at level 53-60 Hunter. Once the player can use 4 traps, with level 60 Hunter, this gives around 60,000-82,000 XP/hr. Up to 6 skillchompas can be caught per trap, which scales with Agility level. However, this does not increase the experience rewarded. Chinchompas will always give one per catch and are not affected by Agility level. Once trapped, chinchompas and skillchompas become stackable [[Cobalt skillchompa|items]]. Viridian skillchompas can be caught at the [[Port Phasmatys Hunter area]], which is found south of [[Port Phasmatys]]. Chinchompas can be caught in the [[Piscatoris Hunter area]] north of the [[Eagles' Peak]] lodestone. [[Ironmen]] may prefer to use this method all the way to 75/77 in order to collect [[baby chinchompa]]s or ammunition for ranged combat (chinchompas).
+
+Players may also start catching [[carnivorous chinchompa]]s at 63 Hunter with similar experience per hour. These are located north of the Oo'glog lodestone in the Feldip Hunter Area.
+
+At 68 Hunter, players may catch [[Azure skillchompa (Hunter)|azure skillchompas]] for a similar experience per hour. These are located in the northern section of the [[Rellekka Hunter area]]. Upon entering the area, head to the north-eastern part of the area and climb a set of stairs to get onto an iceberg, then climb the ladder just north of this entrance to get to the azure skillchompa hunting area. Players can wear [[polar camouflage gear]] or [[kyatt hunter gear]] to increase their success rate in catching creatures while hunting in this area. Both sets are tradeable, with polar camouflage gear costing a total of {{NoCoins|{{GEP|Polar camo top}} + {{GEP|Polar camo legs}}|c}} to buy, and kyatt hunter gear costing a total of {{NoCoins|{{GEP|Kyatt hat}} + {{GEP|Kyatt top}} + {{GEP|Kyatt legs}}|c}}.
+
+At 73 Hunter, players who have completed [[Visions of Havenhythe]] and gained access to [[Havenhythe]] can hunt [[volatile chinchompa]]s in the [[Highweald Forest]].
+
+===Levels 59-67: Red salamanders===
+[[File:Red salamander (Hunter).png|left|57x57px]]
+At level 59 Hunter players can begin to hunt [[Red salamander (Hunter)|red salamanders]] using [[net traps]]. This gives around 55,000-72,000 experience per hour while using 3 traps. At level 60 Hunter, when players can use 4 net traps, this increases to around 65,000-80,000 experience per hour. Red salamanders are located in the [[Ourania Hunter area]], located west of the spirit tree near the [[Battlefield of Khazard]]. To get there, use the Lunar magic spell [[Ourania Teleport]], travel using the spirit trees, or teleport to Castle Wars Arena and walk north. There are two spots in which hunting salamanders is possible: one is located directly south of the altar, the other is located east of the entrance of the path that leads to the altar. There is also a bank in the Ourania Cave, however using the bank requires a payment of 20 runes of any type.
+
+Catching a red salamander completes [[It's My Newt]] from the [[Ardougne achievements]].
+
+===Levels 67-80: Black salamanders===
+[[File:Black salamander (Hunter).png|left|90x90px]]
+With at least level 67 Hunter players can hunt [[Black salamander (Hunter)|black salamanders]] to gain between 110,000 to 186,000 experience per hour. Black salamanders can be caught using up to 4 [[net traps]] in the [[Boneyard Hunter area]] found in the [[Wilderness]]. Players may reach this location by using the Wilderness lodestone and walking east of the [[Chaos Temple (Wilderness)|Chaos Temple]]. Black salamanders become a level 70 Ranged [[Black salamander|weapon]] when caught. This can be a profitable method with each weapon worth {{NoCoins|{{GEP|Black salamander}}|c}}. Players must bring a [[small fishing net]] and a [[rope]] for each trap, or 4 nets and 4 ropes if wanting to plant 4 traps. When a salamander is caught, players simply click on the trap. If the trap fails, the rope and net will fall to the ground. Players can quickly pick these up using [[area loot]] and pressing the spacebar. For best experience rates, players should right click a Black salamander in their inventory and select "Release all" to clear their inventory. An alternative but slower option, for those who have unlocked [[Invention]], is to disassemble the black salamanders.
+
+Hunting black salamanders has a chance of rolling the Wilderness loot table, which includes the [[dark onyx core]].
+
+===Levels 75-110: Big Game Hunter (BGH)===
+[[File:Big Game Hunter map.png|thumb|Directions to the Big Game Hunter dinosaurs]]
+[[File:Bagrada rex.png|left|120px]]
+Players who have at least Hunter level 75 and [[Slayer]] level 55, can begin hunting [[Arcane apoterrasaur]] dinosaurs on [[Anachronia]] within the [[Anachronia Big Game Hunter]] single-player activity. It is the most profitable hunting method in the game, providing boss-drop like reward chests as well as a chance to obtain the [[Dragon mattock]], currently worth {{NoCoins|{{GEP|Dragon mattock}}|c}}. Tier 3 dinosaurs also have a chance to drop pieces of the [[Terrasaur maul]]. Players can perform this activity right up to level 110. Each kill takes around 2 to 5 minutes, and each dinosaur can be killed 5 or more times before it goes on cooldown and cannot be killed for an hour. Between one to three dinosaurs of the same type can spawn in each encounter (commonly referred to as a single, double or triple hunt).
+
+There are nine different species of dinosaur to hunt on Anachronia, shown in the table below.
+* Each species is found in a separate "arena", which is a fairly open space in the overworld.
+* Arenas are spread out around Anachronia, as shown on the map.
+* Players must have certain level requirements in [[Hunter]] and [[Slayer]] for each dinosaur, both of which can be boosted.
+* Each dinosaur also requires a specific bait to be lured and caught.
+* XP is awarded after completing a hunt / kill.
+* When facing multiple dinosaurs in one encounter, XP rates are higher.
+* Highly recommend access to [[Mobile]] perk.
+
+{{Big Game Hunter dinosaurs}}
+
+[[File:Giant chinchompa (Big Game Hunter).png|left|120px]]
+At level 96 and [[Slayer]] level 77, players can begin hunting [[Giant chinchompa (Big Game Hunter)|giant chinchompas]] on [[Havenhythe]]. These creatures feature better XP rates, but more challenging encounters and less lucrative loot. Each kill takes 2-5 minutes and there is no limit on the number of times each creature can be killed in a row, nor is there any opportunity for double or triple encounters. At level 96, a player averaging 20 kills an hour can expect around 420,000 XP/hr, scaling up to 2,464,500 XP/hr at level 110 (if killing the [[giant dashing kebbit]] and averaging 30 kills/hr).
+
+{{Havenhythe Big Game Hunter creatures}}
+
+===Levels 77-96: Grenwalls using Crystallise===
+[[File:Hunting grenwalls using Crystallise.png|thumb|A player hunting grenwalls]]
+[[File:Grenwall.png|left|90x90px]]
+Players who have at least level 77 Hunter can hunt [[grenwall]]s using [[box traps]], after completing the [[Regicide]] quest to gain access to [[Isafdar]]. This method requires access to [[Crystallise]] (unlocked at level 88 [[Magic]] after completing [[The Light Within]] quest) and [[Light Form]] (unlocked at level 80 [[Prayer]], also after completing The Light Within quest) as well as completion of the [[Tirannwn achievements#Medium achievements|medium Tirannwn achievements]], which allows players to trap grenwalls without bait.
+
+Casting Crystallise on an empty box trap will cause it to give an additional 10% experience (20% when using the Light Form Prayer) at the cost of any resources gained for 30 seconds. During this time, a crystallised box trap will also automatically reset. Upon successfully catching a grenwall, players will always receive [[bones]] and 18-21 [[grenwall spikes]], worth {{NoCoins|{{GEP|Grenwall spikes}}|c}} each, and have a chance of receiving [[raw pawya meat]] and [[grimy herbs]] (up to [[grimy dwarf weed]]), and so by leaving at least one box trap un-crystallised, and with the help of a [[demon horn necklace|demon horn]], [[twisted bird skull necklace|twisted bird skull]], or [[split dragontooth necklace]] in addition to a [[bonecrusher]], players can maintain prayer points needed for Light Form without having to bring prayer potions or other prayer restoration items (the [[grace of the elves]] will also halve the prayer point drain of Seren spells, like Light Form).
+
+Grenwalls can be found in three locations: in the [[Gorajo resource dungeon]] in [[Prifddinas]], requiring level 95 [[Dungeoneering]], just south of the [[Elf Camp]], and on the island of [[Anachronia]] north-east of the lodestone on the eastern side of the [[pavosaurus rex]] spawn location. The [[Anachronia]] location does not spawn [[pawya]], which can increase the rate at which grenwalls enter your traps. All three locations work well, but it is suggested to use the Anachronia location as it is more efficient than the other two locations.
+
+When hunting grenwalls at the Anachronia location, using Crystallise and no other boosts, players can expect around 70,000-180,000 experience per hour from levels 77-99 Hunter. With the use of level and catch-boosting items however, these base rates can become almost doubled, resulting in experience rates that can easily exceed 500,000 when combined with other experience boosting items. 
+
+Grenwalls can also be caught in the private grenwall Hunter area, at the cost of one [[grenwall quota ticket]] per catch. The quota tickets can be purchased using [[competence points]], which are gained by participating in the [[Big Chinchompa]] minigame. The portal to reach the Hunter area can be reached using the [[grenwall portal]], which is located upstairs in a treehouse within the south-eastern part of the Gnome Stronghold.
+
+===Levels 80-96: Jadinkos on Anachronia===
+[[File:Carrion jadinko.png|left|120x120px]]
+At level 80 Hunter, players can start training on [[jadinko]]s on [[Anachronia]] using [[marasamaw plant]]s. If the player has the Hunter level for it, jadinkos should always be hunted on Anachronia rather than at [[Herblore Habitat]]. The experience rates per hour here vary depending on the type of jadinko you are catching. When hunting a jadinko at its minimum required level, approximately 300 jadinkos can be caught per hour. At level 99 Hunter, using a [[Combined Catalyst fragment]] and the [[Hunter cape]] perk to reset traps quicker, this number increases to approximately 600 jadinkos per hour. Using no further experience boosting items or urns, this puts the base rate between 60,000-120,000 ([[common jadinko]]s) and 190,000-380,000 ([[carrion jadinko]]s) experience per hour. Players can buy [[Zamorak's favour]] to gain an extra 10% experience when hunting Jadinkos within the Herblore Habitat and Anachronia.
+
+Some of the jadinkos require you to use [[juju hunter potion]]s on a vine blossom nearby before they become interested in the marasamaw trap. This is the case for [[Cannibal jadinko|cannibal]], [[Aquatic jadinko|aquatic]], [[Camouflaged jadinko|camouflaged]], and [[draconic jadinko]]s.
+
+=== Levels 80-88: Butterflies ===
+[[Butterfly netting#Barehanded|Catching butterflies barehanded]] is one of the few ways to train Hunter without much clicking, as the butterfly will be released after every catch and automatically chased again for several minutes. This is a somewhat [[AFK]] training method at the cost of gaining slower experience (72,000–120,000 Hunter experience plus 12,000–32,000 Agility experience per hour). Butterflies disappear randomly upon being caught, with each one lasting between roughly 5 seconds and 5+ minutes.
+
+Each type of butterfly also has an Agility requirement, starting at level of 75 Agility, up to level 90 Agility for the highest level butterfly.
+
+===Levels 88-110: Charming moths===
+[[File:Charming moth.png|thumb|upright=0.45|A charming moth]]
+With level 88 Hunter (and level 83 Agility), players can start hunting [[charming moth]]s. Just like butterflies, they are caught and released bare-handed and will continue to be chased automatically. They disappear randomly upon being caught, with each one lasting between roughly 5 seconds and 5+ minutes. 
+
+When caught, a charming moth gives either a [[Crimson charm|crimson]], [[Gold charm|gold]], [[Green charm|green]], or [[blue charm]] before being released. Around 360 charms an hour can be obtained from hunting them at level 99. 
+
+Experience rates can vary greatly, depending on which items players are willing to bring (see the [[charming moth]] page for further information): 
+
+* With no items whatsoever, players can gain around 180,000–240,000 Hunter experience and 34,000–45,000 Agility experience per hour.
+* With the use of experience and catch-boosting items, this can increase up to 900,000 Hunter experience per hour.
+
+===Levels 88-110: Decaying guards===
+Players with at least level 88 Hunter can gather [[fungal spore]]s from [[decaying Lumbridge guard]]s and [[decaying Varrock guard]]s within the [[Croesus Front]] (outside the boss arena). Players with level 92 Hunter can gather [[enriched fungal spore]]s from the same nodes while they are glowing, which grant greatly increased experience but are only active occasionally. [[Enriched pontifex shadow ring]] is helpful and gives +2 XP/action.
+
+Over 575,000 experience can be gained per hour at level 99 with this method and the player character will repeatedly gather at a node until it depletes or becomes enriched. However, achieving such high experience rates requires the use of 1,200 or more [[sign of the porter]] charges per hour, preferably through [[grace of the elves]]. Banking is not recommended due to the high gathering rate and low value of spores. A viable more labour-intensive alternative would be to use [[magic notepaper]] on the spores, or to place the spores on the [[action bar]] and hold down the key to drop all of them. 
+
+If the Decree of Mortality buff from the [[Memorial to Guthix]] is active, the player will obtain [[memory shard]]s as they gather from the decaying guards, which can then be used to create [[signs of the porter]] to bank the fungal spores. Creating [[sign of the porter IV]] yields the most efficient number of porter charges per memory shard. Due to the rate at which memory shards are obtained, this method, when combined with a [[grace of the elves]], can allow the player to train without needing to obtain additional porters and yields a slight profit and [[Elder Trove]]s.
+
+Using a [[magic butterfly net]] marginally increases the catch rate of spores, but drastically reduces experience and is not recommended if seeking experience. It is recommended to use the [[enhanced yaktwee stick]] instead.
+
+==Recurring methods==
+===Big Chinchompa===
+[[File:Plutonial chinchompa (asleep).png|right|130x130px]]
+[[File:Protea flower detail.png|left|130x130px]]
+Players can gain Hunter experience while taking part in the [[Big Chinchompa]] [[Distraction and Diversion]]. Up to 209,500 experience an hour can be gained with level 99 Hunter. Players can participate in this Distraction and Diversion a maximum of 2 times per day. Big Chinchompa takes place every hour, at half past the hour, when an entrance to the Big Chinchompa's cavern appears in one of several possible locations. Players can quickly travel to the cavern's entrance using [[Nyriki's portal]] which is located in the [[Tree Gnome Stronghold]], south of the [[Gnome Agility Course]]. The portal may be used up to 3 times a day.
+
+The aim of the Distraction and Diversion is to catch soporith moths and feed them to the large chinchompa, located in the centre of the room, to make it fall asleep. Upon entering the cavern, players will be given a [[moth jar]] which is required to store soporith moths. Simply run around the cavern and click on any soporith moth to add it to the moth jar. Players should also search for moths by checking the cocoon-laden branches in the arena, if the tree is currently shaking. [[Protea flower]]s can help players to catch more moths; as while they are wielded they will occasionally attract moths which a player's character automatically attempts to catch. Protea flowers can be picked from spawn points in the corners of the area. A player's Hunter level determines the types of moth that they spawn and are able to catch. A player may store up to 15 moths at a time in their moth jar. After catching 15 moths players must empty their moth jar into the pit which contains the big chinchompa, in the middle of the cavern. Depositing moths awards Hunter experience and [[competence points]] according to the Hunter level that is required to have caught the moths. Players may earn a maximum of 1,500 competence points each time that they play Big Chinchompa.
+
+{| class="wikitable"
+! colspan="2" | Moth
+! {{sc|Hunter}} Level
+! {{sc|Hunter}} XP
+! Points
+|-
+| [[File:Red soporith moth detail.png|50px]]
+| [[Red soporith moth]]
+| 1
+| 15
+| 1
+|-
+| [[File:Orange soporith moth detail.png|50px]]
+| [[Orange soporith moth]]
+| 13
+| 50
+| 2
+|-
+| [[File:Yellow soporith moth detail.png|50px]]
+| [[Yellow soporith moth]]
+| 26
+| 150
+| 5
+|-
+| [[File:Green soporith moth detail.png|50px]]
+| [[Green soporith moth]]
+| 39
+| 250
+| 8
+|-
+| [[File:Blue soporith moth detail.png|50px]]
+| [[Blue soporith moth]]
+| 52
+| 300
+| 12
+|-
+| [[File:Purple soporith moth detail.png|50px]]
+| [[Purple soporith moth]]
+| 65
+| 320
+| 15
+|-
+| [[File:Grey soporith moth detail.png|50px]]
+| [[Grey soporith moth]]
+| 78
+| 400
+| 18
+|-
+| [[File:Black soporith moth detail.png|50px]]
+| [[Black soporith moth]]
+| 91
+| 450
+| 21
+|}
+
+Depositing moths also increases the big chinchompa's drowsiness level, which is shown in a bar in the Distraction and Diversion's interface. The Distraction and Diversion will end either when 20 minutes have passed or if the big chinchompa reaches 100% drowsiness. The chinchompa's drowsiness increases each time that it eats the soporith moths that are emptied into its nest. If the player has moths remaining in their moth jar at the time that the game ends, then they will be awarded Hunter experience and competence points for the moths at the normal rate.
+
+=== Dream of Iaia ===
+[[File:Hunting lodge.png|left|frameless|width=92x92]]
+The [[Dream of Iaia]] area offers skilling locations that can be built and interacted with for high experience rates. Access to the Dream of Iaia requires completion of [[Extinction]]. Inside the area, and with at least level 75 Hunter, players can build the [[hunting lodge]] skilling station to gain Hunter experience; this requires 50,000 of each [[Anachronia base camp]] resource and awards 135,000 experience stored in the station as well as 15,000 direct experience. When the station has experience stored, the player can skill at the station to "withdraw" the stored experience at a rate of 350,000 experience per hour. After being built, the hunting lodge can be restocked with vines from Anachronia base camp. Contributing two vines stores one experience in the station. The station can store a maximum of 350,000 experience points.
+
+===Supply runs===
+[[File:Supply run start.png|thumb|The start of a supply run]]
+[[Supply run]]s are a safe activity that take place on [[Mazcab]] every 12 hours (at midnight and noon game time). The activity begins with [[goebie supplies]] spawning at the [[supply rock]] near to [[Querci]] in [[Kanatah]] and is available until 25 minutes past the hour. Players may take up to 10 goebie supplies per day from the supply rock. Upon taking goebie supplies players become flagged for safe PvP and can be attacked by other players, with death resulting in the loss of all goebie supplies that the players are carrying. After obtaining goebie supplies players must travel north-west through the [[Nemi Forest]] to [[Otot]], where the supplies may be exchanged for experience with [[Quercy]]. The player will be given a choice between two skills in which to gain experience: Agility or Crafting, Farming or Herblore, and Hunter or Woodcutting. Different skills are offered on different worlds, so players may [[World switching|change worlds]] to find a world where the skill in which they wish to gain experience is offered. 
+
+Between 495, with level 1, and 48,515, with level 99, experience can be gained from exchanging 10 goebie supplies. Assuming the activity is completed in 5 minutes, experience is awarded at a rate equivalent to between 5,940, with level 1, and 582,180, with level 99, experience an hour.
+
+
+
+== Useful equipment ==
+{| class="wikitable sortable align-center-1 align-center-4 align-center-6"
+! colspan="2" style="min-width: 200px;" | Item
+! Effect
+! Slot
+! class="unsortable" | Description
+! Requirements
+|- class="sortbottom"
+! colspan="6" | High priority
+|-
+| data-sort-value="Hunter's outfit" | {{nowrap|{{plinkp|Hunter's headwear}} {{plinkp|Hunter's chestpiece}}<br>{{plinkp|Hunter's gloves}} {{plinkp|Hunter's legwear}}<br>{{plinkp|Hunter's boots}}}}
+| [[Hunter's outfit]]
+| +1 to 6% XP
+| {{nowrap|{{plinkp|Worn equipment|pic=Head slot|size=30}} {{plinkp|Worn equipment|pic=Torso slot|size=30}}<br>{{plinkp|Worn equipment|pic=Hands slot|size=30}} {{plinkp|Worn equipment|pic=Legs slot|size=30}}<br>{{plinkp|Worn equipment|pic=Feet slot|size=30}}}}
+| Provides a 1% experience boost per piece of the outfit worn. Wearing a full set will give an extra 1% bonus experience, for 6% bonus experience in total. 
+| None
+|-
+| data-sort-value="Trapper outfits" | {{plinkp|Desert trapper head}} {{plinkp|Jungle trapper head}} {{plinkp|Arctic trapper head}}
+| [[Trapper outfit]]s
+| +5% success rate<br>+1 to 6% XP (hunter's outfit)
+| {{plinkp|Head slot|size=30}} {{plinkp|Torso slot|size=30}}<br>{{plinkp|Legs slot|size=30}} {{plinkp|Gloves slot|size=30}}<br>{{plinkp|Feet slot|size=30}}
+| Wearing a full [[Desert trapper outfit|desert]], [[Jungle trapper outfit|jungle]], or [[arctic trapper outfit]] provides the following benefits:
+* 5% increased success chance while [[Hunting]].
+* Uses [[hunter's outfit]] bonus experience if owned.
+* See [[Desert trapper outfit#Set_effects|this page]] for additional benefits.
+| {{sc|Hunter|80}}<br>{{sc|Invention|20}}
+|-
+| data-sort-value="Volcanic trapper's sentinel outfit" | {{plinkp|Volcanic trapper head}} {{plinkp|Volcanic trapper chest}}<br>{{plinkp|Volcanic trapper legguards}} {{plinkp|Volcanic trapper arms}}<br>{{plinkp|Volcanic trapper boots}}
+| [[Volcanic trapper outfit]]
+| +7% success rate<br>+1 to 6% XP (hunter's outfit)
+| {{nowrap|{{plinkp|Head slot|size=30}} {{plinkp|Torso slot|size=30}}<br>{{plinkp|Legs slot|size=30}} {{plinkp|Gloves slot|size=30}}<br>{{plinkp|Feet slot|size=30}}}}
+| Wearing the full [[volcanic trapper outfit]] provides the following benefits:
+* 7% increase success chance while [[Hunting]].
+* 10% chance of double loot, awarding experience for the extra catch. Does not work on [[Divine location]]s or during [[Big Game Hunter]].
+* Can deploy an extra trap (maximum of 6, doesn't increase limit of deadfall traps).
+* 30% chance to instantly deploy and pick up traps.
+* Uses [[hunter's outfit]] bonus experience if owned.
+* See [[Volcanic trapper outfit#Set_effects|this page]] for additional benefits.
+| Full [[Desert trapper outfit|desert]], [[Jungle trapper outfit|jungle]], and [[arctic trapper outfit]]s
+|-
+| data-sort-value="Hunting urns" | {{nowrap|{{plinkp|Cracked hunter urn}} {{plinkp|Fragile hunter urn}}<br>{{plinkp|Plain hunter urn}} {{plinkp|Strong hunter urn}}<br>{{plinkp|Decorated hunter urn}} {{plinkp|Exquisite hunter urn}}}}
+| [[Urns#Hunter|Hunter urns]]
+| +20% XP<br>(+25% XP from exquisite urns) 
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| When carried in the inventory, these will fill automatically when hunting, providing a 20% bonus on the experience required to fill them (25% for exquisite urns). Cannot be used at the same time as effigies.
+| 3 to {{sc|Crafting|109}}
+|-
+| {{plinkp|Urn enhancer}}
+| [[Urn enhancer]]
+| +25% XP from urns
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| Increases experience urns give by 25%, consuming a small amount of [[charge pack|charges]] for each urn teleported.
+| {{sc|Invention|24}}<br>[[Nomad's Elegy]]
+|-
+| {{plinkp|Spirit graahk pouch}}
+| [[Spirit graahk]]
+| rowspan="3" | +5 invisible Hunter level
+| rowspan="3" | {{plinkp|Summoning|size=30}}
+| rowspan="3" | Grants an invisible +5 Hunter level boost while summoned, increasing catch chances.
+| rowspan="3" | {{sc|Summoning|57}}
+|-
+| {{plinkp|Spirit kyatt pouch}}
+| [[Spirit kyatt]]
+|-
+| {{plinkp|Spirit larupia pouch}}
+| [[Spirit larupia]]
+|-
+| {{plinkp|Arctic bear pouch}}
+| [[Arctic bear]]
+| +7 invisible Hunter level
+| {{plinkp|Summoning|size=30}}
+| Grants an invisible +7 Hunter level boost while summoned, increasing catch chances.
+| {{sc|Summoning|71}}
+|- class="sortbottom"
+! colspan="6" | Additional experience
+|-
+| data-sort-value="Crystallise" | {{ilinkp|Crystallise}}
+| [[Crystallise]]
+| +10% XP
+| {{plinkp|Magic|size=30}}
+| [[Crystallise]] can be cast on an empty [[box trap]] to increase the Hunter experience gained from it by 10% for 30 seconds, but prevents gaining any resources from the trap. Additionally, the trap will automatically reset upon catching a creature. The spell requires 6 [[water rune|water]], [[fire rune|fire]], [[chaos rune|chaos]] and [[soul rune]]s to cast, and only one box trap can be crystallised at a time.
+| {{sc|Magic|88}}<br>[[The Light Within]]
+|-
+| {{plinkp|Light Form|size=30}}
+| [[Light Form]]
+| Crystallise grants +20% XP
+| {{plinkp|Prayer|size=30}}
+| Further increases additional Hunter experience gained from a crystallised box trap to 20% (up from 10%). At level 99 Prayer, players will need to consume around 53 doses of [[prayer potion]] per hour to keep Light Form activated. Use of [[prayer renewal]] potions can be used to help regain Prayer points. Additionally, players can use [[Grace of the Elves]] to further cut [[Light Form]]'s cost in half. Summoning a [[holy scarab]] will reduce the Prayer drain rate by 50% for 64 minutes.
+| [[The Light Within]]
+|-
+| data-sort-value="Effigies" | {{nowrap|{{plinkp|Unstable effigy}} {{plinkp|Erratic effigy}}}}
+| [[Effigy Incubator#Effigies|Effigies]]
+| Extra experience granted
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| Similar to urns, can be filled while gaining Hunter experience. Once filled, grant experience (erratic) or bonus experience (unstable) in a chosen skill, including Hunter. Cannot be used at the same time as urns. These will give more experience than using urns after level 90 and more experience than urns with an enhancer after level 95.
+| {{sc|Crafting|85}} or {{sc|Smithing|85}}<br>[[Sins of the Father]]
+|-
+| {{plinkp|Enhanced yaktwee stick}}
+| [[Enhanced yaktwee stick]]
+| +2% XP
+| {{plinkp|Worn equipment|pic=Main hand slot|size=30}}
+| Grants a 2% experience boost when hunting.
+| {{sc|Hunter|72}}
+|-
+| {{plinkt|Zamorak's favour}}
+| +10% XP from jadinkos
+| {{plinkp|Herblore|size=30}}
+| Provides a 10% increase in Hunter experience when hunting [[jadinkos]] within the [[Herblore Habitat]] or on [[Anachronia]].
+| {{sc|Herblore|75}}{{boostable}}
+|- class="sortbottom"
+! colspan="6" | Increased catch rate
+|-
+| {{plinkp|Extreme hunter}}
+| [[Extreme hunter]] potion
+| Increase catching rate
+| {{plinkp|Herblore|size=30}}
+| Temporarily increases the player's Hunter level to up to +17 at level 82 Hunter and above, increasing catch rates and allowing higher level creatures to be caught.
+| {{sc|Herblore|80}}{{boostable}}
+|-
+| {{plinkp|Tellervo's net}}
+| [[Tellervo's net]]
+| Increased catch chance for moths and butterflies
+| {{plinkp|Main hand slot|size=30}}
+| Greatly increases catch chances for moths and butterflies.
+| [[Visions of Havenhythe]]
+|-
+| {{plinkp|Ring of Whispers}}
+| [[Ring of Whispers]]
+| +3 invisible Hunter level
+| {{plinkp|Ring slot|size=30}}
+| Grants an invisible +3 Hunter level while worn, increasing catch chance.
+| [[Sliske's Endgame]]
+|-
+|{{plinkp|Ring of Vitur}}
+| [[Ring of Vitur]]
+| +5% success chance
+| {{plinkp|Ring slot|size=30}}
+| When worn, it provides +5% Hunter success chance as well as prevents aggression from vyrewatch.
+| None
+|- class="sortbottom"
+! colspan="6" | Trap enhancers
+|-
+| {{plinkp|Avantoe incense sticks}}
+| [[Avantoe incense sticks]]
+| 20% chance to automatically bait traps
+| {{plinkp|Firemaking|size=30}}
+| Each potency level of avantoe incense sticks provides a 5% chance to automatically bait traps, up to a maximum 20% chance. 
+| {{sc|Firemaking|48}}
+|-
+| {{plinkp|Hunter's Catalyst fragment}}
+| [[Hunter's Catalyst fragment]]
+| Automatically reset traps
+| {{plinkp|Off-hand slot|size=30}}
+| When equipped, it resets [[box trap]]s, [[magic box]]es, [[bird snare]]s, and [[tortle trap]]s when they fail to catch a creature. Can be combined into the [[combined Catalyst fragment]] to save space. If the player owns the Catalyst fragment, the [[volcanic trapper outfit]] will provide the same benefit without having to equip the fragment.
+| [[Sliske's Endgame]]
+|-
+| {{plinkp|Hunter cape}} {{plinkp|Hunter cape (t)}}
+| [[Hunter cape]]
+| Instantly deploy traps
+| {{plinkp|Worn equipment|pic=Back slot|size=30}}
+| Can be activated right before setting up a trap to instantly complete the action.
+| {{sc|Hunter|99}}
+|-
+| {{plinkp|Scentless potion}}
+| [[Scentless potion]]
+| Automatically smoke traps
+| {{plinkp|Herblore|size=30}}
+| Automatically smoke traps for 6 minutes, slightly increasing the chance of a creature approaching them and being caught.
+| None
+|- class="sortbottom"
+! colspan="6" | Other
+|-
+| {{plinkp|Skeka's hypnowand}}
+| [[Skeka's hypnowand]]
+| Various
+| {{plinkp|Worn equipment|pic=Off-hand slot|size=30}}
+| {{:Skeka's hypnowand/Effect}}
+| {{sc|Hunter|80}}
+|-
+| {{plinkp|Ring of metamorphosis}}
+| [[Ring of metamorphosis]]
+| +6% XP
+| {{plinkp|Ring slot|size=30}}
+| 6% chance to receive double experience when catching butterflies barehanded.
+| None
+|-
+| {{plinkp|Tellervo's lantern}}
+| [[Tellervo's lantern]]
+| Easier moth catching
+| {{plinkp|Off-hand slot|size=30}}
+| Attracts moths and has a chance to automatically capture them.
+| [[Visions of Havenhythe]]
+|}
+
+At level 99 Hunter, the number of [[trapper fragments]] received per drop doubles.
+
+===Generic experience boosts===
+Most experience-boosting effects that apply to all skills also apply to Hunter. This includes but is not limited to the following boosts: 
+{{Generic experience boosts|inspire=effort}}
+
+==Quests for Hunter experience==
+{{Main|Quests/Experience rewards#Hunter}}
+<!-- Edit at Template:Hunter Experience Rewards table -->
+{{Hunter Experience Rewards table}}
+
+==Money-making using the Hunter skill==
+{{MMG list|skill=hunter}}
+
+{{Training guides}}
+[[Category:Hunter]]

@@ -1,0 +1,600 @@
+{{Official world|name=Community Divination Training|p2p=79}}
+{{incomplete|Needs more XP rates for Hall of Memories, should include rates for non-enhanced xp and incandescent wisps, needs updating since Div Improvements update, and Dungeoneering Divination is likely faster than low-level normal Divination (but low-level rates for it need to be established).}}
+{{toc|right|limit=2}}
+[[File:Divination.png|left]]
+This guide describes the most effective methods to train the [[Divination]] skill. The experience rate estimates in this guide do not incorporate the use of any experience boosting items or bonus experience. Divination is a gathering skill which involves harvesting from wisps to create springs, from which [[divine energy|energy]] and [[memory|memories]] can be harvested. Energy can be used to create products such as [[portent]]s and both memories and energy can be deposited into [[energy rift]]s to obtain Divination experience. While harvesting from springs, players have a chance of obtaining an enriched memory in place of a regular memory. Enriched memories award greater amounts of Divination experience when harvested or deposited at an energy rift. Energy rifts and groups of wisps can be found at wisp colonies.
+
+[[File:Poking a wisp.gif|175px|thumb|A player harvests from a wisp, creating a spring|left]]
+Training the Divination skill typically involves gathering memories from wisps and depositing the memories at an energy rift. The amount of experience gained depends on the [[Divination training#Rift configuration|configuration]] used. When training, players should harvest enriched wisps and collect chronicle fragments whenever possible and ensure that they make a [[Divination#Boons|boon]] each time that they advance to a higher level wisp colony. 
+
+Players have a 1/25 chance of spawning a [[chronicle fragment]] which can be used to power rifts for Divination experience. Initially only the player that spawned the chronicle fragment will be able to see the fragment, before it becoming visible to all players if not caught. If the chronicle is caught within 6 seconds of spawning, the player will receive an [[enhanced chronicle fragment]], which gives double the amount of experience and empowering percentage when used to empower a rift.
+
+Chronicle fragments are used to empower an energy rift by using the rift's "Empower" right-click option. This grants Divination experience based on the player's Divination level and charges up the rift. Upon reaching 100% charge, the rift will spawn an enriched wisp and provide the [[Memory Overflow (status)|Memory Overflow]] buff to all nearby players for 10 minutes.
+
+If the player has completed the quest [[The World Wakes]], they can alternatively deposit chronicle fragments at the altar within [[Guthix's Cave]]. This grants the same amount of Divination experience as using them to empower a rift. Offering 100 chronicle or enhanced chronicle fragments to the shrine will unlock the {{TitleAnchor|of Guthix}} title.
+
+==Enriched wisps and empowered rifts==
+[[File:Enriched incandescent spring.png|175px|right|thumb|Enriched incandescent spring]]
+Players can use the chronicle fragments, both regular and enhanced, to empower the energy rift. This will charge up the rift - by a base of 3.33% for regular and 6.66% for enhanced fragments. The power level of a rift can be checked by right-clicking it and selecting "Check power". Fully empowering a rift will spawn an Enriched version of the corresponding wisp, which guarantees enriched memories on each harvest, as well as give players a 10 minute [[Memory Overflow (status)|Memory Overflow]] buff. As the empowerment percentage is tied to the rift and not the player, it is much more efficient to train on the designated community Divination training world.
+
+At level 60, players can choose to activate the Abyssal Transit [[Memorial to Guthix#Benefits|benefit]] from the [[Memorial to Guthix]] which will double the charges provided by each chronicle when empowering, leading to more frequent enriched wisp spawns.
+
+Note that empowering a rift a second time while the previous enriched spring is still active will ''not'' spawn a second enriched wisp, thus players should always wait for the previous one to disappear before attempting to empower the rift again.
+
+==Rift configuration==
+When training Divination, the mode of depositing memories at the rift can be configured via a right click menu. This offers the following options:
+* '''Experience''', which deposits the memories for some Divination experience
+* '''Enhanced experience''', which deposits both memories and energy for 25% more experience than the experience mode. If energy runs out while in this mode, it will automatically switch to experience mode.
+* '''Energy''', which deposits memories and returns energy, granting a tiny amount of experience
+
+Enhanced experience is the method to use for maximum experience per hour, however be aware of the cost - enhanced experience has an extremely high cost per experience point ({{nocoins|{{GEP|Incandescent energy|5/11.74}}}} coins per experience point for incandescent energy - see [[divine energy]] for all energy types). It should generally be avoided except for players with a very high [[Efficiency|time value]] - use the normal experience mode instead.
+
+==Methods==
+===Wisps===
+{| class="wikitable"
+! rowspan="2" | Levels
+! rowspan="2" | Method
+! colspan="2" | Experience per hour
+|-
+! Buying additional energy
+! Without buying additional energy
+|-
+| 1–10
+| [[Pale wisp]]s
+| 5,000
+| 4,000
+|-
+| 10–20
+| [[Flickering wisp]]s
+| 10,000
+| 8,000
+|-
+| 20–30
+| [[Bright wisp]]s
+| 14,000
+| 12,000
+|-
+| 30–40
+| [[Glowing wisp]]s
+| 19,000
+| 17,000
+|-
+| 40–50
+| [[Sparkling wisp]]s
+| 28,000
+| 23,000
+|-
+| 50–60
+| [[Gleaming wisp]]s
+| 33,000
+| 27,000
+|-
+| 60–70
+| [[Vibrant wisp]]s
+| 41,000
+| 35,000
+|-
+| 70–80
+| [[Lustrous wisp]]s
+| 52,000
+| 43,000
+|-
+| 75–80
+| [[Elder wisp]]s
+| 66,000
+| 54,000
+|-
+| 80–85
+| [[Brilliant wisp]]s
+| 73,000
+| 60,000
+|-
+| 85–90
+| [[Radiant wisp]]s
+| 79,000
+| 65,000
+|-
+| 90–95
+| [[Luminous wisp]]s
+| 83,000
+| 71,000
+|-
+| 95–99+
+| [[Incandescent wisp]]s
+| 97,000
+| 82,000
+|}
+
+Using the above useful equipment, one can gain upwards of 420,000 Divination xp per hour at 99 Divination, training at the Incandescent wisps.
+
+===Alternative methods===
+{| class="wikitable"
+! Levels
+! Method
+! Experience per hour
+|-
+| 65-75
+| [[Senntisten crystal]]s
+| 65,000 per hour
+|-
+| 70–99+
+| [[Hall of Memories]]
+| Between 110,000 and 225,000 experience an hour at level 99
+|-
+| 77-99+
+| [[Colossi Divination]]
+| Minimum 300,000 experience an hour, scaling significantly with level and effort
+|-
+| 90–99+
+| [[Positive energy (spring)|Positive]] and [[Negative energy (spring)|negative energy]]
+| Around 68,000 experience and 660 [[chimes]] an hour
+|-
+| 95–99+
+| [[Ancestral energy (spring)|Ancestral energy]] from [[uncharted Isles]]
+| Around 107,000 experience an hour, plus additional experience from contracts
+|-
+| 1-99+
+| Cleansing [[Corrupt shard of Elidinis|corrupt shards]] at [[The Gate of Elidinis]]
+| Experience scales with level, at around 285,000 experience per hour at 99
+|}
+
+==Summary==
+Throughout the whole levelling process, it's recommended to use the dedicated [[Server#List of world servers|community Divination training world]] when training Divination at [[energy rift]]s. Training on this world makes it easier to benefit from multiple players empowering rifts and interacting with wisps, causing more frequent enriched [[Spring (Divination)|springs]], higher uptime of the [[Memory Overflow (status)|Memory Overflow]] boost, and longer [[wisps]] duration.
+
+===Levels 1–10===
+[[File:Pale energy detail.png|left|60px]]
+At level 1 Divination, players may harvest from [[pale wisp]]s, which are located south-east of [[Draynor Village]]. With level 1-10 Divination players can obtain around 5,000 experience an hour from training at pale wisps using additional bought energy, requiring approximately 725 [[pale energy]] (costing {{NoCoins|{{GEP|Pale energy|725}}|c}}) per hour, or 4,000 experience an hour if not buying additional energy. As only 1,154 experience is required to reach level 10 Divination, players with no previous experience of the skill should achieve level 10 in approximately 19 minutes, using around 225 pale energy (costing {{NoCoins|{{GEP|Pale energy|225}}|c}}) if using bought energy. Players can easily hand in chronicles to [[May Stormbrewer]] while training at these levels, as she is located next to the pale wisp colony.
+
+===Levels 10–20===
+[[File:Flickering energy detail.png|left|60px]]
+At level 10, players can move on to training at the [[flickering wisp]] colony, which is found east of the [[Falador lodestone]]. Around 10,000 experience an hour can be gained by training at flickering wisps if the player purchases additional energy, or 8,000 experience an hour without buying additional energy. This is the first location at which players may encounter enriched versions of a colony's wisps.
+{{clear}}
+
+===Levels 20–30===
+[[File:Bright energy 1000 detail.png|left|60px]]
+With at least level 20 Divination players can move to the [[bright wisp]] colony, which is found east of [[Varrock]] and the [[Varrock lodestone]], south-west of the [[Varrock Dig Site]], and north-west of the [[Archaeology Guild]]. When buying additional energy, players can gain around 14,000 experience an hour from training at bright wisps, or 12,000 experience an hour if not buying additional energy.
+{{clear}}
+
+===Levels 30–40===
+[[File:Glowing energy 1000 detail.png|left|60px]]
+From level 30 players can train south of [[Seers' Village]], just east of the [[Sorcerer's Tower]], at the [[glowing wisp]] colony to gain approximately 19,000 experience an hour, if using additional purchased energy, or 17,500 experience an hour if not using additional energy.
+{{clear}}
+
+===Levels 40–50===
+[[File:Sparkling energy detail.png|left|60px]]
+Players with level 40-50 Divination can train at the [[sparkling wisp]] colony to gain around 23,000 experience an hour without purchasing additional energy, or 28,000 experience an hour if using additional energy. This colony is located just south-west of the [[Fremennik Slayer Dungeon]] and may be reached using the nearby fairy ring (code {{Fairycode|AJR}}). 
+{{clear}}
+
+===Levels 50–60===
+[[File:Gleaming energy 1000 detail.png|left|60px]]
+From levels 50-60 Divination players should train at the [[gleaming wisp]] colony in the centre of [[Karamja]] jungle, north-east of the [[nature altar]] and [[Shilo Village]]. Without purchasing additional energy, players can gain around 27,000 experience an hour from training at this location. Around 33,000 experience an hour may be gained if buying additional energy.
+{{clear}}
+
+===Levels 60–65===
+[[File:Vibrant energy detail.png|left|60px]]
+At level 60 Divination players should start training at the [[vibrant wisp]] colony, just north-west of South [[Feldip Hills]] (accessible using a [[spirit tree]] right next to the colony, a [[ring of duelling]] to the [[Warforge Dig Site]], or running west from the [[Oo'glog lodestone]]). Around 35,000 experience an hour may be gained by players who are not using additional purchased energy.
+{{clear}}
+
+===Levels 65–70===
+[[File:Crystal storage bin.png|left|alt=Crystal storage bin|65x65px]]
+At level 65, players should start training at [[The Empty Throne Room]], just southeast of the [[Varrock Dig Site]]. The player can generally expect experience rates of 65,000 per hour for transmuting empowered [[Senntisten crystal]]s. In comparison, a player at level 65 could expect experience rates of 35,000 per hour harvesting and converting [[vibrant memories]].
+{{clear}}
+
+===Levels 70–77: Hall of Memories===
+{{D&D forum}}
+[[File:Memory-storage bot detail.png|left|80px]]
+At level 70 Divination, players can access the [[Hall of Memories]] located beneath the [[Memorial to Guthix]]. Given the substantial experience rates that can be attained at this activity with minimal effort, it is highly recommended that players do all further divination training here. Abilities such as [[Dive]] and [[Surge]] can be useful for quickly travelling between memories. It is highly recommended that the player speeds up their rate of gaining experience and memories by '''re-clicking instantly after every collection''', a method known as 2-ticking. Additional experience can also be gained by collecting [[knowledge fragment]]s and [[core fragment]]s while training. Knowledge fragments will spawn once per hour and provide XP scaled to the player's level when captured, while core fragments can be placed on the plinths in the north for experience and to progress towards opening a core memory. It is recommended to place all core fragments on the community divination training world, 79, to contribute towards community AFK training.
+
+Training at the Hall of Memories gives a wide range of experience rates depending on the type of memory the player harvests and the level of engagement:
+
+{| class="wikitable"
+|-
+! {{Sc|Divination}} Level
+! Level-appropriate memory
+! AFK [[faded memories]]
+! AFK level-appropriate memory
+! 2-tick level-appropriate memory
+|-
+| 70
+| [[Lustrous memories]] 
+| 45,000
+| 93,000
+| 140,000
+|-
+| 80
+| [[Brilliant memories]]
+| 47,000
+| 110,000
+| 170,000
+|-
+| 85
+| [[Radiant memories]]
+| 50,000
+| 135,000
+| 205,000
+|-
+| 90
+| [[Luminous memories]]
+| 85,000
+| 165,000
+| 245,000
+|-
+| 95
+| [[Incandescent memories]]
+| 90,000
+| 205,000
+| 310,000
+|}
+
+Players can increase these experience rates by roughly 1.5x utilising 2-tick divination (for more information on 2-ticking, see [[tick manipulation]]). This is a much more intensive source of experience requiring significant clicking. Additionally, combining the 2-tick method with the elite skilling outfit and the energy-gathering scrimshaw can provide 400k+ XP/hr at 99 Divination. This involves joining a Friends Chat dedicating to world hopping to "pop" [[memory bud]]s using six [[core memory fragment]]s on the plinths in the Hall of Memories.
+
+Players who wish for a less intensive training method can harvest the faded memories in the centre of the room, wait for player-run "core hunting" events where the memory bud can be harvested continuously, or may continue to train at the highest available regular wisps.
+
+===Levels 77-99+: Colossi Divination===
+[[File:Memory stone detail.png|left|frameless|width=80x80]]
+At Level 77 Divination and with partial completion of [[Heralds of Crimson]], players gain access to the [[Colossi Divination]] activity on [[Havenhythe]]. This activity involves charging a [[memory stone]] at the colossus remnants located at Divine Fall and then discharging it at one of several murals located across the island for large amounts of Divination experience, [[remnant energy]], and a smaller amount [[Agility]] experience. Experience rates range from ~300,000 experience an hour for inactive play at level 77 to ~800,000 experience an hour for active play at level 99.  
+
+Experience rates increase significantly with access to [[Canoe station (Havenhythe)|Havenhythe canoes]] and [[powerburst of acceleration]] potions.
+
+==Alternative methods of gaining experience==
+===Dungeoneering Divination===
+Using the [[Memorial to Guthix#Benefits|Time-worn Memories]] and [[Memorial to Guthix#Benefits|Ethereal Connection]] benefits from [[Memorial to Guthix]], [[scroll of gathering]], and 2-ticking colonies in dungeons can lead to competitive, if not the best Divination experience per hour. At Divination level 85+ it is suggested to collect [[Lustrous wisp (Dungeoneering)|lustrous]], [[Brilliant wisp (Dungeoneering)|brilliant]], and [[Radiant wisp (Dungeoneering)|radiant wisp]]s. Multiple players interacting with a wisp together will extend its duration and increase overall experience per hour. It is also worth upgrading the gathering effect of the [[ring of kinship]] as it increases gained resources. 2-ticking wisps requires the player to click the wisp as soon as an experience drop appears. While this is click intensive, it actually increases AFK time as more resources are collected and as a result the player spends more time depositing these at the [[Energy rift (Dungeoneering)|energy rift]] in the main room of the dungeon.
+
+For solo players with the above boosts, it is possible to achieve 350,000-500,000 Divination experience per hour depending on wisp generation and floor completion speed. For elite dungoneering teams capable of 5-10 minute large floors, rates can exceed 1,000,000 Divination experience per hour. This is an alternative to  Guthixian Caches as it also rewards Dungoneering experience as you complete floors.
+
+===Guthixian Cache===
+[[File:Large memory equipped.png|125px|right]]
+Players can gain Divination experience as a reward for participating in [[Guthixian Cache]], a [[Distractions and Diversions|Distraction and Diversion]]. Guthixian Caches, requiring 35 Divination, are available after depositing a total of 800 memories, then right clicking the energy rift at any wisp colony. While it is not possible to check one's progress or enter a cache while dungeoneering, any memories deposited count towards this total.
+
+[[File:Player automaton.png|150px|left]]
+While participating in a Guthixian Cache, players may earn points by taking a memory from any of the memory deposits found at the walls surrounding the area and depositing it into the [[Unstable rift (Guthixian Cache)|unstable rift]] located at the centre of the room. Players should ensure that they avoid any active automata while carrying a memory, as automata will destroy any memories carried by players who come into contact with them. A player may also gain points if they transform into [[Cres]] by using the "transform" option on any of the [[Statue of Cres|Statues of Cres]] located in the four corners of the room and temporarily subdue automata. The player will be transformed into Cres for 60 seconds. After transforming out of the Cres form, players must wait 60 seconds before they can use a Statue of Cres to transform again.
+
+{| class="wikitable"
+! Requirement
+! Memory that can be deposited
+! Automaton that can be subdued
+! Points obtained
+|-
+| {{sc|Divination|1}}
+| {{N/A}}
+| [[Ancient automaton]]
+| 1
+|-
+| {{sc|Divination|1}} (Memory)/{{sc|Divination|45}} (Automaton)
+| [[Tiny memory]]
+| [[Confused automaton]]
+| 2
+|-
+| {{sc|Divination|45}} (Memory)/{{sc|Divination|85}} (Automaton)
+| [[Raw memory]]
+| [[Enraged automaton]]
+| 3
+|-
+| {{sc|Divination|85}}
+| [[Large memory]]
+| {{N/A}}
+| 5
+|-
+| {{sc|Divination|92}} and [[Children of Mah]]
+| [[Ancient memory]]
+| {{N/A}}
+| 6
+|}
+
+A maximum of 100 points can be gained each time that a player participates in a Guthixian Cache. Players can gain between 4,700 and 36,700 experience, with level 35-99 Divination, if they obtain 100 points in a Guthixian Cache. The cache is also completable solo due to the unstable wisps available. Once gathered, throwable unstable memories can be crafted inside of the cache to create great large zones of [[Guthixian Cache#Distracting|distraction]], preventing the automatons from smashing the carried memory whilst they are distracted.
+
+Upon completing a cache, players (including [[Ironman Mode|ironmen]]) have a chance to receive a random part of the [[diviner's outfit]] they don't already own.
+
+===Charging engrams===
+[[File:"Naragi engram" detail.png|left]]
+[[File:Memorial to Guthix shrine.png|300px|thumb|The Memorial to Guthix]]
+Players can get a large amount of Divination experience by gathering, charging and handing [[engram]]s as part of the [[Memorial to Guthix]] Distraction and Diversion. With each prestige level, players are able to collect and charge twelve engrams, albeit for an increased amount of [[memory strand]]s and divine energy each time they do so. The charged engrams can then be handed to [[Orla Fairweather]] for Divination experience, scaling with the player's current Divination level. At level 99, the 12 engrams grant 68,769 Divination experience each for a total of 825,228 experience plus 40,512 for prestige, and 13 [[Guthixian butterflies]], using 4,104 memory strands.
+
+Alternatively, players who have already reached the first level of prestige can hand memory strands directly to Orla for Divination experience. Doing so only grants a small fraction of the experience they would normally receive by using the strands to charge engrams; turning in 4,104 strains would result in only 72,822 experience only (9% or 1/11 times difference) at prestige 3+ and level 99 Divination. As such, players wanting to achieve the most experience per memory strand should continue to collect, charge and hand engrams rather than turning in extra memory strands for experience, at the cost of extra divine energy.
+
+===Cleansing corrupt shards at the Gate of Elidinis===
+[[File:Corrupt shard of Elidinis (3).png|left|75px]]
+[[The Gate of Elidinis]] requires completion of the [[Ode of the Devourer]] quest. [[Divination fragments]] (if the Elder outfit is not already owned) and [[memory strand]]s will not be gathered. Urns and skillchompas do not work.
+
+This focuses on cleansing the [[Corrupt shard of Elidinis|corrupt shards]] for Divination experience, which scales with the Divination level. The intensity ranges from moderate to high, as movement abilities such as Dive and Surge may be used to travel between shards. The aim is to cleanse all shards south of the barrier. There are multiple ways to do this but once this is done head north past the barrier to be killed by the Gate, which resets the battle (deaths are safe). Each cycle lasts around 2 minutes and 30 seconds, which comes to 285,000 experience per hour at 99.
+
+====Icthlarin's Aid method====
+Start by gathering some [[moonstone fragments]] from the [[Moonstone (The Gate of Elidinis)|moonstones]] and repair the [[Moonstone conduit|conduits]] to at least 30% while waiting for the corrupt shards to fall down. Cleanse the leftmost shards first. Before the Gate reaches its next special attack (which will usually be at the beginning of the fourth shard), call upon Icthlarin's Aid with the [[extra action button]]. Once Icthlarin's barrier comes up, stand on the left side of the fifth shard which still allows the barrier to heal and protect from the massive attack while cleansing the shard. At the seventh shard, ignore the special attack and the feline akh that follows it. There should still be enough health left to finish the last shard, even if the attack is not dodged.
+
+====Food method====
+This requires less attention as the [[extra action button]] (Icthlarin's Aid) is not used, but some food will have to be eaten in order to cleanse all 8 shards. Repair the barrier to at least 60% before the shards spawn. Cleanse the shards in any desired order and stay above 25% health.{{clear}}
+
+===Incandescent wisps===
+[[File:Incandescent energy detail.png|left|60px]]
+At level 95 Divination, players can train at the [[incandescent wisp]] colony west of [[Castle Wars]] and [[Yanille]] and south of the [[Poison Waste]]. The community divination training world commonly has nearly constant enriched wisp spawns at this location. While converting memories to unenhanced experience around 290,000 experience can be attained per hour with the [[Divine Conversion]] power. Around 398,000 experience can be attained per hour with Divine Conversion while converting gathered energy into enhanced experience along with an [[energy-gathering scrimshaw]]. Around 500,000 experience can be gained per hour if converting energy to enhanced experience and buying additional energy. This uses roughly 9,000-10,000 bought incandescent energy per hour costing {{NoCoins|{{GEP|Incandescent energy}}*9000|c}} to {{NoCoins|{{GEP|Incandescent energy}}*10000|c}} in addition to consuming all the energy gathered in the hour while using an energy-gathering scrimshaw.
+
+Players who have at least one level 99 skill or who have completed all quests can attune an incandescent wisp colony portal within the garden of the [[Max guild]] in [[Prifddinas]] to teleport directly to the incandescent wisp colony.
+
+With level 81 Divination and 89 Herblore players can use [[extreme divination|extreme divination potions]] to boost their Divination level to 95 and train at the [[incandescent wisp]] colony.
+
+===Ancestral energy===
+[[File:Ancestral energy detail.png|left|60px]]
+At level 95 Divination, players who have access to [[Uncharted Isles]] in [[The Arc]] can train on [[ancestral energy]]. Players must find [[dead moai]] on the island which are leaking ancestral energy and collect it. The energy is collected but no memories are produced or deposited, meaning all the experience comes directly from the gathering. With this in mind, no energy must be purchased or gathered to increase the experience per hour. This method gives approximately 107,000 experience per hour.
+
+The experience from harvesting ancestral energy can further be bolstered by completing contracts given by [[The Tengu#Waiko|Sojobo (contracts)]] on [[Waiko]] or via a [[contract contact]] on an uncharted isle.  Divination contracts for ancestral energy give up to about 35,000 experience when handed in, though they tend to average about 24,000 experience each. Players may complete up to 3 contracts daily, and may purchase upgrades from [[Boni (rewards)|Boni]] for a maximum of 7 daily contracts. Handing in all 7 contracts with for an average of 24,000 experience each yields an extra 168,000 experience on top of the experience from harvesting the ancestral energy for the contracts. Doing contracts, however, requires [[chimes]] to be able to reroll contracts until satisfactory divination ones are assigned.
+
+Use of [[energy-gathering scrimshaw]]s or [[superior energy-gathering scrimshaw]]s can be highly beneficial when completing these contracts, as they give the player a chance of doubling the amount of divine energy the player harvests while they are activated. Both scrimshaws require level 80 Divination to use. The inferior energy-gathering scrimshaw gives a 15% chance of harvesting double energy. The inferior scrimshaw is tradeable, costing {{NoCoins|{{GEP|Energy-gathering scrimshaw}}|c}}, and lasts for 3 hours or around 1,500 energy at level 99 Divination. The superior energy-gathering scrimshaw gives a 20% chance of harvesting double energy. The superior scrimshaw lasts for 4 hours but it is untradeable. Players who have level 90 [[Fletching]] can unlock the ability to make energy-gathering scrimshaws by purchasing the energy-gathering scrimshaw scroll from Boni on [[Waiko]] for 5,000 [[chimes]] and 5 [[taijitu]]. The superior scrimshaw can then be crafted from 2 [[ancient bones]].
+
+===Chronicle fragments===
+Players training at the [[incandescent wisp]] colony on World 79 spawn a large number of [[chronicle fragment]]s. If the spawning player does not capture it then any non-[[Ironman Mode|Ironman]] player may capture it for scaling Divination and Hunter experience. This method is fairly click intensive and ''heavily'' subject to competition, but with minimal competition this method is the fastest Divination training method before unlocking [[Colossi Divination]] at level 77, reaching rates of 100,000 to 200,000 experience an hour.
+
+==Useful equipment==
+{| class="wikitable sortable align-center-1 align-center-4 align-center-6"
+! colspan="2" style="min-width: 200px;" | Item
+! Effect
+! Slot
+! class="unsortable" | Description
+! Requirements
+|- class="sortbottom"
+! colspan="6" | High priority
+|-
+| data-sort-value="Diviner's outfit" | {{nowrap|{{plinkp|Diviner's headwear}} {{plinkp|Diviner's robe}}<br>{{plinkp|Diviner's legwear}} {{plinkp|Diviner's handwear}}<br>{{plinkp|Diviner's footwear}}}}
+| [[Diviner's outfit]]
+| +1 to 6% XP
+| {{nowrap|{{plinkp|Head slot|size=30}} {{plinkp|Torso slot|size=30}}<br>{{plinkp|Legs slot|size=30}} {{plinkp|Hands slot|size=30}}<br>{{plinkp|Feet slot|size=30}}}}
+| Provides a 1% experience boost per worn piece of the outfit. Wearing the full set provides a 6% experience boost.
+| {{sc|Divination|35}}
+|-
+| data-sort-value="Divination outfits" | {{plinkp|Divination chronicle head}} {{plinkp|Divination energy head}} {{plinkp|Divination memory head}}
+| [[Divination outfit]]s
+| Various
+| {{nowrap|{{plinkp|Head slot|size=30}} {{plinkp|Torso slot|size=30}}<br>{{plinkp|Legs slot|size=30}} {{plinkp|Gloves slot|size=30}}<br>{{plinkp|Feet slot|size=30}}}}
+| Wearing a full [[Divination chronicle outfit|divination chronicle]], [[Divination energy outfit|divination energy]], or [[divination memory outfit]] provides the following benefits:
+* Unlimited teleports to [[May Stormbrewer]], or [[Guthix's Cave]] if the player has completed [[The World Wakes]].
+* 5% chance to get two [[chronicle fragments]], [[Elder chronicle (item)|elder chronicles]], or [[knowledge fragment]]s at once when harvesting the respective item.
+* 5% chance to temporarily gain +100% enriched memory drop chance (crit chance).
+* Uses [[diviner's outfit]] bonus experience if owned.
+* The head piece acts as the [[modified diviner's headwear]] if owned.
+| {{sc|Divination|80}}<br>{{sc|Invention|20}}
+|-
+| data-sort-value="Elder divination outfit" | {{plinkp|Elder divination head}} {{plinkp|Elder divination body}}<br>{{plinkp|Elder divination legs}} {{plinkp|Elder divination hands}}<br>{{plinkp|Elder divination feet}}
+| [[Elder divination outfit]]
+| Various
+| {{nowrap|{{plinkp|Head slot|size=30}} {{plinkp|Torso slot|size=30}}<br>{{plinkp|Legs slot|size=30}} {{plinkp|Gloves slot|size=30}}<br>{{plinkp|Feet slot|size=30}}}}
+| Wearing the full [[elder divination outfit]] provides the following benefits:
+* 3 daily teleports to any [[wisp colony]] that the player has the required Divination level to use (not boostable) and quests completed.
+* Unlimited teleports to [[May Stormbrewer]], or [[Guthix's Cave]] if the player has completed [[The World Wakes]].
+* 7% chance to get two [[chronicle fragments]], [[Elder chronicle (item)|elder chronicles]], or [[knowledge fragment]]s at once when harvesting the respective item.
+* 7% chance to temporarily gain +100% enriched memory drop chance (crit chance).
+* 5% chance of gathering five times the energy while harvesting wisps.
+* Uses [[diviner's outfit]] bonus experience if owned.
+* The head piece acts as the [[modified diviner's headwear]] is owned.
+| Full [[Divination chronicle outfit|divination chronicle]], [[Divination energy outfit|divination energy]], or [[divination memory outfit]]s
+|-
+| {{plinkp|Nightmare muspah pouch}}
+| [[Nightmare muspah]]
+| Store divine memories, increase energy gathered
+| {{plinkp|Summoning|size=30}}
+| Acts as a [[beast of burden]] that can carry up to 32 Divination memories or energy of any type. Also provides 3% increased chance of gathering enriched memories and 5% chance to obtain four times the normal amount of energy from wisps.
+| {{sc|Summoning|81}}
+|-
+| {{plinkp|Light creature pouch}}
+| [[Light creature (familiar)|Light creature]]
+| 10% chance to convert memories into enhanced XP
+| {{plinkp|Summoning|size=30}}
+| Grants 10% chance to instantly convert Divination memories into enhanced experience.
+| {{sc|Summoning|88}}
+|-
+| data-sort-value="Waterfiend" | {{plinkp|Binding contract (waterfiend)}}
+| [[Waterfiend (familiar)|Waterfiend]]
+| 5% extra memories and energy
+| {{plinkp|Summoning|size=30}}
+| Grants 5% chance to duplicate resources gathered, including Divination memories and energy. The waterfiend is a good mid-level alternative until a [[nightmare muspah]] can be used.
+| {{sc|Summoning|50}}
+|-
+| data-sort-value="Divination urns" | {{nowrap|{{plinkp|Cracked divination urn}} {{plinkp|Fragile divination urn}}<br>{{plinkp|Plain divination urn}} {{plinkp|Strong divination urn}}<br>{{plinkp|Decorated divination urn}} {{plinkp|Exquisite divination urn}}}}
+| [[Urns#Divination|Divination urns]]
+| +20% XP
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| When carried in the inventory, these will fill automatically when earning Divination experience, providing a 20% bonus on the experience required to fill them. Cannot be used at the same time as effigies.
+| 3 to 108 {{sc|Crafting}}
+|-
+| [[File:Memory dowser.png]]
+| [[Memory dowser]]
+| Various
+| {{Plinkp|Off-hand slot|size=30}}
+| Has a passive effect called ''Memory Attraction'':
+
+* [[Memory|Memories]] can be gathered from [[wisps]] from 7 tiles away.
+* Whilst standing within 2 tiles of an [[energy rift]]:
+** Gathered memories are automatically deposited into the energy rift.
+** +15% chance to receive double memories.
+** +15 seconds duration to energy springs.
+| {{sc|Divination|80}}
+|- class="sortbottom"
+! colspan="6" | Low priority
+|-
+| {{plinkp|Memory-crushing scrimshaw}}
+| [[Memory-crushing scrimshaw]]<sup>([[Superior memory-crushing scrimshaw|Superior]])</sup>
+| Additional XP
+| {{plinkp|Pocket slot|size=30}}
+| Grants 15% (20%) chance of instantly converting memories into Divination experience.
+| {{sc|Divination|70}} (normal)<br>{{sc|Divination|80}} {{sc|Fletching|85}} (superior)
+|-
+| {{plinkp|Energy-gathering scrimshaw}}
+| [[Energy-gathering scrimshaw]]<sup>([[Superior energy-gathering scrimshaw|Superior]])</sup>
+| Additional energy
+| {{plinkp|Pocket slot|size=30}}
+| Grants 15% (20%) chance of doubling the amount of energy gathered with each action.
+| {{sc|Divination|80}} (normal) <br>{{sc|Divination|80}} {{sc|Fletching|90}} (superior)
+|-
+| data-sort-value="Prism of Dowsing" | {{ilinkp|Prism of Dowsing}}
+| [[Prism of Dowsing]]
+| Attract and enrich wisps
+| {{plinkp|Magic|size=30}}
+| Draws in wisps and grants 10% increased chance of gathering enriched memories to players within 4 tiles of it. Players must have [[Accept Aid]] turned on to benefit from this effect.
+| {{sc|Magic|86}}<br>[[The Light Within]]
+|-
+| {{plinkp|Chronicle Attraction|size=30}}
+| [[Chronicle Attraction]]
+| Automatically catch [[chronicle fragment]]s
+| {{plinkp|Prayer|size=30}}
+| Automatically catches [[chronicle fragment]]s and [[Elder chronicle (Freneskae)|elder chronicles]].
+| {{sc|Prayer|87}}<br>[[The Light Within]]
+|-
+| data-sort-value="Skillchompas" | {{nowrap|{{plinkp|Cobalt skillchompa}}{{plinkp|Viridian skillchompa}}<br>{{plinkp|Azure skillchompa}}{{plinkp|Crimson skillchompa}}<br>{{plinkp|Crystal skillchompa}}}}
+| [[Skillchompa]]s
+| +10% XP<br>+3%-22.5% crit chance
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}<br>{{plinkp|Main hand slot|size=30}}
+| Grant 10% more base experience for each successful action, or 5% of the experience of a successful action when failing to catch a memory. Additionally, grants 3%-22.5% [[Divination#Critical chance and enriched memories|critical chance]], depending on the tier of skillchompa used. One skillchompa is consumed every action, successful or not.
+| 31 to {{sc|Divination|71}}
+|-
+| data-sort-value="Pontifex rings" | {{plinkp|Pontifex observation ring}} {{plinkp|Pontifex shadow ring}} {{plinkp|Enriched pontifex shadow ring}}
+| [[Pontifex observation ring]]
+| +1 to 3% XP, increase chronicle spawn rate
+| {{plinkp|Ring slot|size=30}}
+| Provides a 1% experience boost and increases the spawn rate of [[chronicle fragment]]s. Can be upgraded after [[Extinction]] to provide a 3% experience boost instead and further increase chronicle spawn rate.
+| [[Azzanadra's Quest]]
+|-
+| {{plinkp|Ring of Whispers}}
+| [[Ring of Whispers]]
+| +3 invisible Divination level
+| {{plinkp|Ring slot|size=30}}
+| Grants an invisible +3 Divination level while worn.
+| [[Sliske's Endgame]]
+|-
+| {{plinkp|Divine Conversion|size=32}}
+| [[Divine Conversion]]
+| Convert all memories at once
+| {{plinkp|Relic power|pic=Monolith energy icon|size=30}}
+| When converting memories at a rift, always convert the entire backpack in one go.
+| {{sc|Archaeology|98}}<br>{{sc|Divination|85}}<br>[[Howl's Floating Workshop]]<br>[[The World Wakes]]
+|-
+| data-sort-value="Effigies" | {{nowrap|{{plinkp|Unstable effigy}} {{plinkp|Erratic effigy}}}}
+| [[Effigy Incubator#Effigies|Effigies]]
+| Additional XP
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| Similar to urns, can be filled while gaining Divination experience. Once filled, grant experience (erratic) or bonus experience (unstable) in a chosen skill, including Divination. Cannot be used at the same time as urns. These will give more experience than using urns after level 90 and more experience than urns with an enhancer after level 95.
+| {{sc|Crafting|85}} or {{sc|Smithing|85}}<br>[[Sins of the Father]]
+|-
+| data-sort-value="Urn enhancer" | {{plinkp|Urn enhancer}}
+| [[Urn enhancer]]
+| +25% XP from urns
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| Increases experience urns give by 25%, consuming a small amount of [[charge pack|charges]] for each urn teleported.
+| {{sc|Invention|24}}<br>[[Nomad's Elegy]]
+|-
+| [[File:"World Gate engram" detail.png|frameless|width=32x32]] {{plinkp|Divination cape}}
+| [[World Gate engram]] or [[Divination cape]]
+| +30 seconds to minimum duration of [[Spring (Divination)|springs]]
+| {{NA}}
+| When the [[engram]] is active at the [[fountain of energy]], a single [[Spring (Divination)|spring]] lasts long enough to fill a whole inventory, reducing number of clicks required per full inventory. The engram buff does not stack with the skillcape buff.
+| {{sc|Divination|40}}
+|-
+| {{plinkt|Fading memory}}
+| +20% crit chance<br>+25% XP when depositing
+| {{plinkp|Pocket slot|size=30}}
+| When worn, provides 20% [[Divination#Critical chance and enriched memories|critical chance]] and deposited memories gives 25% extra experience. There is also a small chance it spawns a [[chronicle fragment]] or an [[Elder chronicle (Freneskae)|elder chronicle]] floating near the player. Comes with 200 charges and a charge is used for every gathered memory and every memory converted to experience when depositing (2 for enriched memories).
+| None
+|}
+
+===Generic experience boosts===
+Most experience-boosting effects that apply to all skills also apply to Divination. This includes but is not limited to the following boosts: 
+{{Generic experience boosts|inspire=effort}}
+
+===Boons===
+Boons are untradeable, single-use items created from divine energy. When a boon is used, it grants a permanent 10% base experience and energy boost when converting a particular type of memory. Boons can be made using energy of the same or tier below of energy corresponding to the memory tier that they affect. Boons are available for all types of divination spot except pale energy. Boons have no effect on the xp gained whilst [[Dungeoneering]] in [[Daemonheim]].
+
+{| class="wikitable lighttable"
+! Level
+! Boon
+! Energy required
+! Cost
+|-
+| 10
+| {{plink|Boon of flickering energy}}
+| 100 [[Pale energy|Pale]] or [[Flickering energy|Flickering]]
+| {{coins|{{GEP|Pale energy|100}}}} or {{coins|{{GEP|Flickering energy|100}}}}
+|-
+| 20
+| {{plink|Boon of bright energy}}
+| 300 [[Flickering energy|Flickering]] or [[Bright energy|Bright]]
+| {{coins|{{GEP|Flickering energy|300}}}} or {{coins|{{GEP|Bright energy|300}}}}
+|-
+| 30
+| {{plink|Boon of glowing energy}}
+| 500 [[Bright energy|Bright]] or [[Glowing energy|Glowing]]
+| {{coins|{{GEP|Bright energy|500}}}} or {{coins|{{GEP|Glowing energy|500}}}}
+|-
+| 40
+| {{plink|Boon of sparkling energy}}
+| 600 [[Glowing energy|Glowing]] or [[Sparkling energy|Sparkling]]
+| {{coins|{{GEP|Glowing energy|600}}}} or {{coins|{{GEP|Sparkling energy|600}}}}
+|-
+| 50
+| {{plink|Boon of gleaming energy}}
+| 800 [[Sparkling energy|Sparkling]] or [[Gleaming energy|Gleaming]]
+| {{coins|{{GEP|Sparkling energy|800}}}} or {{coins|{{GEP|Gleaming energy|800}}}}
+|-
+| 60
+| {{plink|Boon of vibrant energy}}
+| 1,000 [[Gleaming energy|Gleaming]] or [[Vibrant energy|Vibrant]]
+| {{coins|{{GEP|Gleaming energy|1000}}}} or {{coins|{{GEP|Vibrant energy|1000}}}}
+|-
+| 70
+| {{plink|Boon of lustrous energy}}
+| 1,250 [[Vibrant energy|Vibrant]] or [[Lustrous energy|Lustrous]]
+| {{coins|{{GEP|Vibrant energy|1250}}}} or {{coins|{{GEP|Lustrous energy|1250}}}}
+|-
+| 75
+| {{plink|Boon of elder energy}}
+| 1,375 [[Lustrous energy|Lustrous]] or [[Elder energy|Elder]]
+| {{coins|{{GEP|Lustrous energy|1375}}}} or {{coins|{{GEP|Elder energy|1375}}}}
+|-
+| 80
+| {{plink|Boon of brilliant energy}}
+| 1,500 [[Lustrous energy|Lustrous]], [[Brilliant energy|Brilliant]], or [[Elder energy|Elder]]
+| {{coins|{{GEP|Lustrous energy|1500}}}} or {{coins|{{GEP|Brilliant energy|1500}}}} or {{coins|{{GEP|Elder energy|1500}}}}
+|-
+| 85
+| {{plink|Boon of radiant energy}}
+| 1,750 [[Brilliant energy|Brilliant]] or [[Radiant energy|Radiant]]
+| {{coins|{{GEP|Brilliant energy|1750}}}} or {{coins|{{GEP|Radiant energy|1750}}}}
+|-
+| 90
+| {{plink|Boon of luminous energy}}
+| 2,000 [[Radiant energy|Radiant]] or [[Luminous energy|Luminous]]
+| {{coins|{{GEP|Radiant energy|2000}}}} or {{coins|{{GEP|Luminous energy|2000}}}}
+|-
+| 95
+| {{plink|Boon of incandescent energy}}
+| 2,250 [[Luminous energy|Luminous]] or [[Incandescent energy|Incandescent]]
+| {{coins|{{GEP|Luminous energy|2250}}}} or {{coins|{{GEP|Incandescent energy|2250}}}}
+|}
+
+===Memory-storage bots===
+[[Hall of Memories#Memory-storage bots (rewards)|Memory-storage bots]] can be charged and handed in at the [[Hall of Memories]] to unlock permanent passive effects. The uncharged bots are obtained in the listed order and each one must be handed in before obtaining the next. Boosts can be used to obtain bots requiring a higher Divination level than the player currently has.
+{{Memory storage bots}}
+
+==Quests for Divination experience==
+{{Main|Quests/Experience rewards#Divination}}
+<!-- Edit at Template:Divination Experience Rewards table -->
+{{Divination Experience Rewards table}}
+
+==Money-making using the Divination skill==
+{| class="wikitable sortable autosort=2,d align-right-2 align-right-4"
+|+ Divination [[money making guide]]s
+! Method
+! Profit
+! Skill
+! Experience
+![[File:P2P icon.png|20px|center|link=members]]
+|-
+{{#dpl:
+|namespace=
+|uses=Template:Mmgtable
+|titlematch=%arvesting%energy%
+|notcategory = Removed content
+|include={Mmgtable}/row2
+|format=,,\n
+|allowcachedresults=true
+}}
+|}
+
+{{Training guides}}
+[[Category:Divination]]

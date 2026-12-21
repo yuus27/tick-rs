@@ -1,0 +1,30 @@
+--- Pay-to-play Firemaking training @ 37322651 (2026-12-03T22:32:01Z)
++++ Pay-to-play Firemaking training @ 37333863 (2026-12-08T21:19:40Z)
+@@ -775,13 +775,6 @@
+ | Reduces the ticks between adding logs to bonfires from six to five ticks, allowing around 200 additional logs to be burned per hour. While line Firemaking, reduces the time for lighting a log from six ticks to one tick, giving a significant experience per hour improvement. 
+ | To recharge: {{sc|Firemaking|91}}<br>[[The Firemaker's Curse]]
+ |-
+-| {{plinkp|Brawling gloves (Firemaking)}}
+-| [[Brawling gloves (Firemaking)]]
+-| +50 to 75% XP
+-| {{plinkp|Worn equipment|pic=Hands slot|size=30}}
+-| When worn, provide +50% Firemaking experience. This increases to +75% with the tier 4 of the [[Infernal Puzzle Box]] unlocked. They start with up to 1,277 charges, use one charge for each instance of Firemaking experience gained, and degrade to dust once all charges are used. Additional charges will not be consumed but bonus experience will still be given for each log burned via the [[Pyromaniac]] perk.
+-| None
+-|-
+ | {{plinkp|Pyrelord pouch}}
+ | [[Pyrelord]]
+ | +10 XP per log
+@@ -809,13 +802,6 @@
+ | {{plinkp|Summoning|size=30}}
+ | Gives a +10 Firemaking [[Temporary skill boost|boost]] (invisible), increasing the chance to light up a fire on the ground.
+ | {{sc|Summoning|83}}
+-|-
+-| {{plinkp|Scripture of Elidinis}}
+-| [[Scripture of Elidinis]]
+-| Extra experience granted
+-| {{plinkp|Pocket slot|size=30}}
+-| Periodically spawn a soul that when caught, grants experience on average to that of a [[small XP lamp]]. Experience awarded stacks additively with other generic experience boosts, including outfits. At level 110, this equates to roughly 112k experience per hour.
+-| {{NA}}
+ |}
+ 
+ ===Augmented tinderboxes===

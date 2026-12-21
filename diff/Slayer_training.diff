@@ -1,0 +1,32 @@
+--- Slayer training @ 37341650 (2026-12-12T20:51:10Z)
++++ Slayer training @ 37344602 (2026-12-15T09:19:28Z)
+@@ -7,13 +7,11 @@
+ 
+ ==General information==
+ ===Slayer masters===
+-To gain the most [[Slayer points]], though not necessarily the best Slayer experience per hour, you should obtain [[Slayer assignment|assignments]] from the highest level [[Slayer Masters|Slayer master]] that your [[combat level]] and Slayer level allow. The majority of Slayer masters give the same amount of points for completing an assignment regardless of what their assignment and your levels are, but a special case is [[The Raptor]] in [[Fort Forinthry]], who scales with your level. Once your combat level is around 90, it is a good strategy to obtain assignments exclusively from The Raptor (you would otherwise use [[Sumona]]) until you unlock [[Kuradal]] (do not use The Raptor at very low levels as the points are poor). Switching to Kuradal at 110 combat level and 75 Slayer makes it more likely that you will receive assignments that can be completed in the nearby [[Kuradal's Dungeon|dungeon]] and therefore obtain drops like the [[ferocious ring]], which will aid your training.
++In general, accepting assignments from the highest level Slayer master available will give the highest experience rates per hour. The experience is received for each monster killed while on an assignment; no extra experience is provided for completing a Slayer task. Different Slayer masters have their own set of monsters that they can give assignments for. These assignments are weighted, which determines the likelihood that a player will get a specific assignment. Some Slayer assignments are shared among multiple Slayer masters, but they may have different quantity ranges or task weights. If players have a preference for the monsters they'd like to slay for experience, it is reasonable to select a Slayer master that is more likely to assign those monsters.
+ 
+-Slaying the monsters assigned by a higher-level Slayer master usually gives more Slayer experience, although this is not always the case, depending on what assignment is given. The experience is received for each monster killed while on an assignment; no extra experience is provided for completing a Slayer task. Different Slayer masters have their own set of monsters that they can give assignments for. These assignments are weighted, which determines the likelihood that a player will get a specific assignment. Some Slayer assignments are shared among multiple Slayer masters, but they may have different quantity ranges or task weights. If players have a preference for the monsters they'd like to slay for experience, it is reasonable to select a Slayer master that is more likely to assign those monsters.
++Some players train Slayer using only one master. However, it is a common strategy to train Slayer by switching between two masters; one low level Slayer master for most tasks, switching to the highest level Slayer master available for every 10th and 50th task to maximize [[Slayer points]]. This will give much lower experience per hour than normal training, but higher Slayer points per hour.
+ 
+-Some players train Slayer using only one master. However, it is a common strategy to train Slayer by switching between two masters; one specific Slayer master that is appropriate for (or lower than) your level, and a higher-levelled Slayer master in order to take advantage of completion milestones. Every 10th and 50th task, players earn 5 and 15 times the Slayer master's standard amount of [[Slayer points]]. It is possible to complete the first 9 assignments with a low-level master and then switch to a higher-level master for the comparatively larger bonus. Higher-level masters will assign more difficult tasks than the typical Slayer Master would, either in monster assigned or quantity given, but the reward is a greater bonus of Slayer points.
+-
+-Tasks assigned by [[Turael]]/[[Spria]] do not award Slayer points nor do they count towards the Slayer task count. Changing a task with Turael or Spria resets the task count to zero and, therefore, requires the player to complete another four assignments to start receiving points again.
++Tasks assigned by [[Turael]]/[[Spria]] do not award Slayer points nor do they count towards the Slayer task count. Changing a task with Turael or Spria resets the task count to zero and, therefore, requires the player to complete another four assignments to start receiving points again. [[Jacquelyn]] is the lowest level Slayer master who does award Slayer points.
+ 
+ Upon completing tasks assigned by [[Mandrith]], the player will be awarded a [[Wilderness slayer chest]]. Without [[Death (mechanic)|dying]], killing outside the [[Wilderness]], or skipping tasks, the player will also be awarded one [[reaper points|Reaper point]].
+ 
+@@ -90,9 +88,9 @@
+ | [[Fort Forinthry]]
+ | {{Scm|Combat|110}}, {{Scm|Slayer|75}}
+ | [[Unwelcome Guests]]
+-| {{Edit button|text=?}}–21
+-| {{Edit button|text=?}}–105<ref group="m">Multiples of 5.</ref>
+-| {{Edit button|text=?}}–315<ref group="m">Multiples of 15.</ref>
++| 11–21
++| 55–105<ref group="m">Multiples of 5.</ref>
++| 165–315<ref group="m">Multiples of 15.</ref>
+ |-
+ | [[Kuradal]]
+ | [[Ancient Cavern]]

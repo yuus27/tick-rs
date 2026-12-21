@@ -1,0 +1,22 @@
+--- Sanguine bogolin @ 37309284 (2026-11-29T22:49:00Z)
++++ Sanguine bogolin @ 37332810 (2026-12-08T10:27:06Z)
+@@ -104,8 +104,8 @@
+ 
+ ===Pre-roll===
+ {{DropsTableHead}}
+-{{DropsLine|name=Fen-orb|quantity=1|rarity=1/512|approx=y}}
+-{{DropsLine|name=Bogolin telepearl|quantity=1|rarity=1/256|approx=y}}
++{{DropsLine|name=Fen-orb|quantity=1|rarity=1/500|citations={{CiteNews|author=The RuneScape Team|url=https://rs.runescape.com/news/19758-the-week-ahead-christmas-village-is-back|title=The Week Ahead: Christmas Village is Back!|newsdate=8 December 2026|name=bogging-goody}}}}
++{{DropsLine|name=Bogolin telepearl|quantity=1|rarity=1/200|citations={{NamedRef|bogging-goody}}}}
+ {{DropsTableBottom}}
+ 
+ ===Coins===
+@@ -145,7 +145,7 @@
+ ===Other===
+ {{DropsTableHead}}
+ {{DropsLine|name=Sanguine matter|quantity=1|rarity=1/21|gemw=no|approx=y}}
+-{{DropsLine|name=Crimson ichor|quantity=3|rarity=1/256|approx=y}}
++{{DropsLine|name=Crimson ichor|quantity=3|rarity=1/200|citations={{NamedRef|bogging-goody}}}}
+ {{DropsTableBottom}}
+ 
+ ===Tertiary===

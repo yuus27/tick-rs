@@ -1,0 +1,385 @@
+{{Other uses|the Distraction and Diversion|the beasts mentioned by the Gorajo|Sinkhole (creature)|scenery|sinkhole (scenery)}}
+{{Official world|p2p=134}}
+{{Infobox D&D
+|image = [[File:Sinkhole entrance.png]]
+|release = [[5 February]] [[2013]]
+|update = Sinkholes
+|areas = Varies
+|members = Yes
+|ironmen = yesnocomp
+|frequency = Daily
+|reset = Soft
+|skills = [[Dungeoneering]]
+|currency = None
+|leagueRegion = Morytania,Fremennik,Kandarin,Karamja,Misthalin,Asgarnia,Desert,Havenhythe
+}}
+'''Sinkholes''' are a [[Distractions and Diversions|Distraction and Diversion]] involving [[Dungeoneering]], which is for [[members]] only. They take place outside [[Daemonheim]] at 30 minutes past every hour, in resource dungeons that were once used by [[Bilrach]] as storage rooms - these are scattered across [[Gielinor]] and the [[Gorajo]] have since found them. Their name is derived from a [[Sinkhole (creature)|dangerous creature]] native to the Gorajo realm.
+
+Competitive [[Group Ironman Mode]] players cannot participate in Sinkholes, but other Ironman mode players can.
+
+{{#invoke:Rotations/js|sinkholes|tile=y}}
+{{Reset|soft}}
+==Getting started==
+The activity can be started by talking to [[Talsar]] located in the [[Daemonheim]] camp. He will give the players information about himself and the location and time of the next sinkhole due to emerge. The location he provides is the same on all worlds. Sinkholes emerge every hour, 30 minutes past the hour and will collapse 15 minutes after emerging. Players can only play twice per day, resetting at 0:00 game time.
+
+If an attempt is made to play a third time, the player receives this message: "You can only enter a sinkhole twice a day before it becomes unstable. Return tomorrow to play again." It is  possible to enter the same sinkhole twice if the first is completed before the sinkhole colapses, though both attempts will count towards the daily limit. Only a completed round counts towards the limit, so if a player lags out during a round or is simply waiting to enter, it does not count as one of the two daily turns.
+
+Talsar offers the players the option to teleport to the expected sinkhole location five minutes before it spawns. The [[Dungeoneering portal]] in [[Prifddinas]] can also be used to teleport either to Talsar (when no sinkhole is active) or directly to a sinkhole. The teleport option can be used up to six times per day. If a player is out of teleports they can still ask Talsar for the current location and find their own way there.
+
+[[File:Sinkholes waiting room.png|thumb|Panel in waiting room.]]
+When the sinkhole spawns, a [[Sinkhole (scenery)|doorway]] similar to a [[Resource dungeons|resource dungeon]] entrance appears on the surface. The entrance leads to a starting room, with a [[Gorajo hoardstalker (Sinkholes)|Gorajo hoardstalker]] who will explain the activity.
+
+The player remains on their starting world and other players are only drawn from that world. Any items in the backpack or equipped must be banked in the grouping room, including those allowed in Dungeoneering, with the exception of the [[ring of kinship]]. The player can then notify the Gorajo that they are ready to be grouped. The game will start once two to five players are ready.
+
+If the player is unable to start a game due to there being fewer than two players ready, the hoardstalker will teleport the player back to Daemonheim when the sinkhole collapses.
+
+==Locations==
+[[File:Sinkhole entrance Taverley.png|thumb|An entrance to the sinkhole]]
+Sinkholes appear in various locations.
+
+{| class="wikitable sticky-header"
+|-
+! Hint
+! Location
+! Map
+|-
+|"Near a slayer dungeon east of my home."
+|Just outside the [[Fremennik Slayer Dungeon]]
+|{{map|mapID=28|mtype=square|zoom=1|2776,3602}}
+|-
+|"In the midst of a battle between humans and gnomes."
+|North of the [[Battlefield]] by the summoning obelisk
+|{{map|mapID=28|mtype=square|zoom=1|2536,3239}}
+|-
+|"Near a dungeon entrance in the jungle."
+|West of [[Brimhaven]]
+|{{map|mapID=28|mtype=square|zoom=1|2731,3172}}
+|-
+|"Near a town east of the River Salve."
+| [[Canifis]]
+|{{map|mapID=28|mtype=square|zoom=1|3511,3521}}
+|-
+|"Near an altar besides a ghostly town."
+|North-west of [[Port Phasmatys]] ([[Ectofuntus]])
+|{{map|mapID=28|mtype=square|zoom=1|3647,3529}}
+|-
+|"A good vacation spot."
+|North of [[Oo'glog]] where the [[Crimson swift]]s are
+|{{map|mapID=28|mtype=square|zoom=1|2600,2884}}
+|-
+|"Where barbarians train for agility."
+|[[Barbarian Outpost]], right behind the [[Barbarian Assault]] minigame
+|{{map|mapID=28|mtype=square|zoom=1|2541,3565}}
+|-
+|"Near an arena, beside a port town."
+|[[Fight Arena (location)|Fight Arena]]
+|{{map|mapID=28|mtype=square|zoom=1|2614,3132}}
+|-
+|"Beside a guild for archers."
+|[[Ranging Guild]]
+|{{map|mapID=28|mtype=square|zoom=1|2674,3450}}
+|-
+|"Besides a dungeon entrance, south of a port town."
+|North of [[Mudskipper Point]]
+|{{map|mapID=28|mtype=square|zoom=1|3010,3152}}
+|-
+|"Place where several famous brothers lie"
+| At the gate of the [[Barrows]]
+|{{map|mapID=28|mtype=square|zoom=1|3556,3313}}
+|-
+|"Between a mountain and a place of peace."
+|The [[Edgeville Monastery]]
+|{{map|mapID=28|mtype=square|zoom=1|3036,3488}}
+|-
+|"Near a cave entrance in a druidic town."
+|[[Taverley]], near [[the Lady of the Lake]]
+|{{map|mapID=28|mtype=square|zoom=1|2925,3406}}
+|-
+|"In the swamps south of a town."
+|South of [[Lumbridge]]
+|{{map|mapID=28|mtype=square|zoom=1|3213,3195}}
+|-
+|"North of a fishing town."
+|[[Catherby]], near the cave entrance to get to the top of the [[White Wolf Mountain]]
+|{{map|mapID=28|mtype=square|zoom=1|2820,3478}}
+|-
+|"South of a fishing colony, where hunters prey."
+|[[Piscatoris Fishing Colony]], next to the summoning obelisk
+|{{map|mapID=28|mtype=square|zoom=1|2327,3646}}
+|-
+|"Near a flax field where the future is seen."
+|The flax field, south-east of [[Seers' Village]]
+|{{map|mapID=28|mtype=square|zoom=1|2751,3431}}
+|-
+|"North of the White Knight city."
+|[[Falador]] near [[Gamers' Grotto]] entrance
+|{{map|mapID=28|mtype=square|zoom=1|2975,3401}}
+|-
+|"North of a desert town."
+|[[Al Kharid]], just north of [[Het's Oasis]] and [[fire altar]]
+|{{map|mapID=28|mtype=square|zoom=1|3305,3268}}
+|-
+|"Close to a lighthouse."
+|West of [[Rellekka]], east of [[lighthouse]] bridge shortcut
+|{{map|mapID=28|mtype=square|zoom=1|2603,3623}}
+|-
+|"North of a town familiar with giants"
+| South of the [[planks (Highweald Forest)|planks]] shortcut in [[Highweald Forest]] on [[Havenhythe]]
+| {{map|mtype=square|4246, 3425}}
+|}
+
+==Gameplay==
+[[File:Waiting in the room.png|thumb|Gorajo hoardstalker waiting in the room.]]
+Once started, all players are teleported into a dungeon similar to that in [[Dungeoneering]]. Players will spawn in the starting room, with [[Gorajo hoardstalker]] sitting in the middle. After a three second countdown, the doors will unlock.
+
+===Starting room===
+In the same room, players can choose one of three attack styles (Melee, Magic, Ranged) from the tables. The players will be automatically equipped with suitable armour and weapon once chosen. The system remembers their choice, so they need to pick one only when they are new or they would like to switch.
+
+Also available is food in the crate. There are doors leading to the rest of the dungeon, and one locked door leading to the treasure room. The deeper dungeon rooms contain monsters to be defeated, resources to be harvested and exploratory totems.
+
+There is a deposit chute in the starting room that allows the players to deposit resources from the backpack.
+
+An exit ladder can be found if the players would like to leave.
+
+===Objectives===
+In the dungeon, there are three kinds of resources: raw materials, combat totems, and exploration totems.
+
+* Raw resources can be collected from resource spots. Only a single type of raw material is available for collection, either cutting trees, mining rocks, picking plants or fishing. Materials and their required level are the same as in Dungeoneering, though the lowest level resources are most common. Each resource gives 10 points once deposited no matter the level.
+* [[Combat totem]]s are dropped when a monster is defeated. They give 30 points once deposited.
+* [[Exploratory totem (Sinkholes)|Exploratory totems]] are found on the floor of most rooms. They give 20 points once deposited.
+Resources are deposited with the Gorajo in the starting room or in deposit chutes found throughout the dungeon. There are typically 3-4 chutes in a map and are marked with a bank symbol on the minimap. Each resource has a quota of how many can be deposited for points. Deposits beyond this number do not award points, though they do count towards whether a player has "completed" the objective (see {{Sl||Rewards}}). The raiding ends when all quotas have been met or after seven minutes.
+
+Cards are the critical element of the Treasure Room, which determines each player's reward at the end of the game. Cards can be acquired under totems, while gathering or in chests. See {{Sl||Cards}} for more information.
+
+Levels will generate the same way as dungeoneering floors. Players can find prayer altars, which function the same as in dungeoneering, and chests which contain cards. There are also summoning obelisks, furnaces, farming patches and spinning wheels, which are essentially cosmetic as they are not needed for the game.
+
+===Objectives panel===
+[[File:Sinkholes gameplay panel.png|thumb|The panel shown in the gameplay.]]
+The player will see a panel as soon as you enter the sinkhole. On the panel there are several pieces of information available:
+
+* Time remaining
+* The player's score
+* The player's rank
+* Total number of raw resources deposited by all players / the required number
+* Total number of combat totems deposited by all players / the required number
+* Total number of exploratory totems deposited by all players / the required number
+
+The panel only shows the materials that have already been deposited - other players may already be holding the resources to fill the maximum. When required amount is reached, a tick appears next to the quota.
+
+===Raw resources===
+Certain raw resources have a particle effect around them. Fishing spots will be blue, ores grey, plants green, and trees an orange-brown, which is often hard to see. These raw resources yield double when harvested, so it is important to try to find these.
+
+===Monsters===
+The following monsters can appear with varying levels. None have any weaknesses. Their only drops are combat totems (always) and cards (randomly, approximately 1/8 chance). Monsters rarely appear at the highest levels - the lower range is more common.
+
+* [[Bat (Sinkholes)|Bat]]
+* [[Giant bat (Sinkholes)|Giant bat]]
+* [[Giant rat (Sinkholes)|Giant rat]]
+* [[Guard dog (Sinkholes)|Guard dog]]
+* [[Hobgoblin (Sinkholes)|Hobgoblin]]
+* [[Mysterious shade (Sinkholes)|Mysterious shade]]
+* [[Skeleton (Sinkholes, warrior)|Skeleton (warrior)]]
+* [[Skeleton (Sinkholes, ranger)|Skeleton (ranger)]]
+* [[Skeleton (Sinkholes, mage)|Skeleton (mage)]]
+* [[Zombie (Sinkholes)|Zombie]]
+
+==Treasure room==
+When all players gather in the treasure room, they will be ordered according to their rank.[[File:Sinkholes ranking.png|thumb|The panel shown in the treasure room.]]
+There are five possible rewards: [[Huge dungeoneering lamp|huge lamp]], [[Large dungeoneering lamp|large lamp]], [[Medium dungeoneering lamp|medium lamp]], [[Small dungeoneering lamp|small lamp]], and [[dungeoneering token]]s. The huge lamp starts in the treasure box of the top-ranked player, and the treasure boxes containing the other rewards are randomly arranged among the remaining players. If there are only 2 players in the sinkhole, the huge lamp is instead replaced with a large lamp. When playing with fewer than 5 players, all 5 treasure boxes are still available to be swapped with. The items in each treasure box can be read from the panel on the top left corner. See {{Sl||Rewards}} for more information.
+
+Each player is given one turn to use cards obtained, starting from the lowest ranked player. When all players finish their turn, rewards are given in the backpack and they can leave by the ladder. Players can choose to spawn at the sinkhole entrance, or go back to Daemonheim. It is possible to enter the same sinkhole again if enough time remains.
+
+If the player logs out in the treasure room or teleports out too quickly then they may or may not get a reward and a daily turn will be used.
+
+===Cards===
+Cards are randomly found within the dungeons under totems, while gathering resources or from locked chests. Cards have no use before the treasure room. Players can only carry up to five cards, which will include duplicates. Cards can be destroyed but not dropped, and all duplicates of a card can be chosen for destruction at once. Players can have multiple cards on hand but only one can be activated at the end. Each player will have one turn to choose which card they will deploy, starting with 5th place and finishing with 1st place. The chosen card summons the corresponding creature to give out their special effects. There are eleven types of card:
+
+{| class="wikitable"
+|-
+! colspan=2 | Card
+! Effect
+|-
+|{{plinkt|Beguiling smoke devil card}}
+|Randomly scrambles all the chests. 
+|-
+|{{plinkt|Cloning mosquito card}}
+|The player's chest will become a copy of the rank below them. If they are fifth rank, it does nothing. If cloning hoardstalker gear, each player gets a part they do not already own.
+|-
+|{{plinkt|Consistent yak card}}
+|No matter what reward the player receives from the chest at the end of the reward game, they will receive a medium lamp.
+|-
+|{{plinkt|Preening ibis card}}
+|Add a piece of [[Hoardstalker outfit]], [[Hoardstalker ring]] or {{TitleAnchor|the Naabe}} title to the player's chest.
+|-
+|{{plinkt|Protecting titan card}}
+|Cancels the effect of the next card that tries to move the player's chest. In the case of the beguiling smoke devil card, this stops '''all''' chests from moving.
+|-
+|{{plinkt|Reversing phoenix card}}
+|Returns all chests to the state they were in before the last card was played.
+|-
+|{{plinkt|Scavenging meerkats card}}
+|Adds a medium lamp to the player's chest, but all eligible players will receive a randomly generated extra card. If five cards are already in possession, no extra cards will be received.
+|-
+|{{plinkt|Thieving locust card}}
+|Trades the player's chest with the player ranked last. No effect for the fifth place player.
+|-
+|{{plinkt|Trading leech card}}
+|Trades the player's chest with another player one rank lower than the player. No effect for the fifth place player.
+|-
+|{{plinkt|Trading mantis card}}
+|Trades the player's chest with another player one rank higher than the player. If the first ranked player uses this, it will be traded with the fifth ranked player.
+|-
+|{{plinkt|Whimsical bunyip card}}
+|Will randomly generate one of the other 10 cards and play it.
+|}
+
+==Strategy==
+* Make sure to get at least one of every resource turned in. The prizes give experience based on #/3 of variety of resources as well as Dungeoneering level. For example, only turning in ores and combat totems gives 66% as much as turning in all three objectives. (It is still possible to get completion credit even if the quota is met, though points are not given)
+* Ranged or magic is recommended to reach monsters faster. [[Ricochet]] and [[Chain]] are extremely effective. [[Bombardment]] and especially [[Fragmentation Shot]] may also help in the unique rooms with strong monsters.
+* Without competition, try prioritising long-ranged monsters, as this allows melee monsters to walk closer for easier totem collection. With competition - especially against melee players - killing melee monsters first would be better.
+* Combat totems are visible only to the player who killed the monster for a short time. Always prioritise killing monsters over picking up combat totems.
+* Avoid fighting higher level monsters - just run past them. Every monster can only drop one totem. As well, a single multi-target attack can kill several low level monsters, while higher levelled ones will merely be injured. However, players with 90+ in combat stats may find killing them worth the relatively short time.
+* Avoid collection until after all exploration and combat totems are turned in. They give few cards and few points.
+* The dungeoneering tool belt is used in sinkholes. As such, the player have to make sure that the best tool binds ([[Primal hatchet (Dungeoneering)|primal hatchet]] and [[Primal pickaxe (Dungeoneering)|primal pickaxe]], if possible) as these can save precious seconds.
+* Remember the location of bonus resource plots (green swirling particles for rocks, blue for fishing spots, orange for trees). Their double resources can give a critical edge.
+* Prayers can be activated in the sinkhole. [[Soul Split]] is often overkill, but the damage prayers are often a huge difference.
+* Try to go in a different direction, if the player is competing with someone else for totems both players lose out.
+* Unless the combat level is low, food is a waste of space. The monsters located in the Sinkholes are relatively weak, and Regenerate can heal between rooms.
+* There are more resource and combat totems available than required to meet the objectives. If the objective is nearly reached for a particular totem type, deposit any of these totems as soon as possible so that the players gain points for them. Balance risk and reward carefully and always remember deposit box locations - depositing totems after the objective has been met for that type of totem will not give points and so will be wasted, but the player might get more totems if they spend less time banking. They do not need to go to the start room to deposit resources. However, if they find themselves far away, a home teleport may be the best option. The player can also opt to deposit the items as soon as they see a deposit box, but do not go out of the way to deposit unless the objective is near completion.
+* In terms of experience given, there is about 10% difference between small and medium, 25% between small and large, and nearly double going from small to huge. However, small plus medium (from meerkats) gives more experience than a single huge.
+
+===Strategy for cards===
+* Know which cards to prioritise. Thieving locust, reversing phoenix and trading leech are good for higher ranks, while titan and trading mantis are good for lower ranks.
+* Meerkats are generally the most powerful card, but in rare situations it might cause a loss. If the player is the fifth ranked, using meerkats would almost certainly lead to their chest taken by leech or locust. If the player is the fifth ranked and get a large lamp, a titan may be a better bet.
+* Cards can be deleted even in the treasure room. High ranked players with five cards may want to delete a card so that the extra card effect of meerkats can be taken advantage of. The player ranked first gets an extra card immediately - the fifth card must be deleted '''before''' entering the treasure room.
+* Avoid picking up duplicates. Deleting cards can take precious time.
+* To collect cards quickly, explore or kill monsters. It is possible to acquire cards through resource gathering but the majority of them are found underneath exploratory totems or through combat.
+:{| class="wikitable"
+|-
+!Item
+!Points
+|-
+|Resources
+|10
+|-
+|Exploratory totem
+|20
+|-
+|Combat totem
+|30
+|}
+
+==Rewards==
+[[File:Sinkhole treasure room.png|thumb|The Gorajo hoardstalker shuffling the treasure boxes]]
+In addition to any experience from combat and resource-gathering activities during the game, the rewards available are:
+* Lamp (Huge/large/medium/small) plus some tokens
+** The experience obtained depends on lamp size, Dungeoneering level and number of objectives fulfilled.<br />See [[Sinkholes/Lamp experience]]
+** Tokens obtained equals 5% lamp experience, rounded up.
+** Extra lamps, such as from scavenging meerkats, gives the same XP but no additional tokens.
+* [[Dungeoneering token]]s
+** Amount depends on the players individual score and their Dungeoneering level.
+* Pieces of the [[Hoardstalker outfit]]
+** Can only be obtained when the preening ibis card is played.
+** If they already unlocked the full Hoardstalker outfit, having a piece of Hoardstalker clothing in their chest will result in getting a [[Hoardstalker ring]]. A Hoardstalker ring may also be occasionally found while scavenging resources.
+** The {{TitleAnchor|the Naabe}} title can be unlocked without the full outfit owned.
+
+==Achievements==
+* {{Achievement|Sinking Fast}}
+* {{Achievement|Totem Pole Position}}
+
+==Update history==
+{{UH|
+* {{UL|type=patch|update=Group Ironman Launch - This Week In RuneScape|date=28 October 2024}}
+** Sinkholes are now available for Ironman and regular Group Ironman players - They are still blocked for Competitive Ironman groups.
+
+* {{UL|type=patch|update=WildyWyrm Flash Event and Valentines - This Week In RuneScape|date=5 February 2024}}
+** Players can now start Sinkholes with 2-5 players.
+
+* {{UL|type=patch|update=This Week In RuneScape - Celebration of Minigames!#Patch Notes|date=18 January 2021}}
+** The Top Tip in the Sinkholes minigame will no longer overlap other UI elements.
+
+* {{UL|type=patch|update=This Week In RuneScape - 18/08/20#patch-notes|date=18 August 2020}}
+** When loading into a Sinkhole dungeon, your Action Bar will now correctly correspond to the attack style you'll be using - assuming you have your Action Bar bindings set up.
+
+* {{UL|type=patch|update=Patch Notes (17 September 2018)|date=17 September 2018}}
+** Killing monsters in a Sinkhole will now instantly remove their interaction options, allowing you to collect your loot and move on much quicker.
+
+* {{UL|type=patch|update=Patch Notes (15 January 2018)|date=15 January 2018}}
+** Skill plot icons will now appear in Sinkholes.
+
+* {{UL|type=ninja|update=Patch Notes (7 August 2017)|date=7 August 2017}}
+** Sinkhole maps will now stay open while playing, and will dynamically update as players move between rooms.
+
+* {{UL|type=patch|update=Patch Notes (1 February 2016)|date=1 February 2016}}
+** Players leaving and joining a new Sinkhole in quick succession no longer prevents the rest of the party from receiving their rewards.
+
+* {{UL|type=patch|update=Patch Notes (3 August 2015)|date=3 August 2015}}
+** Dungeoneering [[golden rock (Dungeoneering)|golden rocks]]s can now be obtained from Sinkholes.
+
+* {{UL|type=patch|update=Patch Notes (20 July 2015)|date=20 July 2015}}
+** Players can no longer use lodestone quick teleports in Sinkholes.
+
+* {{UL|type=patch|update=Patch Notes (19 January 2015)|date=19 January 2015}}
+** Players are no longer able to teleport out of the Sinkholes reward room.
+
+* {{UL|type=patch|update=Patch Notes (12 January 2015)|date=12 January 2015}}
+** Players will now re-equip upon entering a Sinkhole, if a hoardstalker ring is received.
+
+* {{UL|type=patch|update=Patch Notes (23 June 2014)|date=23 June 2014}}
+** The destination marker for when a player has Sinkholes as their active task has been moved to account for the addition of Gudrik's house.
+
+* {{UL|type=patch|update=Patch Notes (6 October 2014)|date=6 October 2014}}
+** Auto-cast spells are now set upon entering a Sinkhole, to match what happens with Dungeoneering.
+
+* {{UL|type=ninja|update=Patch Notes (17 March 2014)|date=17 March 2014}}
+** The lobby timer in the Sinkholes D&D has been sped up to allow players to get into games faster.
+** Players will no longer lose a daily Sinkholes game when disconnecting from a game.
+
+* {{UL|type=patch|update=Patch Notes (7 January 2014)|date=7 January 2014}}
+** Players can no longer cast the "Create Gatestone" spells inside a Sinkhole.
+
+* {{UL|type=patch|update=Patch Notes (8 October 2013)|date=8 October 2013}}
+** The Melee Abilities interface no longer opens when starting a Sinkhole.
+** Players will once again receive game messages in their chat boxes regarding the times at which [[Wilderness Warbands]] and Sinkholes are spawning in their world.
+
+* {{UL|type=patch|update=Patch Notes (13 August 2013)|date=13 August 2013}}
+** The Sinkhole home teleport animation has returned to what it was intended to be.
+** A bug where players could not complete a certain Sinkhole map due to mobs not spawning correctly in a certain room has been fixed.
+
+* {{UL|type=patch|update=Patch Notes (24 July 2013)|date=24 July 2013}}
+** The Sinkholes daily reset has been replaced.
+
+* {{UL|type=patch|update=Patch Notes (24 June 2013)|date=24 June 2013}}
+** The experience rates have been increased in the Sinkhole distraction for players with a Dungeoneering level at level 100 or greater.
+** Players can now win a Hoardstalker Dungeon ring from Sinkhole Ibis cards. This ring will teleport a player to a Dungeoneering Resource Dungeon up to 8 times before being destroyed.
+** Players spell books should no longer be reset upon exiting a Sinkhole.
+
+* {{UL|type=patch|update=Patch Notes (20 May 2013)|date=20 May 2013}}
+** Magic spells should no longer force players to run towards their targets in a Sinkhole.
+
+* {{UL|type=patch|update=Patch Notes (18 February 2013)|date=18 February 2013}}
+** A typo in the Sinkholes D&D has been corrected.
+
+* {{UL|type=patch|update=Patch Notes (12 February 2013)|date=12 February 2013}}
+** Players logging out of a sinkhole will no longer see their resources being deleted.
+** Some broadcast messages have been added for when a sinkhole spawns. These can be toggled off at the Lumbridge [[Doomsayer]].
+** Sinkholes now spawn once every 2 hours.
+
+* {{UL|type=update|update=Sinkholes|date=5 February 2013}}
+** Added to game.
+}}
+
+==Trivia==
+* Upon release, sinkholes were scheduled to take place every two hours, however this was changed soon after to every half hour instead, just 15 minutes before the second sinkhole formed. This was reversed as of [[12 February]] [[2013]]. The update in the week of [[17 February]] [[2013]] has reduced this to one hour.
+* One of the sinkhole layouts only had around 40 Combat totems available, being short of the 41-45 combat totems requirement. This was fixed as part of the patch notes of [[13 August]] [[2013]].
+* You can examine an invisible rock in the lobby, examining it reads: "I can't see a rock." It is located west of the burning brazier, on the carpet.
+* Sometimes when a sinkhole is very close to spawning (<1 minute), Talsar would say there is no sinkhole. When that happens, talk to him and ask to be teleported instead of right clicking.
+* When the whimsical bunyip plays the reversing phoenix, the phoenix will undo the bunyip's effects.
+* If scavenging meerkats are played with a hoardstalker armour piece in the chest, the armour piece will be replaced by a medium lamp.
+* From release up until around [[2021]], completing sinkholes on a daily basis used to be an extremely popular method to train Dungeoneering. When [[The Shadow Reef]] along other [[Elite Dungeons]] became a popular training spot, as player gained a lot of combat experience alongside Dungeoneering experience, the popularity of sinkholes declined. By [[2022]], many players struggled to complete their daily sinkhole runs due to the lack of available players to form teams. In [[2024]], sinkholes were changed to accomodate for smaller team sizes. Later that year, Ironmen were allowed to participate. However, as of [[2026]], sinkholes have not regained their glory.
+
+{{Sinkholes}}
+{{Dnd}}
+[[Category:Repeatable events]]
+[[Category:Dungeoneering]]
+[[pt:Dolinas]]

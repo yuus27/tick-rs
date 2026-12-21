@@ -1,0 +1,492 @@
+{{External|rsc=Defense|os}}
+{{otheruses|the skill|information on training defence|Melee training{{l/c}}, [[Magic training]], [[Ranged training]] or {{l/o}}Necromancy training}}
+{{Infobox Skill
+|AKA = Def
+|release = [[4 January]] [[2001]]
+|update = Runescape beta is now online!
+|members = No
+|type = Combat
+|max = 99
+}}
+[[File:Defence detail.png|left]]
+'''Defence''' is a [[skill]] that grants players protection in all forms of [[combat]]. For this reason, Defence is one of the skills that will raise the [[combat level]] of a player regardless of other combat skill levels. 
+
+The higher the player's Defence level, the more benefits they obtain:
+
+*A player's Defence level determines which equipment they are able to wear, as most pieces of [[armour]] or other equipment have a Defence level requirement.
+*Defence affects players' (and monsters') base armour rating, with every level increasing it at a rate of <math>F(a) = 0.0008a^3 + 4a + 40</math>, where ''a'' is the player's Defence level. Having a higher armour rating increases the chance of completely blocking an opponent's attack.
+**Additionally, every Defence level reduces melee, magic, ranged, and necromancy damage the player takes by 0.1%, up to 9.9% at level 99 Defence.
+*Access to powerful abilities like [[Resonance]], [[Barricade]], and [[Immortality]].
+
+Defence is thus a vital skill for enduring attacks for long periods of time.
+{{Listen
+|align    = right
+|filename = Defence Level Up! (1-49).ogg
+|title    = Defence level-up music (1-49)
+}}
+{{Listen
+|align    = right
+|filename = Defence Level Up! (50-99).ogg
+|title    = Defence level-up music (50-99)
+}}
+
+==Gaining experience==
+===Combat===
+[[File:Attack 0.gif|frame|A monster's Defence level allows it to resist an attack from a player.]]
+Defence plays an important role in all forms of combat. The higher a player's Defence level, the more likely the opponent is to miss an attack, dealing 0 damage.
+
+Defence can be trained in combat using any of the four combat styles: [[Magic]], [[Melee]], [[Ranged]], or [[Necromancy]]. This is determined by opening the Ribbon > Combat Options menu while wielding a weapon corresponding to that style then selecting to train Defence. Players can also choose to train a combination of Defence and the skill related to that combat style. For melee attacks, Defence can be trained by itself or alongside [[Attack]] and [[Strength]]. For the other three combat styles, Defence can be trained by itself or alongside the combat style skill.
+
+If using Classic combat mode, the Combat XP selection may also be made in the Combat tab. 
+
+Experience is gained when the player kills the enemy, and its amount depends on the enemy's stats. Combat experience is added in one block, 1/4 of which is given to [[Constitution]] and the rest is split equally between the selected skills in the Combat XP menu.
+
+===Experience rewards===
+{{main|Defence/Experience_rewards}}
+Players can get Defence experience as a reward for completing certain quests for a total of 166,037 experience. There are also lots of quests that allows the player to choose the skill that will receive an experience reward.
+
+Experience lamps, gained through tasks and random events can be used to grant experience to any skill. Players can also trade points gained in certain [[minigames]] for experience in Defence level. Other ways to get reward experience in Defence is through the [[Dragonkin lamp]], [[penguin points]], [[Tears of Guthix]] and by completing [[Court Cases]] with a successful defence.
+
+===Other ways to gain experience===
+*A player can train Defence on the [[Warriors' Guild#Catapult room|Catapult room]] at the [[Warriors' Guild]], the player will receive 10 experience per successful defence.
+*Harvesting the fruit from a [[Prickly pear]] will grant defence experience related to your defence level.
+*Players receive combat experience from the damage dealt by their Summoning familiars, the skill that receives the experience varies depending on the familiar, except that Constitution always receive 13.3% of the damage done by the familiar.
+
+{|class="wikitable"
+!Familiar
+!Combat<br>level
+!Required<br>Summoning level
+|-
+|[[Granite crab]]
+|26
+|16
+|-
+|[[Spirit kalphite]]
+|39
+|25
+|-
+|[[Bronze minotaur]]
+|50
+|36
+|-
+|[[Iron minotaur]]
+|70
+|46
+|-
+|[[Steel minotaur]]
+|90
+|56
+|-
+|[[Mithril minotaur]]
+|112
+|66
+|-
+|[[Adamant minotaur]]
+|133
+|76
+|-
+|[[Rune minotaur]]
+|154
+|86
+|-
+|[[Iron titan]]
+|220
+|95
+|}
+
+"Controlled Familiars", for whom '''13.3%''' of damage dealt is converted to Defence experience<ref group="notes">Strength and Attack also receive experience equal to 13.3% of damage dealt.</ref>:
+
+{|class="wikitable"
+!Familiar
+!Combat<br>level
+!Required<br>Summoning level
+|-
+|[[Spirit spider]]
+|25
+|10
+|-
+|[[Spirit scorpion]]
+|51
+|19
+|-
+|[[Vampyre bat]]
+|44
+|31
+|-
+|[[Spirit larupia]]
+|93
+|57
+|-
+|[[Stranger plant]]
+|107
+|64
+|-
+|[[Arctic bear]]
+|122
+|71
+|-
+|[[Giant ent]]
+|137
+|78
+|-
+|[[Spirit dagannoth]]
+|148
+|83
+|}
+
+{{Reflist|group=notes}}
+
+==Other features==
+*You require a certain Defence level to do [[Quest skill requirements#Defence|certain quests]]. The highest requirement is level 80 Defence for [[The Brink of Extinction]].
+*The prayer [[Piety]] requires 70 Defence to be activated.
+*You also need a certain Defence level to complete certain [[Tasks]]; they involve, among other things, quest requirements, trying out some equipment at certain places, and the [[Seers' Village Hard achievements|highest levelled task]] being to enter the [[Seers' Village Courthouse]] with the Piety prayer activated.
+*Defence is used in the [[Dungeoneering/Defence|Dungeoneering skill in several ways]].
+*[[Thieving]] using a [[Maple blackjack (d)]] requires having 30 Defence.
+
+==Equipment==
+Almost every single piece of combat equipment (except for the ones that go on the weapon, cape, ring, aura and amulet slots) requires a certain Defence level to wear. Here are links to tables of armour and equipment that require a Defence level to wear:
+
+* [[Armour]] - For an overview on the different types of Armour.
+* [[Armour/Melee armour|Melee Armour]] - An overview of the different types of Melee armour.
+* [[Armour/Magic armour|Magic Armour]] - An overview of the different types of Magic armour.
+* [[Armour/Ranged armour|Ranged Armour]] - An overview of the different types of Ranged armour.
+* [[Armour/Prayer armour|Prayer Armour]] - An overview of the different types of Prayer armour.
+* [[Defenders]] - A weapon that goes on the shield slot and provides offensive bonuses while also having an Attack and Defence levels requirement.
+
+==Cape of Accomplishment==
+[[File:Defence cape (t) equipped.png|right|100px|A player wearing a trimmed [[Defence cape]].]]
+After achieving [[skill mastery|level 99]] Defence, players can buy the [[Defence cape]] from [[Captain Harlan]] the master of Defence. He can be found north of the [[Lumbridge Fishing Supplies]] shop. The Defence cape is light blue in colour, and has a cream trim for players who have more than one level 99 skill.
+The Defence cape's perk provides the effects of a [[sign of life]]/[[portent of life]] once an hour, and unlike them, is not destroyed upon activation.
+
+==Temporary boosts==
+{{main|Temporary skill boost}}
+Flat and percentage Defence level bonus don't stack with each other when they add up above the base Defence level. They do, however, stack with the effective defence bonuses of prayers and equipment special effects, as they don't increase the defence level in any way but directly affect the actual chance of dodging an attack when in combat.
+
+====Potions====
+{| class="wikitable sortable align-center-3"
+! colspan="2" | Potion
+! Members
+! Level increase
+! Level to make
+! Notes
+|-
+| {{plinkt|Saradomin brew}}
+| {{Members|yes}}
+| 1 + 4% 
+| {{scm|Herblore|81}}
+| Drains [[Strength]], [[Attack]], [[Magic]] and [[Ranged]] by the same amount.
+|-
+| {{plinkt|Super Saradomin brew}}
+| {{Members|yes}}
+| 1 + 6% 
+| {{scm|Herblore|93}}
+| Drains [[Strength]], [[Attack]], [[Magic]] and [[Ranged]] by 1 + 4%.
+|-
+| {{plinkt|Defence potion}}
+| {{Members|no}}
+| 1 + 8% 
+| {{scm|Herblore|9}}
+|-
+| {{plinkt|Defence mix}}
+| {{Members|yes}}
+| 1 + 8%
+| {{scm|Herblore|11}}
+| Heals 300 [[life points]].
+|-
+| {{plinkt|Super defence}}
+| {{Members|yes}}
+| 2 + 12% 
+| {{scm|Herblore|66}}
+| 
+|-
+| {{plinkt|Super defence mix}}
+| {{Members|yes}}
+| 2 + 12%
+| {{scm|Herblore|71}}
+| Heals 600 [[life points]].
+|-
+| {{plinkt|Super warmaster's potion}}
+| {{Members|yes}}
+| 2 + 12%
+| {{scm|Herblore|85}}
+| Also boosts [[Attack]], [[Strength]], [[Magic]] and [[Ranged]] by the same amount
+|-
+| {{plinkt|Super melee potion}}
+| {{Members|yes}}
+| 2 + 12%
+| {{scm|Herblore|81}}
+| Also boosts [[Attack]] and [[Strength]] by the same amount
+|-
+| {{plinkt|Grand defence potion}}
+| {{Members|yes}}
+| 2 + 14%
+| {{scm|Herblore|79}}
+|-
+| {{plinkt|Extreme defence}}
+| {{Members|yes}}
+| 3 + 15%
+| {{scm|Herblore|90}}
+|
+|-
+| {{plinkt|Supreme defence potion}}
+| {{Members|yes}}
+| 4 + 16%
+| {{scm|Herblore|93}}
+|
+|-
+| {{plinkt|Overload}}
+| {{Members|yes}}
+| 3 + 15%
+| {{scm|Herblore|96}}
+| Non-tradeable. Also boosts [[Attack]], [[Strength]], [[Ranged]], [[Magic]], and [[Necromancy]], lasting 6 minutes.
+|-
+| {{plinkt|Supreme overload potion}}
+| {{Members|yes}}
+| 4 + 16%
+| {{scm|Herblore|98}}
+| Non-tradeable. Also boosts [[Attack]], [[Strength]], [[Ranged]], [[Magic]], and [[Necromancy]], lasting 6 minutes. Requires [[Plague's End]].
+|-
+| {{plinkt|Elder overload potion}}
+| {{Members|yes}}
+| 5 + 17%
+| {{scm|Herblore|106}}
+| Non-tradeable. Also boosts [[Attack]], [[Strength]], [[Ranged]], [[Magic]], and [[Necromancy]], lasting 6 minutes. Requires [[Plague's End]].
+|}
+
+====Other====
+{| class="wikitable sortable align-center-3"
+! colspan="2" | Item
+! Members
+! Level increase
+! Requirements
+! Notes
+|-
+| {{plinkt|Excalibur}}
+| {{Members|yes}}
+| +8
+| [[Merlin's Crystal]]
+|-
+| {{plinkt|Enhanced Excalibur}}
+| {{Members|yes}}
+| +15%
+| [[Hard Seers' Village achievements]]
+|-
+| {{plinkt|Elemental Titan scroll (Titan's Constitution)}}
+| {{Members|yes}}
+| 4 + 10%
+| {{scm|Summoning|79}}
+|-
+| {{plinkt|Dominion marker|pic=Dominion marker (stage 4)}}
+| {{Members|yes}}
+| Varies
+| {{scm|Combat|110}}
+| Non-tradeable. Boosts depends on marker stage, also boosts [[Attack]], [[Strength]], [[Magic]] and Defence.
+|-
+| {{plinkt|God banner|pic=Banner of the Godless}}
+| {{Members|no}}
+| +5
+| {{scm|Attack|55}} or {{scm|Ranged|55}} or {{scm|Magic|55}}
+| Non-tradeable. Usable once per day for 30 minutes, also boosts [[Attack]], [[Strength]], [[Ranged]] and [[Magic]].
+|-
+| {{plinkt|Defence cape}}
+| {{Members|yes}}
+| +1
+| {{scm|Defence|99}}
+|}
+
+====Prayers and Ancient Curses====
+The following bonuses don't increase the player's current Defence level on the stats tab, but allows the player to be hit less often (see above) and will therefore stack with other boosts:
+{| class="wikitable sortable align-center-3"
+! colspan="2" | Name
+! Members
+! Book
+! Level
+! Boost
+|-
+| {{plinkt|Thick Skin|size=30}}
+| {{Members|no}}
+| rowspan="7" |[[Prayers]]
+| {{scm|Prayer|1}}
+| +2
+|-
+| {{plinkt|Rock Skin|size=30}}
+| {{Members|no}}
+| {{scm|Prayer|10}}
+| +4
+|-
+| {{plinkt|Steel Skin|size=30}}
+| {{Members|no}}
+| {{scm|Prayer|28}}
+| +6
+|-
+| {{plinkt|Chivalry|size=30}}
+| {{Members|yes}}
+| {{scm|Prayer|70}}
+| +7
+|-
+| {{plinkt|Piety|size=30}}
+| {{Members|yes}}
+| {{scm|Prayer|70}}
+| +8
+|-
+| {{plinkt|Augury|size=30}}
+| {{Members|yes}}
+| {{scm|Prayer|70}}
+| +8
+|-
+| {{plinkt|Rigour|size=30}}
+| {{Members|yes}}
+| {{scm|Prayer|70}}
+| +8
+|-
+| {{plinkt|Leech Defence|size=30}}
+| {{Members|yes}}
+| rowspan="7" |[[Ancient Curses]]
+| {{scm|Prayer|80}}
+| +2 to +5
+|-
+| {{plinkt|Turmoil|size=30}}
+| {{Members|yes}}
+| {{scm|Prayer|95}}
+| +10
+|-
+| {{plinkt|Torment|size=30}}
+| {{Members|yes}}
+| {{scm|Prayer|95}}
+| +10
+|-
+| {{plinkt|Anguish|size=30}}
+| {{Members|yes}}
+| {{scm|Prayer|95}}
+| +10
+|-
+| {{plinkt|Malevolence|size=30}}
+| {{Members|yes}}
+| {{scm|Prayer|99}}
+| +12
+|-
+| {{plinkt|Desolation|size=30}}
+| {{Members|yes}}
+| {{scm|Prayer|99}}
+| +12
+|-
+| {{plinkt|Affliction|size=30}}
+| {{Members|yes}}
+| {{scm|Prayer|99}}
+| +12
+|}
+
+==Skilling pet (Wallace)==
+[[File:Wallace chathead.png|left|100px]]
+{{Main|Wallace}}
+Like all skills, there is a [[skilling pet]] obtainable from training this skill. For Defence, the pet is called Wallace.
+{{clear|left}}
+
+==Quests with a Defence requirement==
+{{list|c=2
+|{{Quest skill requirement|Defence|icon=yes}}
+}}
+
+==Quests for Defence experience==
+{{Main|Quest experience reward#Defence}}
+<!-- Edit at Template:Defence Experience Rewards table -->
+{{Defence Experience Rewards table}}
+
+==Development history==
+Before the [[Evolution of Combat]] update, the way in which Defence was trained was different for all attack methods:
+
+====Melee====
+Defence experience was only gained if a player hit an opponent while on Defensive [[attack style]], chosen on the Combat interface. The Defensive attack style was available with all weapons besides the [[dwarven army axe]].
+
+If a player fought with the "controlled" attack style, then the experience was split across Strength, Attack and Defence.
+
+It is worth noting that the Defensive stance gave an invisible +3 boost to Defence level, and the Controlled stance an invisible +1 boost to Defence as well as Attack and Strength.
+
+====Ranged====
+The player could earn Defence experience only when attacking with Ranged by using the Longrange attack style, which split experience equally between Ranged and Defence. 2 Ranged and Defence experience were earned for each 10 damage dealt. This attack style gave an extra square of range to all weapons, however speed of fire was sacrificed.
+
+====Magic====
+Defence could be trained while training Magic when casting offensive spells by toggling the "defensive casting" option in the lower right corner of the combat menu. 1 Defence experience (as well as 1.333 Magic experience) will be awarded for every 10 points of damage dealt. The experience awarded for casting the spell was not affected, and only awarded to Defence.
+
+==Update history==
+{{UH|
+* {{UL|type=patch|update=Rellekka Graphical & In-game Calendar Update - This Week In RuneScape|date=7 May 2024}}
+** Levelling up [[Attack]], [[Strength]], Defence, [[Ranged]] and [[Magic]] now plays their unique jingles again instead of the same [[:File:Combat skills.ogg|combat jingle]] for all.
+** Levelling up Attack, Strength, Defence, Ranged, Magic and [[Slayer]] above level 50 now plays their unique greater jingles again.
+
+* {{UL|type=patch|update=MHAW & Double XP - This Week In RuneScape|date=15 May 2023}}
+** Corrected tooltips for Crystal equipment unlocks in the Skill Guide menu - they now have the correct gear pieces.
+*** Attuned crystal armour's icon was changed from [[crystal body]] to [[attuned crystal body]].
+
+* {{UL|type=patch|update=This Week In RuneScape - 27/07/20#patch-notes|date=27 July 2020}}
+** Fixed a typo in the Defence skill guide.
+
+* {{UL|type=patch|update=Patch Notes (19 August 2019)|date=19 August 2019}}
+** The [[Corrupted slayer helmet]] now appears correctly under the Defence skill guide.
+
+* {{UL|type=patch|update=Patch Notes (12 August 2019)|date=12 August 2019}}
+** [[Dragon Slayer]] Quest is no longer listed as requirement on Defence skill guide to wear [[mystic]] armour and [[blue dragonhide armour|blue dragonhide]].
+
+* {{UL|type=patch|update=Patch Notes (31 October 2016)|date=31 October 2016}}
+** The Defence skillguide has been split into Melee, Ranged, Magic & Other filters. A number of issues with text and outdated requirements have also been fixed.
+** A text error in the Defence skill guide for the 'Penance Insignia: Defender' has been fixed.
+
+* {{UL|type=patch|update=Patch Notes (18 July 2016)|date=18 July 2016}}
+** [[The Fremennik Trials]] quest requirement is now displayed as a requirement for [[skeletal armour]] on the Skill Guide.
+
+* {{UL|type=patch|update=Patch Notes (8 June 2015)|date=8 June 2015}}
+** The Mining and Defence skill guides have been updated, correcting and including certain entries.
+
+* {{UL|type=patch|update=Patch Notes (14 September 2015)|date=14 September 2015}}
+** The Defence level requirement for Warpriest armour displayed in the Defence skill guide has been corrected.
+
+* {{UL|type=patch|update=Patch Notes (8 September 2014)|date=8 September 2014}}
+** The defence Skill Advance Guide has been updated to correctly show the defence requirement for corrupt PvP armour.
+
+* {{UL|type=patch|update=Patch Notes (21 January 2014)|date=21 January 2014}}
+**  The [[Orbful]] achievement no longer lists a Defence requirement.
+
+* {{UL|type=patch|update=Patch Notes (23 July 2013)|date=23 July 2013}}
+** Defence abilities used from the ability book now function correctly.
+
+* {{UL|type=patch|update=Patch Notes (12 March 2013)|date=12 March 2013}}
+** [[Robes of subjugation]] now have the correct level requirement listed in the Defence Skill Advance Guide.
+
+* {{UL|type=patch|update=Patch Notes (28 November 2012)|date=28 November 2012}}
+** We've fixed the decorative armour tooltip so it now displays the correct defence level.
+
+*{{UL|type=patch|update=Patch Notes (31 January 2012)|date=31 January 2012}}
+** The Defence skill guide's "Mastery" option now has a member's only padlock icon.
+
+* {{UL|type=patch|update=Patch Notes (7 October 2009)#Audio|date=7 October 2009}}
+** Matched the timing of defend sounds with their animations.
+
+* {{UL|type=patch|update=Patch Notes (8 July 2009)|date=8 July 2009}}
+** [[Dagon'Hai robes]] are now in the Defence skill guide.
+
+* {{UL|type=patch|update=Patch Notes (17 March 2009)|date=17 March 2009}}
+** The code that checks the Defence and Ranged requirements for items has been made more consistent.
+
+* {{UL|update=Runescape beta is now online!|date=4 January 2001}}
+** Runescape beta goes live, releasing '''Defence''' into the game.
+}}
+
+==Trivia==
+* In ''[[RuneScape Classic]]'', the American spelling "defense" was used.
+* In the early days of ''[[RuneScape Classic]]'', players who chose to be a warrior in their character creation process started out with level 4 Defence,{{CiteGeneral|url=http://www.tip.it/runescape/classes.htm|title=Classes – starting stats|author=Silverion|date=15 February 2001|accessdate=21 October 2020|publisher=Tip.It|archiveurl=https://archive.is/W3ZQi|archivedate=3 March 2001|quote=Warrior: Attack /Strength /Defense +3}} and players who chose to be an adventurer started out with level 3 Defence.{{CiteGeneral|url=http://www.tip.it/runescape/classes.htm|title=Classes – starting stats|author=Silverion|date=15 February 2001|accessdate=21 October 2020|publisher=Tip.It|archiveurl=https://archive.is/W3ZQi|archivedate=3 March 2001|quote=Adventurer: Attack /Strength /Defense +2}}
+* {{Skill minimum rank|Defence}} {{Skill 99s|Defence}} {{Skill 120s|date=no|Defence}}
+
+==See also==
+* [[Defence/Experience table]], a list of all Defence experience sources
+* [[Defence/Level up table]], a list of all requirements and unlockables within the Defence skill
+* [[Defence/Experience rewards]]
+* [[Calculators#Combat|Combat Calculator]]
+
+==References==
+{{Reflist}}
+
+{{Skills}}
+[[Category:Skills]]
+[[Category:Combat]]
+[[Category:Defence]]
+[[pt:Defesa]]

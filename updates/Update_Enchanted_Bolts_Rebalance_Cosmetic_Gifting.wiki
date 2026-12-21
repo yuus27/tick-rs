@@ -1,0 +1,284 @@
+{{Update|date=14 December 2026|category=Game Updates|toc=t|link=https://rs.runescape.com/news/19770-enchanted-bolts-rebalance--cosmetic-gifting-}}
+
+[[File:Enchanted Bolts Rebalance & Cosmetic Gifting update header.jpg|580px|frameless|center]]
+
+{{UB|The Week Ahead|header=3}}
+
+{{UB|Index:|header=3}}
+* {{top}}
+* [[#bolts|Enchanted Bolts Rebalance]]
+* [[#marketplace|Marketplace Bundle: Christmas Couture!]]
+* [[#gift|Cosmetic Gifting]]
+* [[#patch|Patch Notes]]
+* [[#community|What's Happening in the Community]]
+
+{{UB|Community Topics:|header=3}}
+
+'''What's happening this week:'''
+* We'll be sharing a preview of our upcoming Clue Scrolls Overhaul! You can look forward to that towards the middle of this week, likely on Wednesday.
+* It's Mod Yuey's 100th livestream! Tune in on [https://www.twitch.tv/runescape Twitch.tv/RuneScape] on 15th December at 17:00 game time as we celebrate with a Christmas Scavenger Hunt alongside Crystal and Ally!
+* In November we implemented the requirement for all players use to Jagex Account, unless you are using Steam, Apple, Google or Game Center platforms to login to your account. Nothing is changing about that, but there are a small number of RuneScape mobile players who are playing on those platforms who do not currently use the Apple or Google SSO to login to RuneScape. If this is the case, you have a Legacy account and you will be logged out in the coming days. If you normally use Google or Apple, you'll be logged out too but you can simply log back in as usual. If, however, you are still using a legacy login method, you will need to migrate to a Jagex Account by following the prompts in the browser login flow.
+
+'''In Case You Missed It:'''
+* The Return to RuneScape Free Membership Trial is now over! To learn more about the differences between free-to-play and membership, do check out [https://rs.runescape.com/news/19771-what-happens-at-the-end-of-the-free-membership-trial this dedicated blog].
+* Last week we shared some behind the scenes insight on the latest Plugin project developments, including a note that the next batch of Plugins will release in January. To find out more, do read [https://rs.runescape.com/news/19769-rs-plugins---behind-the-scenes-december Plugins - Behind the Scenes (December)].
+
+{{Anchor|bolts}}
+{{UB|Enchanted Bolts Rebalance}}
+
+Mod Pigeon wanted to leave a little gift before taking a well deserved break and so Enchanted bolts have been rebalanced or reworked where appropriate to be more in-line with modern combat pacing.
+
+{{UB|Reworked|header=3}}
+
+{| class="wikitable"|-
+! Bolt
+! Previous Effect
+! New effect
+! Dev Note
+|-
+| Opal
+| 5% chance to deal 10% more damage to the target.
+| 5% chance to deal an additional 45-55% Ability Damage to the target and hit up to two additional targets within five tiles for 45-55% Ability Damage.
+| Opal's original effect felt very unnoticeable, with most of the bolts just being 'do more damage' - we want these to sit as a niche upgrade you may use for AoE encounters, as long as the price is right.
+|-
+| Pearl
+| 5% chance to deal 15% Increased damage against targets weak to water and 15% reduced damage against targets weak to fire. Disabled run chance in PvP.
+| 10% chance to deal 125% increased damage against targets weak to Magic.
+| We wanted to maintain the 'weak to X' identity of Pearls, while giving it more room to breathe in a wider variety of content.
+|-
+| Red Topaz
+| Drained 2 Magic levels and applied a 1% Magic damage reduction per stack, up to 5 stacks.
+| 10% chance to grant 25% Critical Strike Chance to the next eligible Ranged attack against the target.
+| While the original effect was quite interesting, we saw some interesting player suggestions on improving bolts - with this being one that has a nice, simple, readable effect. Thanks u/Aviarn!
+|}
+
+{{UB|Rebalanced|header=3}}
+
+{| class="wikitable"|-
+! Bolt
+! Previous Effect
+! New effect
+! Dev Note
+|-
+| Sapphire
+| 5% chance to restore 5% of your maximum Prayer Points.
+| 5% chance to deal 50% additional damage and restore 10% of your maximum Prayer Points.
+| We want these to sit as the 'prayer' version of Onyx bolts - so you'll notice the effects are fairly synonymous with each other. With added damage, to ensure that your procs still feel impactful.
+|-
+| Emerald
+| 55% chance to deal 2-4% weapon damage as poison
+| 25% to deal 6-8% weapon damage as poison
+| Emerald bolts were under-utilised, but saw some use as ways to fish for Cinderbane procs. We're buffing these very slightly but reducing the proc chance to ensure that these hits are more meaningful, without contributing to hitsplat spam.
+|-
+| Ruby
+| 5% chance to hit the target for an additional 25%-125% ability damage, scaling with the target's life points, while dealing the player 5% of their own life points as recoil.
+| 5% chance to deal 1%-400% (PvP: 5%-20%) ability damage, increasing with the target's remaining life points, while dealing the player 5% of their own life points as recoil.
+| We saw a lot of rightful call outs for bringing back 'old rubies' - while the way they worked wasn't the most intuitive, we've adjusted the number scales here to bring back a bit more of the juice when it procs.
+|-
+| Diamond
+| 5% chance to increase your hit chance to 100% and deal 15% more damage.
+| 5% chance to increase your hit chance to 100% and deal 125% more damage
+| We like the identity of Diamond bolts as a 'hit chance' bolt, but given it's RNG chance and previous power level, became a hard sell unless you had extremely low hit chance, in which case you were likely using arrows anyhow. We've increased these numbers to make it easier to justify using.
+|-
+| Dragonstone
+| 5% chance to deal an additional Dragonfire hit for 25% of the attack's damage.
+| 5% chance to deal an additional Dragonfire hit for 200% of the attack's damage.
+| Dragon bolts are what we expect to see most players using, day-in, day-out - it becomes a solid option across the board, but unlike rubies, you love to see procs on big hits.
+|-
+| Onyx
+| 10% chance to deal 25% more damage and heal you for 25% of the attack's maximum damage before this bonus, up to 2,500 Life Points.
+| 10% chance to deal 50% more damage and heal you for 25% of the attack's maximum damage before this bonus, up to 2,500 Life Points.
+| We felt onyx bolts were in a reasonably good place, but lacked a little bit of the power budget that other arrows/bolts do - so we've given it a power boost to compensate.
+|}
+
+{{UB|No Changes|header=3}}
+
+{| class="wikitable"|-
+! Bolt
+! Dev Note
+|-
+| Jade
+| While they're outclassed by every other bolt, Jade bolts have an interesting niche as a 'free stun' that can be used in an emergency - and don't feel they need to change directly.
+|-
+| Hydrix
+| Hydrix bolts feel slightly weaker than they have done in recent years given the introduction of more user friendly adrenaline buffs with Combat Triangle Modernisation, but we still feel Hydrixes have a place as an emergency 'get adrenaline' button. Our aim is to have you mainly use other bolts, and utilise Hydrixes as and where you need them.
+|}
+
+{{UB|Additional Notes|header=3}}
+* To improve visual consistency between the effects and the attacks which triggered it, any effect which triggers a second hit will occur in-line with the hitsplat of the ability which triggered it, rather than a fixed delay.
+
+
+* This noticeably affected Dragonstone, whereby it would hit earlier than the attack which proc'd it.
+
+* Sirenic and Gemstone armour has been modified to be in line with these new effects.
+* We are aware of an issue where onyx and dragonstone bolts do less than the tooltip advertises and this will be resolved in a later update.
+* We'll be monitoring all of these effects and if any changes are required, will action them.
+
+{{Anchor|marketplace}}
+{{UB|Marketplace Bundle - Christmas Couture!}}
+
+It's time for a festive refresh of the Marketplace, with a sleigh-load of new Christmas goodies to unwrap!
+
+Sweeten up your style with the Candy Collection Bundle, featuring the new Candy Cane Outfit and its Fancy variant, alongside the deliciously festive Peppermint Lollipop Staff!
+
+<div style="text-align: center;">
+[[File:Enchanted Bolts Rebalance & Cosmetic Gifting (1) update image.png|580px|frameless|center]]
+[[File:Enchanted Bolts Rebalance & Cosmetic Gifting (2) update image.png|580px|frameless|center]]
+[[File:Enchanted Bolts Rebalance & Cosmetic Gifting (3) update image.png|580px|frameless|center]]
+</div>
+
+Looking to wrap up warm? Get cosy with our new Cosy Bundles, featuring mittens, scarves and woolly hats in three delightful styles: Wool, Candy Cane and Gingerbread!
+
+<div style="text-align: center;">
+[[File:Enchanted Bolts Rebalance & Cosmetic Gifting (4) update image.png|580px|frameless|center]]
+</div>
+
+Speaking of gingerbread, there's an adorable new friend waiting to meet you! Say hello to Bartholomew, who's joining the festivities this season.
+
+<div style="text-align: center;">
+[[File:Enchanted Bolts Rebalance & Cosmetic Gifting (5) update image.png|580px|frameless|center]]
+</div>
+
+And that's not all! Bring even more Christmas magic to your adventures with the new Santa's Throne Rest, Snowy Footsteps Trail and Snowman Teleport Animation!
+
+{{UB|Candy Cane POH Bundle|header=3}}
+
+Give your POH garden a sugary makeover with new candy-themed decorations! Spruce up your outdoor space with a sweet new cobblestone path, bench, rugs and posts!
+
+<div style="text-align: center;">
+[[File:Enchanted Bolts Rebalance & Cosmetic Gifting (6) update image.png|580px|frameless|center]]
+</div>
+
+{{Anchor|gift}}
+{{UB|Cosmetic Gifting}}
+
+In the spirit of the season, we're spreading a little extra joy with a brand-new Marketplace feature: Cosmetic Gifting!
+
+You can now purchase giftable versions of your favourite cosmetics and share them with friends!
+
+{{UB|How to Gift|header=3}}
+
+Gifting cosmetics to your friends is easy! Here's how it works:
+
+# '''Choose your gift:''' Browse the Marketplace and select the cosmetic you'd like to gift. Eligible items will have a new Gift button on their preview screen. This button will only be available if you have enough RuneCoins to purchase the gift.
+# '''Purchase your gift:''' Select the Gift button to open the gifting window and complete your purchase. Once purchased, a Gift Box containing your chosen cosmetic will be added to your inventory.
+# '''Gift your gift:''' Find the friend you'd like to surprise and trade them the Gift Box via the trading system to their character! This is a one way trade, other items won't be possible to add to this trade from either side and only one gift can be
+
+This feature covers most RuneCoin items currently available on the Marketplace, with the following exceptions:
+* Anything sold for a currency that is not RuneCoins (bonds, direct purchase, etc).
+* Radiant Stars
+* Currencies (bonds/runecoins)
+* Bank Boosters
+* Premier / 12-month Free Claim cosmetics (Dragon Slayer Bundle, etc).
+* Cosmetics that are permanently free (Dragonwilds painting bundle, etc).
+* Return to Runescape membership cosmetics
+
+{{Anchor|patch}}
+{{UB|Patch Notes}}
+
+{{UB|General|header=3}}
+* More rewards have been added to the Christmas Spirit Shop: Aurora Skybox unlock, Aurora title unlock and 4 christmas foods
+* Historic presents no longer drop cabbages
+* Fixed an issue where players using classic UI on desktop would have their interface changed after one or more mobile login sessions.
+* Fixed an issue where pressing Esc immediately after skipping a boat travel cutscene would leave the player stuck on a boat in the middle of the ocean.
+* Adjusted mining animation timings to ensure swing impacts align with XP drops.
+* Fixed an issue where the skillguide overview and quest requirements entries would appear squished after opening the quests interface.
+* Updated the combat action bar tutorial to explain Auto Revolution.
+* Added pestle and mortar to Jatix's shop
+* Added noose wands to Ayleth Beaststalker's shop
+* Added rakes, seed dibbers, secateurs, spades and gardening trowels to Head Farmer Jones's shop
+* Added bracelet moulds to F2P Crafting shops in Rimmington, Al Kharid and the Crafting Guild
+* Added glassblowing pipes to the members' Crafting shops in Rimmington and Al Kharid
+* Overhauled Nicholas Angle's shop to be a fishing shop rather than general store.
+* The minigames interface that appears when interacting with specific activities will now remember your previous interface selection when it is closed.
+* Quests and Minigames options have been added as options in ribbon management for Modern interfaces.
+* Restored the ability to keep the Drops and Inventory UIs open at the same time on mobile.
+* Auto Revolution is now available on mobile!
+** Your Revolution bar automatically adapts to your weapon, level and unlocked abilities. Use the new S/M button beside the actionbar selector to switch between Single-target and Multi-target setups, with an on screen message confirming your selection.
+* Fixed an issue where grinding would silently fail if you didn't have a pestle and mortar.
+* Fixed an issue where the minigames tab was not accessible on mobile.
+* A new ribbon button has been added on mobile to access the 'Account Summary', 'Quests', and 'Minigames' interfaces
+* The slayer counter is now available on Mobile, accessed via interface settings
+* Fixed an issue where the Events icon (Snowman for christmas) would appear incorrectly on certain ribbon setups.
+* The Festive Zombie (Putrid Zombie) and the Festive Ghost (Vengeful Ghost) Cosmetic Ability scrolls no longer drop if the player has already received them / unlocked them
+
+{{UB|Hotfixed|header=3}}
+* Fixed an issue with shops incorrectly displaying certain stock as "Owned".
+* Clicking out of the Naughty List no longer prevents players from progressing the quest 'Holiday Chicanery'.
+* Players who have max Christmas Spirit are no longer spammed when gifts are thrown at them
+
+{{Anchor|community}}
+{{UB|What's Happening in the Community}}
+
+{{UB|Community Creations|header=3}}
+
+<div style="text-align: center;">
+[[File:Enchanted Bolts Rebalance & Cosmetic Gifting (7) update image.png|580px|frameless|center]]''Like many others [https://www.reddit.com/r/runescape/comments/1yhnisb/tutorial_island/ NinthCloud] has taken a trip back to Tutorial Island and commerated the moment!''
+</div>
+
+<div style="text-align: center;">
+[[File:Enchanted Bolts Rebalance & Cosmetic Gifting (8) update image.png|580px|frameless|center]]''[https://www.reddit.com/r/runescape/comments/1yh5fik/ive_dedicated_my_life_to_researching_the/ Plazebology] has been investigating the Arch-Glacor.''
+</div>
+
+{{UB|Scapers' Screenshots|header=3}}
+
+<div style="text-align: center;">
+[[File:Enchanted Bolts Rebalance & Cosmetic Gifting (9) update image.png|580px|frameless|center]]''[https://www.reddit.com/r/runescape/comments/1yjyli1/finally_finished_decorating_the_poh_for_christmas/ u/Fumblepaws] is all setup and ready for Christmas.''
+</div>
+
+<div style="text-align: center;">
+[[File:Enchanted Bolts Rebalance & Cosmetic Gifting (10) update image.png|580px|frameless|center]]''[https://www.reddit.com/r/runescape/comments/1ye5vk7/wulfric_fits_right_in/ u/SonerWuffies] has built Wulfric their own little wolf den in the PoH''
+</div>
+
+{{UB|Pink Skirts Player Events|header=3}}
+
+Each week the Pink Skirts put on a selection of fun activities that everyone can join. Here are the main events this week:
+
+'''Penguin Hide & Seek'''
+* '''When:''' Wednesday 16th December, 07:00 Gametime
+* '''Who:''' Evenstar8888
+* '''Where:''' Ardougne Zoo
+* '''World:''' 60
+* '''FC:''' Ahelp
+
+'''Corporeal Beast'''
+* '''When:''' Monday 14th December, 19:00 Gametime
+* '''Who:''' Patrick K, Clackworthy, J3f
+* '''Where:''' Corporeal Beast Lair
+* '''World:''' 123
+* '''FC:''' Patrick K
+
+'''Skill n Chill'''
+* '''When:''' Monday 14th December, 03:00 Gametime
+* '''Who:''' Firesteal918, Princess Rae & Spirits of Arianwyn Clan
+* '''Where:''' Christmas Village
+* '''World:''' 116
+
+If these don't take your fancy, take a look at the [https://teamup.com/ks5ca86e765cac5e75 full events schedule here]. There's sure to be something you'll enjoy!
+
+{{UB|Community Spotlight|header=3}}
+
+{{UB|Clue Chasers|header=3}}
+
+Clue Chasers is a community dedicated to Treasure Trails, where players come together to discuss, share, and collaborate on all things Clue Scrolls in RuneScape. Whether you're just starting out or perfecting your presets, there's a place for every clue enthusiast here. With Grandmaster Clue Scrolls coming in 2027, there's no better time to join and start preparing!
+
+{{UB|Community Winter Opening|header=3}}
+
+Hang out with fellow players, open as many clue caskets as you want, and climb our live broadcast leaderboard!
+* '''Where:''' Christmas Village Lodge, World 124
+* '''When:''' Saturday, December 19th, 2026, 18:00 to 23:00 UTC
+
+Catch these players livestreaming their opening throughout the event:
+* [https://twitch.tv/imoddymodxx 81 Were 1182] - Live from 18:00 UTC - Opening 500 hards
+* [https://twitch.tv/rsandyb AndyB] - Live from 18:00 UTC - Opening 5000 elites and 5000 hards
+* [https://twitch.tv/DrewenRS Drewen] - Live from 18:00 UTC - Opening 500 masters, 1500 elites and 2500 hards
+* [https://www.twitch.tv/curtizio Ecruteak] - Live from 18:00 UTC - Opening 4500 masters
+* [https://www.twitch.tv/graceepants GraceePants] - Live from 17:00 UTC - Opening 1290 masters, 1670 elites and 1500 hards
+* [https://twitch.tv/Jenspathegamer Jenspa] - Live from 18:00 UTC - Opening 311 masters and 3003 elites
+* [https://twitch.tv/Mr_Cob_RS Mr Cob] - Live from 20:00 UTC - Opening 10000 elites
+* [https://twitch.tv/reamboo Reamboo] - Live from 18:00 - Opening 1060 masters and 18000 elites
+* [https://twitch.tv/ztepagman Zte] - Live from 14:00 - Opening 5000 elites and 6000 hards
+
+{{UB|- The RuneScape Team|header=3}}
+
+'''''Mods Alex, Anvil, Astra, Azanna, Bak, Blkwitch, Boko, Brat, Breezy, Brig, Camel, Chaose, Dark, Daze, Desert, Dorn, Dragon, Drewid, Easty, Echo, Evad, Fallen, Forza, Fox, Frosch, Grace, Gunner, Helen, Kaiju, Keyser, Kristy, Light, Lilith, Locke, Lucifer, Luma, Lykos, Lynx, Makkari, MIC, Mohawk, Morty, Nemo, Neong, Nixon, Pearce, Peppy, Perpetua, Pickle, Pigeon, Rain, Ramen, Rat, Reaper, Rowley, Ryan, Samy, Shiba, Shrew, Shrike, Socks, Soul, Sponge, Sukotto, Titus, Tri, Vegard, Volta, Who, Wov, Yuey, Zarela & Zura'''''

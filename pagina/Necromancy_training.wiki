@@ -1,0 +1,1685 @@
+{{toc|right|limit=2}}
+[[File:Necromancy.png|60px|left]]
+This guide lists the most effective methods to '''train [[Necromancy]]''', ''RuneScape's'' 29th skill, from levels 1 to 120. Necromancy is the game's fourth combat style and sits outside of the [[combat triangle]], being equally effective against all three styles. Acquiring experience for the skill can be achieved through combat or its dedicated skilling activity: [[rituals]]. Typically, players must train Necromancy using a combination of combat and rituals. This guide provides the recommended training methods for both combat and rituals, detailing what [[#Combat setup|gear to use]], which [[#Combat training|monsters to fight]], and which [[#High-level rituals (levels 90-120)|rituals to perform]] and with which glyphs.
+
+Free-to-play players can only train Necromancy up to level 20, whilst members can reach level 120. Since level 20 Necromancy is very easy to attain, this guide is targeted to members.
+
+==Summary==
+The following table summarises the optimal experience methods for Necromancy. While levelling to max, players will have to frequently switch between combat, rituals, and quests as new gear and abilities are available to be unlocked.
+
+When training via combat, [[undead]] are suggested for most tasks, because of various damage-boosting effects against them. At every 10th level, players should always complete [[Kili#Kili's tasks|Kili's task]] and craft the highest tier [[Death Skull equipment]] that are available to them.
+{| class="wikitable"
+|+
+! Level
+! Method
+! Notes
+|-
+| 1–5
+| Complete the [[Necromancy!]] quest
+| Start next to [[Draynor lodestone]]
+|-
+| 5–26
+| [[Lesser communion]] ritual using [[fragile memento]]
+| Acquire 400 souls, which are required for tier 3 [[talents]]
+|-
+| 26–27
+| [[Kili Row]] and [[Rune Mythos]]
+| Both mandatory quests; only the latter yields experience
+|-
+| 27–90
+| Combat
+| Upgrade equipment every 10th level, except for T80 armour. Complete ensoul and communion [[rituals]] as needed to unlock talents and upgrade your equipment
+|-
+| rowspan="2" | 90–120
+| Rituals
+| Fastest training method; active. Maximise [[Rituals#Ritual disturbances|soul attraction]] on powerful rituals for maximum XP
+|-
+| Combat
+| Slower training method; AFK.
+|}
+
+==Starting off==
+[[File:Necromancy First Look Expanded (18) update image.png|thumb|To start off, players should do rituals at the City of Um ritual site]]
+To begin training Necromancy, you must first complete the [[Necromancy!]] quest, which explains the lore and basic mechanics of the skill. You can start this quest by attempting to enter the [[Underworld portal|glowing blue portal]] by the [[Draynor lodestone]].
+
+For the next step, you will need 50 [[fragile memento]]s (these can be brought noted when performing the lesser communion rituals). These can be purchased from the Grand Exchange for {{NoCoins|{{GEP|fragile memento}}|c}} each; {{NoCoins|{{GEP|fragile memento|50}}|c}} in total. Now, head to the ritual site at the west of the [[City of Um]]. Go to the [[Platform (rituals)|platform]] south of the [[Pedestal (rituals)|pedestal]] and [[light source spot]]. Here, you should do rituals to increase the number of souls in the [[Well of Souls]], which allows you to unlock various [[Talents]] that grant powerful combat abilities to help you train faster. You should use the fragile mementos to perform [[lesser communion]] rituals. After doing 50 lesser communion rituals, you will have 400 souls, which is one requirement to access tier 3 of the [[Talents|Talent tree]]. You will not have enough talent points to purchase all the talents and you will earn talent points soon through combat.
+
+[[Rituals#Ritual disturbances|Ritual disturbances]] can sometimes appear, which show up along with a pop-up text box. The experience granted by disturbances scales with Necromancy level and is low at first, but quickly increases as you level up.
+
+Getting 400 souls should put you around level 26. This is the best time to finish two quests: [[Kili Row]] and [[Rune Mythos]]. Both of these quests give essential unlocks for the Necromancy skill: Kili Row allows upgrading Necromancy equipment, and Rune Mythos unlocks [[incantations]]. Completing the quests will yield another 1,500 experience, putting you at level 27.
+
+Finally, complete two [[lesser ensoul material]] rituals to create two [[lesser ensouled bar]]s and upgrade [[death guard]] and [[skull lantern]] to tier 20, if you have level 15 Smithing.
+
+==Combat setup==
+Like other combat skills, the damage output that players have while using Necromancy weapons and [[Abilities#Necromancy|abilities]] scales based on the player's [[hit chance]]. Attacks will not miss targets when the player has over 25% hit chance, but how hard the target is hit depends on the player's accuracy.
+
+===Weapons===
+Only dual-wielding exists for Necromancy, via a main-hand [[siphon]] and an off-hand [[conduit]]. A [[death guard]] and a [[skull lantern]] are obtained as a reward from the introductory [[Necromancy!]] quest, and can be upgraded from tier 10 up to tier 90 as the skill is progressed after completing [[Kili Row]].
+
+The highest tier of death guard and skull lantern should always be used. When levelling up to a new 10th level, the player should always complete Kili's task and upgrade their weapons.
+
+===Armour===
+====Hybrid power armour====
+Certain hybrid armour items are available which can be equipped by players at level 1 Necromancy:
+
+{| class="wikitable text-align-center align-left-2 align-left-5 align-right-6"
+|+
+! colspan="2" | Item
+! {{nowrap|{{sc|Necromancy}} Bonus}}
+! Tier
+! Notes
+! Price
+|-
+| {{plinkt|Deathtouch bracelet}}
+| 14.5
+| 93
+| Any reflect damage from deathtouch bracelet (or other sources or reflect/deflect) does not count for Necromancy experience.
+| {{Coins|{{GEP|Deathtouch bracelet}}}}
+|-
+| {{plinkt|Cinderbane gloves}}
+| 11.0
+| 85
+| Any poison damage from cinderbane gloves (or other sources) does not count for Necromancy experience.
+| {{Coins|{{GEP|Cinderbane gloves}}}}
+|-
+| {{plinkt|Culinaromancer's gloves 10}}
+| 8.5
+| 70
+| A cheaper non-degradable pair of power gloves available after full completion of [[Recipe for Disaster]]; lower tiers are available with partial completion.
+| {{Coins|100000}}
+|}
+
+====Armour set====
+{| class="wikitable align-center-1 align-right-5 align-right-6"
+|-
+! colspan="2" rowspan="2" |Suggested armour
+! rowspan="2" | Tier
+! rowspan="2" | Notes
+! colspan="2" | Price
+|-
+!{{plinkp|Head slot}}{{plinkp|Torso slot}}{{plinkp|Legs slot}}
+!Full<ref group="n">Includes hands and feet as well.</ref>
+|-
+| {{plinkt|Deathwarden robe armour#Tier 50|txt=Deathwarden robe armour (tier 50)|pic=Deathwarden robe top (tier 50)}}
+| 50
+| Armour must be crafted once before it can be worn.
+|{{Coins|{{GETotal|Deathwarden hood (tier 50)|Deathwarden robe top (tier 50)|Deathwarden robe bottom (tier 50)}}}}
+|{{Coins|{{GETotal|Deathwarden hood (tier 50)|Deathwarden robe top (tier 50)|Deathwarden robe bottom (tier 50)|Deathwarden gloves (tier 50)|Deathwarden boots (tier 50)}}}}
+|-
+| {{plinkt|Ghost hunter equipment|pic=Ghost hunter body}}
+| 50
+|Ghost hunter equipment is untradeable and hard to obtain. It only works on monsters that give Prayer experience through an [[ectoplasmator]], though these monsters are heavily featured in this guide for lower levels.
+|{{NA}}
+|{{NA}}
+|-
+| {{plinkt|Deathwarden robe armour#Tier 60|txt=Deathwarden robe armour (tier 60)|pic=Deathwarden robe top (tier 60)}}
+| 60
+| Armour must be crafted once before it can be worn.
+|{{Coins|{{GETotal|Deathwarden hood (tier 60)|Deathwarden robe top (tier 60)|Deathwarden robe bottom (tier 60)}}}}
+|{{Coins|{{GETotal|Deathwarden hood (tier 60)|Deathwarden robe top (tier 60)|Deathwarden robe bottom (tier 60)|Deathwarden gloves (tier 60)|Deathwarden boots (tier 60)}}}}
+|-
+| {{plinkt|Deathdealer robe armour#Tier 70|txt=Deathdealer robe armour (tier 70)|pic=Deathdealer robe top (tier 70)}}
+| 70
+| Armour must be crafted once before it can be worn. It is augmentable.
+|{{Coins|{{GETotal|Deathdealer hood (tier 70)|Deathdealer robe top (tier 70)|Deathdealer robe bottom (tier 70)}}}}
+|{{Coins|{{GETotal|Deathdealer hood (tier 70)|Deathdealer robe top (tier 70)|Deathdealer robe bottom (tier 70)|Deathdealer gloves (tier 70)|Deathdealer boots (tier 70)}}}}
+|-
+| {{plinkt|Deathwarden robe armour#Tier 70|txt=Deathwarden robe armour (tier 70)|pic=Deathwarden robe top (tier 70)}}
+| 70
+| Armour must be crafted once before it can be worn. It is augmentable.
+|{{Coins|{{GETotal|Deathwarden hood (tier 70)|Deathwarden robe top (tier 70)|Deathwarden robe bottom (tier 70)}}}}
+|{{Coins|{{GETotal|Deathwarden hood (tier 70)|Deathwarden robe top (tier 70)|Deathwarden robe bottom (tier 70)|Deathwarden gloves (tier 70)|Deathwarden boots (tier 70)}}}}
+|-
+| {{plinkt|Dragon Rider armour|pic=Dragon Rider body}}
+| 70
+| Dragon rider armour is cheap and has relatively low armour.
+| {{Coins|{{GETotal|Dragon Rider helm|Dragon Rider body|Dragon Rider chaps}}}}
+| {{Coins|{{GETotal|Dragon Rider helm|Dragon Rider body|Dragon Rider chaps|Dragon Rider gloves|Dragon Rider boots}}}}
+|-
+| {{plinkt|Akrisae the Doomed's equipment|pic=Akrisae's robe top}}
+| 70
+| Akrisae's equipment is also cheap, has low armour, and is augmentable, but requires completion of [[Ritual of the Mahjarrat]].
+| {{Coins|{{GETotal|Akrisae's hood|Akrisae's robe top|Akrisae's robe skirt}}}}
+| {{NA}}
+|-
+| {{plinkt|Deathdealer robe armour#Tier 80|txt=Deathdealer robe armour (tier 80)|pic=Deathdealer robe top (tier 80)}}
+| 80
+| Armour must be crafted once before it can be worn. It is augmentable.
+|{{Coins|{{GETotal|Deathdealer hood (tier 80)|Deathdealer robe top (tier 80)|Deathdealer robe bottom (tier 80)}}}}
+|{{Coins|{{GETotal|Deathdealer hood (tier 80)|Deathdealer robe top (tier 80)|Deathdealer robe bottom (tier 80)|Deathdealer gloves (tier 80)|Deathdealer boots (tier 80)}}}}
+|-
+| {{plinkt|Deathwarden robe armour#Tier 80|txt=Deathwarden robe armour (tier 80)|pic=Deathwarden robe top (tier 80)}}
+| 80
+| Armour must be crafted once before it can be worn. It is augmentable.
+|{{Coins|{{GETotal|Deathwarden hood (tier 80)|Deathwarden robe top (tier 80)|Deathwarden robe bottom (tier 80)}}}}
+|{{Coins|{{GETotal|Deathwarden hood (tier 80)|Deathwarden robe top (tier 80)|Deathwarden robe bottom (tier 80)|Deathwarden gloves (tier 80)|Deathwarden boots (tier 80)}}}}
+|-
+| {{plinkt|Anima core of Sliske armour|pic=Anima core body of Sliske}}
+| 80
+| Anima Core of Sliske is expensive, has higher armour, and is augmentable, but is also able to mimic a set effect of [[warpriest armour]]. 
+|{{Coins|{{GETotal|Anima core helm of Sliske|Anima core body of Sliske|Anima core legs of Sliske}}}}
+| {{NA}}
+|-
+| {{plinkt|Deathdealer robe armour#Tier 90|txt=Deathdealer robe armour (tier 90)|pic=Deathdealer robe top (tier 90)}}
+| 90
+| Armour must be crafted once before it can be worn. It is augmentable.
+|{{Coins|{{GETotal|Deathdealer hood (tier 90)|Deathdealer robe top (tier 90)|Deathdealer robe bottom (tier 90)}}}}
+|{{Coins|{{GETotal|Deathdealer hood (tier 90)|Deathdealer robe top (tier 90)|Deathdealer robe bottom (tier 90)|Deathdealer gloves (tier 90)|Deathdealer boots (tier 90)}}}}
+|-
+| {{plinkt|Deathwarden robe armour#Tier 90|txt=Deathwarden robe armour (tier 90)|pic=Deathwarden robe top (tier 90)}}
+| 90
+| Armour must be crafted once before it can be worn. It is augmentable.
+|{{Coins|{{GETotal|Deathwarden hood (tier 90)|Deathwarden robe top (tier 90)|Deathwarden robe bottom (tier 90)}}}}
+|{{Coins|{{GETotal|Deathwarden hood (tier 90)|Deathwarden robe top (tier 90)|Deathwarden robe bottom (tier 90)|Deathwarden gloves (tier 90)|Deathwarden boots (tier 90)}}}}
+|}
+{{reflist|group=n}}
+
+====Levels 1–60====
+At lower levels (1–60 Necromancy), players should train using hybrid tank armour, such as the [[Dragon Rider armour]], which provides a T55 armour rating and costs {{NoCoins|{{GEP|Dragon Rider helm}} + {{GEP|Dragon Rider body}} + {{GEP|Dragon Rider chaps}}|c}} for the head, body, and legs. A degradable, augmentable alternative is [[Akrisae the Doomed's equipment]], which provides a T55 armour rating and costs {{NoCoins|{{GEP|Akrisae's hood}} + {{GEP|Akrisae's robe top}} + {{GEP|Akrisae's robe skirt}}|c}} for the three pieces. A more expensive augmentable alternative is the [[Anima core of Sliske armour]], costing {{NoCoins|{{GEP|Anima core helm of Sliske}} + {{GEP|Anima core body of Sliske}} + {{GEP|Anima core legs of Sliske}}|c}} for the three pieces and providing a T65 armour rating.
+
+After reaching level 60, players should train with Necromancy armour. [[Deathwarden robe armour]] are tier 10 Necromancy robes that can be purchased from [[Buried Bargains]]. Similar to the weapons, the robes can be upgraded up to tier 90, with an upgrade available every 10 levels. Each upgrade must be crafted by players before they can be equipped; they cannot simply be purchased from the Grand Exchange. Upon reaching level 60 the player can craft the [[deathwarden nexus]], which acts similarly to a rune pouch. The nexus can hold a maximum stack (2,147,483,647) of each necrotic rune and ectoplasm.
+
+====Levels above 70====
+At level 70, players may choose between two different task sets to upgrade their equipment from Kili, resulting in either [[Armour#Tank|tank]] or [[Armour#Power|power armour]]. Either task set will allow the weapons to be upgraded to tier 70. If players remain on the tank route, their [[Deathwarden robe armour]] will now provide a small chance to dodge incoming attacks for each piece worn. Apart from having the piece and souls, players will also need to kill various bosses, albeit easy ones. Tier 70 Deathwarden robe armour provides more health and better survivability at the cost of less damage.
+
+If players choose the power route, they will craft [[Deathdealer robe armour]] instead. In addition to increasing outgoing Necromancy damage, tier 70 Deathdealer robe armour provides a small chance per piece to apply [[Death Mark]] on every Necromancy attack. The Death Mark debuff instantly kills the affected enemy if they fall below 20% of their max health or 30,000 total health, whichever is lower. However, the power route is harder than the tank route; while no pieces or souls are needed, players must kill much stronger bosses. In addition, creating Deathdealer robe armour requires the player to acquire [[hermodic plate]]s from [[Hermod, the Spirit of War|Hermod]], which are dropped at a 1/10 rate. 30 total hermodic plates are required for the tier 90 set.
+
+Bossing requirements can be either completed in a solo or group encounter if available. In a solo encounter, the player has to deal the majority of their damage as Necromancy. In a group encounter, dealing any amount of damage with Necromancy will satisfy the requirement, even if other players use other combat styles or other options such as [[deathtouched dart]]s.
+
+It is recommended to eventually create both sets of armour (unless the player already owns the [[First Necromancer's equipment]]), however the second set can be created at a later time. If not planning on rushing bossing or the tier 80/90 gear right away, players should craft the power armour set first, otherwise they should craft the tank set first. It is important to note, however, that the tank set is easier to craft than the power set, and it will provide access to tier 80/90 weapons which can then be used to complete the power tasks more easily.
+
+Players should not upgrade their armour to tier 80 until they have access to a full ritual site with 11 glyph slots. This is at level 90 Necromancy for the [[Um ritual site]] or at least level 75 Necromancy if the [[Ungael ritual site]] is unlocked (using a [[Necromancy#Visible|boost]] to make the [[Greater unensouled bar|greater unensouled bars]] required for [[Requiem for a Dragon]], if below level 80). Tier 80 and 90 armour variants require [[greater ensouled cloth]] and [[greater ensouled thread]] which is created from expensive [[subjugation robe armour]] and [[algarum thread]]. The player can boost to level 103 to draw six [[Multiply III]]. Some suggested boosts:
+* An [[elder overload potion]] to boost from level 84, the absolute lowest level.
+* An [[overload]] or [[extreme necromancy]] to boost from level 87.
+* A [[super necromancy]] to boost from level 91
+
+With these six Multiply III glyphs and an [[alteration necklace]], the rituals will have a +400% output bonus. Each ritual will yield five materials, saving players a massive amount of money in the process.
+
+Crafting an alteration necklace requires level 77 Crafting and level 68 Magic, but non-Ironman mode players can buy it on the Grand Exchange. Without one, the rituals can only reach +300% output boost before level 99. An [[extreme necromancy flask]] can be bought from [[Thalmund's Wares]] without the level 93 Herblore requirement, but it is also tradeable.
+
+Players who wish to train to level 103 can be even more conservative. With the [[Necromancy cape]] perk, players can draw six Multiply III and put one onto the cape. With an alteration necklace, this results in a +500% output bonus and six materials per ritual.
+
+If crafting the tank armour, 19 cloth and 15 thread are required; for the power armour, 20 cloth and 15 thread is needed (the tier 90 power task requires one). In total, you will need 39 cloth and 30 thread. If performing rituals at level 90, you will need 10 pieces of subjugation armour and 8 pieces of algarum thread. If performing rituals at level 99, you will need 8 pieces of subjugation armour and 6 pieces of algarum thread.
+
+{| class="wikitable lighttable individual"
+! rowspan="2" | Tier
+! rowspan="2" | Walkthrough
+! colspan="2" | Task list
+|-
+! [[Deathwarden robe armour|Tank armour]]
+! [[Deathdealer robe armour|Power armour]]
+|-
+! 70
+| class="nohighlight" |
+{{AchievementIcon|Kili's Knowledge V}} (tank)<br>
+{{AchievementIcon|Kili's Knowledge V (power)}}
+|
+{{plink|Fish pie|size=19}}<br>
+{{plink|United Barrows necroplasm|size=19}} ([[The Barrows Brothers]])<ref group="n">Only the original six brothers are needed. You will need to backtrack for the brother that leads to the tunnels, then loot the chest once all six individual necroplasms are obtained. You may need your upgrade equipment task list in your backpack when looting the chest for all the necroplasm to be combined.</ref><br>
+{{plinkp|Soul urn (tier 70)|size=19}} 100 [[Dragons (Slayer assignment)|dragon]] souls or 20 [[greater communion]] rituals
+|
+{{plinkp|Hideous moleskin|size=19}} 5 [[hideous moleskin]] ([[Giant mole]])<br>
+{{plinkp|Royal chitin|size=19}} 5 [[royal chitin]] ([[Kalphite Queen]])
+|-
+! 80
+| class="nohighlight" |
+{{AchievementIcon|Kili's Knowledge VI}} (tank)<br>
+{{AchievementIcon|Kili's Knowledge VI (power)}}
+|
+{{plink|Redberry pie|size=19}}<br>
+{{plink|Spiritbound hammer (charged)|size=19}} ([[General Graardor|Graardor]], [[Kree'arra]], [[K'ril Tsutsaroth]], and [[Commander Zilyana|Zilyana]])<ref group="n">Kill each boss then use the uncharged hammer on their respective altars.</ref><br>
+{{plinkp|Soul urn (tier 80)|size=19}} 150 [[Slayer assignment]] souls or 30 [[greater communion]] rituals
+|
+{{plinkp|Zaryte fragments|size=19}} 5 [[Zaryte fragments]] ([[Nex]])<ref group="n">Highly recommended to kill in a group encounter</ref><br>
+{{plinkp|Tortured soul essence|size=19}} 5 [[tortured soul essence]] ([[Queen Black Dragon]])
+|-
+! 90
+| class="nohighlight" |
+{{AchievementIcon|Kili's Knowledge VII}} (tank)<br>
+{{AchievementIcon|Kili's Knowledge VII (power)}}
+|
+{{plink|Blueberry pie|size=19}}<br>
+{{plinkp|Powered necromantic seal of the Cywir|size=19}} 10 [[powered necromantic seal of the Cywir]] ([[Helwyr]])<br>
+{{plinkp|Powered necromantic seal of the Dragon Riders|size=19}} 10 [[powered necromantic seal of the Dragon Riders]] ([[Vindicta & Gorvek]])<br>
+{{plinkp|Powered necromantic seal of the Faceless|size=19}} 10 [[powered necromantic seal of the Faceless]] ([[Gregorovic]])<br>
+{{plinkp|Powered necromantic seal of the Furies|size=19}} 10 [[powered necromantic seal of the Furies]] ([[The Twin Furies]])<br>
+{{plink|Pulsating onyx|size=19}} ([[TzTok-Jad]])<ref group="n">Must be '''TzTok''-Jad, fought at the last wave of the [[TzHaar Fight Cave]].</ref><br>
+{{plinkp|Soul urn (tier 90)|size=19}} 1 soul from completing a [[Soul Reaper]] task or 50 [[powerful communion]] rituals
+|
+{{plink|Fragment of anima|size=19}} ([[Vorago]], [[Telos, the Warden|Telos]], or [[Solak]])<ref group="n">Highly recommended to kill Telos, as it is the fastest of the three bosses.</ref><br>
+{{plink|Ulthven necroplasm|size=19}} ([[The Ambassador]])<ref group="n">Highly recommended that the dungeon be cleared in a group encounter; combat style used is irrelevant until final boss. In group encounter, deal damage with necromancy and let other team members kill boss)</ref><br>
+{{plink|Venomous greater ensouled cloth|size=19}} ([[Araxxi]])
+|}
+{{reflist|group=n}}
+
+===Other slots===
+There are several items which can help with training Necromancy on groups of enemies. Many of these items have a Necromancy bonus stat:
+
+{{Recommended equipment
+|neck1 = {{plink|Essence of Finality amulet}}<ref group="n">Upgradeable with corresponding ornament kit, offering a +3 damage boost to all styles.</ref>
+|neck2 = {{plink|Reaper necklace}}<ref name="ornament" group="n">Upgradeable with corresponding ornament kit, offering a +2 damage boost to all styles.</ref>
+|neck3 = {{plink|Amulet of souls}}<ref name="ornament" group="n"></ref>
+|neck4 = {{plink|Conjurer's raising amulet}}
+|neck5 = {{plink|Blood amulet of fury}}
+|cape1 = {{plink|Igneous Kal-Zuk}}<br>{{plink|Igneous Kal-Mor}}
+|cape2 = {{plink|TokHaar-Kal-Mor}}
+|cape3 = {{plink|Capes of Accomplishment|pic=Necromancy cape|txt={{nowrap|Capes of Accomplishment}}}}<br>{{plink|Ardougne cloak 4}}
+|cape4 = {{plink|Soul cape}}<br>{{plink|Spirit cape}}<br>{{plink|Cape of legends}}
+|cape5 = {{plink|Obsidian cape}}
+|ammo1 = {{plink|Deathwarden nexus}}<ref name="nexus" group="n">The deathwarden nexus does not provide any bonuses, but it provides storage for necromantic runes and ectoplasm.</ref><br>{{plink|Grasping rune pouch}}<ref name="ammo" group="n">The ammo items do not have necromancy bonus; the first three have prayer bonus of 4. Lower level Tirannwn quivers 3-1 have lower prayer bonus 3-1.</ref><br>{{plink|Tirannwn quiver 4}}<ref name="ammo" group="n" /><br>{{plink|Pernix's quiver}}<ref name="ammo" group="n" />
+|ammo2 = {{plink|Tirannwn quiver 3}}<ref name="ammo" group="n" />
+|ammo3 = {{plink|Tirannwn quiver 2}}<ref name="ammo" group="n" />
+|ammo4 = {{plink|Tirannwn quiver 1}}<ref name="ammo" group="n" />
+|ammo5 = {{plink|Zemouregal's nexus}}<ref group="n">Zemouregal's nexus gives a +15 level boost to [[Bone Shield]]s after being worn for 9s.</ref>
+|ring1 = {{plink|Ring of death}}<ref group="n">Ring of Death is best-in-slot due to its adrenaline-generating passive. May be overcharged and imbued to prevent degradation and offer increased style bonuses, respectively.</ref>
+|ring2 = {{plink|Reaver's ring}}
+|ring3 = {{plink|Asylum surgeon's ring}}
+|ring4 = {{plink|Sixth-Age circuit}}
+|ring5 = {{plink|Luck of the Dwarves}}
+|pocket1 = {{plink|Scripture of Wen}}
+|pocket2 = {{plink|Scripture of Ful}}<br>{{plink|Erethdor's grimoire}}
+|pocket3 = {{plink|Zamorak's Book of Chaos}}
+|pocket4 = {{plink|Scripture of Jas}}
+|pocket5 = {{plink|Underworld Grimoire 2}}
+}}
+{{reflist|group=n}}
+
+The following equipment and spells can be situationally useful:
+{| class="wikitable"
+! Item
+! Notes
+|-
+| {{Plink|Salve amulet (e)}}
+| Provides a 20% damage and accuracy increase against [[Undead]]
+|-
+| {{Plink|Demon slayer equipment|pic=Demon slayer torso}}
+| Per piece, provides a 2% experience boost and 4% damage boost against [[Demon]]s
+|-
+| {{Plink|Demon horn necklace}}
+| Restores prayer points when burying bones or scattering ashes, which can rapidly restore prayer points in combination with the [[bonecrusher]] or [[attuned ectoplasmator]]
+|-
+| {{ilink|Penance}}
+| Restores prayer points upon taking damage
+|}
+
+===Revolution ability bar===
+Use the ability bars below for [[Revolution]] against multiple enemies. You should allow enhanced and ultimate abilities to be triggered automatically (Revolution++) in the 'Combat Mode' tab of the [[Settings/Combat|Combat]] settings.
+
+====Level 70 onwards====
+{{Necromancy AoE Bar}}
+
+===Prayers===
+Standard prayers feature prayers that boost Necromancy Attack ([[Hand of Judgement]], [[Hand of Fate]], [[Hand of Doom]]) and Strength ([[Decay]], [[Hastened Decay]], [[Accelerated Decay]]). They can be unlocked through [[Selene]].
+
+[[Ancient Curses]] have [[Sap Necromancy Strength]], [[Leech Necromancy Strength]], and other curses that boost Necromancy damage, and can also be unlocked through Selene.
+
+===Miscellaneous===
+Weapon [[poison]] does not contribute to Necromancy experience. For example, if a monster has 10,000 life points, and a player kills it using only Necromancy while using weapon poison that deals 1,000 life points worth of damage, then (an estimated) only 450 Necromancy experience is gained. Thus, weapon poison is a waste for the purposes of experience. [[Cinderbane gloves]] may be used for the power bonus, but their poison will also not contribute to Necromancy experience.
+
+Using a [[dwarf multicannon]], [[Oldak coil]], or [[kinetic cyclone]] will also not contribute to Necromancy experience.
+
+==Combat training==
+Combat experience is proportional to the monster's life points. The following methods are recommended, mostly comprising [[undead]] and [[demon]]s:
+
+===Levels 1–30===
+You can kill these monsters to level up:
+{{MonsterTableHead}}
+{{MonsterLine
+|name1 = Ghostly troll bruiser
+|name2 = Ghostly troll thrower
+|locations = [[City of Um troll cave]]
+|combat = 7
+|lifepoints = 1,800
+|combatXP = 90
+|constitutionXP = 29.7
+|notes = 
+|drops = 
+|advantages =
+* Weak to [[Undead slayer (effect)|undead slayer]] effects such as {{Plink|salve amulet (e)}}
+|disadvantages = 
+}}
+{{MonsterTableBottom}}
+
+====Tier 20 to 50 gear upgrades====
+After you advanced Necromancy to 20, you may start using rituals to upgrade your gear from tier 10 to tier 50. Make sure to have completed [[Kili Row]], and craft a tier 20 [[Death guard (tier 20)|death guard]] and [[Skull lantern (tier 20)|skull lantern]], or better.
+
+{| class="wikitable"
+|+ From tier 10 to tier 50
+! colspan="2" | Gear
+! Required materials
+! Cost
+! Rituals needed
+! Ritual results
+|-
+| {{plinkt|Death Skull equipment#Tier 50|txt=Death Skull equipment (tier 50)|pic=Death guard (tier 50)|border=no}}
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 14 ×
+| {{plinkp|Bronze bar}}
+| [[Bronze bar]]
+|-
+| style="white-space:pre" | 14 ×
+| {{plinkp|Iron bar}}
+| [[Iron bar]]
+|-
+| style="white-space:pre" | 14 ×
+| {{plinkp|Steel bar}}
+| [[Steel bar]]
+|}
+| {{Coins|{{GEP|Bronze bar|14}}+{{GEP|Iron bar|14}}+{{GEP|Steel bar|14}} round 0}}
+| 14 × [[Lesser ensoul material]]
+| 14 × {{plink|Lesser ensouled bar}}
+|-
+| {{plinkt|Deathwarden robe armour#Tier 50|txt=Deathwarden robe armour (tier 50)|pic=Deathwarden robe top (tier 50)|border=no}}
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 28 ×
+| {{plinkp|Spider silk boots}}
+| [[Spider silk boots]] or any [[Lesser ensouled cloth#Creation|other]]
+|-
+| style="white-space:pre" | 10 ×
+| {{plinkp|Thread}}
+| [[Thread]]
+|-
+| style="white-space:pre" | 100 ×
+| {{plinkp|Spirit rune}}
+| [[Spirit rune]]
+|}
+| {{Coins|{{GEP|Spider silk boots|28}}+{{GEP|Thread|10}}+{{GEP|Spirit rune|100}} round 0}}
+| style="white-space:pre" | 38 × [[Lesser ensoul material]]
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 28 ×
+| {{plinkp|Lesser ensouled cloth}}
+| [[Lesser ensouled cloth]]
+|-
+| style="white-space:pre" | 10 ×
+| {{plinkp|Lesser ensouled thread}}
+| [[Lesser ensouled thread]]
+|}
+|}
+
+===Levels 30–40===
+At level 30, you can complete the [[Kili's Knowledge I]] task to craft a tier 30 [[Death guard (tier 30)|death guard]] and [[Skull lantern (tier 30)|skull lantern]], requiring 2 total [[lesser ensouled bar]]s.
+
+You can kill these monsters to level up:
+{{MonsterTableHead}}
+{{MonsterLine
+|name1 = Ghostly troll bruiser
+|name2 = Ghostly troll thrower
+|locations = [[City of Um troll cave]]
+|combat = 7
+|lifepoints = 1,800
+|combatXP = 90
+|constitutionXP = 29.7
+|notes = 
+|drops = 
+|advantages = 
+* Weak to [[Undead slayer (effect)|undead slayer]] effects such as {{Plink|salve amulet (e)}}
+|disadvantages = 
+}}
+
+{{MonsterTableBottom}}
+
+===Levels 40–50===
+At level 40, you can complete the [[Kili's Knowledge II]] task to craft a tier 40 [[Death guard (tier 40)|death guard]] and [[Skull lantern (tier 40)|skull lantern]], requiring 4 total [[lesser ensouled bar]]s. You can unlock the [[Threads of Fate]] incantation from the [[Well of Souls]]. Threads of Fate can be very helpful for levelling due to its effectiveness in AoE combat, but using it requires an active playstyle and is not particularly beneficial for the rune cost while training.
+
+You can also unlock [[Conjure Vengeful Ghost]] and [[Conjure Putrid Zombie]] abilities from the Well of Souls. However, you can only control one conjure at a time until level 52 Necromancy.
+
+{{MonsterTableHead}}
+{{MonsterLine
+|name = Ankou
+|locations = [[Stronghold of Security]] 4th level
+|combat = 54
+|lifepoints = 7,250
+|combatXP = 307.5
+|constitutionXP = 101.4
+|notes = 
+|drops = 
+|advantages = 
+* Weak to [[Undead slayer (effect)|undead slayer]] effects such as {{Plink|Salve amulet (e)}}
+|disadvantages = 
+}}
+{{MonsterLine
+|name = Ghoul
+|locations = North of [[Canifis]]
+|combat = 50
+|lifepoints = 6,500
+|combatXP = 325
+|constitutionXP = 107.2
+|notes = 
+|drops = 
+|advantages =
+* Drops [[congealed blood]] which can be used for [[super necromancy]]
+* Chance of obtaining [[Ghoul Champion's scroll]]
+|disadvantages = 
+* Not counted as [[undead]] towards [[Kili's Knowledge II]]
+}}
+{{MonsterTableBottom}}
+
+===Levels 50–60===
+At level 50, you can complete the [[Kili's Knowledge III]] task to craft a tier 50 [[Death guard (tier 50)|death guard]] and [[Skull lantern (tier 50)|skull lantern]], requiring 6 total [[lesser ensouled bar]]s. At level 52, you can control two conjures at once.
+
+{{MonsterTableHead}}
+{{MonsterLine
+|name = Ghoul
+|locations = North of [[Canifis]]
+|combat = 50
+|lifepoints = 6,500
+|combatXP = 325
+|constitutionXP = 107.2
+|notes = 
+|drops = 
+|advantages =
+* Drops [[congealed blood]] which can be used for [[super necromancy]]
+* Chance of obtaining [[Ghoul Champion's scroll]]
+|disadvantages = 
+}}
+{{MonsterLine
+|name = Shadow warrior
+|locations = Basement of the [[Legends' Guild]]
+|combat = 65
+|lifepoints = 7,800
+|combatXP = 390
+|constitutionXP = 128.7
+|notes = 
+|drops = 
+|advantages = 
+* Weak to [[Undead slayer (effect)|undead slayer]] effects such as {{Plink|salve amulet (e)}}
+* Can [[Ushabti|capture souls]] and place in [[Sunken Pyramid|player-owned slayer dungeon]]
+|disadvantages = 
+}}
+{{MonsterLine
+|name = Bandit
+|locations = [[Bandit Camp (Kharidian Desert)]]
+|combat = 54
+|lifepoints = 1,950
+|combatXP = 97.5
+|constitutionXP = 32.1
+|notes = 
+|drops = 
+|advantages = 
+* Aggressive to any player wearing equipment or accessories aligned with either [[Saradomin]] or [[Zamorak]].
+* With tier 50 equipment they can be fought indefinitely, and can be a good option for training for those wishing to train with little effort.
+* Drop herbs which can be noted with [[magic notepaper]] , placed in [[Herb bag]] or consumed with [[herbicide]] to gain some [[experience]] in [[Herblore]].
+|disadvantages = 
+}}
+{{MonsterLine
+|name = Fetid zombie
+|locations = [[Wilderness]] north of [[Fort Forinthry]]
+|combat = 66
+|lifepoints = 5,500
+|combatXP = 250
+|constitutionXP = 82.5
+|notes = 
+|drops = 
+|advantages = 
+* Weak to [[Undead slayer (effect)|undead slayer]] effects such as {{Plink|salve amulet (e)}}
+|disadvantages = 
+}}
+{{MonsterTableBottom}}
+
+===Levels 60–70===
+At level 60, you unlock greater rituals. This is a good time to go back to the ritual site to complete [[greater communion]] rituals using [[spirit memento]]s. By placing two [[Multiply II]] glyphs (requires level 66, therefore you may have to keep drinking necromancy potions to place/repair the glyphs), you can obtain 43 souls per ritual. [[Spectral Scythe]] is an extremely powerful ability for levelling Necromancy; it can be unlocked at 2,000 souls, with further upgrades at 4,500 and 8,500 souls, requiring level 70 and 80 Necromancy respectively. To unlock the basic Spectral Scythe, you will need to do 38 greater communion rituals. It may be prudent to prepare an additional 58+93 greater communion rituals to make the most use of Spectral Scythe upgrades before level 90, where a faster method of obtaining souls would be made available.
+
+{{MonsterTableHead}}
+{{MonsterLine
+|name = Armoured zombie
+|image = Armoured zombie
+|locations = [[Chaos Temple Dungeon]]
+|combat = 86
+|lifepoints = 6,200
+|combatXP = 310
+|constitutionXP = 102.3
+|notes = Requires partial completion of [[Defender of Varrock]] in order to access. 
+|drops = 
+|advantages =
+* Weak to [[Undead slayer (effect)|undead slayer]] effects such as {{Plink|salve amulet (e)}}
+* Aggressive but weak, very AFKable with T60 armour and ghost sustain alone
+* Decent drops (planks, herbs, essence, charms)
+|disadvantages = 
+* Have to go to Varrock Palace and be teleported in (via [[Hartwin]] in the north-west tower)
+}}
+{{MonsterLine
+|name = Bound skeleton
+|image = Bound skeleton
+|locations = [[Wilderness]] north of [[Fort Forinthry]]
+|combat = 70
+|lifepoints = 12,000
+|combatXP = 600
+|constitutionXP = 198
+|notes = Highly recommended to [[Ushabti|capture souls]] and place in [[Sunken Pyramid|player-owned slayer dungeon]]
+|drops = 
+|advantages = 
+* Weak to [[Undead slayer (effect)|undead slayer]] effects such as {{Plink|Salve amulet (e)}}
+* Permanently aggressive
+|disadvantages=
+* Might overwhelm players wearing T60 and hit hard, food/Soul Split needed for extended survival
+* Immune to poison
+}}
+{{MonsterLine
+|name = Bloodveld
+|locations = Slayer Tower {{FloorNumber|2}} south-western wing
+|combat = 47 to 52
+|lifepoints = 9,050 to 10,250
+|combatXP = 512
+|constitutionXP = 150
+|drops =
+* [[Congealed blood]] (current price: {{NoCoins|{{GEP|Congealed blood}}|c}})
+|advantages =
+* Doesn't hit hard like bound skeletons
+* Easily afkable with aggression potions (atleast 200k XP/hr)
+|disadvantages =
+* Needs [[aggression potion]]s
+}}
+{{MonsterLine
+|name = Exiled kalphite marauder
+|locations = South of Bandit Camp in Desert, first room on the right upon entry
+|combat = 98
+|lifepoints = 7000
+|combatXP = 350
+|constitutionXP = 115.5
+|notes=
+Must use ghost to counteract the poison
+|advantages =
+* 100% afkable
+* Does not need aggression potions
+}}
+{{MonsterTableBottom}}
+
+====Tier 60 gear upgrades====
+You should acquire the [[Underworld Grimoire 2]], which provides a 6% increase to disturbance experience when worn. The grimoire also provides various benefits and free teleports to the ritual site and smithy. Another unlock which will help greatly is the [[deathwarden nexus]], this acts similarly to a rune pouch. The nexus can hold a maximum stack (2,147,483,647) of each necrotic rune and ectoplasm. The nexus can be crafted in the [[soul forge]] with one [[ensouled bar]], one [[silver bar]], and one cut [[sapphire]], and then attuned at the [[dark portal]] directly north-east of the smithy.
+
+You can also complete the [[Kili's Knowledge IV]] task to craft a tier 60 [[Death guard (tier 60)|death guard]] and [[Skull lantern (tier 60)|skull lantern]], requiring 6 total [[ensouled bar]]s. At this level, the tier 60 [[deathwarden robe armour]] will outperform the hybrid Dragon Rider armour. Crafting it will require several more rituals, but this process can be sped up by using three [[Multiply II]] glyphs to double the output of [[lesser ensoul material]] rituals for the tiers below 60, if you haven't crafted those already.
+
+You will need the following materials and rituals to upgrade your gear to tier 60:
+{| class="wikitable"
+|+ From tier 50 to tier 60
+! colspan="2" | Gear
+! Required materials
+! Cost
+! Rituals needed
+! Ritual results
+|-
+| {{plinkt|Death Skull equipment#Tier 60|txt=Death Skull equipment (tier 60)|pic=Death guard (tier 60)|border=no}}
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 6 ×
+| {{plinkp|Adamant bar}}
+| [[Adamant bar]]
+|-
+| style="white-space:pre" | 6 ×
+| {{plinkp|Rune bar}}
+| [[Rune bar]]
+|-
+| style="white-space:pre" | 6 ×
+| {{plinkp|Orikalkum bar}}
+| [[Orikalkum bar]]
+|-
+| style="white-space:pre" | 50 ×
+| {{plinkp|Bone rune}}
+| [[Bone rune]]
+|}
+| {{Coins|{{GEP|Adamant bar|6}}+{{GEP|Rune bar|6}}+{{GEP|Orikalkum bar|6}}+{{GEP|Bone rune|50}} round 0}}
+| 6 × [[Ensoul material]]
+| 6 × {{plink|Ensouled bar}}
+|-
+| {{plinkt|Deathwarden nexus|border=no}}
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 1 ×
+| {{plinkp|Adamant bar}}
+| [[Adamant bar]]
+|-
+| style="white-space:pre" | 1 ×
+| {{plinkp|Rune bar}}
+| [[Rune bar]]
+|-
+| style="white-space:pre" | 1 ×
+| {{plinkp|Orikalkum bar}}
+| [[Orikalkum bar]]
+|-
+| style="white-space:pre" | 1 ×
+| {{plinkp|Silver bar}}
+| [[Silver bar]]
+|-
+| style="white-space:pre" | 1 ×
+| {{plinkp|Sapphire}}
+| [[Sapphire]]
+|}
+| {{Coins|{{GEP|Adamant bar|1}}+{{GEP|Rune bar|1}}+{{GEP|Orikalkum bar|1}}+{{GEP|Silver bar|1}}+{{GEP|Sapphire|1}} round 0}}
+| 1 × [[Ensoul material]]
+| 1 × {{plink|Ensouled bar}}
+|-
+| {{plinkt|Deathwarden robe armour#Tier 60|txt=Deathwarden robe armour (tier 60)|pic=Deathwarden robe top (tier 60)|border=no}}
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 7 ×
+| {{plinkp|Mystic gloves}}
+| [[Mystic gloves]] or any [[Ensouled cloth#Creation|other]]
+|-
+| style="white-space:pre" | 5 ×
+| {{plinkp|Summerdown wool}}
+| [[Summerdown wool]] or any [[Ensouled thread#Creation|other]]
+|-
+| style="white-space:pre" | 125 ×
+| {{plinkp|Spirit rune}}
+| [[Spirit rune]]
+|}
+| {{Coins|{{GEP|Mystic gloves|7}}+{{GEP|Summerdown wool|5}}+{{GEP|Spirit rune|125}} round 0}}
+| style="white-space:pre" | 12 × [[Ensoul material]]
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 7 ×
+| {{plinkp|Ensouled cloth}}
+| [[Ensouled cloth]]
+|-
+| style="white-space:pre" | 5 ×
+| {{plinkp|Ensouled thread}}
+| [[Ensouled thread]]
+|}
+|}
+
+===Levels 70–80===
+To reach 4,500 souls, 58 more [[greater communion]] rituals are needed. Upon reaching 4,500 souls, unlock Spectral Scythe II. Along with Spectral Scythe, you will also need 3,000 souls in order to start [[The Spirit of War]] quest, which is required for the tier 70 upgrades. The tier 70 armour will outperform [[anima core of Sliske armour]] as well as any variant of the [[Slayer helmet]].
+
+You can kill these to level up:
+{{MonsterTableHead}}
+{{MonsterLine
+|name = Armoured zombie
+|image = Armoured zombie
+|locations = [[Chaos Temple Dungeon]]
+|combat = 86
+|lifepoints = 6,200
+|combatXP = 310
+|constitutionXP = 102.3
+|notes = 
+|drops = 
+|advantages = 
+* [[Undead]]; weak to [[Undead slayer (effect)|undead slayer]] effects such as {{Plink|salve amulet (e)}}
+}}
+{{MonsterLine
+|name = Bound skeleton
+|image = Bound skeleton
+|locations = [[Wilderness]] north of [[Fort Forinthry]]
+|combat = 70
+|lifepoints = 12,000
+|combatXP = 600
+|constitutionXP = 198
+|notes = 
+Highly recommended to [[Ushabti|capture souls]] and place in [[Sunken Pyramid|player-owned slayer dungeon]]
+|drops = 
+|advantages = 
+* Weak to [[Undead slayer (effect)|undead slayer]] effects such as {{Plink|salve amulet (e)}}
+* Yields up to 180k XP/hour for AFK.
+* Permanently aggressive
+|disadvantages = 
+}}
+{{MonsterLine
+|name = Abyssal demon
+|locations = * Various
+* [[Chaos Ridge]] (level 30) or level 18 [[Wilderness]] locations recommended
+|combat = 98
+|lifepoints = 8,500
+|combatXP = 425
+|constitutionXP = 140.2
+|notes = 
+|drops = 
+|advantages = 
+* Weak to [[Demon slayer (effect)|demon slayer]] effects such as {{Plink|demon slayer equipment|pic=Demon slayer torso}}
+* [[Infernal Puzzle Box]] gives damage and damage reduction when fighting in the Wilderness
+* Permanently aggressive at Wilderness
+|disadvantages = 
+* {{Sc|slayer}} 85 required
+* Can deal high damage to the player
+}}
+{{MonsterLine
+|name = Bloodveld
+|locations = Slayer Tower {{FloorNumber|2}} south-western wing
+|combat = 47 to 52
+|lifepoints = 9,050 to 10,250
+|combatXP = 512
+|constitutionXP = 150
+|drops =
+* [[Congealed blood]] (current price: {{NoCoins|{{GEP|Congealed blood}}|c}})
+|advantages =
+* Doesn't hit hard like bound skeletons
+* Easily afkable with aggression potions (atleast 200k XP/hr)
+|disadvantages =
+* Needs [[aggression potion]]s
+}}
+{{MonsterLine
+|name = Exiled kalphite marauder
+|locations = South of Bandit Camp in Desert, first room on the right upon entry
+|combat = 98
+|lifepoints = 7000
+|combatXP = 350
+|constitutionXP = 115.5
+|advantages =
+* 100% afkable
+* Does not need aggression potions
+* Good source of charms, especially blue
+* 147k XP/hr on T70 gear
+|notes=
+Must use ghost to counteract the poison
+}}
+{{MonsterTableBottom}}
+
+====Tier 70 gear upgrades====
+At level 70, you have a choice on whether to continue the Deathwarden line, or branch into the Deathdealer line. Tier 70 Deathwarden armour, apart from increasing overall health total by 500, provides a 1% chance per piece to dodge an incoming attack. Deathdealer armour on the other hand, is the skill's power armour. This provides extra damage at the cost of survivability, as it will not provide the life points bonus that Deathwarden provides. Deathdealer armour also has a set effect that provides a 1% chance to passively apply [[Death Mark]] onto an enemy, instantly killing it if it falls below 20% of its maximum health or 30,000 health, whichever is lower.
+
+Regardless of your choice, you must first complete the quest [[The Spirit of War]]. After the quest, talk to Kili to choose your armour upgrade. The tank tasks are still the same as normal, while the power armour requires killing particularly strong bosses (for their levels). To craft tank armour, complete [[Kili's Knowledge V]], requiring a kill of [[The Barrows Brothers]] and 100 dragon souls or 20 greater communion rituals. To craft power armour, complete [[Kili's Knowledge V (power)]], requiring 5 kills of the [[giant mole]] and 5 kills of the [[Kalphite Queen]]. As a component for power armour, you additionally need 5 [[hermodic plate]]s, which are obtained as a 1/10 drop from [[Hermod, the Spirit of War]].
+
+Be sure to upgrade your weapons, requiring 8 ensouled bars and completion of either Kili task.
+
+{| class="wikitable"
+|+ From tier 60 to tier 70
+! colspan="2" | Gear
+! Required materials
+! Cost
+! Rituals needed
+! Ritual results
+|-
+| {{plinkt|Death Skull equipment#Tier 70|txt=Death Skull equipment (tier 70)|pic=Death guard (tier 70)|border=no}}
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 8 ×
+| {{plinkp|Adamant bar}}
+| [[Adamant bar]]
+|-
+| style="white-space:pre" | 8 ×
+| {{plinkp|Rune bar}}
+| [[Rune bar]]
+|-
+| style="white-space:pre" | 8 ×
+| {{plinkp|Orikalkum bar}}
+| [[Orikalkum bar]]
+|-
+| style="white-space:pre" | 100 ×
+| {{plinkp|Bone rune}}
+| [[Bone rune]]
+|}
+| {{Coins|{{GEP|Adamant bar|8}}+{{GEP|Rune bar|8}}+{{GEP|Orikalkum bar|8}}+{{GEP|Bone rune|100}} round 0}}
+| 8 × [[Ensoul material]]
+| 8 × {{plink|Ensouled bar}}
+|-
+| {{plinkt|Deathwarden robe armour#Tier 70|txt=Deathwarden robe armour (tier 70)|pic=Deathwarden robe top (tier 70)|border=no}}<br>''tank armour set''
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 12 ×
+| {{plinkp|Mystic gloves}}
+| [[Mystic gloves]] or any [[Ensouled cloth#Creation|other]]
+|-
+| style="white-space:pre" | 10 ×
+| {{plinkp|Summerdown wool}}
+| [[Summerdown wool]] or any [[Ensouled thread#Creation|other]]
+|-
+| style="white-space:pre" | 100 ×
+| {{plinkp|Flesh rune}}
+| [[Flesh rune]]
+|}
+| {{Coins|{{GEP|Mystic gloves|12}}+{{GEP|Summerdown wool|10}}+{{GEP|Flesh rune|100}} round 0}}
+| style="white-space:pre" | 22 × [[Ensoul material]]
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 12 ×
+| {{plinkp|Ensouled cloth}}
+| [[Ensouled cloth]]
+|-
+| style="white-space:pre" | 10 ×
+| {{plinkp|Ensouled thread}}
+| [[Ensouled thread]]
+|}
+|-
+| {{plinkt|Deathdealer robe armour#Tier 70|txt=Deathdealer robe armour (tier 70)|pic=Deathdealer robe top (tier 70)|border=no}}<br>''power armour set''
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 12 ×
+| {{plinkp|Mystic gloves}}
+| [[Mystic gloves]] or any [[Ensouled cloth#Creation|other]]
+|-
+| style="white-space:pre" | 10 ×
+| {{plinkp|Summerdown wool}}
+| [[Summerdown wool]] or any [[Ensouled thread#Creation|other]]
+|-
+| style="white-space:pre" | 100 ×
+| {{plinkp|Bone rune}}
+| [[Bone rune]]
+|-
+| style="white-space:pre" | 5 ×
+| {{plinkp|Hermodic plate}}
+| [[Hermodic plate]]
+|}
+| {{Coins|{{GEP|Mystic gloves|12}}+{{GEP|Summerdown wool|10}}+{{GEP|Bone rune|100}} round 0}}
+| style="white-space:pre" | 22 × [[Ensoul material]]
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 12 ×
+| {{plinkp|Ensouled cloth}}
+| [[Ensouled cloth]]
+|-
+| style="white-space:pre" | 10 ×
+| {{plinkp|Ensouled thread}}
+| [[Ensouled thread]]
+|}
+|-
+|}
+
+====Perks====
+{{See also|Optimal PvM perk setup}}
+You can also [[Augmentation|augment]] your equipment at level 70; the equipment will retain augmentation and perks when upgraded. See [[Optimal PvM perk setup#Necromancy|optimal PvM perk setup]] for the choices. Strongly consider using the [[Scavenging]] 4 perk for a chance at obtaining rare materials while training. After crafting tier 70 gear, it is highly recommended to augment it with powerful perks, which greatly speeds up your combat training. Refer to the following table which has various sets of perks based on your budget.
+
+When you upgrade your augmented tier 70 gear, the augmentation and perks are retained. Therefore you can use best-in-slot perks on your gear and then upgrade it all the way to level 90.
+
+{{PvM perks|intro=0|basic=0}}
+
+===Levels 80–90===
+To reach 8,500 souls, 93 more [[greater communion]] rituals are needed. Upon reaching 8,500 souls, unlock [[Spectral Scythe#Cast 3|Spectral Scythe (Cast 3)]] and [[Darkness]]. The latter adds a 20% chance to dodge incoming attacks, which can be used to increase survival rates while training.
+
+You can kill these to level up:
+{{MonsterTableHead}}
+{{MonsterLine
+|name = Armoured zombie
+|image = Armoured zombie
+|locations = [[Chaos Temple Dungeon]]
+|combat = 86
+|lifepoints = 6,200
+|combatXP = 310
+|constitutionXP = 102.3
+|notes = 
+|drops = 
+|advantages = 
+* Weak to [[Undead slayer (effect)|undead slayer]] effects such as {{Plink|Salve amulet (e)}}
+* Dense spawn and low damage
+|disadvantages = 
+}}
+{{MonsterLine
+| name            = Sanguine bogolin
+| image           = Sanguine bogolin (level 81)
+| locations       = 
+* East of [[Linbog Village]]. 
+* West of [[Globin Village]]
+| combat          = 81, 85, 89
+| lifepoints      = 8,800, 9,000, 9,450
+| combat1         = 81
+| lifepoints1     = 8,800
+| combatXP1       = 660
+| constitutionXP1 = 217.8
+| combat2         = 85
+| lifepoints2     = 9,000
+| combatXP2       = 675
+| constitutionXP2 = 222.7
+| combat3         = 89
+| lifepoints3     = 9,450
+| combatXP3       = 708.7
+| constitutionXP3 = 233.8
+| notes           = Also viable training beyond this level bracket, up to 120. Sanguine bogolins award 50% more combat experience than other monsters with the same number of life points, though they do hit fairly hard. They also require completion of most of [[Heralds of Crimson]] to access.
+| drops           = 
+| advantages      = 
+| disadvantages   =
+}}
+{{MonsterLine
+|name = Bound skeleton
+|image = Bound skeleton
+|locations = [[Wilderness]] north of [[Fort Forinthry]]
+|combat = 70
+|lifepoints = 12,000
+|combatXP = 600
+|constitutionXP = 198
+|notes = Highly recommended to [[Ushabti|capture souls]] and place in [[Sunken Pyramid|player-owned slayer dungeon]]
+|drops = 
+|advantages = 
+* Weak to [[Undead slayer (effect)|undead slayer]] effects such as {{Plink|Salve amulet (e)}}
+* Permanently aggressive
+|disadvantages = 
+}}
+{{MonsterLine
+|name = Abyssal demon
+|locations = [[Chaos Ridge]] (level 30) or level 18 [[Wilderness]] (recommended)
+|combat = 98
+|lifepoints = 8,500
+|combatXP = 425
+|constitutionXP = 140.2
+|notes = 
+|drops = 
+|advantages = 
+* Weak to [[Demon slayer (effect)|demon slayer]] effects such as {{Plink|Demon slayer equipment|pic=Demon slayer torso}}
+* [[Infernal Puzzle Box]] gives damage reduction and increased damage dealt when fighting in the Wilderness
+* Permanently aggressive at [[Wilderness]] ([[Chaos Ridge]])
+|disadvantages = 
+* {{Sc|slayer}} 85 required
+}}
+{{MonsterLine
+|name = Abyssal savage
+|locations = West of [[Rogues' Castle]] recommended
+|combat = 111
+|lifepoints = 15,000
+|combatXP = 750
+|constitutionXP = 247.5
+|notes = 
+|drops = 
+|advantages = 
+* Weak to [[Demon slayer (effect)|demon slayer]] effects such as {{Plink|Demon slayer equipment|pic=Demon slayer torso}}
+* [[Infernal Puzzle Box]] gives damage reduction and increased damage dealt when fighting in the Wilderness
+* Yields up to 900k XP/hour for AFK
+|disadvantages = 
+* {{Sc|slayer}} 95 required
+}}
+{{MonsterTableBottom}}
+
+====Tier 80 gear upgrades====
+Complete [[Kili's Knowledge VI]] or [[Kili's Knowledge VI (power)]] depending on your armour path. 
+
+;Tank path:
+* The tank path will require players to kill the original [[God Wars Dungeon]] generals (GWD1 bosses), then use the [[Spiritbound hammer (uncharged)|uncharged spiritbound hammer]] on each general's respective altar as soon as they die to charge it.
+* 150 slayer souls or 30 greater communion rituals are also required for this task.
+* This route is recommended for all players, even those who have tier 70 power armour, as it allows players to easily upgrade their ''weapons'' (not armour) to tier 80 and then 90.
+* This selection is non-exclusive and players who have completed the tank path can always return and complete the power path as well.
+
+;Power path:
+* The power path requires players to kill the [[Queen Black Dragon]] and [[Nex]] 5 times each; as Nex will be very daunting at such a point, it is recommended to find other players to assist in the task, as the required items will still drop as long as the player's damage was dealt via Necromancy.
+* If you want to complete it solo, then you can attempt killing Nex in practice mode, as the shards will still drop in practice mode.
+* A recommended route is to complete the tank armour path so you can upgrade your ''weapons'' (not armour) to tier 80 and then tier 90 (while keeping tier 70 power armour), and then return back to complete the Nex task, as it will be challenging with tier 70 weapons.
+
+Upgrade your weapons as soon as you can, but it is highly recommended to wait till level 90 to upgrade your armour. Upgrading now would cost approximately {{NoCoins|{{GEP|Gown of subjugation}}*7+{{GEP|Algarum thread}}*5|c}} but waiting until level 90 would allow using the full ritual site and [[Multiply III]] glyphs (with the help of [[extreme necromancy]] potions) to reduce the cost to approximately {{NoCoins|{{GEP|Gown of subjugation|2}}+{{GEP|Algarum thread}}|c}}.
+
+You will need the following materials and rituals to upgrade only your weapons to tier 80:
+
+{| class="wikitable"
+|+ Weapons from tier 70 to tier 80
+! colspan="2" | Gear
+! Required materials
+! Cost
+! Rituals needed
+! Ritual results
+|-
+| {{plinkt|Death Skull equipment#Tier 80|txt=Death Skull equipment (tier 80)|pic=Death guard (tier 80)|border=no}}
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 6 ×
+| {{plinkp|Necronium bar}}
+| [[Necronium bar]]
+|-
+| style="white-space:pre" | 6 ×
+| {{plinkp|Bane bar}}
+| [[Bane bar]]
+|-
+| style="white-space:pre" | 50 ×
+| {{plinkp|Miasma rune}}
+| [[Miasma rune]]
+|}
+| {{Coins|{{GEP|Necronium bar|6}}+{{GEP|Bane bar|6}}+{{GEP|Miasma rune|50}} round 0}}
+| 6 × [[Greater ensoul material]]
+| 6 × {{plink|Greater ensouled bar}}
+|-
+|}
+
+===Levels 90–120===
+Upon reaching level 90, the fastest training method is to exclusively train via rituals (see [[#High-level rituals (levels 90–120)|next section]]). However, players who wish for a completely AFK training method may still want to train via combat. Regardless, players will need to do rituals to some extent to get more souls. 30,000 souls is a requirement to start [[Alpha vs Omega]] (and access Rasial's boss fight) and 35,000 souls unlocks [[Split Soul]] and [[Conjure Undead Army]], both of which are extremely useful against bosses.
+
+You can kill these to level up:
+{{MonsterTableHead}}
+{{MonsterLine
+|name = Ravenous ghoul
+|locations = [[Slayer Tower Mausoleum]]
+|combat = 105
+|lifepoints = 14,500
+|combatXP = 725
+|constitutionXP = 239.2
+|notes = 
+|drops = 
+|advantages = 
+* Permanently aggressive if the player has a [[blood essence]] equipped
+* Drops bones for [[demon horn necklace]]
+* Yields up to 850k XP/hour for AFK
+|disadvantages = 
+* Bad loot
+}}
+{{MonsterLine
+| name            = Sanguine bogolin
+| image           = Sanguine bogolin (level 81)
+| locations       = 
+* East of [[Linbog Village]]. 
+* West of [[Globin Village]]
+| combat          = 81, 85, 89
+| lifepoints      = 8,800, 9,000, 9,450
+| combat1         = 81
+| lifepoints1     = 8,800
+| combatXP1       = 660
+| constitutionXP1 = 217.8
+| combat2         = 85
+| lifepoints2     = 9,000
+| combatXP2       = 675
+| constitutionXP2 = 222.7
+| combat3         = 89
+| lifepoints3     = 9,450
+| combatXP3       = 708.7
+| constitutionXP3 = 233.8
+| notes           = Also viable training beyond this level bracket, up to 120. Sanguine bogolins award 50% more combat experience than other monsters with the same number of life points, though they do hit fairly hard. They also require completion of most of [[Heralds of Crimson]] to access.
+| drops           = 
+| advantages      = 
+| disadvantages   =
+}}
+{{MonsterLine
+|name = Abyssal savage
+|locations = West of [[Rogues' Castle]] recommended
+|combat = 111
+|lifepoints = 15,000
+|combatXP = 750
+|constitutionXP = 247.5
+|notes = 
+|drops = 
+|advantages = 
+* Weak to [[Demon slayer (effect)|demon slayer]] effects such as {{Plink|demon slayer equipment|pic=Demon slayer torso}}
+* [[Infernal Puzzle Box]] gives damage and damage reduction when fighting in the Wilderness
+* Yields up to 1.1m XP/hour for AFK
+|disadvantages = 
+* {{Sc|slayer}} 95 required
+* May have to lure savages stuck south of the deep Wilderness fence back into the area
+* [[Chaos Elemental]] can attack the player if they are at the east side of the area
+}}
+{{MonsterLine
+|name = Abyssal beast
+|locations = South of [[Lava Maze]]
+|combat = 119
+|lifepoints = 39,000
+|combatXP = 1,950
+|constitutionXP = 643.5
+|notes = 
+* See [[Money making guide/Killing abyssal beasts#Necromancy|money making guide]] entry for recommended loadout and tips
+* Highly recommended to [[Ushabti|capture souls]] and place in [[Sunken Pyramid|player-owned slayer dungeon]]
+|drops = 
+|advantages = 
+* Weak to [[Demon slayer (effect)|demon slayer]] effects such as {{Plink|Demon slayer equipment|pic=Demon slayer torso}}
+* Yields up to 1.3m XP/hour for AFK
+* Yields in excess of 9.0m coins/hour in salvage, bolts, gems and herbs.
+|disadvantages = 
+* {{Sc|slayer}} 105 required
+* High defence
+}}
+{{MonsterLine
+|name = Armoured phantom
+|image = Armoured phantom (3)
+|locations = [[Crypt (Wilderness)|Wilderness Crypt]]
+|combat = 150
+|lifepoints = 52,500
+|combatXP = 2,625
+|constitutionXP = 866.2
+|notes = 
+|drops = 
+|advantages = 
+* Weak to [[Undead slayer (effect)|undead slayer]] effects such as {{Plink|salve amulet (e)}}
+* Yields up to 1.6m XP/hour for AFK
+|disadvantages = 
+* {{Sc|slayer}} 113 required
+}}
+{{MonsterTableBottom}}
+
+====Tier 90 gear upgrades====
+Unlock the {{plink|Sorrow|size=24}} curse from [[Selene]], requiring 95 [[Prayer]]. If the player can afford a [[praesul codex]], 95 Necromancy and 99 Prayer, unlock the {{plink|Ruination|size=24}} curse. If you are using tank armour, you should now swap to power armour instead. Complete [[Kili's Knowledge VII (power)]], which requires killing several difficult bosses - this is much faster compared to the tank task. Deathdealer armour is the most efficient for training due to the increased frequency of applying Death Mark, even outperforming the tier 95 [[First Necromancer's equipment]] when fighting groups of enemies.
+
+You will need the following materials and rituals to upgrade your weapons to tier 90, and your armour to tier 80 and then tier 90:
+
+{| class="wikitable"
+|+ Weapons from tier 80 to tier 90
+! colspan="2" | Gear
+! Required materials
+! Cost
+! Rituals needed
+! Ritual results
+|-
+| {{plinkt|Death Skull equipment#Tier 90|txt=Death Skull equipment (tier 90)|pic=Death guard (tier 90)|border=no}}
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 2 ×
+| {{plinkp|Necronium bar}}
+| [[Necronium bar]]
+|-
+| style="white-space:pre" | 2 ×
+| {{plinkp|Bane bar}}
+| [[Bane bar]]
+|-
+| style="white-space:pre" | 100 ×
+| {{plinkp|Spirit rune}}
+| [[Spirit rune]]
+|-
+| style="white-space:pre" | 100 ×
+| {{plinkp|Bone rune}}
+| [[Bone rune]]
+|-
+| style="white-space:pre" | 100 ×
+| {{plinkp|Flesh rune}}
+| [[Flesh rune]]
+|-
+| style="white-space:pre" | 100 ×
+| {{plinkp|Miasma rune}}
+| [[Miasma rune]]
+|}
+| {{Coins|{{GEP|Necronium bar|2}}+{{GEP|Bane bar|2}}+{{GEP|Spirit rune|100}}+{{GEP|Bone rune|100}}+{{GEP|Flesh rune|100}}+{{GEP|Miasma rune|100}} round 0}}
+| 2 × [[Greater ensoul material]]<br>with [[#Ritual output multipliers|+400% output multiplier]]
+| 10 × {{plink|Greater ensouled bar}}
+|-
+|}
+
+{| class="wikitable"
+|+ Armours from tier 70 to tier 90
+! colspan="2" | Gear
+! Required materials
+! Cost
+! Rituals needed
+! Ritual results
+|-
+| {{plinkt|Deathwarden robe armour#Tier 90|txt=Deathwarden robe armour (tier 90)|pic=Deathwarden robe top (tier 90)|border=no}}<br>''tank armour set''
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 4 ×
+| {{plinkp|Gloves of subjugation}}
+| [[Gloves of subjugation]] or any [[Greater ensouled cloth#Creation|other]]
+|-
+| style="white-space:pre" | 3 ×
+| {{plinkp|Algarum thread}}
+| [[Algarum thread]]
+|-
+| style="white-space:pre" | 100 ×
+| {{plinkp|Spirit rune}}
+| [[Spirit rune]]
+|-
+| style="white-space:pre" | 100 ×
+| {{plinkp|Bone rune}}
+| [[Bone rune]]
+|-
+| style="white-space:pre" | 225 ×
+| {{plinkp|Flesh rune}}
+| [[Flesh rune]]
+|-
+| style="white-space:pre" | 100 ×
+| {{plinkp|Miasma rune}}
+| [[Miasma rune]]
+|}
+| {{Coins|{{GEP|Gloves of subjugation|4}}+{{GEP|Algarum thread|3}}+{{GEP|Spirit rune|100}}+{{GEP|Bone rune|100}}+{{GEP|Flesh rune|225}}+{{GEP|Miasma rune|100}} round 0}}
+| style="white-space:pre" | 7 × [[Greater ensoul material]]<br>with [[#Ritual output multipliers|+400% output multiplier]]
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 20 × 
+| {{plinkp|Greater ensouled cloth}}
+| [[Greater ensouled cloth]]
+|-
+| style="white-space:pre" | 15 ×
+| {{plinkp|Greater ensouled thread}}
+| [[Greater ensouled thread]]
+|}
+|-
+| {{plinkt|Deathdealer robe armour#Tier 90|txt=Deathdealer robe armour (tier 90)|pic=Deathdealer robe top (tier 90)|border=no}}<br>''power armour set''
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 4 ×
+| {{plinkp|Gloves of subjugation}}
+| [[Gloves of subjugation]] or any [[Greater ensouled cloth#Creation|other]]
+|-
+| style="white-space:pre" | 3 ×
+| {{plinkp|Algarum thread}}
+| [[Algarum thread]]
+|-
+| style="white-space:pre" | 125 ×
+| {{plinkp|Spirit rune}}
+| [[Spirit rune]]
+|-
+| style="white-space:pre" | 125 ×
+| {{plinkp|Bone rune}}
+| [[Bone rune]]
+|-
+| style="white-space:pre" | 125 ×
+| {{plinkp|Flesh rune}}
+| [[Flesh rune]]
+|-
+| style="white-space:pre" | 250 ×
+| {{plinkp|Miasma rune}}
+| [[Miasma rune]]
+|-
+| style="white-space:pre" | 25 ×
+| {{plinkp|Hermodic plate}}
+| [[Hermodic plate]]
+|}
+| {{Coins|{{GEP|Gloves of subjugation|4}}+{{GEP|Algarum thread|3}}+{{GEP|Spirit rune|125}}+{{GEP|Bone rune|125}}+{{GEP|Flesh rune|125}}+{{GEP|Miasma rune|250}} round 0}}
+| style="white-space:pre" | 7 × [[Greater ensoul material]]<br>with [[#Ritual output multipliers|+400% output multiplier]]
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 20 × 
+| {{plinkp|Greater ensouled cloth}}
+| [[Greater ensouled cloth]]
+|-
+| style="white-space:pre" | 15 x
+| {{plinkp|Greater ensouled thread}}
+| [[Greater ensouled thread]]
+|}
+|-
+|}
+
+====Ritual output multipliers====
+At level 90 and an [[alteration necklace]], you can get +400% output multiplier for your [[Greater ensoul material]] rituals, which gives you 5 cloths per subjugation piece, saving you a lot of gold. If you do not multiply your outputs, you will need to use 5{{x}} more inputs to get the same number of outputs. Check out the [[Calculator:Necromancy/Rituals|ritual calculator]] and add as many [[Multiply III]] glyphs as you are able to. You will need at least 6 x [[Multiply III]] glyphs to reach +400% output multiplier.
+
+You can use the following techniques to multiply your ensoul ritual outputs at level 90+.
+
+* {{plink|Alteration necklace}} which boosts the effect of alteration glyphs.
+* {{plink|Extreme necromancy}} which boosts your level to 103 where you can use [[Multiply III]] glyphs. The boost is only needed for drawing or repairing glyphs. At level 90, a single dose is enough to draw the 6 Multiply III glyphs, which will then last 12 Greater ensoul material rituals before another dose would be necessary for repairs.
+
+==High-level rituals (levels 90–120)==
+[[File:Soul storm.png|thumb|width=250x250|[[Soul storm]], a high-tier ritual disturbance. It is important to dispel disturbances to effectively gain experience.]]
+Upon reaching level 90 Necromancy, you are able to remove all dust blocking the ritual site, which allows [[rituals]] to reach their maximum potential. You will unlock powerful (tier 3) rituals, which yield the highest experience rates. At this stage, rituals will outperform combat, with the downside of being less AFK.
+
+The bulk of the experience gained during a ritual comes from [[Rituals#Ritual disturbances|ritual disturbances]]. The experience earned from completing the actual ritual is only less than 10% of the total experience. Therefore, completing disturbances is required for this method. Experience is granted upon successful completion of a disturbance, and the experience gained by rituals increases as you level up. If you do not have one already, you should acquire the highest [[Underworld Grimoire]] you can, for a maximum experience bonus of 12% per ritual disturbance.
+
+The mechanics of soul attraction are very important. Soul attraction determines which types of ritual disturbances you get, with a higher attraction value yielding more and better disturbances. Soul attraction is affected by [[Glyphs#Types|alteration glyphs]]; you should fill every empty glyph slot with an alteration glyph. Suggested alteration glyphs can be found in the tables below. Multiply glyphs will yield higher output, while Attraction will give higher soul attraction and experience.
+
+At 301% soul attraction, the [[soul storm]] disturbance can spawn, which is the disturbance that yields the second-most experience. At 501% soul attraction, for powerful rituals only, the [[Defile]] disturbance can spawn, which yields the most experience.
+
+Most players should focus on obtaining 35,000 souls so that Split Soul, the highest tier talent, can be unlocked from the talent tree. Once the desired amount of souls are acquired, the player should then swap to a more profitable ritual.
+
+===Ritual disturbance mechanics===
+* Having a higher soul attraction will increase the player's chance of seeing not only more, but also higher tier [[ritual disturbances]]. For the best experience one should get their soul attraction as high as possible by drawing [[Attraction III]] glyphs, a minimum soul attraction of 501% is recommended to gain access to the highest tier disturbance. At 501% attraction it's also a guarantee that a disturbance will occur at every eligible ritual tick. Increasing attraction even further than 501% causes higher tier disturbances to appear more often, but this also increases the materials and therefore the price per ritual.
+** An alternative method of training exists at 610% soul attraction with 3 Attraction III glyphs and [[Speed II]] in your [[Necromancy cape]]. This eliminates the last 10 ritual ticks on a powerful ritual, leading to more events per hour and a ~2.5%{{CiteReddit|author=DrewenRS|url=https://www.reddit.com/r/runescape/comments/15wtikk/ritual_disturbances_the_data/|title=Ritual Disturbances: the Data|quote=Based on these numbers, if you're perfect, 610% would be ~2.5% better xp/hr than 700% due to the waiting time at the end.|date=20 August 2023|archivedate=12 September 2023|archiveurl=https://reldo.runescape.wiki/i/101932}} experience per hour increase over 700% Soul Attraction training. This method also requires the player to step off of the ritual platform at 1 ritual tick left when the last event spawns to prevent the ritual from ending and despawning the event.
+* Disturbances appear on a consistent schedule. Each disturbance will appear 12 ritual ticks after the previous one spawned, with the spawn time of the first depending on the ritual being completed. For example, when completing a Tier 3 ritual, disturbances will always spawn when the ritual timer shows 70, 58, 46, 34, 22, and 10.
+* At or above 301% soul attraction, a ritual disturbance is guaranteed to appear on each eligible tick. Below 301% attraction, disturbances have a chance to appear on each tick.
+* When performing tier 3 rituals, if all glyphs are drawn at the same time and repaired only when depleted, they will all simultaneously deplete after 36 rituals have been performed.
+
+===Ritual training tips===
+* There is a repair all option available on the pedestal in the centre, saving you time from repairing each tile.
+* On the [[Defile]] disturbance, the purple smoke can be countered by clicking the miasma once (as soon as possible) after the player hears the smoke's sound. This results in a delay in siphoning that precisely avoids the time that the player would have been penalised.
+* It is possible that disturbances can appear with a significant delay (and rarely not appear at all) on lower frame rates. If you experience this, try to lower your graphics settings.
+* Turning on your game audio can help to hear ritual disturbances.
+* [[Wandering soul]]s and [[shambling horror]]s appear as a yellow dot on the minimap.
+* Leaving your camera fixed may help with wandering soul visibility.
+* [[Dive]] and [[Bladed Dive]] can be helpful for reaching disturbances quickly. Having either the [[Shadow's Grace]] active or having an [[Augmentation|augmented]] item with the [[Mobile]] perk equipped will allow diving more frequently.
+
+===Levels 90–99===
+Starting at level 90, you should use Necromancy boosts to draw tier III glyphs for maximum efficiency. To draw an [[Attraction III]] glyph at level 90, a +17 level boost is needed, which can be obtained with either a [[Supreme overload potion|supreme]] or [[elder overload potion]]. If your level is above 90, it is cheaper to instead use a [[Necromancy potion|regular]], [[Super necromancy|super]], or [[extreme necromancy]] potion, or even a [[super Zamorak brew]], depending on your level. To draw [[Multiply III]], an extreme necromancy potion is sufficient at level 90. From level 98 onwards, a [[god banner]]'s 30 min static +5 Necromancy boost  may be used in place of a potion. The following rituals are recommended:
+
+{{Hatnote|All rituals assume use of {{plink|Alteration necklace}}}}
+
+{| class="wikitable"
+! Ritual
+! Alteration glyphs
+! Glyphs cost<br>per ritual
+! Input
+! Output
+! Profit<ref name="profit" group="l">Successfully completing ritual disturbances rewards players with various items, some of which are worth a decent amount of coins. Due to the uncertain drop rates, the value of these items is not included into the following table. Therefore, the overall profit may be higher than expected.</ref>
+! Base XP
+per ritual<ref name=":0" group="l">Total experience is much higher due to ritual disturbances, which reward experience scaling to your necromancy level.</ref>
+! Notes
+|-
+| [[Greater necroplasm (ritual)|Greater necroplasm]]
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 5 ×
+| {{plinkp|Multiply III}}
+| [[Multiply III]]
+|-
+| style="white-space:pre" | 1 ×
+| {{plinkp|Speed II}}
+| [[Speed II]]<ref name="speed" group="l">[[Speed II]] is used instead of [[Speed III]] because Speed III will remove too much progress and take away a chance at a ritual disturbance.</ref>
+|}
+| {{Coins|{{CVP|Elemental I|1}}/6+{{CVP|Elemental II|2}}/12+{{CVP|Reagent II|2}}/12+{{CVP|Multiply III|5}}/9+{{CVP|Speed I|1}}/3+{{CVP|Basic ritual candle|6}}/6}}
+| style="white-space:pre" | 200 × {{plink|Lesser necroplasm}}<br>({{Coins|{{GEP|Lesser necroplasm|200}}}})
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 400 ×
+| {{plinkp|Greater necroplasm}}
+| [[Greater necroplasm]]
+|-
+| style="white-space:pre" | 28 ×
+| {{plinkp|Ectoplasm}}
+| [[Ectoplasm]]
+|}
+({{Coins|{{GEP|Greater necroplasm|400}}+{{GEP|Ectoplasm|28}}}})
+| {{Coins|({{GEP|Greater necroplasm|400}}+{{GEP|Ectoplasm|28}}) - ({{CVP|Elemental I|1}}/6+{{CVP|Elemental II|2}}/12+{{CVP|Reagent II|2}}/12+{{CVP|Multiply III|5}}/9+{{CVP|Speed I|1}}/3+{{CVP|Basic ritual candle|6}}/6+{{GEP|Lesser necroplasm|200}})}}
+| 1,480
+|
+* Profitable training method. Below {{scp|Necromancy|99}}, do not do another ritual if you want to remain profitable.
+* Since it is a greater ritual, you will not have access to the [[Defile]] disturbance.
+* {{Pic link|Underworld Grimoire 2}} or higher will further increase necroplasm output.
+* Can replace {{Plink|Speed II}} glyph with an additional {{Plink|Multiply III}} for increased profit and lower experience.
+|-
+| rowspan="2" | [[Powerful communion]]
+| style="white-space:pre" | 3 × {{plink|Attraction III}}
+| rowspan="2" | {{Coins|{{CVP|Elemental III|4}}/18+{{CVP|Commune II|2}}/12+{{CVP|Commune III|2}}/18+{{CVP|Attraction III|3}}/9+{{CVP|Basic ritual candle|10}}/6}}
+| 1 × {{plink|Robust memento}}<br>({{Coins|{{GEP|Robust memento}}}})
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 60 ×
+| {{Plinkp|Soul (Well of Souls)|size=25}}
+| [[Soul (Well of Souls)|Souls]]
+|-
+| style="white-space:pre" | 15 ×
+| {{plinkp|Ectoplasm}}
+| [[Ectoplasm]]
+|}
+({{Coins|{{GEP|Ectoplasm|15}}}})
+| {{Coins|{{GEP|Ectoplasm|15}} - ({{CVP|Elemental III|4}}/18+{{CVP|Commune II|2}}/12+{{CVP|Commune III|2}}/18+{{CVP|Attraction III|3}}/9+{{CVP|Basic ritual candle|10}}/6+{{GEP|Robust memento}})}}
+| rowspan="2" | 6,600
+| rowspan="2" |
+* You will need 35,000 souls to unlock [[Split Soul]] and [[Conjure Undead Army]], the highest tier Talents.
+* Using {{Plink|Attraction III}} glyphs will yield higher XP; use {{Plink|Multiply III}} with [[powerful memento]]s to obtain more souls.
+|-
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 2 ×
+| {{Plinkp|Multiply III}}
+| [[Multiply III]]
+|-
+| style="white-space:pre" | 1 ×
+| {{plinkp|Attraction III}}
+| [[Attraction III]]
+|}
+| style="white-space:pre" | 1 × {{plink|Powerful memento}}<br>({{Coins|{{GEP|Powerful memento}}}})
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 165 ×
+| {{Plinkp|Soul (Well of Souls)|size=25}}
+| [[Soul (Well of Souls)|Souls]]
+|-
+| style="white-space:pre" | 33 ×
+| {{plinkp|Ectoplasm}}
+| [[Ectoplasm]]
+|}
+({{Coins|{{GEP|Ectoplasm}}*33}})
+| {{Coins|{{GEP|Ectoplasm|33}} - ({{CVP|Elemental III|4}}/18+{{CVP|Commune II|2}}/12+{{CVP|Commune III|2}}/18+{{CVP|Attraction III|3}}/9+{{CVP|Basic ritual candle|10}}/6+{{GEP|Powerful memento}})}}
+|-
+| [[Powerful necroplasm (ritual)|Powerful necroplasm]]
+| style="white-space:pre" | 3 × {{plink|Attraction III}}<ref name="attraction" group="l">Not recommended to use Multiply glyphs due to low [[Defile]] frequency. If seeking a profitable method, do greater necroplasm instead.</ref>
+| {{Coins|{{CVP|Elemental II|2}}/12+{{CVP|Elemental III|4}}/18+{{CVP|Reagent III|2}}/18+{{CVP|Attraction III|3}}/9+{{CVP|Basic ritual candle|10}}/6}}
+| style="white-space:pre" | 200 × {{plink|Greater necroplasm}}<br>({{Coins|{{GEP|Greater necroplasm|200}}}})
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 100 ×
+| {{plinkp|Powerful necroplasm}}
+| [[Powerful necroplasm]]
+|-
+| style="white-space:pre" | 15 ×
+| {{plinkp|Ectoplasm}}
+| [[Ectoplasm]]
+|}
+({{Coins|{{GEP|Powerful necroplasm|100}}+{{GEP|Ectoplasm|15}}}})
+| {{Coins|({{GEP|Powerful necroplasm|100}}+{{GEP|Ectoplasm|15}}) - ({{CVP|Elemental II|2}}/12+{{CVP|Elemental III|4}}/18+{{CVP|Reagent III|2}}/18+{{CVP|Attraction III|3}}/9+{{CVP|Basic ritual candle|10}}/6+{{GEP|Greater necroplasm|200}})}}
+| 6,600
+|
+* One of the methods that gives near maximum experience rates but costs less.
+* {{Pic link|Underworld Grimoire 2}} or higher will further increase necroplasm output.
+|-
+| [[Powerful essence]]
+| style="white-space:pre" | 3 × {{plink|Attraction III}}<ref name="attraction" group="l"/>
+| {{Coins|{{CVP|Elemental III|4}}/18+{{CVP|Change II|2}}/12+{{CVP|Change III|2}}/18+{{CVP|Attraction III|3}}/9+{{CVP|Basic ritual candle|12}}/6}}
+| style="white-space:pre" | 800 × {{plink|Pure essence}}<br>({{Coins|{{GEP|Pure essence|800}}}})
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 300 ×
+| {{plinkp|Impure essence}}
+| [[Impure essence]]
+|-
+| style="white-space:pre" | 15 ×
+| {{plinkp|Ectoplasm}}
+| [[Ectoplasm]]
+|}
+({{Coins|{{GEP|Impure essence|300}}+{{GEP|Ectoplasm|15}}}})
+| {{Coins|({{GEP|Impure essence|300}}+{{GEP|Ectoplasm|15}}) - ({{CVP|Elemental III|4}}/18+{{CVP|Change II|2}}/12+{{CVP|Change III|2}}/18+{{CVP|Attraction III|3}}/9+{{CVP|Basic ritual candle|12}}/6+{{GEP|Pure essence|800}})}}
+| 8,840
+|
+* Requires {{scp|Necromancy|95}}
+* Only recommended if you are seeking the absolute highest experience per hour.
+*The experience gained is less than 5% higher than other Powerful rituals, so it is recommended to do [[Powerful communion]] or [[Powerful necroplasm]].
+|}
+{{Reflist|group=l}}
+
+===Levels 99–120===
+At level 99, you can claim the [[Necromancy cape]]. This cape gives the effect of a single Alteration glyph for free. However, you must be the required level to draw the glyph without boosts. You should always put a tier III glyph in the cape whenever possible; if you do not have the required levels, you can use a tier II glyph instead.
+You should perform the following rituals:{{Hatnote|All rituals assume use of {{plink|Alteration necklace}}}}
+{| class="wikitable"
+! Ritual
+! Alteration glyphs
+! Glyphs cost<br>per ritual
+! Input
+! Output
+! Profit<ref name="profit" group="h">Successfully completing ritual disturbances rewards players with various items, some of which are worth a decent amount of coins. Due to the uncertain drop rates, the value of these items is not included into the table. Therefore, the overall profit may be higher than expected.</ref>
+! Base XP
+per ritual<ref name=":0" group="h">Total experience is much higher due to ritual disturbances, which reward experience scaling to your necromancy level.</ref>
+! Notes
+|-
+| [[Greater necroplasm (ritual)|Greater necroplasm]]
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 6 ×
+| {{plinkp|Multiply III}}
+| [[Multiply III]]
+|-
+| style="white-space:pre" | 1 ×
+| {{plinkp|Speed II}}
+| [[Speed II]]<ref name="speed" group="h">[[Speed II]] is used instead of [[Speed III]] because Speed III will remove too much progress and take away a chance at a ritual disturbance.</ref>
+|}
+| {{Coins|{{CVP|Elemental I|1}}/6+{{CVP|Elemental II|2}}/12+{{CVP|Reagent II|2}}/12+{{CVP|Multiply III|5}}/9+{{CVP|Speed I|I}}/3+{{CVP|Basic ritual candle|6}}/6}}
+| style="white-space:pre" | 200 × {{plink|Lesser necroplasm}}<br>({{Coins|{{GEP|Lesser necroplasm|200}}}})
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 460 ×
+| {{plinkp|Greater necroplasm}}
+| [[Greater necroplasm]]
+|-
+| style="white-space:pre" | 32 ×
+| {{plinkp|Ectoplasm}}
+| [[Ectoplasm]]
+|}
+({{Coins|{{GEP|Greater necroplasm|460}}+{{GEP|Ectoplasm|32}} }})
+|{{Coins|({{GEP|Greater necroplasm|460}}+{{GEP|Ectoplasm|32}}) - ({{CVP|Elemental I|1}}/6+{{CVP|Elemental II|2}}/12+{{CVP|Reagent II|2}}/12+{{CVP|Multiply III|5}}/9+{{CVP|Speed I|I}}/3+{{CVP|Basic ritual candle|6}}/6+{{GEP|Lesser necroplasm|200}})}} 
+| 1,480
+|
+* Profitable training method. Consider also doing Powerful Necroplasm.
+* Since it is a greater ritual, you will not have access to the [[Defile]] disturbance.
+* {{Pic link|Underworld Grimoire 2}} or higher will further increase necroplasm output.
+* Can replace {{Plink|Speed II}} glyph with an additional {{Plink|Multiply III}} for increased profit and lower experience.
+|-
+|[[Powerful communion]]
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 2 ×
+| {{plinkp|Attraction III}}
+| [[Attraction III]]
+|-
+| style="white-space:pre" | 2 ×
+| {{plinkp|Multiply III}}
+| [[Multiply III]]
+|}
+| {{Coins|{{CVP|Elemental III|4}}/18+{{CVP|Commune II|2}}/12+{{CVP|Commune III|2}}/18+{{CVP|Attraction III|2}}/9+{{CVP|Multiply III|1}}/9+{{CVP|Basic ritual candle|10}}/6}}
+| style="white-space:pre" | 1 × {{plink|Powerful memento}}<br>({{Coins|{{GEP|Powerful memento}}}})
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 165 ×
+| {{Plinkp|Soul (Well of Souls)|size=25}}
+| [[Soul (Well of Souls)|Souls]]
+|-
+| style="white-space:pre" | 33 ×
+| {{plinkp|Ectoplasm}}
+| [[Ectoplasm]]
+|}
+({{Coins|{{GEP|Ectoplasm|33}}}})
+|{{Coins|{{GEP|Ectoplasm|33}} - ({{CVP|Elemental III|4}}/18+{{CVP|Commune II|2}}/12+{{CVP|Commune III|2}}/18+{{CVP|Attraction III|2}}/9+{{CVP|Multiply III|1}}/9+{{CVP|Basic ritual candle|10}}/6+{{GEP|Powerful memento}})}}
+| 6,600
+|
+* This ritual is only recommended if you need additional souls. Otherwise, other rituals will be more profitable or offer higher experience.
+* Using [[robust memento]]s will save some GP, at the cost of fewer souls.
+* Before {{scp|Necromancy|103}}, put {{Plink|Attraction II}} in Necromancy cape in place of one {{Plink|Multiply III}}.
+|-
+| rowspan="2" |[[Powerful necroplasm (ritual)|Powerful necroplasm]]
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 4 ×
+| {{Plinkp|Attraction III}}
+| [[Attraction III]]
+|}
+| rowspan="2" | {{Coins|{{CVP|Elemental II|2}}/12+{{CVP|Elemental III|4}}/18+{{CVP|Reagent III|2}}/18+{{CVP|Attraction III|3}}/9+{{CVP|Basic ritual candle|10}}/6}}
+| rowspan="2" style="white-space:pre" | 200 × {{plink|Greater necroplasm}}<br>({{Coins|{{GEP|Greater necroplasm|200}}}})
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 100 ×
+| {{plinkp|Powerful necroplasm}}
+| [[Powerful necroplasm]]
+|-
+| style="white-space:pre" | 15 ×
+| {{plinkp|Ectoplasm}}
+| [[Ectoplasm]]
+|}
+({{Coins|{{GEP|Powerful necroplasm|100}}+{{GEP|Ectoplasm|15}}}})
+| {{Coins|({{GEP|Powerful necroplasm|100}}+{{GEP|Ectoplasm|15}}) - ({{CVP|Elemental II|2}}/12+{{CVP|Elemental III|4}}/18+{{CVP|Reagent III|2}}/18+{{CVP|Attraction III|3}}/9+{{CVP|Basic ritual candle|10}}/6+{{GEP|Greater necroplasm|200}})}}
+| rowspan="2" | 6,600
+| rowspan="2" |
+* Using the first alteration glyph setup is the cheapest method that gives approximately maximum experience rates.
+* Choose between this and Powerful essence based on the current GE prices.
+* {{Pic link|Underworld Grimoire 2}} or higher will further increase necroplasm output.
+* Using {{Plink amount|Multiply III|1}} results in lower experience but is profitable.
+* Not recommended to use more than one {{Plink|Multiply III}} because experience rates are worse than greater necroplasm.
+|-
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 3 ×
+| {{Plinkp|Attraction III}}
+| [[Attraction III]]
+|-
+| style="white-space:pre" | 1 ×
+| {{plinkp|Multiply III}}
+| [[Multiply III]]
+|}
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 160 ×
+| {{plinkp|Powerful necroplasm}}
+| [[Powerful necroplasm]]
+|-
+| style="white-space:pre" | 24 ×
+| {{plinkp|Ectoplasm}}
+| [[Ectoplasm]]
+|}
+({{Coins|{{GEP|Powerful necroplasm|160}}+{{GEP|Ectoplasm|24}}}})
+| {{Coins|({{GEP|Powerful necroplasm|160}}+{{GEP|Ectoplasm|24}}) - ({{CVP|Elemental II|2}}/12+{{CVP|Elemental III|4}}/18+{{CVP|Reagent III|2}}/18+{{CVP|Attraction III|3}}/9+{{CVP|Basic ritual candle|10}}/6+{{GEP|Greater necroplasm|200}})}}
+|-
+| rowspan="2" |[[Powerful essence]]
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 4 ×
+| {{Plinkp|Attraction III}}
+| [[Attraction III]]
+|}
+| rowspan="2" | {{Coins|{{CVP|Elemental III|4}}/18+{{CVP|Change II|2}}/12+{{CVP|Change III|2}}/18+{{CVP|Attraction III|3}}/9+{{CVP|Basic ritual candle|12}}/6}}
+| rowspan="2" style="white-space:pre" | 800 × {{plink|Pure essence}}<br>({{Coins|{{GEP|Pure essence|800}}}})
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 300 ×
+| {{plinkp|Impure essence}}
+| [[Impure essence]]
+|-
+| style="white-space:pre" | 15 ×
+| {{plinkp|Ectoplasm}}
+| [[Ectoplasm]]
+|}
+({{Coins|{{GEP|Impure essence|300}}+{{GEP|Ectoplasm|15}}}})
+| {{Coins|({{GEP|Impure essence|300}}+{{GEP|Ectoplasm|15}}) - ({{CVP|Elemental III|4}}/18+{{CVP|Change II|2}}/12+{{CVP|Change III|2}}/18+{{CVP|Attraction III|3}}/9+{{CVP|Basic ritual candle|12}}/6+{{GEP|Pure essence|800}})}}
+| rowspan="2" | 8,840
+| rowspan="2" |
+* Provides the absolute highest experience per hour for rituals, but since the majority of XP comes from disturbances, this is <5% more XP than other Powerful rituals.
+* Choose between this and powerful necroplasm based on GE prices.
+* Using {{Plink amount|Multiply III|1}} results in lower experience but is profitable.
+* Not recommended to use more than one {{Plink|Multiply III}} because experience rates are worse than greater necroplasm.
+|-
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 3 ×
+| {{Plinkp|Attraction III}}
+| [[Attraction III]]
+|-
+| style="white-space:pre" | 1 ×
+| {{plinkp|Multiply III}}
+| [[Multiply III]]
+|}
+|
+{| class="align-right-1 align-center-2"
+| style="white-space:pre" | 480 ×
+| {{plinkp|Impure essence}}
+| [[Impure essence]]
+|-
+| style="white-space:pre" | 24 ×
+| {{plinkp|Ectoplasm}}
+| [[Ectoplasm]]
+|}
+({{Coins|{{GEP|Impure essence|480}}+{{GEP|Ectoplasm|24}}}})
+| {{Coins|({{GEP|Impure essence|480}}+{{GEP|Ectoplasm|24}}) - ({{CVP|Elemental III|4}}/18+{{CVP|Change II|2}}/12+{{CVP|Change III|2}}/18+{{CVP|Attraction III|3}}/9+{{CVP|Basic ritual candle|12}}/6+{{GEP|Pure essence|800}})}}
+|}
+
+{{Reflist|group=h}}
+
+== Useful equipment ==
+{| class="wikitable sortable align-center-1 align-center-4 align-center-6"
+! colspan="2" style="min-width: 200px;" | Item
+! Effect
+! Slot
+! class="unsortable" | Description
+! Requirements
+|-
+| {{plinkp|Underworld Grimoire 1}}{{plinkp|Underworld Grimoire 2}}<br>{{plinkp|Underworld Grimoire 3}}{{plinkp|Underworld Grimoire 4}}
+| [[Underworld Grimoire]]
+| +3 to 12% XP from [[Rituals#Ritual disturbances|disturbances]]
+| {{plinkp|Pocket slot|size=30}}
+| Increases experience gained from completing ritual [[Rituals#Ritual disturbances|disturbances]] by 3%, 6%, 9%, or 12% with the [[Underworld Grimoire 1]], [[Underworld Grimoire 2|2]], [[Underworld Grimoire 3|3]], and [[Underworld Grimoire 4|4]], respectively.
+| [[Underworld achievements]]
+|-
+| {{plinkp|Alteration necklace}}
+| [[Alteration necklace]]
+| Improves [[Glyphs#Alteration glyphs|alteration glyphs]] power by 20%
+| {{plinkp|Neck slot|size=30}}
+| Increases the power of [[Glyphs#Alteration glyphs|alteration glyphs]] by 20% multiplicatively during [[rituals]] (e.g. [[Attraction III]]'s 150% soul attraction increase becomes 180% instead). Increased soul attraction means more frequent and higher level disturbances, which in turn increases experience earned from rituals.
+| None
+|-
+| {{plinkt|Ring of Kayazu}}
+| +80% [[soul attraction]]<br>20% chance to double [[Rituals#Ritual disturbances|disturbance]] rewards
+| {{plinkp|Ring slot|size=30}}
+| Grants an additive +80% [[soul attraction]] and a 20% chance to double [[Rituals#Ritual disturbances|disturbance]] rewards when worn.
+| {{sc|Archaeology|88}}, {{sc|Crafting|67}} and completion of [[The Final Revolution]] mystery
+|-
+| data-sort-value="Ritualist's outfit" | {{nowrap|{{plinkp|Ritualist's mask}}{{plinkp|Ritualist's robe top}}{{plinkp|Ritualist's robe bottoms}}<br>{{plinkp|Ritualist's gloves}}{{plinkp|Ritualist's boots}}}}
+| [[Ritualist's outfit]]
+| +1 to 6% XP
+| {{nowrap|{{plinkp|Head slot|size=30}} {{plinkp|Torso slot|size=30}}<br>{{plinkp|Legs slot|size=30}} {{plinkp|Hands slot|size=30}}<br>{{plinkp|Feet slot|size=30}}}}
+| Each piece of the Ritualist's outfit increases Necromancy experience by 1%. Wearing a full set will give an extra 1% bonus experience, for 6% bonus experience in total.
+| {{sc|Necromancy|68}}, [[Ghost impling jar]] to access [[Austin's Place]]
+|-
+| {{plinkt|Modified ritualist's mask}}
+| 5% chance to not use up the ritual focus object upon ritual completion.
+| {{plinkp|Head slot|size=30}}
+| Saves resources when performing rituals.
+| {{sc|Necromancy|68}}, [[Ghost impling jar]] to access [[Austin's Place]], and capturing 70 [[deathshead moth]]s
+|-
+| {{plinkp|Pumpkin mask}} {{plinkp|Ensouled pumpkin mask}}
+| [[Pumpkin mask]]s
+| Prevents [[Light source spot|light source]] degradation
+| {{plinkp|Head slot|size=30}}
+| The pumpkin mask prevents light sources placed on tier 1 and 2 [[light source spot]]s from degrading during [[rituals]]. The ensouled mask prevents all light sources from degrading. This effect does not work for ironman accounts.
+| None
+|-
+| {{plinkp|Necromancy cape}} {{plinkp|Necromancy cape (t)}} {{plinkp|Necromancy master cape}}
+| [[Necromancy cape]]
+| Provides the effect of an [[Glyphs#Alteration glyphs|alteration glyph]]
+| {{plinkp|Back slot|size=30}}
+| Provides the effect of an [[Glyphs#Alteration glyphs|alteration glyph]] during [[rituals]]. The glyph can be changed at will, but boosts cannot be used to select a glyph above the player's base level.
+| {{sc|Necromancy|99}}
+|}
+
+===Generic experience boosts===
+Most experience-boosting effects that apply to all skills also apply to Necromancy. This includes but is not limited to the following buffs:
+{{Generic experience boosts|inspire=awe}}
+
+==Alternative methods of gaining experience==
+===Quests that give Necromancy experience===
+{{Main|Quests/Experience rewards#Necromancy}}
+{{Necromancy Experience Rewards table}}
+
+==References==
+{{Reflist}}
+
+{{Training guides}}
+[[pt:Treinamento de Necromancia]]
+[[Category:Necromancy]]

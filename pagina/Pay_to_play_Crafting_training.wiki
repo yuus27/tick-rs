@@ -1,0 +1,1488 @@
+{{External|os}}
+{{See also|Free-to-play Crafting training}}
+{{HasCalculator|Calculator:Crafting}}
+{{ToC|right|limit=2}}
+[[File:Crafting.png|left]]
+The following guide provides efficient methods for training [[Crafting]] from level 1 to 110, taking into consideration both cost and time. It is a skill with a variety of ways of obtaining experience, and with each method at a different rate and with different costs, the skill can be trained either very quickly at great expense (for example with leatherworking) or more slowly at a profit (for example with urns). This guide is intended for players who are [[members]], though it includes some relevant methods that are also available for [[free-to-play]] players.
+
+If prices appear to be outdated, purge the page by {{purge|clicking here|tag=span}}.
+
+==Fastest methods==
+===Levels 1–20: Questing / leather chaps===
+Complete low level [[Quests/Experience rewards#Crafting|quests that provide crafting experience]].  Alternatively [[leather chaps]] are available at level 1, earn {{Coins|{{GEP|Leather chaps}} - {{GEP|Leather}}}} each, and trade at a reasonable volume per day ({{GEVolume|Leather chaps}}). 
+
+===Levels 20–100: Cutting gems===
+From levels 20 to 99 cutting gems is the fastest crafting experience with no additional requirements. The table below assumes {{formatnum:{{#vardefineecho:gems|5600}}}} gems are cut per hour. All gems have a buy limit of 10,000 and are traded in very high volume.
+{| class="wikitable sortable align-center-1"
+! {{sc|Crafting}}<br>level
+! Gem
+! Uncut price
+! Cut price
+! XP per gem
+! XP per hour
+! Profit/XP
+! Profit/hour
+|-
+| 20
+| {{plink|Sapphire}}
+| {{Coins|{{GEP|Uncut sapphire}}}}
+| {{Coins|{{GEP|Sapphire}}}}
+| 50
+| {{formatnum:{{#expr:{{#var:gems}} * 50}}}}
+| {{Coins|({{GEP|Sapphire}} - {{GEP|Uncut sapphire}}) / 50 round 2}}
+| {{Coins|({{GEP|Sapphire}} - {{GEP|Uncut sapphire}}) * {{#var:gems}}}}
+|-
+| 27
+| {{plink|Emerald}}
+| {{Coins|{{GEP|Uncut emerald}}}}
+| {{Coins|{{GEP|Emerald}}}}
+| 67.5
+| {{formatnum:{{#expr:{{#var:gems}} * 67.5}}}}
+| {{Coins|({{GEP|Emerald}} - {{GEP|Uncut emerald}}) / 67.5 round 2}}
+| {{Coins|({{GEP|Emerald}} - {{GEP|Uncut emerald}}) * {{#var:gems}}}}
+|-
+| 34
+| {{plink|Ruby}}
+| {{Coins|{{GEP|Uncut ruby}}}}
+| {{Coins|{{GEP|Ruby}}}}
+| 85
+| {{formatnum:{{#expr:{{#var:gems}} * 85}}}}
+| {{Coins|({{GEP|Ruby}} - {{GEP|Uncut ruby}}) / 85 round 2}}
+| {{Coins|({{GEP|Ruby}} - {{GEP|Uncut ruby}}) * {{#var:gems}}}}
+|-
+| 43
+| {{plink|Diamond}}
+| {{Coins|{{GEP|Uncut diamond}}}}
+| {{Coins|{{GEP|Diamond}}}}
+| 107.5
+| {{formatnum:{{#expr:{{#var:gems}} * 107.5}}}}
+| {{Coins|({{GEP|Diamond}} - {{GEP|Uncut diamond}}) / 107.5 round 2}}
+| {{Coins|({{GEP|Diamond}} - {{GEP|Uncut diamond}}) * {{#var:gems}}}}
+|-
+| 55
+| {{plink|Dragonstone}}
+| {{Coins|{{GEP|Uncut dragonstone}}}}
+| {{Coins|{{GEP|Dragonstone}}}}
+| 137.5
+| {{formatnum:{{#expr:{{#var:gems}} * 137.5}}}}
+| {{Coins|({{GEP|Dragonstone}} - {{GEP|Uncut dragonstone}}) / 137.5 round 2}}
+| {{Coins|({{GEP|Dragonstone}} - {{GEP|Uncut dragonstone}}) * {{#var:gems}}}}
+|}
+Other gems are not recommended - [[opal]], [[jade]], and [[red topaz]] all have a high chance of being crushed at low levels, and gems above dragonstone have buy limits of 100.
+
+===Level 100+: Adorning===
+At level 100 crafting [[Starbloom robes (adorned)|starbloom robes]] and [[Apex hide armour (adorned)|apex hide armour]] can be [[Tailoring#Adornment|adorned]] for 304,128 experience, destroying the full +5 set in the process. Approximately eight sets can be adorned per hour, giving a base rate of 2,433,024 experience per hour. 
+{| class="wikitable sortable align-center-1"
+! {{sc|Crafting}}<br>level
+! class="unsortable" | Input
+! Cost
+! XP
+! GP/XP
+! XP/hour
+! Profit/hour
+|-
+| {{#vardefine:gp_starbloom|{{GETotal|Starbloom hat + 5|Starbloom robe top + 5|Starbloom robe bottom + 5|Starbloom gloves + 5|Starbloom boots + 5}}}}{{#vardefine:xp_starbloom|304128}}100
+| {{plink|Starbloom hat + 5}}
+{{plink|Starbloom robe top + 5}}
+{{plink|Starbloom gloves + 5}}
+{{plink|Starbloom robe bottom + 5}}
+{{plink|Starbloom boots + 5}}
+| {{Coins|-({{#var:gp_starbloom}})}}
+| {{formatnum:{{#var:xp_starbloom}}}}
+| {{Coins|-({{#var:gp_starbloom}}) / {{#var:xp_starbloom}} round 2}}
+| {{formatnum:{{#expr: {{#var:xp_starbloom}} * 8}}}}
+| {{Coins|-({{#var:gp_starbloom}}) * 8}}
+|-
+| {{#vardefine:gp_apex|{{GETotal|Apex hide cowl + 5|Apex hide body + 5|Apex hide vambraces + 5|Apex hide chaps + 5|Apex hide boots + 5}}}}{{#vardefine:xp_apex|304128}}100
+| {{plink|Apex hide cowl + 5}}
+{{plink|Apex hide body + 5}}
+{{plink|Apex hide vambraces + 5}}
+{{plink|Apex hide chaps + 5}}
+{{plink|Apex hide boots + 5}}
+| {{Coins|-({{#var:gp_apex}})}}
+| {{formatnum:{{#var:xp_apex}}}}
+| {{Coins|-({{#var:gp_apex}}) / {{#var:xp_apex}} round 2}}
+| {{formatnum:{{#expr: {{#var:xp_apex}} * 8}}}}
+| {{Coins|-({{#var:gp_apex}}) * 8}}
+|}
+
+==Profitable methods==
+===Levels 1–22: Bowstrings===
+Using the [[spinning wheel]] in the [[Ranger's Workroom]] up to 2,000 [[bowstring]]<nowiki/>s can be spun per hour, for an hourly profit of {{Coins|({{GEP|Bowstring}} - {{GEP|Flax}}) * 2000}}. Realistic rates are closer to 1,500 per hour for {{Coins|({{GEP|Bowstring}} - {{GEP|Flax}}) * 1500}}.
+
+===Levels 22–40: Necklaces===
+[[Sapphire necklace|Sapphire]] and [[Emerald necklace|emerald necklaces]] are in high demand to produce [[Sign of the porter|signs of the porter]] or for [[Disassemble|disassembly]]. They are produced at a furnace from a cut gem and a gold bar (the bar can be in the [[metal bank]]). The closest furnace to a bank is in the [[Workshop|Fort Forinthry Workshop]].
+
+{| class="wikitable sortable align-center-1 align-left-2 text-align-right"
+|-
+! {{sc|Crafting}}<br>level
+! Necklace
+! XP
+! XP/hour
+! Profit/XP
+! Profit/hour (GE)
+|-
+| 22
+| {{plink|Sapphire necklace}}
+| 55
+| 82,500
+| {{Coins|({{GEP|Sapphire necklace}} - ({{GEP|Sapphire}} + {{GEP|Gold bar}})) / 55 round 2}}
+| {{Coins|({{GEP|Sapphire necklace}} - ({{GEP|Sapphire}} + {{GEP|Gold bar}})) * 1500}}
+|-
+| 29
+| {{plink|Emerald necklace}}
+| 60
+| 90,000
+| {{Coins|({{GEP|Emerald necklace}} - ({{GEP|Emerald}} + {{GEP|Gold bar}})) / 60 round 2}}
+| {{Coins|({{GEP|Emerald necklace}} - ({{GEP|Emerald}} + {{GEP|Gold bar}})) * 1500}}
+|- class="sortbottom"
+| colspan="6" | <small>Assumes 1,500 items crafted per hour (theoretical max 1,900)</small>
+|}
+
+===Level 40+: Dragonhide armour===
+[[Dragonhide armour]] is crafted from [[dragon leather]], requiring a [[needle]] ([[tool belt]] will work), and thread. Dragonhide armour offers high experience rates (typically at least 300,000 per hour), though with a higher upfront cost when buying the materials required.
+
+For players with level 55 Magic, it is possible to cast [[High Level Alchemy]] on the dragonhide armour. This saves a substantial amount of money in the long run, whilst also granting Magic experience.
+
+{| class="wikitable sortable align-center-1 align-left-2 text-align-right"
+|-
+! {{#vardefine:dhide_rate|1600}}{{#vardefine:dhide_alch_rate|1000}}{{sc|Crafting}}<br>level
+! Armour
+! XP
+! XP/hour
+! Profit/XP
+! Profit/hour (GE)
+! Profit/hour (Alching)
+|-
+| 40
+| {{plink|Green dragonhide body}}
+| 186
+| {{formatnum:{{#expr: 186 * {{#var:dhide_rate}}}}}}
+| {{Coins|({{GEP|Green dragonhide body}} - {{GEP|Green dragon leather|3}}) / 186 round 2}}
+| {{Coins|({{GEP|Green dragonhide body}} - {{GEP|Green dragon leather|3}}) * {{#var:dhide_rate}}}}
+| {{Coins|(({{GEValue|Green dragonhide body}} * 0.6) - {{GEP|Green dragon leather|3}} - {{GEP|Nature rune}}) * {{#var:dhide_rate}} / (1 + {{#var:dhide_rate}} / {{#var:dhide_alch_rate}}) round 0}}
+|-
+| 40
+| {{plink|Green dragonhide shield}}
+| 248
+| {{formatnum:{{#expr: 248 * {{#var:dhide_rate}}}}}}
+| {{Coins|({{GEP|Green dragonhide shield}} - {{GEP|Green dragon leather|4}}) / 248 round 2}}
+| {{Coins|({{GEP|Green dragonhide shield}} - {{GEP|Green dragon leather|4}}) * {{#var:dhide_rate}}}}
+| {{Coins|(({{GEValue|Green dragonhide shield}} * 0.6) - {{GEP|Green dragon leather|4}} - {{GEP|Nature rune}}) * {{#var:dhide_rate}} / (1 + {{#var:dhide_rate}} / {{#var:dhide_alch_rate}}) round 0}}
+|-
+| 50
+| {{plink|Blue dragonhide body}}
+| 210
+| {{formatnum:{{#expr: 210 * {{#var:dhide_rate}}}}}}
+| {{Coins|({{GEP|Blue dragonhide body}} - {{GEP|Blue dragon leather|3}}) / 210 round 2}}
+| {{Coins|({{GEP|Blue dragonhide body}} - {{GEP|Blue dragon leather|3}}) * {{#var:dhide_rate}}}}
+| {{Coins|(({{GEValue|Blue dragonhide body}} * 0.6) - {{GEP|Blue dragon leather|3}} - {{GEP|Nature rune}}) * {{#var:dhide_rate}} / (1 + {{#var:dhide_rate}} / {{#var:dhide_alch_rate}}) round 0}}
+|-
+| 50
+| {{plink|Blue dragonhide shield}}
+| 280
+| {{formatnum:{{#expr: 280 * {{#var:dhide_rate}}}}}}
+| {{Coins|({{GEP|Blue dragonhide shield}} - {{GEP|Blue dragon leather|4}}) / 280 round 2}}
+| {{Coins|({{GEP|Blue dragonhide shield}} - {{GEP|Blue dragon leather|4}}) * {{#var:dhide_rate}}}}
+| {{Coins|(({{GEValue|Blue dragonhide shield}} * 0.6) - {{GEP|Blue dragon leather|4}} - {{GEP|Nature rune}}) * {{#var:dhide_rate}} / (1 + {{#var:dhide_rate}} / {{#var:dhide_alch_rate}}) round 0}}
+|-
+| 55
+| {{plink|Red dragonhide body}}
+| 234
+| {{formatnum:{{#expr: 234 * {{#var:dhide_rate}}}}}}
+| {{Coins|({{GEP|Red dragonhide body}} - {{GEP|Red dragon leather|3}}) / 234 round 2}}
+| {{Coins|({{GEP|Red dragonhide body}} - {{GEP|Red dragon leather|3}}) * {{#var:dhide_rate}}}}
+| {{Coins|(({{GEValue|Red dragonhide body}} * 0.6) - {{GEP|Red dragon leather|3}} - {{GEP|Nature rune}}) * {{#var:dhide_rate}} / (1 + {{#var:dhide_rate}} / {{#var:dhide_alch_rate}}) round 0}}
+|-
+| 55
+| {{plink|Red dragonhide shield}}
+| 312
+| {{formatnum:{{#expr: 312 * {{#var:dhide_rate}}}}}}
+| {{Coins|({{GEP|Red dragonhide shield}} - {{GEP|Red dragon leather|4}}) / 312 round 2}}
+| {{Coins|({{GEP|Red dragonhide shield}} - {{GEP|Red dragon leather|4}}) * {{#var:dhide_rate}}}}
+| {{Coins|(({{GEValue|Red dragonhide shield}} * 0.6) - {{GEP|Red dragon leather|4}} - {{GEP|Nature rune}}) * {{#var:dhide_rate}} / (1 + {{#var:dhide_rate}} / {{#var:dhide_alch_rate}}) round 0}}
+|-
+| 60
+| {{plink|Black dragonhide body}}
+| 258
+| {{formatnum:{{#expr: 258 * {{#var:dhide_rate}}}}}}
+| {{Coins|({{GEP|Black dragonhide body}} - {{GEP|Black dragon leather|3}}) / 258 round 2}}
+| {{Coins|({{GEP|Black dragonhide body}} - {{GEP|Black dragon leather|3}}) * {{#var:dhide_rate}}}}
+| {{Coins|(({{GEValue|Black dragonhide body}} * 0.6) - {{GEP|Black dragon leather|3}} - {{GEP|Nature rune}}) * {{#var:dhide_rate}} / (1 + {{#var:dhide_rate}} / {{#var:dhide_alch_rate}}) round 0}}
+|-
+| 60
+| {{plink|Black dragonhide shield}}
+| 344
+| {{formatnum:{{#expr: 344 * {{#var:dhide_rate}}}}}}
+| {{Coins|({{GEP|Black dragonhide shield}} - {{GEP|Black dragon leather|4}}) / 344 round 2}}
+| {{Coins|({{GEP|Black dragonhide shield}} - {{GEP|Black dragon leather|4}}) * {{#var:dhide_rate}}}}
+| {{Coins|(({{GEValue|Black dragonhide shield}} * 0.6) - {{GEP|Black dragon leather|4}} - {{GEP|Nature rune}}) * {{#var:dhide_rate}} / (1 + {{#var:dhide_rate}} / {{#var:dhide_alch_rate}}) round 0}}
+|-
+| 65
+| {{plink|Royal dragonhide body}}
+| 282
+| {{formatnum:{{#expr: 282 * {{#var:dhide_rate}}}}}}
+| {{Coins|({{GEP|Royal dragonhide body}} - {{GEP|Royal dragon leather|3}}) / 282 round 2}}
+| {{Coins|({{GEP|Royal dragonhide body}} - {{GEP|Royal dragon leather|3}}) * {{#var:dhide_rate}}}}
+| {{Coins|(({{GEValue|Royal dragonhide body}} * 0.6) - {{GEP|Royal dragon leather|3}} - {{GEP|Nature rune}}) * {{#var:dhide_rate}} / (1 + {{#var:dhide_rate}} / {{#var:dhide_alch_rate}}) round 0}}
+|- class="sortbottom"
+| colspan="7" | <small>Assumes {{formatnum:{{#var:dhide_rate}}}} items crafted per hour (theoretical max 2,000) and {{formatnum:{{#var:dhide_alch_rate}}}} alchs per hour (theoretical max 1,200)</small>
+|}
+
+===Level 54+: Battlestaves===
+Crafting elemental [[battlestaves]] provides fast experience for its level at a moderate to high cost, though the Grand Exchange can make this method somewhat slower by limiting the purchase of staves to only 5,000 every four hours.
+{| class="wikitable sortable align-center-1 align-left-2 text-align-right"
+|-
+! {{sc|Crafting}}<br>level
+! Battlestaff
+! XP
+! XP/hour
+! Profit/XP
+! Profit/hour (GE)
+! Profit/hour (Alching)
+|-
+| 54
+| {{plink|Water battlestaff}}
+| 100.0
+| 220,000
+| {{Coins|({{GEP|Water battlestaff}} - ({{GEP|Water orb}} + {{GEP|Battlestaff}})) / 100 round 2}}
+| {{Coins|({{GEP|Water battlestaff}} - ({{GEP|Water orb}} + {{GEP|Battlestaff}})) * 2200}}
+| {{Coins|(({{GEValue|Water battlestaff}} * 0.6) - ({{GEP|Water orb}} + {{GEP|Battlestaff}}) - {{GEP|Nature rune}}) * 2200 / ((6000 + 2200 * 6) / 6000) round 0}}
+|-
+| 58
+| {{plink|Earth battlestaff}}
+| 112.5
+| 247,500
+| {{Coins|({{GEP|Earth battlestaff}} - ({{GEP|Earth orb}} + {{GEP|Battlestaff}})) / 112.5 round 2}}
+| {{Coins|({{GEP|Earth battlestaff}} - ({{GEP|Earth orb}} + {{GEP|Battlestaff}})) * 2200}}
+| {{Coins|(({{GEValue|Earth battlestaff}} * 0.6) - ({{GEP|Earth orb}} + {{GEP|Battlestaff}}) - {{GEP|Nature rune}}) * 2200 / ((6000 + 2200 * 6) / 6000) round 0}}
+|-
+| 62
+| {{plink|Fire battlestaff}}
+| 125.0
+| 275,000
+| {{Coins|({{GEP|Fire battlestaff}} - ({{GEP|Fire orb}} + {{GEP|Battlestaff}})) / 125 round 2}}
+| {{Coins|({{GEP|Fire battlestaff}} - ({{GEP|Fire orb}} + {{GEP|Battlestaff}})) * 2200}}
+| {{Coins|(({{GEValue|Fire battlestaff}} * 0.6) - ({{GEP|Fire orb}} + {{GEP|Battlestaff}}) - {{GEP|Nature rune}}) * 2200 / ((6000 + 2200 * 6) / 6000) round 0}}
+|-
+| 66
+| {{plink|Air battlestaff}}
+| 137.5
+| 302,500
+| {{Coins|({{GEP|Air battlestaff}} - ({{GEP|Air orb}} + {{GEP|Battlestaff}})) / 137.5 round 2}}
+| {{Coins|({{GEP|Air battlestaff}} - ({{GEP|Air orb}} + {{GEP|Battlestaff}})) * 2200}}
+| {{Coins|(({{GEValue|Air battlestaff}} * 0.6) - ({{GEP|Air orb}} + {{GEP|Battlestaff}}) - {{GEP|Nature rune}}) * 2200 / ((6000 + 2200 * 6) / 6000) round 0}}
+|- class="sortbottom"
+| colspan="7" | <small>Assumes 2,200 items crafted per hour (theoretical max 3,000) and 1,000 alchs per hour (theoretical max 1,200)</small>
+|}
+Reference [[Calculator:Crafting/Battlestaves]] for a more complete breakdown.
+
+Note - if '''Profit/hour (GE)''' is higher than '''Profit/hour (Alching)''' then it is more efficient to craft more battlestaves than to cast [[High Level Alchemy]] on them.
+
+===Level 76+: Decorated urns===
+Urns are very slow to produce, but very profitable. The closest [[pottery oven]] and [[pottery wheel]] to a bank are both in the [[Crafting Guild]].
+{| class="wikitable sortable align-center-1 align-left-2 text-align-right"
+|-
+! {{#vardefine:urn_rate|737}}{{sc|Crafting}}<br>level
+! Urn
+! XP
+! XP/hour
+! Profit/XP
+! Profit/hour (GE)
+|-
+| 76
+| {{plink|Decorated fishing urn (no rune)}}
+| 122
+| {{formatnum:{{#expr: 122 * {{#var:urn_rate}}}}}}
+| {{Coins|({{GEP|Decorated fishing urn (no rune)}} - {{GEP|Soft clay|2}}) / 122 round 2}}
+| {{Coins|({{GEP|Decorated fishing urn (no rune)}} - {{GEP|Soft clay|2}}) * {{#var:urn_rate}}}}
+|-
+| 76
+| {{plink|Decorated woodcutting urn (no rune)}}
+| 122
+| {{formatnum:{{#expr: 122 * {{#var:urn_rate}}}}}}
+| {{Coins|({{GEP|Decorated woodcutting urn (no rune)}} - {{GEP|Soft clay|2}}) / 122 round 2}}
+| {{Coins|({{GEP|Decorated woodcutting urn (no rune)}} - {{GEP|Soft clay|2}}) * {{#var:urn_rate}}}}
+|-
+| 77
+| {{plink|Decorated runecrafting urn (no rune)}}
+| 128
+| {{formatnum:{{#expr: 128 * {{#var:urn_rate}}}}}}
+| {{Coins|({{GEP|Decorated runecrafting urn (no rune)}} - {{GEP|Soft clay|2}}) / 128 round 2}}
+| {{Coins|({{GEP|Decorated runecrafting urn (no rune)}} - {{GEP|Soft clay|2}}) * {{#var:urn_rate}}}}
+|-
+| 78
+| {{plink|Decorated mining urn (no rune)}}
+| 108
+| {{formatnum:{{#expr: 108 * {{#var:urn_rate}}}}}}
+| {{Coins|({{GEP|Decorated mining urn (no rune)}} - {{GEP|Soft clay|2}}) / 108 round 2}}
+| {{Coins|({{GEP|Decorated mining urn (no rune)}} - {{GEP|Soft clay|2}}) * {{#var:urn_rate}}}}
+|-
+| 79
+| {{plink|Decorated hunter urn (no rune)}}
+| 130
+| {{formatnum:{{#expr: 130 * {{#var:urn_rate}}}}}}
+| {{Coins|({{GEP|Decorated hunter urn (no rune)}} - {{GEP|Soft clay|2}}) / 130 round 2}}
+| {{Coins|({{GEP|Decorated hunter urn (no rune)}} - {{GEP|Soft clay|2}}) * {{#var:urn_rate}}}}
+|-
+| 80
+| {{plink|Decorated smithing urn (no rune)}}
+| 102
+| {{formatnum:{{#expr: 102 * {{#var:urn_rate}}}}}}
+| {{Coins|({{GEP|Decorated smithing urn (no rune)}} - {{GEP|Soft clay|2}}) / 102 round 2}}
+| {{Coins|({{GEP|Decorated smithing urn (no rune)}} - {{GEP|Soft clay|2}}) * {{#var:urn_rate}}}}
+|-
+| 81
+| {{plink|Decorated cooking urn (no rune)}}
+| 130
+| {{formatnum:{{#expr: 130 * {{#var:urn_rate}}}}}}
+| {{Coins|({{GEP|Decorated cooking urn (no rune)}} - {{GEP|Soft clay|2}}) / 130 round 2}}
+| {{Coins|({{GEP|Decorated cooking urn (no rune)}} - {{GEP|Soft clay|2}}) * {{#var:urn_rate}}}}
+|-
+| 82
+| {{plink|Decorated divination urn (no rune)}}
+| 131
+| {{formatnum:{{#expr: 131 * {{#var:urn_rate}}}}}}
+| {{Coins|({{GEP|Decorated divination urn (no rune)}} - {{GEP|Soft clay|2}}) / 131 round 2}}
+| {{Coins|({{GEP|Decorated divination urn (no rune)}} - {{GEP|Soft clay|2}}) * {{#var:urn_rate}}}}
+|-
+| 84
+| {{plink|Decorated farming urn (no rune)}}
+| 132
+| {{formatnum:{{#expr: 132 * {{#var:urn_rate}}}}}}
+| {{Coins|({{GEP|Decorated farming urn (no rune)}} - {{GEP|Soft clay|2}}) / 132 round 2}}
+| {{Coins|({{GEP|Decorated farming urn (no rune)}} - {{GEP|Soft clay|2}}) * {{#var:urn_rate}}}}
+|- class="sortbottom"
+| colspan="6" | <small>Assumes {{formatnum:{{#var:urn_rate}}}} items crafted per hour (theoretical max ~800)</small>
+|}
+It is strongly recommended to craft urns with the [[Fire Urn]] spell instead of a [[pottery oven]] - this more than doubles profit and experience per hour, while also providing magic experience. See the [[Money making guide/Crafting decorated urns (no rune)|money making guide]] for details.
+
+===Level 100+: Starbloom equipment===
+<tabber>
+Base=
+{| class="wikitable"
+! colspan="2" | Piece
+! {{Skill clickpic|Crafting}} XP
+! {{plink|Starbloom cloth|txt=Cloth}}
+! {{plink|Thread}}
+! Cost of materials
+! Price
+! Profit
+! Profit/XP
+|-
+| [[File:Starbloom hat.png]]
+| [[Starbloom hat]]
+| 5,280
+| 2
+| 35
+| {{coins|{{GEP|Starbloom cloth|2}}+{{GEP|Thread|35}}}}
+| {{coins|{{GEP|Starbloom hat}}}}
+| {{coins|{{GEP|Starbloom hat}} - ({{GEP|Starbloom cloth|2}}+{{GEP|Thread|35}})}}
+| {{coins|({{GEP|Starbloom hat}} - ({{GEP|Starbloom cloth|2}}+{{GEP|Thread|35}}))/5280}}
+|-
+| [[File:Starbloom robe top.png]]
+| [[Starbloom robe top]]
+| 13,200
+| 5
+| 88
+| {{coins|{{GEP|Starbloom cloth|5}}+{{GEP|Thread|88}}}}
+| {{coins|{{GEP|Starbloom robe top}}}}
+| {{coins|{{GEP|Starbloom robe top}}-({{GEP|Starbloom cloth|5}}+{{GEP|Thread|88}})}}
+| {{coins|({{GEP|Starbloom robe top}}-({{GEP|Starbloom cloth|5}}+{{GEP|Thread|88}}))/13200}}
+|-
+| [[File:Starbloom robe bottom.png]]
+| [[Starbloom robe bottom]]
+| 7,920
+| 3
+| 52
+| {{coins|{{GEP|Starbloom cloth|3}}+{{GEP|Thread|52}}}}
+| {{coins|{{GEP|Starbloom robe bottom}}}}
+| {{coins|{{GEP|Starbloom robe bottom}}-({{GEP|Starbloom cloth|3}}+{{GEP|Thread|52}})}}
+| {{coins|({{GEP|Starbloom robe bottom}}-({{GEP|Starbloom cloth|3}}+{{GEP|Thread|52}}))/7920}}
+|-
+| [[File:Starbloom gloves.png]]
+| [[Starbloom gloves]]
+| 2,640
+| 1
+| 16
+| {{coins|{{GEP|Starbloom cloth|1}}+{{GEP|Thread|16}}}}
+| {{coins|{{GEP|Starbloom gloves}}}}
+| {{coins|{{GEP|Starbloom gloves}}-({{GEP|Starbloom cloth|1}}+{{GEP|Thread|16}})}}
+| {{coins|({{GEP|Starbloom gloves}}-({{GEP|Starbloom cloth|1}}+{{GEP|Thread|16}}))/2640}}
+|-
+| [[File:Starbloom boots.png]]
+| [[Starbloom boots]]
+| 2,640
+| 1
+| 16
+| {{coins|{{GEP|Starbloom cloth|1}}+{{GEP|Thread|16}}}}
+| {{coins|{{GEP|Starbloom boots}}}}
+| {{coins|{{GEP|Starbloom boots}}-({{GEP|Starbloom cloth|1}}+{{GEP|Thread|16}})}}
+| {{coins|({{GEP|Starbloom boots}}-({{GEP|Starbloom cloth|1}}+{{GEP|Thread|16}}))/2640}}
+|-
+! colspan="2" | Set
+| 31,680
+| 12
+| 207
+| {{coins|{{GEP|Starbloom cloth|12}}+{{GEP|Thread|207}}}}
+| {{coins|{{GEP|Starbloom hat}}+{{GEP|Starbloom robe top}}+{{GEP|Starbloom robe bottom}}+{{GEP|Starbloom gloves}}+{{GEP|Starbloom boots}}}}
+| {{coins|{{GEP|Starbloom hat}}+{{GEP|Starbloom robe top}}+{{GEP|Starbloom robe bottom}}+{{GEP|Starbloom gloves}}+{{GEP|Starbloom boots}}-({{GEP|Starbloom cloth|12}}+{{GEP|Thread|207}})}}
+| {{coins|({{GEP|Starbloom hat}}+{{GEP|Starbloom robe top}}+{{GEP|Starbloom robe bottom}}+{{GEP|Starbloom gloves}}+{{GEP|Starbloom boots}}-({{GEP|Starbloom cloth|12}}+{{GEP|Thread|207}}))/31680}}
+|}
+|-| + 1=
+{| class="wikitable"
+! colspan="2" | Piece
+! {{Skill clickpic|Crafting}} XP
+! {{plink|Starbloom cloth|txt=Cloth}}
+! {{plink|Thread}}
+! Cost of materials
+! Price
+! Profit
+! Profit/XP
+|-
+| [[File:Starbloom hat + 1.png]]
+| [[Starbloom hat + 1]]
+| 5,280
+| 2
+| 27
+| {{coins|{{GEP|Starbloom hat}}+{{GEP|Starbloom cloth|2}}+{{GEP|Thread|27}}}}
+| {{coins|{{GEP|Starbloom hat + 1}}}}
+| {{coins|{{GEP|Starbloom hat + 1}} - ({{GEP|Starbloom hat}}+{{GEP|Starbloom cloth|2}}+{{GEP|Thread|27}})}}
+| {{coins|({{GEP|Starbloom hat + 1}} - ({{GEP|Starbloom hat}}+{{GEP|Starbloom cloth|2}}+{{GEP|Thread|27}}))/5280}}
+|-
+| [[File:Starbloom robe top + 1.png]]
+| [[Starbloom robe top + 1]]
+| 13,200
+| 5
+| 71
+| {{coins|{{GEP|Starbloom robe top}}+{{GEP|Starbloom cloth|5}}+{{GEP|Thread|71}}}}
+| {{coins|{{GEP|Starbloom robe top + 1}}}}
+| {{coins|{{GEP|Starbloom robe top + 1}}-({{GEP|Starbloom robe top}}+{{GEP|Starbloom cloth|5}}+{{GEP|Thread|71}})}}
+| {{coins|({{GEP|Starbloom robe top + 1}}-({{GEP|Starbloom robe top}}+{{GEP|Starbloom cloth|5}}+{{GEP|Thread|71}}))/13200}}
+|-
+| [[File:Starbloom robe bottom + 1.png]]
+| [[Starbloom robe bottom + 1]]
+| 7,920
+| 3
+| 42
+| {{coins|{{GEP|Starbloom robe bottom}}+{{GEP|Starbloom cloth|3}}+{{GEP|Thread|42}}}}
+| {{coins|{{GEP|Starbloom robe bottom + 1}}}}
+| {{coins|{{GEP|Starbloom robe bottom + 1}}-({{GEP|Starbloom robe bottom}}+{{GEP|Starbloom cloth|3}}+{{GEP|Thread|42}})}}
+| {{coins|({{GEP|Starbloom robe bottom + 1}}-({{GEP|Starbloom robe bottom}}+{{GEP|Starbloom cloth|3}}+{{GEP|Thread|42}}))/7920}}
+|-
+| [[File:Starbloom gloves + 1.png]]
+| [[Starbloom gloves + 1]]
+| 2,640
+| 1
+| 12
+| {{coins|{{GEP|Starbloom gloves}}+{{GEP|Starbloom cloth|1}}+{{GEP|Thread|12}}}}
+| {{coins|{{GEP|Starbloom gloves + 1}}}}
+| {{coins|{{GEP|Starbloom gloves + 1}}-({{GEP|Starbloom gloves}}+{{GEP|Starbloom cloth|1}}+{{GEP|Thread|12}})}}
+| {{coins|({{GEP|Starbloom gloves + 1}}-({{GEP|Starbloom gloves}}+{{GEP|Starbloom cloth|1}}+{{GEP|Thread|12}}))/2640}}
+|-
+| [[File:Starbloom boots + 1.png]]
+| [[Starbloom boots + 1]]
+| 2,640
+| 1
+| 12
+| {{coins|{{GEP|Starbloom boots}}+{{GEP|Starbloom cloth|1}}+{{GEP|Thread|12}}}}
+| {{coins|{{GEP|Starbloom boots + 1}}}}
+| {{coins|{{GEP|Starbloom boots + 1}}-({{GEP|Starbloom boots}}+{{GEP|Starbloom cloth|1}}+{{GEP|Thread|12}})}}
+| {{coins|({{GEP|Starbloom boots + 1}}-({{GEP|Starbloom boots}}+{{GEP|Starbloom cloth|1}}+{{GEP|Thread|12}}))/2640}}
+|-
+! colspan="2" | Set
+| 31,680
+| 12
+| 164
+| {{coins|({{GEP|Starbloom hat}}+{{GEP|Starbloom robe top}}+{{GEP|Starbloom robe bottom}}+{{GEP|Starbloom gloves}}+{{GEP|Starbloom boots}})+{{GEP|Starbloom cloth|12}}+{{GEP|Thread|164}}}}
+| {{coins|{{GEP|Starbloom hat + 1}}+{{GEP|Starbloom robe top + 1}}+{{GEP|Starbloom robe bottom + 1}}+{{GEP|Starbloom gloves + 1}}+{{GEP|Starbloom boots + 1}}}}
+| {{coins|{{GEP|Starbloom hat + 1}}+{{GEP|Starbloom robe top + 1}}+{{GEP|Starbloom robe bottom + 1}}+{{GEP|Starbloom gloves + 1}}+{{GEP|Starbloom boots + 1}}-(({{GEP|Starbloom hat}}+{{GEP|Starbloom robe top}}+{{GEP|Starbloom robe bottom}}+{{GEP|Starbloom gloves}}+{{GEP|Starbloom boots}})+{{GEP|Starbloom cloth|12}}+{{GEP|Thread|164}})}}
+| {{coins|({{GEP|Starbloom hat + 1}}+{{GEP|Starbloom robe top + 1}}+{{GEP|Starbloom robe bottom + 1}}+{{GEP|Starbloom gloves + 1}}+{{GEP|Starbloom boots + 1}}-(({{GEP|Starbloom hat}}+{{GEP|Starbloom robe top}}+{{GEP|Starbloom robe bottom}}+{{GEP|Starbloom gloves}}+{{GEP|Starbloom boots}})+{{GEP|Starbloom cloth|12}}+{{GEP|Thread|164}}))/31680}}
+|}
+|-| + 2=
+{| class="wikitable"
+! colspan="2" | Piece
+! {{Skill clickpic|Crafting}} XP
+! {{plink|Starbloom cloth|txt=Cloth}}
+! {{plink|Thread}}
+! Cost of materials
+! Price
+! Profit
+! Profit/XP
+|-
+| [[File:Starbloom hat + 2.png]]
+| [[Starbloom hat + 2]]
+| 10,560
+| 4
+| 35
+| {{coins|{{GEP|Starbloom hat + 1}}+{{GEP|Starbloom cloth|4}}+{{GEP|Thread|35}}}}
+| {{coins|{{GEP|Starbloom hat + 2}}}}
+| {{coins|{{GEP|Starbloom hat + 2}} - ({{GEP|Starbloom hat + 1}}+{{GEP|Starbloom cloth|4}}+{{GEP|Thread|35}})}}
+| {{coins|({{GEP|Starbloom hat + 2}} - ({{GEP|Starbloom hat + 1}}+{{GEP|Starbloom cloth|4}}+{{GEP|Thread|35}}))/10560}}
+|-
+| [[File:Starbloom robe top + 2.png]]
+| [[Starbloom robe top + 2]]
+| 26,400
+| 10
+| 88
+| {{coins|{{GEP|Starbloom robe top + 1}}+{{GEP|Starbloom cloth|10}}+{{GEP|Thread|88}}}}
+| {{coins|{{GEP|Starbloom robe top + 2}}}}
+| {{coins|{{GEP|Starbloom robe top + 2}}-({{GEP|Starbloom robe top + 1}}+{{GEP|Starbloom cloth|10}}+{{GEP|Thread|88}})}}
+| {{coins|({{GEP|Starbloom robe top + 2}}-({{GEP|Starbloom robe top + 1}}+{{GEP|Starbloom cloth|10}}+{{GEP|Thread|88}}))/26400}}
+|-
+| [[File:Starbloom robe bottom + 2.png]]
+| [[Starbloom robe bottom + 2]]
+| 15,840
+| 6
+| 52
+| {{coins|{{GEP|Starbloom robe bottom + 1}}+{{GEP|Starbloom cloth|6}}+{{GEP|Thread|52}}}}
+| {{coins|{{GEP|Starbloom robe bottom + 2}}}}
+| {{coins|{{GEP|Starbloom robe bottom + 2}}-({{GEP|Starbloom robe bottom + 1}}+{{GEP|Starbloom cloth|6}}+{{GEP|Thread|52}})}}
+| {{coins|({{GEP|Starbloom robe bottom + 2}}-({{GEP|Starbloom robe bottom + 1}}+{{GEP|Starbloom cloth|6}}+{{GEP|Thread|52}}))/15840}}
+|-
+| [[File:Starbloom gloves + 2.png]]
+| [[Starbloom gloves + 2]]
+| 5,280
+| 2
+| 16
+| {{coins|{{GEP|Starbloom gloves + 1}}+{{GEP|Starbloom cloth|2}}+{{GEP|Thread|16}}}}
+| {{coins|{{GEP|Starbloom gloves + 2}}}}
+| {{coins|{{GEP|Starbloom gloves + 2}}-({{GEP|Starbloom gloves + 1}}+{{GEP|Starbloom cloth|2}}+{{GEP|Thread|16}})}}
+| {{coins|({{GEP|Starbloom gloves + 2}}-({{GEP|Starbloom gloves + 1}}+{{GEP|Starbloom cloth|2}}+{{GEP|Thread|16}}))/5280}}
+|-
+| [[File:Starbloom boots + 2.png]]
+| [[Starbloom boots + 2]]
+| 5,280
+| 2
+| 16
+| {{coins|{{GEP|Starbloom boots + 1}}+{{GEP|Starbloom cloth|2}}+{{GEP|Thread|16}}}}
+| {{coins|{{GEP|Starbloom boots + 2}}}}
+| {{coins|{{GEP|Starbloom boots + 2}}-({{GEP|Starbloom boots + 1}}+{{GEP|Starbloom cloth|2}}+{{GEP|Thread|16}})}}
+| {{coins|({{GEP|Starbloom boots + 2}}-({{GEP|Starbloom boots + 1}}+{{GEP|Starbloom cloth|2}}+{{GEP|Thread|16}}))/5280}}
+|-
+! colspan="2" | Set
+| 63,360
+| 24
+| 207
+| {{coins|({{GEP|Starbloom hat + 1}}+{{GEP|Starbloom robe top + 1}}+{{GEP|Starbloom robe bottom + 1}}+{{GEP|Starbloom gloves + 1}}+{{GEP|Starbloom boots + 1}})+{{GEP|Starbloom cloth|24}}+{{GEP|Thread|207}}}}
+| {{coins|{{GEP|Starbloom hat + 2}}+{{GEP|Starbloom robe top + 2}}+{{GEP|Starbloom robe bottom + 2}}+{{GEP|Starbloom gloves + 2}}+{{GEP|Starbloom boots + 2}}}}
+| {{coins|{{GEP|Starbloom hat + 2}}+{{GEP|Starbloom robe top + 2}}+{{GEP|Starbloom robe bottom + 2}}+{{GEP|Starbloom gloves + 2}}+{{GEP|Starbloom boots + 2}}-(({{GEP|Starbloom hat + 1}}+{{GEP|Starbloom robe top + 1}}+{{GEP|Starbloom robe bottom + 1}}+{{GEP|Starbloom gloves + 1}}+{{GEP|Starbloom boots + 1}})+{{GEP|Starbloom cloth|24}}+{{GEP|Thread|207}})}}
+| {{coins|({{GEP|Starbloom hat + 2}}+{{GEP|Starbloom robe top + 2}}+{{GEP|Starbloom robe bottom + 2}}+{{GEP|Starbloom gloves + 2}}+{{GEP|Starbloom boots + 2}}-(({{GEP|Starbloom hat + 1}}+{{GEP|Starbloom robe top + 1}}+{{GEP|Starbloom robe bottom + 1}}+{{GEP|Starbloom gloves + 1}}+{{GEP|Starbloom boots + 1}})+{{GEP|Starbloom cloth|24}}+{{GEP|Thread|207}}))/63360}}
+|}
+|-| + 3=
+{| class="wikitable"
+! colspan="2" | Piece
+! {{Skill clickpic|Crafting}} XP
+! {{plink|Starbloom cloth|txt=Cloth}}
+! {{plink|Thread}}
+! Cost of materials
+! Price
+! Profit
+! Profit/XP
+|-
+| [[File:Starbloom hat + 3.png]]
+| [[Starbloom hat + 3]]
+| 21,120
+| 8
+| 42
+| {{coins|{{GEP|Starbloom hat + 2}}+{{GEP|Starbloom cloth|8}}+{{GEP|Thread|42}}}}
+| {{coins|{{GEP|Starbloom hat + 3}}}}
+| {{coins|{{GEP|Starbloom hat + 3}} - ({{GEP|Starbloom hat + 2}}+{{GEP|Starbloom cloth|8}}+{{GEP|Thread|42}})}}
+| {{coins|({{GEP|Starbloom hat + 3}} - ({{GEP|Starbloom hat + 2}}+{{GEP|Starbloom cloth|8}}+{{GEP|Thread|42}}))/21120}}
+|-
+| [[File:Starbloom robe top + 3.png]]
+| [[Starbloom robe top + 3]]
+| 52,800
+| 20
+| 107
+| {{coins|{{GEP|Starbloom robe top + 2}}+{{GEP|Starbloom cloth|20}}+{{GEP|Thread|107}}}}
+| {{coins|{{GEP|Starbloom robe top + 3}}}}
+| {{coins|{{GEP|Starbloom robe top + 3}}-({{GEP|Starbloom robe top + 2}}+{{GEP|Starbloom cloth|20}}+{{GEP|Thread|107}})}}
+| {{coins|({{GEP|Starbloom robe top + 3}}-({{GEP|Starbloom robe top + 2}}+{{GEP|Starbloom cloth|20}}+{{GEP|Thread|107}}))/52800}}
+|-
+| [[File:Starbloom robe bottom + 3.png]]
+| [[Starbloom robe bottom + 3]]
+| 31,680
+| 12
+| 63
+| {{coins|{{GEP|Starbloom robe bottom + 2}}+{{GEP|Starbloom cloth|12}}+{{GEP|Thread|63}}}}
+| {{coins|{{GEP|Starbloom robe bottom + 3}}}}
+| {{coins|{{GEP|Starbloom robe bottom + 3}}-({{GEP|Starbloom robe bottom + 2}}+{{GEP|Starbloom cloth|12}}+{{GEP|Thread|63}})}}
+| {{coins|({{GEP|Starbloom robe bottom + 3}}-({{GEP|Starbloom robe bottom + 2}}+{{GEP|Starbloom cloth|12}}+{{GEP|Thread|63}}))/31680}}
+|-
+| [[File:Starbloom gloves + 3.png]]
+| [[Starbloom gloves + 3]]
+| 10,560
+| 4
+| 20
+| {{coins|{{GEP|Starbloom gloves + 2}}+{{GEP|Starbloom cloth|4}}+{{GEP|Thread|20}}}}
+| {{coins|{{GEP|Starbloom gloves + 3}}}}
+| {{coins|{{GEP|Starbloom gloves + 3}}-({{GEP|Starbloom gloves + 2}}+{{GEP|Starbloom cloth|4}}+{{GEP|Thread|20}})}}
+| {{coins|({{GEP|Starbloom gloves + 3}}-({{GEP|Starbloom gloves + 2}}+{{GEP|Starbloom cloth|4}}+{{GEP|Thread|20}}))/10560}}
+|-
+| [[File:Starbloom boots + 3.png]]
+| [[Starbloom boots + 3]]
+| 10,560
+| 4
+| 20
+| {{coins|{{GEP|Starbloom boots + 2}}+{{GEP|Starbloom cloth|4}}+{{GEP|Thread|20}}}}
+| {{coins|{{GEP|Starbloom boots + 3}}}}
+| {{coins|{{GEP|Starbloom boots + 3}}-({{GEP|Starbloom boots + 2}}+{{GEP|Starbloom cloth|4}}+{{GEP|Thread|20}})}}
+| {{coins|({{GEP|Starbloom boots + 3}}-({{GEP|Starbloom boots + 2}}+{{GEP|Starbloom cloth|4}}+{{GEP|Thread|20}}))/10560}}
+|-
+! colspan="2" | Set
+| 126,720
+| 48
+| 252
+| {{coins|({{GEP|Starbloom hat + 2}}+{{GEP|Starbloom robe top + 2}}+{{GEP|Starbloom robe bottom + 2}}+{{GEP|Starbloom gloves + 2}}+{{GEP|Starbloom boots + 2}})+{{GEP|Starbloom cloth|48}}+{{GEP|Thread|252}}}}
+| {{coins|{{GEP|Starbloom hat + 3}}+{{GEP|Starbloom robe top + 3}}+{{GEP|Starbloom robe bottom + 3}}+{{GEP|Starbloom gloves + 3}}+{{GEP|Starbloom boots + 3}}}}
+| {{coins|{{GEP|Starbloom hat + 3}}+{{GEP|Starbloom robe top + 3}}+{{GEP|Starbloom robe bottom + 3}}+{{GEP|Starbloom gloves + 3}}+{{GEP|Starbloom boots + 3}}-(({{GEP|Starbloom hat + 2}}+{{GEP|Starbloom robe top + 2}}+{{GEP|Starbloom robe bottom + 2}}+{{GEP|Starbloom gloves + 2}}+{{GEP|Starbloom boots + 2}})+{{GEP|Starbloom cloth|48}}+{{GEP|Thread|252}})}}
+| {{coins|({{GEP|Starbloom hat + 3}}+{{GEP|Starbloom robe top + 3}}+{{GEP|Starbloom robe bottom + 3}}+{{GEP|Starbloom gloves + 3}}+{{GEP|Starbloom boots + 3}}-(({{GEP|Starbloom hat + 2}}+{{GEP|Starbloom robe top + 2}}+{{GEP|Starbloom robe bottom + 2}}+{{GEP|Starbloom gloves + 2}}+{{GEP|Starbloom boots + 2}})+{{GEP|Starbloom cloth|48}}+{{GEP|Thread|252}}))/126720}}
+|}
+|-| + 4=
+{| class="wikitable"
+! colspan="2" | Piece
+! {{Skill clickpic|Crafting}} XP
+! {{plink|Starbloom cloth|txt=Cloth}}
+! {{plink|Thread}}
+! Cost of materials
+! Price
+! Profit
+! Profit/XP
+|-
+| [[File:Starbloom hat + 4.png]]
+| [[Starbloom hat + 4]]
+| 42,240
+| 16
+| 48
+| {{coins|{{GEP|Starbloom hat + 3}}+{{GEP|Starbloom cloth|16}}+{{GEP|Thread|48}}}}
+| {{coins|{{GEP|Starbloom hat + 4}}}}
+| {{coins|{{GEP|Starbloom hat + 4}} - ({{GEP|Starbloom hat + 3}}+{{GEP|Starbloom cloth|16}}+{{GEP|Thread|48}})}}
+| {{coins|({{GEP|Starbloom hat + 4}} - ({{GEP|Starbloom hat + 3}}+{{GEP|Starbloom cloth|16}}+{{GEP|Thread|48}}))/42240}}
+|-
+| [[File:Starbloom robe top + 4.png]]
+| [[Starbloom robe top + 4]]
+| 105,600
+| 40
+| 124
+| {{coins|{{GEP|Starbloom robe top + 3}}+{{GEP|Starbloom cloth|40}}+{{GEP|Thread|124}}}}
+| {{coins|{{GEP|Starbloom robe top + 4}}}}
+| {{coins|{{GEP|Starbloom robe top + 4}}-({{GEP|Starbloom robe top + 3}}+{{GEP|Starbloom cloth|40}}+{{GEP|Thread|124}})}}
+| {{coins|({{GEP|Starbloom robe top + 4}}-({{GEP|Starbloom robe top + 3}}+{{GEP|Starbloom cloth|40}}+{{GEP|Thread|124}}))/105600}}
+|-
+| [[File:Starbloom robe bottom + 4.png]]
+| [[Starbloom robe bottom + 4]]
+| 63,360
+| 24
+| 73
+| {{coins|{{GEP|Starbloom robe bottom + 3}}+{{GEP|Starbloom cloth|24}}+{{GEP|Thread|73}}}}
+| {{coins|{{GEP|Starbloom robe bottom + 4}}}}
+| {{coins|{{GEP|Starbloom robe bottom + 4}}-({{GEP|Starbloom robe bottom + 3}}+{{GEP|Starbloom cloth|24}}+{{GEP|Thread|73}})}}
+| {{coins|({{GEP|Starbloom robe bottom + 4}}-({{GEP|Starbloom robe bottom + 3}}+{{GEP|Starbloom cloth|24}}+{{GEP|Thread|73}}))/63360}}
+|-
+| [[File:Starbloom gloves + 4.png]]
+| [[Starbloom gloves + 4]]
+| 21,120
+| 8
+| 23
+| {{coins|{{GEP|Starbloom gloves + 3}}+{{GEP|Starbloom cloth|8}}+{{GEP|Thread|23}}}}
+| {{coins|{{GEP|Starbloom gloves + 4}}}}
+| {{coins|{{GEP|Starbloom gloves + 4}}-({{GEP|Starbloom gloves + 3}}+{{GEP|Starbloom cloth|8}}+{{GEP|Thread|23}})}}
+| {{coins|({{GEP|Starbloom gloves + 4}}-({{GEP|Starbloom gloves + 3}}+{{GEP|Starbloom cloth|8}}+{{GEP|Thread|23}}))/21120}}
+|-
+| [[File:Starbloom boots + 4.png]]
+| [[Starbloom boots + 4]]
+| 21,120
+| 8
+| 23
+| {{coins|{{GEP|Starbloom boots + 3}}+{{GEP|Starbloom cloth|8}}+{{GEP|Thread|23}}}}
+| {{coins|{{GEP|Starbloom boots + 4}}}}
+| {{coins|{{GEP|Starbloom boots + 4}}-({{GEP|Starbloom boots + 3}}+{{GEP|Starbloom cloth|8}}+{{GEP|Thread|23}})}}
+| {{coins|({{GEP|Starbloom boots + 4}}-({{GEP|Starbloom boots + 3}}+{{GEP|Starbloom cloth|8}}+{{GEP|Thread|23}}))/21120}}
+|-
+! colspan="2" | Set
+| 253,440
+| 96
+| 291
+| {{coins|({{GEP|Starbloom hat + 3}}+{{GEP|Starbloom robe top + 3}}+{{GEP|Starbloom robe bottom + 3}}+{{GEP|Starbloom gloves + 3}}+{{GEP|Starbloom boots + 3}})+{{GEP|Starbloom cloth|96}}+{{GEP|Thread|291}}}}
+| {{coins|{{GEP|Starbloom hat + 4}}+{{GEP|Starbloom robe top + 4}}+{{GEP|Starbloom robe bottom + 4}}+{{GEP|Starbloom gloves + 4}}+{{GEP|Starbloom boots + 4}}}}
+| {{coins|{{GEP|Starbloom hat + 4}}+{{GEP|Starbloom robe top + 4}}+{{GEP|Starbloom robe bottom + 4}}+{{GEP|Starbloom gloves + 4}}+{{GEP|Starbloom boots + 4}}-(({{GEP|Starbloom hat + 3}}+{{GEP|Starbloom robe top + 3}}+{{GEP|Starbloom robe bottom + 3}}+{{GEP|Starbloom gloves + 3}}+{{GEP|Starbloom boots + 3}})+{{GEP|Starbloom cloth|96}}+{{GEP|Thread|291}})}}
+| {{coins|({{GEP|Starbloom hat + 4}}+{{GEP|Starbloom robe top + 4}}+{{GEP|Starbloom robe bottom + 4}}+{{GEP|Starbloom gloves + 4}}+{{GEP|Starbloom boots + 4}}-(({{GEP|Starbloom hat + 3}}+{{GEP|Starbloom robe top + 3}}+{{GEP|Starbloom robe bottom + 3}}+{{GEP|Starbloom gloves + 3}}+{{GEP|Starbloom boots + 3}})+{{GEP|Starbloom cloth|96}}+{{GEP|Thread|291}}))/253440}}
+|}
+|-| + 5=
+{| class="wikitable"
+! colspan="2" | Piece
+! {{Skill clickpic|Crafting}} XP
+! {{plink|Starbloom cloth|txt=Cloth}}
+! {{plink|Thread}}
+! Cost of materials
+! Price
+! Profit
+! Profit/XP
+|-
+| [[File:Starbloom hat + 5.png]]
+| [[Starbloom hat + 5]]
+| 84,480
+| 32
+| 55
+| {{coins|{{GEP|Starbloom hat + 4}}+{{GEP|Starbloom cloth|32}}+{{GEP|Thread|55}}}}
+| {{coins|{{GEP|Starbloom hat + 5}}}}
+| {{coins|{{GEP|Starbloom hat + 5}} - ({{GEP|Starbloom hat + 4}}+{{GEP|Starbloom cloth|32}}+{{GEP|Thread|55}})}}
+| {{coins|({{GEP|Starbloom hat + 5}} - ({{GEP|Starbloom hat + 4}}+{{GEP|Starbloom cloth|32}}+{{GEP|Thread|55}}))/84480}}
+|-
+| [[File:Starbloom robe top + 5.png]]
+| [[Starbloom robe top + 5]]
+| 211,200
+| 80
+| 143
+| {{coins|{{GEP|Starbloom robe top + 4}}+{{GEP|Starbloom cloth|80}}+{{GEP|Thread|143}}}}
+| {{coins|{{GEP|Starbloom robe top + 5}}}}
+| {{coins|{{GEP|Starbloom robe top + 5}}-({{GEP|Starbloom robe top + 4}}+{{GEP|Starbloom cloth|80}}+{{GEP|Thread|143}})}}
+| {{coins|({{GEP|Starbloom robe top + 5}}-({{GEP|Starbloom robe top + 4}}+{{GEP|Starbloom cloth|80}}+{{GEP|Thread|143}}))/211200}}
+|-
+| [[File:Starbloom robe bottom + 5.png]]
+| [[Starbloom robe bottom + 5]]
+| 126,720
+| 48
+| 85
+| {{coins|{{GEP|Starbloom robe bottom + 4}}+{{GEP|Starbloom cloth|48}}+{{GEP|Thread|85}}}}
+| {{coins|{{GEP|Starbloom robe bottom + 5}}}}
+| {{coins|{{GEP|Starbloom robe bottom + 5}}-({{GEP|Starbloom robe bottom + 4}}+{{GEP|Starbloom cloth|48}}+{{GEP|Thread|85}})}}
+| {{coins|({{GEP|Starbloom robe bottom + 5}}-({{GEP|Starbloom robe bottom + 4}}+{{GEP|Starbloom cloth|48}}+{{GEP|Thread|85}}))/126720}}
+|-
+| [[File:Starbloom gloves + 5.png]]
+| [[Starbloom gloves + 5]]
+| 42,240
+| 16
+| 27
+| {{coins|{{GEP|Starbloom gloves + 4}}+{{GEP|Starbloom cloth|16}}+{{GEP|Thread|27}}}}
+| {{coins|{{GEP|Starbloom gloves + 5}}}}
+| {{coins|{{GEP|Starbloom gloves + 5}}-({{GEP|Starbloom gloves + 4}}+{{GEP|Starbloom cloth|16}}+{{GEP|Thread|27}})}}
+| {{coins|({{GEP|Starbloom gloves + 5}}-({{GEP|Starbloom gloves + 4}}+{{GEP|Starbloom cloth|16}}+{{GEP|Thread|27}}))/42240}}
+|-
+| [[File:Starbloom boots + 5.png]]
+| [[Starbloom boots + 5]]
+| 42,240
+| 16
+| 27
+| {{coins|{{GEP|Starbloom boots + 4}}+{{GEP|Starbloom cloth|16}}+{{GEP|Thread|27}}}}
+| {{coins|{{GEP|Starbloom boots + 5}}}}
+| {{coins|{{GEP|Starbloom boots + 5}}-({{GEP|Starbloom boots + 4}}+{{GEP|Starbloom cloth|16}}+{{GEP|Thread|27}})}}
+| {{coins|({{GEP|Starbloom boots + 5}}-({{GEP|Starbloom boots + 4}}+{{GEP|Starbloom cloth|16}}+{{GEP|Thread|27}}))/42240}}
+|-
+! colspan="2" | Set
+| 506,880
+| 192
+| 337
+| {{coins|({{GEP|Starbloom hat + 4}}+{{GEP|Starbloom robe top + 4}}+{{GEP|Starbloom robe bottom + 4}}+{{GEP|Starbloom gloves + 4}}+{{GEP|Starbloom boots + 4}})+{{GEP|Starbloom cloth|192}}+{{GEP|Thread|337}}}}
+| {{coins|{{GEP|Starbloom hat + 5}}+{{GEP|Starbloom robe top + 5}}+{{GEP|Starbloom robe bottom + 5}}+{{GEP|Starbloom gloves + 5}}+{{GEP|Starbloom boots + 5}}}}
+| {{coins|{{GEP|Starbloom hat + 5}}+{{GEP|Starbloom robe top + 5}}+{{GEP|Starbloom robe bottom + 5}}+{{GEP|Starbloom gloves + 5}}+{{GEP|Starbloom boots + 5}}-(({{GEP|Starbloom hat + 4}}+{{GEP|Starbloom robe top + 4}}+{{GEP|Starbloom robe bottom + 4}}+{{GEP|Starbloom gloves + 4}}+{{GEP|Starbloom boots + 4}})+{{GEP|Starbloom cloth|192}}+{{GEP|Thread|337}})}}
+| {{coins|({{GEP|Starbloom hat + 5}}+{{GEP|Starbloom robe top + 5}}+{{GEP|Starbloom robe bottom + 5}}+{{GEP|Starbloom gloves + 5}}+{{GEP|Starbloom boots + 5}}-(({{GEP|Starbloom hat + 4}}+{{GEP|Starbloom robe top + 4}}+{{GEP|Starbloom robe bottom + 4}}+{{GEP|Starbloom gloves + 4}}+{{GEP|Starbloom boots + 4}})+{{GEP|Starbloom cloth|192}}+{{GEP|Thread|337}}))/506880}}
+|}
+</tabber>
+
+===Level 100+: Apex hide equipment===
+<tabber>
+Base=
+{| class="wikitable"
+! colspan="2" | Piece
+! {{Skill clickpic|Crafting}} XP
+! {{plink|Apex leather|txt=Leather|size=25}}
+! {{plink|Apex sinew|txt=Apex Sinew|size=25}}
+! Additional materials
+! Quantity
+! {{plink|Thread|size=25}}
+! Cost of materials
+! Price
+! Profit
+! Profit/XP
+|-
+| {{plinkt|Apex hide cowl}}
+| 5,280
+| 2
+| 2
+| {{NA|colspan=2}}
+| 35
+| {{coins|{{GEP|Apex sinew|2}}+{{GEP|Apex leather|2}}+{{GEP|Thread|35}}}}
+| {{coins|{{GEP|Apex hide cowl}}}}
+| {{coins|{{GEP|Apex hide cowl}} - ({{GEP|Apex sinew|2}}+{{GEP|Apex leather|2}}+{{GEP|Thread|35}})}}
+| {{coins|({{GEP|Apex hide cowl}} - ({{GEP|Apex sinew|2}}+{{GEP|Apex leather|2}}+{{GEP|Thread|35}}))/5280}}
+|-
+| {{plinkt|Apex hide body|rowspan=2}}
+| rowspan="2" | 13,200
+| rowspan="2" | 5
+| rowspan="2" | 5 
+| {{plink|Steel studs}}
+| 1
+| rowspan="2" | 88
+| rowspan="2" | {{coins|{{GEP|Apex sinew|5}}+{{GEP|Steel studs}}+{{GEP|Steel bar}}+{{GEP|Apex leather|5}}+{{GEP|Thread|88}}}}
+| rowspan="2" | {{coins|{{GEP|Apex hide body}}}}
+| rowspan="2" | {{coins|{{GEP|Apex hide body}} - ({{GEP|Apex sinew|5}}+{{GEP|Steel studs}}+{{GEP|Steel bar}}+{{GEP|Apex leather|5}}+{{GEP|Thread|88}})}}
+| rowspan="2" | {{coins|({{GEP|Apex hide body}} - ({{GEP|Apex sinew|5}}+{{GEP|Steel studs}}+{{GEP|Steel bar}}+{{GEP|Apex leather|5}}+{{GEP|Thread|88}}))/13200}}
+|-
+| {{plink|Steel bar}}
+| 1
+|-
+| {{plinkt|Apex hide chaps}}
+| 7,920
+| 3
+| 3
+| {{plink|Steel studs}}
+| 1 
+| 52
+| {{coins|{{GEP|Apex sinew|3}}+{{GEP|Steel studs}}+{{GEP|Apex leather|3}}+{{GEP|Thread|52}}}}
+| {{coins|{{GEP|Apex hide chaps}}}}
+| {{coins|{{GEP|Apex hide chaps}} - ({{GEP|Apex sinew|3}}+{{GEP|Steel studs}}+{{GEP|Apex leather|3}}+{{GEP|Thread|52}})}}
+| {{coins|({{GEP|Apex hide chaps}} - ({{GEP|Apex sinew|3}}+{{GEP|Steel studs}}+{{GEP|Apex leather|3}}+{{GEP|Thread|52}}))/7920}}
+|-
+| {{plinkt|Apex hide vambraces}}
+| 2,640
+| 1
+| 1
+| {{plink|Steel studs}}
+| 1
+| 16
+| {{coins|{{GEP|Apex sinew|1}}+{{GEP|Steel studs}}+{{GEP|Apex leather|1}}+{{GEP|Thread|16}}}}
+| {{coins|{{GEP|Apex hide vambraces}}}}
+| {{coins|{{GEP|Apex hide vambraces}} - ({{GEP|Apex sinew|1}}+{{GEP|Steel studs}}+{{GEP|Apex leather|1}}+{{GEP|Thread|16}})}}
+| {{coins|({{GEP|Apex hide vambraces}} - ({{GEP|Apex sinew|1}}+{{GEP|Steel studs}}+{{GEP|Apex leather|1}}+{{GEP|Thread|16}}))/2640}}
+|-
+| {{plinkt|Apex hide boots}}
+| 2,640
+| 1
+| 1
+| {{NA|colspan=2}}
+| 16
+| {{coins|{{GEP|Apex sinew|1}}+{{GEP|Apex leather|1}}+{{GEP|Thread|16}}}}
+| {{coins|{{GEP|Apex hide boots}}}}
+| {{coins|{{GEP|Apex hide boots}} - ({{GEP|Apex sinew|1}}+{{GEP|Apex leather|1}}+{{GEP|Thread|16}})}}
+| {{coins|({{GEP|Apex hide boots}} - ({{GEP|Apex sinew|1}}+{{GEP|Apex leather|1}}+{{GEP|Thread|16}}))/2640}}
+|-
+! colspan="2" rowspan="2" | Set
+| rowspan="2" | 31,680
+| rowspan="2" | 12
+| rowspan="2" | 12
+| {{plink|Steel studs}}
+| 3
+| rowspan="2" | 207
+| rowspan="2" | {{coins|{{GEP|Apex sinew|12}}+{{GEP|Steel studs|3}}+{{GEP|Steel bar}}+{{GEP|Apex leather|12}}+{{GEP|Thread|207}}}}
+| rowspan="2" | {{coins|{{GEP|Apex hide cowl}}+{{GEP|Apex hide body}}+{{GEP|Apex hide chaps}}+{{GEP|Apex hide vambraces}}+{{GEP|Apex hide boots}}}}
+| rowspan="2" | {{coins|({{GEP|Apex hide cowl}}+{{GEP|Apex hide body}}+{{GEP|Apex hide chaps}}+{{GEP|Apex hide vambraces}}+{{GEP|Apex hide boots}}) - ({{GEP|Apex sinew|12}}+{{GEP|Steel studs|3}}+{{GEP|Steel bar}}+{{GEP|Apex leather|12}}+{{GEP|Thread|207}})}}
+| rowspan="2" | {{coins|((({{GEP|Apex hide cowl}}+{{GEP|Apex hide body}}+{{GEP|Apex hide chaps}}+{{GEP|Apex hide vambraces}}+{{GEP|Apex hide boots}}) - ({{GEP|Apex sinew|12}}+{{GEP|Steel studs|3}}+{{GEP|Steel bar}}+{{GEP|Apex leather|12}}+{{GEP|Thread|207}}))/31680)}}
+|-
+| {{plink|Steel bar}}
+| 1
+|}
+|-|
++ 1=
+{| class="wikitable"
+! colspan="2" | Piece
+! {{Skill clickpic|Crafting}} XP
+! {{plink|Apex leather|txt=Leather|size=25}}
+! {{plink|Thread|size=25}}
+! Cost of materials
+! Price
+! Profit
+! Profit/XP
+|-
+| [[File:Apex hide cowl + 1.png]]
+| [[Apex hide cowl + 1]]
+| 5,280
+| 2
+| 27
+| {{coins|{{GEP|Apex leather|2}}+{{GEP|Thread|27}}}}
+| {{coins|{{GEP|Apex hide cowl + 1}}}}
+| {{coins|{{GEP|Apex hide cowl + 1}} - ({{GEP|Apex leather|2}}+{{GEP|Thread|27}})}}
+| {{coins|({{GEP|Apex hide cowl + 1}} - ({{GEP|Apex leather|2}}+{{GEP|Thread|27}}))/5280}}
+|-
+| [[File:Apex hide body + 1.png]]
+| [[Apex hide body + 1]]
+| 13,200
+| 5
+| 71
+| {{coins|{{GEP|Apex leather|5}}+{{GEP|Thread|71}}}}
+| {{coins|{{GEP|Apex hide body + 1}}}}
+| {{coins|{{GEP|Apex hide body + 1}} - ({{GEP|Apex leather|5}}+{{GEP|Thread|71}})}}
+| {{coins|({{GEP|Apex hide body + 1}} - ({{GEP|Apex leather|5}}+{{GEP|Thread|71}}))/13200}}
+|-
+| [[File:Apex hide chaps + 1.png]]
+| [[Apex hide chaps + 1]]
+| 7,920
+| 3
+| 42
+| {{coins|{{GEP|Apex leather|3}}+{{GEP|Thread|42}}}}
+| {{coins|{{GEP|Apex hide chaps + 1}}}}
+| {{coins|{{GEP|Apex hide chaps + 1}} - ({{GEP|Apex leather|3}}+{{GEP|Thread|42}})}}
+| {{coins|({{GEP|Apex hide chaps + 1}} - ({{GEP|Apex leather|3}}+{{GEP|Thread|42}}))/7920}}
+|-
+| [[File:Apex hide vambraces + 1.png]]
+| [[Apex hide vambraces + 1]]
+| 2,640
+| 1
+| 12
+| {{coins|{{GEP|Apex leather|1}}+{{GEP|Thread|12}}}}
+| {{coins|{{GEP|Apex hide vambraces + 1}}}}
+| {{coins|{{GEP|Apex hide vambraces + 1}} - ({{GEP|Apex leather|1}}+{{GEP|Thread|12}})}}
+| {{coins|({{GEP|Apex hide vambraces + 1}} - ({{GEP|Apex leather|1}}+{{GEP|Thread|12}}))/2640}}
+|-
+| [[File:Apex hide boots + 1.png]]
+| [[Apex hide boots + 1]]
+| 2,640
+| 1
+| 12
+| {{coins|{{GEP|Apex leather|1}}+{{GEP|Thread|12}}}}
+| {{coins|{{GEP|Apex hide boots + 1}}}}
+| {{coins|{{GEP|Apex hide boots + 1}} - ({{GEP|Apex leather|1}}+{{GEP|Thread|12}})}}
+| {{coins|({{GEP|Apex hide boots + 1}} - ({{GEP|Apex leather|1}}+{{GEP|Thread|12}}))/2640}}
+|-
+! colspan="2" | Set
+| 31,680
+| 12
+| 164
+| {{coins|{{GEP|Apex leather|12}}+{{GEP|Thread|164}}}}
+| {{coins|{{GEP|Apex hide cowl + 1}}+{{GEP|Apex hide body + 1}}+{{GEP|Apex hide chaps + 1}}+{{GEP|Apex hide vambraces + 1}}+{{GEP|Apex hide boots + 1}}}}
+| {{coins|({{GEP|Apex hide cowl + 1}}+{{GEP|Apex hide body + 1}}+{{GEP|Apex hide chaps + 1}}+{{GEP|Apex hide vambraces + 1}}+{{GEP|Apex hide boots + 1}}) - ({{GEP|Apex leather|12}}+{{GEP|Thread|164}})}}
+| {{coins|((({{GEP|Apex hide cowl + 1}}+{{GEP|Apex hide body + 1}}+{{GEP|Apex hide chaps + 1}}+{{GEP|Apex hide vambraces + 1}}+{{GEP|Apex hide boots + 1}}) - ({{GEP|Apex leather|12}}+{{GEP|Thread|164}}))/31680)}}
+|}
+|-|
++ 2=
+{| class="wikitable"
+! colspan="2" | Piece
+! {{Skill clickpic|Crafting}} XP
+! {{plink|Apex leather|txt=Leather|size=25}}
+! {{plink|Thread|size=25}}
+! Cost of materials
+! Price
+! Profit
+! Profit/XP
+|-
+| [[File:Apex hide cowl + 2.png]]
+| [[Apex hide cowl + 2]]
+| 10,560
+| 4
+| 35
+| {{coins|{{GEP|Apex leather|4}}+{{GEP|Thread|35}}}}
+| {{coins|{{GEP|Apex hide cowl + 2}}}}
+| {{coins|{{GEP|Apex hide cowl + 2}} - ({{GEP|Apex leather|4}}+{{GEP|Thread|35}})}}
+| {{coins|({{GEP|Apex hide cowl + 2}} - ({{GEP|Apex leather|4}}+{{GEP|Thread|35}}))/10560}}
+|-
+| [[File:Apex hide body + 2.png]]
+| [[Apex hide body + 2]]
+| 26,400
+| 10
+| 88
+| {{coins|{{GEP|Apex leather|10}}+{{GEP|Thread|88}}}}
+| {{coins|{{GEP|Apex hide body + 2}}}}
+| {{coins|{{GEP|Apex hide body + 2}} - ({{GEP|Apex leather|10}}+{{GEP|Thread|88}})}}
+| {{coins|({{GEP|Apex hide body + 2}} - ({{GEP|Apex leather|10}}+{{GEP|Thread|88}}))/26400}}
+|-
+| [[File:Apex hide chaps + 2.png]]
+| [[Apex hide chaps + 2]]
+| 15,840
+| 6
+| 52
+| {{coins|{{GEP|Apex leather|6}}+{{GEP|Thread|52}}}}
+| {{coins|{{GEP|Apex hide chaps + 2}}}}
+| {{coins|{{GEP|Apex hide chaps + 2}} - ({{GEP|Apex leather|6}}+{{GEP|Thread|52}})}}
+| {{coins|({{GEP|Apex hide chaps + 2}} - ({{GEP|Apex leather|6}}+{{GEP|Thread|52}}))/15840}}
+|-
+| [[File:Apex hide vambraces + 2.png]]
+| [[Apex hide vambraces + 2]]
+| 5,280
+| 2
+| 16
+| {{coins|{{GEP|Apex leather|2}}+{{GEP|Thread|16}}}}
+| {{coins|{{GEP|Apex hide vambraces + 2}}}}
+| {{coins|{{GEP|Apex hide vambraces + 2}} - ({{GEP|Apex leather|2}}+{{GEP|Thread|16}})}}
+| {{coins|({{GEP|Apex hide vambraces + 2}} - ({{GEP|Apex leather|2}}+{{GEP|Thread|16}}))/5280}}
+|-
+| [[File:Apex hide boots + 2.png]]
+| [[Apex hide boots + 2]]
+| 5,280
+| 2
+| 16
+| {{coins|{{GEP|Apex leather|2}}+{{GEP|Thread|16}}}}
+| {{coins|{{GEP|Apex hide boots + 2}}}}
+| {{coins|{{GEP|Apex hide boots + 2}} - ({{GEP|Apex leather|2}}+{{GEP|Thread|16}})}}
+| {{coins|({{GEP|Apex hide boots + 2}} - ({{GEP|Apex leather|2}}+{{GEP|Thread|16}}))/5280}}
+|-
+! colspan="2" | Set
+| 63,360
+| 24
+| 207
+| {{coins|{{GEP|Apex leather|24}}+{{GEP|Thread|207}}}}
+| {{coins|{{GEP|Apex hide cowl + 2}}+{{GEP|Apex hide body + 2}}+{{GEP|Apex hide chaps + 2}}+{{GEP|Apex hide vambraces + 2}}+{{GEP|Apex hide boots + 2}}}}
+| {{coins|({{GEP|Apex hide cowl + 2}}+{{GEP|Apex hide body + 2}}+{{GEP|Apex hide chaps + 2}}+{{GEP|Apex hide vambraces + 2}}+{{GEP|Apex hide boots + 2}}) - ({{GEP|Apex leather|24}}+{{GEP|Thread|207}})}}
+| {{coins|((({{GEP|Apex hide cowl + 2}}+{{GEP|Apex hide body + 2}}+{{GEP|Apex hide chaps + 2}}+{{GEP|Apex hide vambraces + 2}}+{{GEP|Apex hide boots + 2}}) - ({{GEP|Apex leather|24}}+{{GEP|Thread|207}}))/63360)}}
+|}
+|-|
++ 3=
+{| class="wikitable"
+! colspan="2" | Piece
+! {{Skill clickpic|Crafting}} XP
+! {{plink|Apex leather|txt=Leather|size=25}}
+! {{plink|Thread|size=25}}
+! Cost of materials
+! Price
+! Profit
+! Profit/XP
+|-
+| [[File:Apex hide cowl + 3.png]]
+| [[Apex hide cowl + 3]]
+| 21,120
+| 8
+| 42
+| {{coins|{{GEP|Apex leather|8}}+{{GEP|Thread|42}}}}
+| {{coins|{{GEP|Apex hide cowl + 3}}}}
+| {{coins|{{GEP|Apex hide cowl + 3}} - ({{GEP|Apex leather|8}}+{{GEP|Thread|42}})}}
+| {{coins|({{GEP|Apex hide cowl + 3}} - ({{GEP|Apex leather|8}}+{{GEP|Thread|42}}))/21120}}
+|-
+| [[File:Apex hide body + 3.png]]
+| [[Apex hide body + 3]]
+| 52,800
+| 20
+| 107
+| {{coins|{{GEP|Apex leather|20}}+{{GEP|Thread|107}}}}
+| {{coins|{{GEP|Apex hide body + 3}}}}
+| {{coins|{{GEP|Apex hide body + 3}} - ({{GEP|Apex leather|20}}+{{GEP|Thread|107}})}}
+| {{coins|({{GEP|Apex hide body + 3}} - ({{GEP|Apex leather|20}}+{{GEP|Thread|107}}))/52800}}
+|-
+| [[File:Apex hide chaps + 3.png]]
+| [[Apex hide chaps + 3]]
+| 31,680
+| 12
+| 63
+| {{coins|{{GEP|Apex leather|12}}+{{GEP|Thread|63}}}}
+| {{coins|{{GEP|Apex hide chaps + 3}}}}
+| {{coins|{{GEP|Apex hide chaps + 3}} - ({{GEP|Apex leather|12}}+{{GEP|Thread|63}})}}
+| {{coins|({{GEP|Apex hide chaps + 3}} - ({{GEP|Apex leather|12}}+{{GEP|Thread|63}}))/31680}}
+|-
+| [[File:Apex hide vambraces + 3.png]]
+| [[Apex hide vambraces + 3]]
+| 10,560
+| 4
+| 20
+| {{coins|{{GEP|Apex leather|4}}+{{GEP|Thread|20}}}}
+| {{coins|{{GEP|Apex hide vambraces + 3}}}}
+| {{coins|{{GEP|Apex hide vambraces + 3}} - ({{GEP|Apex leather|4}}+{{GEP|Thread|20}})}}
+| {{coins|({{GEP|Apex hide vambraces + 3}} - ({{GEP|Apex leather|4}}+{{GEP|Thread|20}}))/10560}}
+|-
+| [[File:Apex hide boots + 3.png]]
+| [[Apex hide boots + 3]]
+| 10,560
+| 4
+| 20
+| {{coins|{{GEP|Apex leather|4}}+{{GEP|Thread|20}}}}
+| {{coins|{{GEP|Apex hide boots + 3}}}}
+| {{coins|{{GEP|Apex hide boots + 3}} - ({{GEP|Apex leather|4}}+{{GEP|Thread|20}})}}
+| {{coins|({{GEP|Apex hide boots + 3}} - ({{GEP|Apex leather|4}}+{{GEP|Thread|20}}))/10560}}
+|-
+! colspan="2" | Set
+| 126,720
+| 48
+| 252
+| {{coins|{{GEP|Apex leather|48}}+{{GEP|Thread|252}}}}
+| {{coins|{{GEP|Apex hide cowl + 3}}+{{GEP|Apex hide body + 3}}+{{GEP|Apex hide chaps + 3}}+{{GEP|Apex hide vambraces + 3}}+{{GEP|Apex hide boots + 3}}}}
+| {{coins|({{GEP|Apex hide cowl + 3}}+{{GEP|Apex hide body + 3}}+{{GEP|Apex hide chaps + 3}}+{{GEP|Apex hide vambraces + 3}}+{{GEP|Apex hide boots + 3}}) - ({{GEP|Apex leather|48}}+{{GEP|Thread|252}})}}
+| {{coins|((({{GEP|Apex hide cowl + 3}}+{{GEP|Apex hide body + 3}}+{{GEP|Apex hide chaps + 3}}+{{GEP|Apex hide vambraces + 3}}+{{GEP|Apex hide boots + 3}}) - ({{GEP|Apex leather|48}}+{{GEP|Thread|252}}))/126720)}}
+|}
+|-|
++ 4=
+{| class="wikitable"
+! colspan="2" | Piece
+! {{Skill clickpic|Crafting}} XP
+! {{plink|Apex leather|txt=Leather|size=25}}
+! {{plink|Thread|size=25}}
+! Cost of materials
+! Price
+! Profit
+! Profit/XP
+|-
+| [[File:Apex hide cowl + 4.png]]
+| [[Apex hide cowl + 4]]
+| 42,240
+| 16
+| 48
+| {{coins|{{GEP|Apex leather|16}}+{{GEP|Thread|48}}}}
+| {{coins|{{GEP|Apex hide cowl + 4}}}}
+| {{coins|{{GEP|Apex hide cowl + 4}} - ({{GEP|Apex leather|16}}+{{GEP|Thread|48}})}}
+| {{coins|({{GEP|Apex hide cowl + 4}} - ({{GEP|Apex leather|16}}+{{GEP|Thread|48}}))/42240}}
+|-
+| [[File:Apex hide body + 4.png]]
+| [[Apex hide body + 4]]
+| 105,600
+| 40
+| 124
+| {{coins|{{GEP|Apex leather|40}}+{{GEP|Thread|124}}}}
+| {{coins|{{GEP|Apex hide body + 4}}}}
+| {{coins|{{GEP|Apex hide body + 4}} - ({{GEP|Apex leather|40}}+{{GEP|Thread|124}})}}
+| {{coins|({{GEP|Apex hide body + 4}} - ({{GEP|Apex leather|40}}+{{GEP|Thread|124}}))/105600}}
+|-
+| [[File:Apex hide chaps + 4.png]]
+| [[Apex hide chaps + 4]]
+| 63,360
+| 24
+| 73
+| {{coins|{{GEP|Apex leather|24}}+{{GEP|Thread|73}}}}
+| {{coins|{{GEP|Apex hide chaps + 4}}}}
+| {{coins|{{GEP|Apex hide chaps + 4}} - ({{GEP|Apex leather|24}}+{{GEP|Thread|73}})}}
+| {{coins|({{GEP|Apex hide chaps + 4}} - ({{GEP|Apex leather|24}}+{{GEP|Thread|73}}))/63360}}
+|-
+| [[File:Apex hide vambraces + 4.png]]
+| [[Apex hide vambraces + 4]]
+| 21,120
+| 8
+| 23
+| {{coins|{{GEP|Apex leather|8}}+{{GEP|Thread|23}}}}
+| {{coins|{{GEP|Apex hide vambraces + 4}}}}
+| {{coins|{{GEP|Apex hide vambraces + 4}} - ({{GEP|Apex leather|8}}+{{GEP|Thread|23}})}}
+| {{coins|({{GEP|Apex hide vambraces + 4}} - ({{GEP|Apex leather|8}}+{{GEP|Thread|23}}))/21120}}
+|-
+| [[File:Apex hide boots + 4.png]]
+| [[Apex hide boots + 4]]
+| 21,120
+| 8
+| 23
+| {{coins|{{GEP|Apex leather|8}}+{{GEP|Thread|23}}}}
+| {{coins|{{GEP|Apex hide boots + 4}}}}
+| {{coins|{{GEP|Apex hide boots + 4}} - ({{GEP|Apex leather|8}}+{{GEP|Thread|23}})}}
+| {{coins|({{GEP|Apex hide boots + 4}} - ({{GEP|Apex leather|8}}+{{GEP|Thread|23}}))/21120}}
+|-
+! colspan="2" | Set
+| 253,440
+| 96
+| 291
+| {{coins|{{GEP|Apex leather|96}}+{{GEP|Thread|291}}}}
+| {{coins|{{GEP|Apex hide cowl + 4}}+{{GEP|Apex hide body + 4}}+{{GEP|Apex hide chaps + 4}}+{{GEP|Apex hide vambraces + 4}}+{{GEP|Apex hide boots + 4}}}}
+| {{coins|({{GEP|Apex hide cowl + 4}}+{{GEP|Apex hide body + 4}}+{{GEP|Apex hide chaps + 4}}+{{GEP|Apex hide vambraces + 4}}+{{GEP|Apex hide boots + 4}}) - ({{GEP|Apex leather|96}}+{{GEP|Thread|291}})}}
+| {{coins|((({{GEP|Apex hide cowl + 4}}+{{GEP|Apex hide body + 4}}+{{GEP|Apex hide chaps + 4}}+{{GEP|Apex hide vambraces + 4}}+{{GEP|Apex hide boots + 4}}) - ({{GEP|Apex leather|96}}+{{GEP|Thread|291}}))/253440)}}
+|}
+|-|
++ 5=
+{| class="wikitable"
+! colspan="2" | Piece
+! {{Skill clickpic|Crafting}} XP
+! {{plink|Apex leather|txt=Leather|size=25}}
+! {{plink|Thread|size=25}}
+! Cost of materials
+! Price
+! Profit
+! Profit/XP
+|-
+| [[File:Apex hide cowl + 5.png]]
+| [[Apex hide cowl + 5]]
+| 84,480
+| 32
+| 55
+| {{coins|{{GEP|Apex leather|32}}+{{GEP|Thread|55}}}}
+| {{coins|{{GEP|Apex hide cowl + 5}}}}
+| {{coins|{{GEP|Apex hide cowl + 5}} - ({{GEP|Apex leather|32}}+{{GEP|Thread|55}})}}
+| {{coins|({{GEP|Apex hide cowl + 5}} - ({{GEP|Apex leather|32}}+{{GEP|Thread|55}}))/84480}}
+|-
+| [[File:Apex hide body + 5.png]]
+| [[Apex hide body + 5]]
+| 211,200
+| 80
+| 143
+| {{coins|{{GEP|Apex leather|80}}+{{GEP|Thread|143}}}}
+| {{coins|{{GEP|Apex hide body + 5}}}}
+| {{coins|{{GEP|Apex hide body + 5}} - ({{GEP|Apex leather|80}}+{{GEP|Thread|143}})}}
+| {{coins|({{GEP|Apex hide body + 5}} - ({{GEP|Apex leather|80}}+{{GEP|Thread|143}}))/211200}}
+|-
+| [[File:Apex hide chaps + 5.png]]
+| [[Apex hide chaps + 5]]
+| 126,720
+| 48
+| 85
+| {{coins|{{GEP|Apex leather|48}}+{{GEP|Thread|85}}}}
+| {{coins|{{GEP|Apex hide chaps + 5}}}}
+| {{coins|{{GEP|Apex hide chaps + 5}} - ({{GEP|Apex leather|48}}+{{GEP|Thread|85}})}}
+| {{coins|({{GEP|Apex hide chaps + 5}} - ({{GEP|Apex leather|48}}+{{GEP|Thread|85}}))/126720}}
+|-
+| [[File:Apex hide vambraces + 5.png]]
+| [[Apex hide vambraces + 5]]
+| 42,240
+| 16
+| 27
+| {{coins|{{GEP|Apex leather|16}}+{{GEP|Thread|27}}}}
+| {{coins|{{GEP|Apex hide vambraces + 5}}}}
+| {{coins|{{GEP|Apex hide vambraces + 5}} - ({{GEP|Apex leather|16}}+{{GEP|Thread|27}})}}
+| {{coins|({{GEP|Apex hide vambraces + 5}} - ({{GEP|Apex leather|16}}+{{GEP|Thread|27}}))/42240}}
+|-
+| [[File:Apex hide boots + 5.png]]
+| [[Apex hide boots + 5]]
+| 42,240
+| 16
+| 27
+| {{coins|{{GEP|Apex leather|16}}+{{GEP|Thread|27}}}}
+| {{coins|{{GEP|Apex hide boots + 5}}}}
+| {{coins|{{GEP|Apex hide boots + 5}} - ({{GEP|Apex leather|16}}+{{GEP|Thread|27}})}}
+| {{coins|({{GEP|Apex hide boots + 5}} - ({{GEP|Apex leather|16}}+{{GEP|Thread|27}}))/42240}}
+|-
+! colspan="2" | Set
+| 506,880
+| 192
+| 337
+| {{coins|{{GEP|Apex leather|192}}+{{GEP|Thread|337}}}}
+| {{coins|{{GEP|Apex hide cowl + 5}}+{{GEP|Apex hide body + 5}}+{{GEP|Apex hide chaps + 5}}+{{GEP|Apex hide vambraces + 5}}+{{GEP|Apex hide boots + 5}}}}
+| {{coins|({{GEP|Apex hide cowl + 5}}+{{GEP|Apex hide body + 5}}+{{GEP|Apex hide chaps + 5}}+{{GEP|Apex hide vambraces + 5}}+{{GEP|Apex hide boots + 5}}) - ({{GEP|Apex leather|192}}+{{GEP|Thread|337}})}}
+| {{coins|((({{GEP|Apex hide cowl + 5}}+{{GEP|Apex hide body + 5}}+{{GEP|Apex hide chaps + 5}}+{{GEP|Apex hide vambraces + 5}}+{{GEP|Apex hide boots + 5}}) - ({{GEP|Apex leather|192}}+{{GEP|Thread|337}}))/506880)}}
+|}
+</tabber>
+
+===Level 102+: Exquisite urns===
+The tables below show experience rates for the different types of urns. All experience per hour is an estimate and assumes {{formatnum:{{#vardefineecho:urns|750}}}} urns are made per hour for full urns from scratch, and {{formatnum:{{#vardefineecho:urnsnogem|857}}}} urns are made per hour for if not adding gems. This is base experience without any experience boosts and without taking into account bank time.
+{| class="wikitable sortable"
+! {{sc|Crafting}}<br>level
+! Urn
+! Experience/item<br><sub>(creation)</sub>
+! Experience/item<br><sub>(firing)</sub>
+! Experience/item<br><sub>(adding gem)</sub>
+! Total experience
+! Profit<br><sub>(from scratch)</sub>
+! Profit/XP<br><sub>(from scratch)</sub>
+! Experience/Hour
+! Experience/Hour (no gem)
+|-
+| 102
+| {{plink|Exquisite mining urn (no rune)}}
+| 78
+| 120
+| 120
+| 318
+| {{Coins|{{GEP|Exquisite mining urn (no rune)}} - {{GEP|Soft porcelain clay}} - {{GEP|Jade}}}}
+| {{Coins|({{GEP|Exquisite mining urn (no rune)}} - {{GEP|Soft porcelain clay}} - {{GEP|Jade}}) / 318}}
+| {{formatnum:{{#expr:{{#var:urns}} * 318}}}}
+| {{formatnum:{{#expr:{{#var:urnsnogem}} * (78+120) round 0}}}}
+|-
+| 103
+| {{plink|Exquisite cooking urn (no rune)}}
+| 80.2
+| 123.7
+| 123.7
+| 327.6
+| {{Coins|{{GEP|Exquisite cooking urn (no rune)}} - {{GEP|Soft porcelain clay}} - {{GEP|Red topaz}}}}
+| {{Coins|({{GEP|Exquisite cooking urn (no rune)}} - {{GEP|Soft porcelain clay}} - {{GEP|Red topaz}}) / 327.6}}
+| {{formatnum:{{#expr:{{#var:urns}} * 327.6}}}}
+| {{formatnum:{{#expr:{{#var:urnsnogem}} * (80.2+123.7) round 0}}}}
+|-
+| 104
+| {{plink|Exquisite fishing urn (no rune)}}
+| 81.5
+| 126.4
+| 126.4
+| 334.3
+| {{Coins|{{GEP|Exquisite fishing urn (no rune)}} - {{GEP|Soft porcelain clay}} - {{GEP|Sapphire}}}}
+| {{Coins|({{GEP|Exquisite fishing urn (no rune)}} - {{GEP|Soft porcelain clay}} - {{GEP|Sapphire}}) / 334.3}}
+| {{formatnum:{{#expr:{{#var:urns}} * 334.3}}}}
+| {{formatnum:{{#expr:{{#var:urnsnogem}} * (81.5+126.4) round 0}}}}
+|-
+| 105
+| {{plink|Exquisite smithing urn (no rune)}}
+| 84.7
+| 130
+| 130
+| 344.7
+| {{Coins|{{GEP|Exquisite smithing urn (no rune)}} - {{GEP|Soft porcelain clay}} - {{GEP|Ruby}}}}
+| {{Coins|({{GEP|Exquisite smithing urn (no rune)}} - {{GEP|Soft porcelain clay}} - {{GEP|Ruby}}) / 344.7}}
+| {{formatnum:{{#expr:{{#var:urns}} * 344.7}}}}
+| {{formatnum:{{#expr:{{#var:urnsnogem}} * (84.7+130) round 0}}}}
+|-
+| 106
+| {{plink|Exquisite woodcutting urn (no rune)}}
+| 87
+| 133.1
+| 133.1
+| 353.2
+| {{Coins|{{GEP|Exquisite woodcutting urn (no rune)}} - {{GEP|Soft porcelain clay}} - {{GEP|Diamond}}}}
+| {{Coins|({{GEP|Exquisite woodcutting urn (no rune)}} - {{GEP|Soft porcelain clay}} - {{GEP|Diamond}}) / 353.2}}
+| {{formatnum:{{#expr:{{#var:urns}} * 353.2}}}}
+| {{formatnum:{{#expr:{{#var:urnsnogem}} * (87+133.1) round 0}}}}
+|-
+| 107
+| {{plink|Exquisite runecrafting urn (no rune)}}
+| 90.8
+| 134.9
+| 134.9
+| 360.6
+| {{Coins|{{GEP|Exquisite runecrafting urn (no rune)}} - {{GEP|Soft porcelain clay}} - {{GEP|Dragonstone}}}}
+| {{Coins|({{GEP|Exquisite runecrafting urn (no rune)}} - {{GEP|Soft porcelain clay}} - {{GEP|Dragonstone}}) / 360.6}}
+| {{formatnum:{{#expr:{{#var:urns}} * 360.6}}}}
+| {{formatnum:{{#expr:{{#var:urnsnogem}} * (90.8+134.9) round 0}}}}
+|-
+| 108
+| {{plink|Exquisite divination urn (no rune)}}
+| 92.4
+| 139
+| 139
+| 370.4
+| {{Coins|{{GEP|Exquisite divination urn (no rune)}} - {{GEP|Soft porcelain clay}} - {{GEP|Dragonstone}}}}
+| {{Coins|({{GEP|Exquisite divination urn (no rune)}} - {{GEP|Soft porcelain clay}} - {{GEP|Dragonstone}}) / 370.4}}
+| {{formatnum:{{#expr:{{#var:urns}} * 370.4}}}}
+| {{formatnum:{{#expr:{{#var:urnsnogem}} * (92.4+139) round 0}}}}
+|-
+| 109
+| {{plink|Exquisite hunter urn (no rune)}}
+| 96
+| 141.2
+| 141.2
+| 378.4
+| {{Coins|{{GEP|Exquisite hunter urn (no rune)}} - {{GEP|Soft porcelain clay}} - {{GEP|Opal}}}}
+| {{Coins|({{GEP|Exquisite hunter urn (no rune)}} - {{GEP|Soft porcelain clay}} - {{GEP|Opal}}) / 378.4}}
+| {{formatnum:{{#expr:{{#var:urns}} * 378.4}}}}
+| {{formatnum:{{#expr:{{#var:urnsnogem}} * (96+141.2) round 0}}}}
+|-
+| 110
+| {{plink|Exquisite farming urn (no rune)}}
+| 99
+| 144
+| 144
+| 387
+| {{Coins|{{GEP|Exquisite farming urn (no rune)}} - {{GEP|Soft porcelain clay}} - {{GEP|Emerald}}}}
+| {{Coins|({{GEP|Exquisite farming urn (no rune)}} - {{GEP|Soft porcelain clay}} - {{GEP|Emerald}}) / 387}}
+| {{formatnum:{{#expr:{{#var:urns}} * 387}}}}
+| {{formatnum:{{#expr:{{#var:urnsnogem}} * (99+144) round 0}}}}
+|}
+
+==Alternative training methods==
+===Crafteneering - Level 9+===
+# Start a high complexity dungeoneering floor. Small 1–29, medium 30+
+# Gather as many [[rusty coins]] as possible while completing the dungeon, cutting trees, fishing, opening the chests, and infusing/high alching summoning pouches.
+# Purchase [[Protomastyx hide]] and thread from the [[Smuggler]].
+# Craft [[Protoleather body|Protoleather bodies]] and sell them to the [[Smuggler]] for 420 rusty coins.
+# Repeat until you no longer have enough rusty coins to continue crafting. [[High Level Alchemy]] is slower than selling.
+# Upgrade your [[ring of kinship]] into the [[Ring of kinship (artisan)|artisan]] variant, which gives a chance of saving resources while skilling, with [[Ring of kinship (gatherer)|gatherer]], which gives a chance of gaining resources as a secondary role.
+: The [[Scroll of gathering]] and [[Scroll of Daemonheim]] are somewhat efficient for this method.
+: Adding hides to the ability bar speeds up the process.
+
+With the artisan variant on your ring of kinship maxed, assuming you sell back crafted equipment to the Smuggler, crafting protoleather bodies grants 33.17 xp per hide on average. Assuming it takes ~3 minutes to acquire {{Rusty coins|80000}} and ~1.5 minutes to process bought hides fully, you can expect a rate of up to ~84k base crafting XP per hour. You only need [[Bladed Dive]] as well as double-surge charges to attain rates this high. [[Shadow's Grace]] may improve rates even further.
+
+===Weaving (Clan Citadel)===
+Training on the [[loom (Clan Citadels)|loom]] in a [[Clan Citadel]] (tier 5 or higher) is both free and relatively quick, although it requires active clicking to move between the remaining hotspots and restart the collection action. The experience scales to the players level (see [[loom (Clan Citadels)|this article]] for more details), with higher levels achieving around 120,000 experience per hour for a total of about 200,000 experience each week (assuming the player has achieved a [[Fealty rank|fealty]] of 3). The experience rate is slightly more than half of that of the battlestaff method. The player can complete their cap every [[build tick]] (once a week). Players who have completed over 50% of their cap can also claim some [[bonus experience]] from the Quartermaster, which can go towards any of the skills available in the citadel; a player with level 99 Crafting can claim 55,226 bonus experience for doing this.
+
+There is also the [[Clan cloak]] fealty reward, although most prefer to use this on harder to obtain skills.
+
+===Grinding sandstone with Telekinetic Grind===
+Similar to the [[Money making guide/Making extra fine sand with Telekinetic Grind|Money Making Method]], depending on how fast the player is, over 400,000 Crafting experience can be attained in an hour. The player needs completion of [[Lunar Diplomacy]] and level 85 [[Magic]] to cast [[Telekinetic Grind]]. Due to the amount of sandstone that can be processed in an hour, the player is advised to buy the sandstone from other players, or buy a lot of sandstone before starting the training method. It is worth noting that the method is very click intenstive, without any afk time.
+
+Depending on the pricing of sandstone and extra fine sand, a nice profit can be turned on top of a good amount of Crafting and Magic experience.
+
+===Playing harps - level 75+===
+Playing the [[harp]]s located within the [[Ithell]] district in [[Prifddinas]] offers moderate rates (about 80,000 experience per hour, or 100,000 with [[Voice of Seren]]/[[Artificer's measure]]  as well as a little construction experience) with little attention required. Level 75 Crafting is required to play the harps, and the [[Plague's End]] quest is required to access the city. Playing the harps will yield small amounts of [[harmonic dust]], which is used to craft [[crystal tools]] and [[Crystal equipment|equipment]]. Harps will gradually fall out of tune in increments of 10%, granting only half the harmonic dust at 50% and becoming totally unplayable at 100%; the harp can be tuned again at any time, granting 50 [[construction]] experience for every 10% tuned. For optimal rates, it is recommended to re-tune at 20% out-of-tune.
+
+As many of the products of harmonic dust are highly desirable yet untradeable, incorporating its acquisition into a training plan is generally advisable, since the quantities required result in a fairly large chunk of exp that would be wasted if the player has already reached their crafting goal. For example, most players will want to eventually gather enough dust for the crystal mattock, pickaxe, hatchet, and binding rod, the attuned crystal teleport seed, and the blessed flask shell, for a total of 21,150 harmonic dust, which will take around 20 hours to gather. A minimum of 1,692,000 base crafting experience will be acquired in the process, or up to a maximum of 2,030,400 base exp if all dust is gathered during Voice of Seren or with the Artificer's Measure equipped.
+
+===Red and crystal sandstone - level 89+===
+Players who have level 81 [[Mining]] can mine [[red sandstone]] from the [[Oo'glog red sandstone]] and from the [[Sophanem red sandstone]] after completing the [[Desert achievements#Elite achievements|elite Desert achievements]]. The red sandstone can then be made into robust glass (there is no requirement for this step as it grants no experience) on a [[robust glass machine]]. Players with level 89 Crafting can then blow the glass into potion [[Potion flask|flasks]], granting 100 experience per flask. This is also a good source of money, since each flask sells for {{Coins|{{GEP|Potion flask}}}} on the Grand Exchange.
+
+Players with level 81 Mining who have completed the [[Plague's End]] quest can mine [[crystal-flecked sandstone]] in the [[Ithell crystal sandstone]] mine in the [[Ithell district]] of [[Prifddinas]]. They are crafted in an identical fashion to regular flasks and give 150 experience each. Crafting [[Crystal glass]] or [[Robust glass]] requires the completion of the quest [[As a First Resort]]. Crafting in Ithell when the [[Voice of Seren]] is active will grant 20% more base Crafting XP from crafting crystal flasks. Players with level 115 [[Dungeoneering]] can mine in the [[Edimmu resource dungeon]] at a slightly faster rate. While they offer more experience than regular flasks, they are considerably lower in price at {{Coins|{{GEP|Crystal flask}}}} each.
+
+Players often keep the molten glass until [[Double XP]] to maximise the experience gained. However, this is not recommended due to other methods such as [[black dragonhide shield]]s being much faster.
+
+===Player-owned port - level 90+===
+{{Main|Player-owned port}}
+While this is not a consistent method of training, players who have acquired [[Lacquer]] from voyages can craft both tradeable and untradeable tier-85 [[ranged armour]], yielding 10,000 experience for the hood, 20,000 for the legs, and 30,000 for the body. Players can also make a [[Reefwalker's cape]] and a [[Leviathan ring]] from [[koi scales]] and [[pearls]] respectively, each granting 10,000 experience. Note that this experience is gained in the normal way, so things like [[bonus experience]], [[experience-boosting set]]s, and other such items will increase the experience gained. Both superior and regular gear grant the same experience, and the tradeable armour is also an excellent source of money. Since it has a high XP rate with strictly limited inputs, it is an excellent candidate for [[double XP]] events.
+
+===Gate of Elidinis (skilling boss)===
+{{:The Gate of Elidinis/Crafting}}
+
+==Useful items and equipment==
+{| class="wikitable sortable align-center-1 align-center-4 align-center-6"
+! colspan="2" style="min-width: 200px;" | Item
+! Effect
+! Slot
+! class="unsortable" | Description
+! Requirements
+|- class="sortbottom"
+| data-sort-value="Artisan's outfit" | {{nowrap|{{plinkp|Artisan's bandana}} {{plinkp|Artisan's top}}<br>{{plinkp|Artisan's legs}} {{plinkp|Artisan's gloves}}<br>{{plinkp|Artisan's boots}}}}
+| [[Artisan's outfit]]
+| +1 to 6% XP 
+| {{nowrap|{{plinkp|Head slot|size=30}} {{plinkp|Torso slot|size=30}}<br>{{plinkp|Legs slot|size=30}} {{plinkp|gloves slot|size=30}}<br>{{plinkp|Feet slot|size=30}}}}
+| Provides a 1% experience boost per worn piece of the set. Wearing the full set provides a 6% experience boost.
+| None
+|-
+| {{plinkp|Tool belt|pic=Tool belt icon}}
+| [[Tool belt]]
+| Store tools
+| {{NA}}
+| Many items used for Crafting are stored on the tool belt by default and don't need to be carried in the inventory. This includes a [[chisel]], a [[needle]], a [[glassblowing pipe]] and most [[moulds]].
+| None
+|-
+| [[File:Amulet of Offerings.png|frameless]]
+| [[Amulet of Offerings]]
+| +3% XP
+| [[File:Neck slot.png|frameless]]
+| Grants Artisan's Acolyte: 3% experience boost 
+| [[Ode of the Devourer]]
+|- class="sortbottom"
+! colspan="6" | Low priority
+|-
+| {{plinkp|Scroll of dexterity}}
+| [[Scroll of dexterity]]
+| Chance to save crafting materials
+| {{NA}}
+| High chance to save a material when crafting an item that requires three or more. See the [[Scroll of dexterity]] page for details.
+| {{sc|Crafting|60}}<br>{{sc|Dungeoneering|60}}
+|-
+| {{plinkp|Modified artisan's bandana}}
+| [[Modified artisan's bandana]]
+| 5% chance to save crafting material
+| {{plinkp|Head slot|size=30}}
+| Provides a 5% chance to save a piece of leather, hide, or cloth per item crafted, alongside a 1% experience boost in Crafting.
+| None
+|-
+| {{plinkp|Crafting cape}} {{plinkp|Crafting cape (t)}}
+| [[Crafting cape]]
+| Unlimited thread
+| {{plinkp|Back slot|size=30}}
+| Provides unlimited [[thread]] and removes the need for thread when crafting leather, and provides a 0.75% chance to cut all gems of the same type in the player's inventory at once.
+| {{sc|Crafting|99}}
+|-
+| {{plinkp|Amulet of the expert}}
+| [[Amulet of the expert]]
+| Extra progress per action while [[Starbloom robes (adorned)|adorning starbloom robes]] and [[Apex hide armour (adorned)|adorning apex hide armour]]
+| {{plinkp|Neck slot|size=30}}
+| Each action generates 20% extra progress. Has 250 charges.
+| None
+|-
+| {{plinkp|Amulet of Artisan's Offerings}}
+| [[Amulet of Artisan's Offerings]]
+| +10% XP
+| {{plinkp|Neck slot|size=30}}
+| Provides 10% more base XP per item crafted, at the cost of destroying the crafted item. Initially has 1,000 charges and uses 1 charge per action. Can be recharged with [[moonstone]]s or [[moonstone dust]].
+| [[Ode of the Devourer]]
+|-
+| {{plinkp|Artificer's measure}}
+| [[Artificer's measure]]
+| +5% XP
+| {{plinkp|Off-hand slot|size=30}}
+| Grants the ''[[Artificer's Measure (status)|Artificer's Measure]]'' buff whenever the effect of the [[scroll of dexterity]] activates, increasing Crafting experience by 0.5% for 5 minutes. This can stack and refresh up to 10 times for 5% more experience. The chances of the scroll of dexterity activating is multiplied by 1.25 while it's equipped.
+Also grants a 5% chance to duplicate any manufactured items while [[Crafting#Glassblowing|glassblowing]] and forming [[urns]]. This bonus also works when crafting [[potion flask]]s, [[crystal flask]]s, and [[Ogre flask (empty)|ogre flasks]]. Duplicated items are sent to the bank if the inventory is full.
+| {{sc|Crafting|99}}<br>{{sc|Archaeology|102}}<br>{{sc|Dungeoneering|40}}<br>Partial completion of [[Legacy of Seergaze]]
+|-
+| {{plinkp|Brooch of the Gods}}
+| [[Brooch of the Gods]]
+| Increase material saving chance
+| {{plinkp|Pocket slot|size=30}}
+| Increases the effects of the [[scroll of dexterity]]. If [[Invention]] has been unlocked, it will also regularly spawn [[divine blessing]]s, which give [[Materials|Invention component]]s.
+| None
+|-
+| {{plinkp|Crafting potion|pic=Crafting potion (3)}}
+| [[Crafting potion]]
+| +3 Crafting levels
+| {{plinkp|Herblore|size=30}}
+| Temporarily grants a +3 level boost to Crafting, allowing the player to craft items above their level.
+| None
+|}
+
+===Generic experience boosts===
+Most experience-boosting effects that apply to all skills also apply to Crafting. This includes but is not limited to the following boosts: 
+{{Generic experience boosts|inspire=genius}}
+
+==Quests for Crafting experience==
+{{Main|Quests/Experience rewards#Crafting}}
+<!-- Edit at Template:Crafting Experience Rewards table -->
+{{Crafting Experience Rewards table}}
+
+{{Training guides}}
+[[Category:Crafting]]

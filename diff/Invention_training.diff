@@ -1,0 +1,25 @@
+--- Invention training @ 37291177 (2026-11-23T21:23:32Z)
++++ Invention training @ 37343876 (2026-12-14T18:19:50Z)
+@@ -106,6 +106,13 @@
+ 
+ To level augmented combat items, you must use them in combat. The higher the combat experience gained, the higher the Invention experience, so you should partake in combat that grants high experience rates.
+ 
++====Obtaining materials====
++The largest hurdle with starting Invention is obtaining [[Materials|materials]], which are obtained by disassembling items. When starting out, junk rates are generally high, but this becomes easier as you unlock [[Junk chance reduction|junk chance reduction]]. The fastest way to level Invention is by purchasing the completed items you need from the Grand Exchange. However, you may want to begin working on having materials readily available, so that you may craft items yourself.
++
++To get started with obtaining materials, conducting a few [[Materials#Shop_runs|shop runs]] can build a starting amount. Visit each of these shops daily, purchase all of the items each shop has, and disassemble all of them. If you have [[Managing Miscellania]] unlocked, it is a good idea to set it to wood and one other resource, as the [[maple logs]] you receive are a great source of [[simple parts]] and can be easily managed at Fort Forinthry. For other methods of gathering, common items that are disassembled in early Invention are [[maple logs]], [[acacia logs]], or [[magic logs]] for [[simple parts]], crafting [[Ring of slaying|rings of slaying]] for [[precious components]] and [[enhancing components]], fletching strung [[shortbow|shortbows]] for [[tensile parts]] and [[dextrous components]], and [[summoning pouches]] for [[powerful components]]. More efficient methods for obtaining materials will be introduced as you level up Invention.
++
++The [[Scavenging]] perk for obtaining more expensive materials is also recommended for early Invention. Once you have an augmented weapon or augmented armour, either purchase or craft a [[weapon gizmo]] or [[armour gizmo]]. If you are missing materials for crafting, navigate to the [[Calculator:Disassembly by material|calculator]], select the material you are missing, and disassemble the items listed. Once the gizmo is obtained, fill the gizmo with one of the [[Scavenging#Suggested_gizmos|suggested]] layout of materials. If successful, you will have a Scavenging perk you can apply to your weapon or armour. To obtain materials quickly with Scavenging, kill low-level monsters that respawn rapidly, such as in the cow pens in [[Taverley]], the creatures of the [[Lumbridge Catacombs]], or [[Black Knight|Black Knights]] in the [[Taverley Dungeon]] if you are working on unlocking the [[White Knight Master Armoury]] for shop runs.
++
+ ====Divine charge crafting====
+ A cost-effective but slow method for training Invention is to mass-disassemble common items for [[simple parts]] and then craft [[Divine charge|divine charges]] with them. Items such as [[magic logs]] have extremely low junk chances and will disassemble almost 1:1 into simple parts while providing 2 Invention experience per item. Crafting divine charges with 20 simple parts and a number of divine energy (such as 225 Incandescent energy) will yield 220 Invention experience and 80 Divination experience, and the resulting charge can sell on the Grand Exchange for a small profit.
+ 
+@@ -221,7 +228,7 @@
+ *{{plink|Dragon mattock}}
+ *{{plink|Crystal mattock}}
+ *{{plink|Imcando mattock}} 
+-*{{plink|Mattock of Time and Space}}
++*{{plink|Mattock of time and space}}
+ *{{plink|Guildmaster Tony's mattock}}
+ |
+ *Excavating [[excavation hotspot]]s

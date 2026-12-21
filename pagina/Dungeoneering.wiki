@@ -1,0 +1,1693 @@
+{{Otheruses|def=no|a list of all requirements and unlockables within the Dungeoneering skill|Dungeoneering/Level up table}}
+{{Official world|f2p=7|p2p=77}}
+{{Has skill guide|members=Pay-to-play Dungeoneering training|free=Free-to-play Dungeoneering training}}
+{{Infobox Skill
+|image = [[File:Dungeoneering-icon.png]]
+|AKA = DG, Dung
+|release = [[12 April]] [[2010]]
+|update = Dungeoneering Skill!
+|members = No
+|type = Support
+|max = 120
+}}
+[[File:Dungeoneering detail.png|left]]
+{{Listen
+|filename = Dungeoneering Level Up! (1-49).ogg
+|align = right
+|desc = 
+|title = Dungeoneering level up jingle (1-49)
+}}
+{{Listen
+|filename = Dungeoneering Level Up! (50-120).ogg
+|align = right
+|desc = 
+|title = Dungeoneering level up jingle (50-120)
+}}
+'''Dungeoneering''' is a support [[skill]] that primarily consists of exploring dungeons, most significantly the old [[dragonkin]] stronghold known by the [[Fremennik]] as [[Daemonheim]]. Players explore—and survive—the depths of Daemonheim by solving [[Dungeoneering/Puzzles|puzzles]], unlocking [[Dungeoneering/Doors|doors]], fighting monsters and [[Dungeoneering/Bosses|bosses]], and using every [[Skills|skill]] to progress through a floor. It is open to both [[free-to-play]] players and [[members]]. The depths of Daemonheim contain a dungeon of 60 floors with six different themes: [[Frozen floor|Frozen]], [[Abandoned 1 floor|Abandoned I]], [[Furnished floor|Furnished]], [[Abandoned 2 floor|Abandoned II]], [[Occult floor|Occult]], and [[Warped floor|Warped]].
+
+Players can train this skill solo or in a team of up to five people within Daemonheim. Due to the nature of this skill, teams can complete floors faster than solo players. While completing these dungeons, players may also earn experience in other skills by accomplishing various skill-related activities. The items and skilling materials involved are all different to their counterparts on the surface.
+
+Besides the [[warped stone]] and [[Golden rock (Dungeoneering)|golden rock]]s, no items created or found within Daemonheim can be removed from the dungeon; likewise, no items obtained or created on surface can be taken into Daemonheim, with the exceptions of the [[ring of kinship]], any variant of the [[Dungeoneering cape]], the [[orb of oculus]], and a handful of various experience or cosmetic items.
+
+Although other skills offer [[true skill mastery]], Dungeoneering was the first skill that offered actual obtainable levels past 99 and remained the only one for over five years until the release of [[Invention]].
+{{Skill minimum rank|Dungeoneering}} {{Skill 99s|Dungeoneering}} {{Skill 120s|date=no|Dungeoneering}}
+
+The skill is trained mainly within the dungeons of Daemonheim. However, there are other ways to train Dungeoneering, such as [[elite dungeons]], [[Fremennik Sagas]], and [[Sinkholes]].
+
+==Getting started==
+[[File:Entrance to Daemonheim.png|thumb|The entrance to Daemonheim]]
+To train Dungeoneering in [[Daemonheim]], players need to travel to its location—a huge peninsula off the east coast of the [[Wilderness]]. It can be reached by any of the following:
+* The teleport option on the [[ring of kinship]]. The ring is obtained from the [[Dungeoneering tutor]] at the castle entrance, so players have to first reach Daemonheim by some other means to unlock this method.
+* [[Dungeoneering portal]], a portal at the northeast corner of the [[Tower of Voices]], next to the [[clan portal]] and [[port portal]]. Players must have completed [[Plague's End]] to use this method.
+* [[Communication device]], an item gained at the start of the quest [[Dishonour among Thieves]]. The player can use the device to teleport to [[Zamorak's hideout]] and then a second time to exit the hideout to Daemonheim. 
+* On foot through the Wilderness to the east. Players [[Skull (status)|opted-in to PvP]] should be cautious of player killers, although there's no need to take any items one might lose on death.
+
+==Delving into Daemonheim==
+===Starting a dungeon===
+[[File:Ring of kinship detail.png|right|150px]]
+The [[ring of kinship]] is required to start or join a dungeon party in Daemonheim. The ring can be acquired or reclaimed by talking to the [[Dungeoneering tutor]] across from the [[Fremennik banker]].
+
+Within the castle courtyard, there are two [[Dungeon entrance (Daemonheim)|dungeon entrances]] in the south-eastern and south-western walls of the entryway which players may enter to start a dungeon on the selected floor and with the party they have formed with the ring of kinship.
+
+===Preparing for a dungeon===
+[[File:Daemonheim dungeons entrance and exit.png|thumb|Entrance to the dungeons]]
+To begin a dungeon, players must dismiss their follower if they have one.
+
+====Allowed items====
+Players may start a dungeon with any [[items]], but most items get hidden while dungeoneering. The following items from outside are allowed to be used while dungeoneering:
+
+* [[Ring of kinship]]
+* All variants of the [[Dungeoneering cape]] and the [[Dungeoneering master cape]]
+* [[Orb of oculus]]
+* All [[pendant of skill|pendants of skill]] and [[prismatic pendant]]s
+* [[Mad necklace]]
+* [[Pumpkin amulet]]
+* [[Christmas pudding amulet]]
+* [[Heartbreak pendant]] and [[Lovestruck pendant]]
+* [[Support monkey trinket]]
+* [[Dungeoneering lock melter]]s
+* [[Tainted shard]]
+
+The [[gorajan trailblazer outfit]] do not need to be worn or in the backpack for a player to gain set effects. Those effects can be gained by keeping these items in the bank or [[Diango's Item Retrieval]].
+
+==Making a party==
+To begin hosting a dungeon, the player must choose the option "Open Party Interface" from the ring of kinship. This opens an interface where the dungeon's '''floor''' and '''complexity''' can be set, among other options. Party size can be between 1 and 5, depending on the number of players participating.
+
+The '''party size difficulty''' and '''dungeon size''' are set upon beginning a dungeon at either entrance.
+
+To solo a dungeon, a player must still form a party (they will be the only party member). The player can then begin a floor by climbing down the southeastern or southwestern entrance.
+
+To join a player's party, another player must invite that player. The invitation will show up in the chat box. Click on the invitation to see details about the party and to accept or decline the invitation.
+
+<gallery mode="packed" heights="190">
+File:Dungeoneering party interface.png|The party forming interface
+File:Dungeon party invite interface.png|The party invite interface
+</gallery>
+
+===Floor===
+[[File:Dungeoneering floor selection interface.png|thumb|The interface for selecting a floor]]
+{{Main|Dungeoneering floors}}
+There are 60 floors to Daemonheim. The higher the floor, the greater the base XP upon completion, and the higher the level of the enemies and overall difficulty. To unlock a floor, the player must have the requisite Dungeoneering level and clear the previous floor. For example, if a player with level 38 Dungeoneering completes floor 19 and later reaches level 39, they must complete floor 19 again to unlock floor 20.
+
+The accessible floors of every player in a party are shown in separate columns in the Party interface. A floor is only suitable for a dungeon if it is accessible to the entire party.
+
+Completing unique floors will grant the player a series of stacking buffs. Per 5 unique completed floors, the player will receive the following stacking buffs:
+* +1% Death Penalty Reduction (max 12%)
+* +2% Extra Resource Chance (max 24%)
+* +1% Skilling XP Boost (max 12%)
+* +1% Damage Reduction (max 12%)
+* +25% Floor XP Boost (max 300%)
+
+Columns in the floor selection interface are assigned tick marks to display whether the player has completed the corresponding floor. Completing an already-completed floor will count towards completing a different floor of the same theme (e.g., ''Frozen, Abandoned 1'') if any remain uncompleted.
+
+===Complexity===
+[[File:Dungeoneering complexity selection interface.png|thumb|The interface for selecting the complexity]]
+Dungeons can be divided into two types of [[complexity]]: low complexity and high complexity, which determines whether they involve only combat. High complexity enables more features within the dungeon, such as puzzles, skilling nodes, and the [[Shop (Smuggler)|Smuggler's shop]]. Entering a dungeon in low complexity incurs a -75% experience penalty, while high complexity has no such penalty.
+
+When players first start Dungeoneering, only low complexity will be unlocked. Players must complete at least one dungeon on low complexity before they can unlock high complexity.
+
+===Party size difficulty===
+[[File:Dungeoneering floor settings interface.png|thumb|The interface for setting several floor settings]]
+Every dungeon is designed for a specific number of players, ranging from 1 to 5. This number affects drops, the combat levels of the monsters, the players required for puzzles, and even characteristics of the boss.
+
+The party leader can manually set the number of players the dungeon is built for when beginning a floor. It is not possible to set the number higher than the amount of party members.
+
+===Dungeon size===
+Dungeons are generated in a small, medium, or large size. This reflects the size of the grid of rooms. A dungeon will often contain fewer rooms than the maximum possible from that grid. Dungeon size is a major factor in experience rewarded upon completion.
+{| class="wikitable"
+!
+!Grid size
+!Min. rooms
+!Max. rooms
+!XP modifier
+|-
+|Small
+|4x4
+|10
+|16
+| +0%
+|-
+|Medium
+|4x8
+|23
+|32
+| +250%
+|-
+|Large
+|8x8
+|50
+|64
+| +500%
+|}
+
+The medium or large size can only be selected with high complexity.
+
+====Suggested dungeon size====
+Completing floors on large difficulty awards more direct experience per floor. However, mediums and small dungeons can be completed much faster. This can be combined by quickly completing floors that give low base experience on small, and then completing medium or large dungeons for higher-experience floors where the XP modifier is more significant.
+
+The player should not be afraid to experiment with dungeon settings, as there are many factors that affect overall efficiency.
+
+===Hard mode===
+{{Main|Dungeoneering/Hard mode}}
+[[Dungeoneering/Hard mode|Hard mode]] is unlocked after completing the [[elite Daemonheim achievements]]. It is a Dungeoneering feature that was released 10 September 2013. It is available for high complexity dungeons only and makes the dungeon as difficult as it can randomly be. When soloing, hard mode floors are restricted to medium size dungeons.
+
+[[Thok of Daemonheim]] will show players the list of floors completed in hard mode.
+
+===Boss selection===
+If the [[easy Daemonheim achievements]] have been completed, then the player can choose once per day to face a specific boss. Though the boss chosen must be a valid choice for that specific floor, this freedom can still allow the player to face a slightly easier boss, a faster boss, or a boss that has a specific drop the player is looking for.
+
+<gallery mode="packed" heights="190">
+File:Dungeoneering boss selection interface.png|Choosing a boss to face
+</gallery>
+
+==Dungeon basics==
+The ultimate goal in delving a dungeon is to locate the boss and defeat it, granting access to the exit ladder. To find the boss, players must venture into different rooms by defeating monsters, solving puzzles, and unlocking the doors.
+
+===Rooms===
+{{Main|Dungeoneering/Rooms}}
+====Starting room====
+[[File:Frozen start.png|thumb|Starting room on a Frozen floor in high complexity]]
+When the delve begins, all players will be transported to the dungeon's starting room. The key features are:
+
+; All complexity
+* The [[Smuggler]] provides information on that floor's boss once the boss room has been found, and guides players through dungeoneering. Any item can be used on the Smuggler, prompting him to explain its purpose in the dungeons.
+** "Change my starting items" - Players can talk to the Smuggler to switch between receiving coins or receiving a set of feathers, rune essence, and antipoison. It is recommended to switch from coins to these items to speed up the start of the floor.
+* The starting equipment tables. Relatively low-level equipment, [[Dungeoneering/Cooking|food]], [[Rune essence (Dungeoneering)|rune essence]], and modest stacks of coins can be claimed here.
+
+; High complexity only
+* The [[Shop (Smuggler)|Smuggler shop]]. Items and commodities can be purchased from him using [[rusty coins]] earned within the dungeon.
+* The [[group gatestone portal]] (only available on high complexity). Accessible through one of the walls, this portal allows players to teleport to the [[group gatestone]].
+** With the correct materials and required [[Construction]] level, the portal may be replaced with a variety of other facilities. See [[Dungeoneering/Construction]].
+* A [[Runecrafting altar (Dungeoneering)|runecrafting altar]]. Unlike runecrafting altars on the surface, altars in Daemonheim are able to craft any [[elemental runes|elemental rune]], [[catalytic runes|catalytic rune]], and [[necrotic runes|necrotic rune]] except [[Armadyl rune|Armadyl]] and [[time rune]]s, provided the player has the required [[Runecrafting]] level. Further altars may be found elsewhere in the dungeon.
+* A [[Summoning obelisk]]. Functions like a standard summoning obelisk, although restricted to Dungeoneering-specific pouches and scrolls. Further obelisks may be found elsewhere in the dungeon.
+* The Divination [[Energy rift (Dungeoneering)|energy rift]]. Unlike the obelisk or altar, this crater is the only one in the dungeon. Harvested memories can be refined here.
+* The Daemonheim ritual site, where players can perform [[Dungeoneering/Rituals|rituals]] to create [[Necromancy]] equipment or supplies.
+* A [[Furnace (Dungeoneering)|furnace]] with [[Anvil (Dungeoneering)|anvil]]s.
+* A [[Spinning wheel (Dungeoneering)|spinning wheel]].
+* A [[water trough]].
+
+In all complexity, casting the [[Dungeon Home Teleport]] spell (commonly abbreviated as "ht") sends the player to the starting room for free.
+
+====Challenge rooms====
+{{Main|Dungeoneering/Puzzles}}
+[[File:Icy pressure pad.png|thumb|Challenge room with icy pressure pads]]
+In addition to regular monster-filled rooms, a dungeon may contain one or more challenge rooms with a puzzle. These puzzles range in difficulty and complexity. Many puzzles require certain skill levels to be performed and accomplished, and others may cause the players to suffer damage if the puzzle was not done properly.
+
+===Doors===
+{{main|Dungeoneering/Doors}}
+[[File:Dungeoneering - Key and Page.png|thumb|A [[gold crescent key]] on the floor receiving a lootbeam]]
+Players progress through the dungeon by entering rooms through '''doors'''. However, there are different types of doors with different criteria to permit access.
+
+* A basic door. These doors have no requirements for entry, and players may pass through them automatically.
+* A [[guardian door]]. These doors remain locked until all hostile monsters within have been killed. Guardian doors will relock if a [[Reborn warrior (Daemonheim)|reborn warrior]] teleports into the room. These doors are responsible for the majority of combat within Dungeoneering.
+* A key door. These doors are locked unless the party possesses the required '''key'''. Keys can be found on the ground throughout the dungeon. These keys follow the template of having a random colour and shape, both chosen from a list of predefined configurations. Note that within a dungeon, there is only one door for every key and vice versa. See [[Dungeoneering keys]] for more information.
+* A skill door. These doors suffer various blockages that can be cleared with a sufficient level in a required skill. See [[Dungeoneering/Doors]] for a full list of these doors.
+* A puzzle door. These doors require completion of a puzzle before they will unlock. In some cases, a puzzle is required to simply access a door, which may be a door of any other type except a Key door. See [[Dungeoneering/Puzzles]] for a full list and techniques for each puzzle.
+
+When a door has not yet been opened by anyone in the party, the first attempt to open it will reveal the room on the other side, and the player will not enter. It is the second attempt in which the player enters.
+
+===Monsters===
+{{main|Dungeoneering/Monsters}}
+
+===Bosses===
+{{main|Dungeoneering/Bosses}}
+[[File:Behemoth fight.png|thumb|A player fighting a [[Gluttonous behemoth]]]]
+Players must defeat the boss in order to complete the floor.
+
+Once you enter a boss room it will be nearly impossible to exit through the door during the fight. It's highly recommended that you create a gatestone before entering the boss room to minimise the number of deaths. You should always determine what the boss is instead of rushing into it. There are a couple of bosses, such as the Luminescent Icefiend, which you cannot even teleport out of, so make sure you're ready for a fight.
+
+{{:Dungeoneering/Bosses/Table}}
+
+==Gameplay==
+===Items===
+* When Dungeoneering, the player has a [[Dungeoneering/Tool belt|separate tool belt]]. Basic tools can be purchased from the Smuggler. Higher-level pickaxes and hatchets may be smithed or obtained as drops. If a player binds a higher-level tool than they can use, it functions as the highest-level tool they could use at their level.
+* All [[armour]], [[weapon]]s, [[runes]], ammunition, food, and other supplies necessary will be provided, can be made by players using resources found in the dungeon, or received as drops from monsters and bosses. Tier 99 equipment can only be obtained as a boss drop.
+** Every boss will only drop one or two types of equipment. These bosses can be targeted by players seeking high-level items to bind. See [[Dungeoneering#Bosses]] for which bosses drop which items.
+* Upon quitting a dungeon or logging out, all the player's non-bound items are dropped where they left. Gatestones, however, are destroyed.
+* Dropped items appear immediately to all players. This includes monster drops (with the exception of [[Slayer drops]]), items dropped from the inventory, and items abandoned upon quitting a dungeon. 
+* Dropped items take much longer to vanish with time than they normally do in the ''RuneScape'' overworld. The only items that will vanish normally are ashes, bones dropped by a player, and burnt food.
+
+===Equipment===
+{{Main|Dungeoneering/Equipment}}
+Combat while Dungeoneering consists of the four combat styles: [[Magic]], [[Ranged]], [[Melee]], and [[Necromancy]]. Daemonheim has its own spellbook with a combination of [[standard spells]] and [[lunar spells]] for combat.
+
+Only weapons specific to Dungeoneering can be used. All can be player-made, provided the resources can be found or bought and players have a high enough skill to smith, fletch and/or craft them, besides Primal, Sagittarian, Celestial, and Necrotic equipment, which can only be obtained from boss drops.
+
+The order in which monsters are preferably killed is usually [[Mysterious shade|shades]], mages, rangers, and warriors. With this in mind the keyer should "mark" targets due to their damage ratio and position in the room.
+
+This is based on the [[shadow silk hood]]'s ability to hide the wearer from all humanoids except [[forgotten mage|mages]] and [[necromancer]]s. Thus it would make sense that a team with hooded players would use the hood's concealment effect to their advantage. Even if you don't have a hood yet, someday you may get one from a [[night spider]], and learning to take out monsters in this order will not only help you in the future, but will help your team in the present. It also benefits those wearing metal armour, since mages pose the greatest threat to them.
+
+===Food===
+{{See also|Dungeoneering/Cooking#Food}}
+Most food available in the dungeon are fish, cave potatoes, and mushrooms. Free-to-play players can only access raw and cooked fish, and [[Banana (Dungeoneering)|banana]]s using the [[Bones to Bananas]] spell.
+
+Food in low complexity dungeons can only be obtained by killing monsters, and the food consists of cooked fish as well as bananas. In high complexity dungeons, players can obtain food and raw fish by fishing them, obtaining loot from defeated enemies, and purchasing from the [[Smuggler]].
+
+In members' world, cave potatoes and mushroom seeds are found by killing monsters and purchasing from the Smuggler. As players progress through the dungeon, they will be able to grow and cook cave potatoes, which they can then combine with fish and/or mushrooms to form more complex foods.
+
+For example, raw cave potatoes and mushrooms are grown in a [[Farming patch (Dungeoneering)|farming patch]] and take about 1 minute to grow. They can be cooked either on a [[Cooking range (Dungeoneering)|cooking range]] or on a player-made fire, although in the latter case there is a significantly increased chance of burning them. They can then be topped with fish and/or mushrooms. There are two kinds of mushroom, [[gissel mushroom]] and [[edicap mushroom]], which heal 75 and 625 [[life points]] respectively. [[Gissel mushroom spore]]s require level 34 [[Farming]], and [[edicap mushroom spore]]s require level 68 Farming to plant. Combined foods prepared in this way heal for slightly more than the sum of their components.
+
+Food items may also be used with other players to heal them. Without upgrading the medic role of the ring of kinship, food can heal 100% of its normal amount of life points. They will get a message saying "[Player's name] gives you a [food item name], which you eat." This will terminate both player's action of attacking, and temporarily stop both from moving. If the recipient already has full life points, the other player will get a message saying "As tasty as a [type of food] is, [player's name] already has full life points".
+
+===Spellbook===
+{{Main|Dungeoneering/Magic#Spells}}
+[[File:Dungeoneering spellbook.png|right]]
+The spellbook contains a combination of the [[standard spells]] and [[lunar spells]]. There are six exclusive spells which help players teleport around while Dungeoneering: [[Dungeon Home Teleport]], [[Create Gatestone]], [[Create Gatestone 2]], [[Gatestone Teleport]], [[Gatestone 2 Teleport]], and [[Group Gatestone Teleport]].
+
+The requirements for unlocking the standard and lunar spells are the same as those in the overworld, it simply eliminates the need to switch the spellbook.
+
+===Gatestones===
+A gatestone is an item that, when dropped, allows the player to teleport to it from anywhere in the dungeon, except under very rare circumstances. This teleportation is ''extremely'' important for clearing floors quickly.
+
+There are three types of gatestones:
+* The [[group gatestone]] (commonly abbreviated "ggs" and only available on high complexity). The party leader is given this gatestone by default at the start of a dungeon. It may be traded and dropped as the party wishes. This gatestone can be teleported to via the [[group gatestone portal]] or, more conveniently, the [[Group Gatestone Teleport]] spell, requiring 42 [[Magic]] and 3 [[Law rune (Dungeoneering)|law rune]]s.
+* The personal [[gatestone]] (commonly abbreviated "pg"). This gatestone is not given at the start of a dungeon and must be created with the [[Create Gatestone]] spell, requiring 32 Magic and 3 [[Cosmic rune (Dungeoneering)|cosmic rune]]s. When dropped, the gatestone is visible only to the player who placed it. It cannot be traded. The player may teleport to their gatestone with the [[Gatestone Teleport]] spell.
+* The [[gatestone 2]] (commonly abbreviated "pg"). This gatestone is a second personal gatestone, unlocked after completion of the [[elite Daemonheim achievements]]. Unlike the Create Gatestone spell, the [[Create Gatestone 2]] spell requires no runes. Both gatestones can be created and dropped separately. The player may teleport to their second gatestone with the [[Gatestone Teleport 2]] spell, requiring 90 [[Magic]].
+
+It is recommended to place gatestones near doors that require keys that have yet to be obtained, or in branching parts of the dungeon far from the starting room.
+
+===Binding items===
+[[File:Dungeoneering bound items setup interface.png|thumb|The bound items interface]]
+When beginning to train Dungeoneering, players on high complexity will begin every dungeon with only their ring of kinship, except for the party leader, who is given the [[group gatestone]]. However, players can '''bind''' certain items — that is, they will appear either equipped, in the player's backpack, or in the '''bound items''' at the start of every dungeon. Players can only bind items that they find within Daemonheim — they cannot bind items from the surface. To bind an item, right-click an item and then click "Bind".
+
+The items that may be bound are:
+* Any main-hand, off-hand, and two-handed weapon
+* A piece of armour or jewellery
+* Two ammunition binds, each consisting of a stack of arrows, a stack of runes, or a stack of ectoplasm (up to 125, or 225 with completion of [[Salt in the Wound]]). A stack does not need to be bound at once; for example, if a player has 125 arrows bound and then completes Salt in the Wound, they may obtain 100 more arrows of the same type and add them to the bound stack.
+* A potion (with completion of the [[medium Daemonheim achievements]])
+
+Potions and ammunition are given their own bind slots separate from the rest — they do not take up slots in the regular bound items.
+
+All bound items are identifiable as having a ''(b)'' appended to their name. All of a player's bound items are viewable in their bound setup, which is accessible from the [[Smuggler]]. Although the bound items holds up to 14 items or, if the player has completed the [[hard Daemonheim achievements]], 16, the player can only carry a small number of those items at once: their active bound item limit. That number increases with a higher Dungeoneering level.
+
+{| class="wikitable"
+|+Level requirement for binding
+!{{sc|Dungeoneering}} level
+!Members
+!Active bound items
+|-
+|1
+|{{Members|no}}
+|1 (2 if using an off-hand item)
+|-
+|20
+|{{Members|no}}
+|2 (3 if using an off-hand item)
+|-
+|50
+|{{Members|no}}
+|3 (4 if using an off-hand item)
+|-
+|90
+|{{Members|yes}}
+|4 (5 if using an off-hand item)
+|-
+|120
+|{{Members|yes}}
+|5 (6 if using an off-hand item)
+|}
+
+The bind pool also offers four loadouts for the player to create and wear while Dungeoneering. Each loadout is limited by the amount of binds a player may carry at once. A loadout is set by dragging bound items from the pool and onto the loadout's spaces. The same item may be used on more than one loadout. Potions and ammunition binds cannot be included in a loadout as they are carried automatically, and thus, neither ammunition nor potion binds count towards a player's active bound item count.
+
+One loadout may be marked with the check mark to the left of the interface to select that loadout as the default upon starting a dungeon. Items in that loadout will be equipped on the player, and if two bound items compete for the same slot, the unworn item will be placed in their inventory. Other loadouts may be temporarily adopted during a dungeon by clicking the respective white arrow to the loadout's right.
+
+Bound items cannot be traded, sold, or alchemised, and to unbind an item is to destroy it permanently. The only way to reclaim an item is to obtain another of it, either by making one or receiving one as a monster or boss drop.
+
+====Suggested binds====
+[[File:Primal dagger detail.png|right|100px]]
+The highest-levelled weapon the player can wield and reasonably obtain should always be their first bind. As more active bind slots are unlocked, the player is given more immediate options. High-level armour is a recommended next bind.
+
+When binding armour of the same [[combat style]], the player receives the most benefits per item by prioritising body armour first, then leg armour, then head armour, and finally gloves and boots.
+
+An important item to consider binding is the [[shadow silk hood]]. This piece of hybrid armour is commonly used among players of all combat classes. Wearing the hood makes the player invisible to all humanoid enemies except mages. However, some mage monsters such as [[forgotten mage]]s, [[Necromancer (Dungeoneering)|necromancer]]s, [[Reborn mage (Dungeoneering)|reborn mage]]s, [[Mercenary leader (Daemonheim)|mercenary leader]]s, and [[Seeker (Dungeoneering)|seeker]]s may disable the hood's effect for an amount of seconds that increases with the monster's combat level. This item is very useful as a sole piece of armour, but it is not necessarily the best option, and can be replaced with higher-level headgear when the player has access to multiple pieces of armour at once. This item is obtained as a rare drop from the [[night spider]], which requires 41 [[Slayer]] to kill.
+
+There are some other notable items:
+* The [[blood necklace]]. When worn, this item deals 400-600 damage every 15 seconds to all adjacent enemies, and heals the player for the damage dealt. It also provides a hefty damage bonus to all combat styles. It is obtained as a rare drop from the [[Edimmu (Dungeoneering)|edimmu]], which requires 90 Slayer to kill.
+* The [[Hexhunter bow (Dungeoneering)|hexhunter bow]]. While only slightly weaker than the [[sagittarian shortbow]], the hexhunter bow has a [[passive effect]] that raises damage against magical targets. It is obtained as a rare drop from the elusive [[Soulgazer (Dungeoneering)|soulgazer]], which requires 99 Slayer to kill. 
+
+For ammunition binds, it is recommended to prioritise binding a stack of ammunition corresponding to the player's primary style, such as arrows for a ranger, ectoplasm for a necromancer, etcetera, with a second bind for utility runes. Melee and Magic-users, who have no need for ammo or use weapons that provide their own runes, respectively, might want to bind two stacks of non-combat runes. Good candidates are [[Nature rune (Dungeoneering)|nature rune]]s, coupled with a magic weapon to provide fire runes, to allow a source of income through [[High Level Alchemy|High]] and [[Low Level Alchemy]], astral runes with which to cast [[Lunar spells]] such as [[Cure Me]], or law and cosmic runes for creating gatestones (as long as the player hasn't completed the [[medium Daemonheim achievements]], which lets them start a dungeon with 40 free law and cosmic runes). 
+
+For a potion bind, it is recommended to bind a strong combat potion such as an [[Overload (Dungeoneering)|overload]] to consume early in the dungeon and thus quicken clearing of guardian doors with. Alternatives include a [[strong gatherer's potion]] to raise [[Divination]] to create higher-level [[Portent of passage|portents of passage]].
+
+===Smuggler's storage===
+[[File:Dungeoneering Smuggler's storage interface.png|thumb|Smuggler's storage interface]]
+The [[smuggler]] allows the player to store items obtained within [[Daemonheim]] in the Smuggler's storage. The items stored in the storage will not be lost if players leave the dungeon. Unlike bound items, items stored in the storage can be traded and used as usual.
+
+The maximum number of storage slots depends on the Dungeoneering level:
+{| class="wikitable"
+! {{sc|Dungeoneering}} level
+! Slots
+|-
+| 1
+| 3
+|-
+| 10
+| 6
+|-
+| 40
+| 9
+|-
+| 80
+| 12
+|-
+| 110
+| 15
+|}
+
+The loadouts displayed on the interface are a shortcut for the bound setup.
+
+====Limitations====
+Each stackable item can be stored up to 100 of its kind.
+
+The following cannot be stored:
+* Bound items
+* Gatestones
+* Non-Dungeoneering items
+* Certain puzzle items
+
+===Passive effects of ring of kinship===
+{{Main|Ring of kinship/Classes}}
+[[File:Ring of kinship passive effect interface (Melee).png|thumb|Interface of melee passive effects]]
+The player may use the '''Customise''' option on their ring of kinship, obtaining a passive effect dedicated to either Melee, Ranged, Magic, Necromancy, or Skilling. There are fifteen effects that may all be upgraded with Dungeoneering tokens, and all of them may be active at once.
+
+===Death===
+{{Listen|align=right|filename=Death (Dungeoneering).ogg|title=Oh dear, you are dead!|desc=}}
+* Upon death, players respawn in the starting room, and their death counter is increased by 1. All items are retained except for carried gatestones, which are dropped at the site of death. 
+* Each death reduces the final experience earned from completing a floor by 6%, stacking up to 24% after four deaths. Players with level 91 [[Archaeology]] can activate the [[Deathless]] relic power at the [[mysterious monolith]] to prevent this penalty.
+
+===Party mechanics===
+* The team is linked by the [[ring of kinship]]. The ring performs several functions within the dungeon, mostly within the extra interface tab that it generates. The ring interface allows for monitoring of team status and allows teammates to view other teammates' backpack, familiar inventories, stats, and equipped items.
+* Messages typed in public chat are broadcast to all party members in a dungeon, regardless of distance.
+* The party leader may indicate a monster with a flashing arrow by right-clicking the monster and clicking '''Mark'''. The arrow may be removed by selecting Mark again.
+* The dungeon will instantly expire if all players have left the party, either by quitting or by logging out. It is possible to return to a dungeon after logging out if at least one party member has remained online.
+
+==Skills==
+Every skill can be used in some way while delving the dungeons. They can give advantages, such as access to bonus rooms, or are sometimes necessary to complete a dungeon. The uses of skills while in a dungeon are unique to Daemonheim. Doors that require skills to open only appear on high complexity.
+
+Inside dungeons, when a player performs a skill task, they will receive a set amount of experience for it in that respective skill and 10% as much in Dungeoneering (for doors, it depends on the level that was required for the door).
+
+The final skilling roll for gathering every resource node is guaranteed to be successful.
+
+{| class="wikitable align-center-1"
+! colspan="2" |Skill
+!Uses
+|-
+|{{scm|Agility}}
+|[[/Agility/]]
+|To pass certain obstacles in the dungeons without receiving damage and there are some doors which require a certain Agility level to open.
+|-
+|{{scm|Archaeology}}
+|[[/Archaeology/]]
+|Used outside of Daemonheim to harness [[relic power]]s to assist progress. Also used to open mounds of dirt blocking certain doors in order to open them.
+|-
+|{{scm|Attack}}
+|[[/Attack/]]
+|To increase the chance of doing damage to the monsters and bosses, if using melee. Also lets players wield better weapons.
+|-
+|{{scm|Constitution}}
+|[[/Constitution/]]
+|To be able to withstand more hits from the powerful monsters and bosses, and therefore survive longer in the dungeons, meaning players die less.
+|-
+|{{scm|Construction}}
+|[[/Construction/]]
+|To repair broken doors that can't be opened, and to repair broken barrels so that they can be pushed to unlock rooms. Used to fix the supports in the mining room. With the 19 July "Dungeoneering 1.5" update, Construction may now be used to build various skill hotspots in the start room by using the items needed to make a certain object and right clicking on the Group Gatestone Portal or whatever is currently built and clicking on "Replace".
+|-
+|{{scm|Cooking}}
+|[[/Cooking/]]
+|Used to cook raw fish on a fire or range to prepare food that can be used to heal. Also used to add fish and then mushrooms to potatoes. Additionally, cooking is used to get through the Fremennik Camp puzzle room.
+|-
+|{{scm|Crafting}}
+|[[/Crafting/]]
+|To make ranged and magic armour from raw materials. Also used to fix pulleys in broken doors so that players can open them, and to craft stone body parts for magical constructs and weapons for statues so players can pass the room.
+|-
+|{{scm|Defence}}
+|[[/Defence/]]
+|Lowers the chance of getting hit by the monsters and bosses, and lets players wield better armour.
+|-
+|{{scm|Divination}}
+|[[/Divination/]]
+|Used to create various types of Portents of passage and Portents of restoration. Also used to drain certain doors of divine energy to open them.
+|-
+|{{scm|Farming}}
+|[[/Farming/]]
+|Allows players to grow food and potion ingredients in farm patches, as well as to pick plants for mage armour. Also used to prune vines from certain doors in order to open them.
+|-
+|{{scm|Firemaking}}
+|[[/Firemaking/]]
+|To set fire to branches, allowing players to cook food on them. Also used to burn log piles blocking doors in order to open them.
+|-
+|{{scm|Fishing}}
+|[[Dungeoneering/Fishing|Fishing]]
+|To collect raw food from fishing spots located around the dungeon. Also used for certain puzzles.
+|-
+|{{scm|Fletching}}
+|[[/Fletching/]]
+|Used to make bows, arrows, arrow shafts, staves and hunter traps.
+|-
+|{{scm|Herblore}}
+|[[/Herblore/]]
+|Used to create potions from ingredients bought/found in the dungeons. Also used to open doors.
+|-
+|{{scm|Hunter}}
+|[[/Hunter/]]
+|To allow players to set traps made with the Fletching skill. Also used to catch ferrets with crystals around their necks, which will open up doors.
+|-
+|{{scm|Invention}}
+|[[/Invention/]]
+|To allow players to create devices that can be used to assist progress. Also used to disassemble augmented doors in order to open them.
+|-
+|{{scm|Magic}}
+|[[/Magic/]]
+|To allow players to dispel the magical barriers on certain doors. Also used for its normal use in combat, as well as charging the magical constructs that appear on floors four and up. Magic is also used to activate lodestones that appear in the 4 colour room to align all the crystals into one to activate the light in the middle to make it brightly lit.
+|-
+|{{scm|Mining}}
+|[[/Mining/]]
+|Used to harvest ore from rocks, used in some events to mine stone from rubble and to unblock doors covered with rocks.
+|-
+|{{scm|Necromancy}}
+|[[/Necromancy/]]
+|Allows players to wield better siphon, conduit, and armour, and increases the damage when using necromancy in combat.
+|-
+|{{scm|Prayer}}
+|[[/Prayer/]]
+|For exorcising dark spirits from certain doors so that players may pass through them, as well as its normal use in combat. Recharging prayer is limited to a certain amount of points per dungeon depending of the size of the dungeon players are in. In small dungeons, the amount players can recharge is ten times the Prayer level, in medium dungeons it's twenty times the Prayer level, and in large dungeons it's thirty times the Prayer level (with a Prayer level of 89 - 890 in small, 1780 in medium, 2670 in large). Caution is advised regarding prayer usage. Additionally, bones may now be used on Daemonheim's altars to gain 4x experience.
+|-
+|{{scm|Ranged}}
+|[[/Ranged/]]
+|Allows players to wield better bows and armour, and increases the damage when using ranged in combat. Ranged is also used in some puzzles, such as guiding the ferret onto the pressure pad puzzle.
+|-
+|{{scm|Runecrafting}}
+|[[/Runecrafting/]]
+|To craft runes to be used in spells. To enhance crafted staves with elemental or catalytic powers. Also used in puzzles to activate crystals, flip tiles, and to imbue rune energy into doors so that players can open them and into constructs that open heavy doors.
+|-
+|{{scm|Slayer}}
+|[[/Slayer/]]
+|For slaying some special creatures that require a slayer level, that may give special items as [[drops]].
+|-
+|{{scm|Smithing}}
+|[[/Smithing/]]
+|To turn ore into melee armour, melee weapons and arrow tips, or create tools for harvesting raw material. Also used to repair keys for some doors.
+|-
+|{{scm|Strength}}
+|[[/Strength/]]
+|Increases the damage players do when using melee to fight the monsters and bosses. Also allows players to open barred doors, and push heavy barrels. Allows players to wield mauls of equal or lesser strength requirement.
+|-
+|{{scm|Summoning}}
+|[[/Summoning/]]
+|To infuse and summon familiar pouches, allowing them to fight for players throughout the dungeon. Also used to dismiss rogue creatures blocking some doors. Allows players to understand what familiars say, which is useful for the summoning riddle puzzle.
+|-
+|{{scm|Thieving}}
+|[[/Thieving/]]
+|Used to open some chests which contain items and picking the padlocked doors to unlock them.
+|-
+|{{scm|Woodcutting}}
+|[[/Woodcutting/]]
+|To cut wood from various trees and growths around the dungeon. Also used to chop away barricades blocking doors so players can open them. Used to chop dry sticks in the hunter ferret puzzle.
+|}
+
+==Journal==
+{{Main|Dungeoneering journals}}
+While Dungeoneering, one can sometimes find parts of different journals near the exit ladder after a boss is defeated. They can also be dropped by monsters, albeit rarely. They can be viewed at any time by talking to the [[Dungeoneering tutor]] just outside the gates of Daemonheim. However, they are of no use within dungeons after players pick them up from the monster they received it from, so they may be destroyed safely.
+
+==Ending a dungeon==
+{{Main|Dungeoneering/Winterface}}
+[[File:Dungeoneering Winterface.png|thumb|The winterface shown on completion of a floor]]
+{{Listen
+|filename = Boss Defeated! (Dungeoneering).ogg
+|align = right
+|title = Dungeon traversed!
+|desc = Music announcing the completion of a floor.
+}}
+Players may leave the dungeon at any time via the ladder in the starting room or via the "Leave Party" button in the party interface.
+
+In order to complete a dungeon, the boss must be defeated (see [[Dungeoneering/Bosses|Bosses]] for tips on defeating the boss). At this point one player will receive a random item from the boss's drop table, and a ladder to the next level will appear on the wall. Players may then opt to complete the dungeon and begin the next floor by clicking the ladder.
+
+As soon as one person clicks on the ladder and selects the "Yes, continue" option, a timer will start to count down to the end of the floor, the length of which (in minutes) is one less than the number of players. The time will reduce by a minute each time another player opts to leave. Therefore, if all members of the party opt to leave, the dungeon will end instantly.
+
+Players will then receive Dungeoneering experience, and be shown a dialogue box indicating how much experience was gained, and the bonuses and penalties that determined this. This will directly affect your token gain as well, as you gain 20% of your experience in tokens (that's one token per five experience, or for an easy way to figure it out, drop the last digit of the experience needed and multiply by two, or if finding how much experience one would need for a reward, add a zero to the end of the tokens required and divide by two). See [[Dungeoneering/Winterface]] for more details.
+
+After thirty seconds, the party will move on to the next floor automatically, as long as everyone in the party has a high enough Dungeoneering level. Otherwise, the same floor will be repeated. If the skip calculation button which is initially in the top right of the interface is clicked, it will be replaced by several numbers in boxes, each representing a player in the party. These can be used to skip the interface, if everyone in the party selects "Ready", or leave the party and return to the surface, by right clicking and selecting "Leave".
+
+XP calculation is always calculated using the following formula (note that penalty percentage, and bonus XP percentage may be 0):
+
+;Base XP
+<math>\begin{align}
+\text{Floor XP} & = \text{Floor} \times 100 \\
+\text{Level XP} & = 60 \times e^{0.05\times \text{Level}} \\
+\end{align}</math>
+
+;Modifiers
+<math>\begin{align}
+\text{Penalty percentage} & = \text{Complexity} + \text{Deaths}\\
+\text{Bonus XP percentage} & = \text{Size} + \text{Bonus Rooms} + \text{Difficulty} + \text{Mobs Killed} + \text{Floor XP Boost}\\
+\end{align}</math>
+
+;Calculations
+<math>\begin{align}
+\text{Base} & = \text{Floor XP} + \text{Level XP} \\
+\text{Adjusted} & = \text{Base} \times (1+\text{Penalty percentage}) \\
+\text{Final} & = \text{Adjusted} \times (1+\text{Bonus XP percentage}) \\
+\end{align}</math>
+
+Note that penalties and bonuses affect the overall experience by lowering and raising the base experience by certain percentages, rather than the Active Floor experience.
+{| class="wikitable"
+|+
+!Level
+!Level XP
+! rowspan="31" |
+!Level
+!Level XP
+! rowspan="31" |
+!Level
+!Level XP
+! rowspan="31" |
+!Level
+!Level XP
+|-
+|1
+|64
+|31
+|283
+|61
+|1,267
+|91
+|5,678
+|-
+|2
+|67
+|32
+|298
+|62
+|1,332
+|92
+|5,970
+|-
+|3
+|70
+|33
+|313
+|63
+|1,401
+|93
+|6,276
+|-
+|4
+|74
+|34
+|329
+|64
+|1,472
+|94
+|6,597
+|-
+|5
+|78
+|35
+|346
+|65
+|1,548
+|95
+|6,936
+|-
+|6
+|81
+|36
+|363
+|66
+|1,627
+|96
+|7,291
+|-
+|7
+|86
+|37
+|382
+|67
+|1,711
+|97
+|7,665
+|-
+|8
+|90
+|38
+|402
+|68
+|1,798
+|98
+|8,058
+|-
+|9
+|95
+|39
+|422
+|69
+|1,891
+|99
+|8,471
+|-
+|10
+|99
+|40
+|444
+|70
+|1,987
+|100
+|8,905
+|-
+|11
+|104
+|41
+|467
+|71
+|2,089
+|101
+|9,362
+|-
+|12
+|110
+|42
+|490
+|72
+|2,196
+|102
+|9,842
+|-
+|13
+|115
+|43
+|516
+|73
+|2,309
+|103
+|10,346
+|-
+|14
+|121
+|44
+|542
+|74
+|2,427
+|104
+|10,877
+|-
+|15
+|128
+|45
+|570
+|75
+|2,552
+|105
+|11,434
+|-
+|16
+|134
+|46
+|599
+|76
+|2,683
+|106
+|12,021
+|-
+|17
+|141
+|47
+|630
+|77
+|2,820
+|107
+|12,637
+|-
+|18
+|148
+|48
+|662
+|78
+|2,965
+|108
+|13,285
+|-
+|19
+|156
+|49
+|696
+|79
+|3,117
+|109
+|13,966
+|-
+|20
+|164
+|50
+|731
+|80
+|3,276
+|110
+|14,682
+|-
+|21
+|172
+|51
+|769
+|81
+|3,444
+|111
+|15,435
+|-
+|22
+|181
+|52
+|808
+|82
+|3,621
+|112
+|16,226
+|-
+|23
+|190
+|53
+|850
+|83
+|3,807
+|113
+|17,058
+|-
+|24
+|200
+|54
+|893
+|84
+|4,002
+|114
+|17,933
+|-
+|25
+|210
+|55
+|939
+|85
+|4,207
+|115
+|18,852
+|-
+|26
+|221
+|56
+|987
+|86
+|4,422
+|116
+|19,818
+|-
+|27
+|232
+|57
+|1,038
+|87
+|4,649
+|117
+|20,835
+|-
+|28
+|244
+|58
+|1,091
+|88
+|4,888
+|118
+|21,903
+|-
+|29
+|256
+|59
+|1,147
+|89
+|5,138
+|119
+|23,026
+|-
+|30
+|269
+|60
+|1,206
+|90
+|5,402
+|120
+|24,206
+|}
+
+==Party with others==
+===Roles of the team===
+There is now less need for designated party roles than there was when Dungeoneering was released. In skilled teams, all players now work together to split up, open doors, manage their gates, and solve puzzles. Ideally, players will open doors and follow paths separate to each other while communicating with the rest of the party.
+
+Past roles included:
+
+* Host/Party leader - The voice of authority. The host/party leader decides where the Group Gatestone should be and is responsible for calling the party to assemble at guardian or skill doors. The host is also the "keyer," with the ability to mark monsters.
+* Fighter - Focuses on clearing guardian doors.
+* Skiller - Focuses on non-combat activities to support the team, such as processing resources or building a prayer altar.
+
+===Abbreviations used within Daemonheim===
+{{Main|Dungeoneering/Abbreviations|l1=Abbreviations}}
+There are various abbreviations used within Daemonheim for different items, bosses and puzzles.
+
+===Finding a team===
+When finding a team, many players use abbreviations. For example, the abbreviation for the floor of the dungeon is "F". It is common for players to say "trade me" or "Hosting" if they wish to be the party leader and need members for their party. It is also common for players to say "inv me", "need floor (x)", or "n(x)" where (x) is the floor, if they wish to be invited to a party. Another way of hosting floors people tend to use is, for e.g. when doing an Occult floor - "O+4" is used to show the player is hosting an Occult and needs another four people to have a full party of 5. 
+
+To attract the attention of the host, right-click them and choose trade. This should result in an invite, not a trade window.
+
+Players can gain buffs for completing floors that have already been marked off in a particular theme, provided that another floor in the theme remains unmarked. For example, a player who needs to mark off floor 36 can join a party hosted on floor 37 to mark off the lower floor and gain its buff. This has made it easier for players to join teams, particularly at higher Dungeoneering levels. However, caution should be taken, as joining a party hosted on a lower floor level will result in the player receiving the base experience of the lower floor.
+
+It is easier to find players who can access lower floors, as these are accessible to a greater number of players. Accordingly, when participating in large dungeons, players should aim to complete deeper-level floors first. This will ensure that the relevant base experience is obtained and that finding a team is easier.
+
+==Related activities==
+===Daemonheim achievements===
+{{Main|Daemonheim achievements}}
+The [[Daemonheim achievements]] are the [[area tasks]] relating to Daemonheim and its surrounding area. Players are rewarded with various passive effects.
+
+To claim the rewards of the tasks, players can talk to [[Dungeoneering tutor]], [[Marmaros the rewards trader]], [[Talsar]] or [[Thok of Daemonheim]], who are all located in the camp near Daemonheim.
+
+===Fremennik Sagas===
+{{Main|Fremennik Sagas}}
+[[File:Frozen figure.png|thumb|x150px|Skaldrun as a frozen figure]]
+The [[Fremennik Sagas]] are a combination of quest and dungeoneering, where sagas told by [[Skaldrun]] play the main role.
+
+Players can first find him by entering the frozen floors in dungeoneering with high complexity. They will find him frozen in ice as a frozen figure. Players will be required to unfreeze him, which can be done by lighting [[Dungeoneering/Firemaking|any type of fire]] adjacent to the ice or casting a [[Dungeoneering/Magic#Spells|fire spell]] on the ice. After he has been found and freed, he can be found on the surface of [[Daemonheim]] near [[Thok of Daemonheim]].
+
+To be able to play any one of the five sagas, players must then find an item while dungeoneering that jolts Skaldrun's memory about that specific saga. These items cannot be found until after Skaldrun has been found and freed. Each of the five items has a specific range of floors that they can spawn on. All five items can be found on floors of any complexity.
+
+===Elite Dungeons===
+{{Main|Elite Dungeons}}
+Elite Dungeons are combat-heavy activities in various dungeons located outside of Daemonheim. The first of these dungeons was the [[Temple of Aminishi]], released on [[25 June]] [[2018]]. Unlike dungeoneering in Daemonheim, players bring their own standard gear, which they risk losing on death as in any other regular boss encounter. Unique loot and Dungeoneering experience are received for killing any type of enemy, and [[Dungeoneering token]]s are received for killing bosses and minibosses. Elite Dungeons can be challenged normally, or in an easier story mode in which damage taken and required to be dealt is reduced, at the cost of greatly reduced rewards. Both modes can be done in groups of up to three players.
+
+===Sinkholes===
+{{Main|Sinkholes}}
+[[File:Sinkhole entrance.png|right|150px]]
+Sinkholes are a Dungeoneering-themed [[Distractions and Diversions|Distraction and Diversion]] where players can participate against other players, attempting to collect the most resources from a dungeon. Every hour on the half hour, a [[Sinkhole (scenery)|sinkhole]] appears somewhere on [[Gielinor]]. Entering it, players are placed in a group of up to 5. [[Talsar]] offers teleports to active and upcoming sinkholes three times daily.
+
+[[Sinkholes#Cards|Gorajo cards]] can be found and used to twist rewards around. Each card has a special effect that may swap, copy, or add to a players' reward.
+
+Rewards consist of Dungeoneering experience lamps, [[Dungeoneering tokens|tokens]], and [[Hoardstalker outfit|cosmetic equipment]].
+
+==Rewards==
+{{Main|Daemonheim Rewards}}
+Upon completion of a dungeon delve, players will receive Dungeoneering [[experience]] and a number of [[Dungeoneering token]]s equal to 20% of the experience received. These tokens are smuggled outside of Daemonheim by the [[Smuggler]] so that they may be traded with [[Marmaros the rewards trader]] in the Daemonheim camp for items to be used outside of the dungeons. Players may also receive weapons, armour, or other things that they can bind and take to the next floor.
+
+===Resource dungeons===
+{{Main|Resource dungeons}}
+There are 22 resource dungeons scattered all over [[Gielinor]]. Each requires a certain Dungeoneering level to enter and grants a one-time Dungeoneering experience reward upon first entry.
+
+Every dungeon contains creatures, resources, or both. Some of these entities are exclusive to their respective resource dungeon.
+
+==Temporary boosts==
+{{Main|Temporary skill boost}}
+* The [[Dungeoneering cape]] and the [[Dungeoneering master cape]] boost the skill by 1 level temporarily. However, the boosts of these items wear off as soon as they are unequipped. It is possible to temporarily reduce the Dungeoneering level via the frost effect at the entrance to the [[God Wars Dungeon]], resulting in the inability to access higher floors. For example, at level 1 Dungeoneering, it is only possible to access floor 1, instead of floor 50. However, if the floor has been set before the skill level is lowered, players can still access that floor even if the interface does not show the floor. Access to the Dungeoneering [[resource dungeons]] is not affected by the stat reduction.
+* [[Perfect juju dungeoneering potion]] - a hidden +2 levels boost to all skills for opening [[Dungeoneering/Doors|skill doors]].
+* [[Warped gorajan trailblazer outfit]] - +3 level boost to all stats while Dungeoneering (excluding Dungeoneering and [[Summoning]]). This functions similar to [[overload]]s, periodically keeping the boosted stats.
+* [[Daemonheim skill door boost]] - This effect stacks with the perfect juju dungeoneering potion and warped gorajan trailblazer outfit as well as portents of passage and potions made inside Daemonheim.
+
+==Cape of Accomplishment==
+The [[Dungeoneering cape]] can be bought from [[Thok, Master of Dungeoneering|Thok]], who is located south of [[Daemonheim]], by players who are level 99 in Dungeoneering. The [[Dungeoneering master cape]] can be bought from [[Thok of Daemonheim|Thok]] for 120,000 coins. The cape's perk provides unlimited teleports to any available [[resource dungeon]]. The master cape inherits the perk of the base cape and gives a chance to choose the boss faced on a floor ([[Dungeoneering master cape#Activation rate|details]]) and increases the chance of lore drops inside [[Daemonheim]], which stacks with the effects of [[perfect juju dungeoneering potion]]. In addition, the chance of lore drops in [[Elite Dungeons]] is increased by 10%.
+
+==Skilling pet (Gordie)==
+[[File:Gordie chathead.png|left|100px]]
+{{Main|Gordie}}
+Like all skills, there is a [[skilling pet]] obtainable from training this skill. The pet for the Dungeoneering skill is called Gordie.
+{{clear|left}}
+
+==Quests with a Dungeoneering requirement==
+{{list|c=2
+|{{Quest skill requirement|Dungeoneering|icon=yes}}
+}}
+
+==Quests for Dungeoneering experience==
+{{Main|Quest experience rewards#Dungeoneering}}
+<!-- Edit at Template:Dungeoneering Experience Rewards table -->
+{{Dungeoneering Experience Rewards table}}
+
+==Music==
+{{main|Dungeoneering/Music|l1=Music}}
+===Tips for unlocking music===
+* All [[Glacialis]] tracks are unlocked on the [[Frozen floors]], all [[Desolo]] tracks are unlocked on the [[Abandoned floors]], all [[Adorno]] tracks are unlocked on the [[Furnished floors]], all [[Occulo]] tracks are unlocked on the [[Occult floors]], and all [[Torqueo]] tracks are unlocked on the [[Warped floors]].
+* All five themes will have 10 possible music tracks to unlock not including the 6 boss-specific tracks in each theme.
+* Every time players enter a room with an enemy in it, the music player will randomly select a track. If the room is repeatedly entered and exited, players can unlock these music tracks very quickly.
+* All bosses have their own music, so if players want to unlock them quickly, they should do small dungeons with the 'guide' option turned on. If the room before the boss has monsters in it, there is a glitch where it will not unlock the music track. If they are looking for a specific boss and have completed enough Daemonheim tasks, they can choose which boss to face at the end of the dungeon. This feature only works once a day, resetting at 00:00 UTC.
+
+==Achievements==
+{{Main|Dungeoneering achievements|Speedrunning achievements}}
+
+==Transcript==
+{{Hastranscript}}
+
+==Gallery==
+===Concept art===
+<gallery mode="packed" heights="200">
+File:DungConceptArt Daemonheim1.jpg|Concept art of Daemonheim
+File:DungConceptArt Daemonheim2.jpg|Concept art of Daemonheim
+File:DungConceptArt Village1.jpg|Concept art of the village ruins outside Daemonheim
+File:DungConceptArt Village2.jpg|Concept art of the village ruins outside Daemonheim
+File:DungConceptArt RingOfKinship.jpg|Concept art of the [[ring of kinship]]
+File:DungConceptArt Daemonheim Characters1.jpg|Concept art of some of the characters at Daemonheim
+Fremennik ship concept art.jpg|Concept art of the ship to Daemonheim.
+Rand Weapons Longsword.jpg|Concept art of Dungeoneering longswords.
+Primal armour concept.jpg|Concept art for the [[primal armour]]
+Owen Primal art.jpg|[[Sir Owen]] wearing primal armour
+Primal armour art.png|More primal armour concept art
+File:Ariane Celestial art.jpg|[[Ariane]] wearing celestial robes
+File:Celestial armour concept.jpg|[[Celestial robes]] concept art
+Ozan Sagittarian art.jpg|[[Ozan]] wearing Sagittarian equipment
+Sagittarian armour concept.jpg|[[Sagittarian armour]] concept art
+Bovimastyx concept art.jpg|Concept art of [[Bovimastyx]].
+Gluttonous behemoth concept art.jpg|Concept art of [[Gluttonous behemoth]].
+Seeker concept art.jpg|Concept art of [[Seeker]]s, [[Soulgazer]]s, [[Seeker sentinel]]s and [[Seeker spawn]].
+Stomp concept art.jpg|Concept art of [[Stomp]].
+Yk'Lagor Future.jpg|Concept art of [[Yk'Lagor the Thunderous]].
+</gallery>
+
+===Other===
+<gallery mode="nolines" widths="160">
+File:Dungeoneering main page.png|The ''RuneScape'' splash page following Dungeoneering's release
+File:Runescape dod.png|The banner at the end of the release trailer
+File:Delve into Dungeoneering Remastered update header.png|Dungeoneering Remastered header banner
+File:Full dungeon.png|A completely-filled large dungeon
+File:Dungeoneering cape equipped.png|Dungeoneering cape, indicating level 99 Dungeoneering
+File:Dungeoneering cape (t) equipped.png|Trimmed Dungeoneering cape, indicating level 99 Dungeoneering and another 99
+File:Dungeoneering master cape equipped.png|Dungeoneering master cape, indicating level 120 Dungeoneering
+File:Dungeoneering Melee Emote.gif|99 Dungeoneering Melee emote
+File:Dungeoneering Range Emote.gif|99 Dungeoneering Ranged emote
+File:Dungeoneering Magic Emote.gif|99 Dungeoneering Magic emote
+File:Dungeoneering master cape emote.gif|120 Dungeoneering emote
+</gallery>
+
+==Development history==
+{{Main|Dungeoneering/Development history}}
+
+==Update history==
+{{UH|
+* {{UL|type=hotfix|update=December 3rd Patch News|date=2 December 2026}}
+** Fixed an issue where tools could be removed from the toolbelt while in Dungeoneering.
+
+* {{UL|type=patch|update=September Patch Week|date=1 September 2026}}
+** Prayer and Summoning skill doors are now capped at level 99.
+** The Follow the Leader puzzle in Daemonheim can now be completed if a member of the party has left the dungeon.
+** Increased the brightness of ferrets in Dungeoneering.
+** Fixed an issue with overlapping text for ruinous weapons in the Daemonheim Rewards shop.
+** Graphically updated giant rats in Daemonheim and Sinkholes.
+** Removed Adventurer's log entries for a small handful of Dungeoneering rewards.
+** Fixed an issue where bound blastboxes and surgeboxes would be lost upon completing a floor.
+** Fixed an issue where you could re-trigger an animation on skill doors.
+** Ensouled marmaros bars and above, and ensouled blightleaf cloth and above are now members only items.
+** Updated examines for all Daemonheim items, to remove outdated references to tiers:
+*** Equipment has had the references removed, as the tiers can be seen on the tooltip.
+*** The majority of base skilling items now say the skill they're used in, with the level band.
+** Updated the skeletal warrior in the skeletal trio to look more skeletal.
+
+* {{UL|type=patch|update=Digging up the past at Moonrise|date=15 June 2026}}
+** Fires in Dungeoneering no longer have blocking on them.
+** Increased XP penalties for mismatched difficulties in Dungeoneering, to ensure they're still appropriate for the skill level, and time required, compared to matched difficulty dungeons.
+** Fixed an issue where you couldn't interrogate the merchant at the start of the Nadir saga.
+** Fixed an issue where floor progress would not reset after the full number of floors were complete, under specific conditions.
+
+* {{UL|type=patch|update=Uncover the Secrets of Amberfell|date=1 June 2026}}
+** Increased the XP buff for 1:1 Dungeoneering floors:
+*** Small: 20% -> 75%
+*** Medium: 20% -> 150%
+*** Large: 20% -> 300%
+*** Increased the Floor XP Boost floor buff from 10% -> 25% per stack.
+
+* {{UL|type=hotfix|update=Uncover the Secrets of Amberfell|date=1 June 2026}}
+** Home teleporting while Dungeoneering now works correctly.
+
+* {{UL|type=patch|update=Graphical Rendering, Boss Rates & More!|date=26 May 2026}}
+** Players now have two slots available to bind ammo when Dungeoneering.
+** Bound ammo has been added to the bind setup interface.
+** The amount of ectoplasm produced per ritual in Dungeoneering increased from 6 to 12.
+** Necrotic runes in Dungeoneering now have multicraft based on Runecrafting level.
+** Impure essence icon in Dungeoneering has been recoloured.
+** Impure essence can now be bought from the smuggler.
+** Impure essence now appears on the tables in the starting room."
+** Players on mobile are now able to complete the Nadir saga memory minigame with full points when placing the memory probe at the perfect location.
+** "Fixed some clipping issues on the ring of kinship interface.
+** Updated upgrade dialogue buttons to use correct colours for confirm / cancel."
+** Added a right-click 'fully upgrade' option for each ring of kinship class.
+
+* {{UL|type=update|update=Patch Notes: Dungeoneering Remastered|date=11 May 2026}}
+** Added various tutorials to Dungeoneering.
+** Removed the need to get rid of items not allowed inside a dungeon before climbing down the [[dungeon entrance (Daemonheim)|dungeon entrance]].
+** Significantly reworked [[Daemonheim]]:
+*** Players may now use [[Necromancy]] in Daemonheim. To accommodate for this change, the original [[Necromancer (Dungeoneering)|necromancers]] were replaced with [[forgotten necromancer]]s, which are now found on all floors rather than being unique to Occult floors.
+*** The [[necrolord]] now uses Necromancy instead of Magic.
+*** Skilling doors no longer require a hard level; rather, they have been reworked so that they can be attempted at any level, although the rates of success are higher if the player's skill is higher than the door requirement.
+**** Additionally added skilling doors for [[Archaeology]] and [[Invention]].
+*** Warped floor bosses can now reward a [[warped stone]], used in the creation of [[ruinous weapons]].
+*** Increased overall rewards from Daemonheim, such as ruinous weapons, a necromancy equivalent of amulets, the [[chaotic grimoire]] and [[chaotic page]], chaotic necromancy weapons, and the [[ferret (pet)|ferret]] pet.
+*** The [[Smuggler]] will now appear in the boss room after its boss is defeated.
+
+* {{UL|type=patch|update=Game Jam QoL, Simpler Enrage Scaling & More!|date=20 April 2026}}
+** In the Dungeoneering puzzle room with the three statues there should no longer be a floating weapon if a statue is given the incorrect weapon.
+
+* {{UL|type=update|update=Patch Notes: Aura Overhaul|date=13 April 2026}}
+** All of the effects of the [[Daemonheim aura]] were made passive, unlocked by the corresponding tier of achievements.
+** The Daemonheim aura has been removed.
+
+* {{UL|type=patch|update=January Patch Week - This Week In RuneScape|date=20 January 2025}}
+** Corrected an issue where, if influenced by the party's Smithing or Fletching levels, the tier of Mining and Woodcutting resource nodes encountered whilst dungeoneering could default to tier 1 instead of tier 9 or 10.
+** The dungeoneering party invite window will now show floors and players' highest skill, including those past level 99.
+
+* {{UL|type=patch|update=November PostJam Patch Week - This Week In RuneScape|date=25 November 2024}}
+** Competitive Group Ironman players can now enable XP Share when dungeoneering in Daemonheim.
+
+* {{UL|type=patch|update=September Merch Drop - This Week In RuneScape|date=9 September 2024}}
+** Primal armour, primal pickaxes, and primal 2-handed swords worn by the player whilst dungeoneering have been graphically updated.
+** Novite to promethium platebodies, platelegs, helms, gauntlets, and boots worn by the player whilst dungeoneering have been graphically updated.
+** Forgotten warriors in Fremennik sagas and various other quests, events, and cutscenes have been updated with new dungeoneering armour models.
+** The top tier of forgotten warriors encounterd whilst dungeoneering and the Dungeoneering cape emote now use graphically updated primal armour.
+** A cosmetic override of retro primal armour can be purchased from the Daemonheim rewards trader with dungeoneering tokens.
+** The forgotten warrior variants wearing novite to promethium armour in the combat challenge rooms of dungeoneering have been graphically updated.
+
+* {{UL|type=patch|update=Daemonheim Archaeology Site - This Week In RuneScape|date=10 June 2024}}
+** Dungeoneering party matchmaking rooms have been removed.
+*** Functionality to automatically form dungeoneering teams in the rooms in Daemonheim removed.
+*** Replaced by Archaeology [[excavation hotspots]].
+
+* {{UL|type=patch|update=Cookbook And Progression Wrapup Update - This Week In RuneScape|date=25 March 2024}}
+** Retro [[Dungeoneering cape]]s can now be taken to [[Daemonheim]].
+** It is no longer possible to cast [[Low Level Alchemy|Low]]/[[High Level Alchemy]] on the Dungeoneering capes inside Daemonheim.
+** Fixed an issue that allowed players to obtain [[key token]]s for [[Treasure Hunter]] while dungeoneering, preventing progression.
+
+* {{UL|type=patch|update=November Graphical Updates & DXP - This Week In RuneScape|date=6 November 2023}}
+** The dungeon map on [[RuneScape Mobile|mobile]] has been moved to be beside the minimap.
+** Able to click on the [[Dungeoneering/Doors#Skill Doors|door]] behind skill checks in Daemonheim to begin attempting them.
+** Reduced the number of times the [[luminescent icefiend]] uses its special attack.
+** [[Bovimastyx|Mastyx]] creatures can no longer be killed and their examine text has been updated.
+** Increased base [[Hit chance|accuracy]] within dungeoneering to be inline with others areas of the game.
+** Daemonheim dungeoneering variant of [[hexhunter bow (Dungeoneering)|hexhunter bow]] works as described.
+** Completing the statue-arming puzzles will immediately unlock the door while the animation plays.
+** Reduce the delay between when a shifting ghost can be attacked.
+** When the player makes the correct selection for the sarcophagus consecration puzzle, all four herbs are harvested together.
+*** Inventory space is taken into accounted on harvesting the herbs.
+*** If the player makes an incorrect selection, they will take damage, but can still progress with the puzzle by choosing the correct selection in subsequent tries.
+** [[Dungeoneering/Farming|Farming]] resources will more accurately match the player's Farming skill level at high skill levels.
+** Rebalanced [[Kal'Ger the Warmonger]] boss fight to be difficult but manageable.
+** Changed the requirement for the [[Port Enter]] achievement - players now only need to create a portent of passage V or above.
+
+* {{UL|type=patch|update=MHAW & Double XP - This Week In RuneScape|date=15 May 2023}}
+** The Frost Dragon dungeon entry in the Dungeoneering skill guide was showing a [[pit iron dragon]] icon instead. This has been updated to now show [[frost dragon bones]].
+
+* {{UL|type=patch|update=Spring Festival & Frank's Free Chest 2 - This Week In RuneScape|date=3 April 2023}}
+** Lightened up all appropriate map squares for the Abandoned and Occult dungeons.
+
+* {{UL|type=patch|update=Pures Mini Strike & Retro Abyssal Whip - This Week In RuneScape|date=27 March 2023}}
+** Fixed an issue where lights in the Crystal Light puzzle in Daemonheim were not displayed correctly.
+
+* {{UL|type=patch|update=Murder On The Border & Graphical Updates - This Week In RuneScape|date=20 March 2023}}
+** Fixed an issue where multiple level-up notifications appeared for the same level in Dungeoneering.
+
+* {{UL|type=patch|update=Tales of Pride - This Week In RuneScape|date=13 June 2022}}
+** The Deathless relic power will now correctly prevent penalties for dying in Daemonheim.
+
+* {{UL|type=ninja|update=DXP LIVE & Skilling Strike - This Week In RuneScape|date=16 May 2022}}
+** [[Ironman Mode|Ironman]] players can now join teams with other ironman players and train together in dungeoneering.
+** The dungeoneering multiplier has been reworked to be less punishing for solo players and small parties.
+
+* {{UL|type=patch|update=This Week In RuneScape: The Abyssal Breach|date=28 February 2022}}
+** Fixed issues with unlocking music tracks while dungeoneering in Daemonheim.
+
+* {{UL|type=update|update=This Week In RuneScape: The Croesus Front|date=27 September 2021}}
+** The XP curve for lamps and stars now scales to 120 for [[Archaeology]], Dungeoneering, [[Slayer]], [[Farming]], [[Herblore]], and [[Invention]].
+
+* {{UL|type=patch|update=This Week In RuneScape: Improvements, Fixes & Senntisten Archaeology|date=9 August 2021}}
+** An 'Info' option has been added to closed doors in dungeoneering. When used, you'll receive a message with the type of key your party needs to progress further into the dungeon, and whether you already have the key required.
+
+* {{UL|type=ninja|update=This Week In RuneScape: RuneScape on Mobile & Ninja Strike 22!|date=14 June 2021}}
+** Dungeoneering and [[Stealing Creation]] Familiars will all last for 64 minutes and 32 minutes respectively.
+
+* {{UL|type=patch|update=This Week In RuneScape: Bug Fixes & More|date=17 May 2021}}
+** The death penalty modifier is now shown as expected on the end screen after completing a Daemonheim dungeon.
+
+* {{UL|type=patch|update=TWIR - Violet is Blue Too, Yak Track And More!|date=14 December 2020}}
+** Dungeoneering tasks in [[Yak Track]]s now allow you to complete any floor you have the level requirement for.
+
+* {{UL|type=patch|update=TWIR: Raksha!|date=7 December 2020}}
+** The timer will now show the correct time remaining when crafting multiple [[Headless arrow (Dungeoneering)|headless arrows]] while dungeoneering.
+** Having the [[Headbutt Mining]] animation equipped no longer increases the time required to mine rocky debris in dungeoneering skill rooms.
+
+* {{UL|type=patch|update=This Week In RuneScape - 05/10/20#Patch Notes|date=5 October 2020}}
+** The [[Freecam]] option has been removed when right-clicking on the Map icon while dungeoneering. It is still available when right-clicking the Compass.
+
+* {{UL|type=patch|update=Patch Notes (22 June 2020)|date=22 June 2020}}
+** Fixed an issue that would prevent players from ending dungeoneering floors from some tiles near the dungeon end gate.
+
+* {{UL|type=patch|update=Patch Notes (26 May 2020)|date=26 May 2020}}
+** We've resolved an issue that was causing crashes when opening the [[Anvil]] interface while dungeoneering on a free-to-play world.
+
+* {{UL|type=patch|update=Patch Notes (11 May 2020)|date=11 May 2020}}
+** Removed the chisel from the room in Daemonheim where the player must carve a weapon for one of three statues.
+
+* {{UL|type=patch|update=Patch Notes (9 December 2019)|date=9 December 2019}}
+** Player will now be informed if using a mosquito card in dungeoneering, that will have no effect due to other boosts that are already present.
+
+* {{UL|type=patch|update=Patch Notes (21 October 2019)|date=21 October 2019}}
+** On RuneScape Mobile, when dungeoneering the map is now fixed to the centre of the screen, you're still able to interact with game world with it open.
+
+* {{UL|type=patch|update=Patch Notes (14 October 2019)|date=14 October 2019}}
+** The cooking cape perk is now correctly applied when you are in the Daemonheim dungeon.
+
+* {{UL|type=patch|update=Patch Notes (19 August 2019)|date=19 August 2019}}
+** You can now add dungeoneering pickaxes to your tool belt even if you don't have the required Mining level for them.
+** A grammatical inconsistency within the Dungeoneering skill guide has been resolved.
+
+* {{UL|type=patch|update=Patch Notes (12 August 2019)|date=12 August 2019}}
+** Mining Guild hidden mine in the Dungeoneering skill guide now shows the correct ore type.
+** Added skill level to Dungeoneering skill door examine messages.
+
+* {{UL|type=patch|update=Patch Notes (5 August 2019)|date=5 August 2019}}
+** Barrel puzzle in Daemonheim dungeoneering will no longer block players from completing floor under certain conditions.
+
+* {{UL|type=patch|update=Patch Notes (1 July 2019)|date=1 July 2019}}
+** Fixed two typos on the dungeoneering overlay.
+
+* {{UL|type=patch|update=Patch Notes (28 May 2019)|date=28 May 2019}}
+** Added two interface slots to the dungeoneering in-game status interface, these slots will now display a Lockmelter and Dungeoneering Outfit slot.
+*** When the lockmelter is used this will then update to a tick to show it's been used by your party for this floor, same for the dungeoneering outfit.
+** A party message will now be shown when someone in your party uses a lockmelter.
+** A party message will now be shown when someone in your party uses an Outfit skip.
+** An option "Yes, don't ask me again" message has been added to the end of a floor, if you choose this each time you click the end-ladder it'll now try to vote to end immediately instead of prompting you.
+** There is now a party messages to show which player has voted to end a floor.
+** 29 out of 30 DG bosses (except Skeletal Horde) will now automatically trigger the end ladder on death, previously 28 of these bosses forced you to wait for their death animation before allowing you to end the dungeon.
+** Removed chisel spawns in dungeoneering as these aren't used anymore.
+** Gatestone 1, Group Gatestone and Gatestone 2 will now appear as the item on top of a loot pile to allow players to easily pick them back up.
+** Added the ability for solo players to enter large dungeoneering dungeons.
+** On rare occasions a dungeoneering puzzle room was acting like a guardian room and players would be unable to pass. This has now been fixed.
+** It is no longer possible to buy duplicate Advance gold accumulators, Herbicides, Bonecrushers or Charming imps if you have them stored on your toolbelt.
+** Free players are now blocked from buying most of the items on Bryll's reward shop at Daemonheim, seeing as most of the rewards are useless to free players.
+
+* {{UL|type=patch|update=Patch Notes (18 March 2019)|date=18 March 2019}}
+** Added missing smithing sounds to the anvils in dungeoneering.
+
+* {{UL|type=patch|update=Patch Notes (11 March 2019)|date=11 March 2019}}
+** The in-game skill guide for Dungeoneering now correctly lists floors 1 through 35 as [[F2P]].
+** Opening a dungeoneering door using the [[Elite Dungeon Reward Shop#Unlocks|store skill boost]] and/or a [[Perfect juju dungeoneering potion|juju potion]] will now display a more accurate message.
+** Your selected magic spell will no longer unset itself when exiting a dungeoneering floor.
+
+* {{UL|type=patch|update=Patch Notes (28 January 2019)|date=28 January 2019}}
+** Using the Taverley lodestone from the action bar in dungeoneering will no longer cause a crash, and all lodestones will now inform you that it cannot be cast within Daemonheim.
+
+* {{UL|type=patch|update=Patch Notes (21 January 2019)|date=21 January 2019}}
+** [[Coal bag]] has been replaced by the [[autoheater]] on the dungeoneering skillguide.
+** Issues that stopped players from being able to create bloodrager pouches in Daemonheim have been resolved and the interface should again correctly identify how many pouches a player can make and of what type - restoring normal functionality.
+
+* {{UL|type=patch|update=Patch Notes (4 June 2018)|date=4 June 2018}}
+** Players in an even-sized dungeoneering group who do not use melee to attack a dungeoneering boss can now receive lore book drops. As discovered by Shauny and his new wife.
+
+* {{UL|type=patch|update=Patch Notes (8 May 2018)|date=8 May 2018}}
+** The dungeoneering map will now appear in a set location on Legacy mode.
+** DG toolbelt now displays the correct owned pickaxes/hatchets.
+** Free to play can now investigate the spike traps puzzle room in dungeoneering.
+
+* {{UL|type=patch|update=Weekly update 26th of November|date=26 November 2018}} 
+** Moved the ready and leave options on the dungeoneering floor complete interface to larger more obvious buttons on the bottom.
+** Attempting to open the door behind a locked door glyph in Daemonheim now unlocks the door (provided your party has its key) instead of telling you that you can't reach the door.
+
+* {{UL|type=patch|update=Patch Notes (13 August 2018)|date=13 August 2018}}
+** Fixed an issue with the dungeoneering boss selection ignoring level requirements.
+
+* {{UL|type=ninja|update=Patch Notes (6 August 2018)|date=6 August 2018}}
+** The dungeoneering tightrope no longer rotates whilst attempting to walk across it
+** Fixed an issue that was preventing mouse wheel scrolling from working on the dungeoneering skip floors interface over locked floors.
+
+* {{UL|type=patch|update=Patch Notes (30 April 2018)|date=30 April 2018}}
+** Your interfaces will no longer be closed in dungeoneering when someone goes through a door.
+** Fixed an issue with share xp with fishing whilst dungeoneering.
+** Amended life point restoration rates for Daemonheim filled potatoes.
+
+* {{UL|type=patch|update=Patch Notes (29 January 2018)|date=29 January 2018}}
+** Overlay interfaces (such as Aura Management) now close correctly for all party members when entering a dungeoneering floor.
+
+* {{UL|type=patch|update=Patch Notes (15 January 2018)|date=15 January 2018}}
+** The dungeoneering map now reliably reopens for all party members when joining a dungeon.
+
+* {{UL|type=patch|update=Patch Notes (8 January 2018)|date=8 January 2018}}
+** Examining a party member while dungeoneering now shows the correct stats.
+
+* {{UL|type=patch|update=Patch Notes (4 December 2017)|date=4 December 2017}}
+** Off-hand weapons are now dropped in dungeoneering.
+** Dungeoneering resource nodes up to T50 that should have been available to free players now actually are.
+** T6 (zephyrium, etc) resources can now be purchased from the smuggler on free worlds.
+** Web snippers in Daemonheim are now available to free players.
+
+* {{UL|type=patch|update=Patch Notes (27 November 2017)|date=27 November 2017}}
+** It is no longer possible to summon pets inside the dungeoneering grouping areas.
+
+* {{UL|type=patch|update=Patch Notes (20 November 2017)|date=20 November 2017}}
+** The dungeoneering map will now correctly save in the third interface layout preset. Note: You'll need to save a new preset over preset 3 to fix the issue.
+
+* {{UL|type=ninja|update=Patch Notes (13 November 2017)|date=13 November 2017}}
+** Mining, Woodcutting and Fishing resource generation in Dungeoneering on free worlds is now capped at tier 6 (zephyrium, bovistrangler, spinoleather, duskweed, web snipper) instead of tier 5 (fractite, spinebeam, dromoleather, bryll, short-finned eel). Spinomastyx monsters can now also spawn.
+** Hides in Dungeoneering are now stackable.
+
+* {{UL|type=patch|update=Patch Notes (13 November 2017)|date=13 November 2017}}
+** The Dungeoneering map has now been separated into its own top level interface layer and can be moved around via Edit Mode > Gameplay HUDs Editing.
+** The Dungeoneering map will now remember if it was previously opened when starting a new Dungeoneering floor.
+
+* {{UL|type=ninja|update=Patch Notes (16 October 2017)|date=16 October 2017}}
+** Fire runes are now given instead of blood runes and soul runes when dungeoneering on a free world.
+
+* {{UL|type=patch|update=Patch Notes (14 August 2017)|date=14 August 2017}}
+** A coloured border has been added around the Dungeoneering map to help it stand out.
+** The transparency has been lowered on the Dungeoneering map.
+** The Dungeoneering map will now automatically update the player markers when teleporting to any gatestone or when home teleport is used.
+
+* {{UL|type=hotfix|update=Patch Notes (14 August 2017)|date=7 August 2017}}
+** Players will no longer be warned about having a too-small Dungeoneering party in a large dungeon if one person leaves and rejoins in a 2-person party.
+
+* {{UL|type=ninja|update=Patch Notes (7 August 2017)|date=7 August 2017}}
+** Players can now start large dungeons in Daemonheim parties of 2.
+** Dungeoneering maps will now stay open while playing, and will dynamically update as players move between rooms.
+** Skilling plot icons for fishing, farming (plants and plot), mining, woodcutting, prayer altars and summoning obelisks will now appear on the minimap while Dungeoneering.
+
+* {{UL|type=patch|update=Patch Notes (24 July 2017)|date=24 July 2017}}
+** The examine text of Dungeoneering runes has been updated to keep them in line with other runes in game.
+
+* {{UL|type=patch|update=Patch Notes (28 November 2016)|date=28 November 2016}}
+** Loot beams no longer remain on a Dungeoneering key after another player in the group has taken the key.
+
+* {{UL|type=ninja|update=Patch Notes (17 October 2016)|date=17 October 2016}}
+** Opening a skill guide within [[Daemonheim]] now jumps to the Dungeoneering filter automatically, where applicable.
+** Visibility of the symbols on the Dungeoneering occult floor library puzzles has been improved, for the benefit of colourblind players.
+
+* {{UL|type=patch|update=Patch Notes (22 August 2016)|date=22 August 2016}}
+** The correct animation now plays when adding feathers to arrow shafts in Dungeoneering.
+
+* {{UL|type=patch|update=Patch Notes (27 June 2016)|date=27 June 2016}}
+** Divine doors in Daemonheim have had a looping audio issue resolved.
+
+* {{UL|type=ninja|update=Patch Notes (18 January 2016)|date=18 January 2016}}
+** Achieving 120 Dungeoneering will now only broadcast on the current world and to friends.
+
+* {{UL|type=patch|update=Patch Notes (19 October 2015)|date=19 October 2015}}
+** Clicking the 'Subscribe' button in Dungeoneering will no longer remove the Dungeoneering overlay.
+
+* {{UL|type=ninja|update=Patch Notes (24 August 2015)|date=24 August 2015}}
+** The rotating bookcase's chat on occult Dungeoneering floors has been removed.
+
+* {{UL|type=ninja|update=Patch Notes (27 July 2015)|date=27 July 2015}}
+** The Dungeoneering ferret room no longer requires the raw vile fish to be cooked one at a time.
+
+* {{UL|type=patch|update=Patch Notes (13 July 2015)|date=13 July 2015}}
+** Worldbearer familiars now work correctly.
+
+* {{UL|type=ninja|update=Patch Notes (29 June 2015)|date=29 June 2015}}
+** The Dungeoneering XP penalty for players with high combat levels on free-to-play worlds has been removed. Prestige modifiers above 35 will continue to act as if they were 35 on free worlds.
+** Player names in the Dungeoneering party interface have been recoloured to match their map marker's colour.
+
+* {{UL|type=patch|update=Patch Notes (5 May 2015)|date=5 May 2015}}
+** The Featherless fishing perk now works in Dungeoneering.
+
+* {{UL|type=patch|update=Patch Notes (16 February 2015)|date=16 February 2015}}
+** Players will now only be able to gain the 'Beast Mode' accolade on complexity level 6.
+
+* {{UL|type=ninja|update=Patch Notes (2 February 2015)|date=2 February 2015}}
+** The global cooldown when creating gatestones has been removed.
+
+* {{UL|type=patch|update=Patch Notes (5 January 2015)|date=5 January 2015}}
+** Gaining level 75 in the relevant skills for Plagues' End is now mentioned in the skill advance messages.
+** The in-floor Dungeoneering timer no longer displays the wrong time.
+
+* {{UL|type=ninja|update=Patch Notes (5 January 2015)|date=5 January 2015}}
+** A loot beam will now appear for keys in Dungeoneering upon opening doors.
+** Creating a Dungeoneering party will now automatically select the lowest floor and highest complexity available.
+
+* {{UL|type=patch|update=Patch Notes (15 December 2014)|date=15 December 2014}}
+** Fishing animations will no longer loop on every attempt in Dungeoneering.
+
+* {{UL|type=ninja|update=Patch Notes (17 November 2014)|date=17 November 2014}}
+** The smuggler in Daemonheim will now offer you the option of having a selection of supplies - including feathers, anti-poison and rune essence - in place of your normal stack of coins when starting a dungeon.
+
+* {{UL|type=patch|update=Patch Notes (27 October 2014)|date=27 October 2014}}
+** It's no longer possible to walk into Dungeoneering portals.
+
+* {{UL|type=ninja|update=Patch Notes (27 October 2014)|date=27 October 2014}}
+** Global cooldown is no longer triggered when making gatestones.
+** The left-click option on Dungeoneering gatestones is now 'Drop'.
+
+* {{UL|type=patch|update=Patch Notes (15 September 2014)|date=15 September 2014}}
+** The wording when fishing in Dungeoneering has been edited to account for the [[toolbelt]].
+
+* {{UL|type=patch|update=Patch Notes (14 July 2014)|date=14 July 2014}}
+** Players can now close the Dungeoneering map with the same keybind used to open it, which by default is 'M'.
+
+* {{UL|type=patch|update=Patch Notes (23 June 2014)|date=23 June 2014}}
+** The Partyhat Firemaking animation override now functions correctly in Dungeoneering.
+
+* {{UL|type=patch|update=Patch Notes (7 April 2014)|date=7 April 2014}}
+** Players can no longer use the off-hand bind slot within Dungeoneering to complete the "have 4 bound items" task before having the required level.
+
+* {{UL|type=patch|update=Patch Notes (10 March 2014)|date=10 March 2014}}
+** The message about your lowest incomplete floor will now display when repeating an already completed floor in Dungeoneering Hard Mode.
+
+* {{UL|type=patch|update=Patch Notes (13 January 2014)|date=13 January 2014}}
+** Leaving dungeoneering no longer causes the camera to move to an incorrect position.
+
+* {{UL|type=patch|update=Patch Notes (7 January 2014)|date=7 January 2014}}
+** Right clicking the floor and complexity change button on the Dungeoneering party interface now functions correctly.
+
+* {{UL|type=ninja|update=Patch Notes (7 January 2014)|date=7 January 2014}}
+** The delay when players choose the wrong button the Dungeoneering End screen has been reduced.
+
+* {{UL|type=ninja|update=Patch Notes (30 October 2013)|date=30 October 2013}}
+** The bow is now wielded correctly during the Dungeoneering 120 skill cape emote.
+** Level 202 Dungeoneering monsters will now give the correct amount of XP.
+
+* {{UL|type=patch|update=Patch Notes (22 October 2013)|date=22 October 2013}}
+** [[Antifire potion]] effects can no longer be smuggled out of Dungeoneering.
+
+* {{UL|type=hotfix|update=Patch Notes (26 November 2013)|date=26 November 2013}} 
+** Players can once again interact with the game world correctly when using Ooglog pools, God Statues, and the Dungeoneering floor complete interface.
+
+* {{UL|type=patch|update=Patch Notes (25 September 2013)|date=25 September 2013}}
+** Weapon poisons can now be bound to the potion bind-slot for Dungeoneering.
+
+* {{UL|type=patch|update=Patch Notes (13 August 2013)|date=13 August 2013}}
+** The interfaces for the photo booth, Explorer's ring alchemy, price checker, emotes, trading, and the Dungeoneering party, floor and complexity settings have all been updated.
+** Players can now see the full message displayed on the Dungeoneering exit confirmation screen.
+** The bind set-up interface now shuts properly in Dungeoneering.
+
+* {{UL|type=patch|update=Patch Notes (17 June 2013)|date=17 June 2013}}
+** When sewing cloth in Dungeoneering, the cloth will now be the correct colour.
+
+* {{UL|type=patch|update=Patch Notes (11 June 2013)|date=11 June 2013}}
+** Blank examines via right clicking in Dungeoneering should no longer appear.
+
+* {{UL|type=patch|update=Patch Notes (4 June 2013)|date=4 June 2013}}
+** The XP gained for crafting hide and magic shields in Dungeoneering has been corrected.
+
+* {{UL|type=patch|update=Patch Notes (13 May 2013)|date=13 May 2013}}
+** Dungeoneering familiar special attacks are now displayed correctly in the 'Follower Details' interface.
+** Dungeoneering and Temple Trekking NPCs now award shared experience correctly.
+** A pool of water in some Dungeoneering rooms has been blocked off.
+
+* {{UL|type=patch|update=Patch Notes (9 April 2013)|date=9 April 2013}}
+** The amount of XP rewarded when crafting orbs in Dungeoneering has been corrected.
+
+* {{UL|type=patch|update=Patch Notes (2 April 2013)|date=2 April 2013}}
+** Trying to unbind a bound weapon in Dungeoneering will no longer occasionally cause a player to disconnect.
+
+* {{UL|type=patch|update=Patch Notes (4 March 2013)|date=4 March 2013}}
+** The Dungeoneering Skill Advance Guide now correctly lists the extra requirements for [[gravite equipment]].
+** Bound Dungeoneering armour added as cosmetic overrides using the [[dragon keepsake box]] have been prevented from being removed when the player leaves a dungeon.
+** "Gatestone Teleport" spell within Dungeoneering will no longer remain lit while no gatestone is present.
+** You can no longer light a stack of multiple logs in Dungeoneering.
+** The [[Make-X]] interface for [[Death rune (Dungeoneering)|death runes]] and [[Law rune (Dungeoneering)|law runes]] in Dungeoneering has been adjusted.
+** The message 'Your money pouch is inaccessible in Daemonheim' will now [[Spam filter|only appear once]].
+** The [[Attack]] Skill Advance Guide now clarifies that the requirements for Daemonheim weapons don't apply to mauls.
+
+* {{UL|type=patch|update=Patch Notes (5 February 2013)|date=5 February 2013}}
+** Dungeoneering parties can now only be formed within the walls of the castle.
+
+* {{UL|type=patch|update=Patch Notes (28 January 2013)|date=28 January 2013}}
+** Players can no longer heal to max health whilst Dungeoneering by logging out and back in again.
+
+* {{UL|type=patch|update=Patch Notes (21 January 2013)|date=21 January 2013}} 
+** It is no longer possible to attack certain blocks in Dungeoneering.
+
+* {{UL|type=patch|update=Patch Notes (19 December 2012)|date=19 December 2012}}
+** Updated the Skill Advance Guide to state that some of the Dungeoneering staves are members only.
+
+* {{UL|type=patch|update=Patch Notes (4 December 2012)|date=4 December 2012}}
+** [[Poison]] is no longer carried through Dungeoneering floors.
+
+* {{UL|type=patch|update=Patch Notes (28 November 2012)|date=28 November 2012}}
+** Dungeoneering NPCs have been tweaked to hit a bit harder.
+** Dungeoneering skill doors now hit players a bit harder.
+
+* {{UL|type=patch|update=Patch Notes (22 November 2012)|date=22 November 2012}}
+** Dungeoneering vials now simply fill all instead of asking you how many you want to fill.
+** Dungeoneering non-boss monsters have been made tougher.
+** Bosses in Dungeoneering on Abandoned, Occult and Warped floors have been made tougher.
+** Warped Dungeoneering floors now use the correct altar.
+
+* {{UL|type=patch|update=Patch Notes (13 November 2012)|date=13 November 2012}}
+** Solomon Store mining animations no longer play when a player tries to open a Mining door in Dungeoneering that they don't have the requirements for.
+** Locked Dungeoneering doors no longer break players' routefinding.
+
+* {{UL|type=patch|update=Patch Notes (26 September 2012)|date=26 September 2012}} 
+** The [[Dungeoneering cape]] now has its black smoke effect again.
+
+* {{UL|type=patch|update=Patch Notes (19 September 2012)|date=19 September 2012}}
+** Players can no longer act as a group gatestone in Dungeoneering without the gatestone by dropping it whilst the Smuggler's shop is open.
+
+* {{UL|type=patch|update=Patch Notes (19 June 2012)|date=19 June 2012}}
+** Objects dropped on rugs in Dungeoneering are now slightly raised, to prevent thin objects from clipping. 
+** Dungeoneering monsters no longer drop objects that appear on a [[tool belt]]. These drops have been replaced with useful objects used by the tools, such as bowstrings and rune essence.
+** Teleporting out of a Dungeoneering grouping room no longer causes the money pouch to be unusable.
+
+* {{UL|type=patch|update=Patch Notes (24 April 2012)|date=24 April 2012}}
+** Dungeoneering start room portals are now using the correct bloom brightness values.
+
+* {{UL|type=patch|update=Patch Notes (11 April 2012)|date=11 April 2012}}
+** It is no longer possible to delete items in Dungeoneering by dropping more than 129 individual stacks of items in a small area.
+
+* {{UL|type=patch|update= Patch Notes (2 April 2012)|date=2 April 2012}}
+** Turning shared XP on or off in Dungeoneering no longer causes other player's interfaces to close.
+
+* {{UL|type=patch|update=Patch Notes (6 March 2012)|date=6 March 2012}}
+** Opening doors locked with a magic barrier in Dungeoneering no longer clips with the door on certain themed floors.
+
+* {{UL|type=patch|update=Patch Notes (7 February 2012)|date=7 February 2012}}
+** Destroying Dungeoneering binds now uses the updated chat UI interface.
+
+* {{UL|type=patch|update=Patch Notes (31 January 2012)|date=31 January 2012}}
+** Several advisor system references have been removed from Dungeoneering.
+** [[Pets]] will no longer be lost if entering Dungeoneering on a free world with a pet out.
+
+* {{UL|type=patch|update=Patch Notes (16 January 2012)|date=16 January 2012}}
+** Finding a key for the first time in Dungeoneering no longer uses the old-style chat interface.
+
+* {{UL|type=patch|update=Patch Notes (6 December 2011)|date=6 December 2011}}
+** The cabbage skillguide icon for the Polypore dungeon on the Dungeoneering skill guide has been updated to be an image of a ganodermic beast.
+
+* {{UL|type=patch|update=Patch Notes (28 November 2011)|date=28 November 2011}}
+** Dungeoneering party invites are now ignored if that player is on your ignore list.
+** Several Dungeoneering rewards have had their capitalisation fixed in the Adventurer's Log.
+** A broken Dungeoneering journal has had its text returned. Dungeoneering binds will no longer be lost when a server crashes.
+
+* {{UL|type=patch|update=Patch Notes (14 September 2011)|date=14 September 2011}}
+** The Rogue Familiars challenge room obelisk now blocks ranged attacks.
+
+* {{UL|type=patch|update=Patch Notes (6 September 2011)|date=6 September 2011}}
+** It is no longer possible to place a group gatestone onto a table.
+
+* {{UL|type=patch|update=Patch Notes (31 August 2011)|date=31 August 2011}}
+** The text colour on entering a Daemonheim dungeon has changed to make it more visible in fixed-screen mode.
+** Dungeoneering hunter traps can no longer be laid through tables.
+** The Smithing interface on complexity 3 no longer gives invisible options.
+
+* {{UL|type=patch|update=Patch Notes (5 July 2011)|date=5 July 2011}}
+** The Dungeoneering party tab now remains upon completing a Dungeoneering floor, instead of half-reverting to the Quest tab.
+** A group gatestone now functions correctly when traded.
+** The required level dialogue when selecting a Dungeoneering floor now tells the correct level needed.
+** A tree resource in certain Dungeoneering rooms can now be accessed.
+
+* {{UL|type=patch|update=Patch Notes (7 June 2011)|date=7 June 2011}}
+** For smaller party sizes, the arming statues in the dungeoneering challenge room no longer stop the player from walking when statues are not placed down.
+
+* {{UL|type=patch|update=Patch Notes (1 June 2011)|date=1 June 2011}}
+** Dungeoneering binds will no longer be lost when a server crashes.
+
+* {{UL|type=patch|update=Patch Notes (25 May 2011)|date=25 May 2011}}
+** Clicking out of a Dungeoneering ‘You have finished all floors...’ message no longer stops the next floor from unlocking.
+
+* {{UL|type=patch|update=Patch Notes (28 March 2011)|date=28 March 2011}}
+** Dungeoneering toolkits have been removed from the Grand Exchange.
+
+* {{UL|type=patch|update=Patch Notes (15 March 2011)|date=15 March 2011}}
+** Dungeoneering – General
+*** Dungeoneering prestige has been rewritten, so that when completing an already completed floor, a different floor from the same theme will be crossed off instead.
+*** The Kal'Ger cutscene will no longer be skipped in certain circumstances.
+*** Trying to quick-switch a non-customised ring of kinship will no longer complain about teleporting.
+*** Entering a dungeon will now give information about the dungeon floor entered in the chat window.
+*** The lower-levelled Dungeoneering floors have had their XP rates increased.
+*** Resources in Dungeoneering will appear more frequently on lower complexity settings.
+*** Access to Daemonheim has been made easier from Lumbridge. (As this effectively makes the nearby crossbow shortcut obsolete, anyone who had built a hidey-hole here before today’s update should check the hidey-hole to have some teak planks reimbursed. Anyone who chooses to build a hidey-hole here from now on, say for the Construction XP, does so knowing about this bridge, so will not receive such compensation.)
+*** The end of dungeon interface (the ‘Winterface’) will now display the time that was taken to complete the floor.
+*** Low-levelled enemies in the frozen theme have had their stats lowered.
+*** Dungeoneering coins are now easier to pick up.
+*** Several objects, such as the toolkit, have been made tradeable, to allow them to appear to all players when dropped.
+** Dungeoneering – Skills
+*** Dungeoneering altars will now bury all bones.
+*** Dungeoneering Runecrafting now uses Make-10/50/100 (instead of Make-1/5/10).
+*** Several Dungeoneering skills, such as cooking in a dungeon, have had their speeds increased.
+*** It is now possible to downgrade Summoning charms to lower-levelled versions by using them on a Summoning obelisk.
+*** Lit cooking ranges will now last three times as long.
+** Dungeoneering – Bosses
+*** The smuggler will now explain boss tactics better.
+*** The divine skinweaver in the skeletal horde boss room has been updated to also display what she is saying in the chat window.
+*** Astea Frostweb’s magic attack has been lowered on low-tiered versions.
+*** Plane-freezer Lakhrahnaz’s shove attack now has a cooldown to prevent him using it too often.
+*** Lexicus Runewright will spawn fewer books on low-levelled versions of the boss.
+*** Night-gazer Khighorahk’s torches will stay alight for longer in solo dungeons.
+*** Sagittare will now teleport closer to the player to prevent excessive running.
+*** Stomp will now drop fewer rocks, and more will be removed each time rocks disappear.
+*** The gluttonous behemoth now has less health, and will only eat to full health once per dungeon.
+** Dungeoneering – Challenge Rooms
+*** Dungeoneering challenge room failure rates have been lowered for low-levelled players.
+*** Failing in challenge rooms will no longer drain stats.
+*** ’Mercenary Leader’ has been rewritten to more accurately reflect the level of the Dungeoneering party, as the calculation was setting it to be a bit too harsh.
+*** The ‘Sliding Statues’ challenge room has been rewritten to fix occurrences of the room being impossible to complete. It is also possible to pull statues now.
+*** The ‘Monolith’ challenge room has been changed to stop the shades from taking too much energy from the monolith, and the monolith will reach fully charged faster.
+*** The ‘Flower Roots’ challenge room will now not fail if you have the correct skill requirements, if you pull the plant at the right time.
+*** The ‘Ten Statue Weapon’ challenge room (five with weapons, five without) will now have fewer statues in smaller parties.
+*** It is no longer possible to fail to repair the walls in the ‘Collapsing Room’ challenge room.
+*** The ‘Toxin Maze’ challenge room will now remove the obstacles on completing the room.
+
+* {{UL|type=patch|update=Patch Notes (21 February 2011)|date=21 February 2011}}
+** Leaving the Dungeoneering castle area will now kick players from a party. It is no longer possible to form a party outside of this area.
+
+* {{UL|type=patch|update=Patch Notes (14 December 2010)|date=14 December 2010}}
+** It is no longer possible to hide the Dungeoneering banker underneath a marker plant.
+
+* {{UL|type=patch|update=Patch Notes (7 December 2010)|date=7 December 2010}}
+** Items dropped on the Dungeoneering auto-grouping room barriers no longer float.
+** The overgrown garden Dungeoneering challenge room now rewards players with experience in Farming and Woodcutting.
+** It is no longer possible to use a gatestone inside the puzzle rooms in the confusing portals challenge room.
+** Kal'Ger is no longer attackable during his introduction.
+** The Dungeoneering skill guide no longer refers to “menbers”.
+
+* {{UL|type=patch|update=Patch Notes (6 October 2010)|date=6 October 2010}}
+** Corrected the level-up message for a Dungeoneering floor.
+** Corrected the skill advance guide for Dungeoneering.
+
+* {{UL|type=patch|update=Patch Notes (15 September 2010)|date=15 September 2010}}
+** Capped one of the level checks in a new challenge room as you can't boost your base [[prayer]] level.
+** The [[smuggler]] no longer confuses [[Yk’Lagor the Thunderous]] and the [[runebound behemoth]].
+** Clarified the Augury reward description regarding the bonuses it provides.
+** Some of the new challenge rooms within the [[occult]] theme didn't get randomly assigned to free-players in the previous three themes.
+** Corrected a problem with some of the combat code used by [[Lexicus Runewright]] and his book barrage.
+** [[Primal equipment (Dungeoneering)#Melee weapons|Primal swords]] will no longer lose their tier information when bound.
+
+* {{UL|type=patch|update=Patch Notes (7 September 2010)|date=7 September 2010}}
+** A spinning wheel has been rotated to make it accessible.
+** The crushed bridge was not appearing correctly, especially on the abandoned floors.
+** Added spell-casting sounds to animated books in Daemonheim.
+** The soulbell clothing had a missing waist.
+** Hailstorm and frostbite daggers had incorrect info in the skill guide.
+** Chaotic and eagle-eye shield images were swapped in the skill guide.
+** Ranging skill guide referred to primal arrows rather than Sagittarian arrows.
+
+* {{UL|type=patch|update=Patch Notes (1 September 2010)|date=1 September 2010}}
+** All bound items in Dungeoneering can no longer be alched or sold to the smuggler.
+** If you have the party interface open and teleport in a dungeon, it should now stay open.
+
+* {{UL|type=patch|update=Patch Notes (25 August 2010)|date=25 August 2010}}
+** Rotated a spinning wheel in one of the new Daemonheim challenge rooms as it was causing issues.
+
+* {{UL|type=patch|update=Patch Notes (10 August 2010)|date=10 August 2010}}
+** Prevented certain items from being alched in Dungeoneering.
+
+* {{UL|type=patch|update=Patch Notes (4 August 2010)|date=4 August 2010}}
+** If a player leaves your dungeon party, any keys the player had will now be dropped in the start room (as opposed to a room the rest of the party couldn't potentially access!)
+** Prevented the alching of certain Dungeoneering items whilst in a dungeon.
+
+* {{UL|type=patch|update=Patch Notes (19 July 2010)|date=19 July 2010}}
+** Adjusted the animations in one of the Dungeoneering challenge rooms.
+** Corrected the checks for making Dungeoneering gatestones and casting Gatestone Teleport.
+** Added some extra checks to the Dungeoneering code when keeping track on healing via food/familiars.
+** Corrected some of the level-up messages for Dungeoneering and related items.
+** The law and nature staves from Dungeoneering now properly count when making various POH tablets.
+
+* {{UL|type=patch|update=Patch Notes (24 June 2010)|date=24 June 2010}}
+** The Constitution status globe should now take advantage of any Dungeoneering anti-poison potions.
+** Fixed a problem with a particular challenge room in Daemonheim involving (not) waking guards.
+
+* {{UL|type=patch|update=Patch Notes (15 June 2010)|date=15 June 2010}}
+** Fixed a problem with a challenge room in one of Daemonheim’s furnished floors.
+
+* {{UL|type=patch|update=Patch Notes (25 May 2010)|date=25 May 2010}}
+** Rotated a chest in Dungeoneering so it's not blocked by a pillar.
+
+* {{UL|type=patch|update=Patch Notes (13 May 2010)|date=13 May 2010}}
+** If you are not owed Dungeoneering experience when leaving partway through a dungeon, you will not get the warning about leaving.
+** Forcing a tile to flip over in a Dungeoneering puzzle room will no longer result in a warning each time.
+** Stopped a 2 {{x}} 2 NPC from standing in the door of a dungeon and preventing you from progressing.
+** Moved some mining rocks that could on occasion prevent the particular puzzle in the room from being completed.
+** Updated the login screen to show the correctly increased members' bank space after the release of Dungeoneering.
+** Fixed the Smithing code that meant you could only smith some ores by clicking on the furnace first.
+** In Daemonheim, using a vial on a water source will now fill all empty vials. Also, when smelting ores, it will attempt to smelt all of a particular ore in your inventory rather than just one.
+** You can no longer put logs into a cooking range in Daemonheim if you don't have the Firemaking level to light them.
+** You can now correctly set Dungeoneering as an objective on free worlds.
+** Corrected some of the Smithing messages when in Daemonheim.
+** Increased the Ranged strength of poisoned sagittarian arrows to match the normal version.
+** Frostbite/Hailstorm daggers now have wield options instead of wear.
+** You shouldn't be able to have two rings of kinship at the same time.
+** The quick (right-click) option on the Runecrafting altars in Daemonheim are actually quicker now.
+** Poisoned promethium arrows were incorrectly listed as tier 1 items instead of tier 10.
+** Super restore potions now restore your Dungeoneering level.
+** Improved the description for the scroll of life Dungeoneering reward.
+** Corrected the combat animations for forgotten warriors.
+** Adjusted the Advisor interface to correctly deal with Dungeoneering.
+** You should now correctly receive combat XP when fighting Astea Frostweb.
+** Adjusted the options on several items when speaking to the smuggler in Daemonheim.
+** Removed the level 25 duplicate Dungeoneering level-up messages.
+** Tidied up some old Woodcutting code that isn't used any more.
+** Improved the sounds when sliding down the ice after leaving a dungeon in Daemonheim.
+** Dungeoneering should no longer override Quick Chat menus in some circumstances
+
+* {{UL|type=patch|update=Patch Notes (28 April 2010)|date=28 April 2010}}
+** Summoning in Dungeoneering no longer requires pouches or shards!
+** Added herb seeds to the Dungeoneering smuggler's shop, so that you can buy them to grow herbs for potions.
+** All Dungeoneering items that are outside of the dungeons (excluding reward items, of course) have been removed from the game.
+** Added some safety checks to cooking fish in Daemonheim.
+** The description of the scroll of life reward incorrectly did not include healthy harvesting.
+** The Stat Spy spell now works within Daemonheim.
+** Items taken from chests in Daemonheim should no longer disappear when dropped.
+** You can no longer complete ferret trapping puzzle room in Dungeoneering without catching the ferret.
+
+* {{UL|type=patch|update=Patch Notes (21 April 2010)|date=21 April 2010}}
+** There have been numerous fixes to Dungeoneering, both in-game and in the Game Guide.
+
+* {{UL|update=Dungeoneering Skill!|date=12 April 2010}}
+** '''Dungeoneering''' skill added to game.
+** Dungeoneering Skill!
+** ''"As my foot touched the first icy cobblestone, a sense of dread flowed through my already shivering limbs. I could feel a presence, powerful and malevolent, hidden in the darkness before me. Cautiously, I rounded the corner, and was hit by a blast of hot, sulphur-smelling air. There was a sound of cracking bone and gristle that turned my stomach. Then my eyes adjusted and I saw it: a hulking demon, sitting before a blood-spattered stone door and feasting on the bodies of my fallen brothers. It was in that moment, as I raised my axe and prepared to charge for vengeance or death, that I gave the place the name it now bears...the Dungeons of Daemonheim."''
+** It's out! The new skill is here and it’s available on free-to-play! You’ll receive all the equipment you need to train the skill when you arrive, so catch a boat to Daemonheim from behind the Al Kharid bank to start your new adventures!
+** Within each dungeon, the adventuring party is asked to solve puzzles and fight monsters, while using their skills to overcome the fiendish challenges that stand in their way. Use your skills to equip your party members, search for loot and keys and explore the floor until you find the epic boss monster at the end.
+** The environment contains hundreds of new objects, NPCs, rooms and locations covering an area more than 60 times the size of Falador – more than any single update ever has!
+** After adventuring (with a group of up to 4 other players), you’ll be able to access a wealth of new skill upgrades and reward items, including new weapons and armour for both the free and members’ game.
+** If you have any questions, please use the dedicated forums (Adventuring Parties, Dungeoneering Feedback and Dungeoneering Help) and read the associated KB articles.
+}}
+
+==Trivia==
+[[File:Dungeoneering Pic Another Slice Of HAM6.png|thumb|Occult rooms visible from the railway area during [[Another Slice of H.A.M.]]]]
+* This was the first free-to-play skill to be released since [[Runecrafting]], a little over half a decade previously. It is also the only free-to-play skill to go up to level 120, although there are no free-to-play unlocks after level 75.
+* When a player completes the [[Tears of Guthix]] activity, the message for increasing the Dungeoneering skill reads: "You feel the mysteries of Daemonheim unravel."
+* The use of any experience lamps, experience-boosting items, or experience rewards on this skill was not possible for the first 14 days after the release of Dungeoneering.
+* In 2004, Jagex released an "Upcoming updates" article announcing plans to add "randomly generated scenarios, where a new adventure is generated for you and your friends each time you go on it. Form an adventuring party and go on your own personal quest."{{CiteNews|author=|url=http://services.runescape.com/m=news/newsitem.ws?id=208|title=Upcoming RuneScape updates|newsdate=31 March 2004|notes=|name=}} It was not until 2010 that Dungeoneering was actually released.
+* The death counter in the upper-left corner holds a maximum value of fifteen, meaning that dying more than fifteen times in a dungeon is recorded as fifteen deaths.
+* In September 2010, a bug allowed players to gain twice the normal experience upon finishing a floor, enabling several players who were around level 114 at the time to reach level 120 within 24 hours. Due to a fault in the bug detection system, Jagex initially banned innocent players as well; as Jagex was unable to reliably identify which players had abused the bug, the bans were reversed and all affected players were given free membership.
+* On [[17 May]] [[2011]], Jagex added the first player-made content to the Knowledge Base in the form of a Dungeoneering skill guide written by the player [https://apps.runescape.com/runemetrics/app/overview/player/Skiller Skiller], marking the first player-written content ever added to the Game Guide.
+* After the [[Occult floor|occult]] and [[warped floor]]s are reached, the Zamorakian-like symbol no longer appears on the carpet near the [[Smuggler]] in the starting room.
+* Although there is a [[Floor 61|61st floor]] (and possibly deeper floors), it is not yet accessible to players.
+* Prior to [[7 August]] [[2017]], there were three themed Dungeoneering worlds: world 32 for levels 1-80, world 117 for levels 80-100, and world 77 for levels 100-120.
+* The scaling difficulty of combat in dungeons previously took Necromancy levels into account despite Necromancy being unusable within Daemonheim. This was [[Update:Community Hitlist and Necromancy Embargo - This Week In RuneScape|fixed]] on [[24 January]] [[2024]].
+* Prior to their removal on [[28 March]] [[2024]], the [[forums]] had an "Adventuring Parties" category dedicated to finding Dungeoneering teams, located under the "RuneScape-Specialist" forum.
+* The original design concept for Dungeoneering had no connection to the [[Mahjarrat]]. It featured a race of frog people called the ''Thigat'', whose name was retained in the final game as a type of [[Thigat tree|tree]] found within [[Daemonheim]].{{CiteVideo|url=505167960|site=Twitch|title=Runescape Gameblast 2014|date=21 February 2014|author=Mod Osborne|timestamp=12:30:56|archiveurl=https://archive.org/details/runescape-gameblast-2014|archivedate=21 February 2014}}
+
+==See also==
+* [[Dungeoneering/Experience table]], a list of all Dungeoneering experience sources
+* [[Dungeoneering/Level up table]], a list of all requirements and unlockables within the Dungeoneering skill
+
+==Videos==
+* Jagex. [https://www.youtube.com/watch?v=nJf0fqs0raU "RuneScape Dungeoneering."] 14 April 2010. YouTube
+* RuneScape. [https://www.youtube.com/watch?v=w1ZNmle2ido "Dungeoneering Developers' Blog."] 2 September 2010. YouTube
+* RuneScape. [https://www.youtube.com/watch?v=T4da22zsBVQ "Dungeoneering Developers' Blog - New Floors."] 18 November 2010. YouTube
+* RuneScape. [https://www.youtube.com/watch?v=W55-x4sCfcE "RuneScape Behind the Scenes #26 - Solo Dungeoneering."] 9 November 2012. YouTube
+* RuneScape. [https://www.youtube.com/watch?v=iA9uFYgxldY "RuneScape Behind the Scenes #38 - Dungeoneering D&D."] 1 February 2013. YouTube
+* RuneScape. [https://www.youtube.com/watch?v=Hg94lsLRmXc "RuneScape Behind the Scenes #46 - Beta News and Dungeoneering."] 29 May 2013. YouTube
+* RuneScape. [https://www.youtube.com/watch?v=nL4R1h7pC-E "RuneScape Behind the Scenes #103 - Divination, Ancient Combat & Dungeoneering."] 2 May 2014. YouTube
+* RuneScape. [https://www.youtube.com/watch?v=7Q6Z4S9UXvA "RuneScape Behind the Scenes #105 - Dungeoneering Gets Ninja'd."] 16 May 2014. YouTube
+* RuneScape. [https://www.youtube.com/watch?v=CTGMwa3cQ_A "Delving into Dungeoneering Remastered with ‪@RheyoRS‬."] 7 May 2026. YouTube
+
+==References==
+{{Reflist}}
+{{Dungeoneering}}
+{{Skills}}
+[[pt:Dungeon]]

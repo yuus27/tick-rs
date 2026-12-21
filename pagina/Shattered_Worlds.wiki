@@ -1,0 +1,965 @@
+{{Otheruses|def=no}}
+{{Safe|minigame}}
+{{Epilepsy Warning|Shattered Worlds|Certain mutators and monsters}}
+{{Infobox Minigame
+|image = Shattered Worlds.png
+|release = [[2 May]] [[2017]]
+|update = Shattered Worlds
+|members = Yes
+|ironmen = Yes
+|location = [[Void Knights' Outpost]]
+|players = 1
+|skills = [[Combat]]
+|currency = [[Shattered anima]]
+|thaler = No
+|hiscores = No
+|tutorial = No
+|custodian = [[Kenton Decarte]]
+|music = [[Alpha Omega]], [[Shattered Worlds I]], [[Shattered Worlds II]], [[Shattered Worlds III]], [[Shattered Worlds IV]], [[Shattered Worlds V]], [[Shattered Worlds VI]], [[Shattered Worlds VII]]
+|leagueRegion = Asgarnia
+}}
+'''Shattered Worlds''' is a combat-oriented members-only [[minigames|minigame]] in which players fight through mobs of various [[Shattered Worlds/Monsters|monsters]] while progressing through worlds of increasing difficulty in the [[Abyss (Dimension)|Abyss]]. It is a solo minigame with safe death hosted by the [[Abyssal Knights]] in the north-east of the [[Void Knights' Outpost]], who aim to protect [[Gielinor]] from potential invasions from the Abyss. Playing Shattered Worlds earns shattered anima, reward currency that can be used at the [[Shattered Worlds Reward Shop]]. A minimum combat level of 40 is recommended to participate.
+
+Before taking part, players must speak to [[Kenton Decarte]] for a brief explanation of the minigame as well as the purpose of the Abyssal Knights. An Abyssal Knight [[Banker (Shattered Worlds)|banker]] nearby provides easy bank access, and the [[Abyssal Knight Quartermaster]] provides access to the reward shop.
+
+Augmented and degradable gear and weapons will continue to gain [[equipment level|item experience]] and [[degradation|degrade]] normally while playing Shattered Worlds.
+
+==Getting there==
+{{Map|x=2678|y=2679|mtype=square|zoom=2|align=right|caption=Shattered Worlds lobby within the Void Knight Outpost}}
+The entrance to Shattered Worlds is found in the north-east corner of the [[Void Knights' Outpost]]. It can be accessed by:
+
+* [[Shattered Worlds teleport scroll]] (purchased from the reward shop) goes directly to the minigame.
+* Speak to the [[Squire (Void Knights)|Squire]] on the second southernmost pier at [[Port Sarim]] (the one north of the [[Charter ship]]) to travel to the island by ship free of charge.
+* Use the teleport option of a [[Void knight seal]].
+* Use a [[Call to Arms]] scroll, with a summoned [[Void ravager]], [[Void shifter]], [[Void torcher]] or a [[Void spinner]].
+==Gameplay==
+[[File:Shattered Worlds hub.png|thumb|The Abyssal Knights' headquarters]]
+
+===Overview===
+The objective of the minigame is to aid the [[Abyssal Knights]] by moving from world to world through the Abyss, fighting mobs of monsters in order to keep [[Gielinor]] safe. Upon arriving at a new world, the Abyssal Knights assign a main objective that needs to be completed before moving on to the next world. Players may encounter various side objectives along the way as well. Mutators influence combat by applying various effects, some of which can be dangerous. Worlds are fought in sets of 5, with breaks in between sets. Players earn [[shattered anima]] for defeating monsters and accomplishing objectives and weekly challenges, which can be spent at the [[Shattered Worlds Reward Shop]].
+
+===Starting the game===
+To begin, enter the blue portal at the Abyssal Knight's headquarters. Before starting the first set of 5 worlds, a match setup dialogue allows for customisation of player equipment, food, and world difficulty level. Players may opt to take their current setup into the minigame, select a bank preset loadout and inventory, or override their current loadout by selecting the "equip me" option and receiving a set of scaled hybrid armour (excluding hands and feet slots) and weapons for all three combat styles. The abyssal wand variants provide infinite air runes, and ranged weapons generate their own ammunition. The "feed me" option will fill any open inventory slots with food scaled to the player's combat level. After confirming the match setup, players then select one of three positive mutators to begin the match.
+
+The red portal provides access to the Shattered Worlds weekly challenge interface.
+
+====Equip me====
+When selecting the "equip me" option, the player will receive a set of the following tiered equipment:
+
+=====Tier 1=====
+Players with a level between 1 and 9 in the noted skill will receive the following:
+
+* [[Abyssal helm#tier 1|Abyssal helm (tier 1)]] ([[Defence]])
+* [[Abyssal body#tier 1|Abyssal body (tier 1)]] (Defence)
+* [[Abyssal greaves#tier 1|Abyssal greaves (tier 1)]] (Defence)
+* [[Bronze abyssal sword]] and [[off-hand bronze abyssal sword|its off-hand]] ([[Attack]])
+* [[Abyssal bronze crossbow]] and [[off-hand abyssal bronze crossbow|its off-hand]] ([[Ranged]])
+* [[Abyssal wizard's wand]] and [[abyssal wizard's book|book]] ([[Magic]])
+
+=====Tier 10=====
+Players with a level between 10 and 19 in the noted skill will receive the following:
+
+* [[Abyssal helm#tier 10|Abyssal helm (tier 10)]] (Defence)
+* [[Abyssal body#tier 10|Abyssal body (tier 10)]] (Defence)
+* [[Abyssal greaves#tier 10|Abyssal greaves (tier 10)]] (Defence)
+* [[Iron abyssal sword]] and [[off-hand iron abyssal sword|its off-hand]] (Attack)
+* [[Abyssal iron crossbow]] and [[off-hand abyssal iron crossbow|its off-hand]] (Ranged)
+* [[Abyssal imp horn wand]] and [[abyssal imphide book|book]] (Magic)
+
+=====Tier 20=====
+Players with a level between 20 and 29 in the noted skill will receive the following:
+
+* [[Abyssal helm#tier 20|Abyssal helm (tier 20)]] (Defence)
+* [[Abyssal body#tier 20|Abyssal body (tier 20)]] (Defence)
+* [[Abyssal greaves#tier 20|Abyssal greaves (tier 20)]] (Defence)
+* [[Steel abyssal sword]] and [[off-hand steel abyssal sword|its off-hand]] (Attack)
+* [[Abyssal steel crossbow]] and [[off-hand abyssal steel crossbow|its off-hand]] (Ranged)
+* [[Abyssal spider wand]] and [[abyssal spider orb|orb]] (Magic)
+
+=====Tier 30=====
+Players with a level between 30 and 39 in the noted skill will receive the following:
+
+* [[Abyssal helm#tier 30|Abyssal helm (tier 30)]] (Defence)
+* [[Abyssal body#tier 30|Abyssal body (tier 30)]] (Defence)
+* [[Abyssal greaves#tier 30|Abyssal greaves (tier 30)]] (Defence)
+* [[Mithril abyssal sword]] and [[off-hand mithril abyssal sword|its off-hand]] (Attack)
+* [[Abyssal mithril crossbow]] and [[off-hand abyssal mithril crossbow|its off-hand]] (Ranged)
+* [[Abyssal bat wand]] and [[abyssal bat spellbook|spellbook]] (Magic)
+
+=====Tier 40=====
+Players with a level between 40 and 49 in the noted skill will receive the following:
+
+* [[Abyssal helm#tier 40|Abyssal helm (tier 40)]] (Defence)
+* [[Abyssal body#tier 40|Abyssal body (tier 40)]] (Defence)
+* [[Abyssal greaves#tier 40|Abyssal greaves (tier 40)]] (Defence)
+* [[Adamant abyssal sword]] and [[off-hand adamant abyssal sword|its off-hand]] (Attack)
+* [[Abyssal adamant crossbow]] and [[off-hand abyssal adamant crossbow|its off-hand]] (Ranged)
+* [[Abyssal splitbark wand]] and [[abyssal splitbark orb|orb]] (Magic)
+
+=====Tier 50=====
+Players with a level between 50 and 59 in the noted skill will receive the following:
+
+* [[Abyssal helm#tier 50|Abyssal helm (tier 50)]] (Defence)
+* [[Abyssal body#tier 50|Abyssal body (tier 50)]] (Defence)
+* [[Abyssal greaves#tier 50|Abyssal greaves (tier 50)]] (Defence)
+* [[Rune abyssal sword]] and [[off-hand rune abyssal sword|its off-hand]] (Attack)
+* [[Abyssal rune crossbow]] and [[off-hand abyssal rune crossbow|its off-hand]] (Ranged)
+* [[Abyssal mystic wand]] and [[abyssal mystic orb|orb]] (Magic)
+
+=====Tier 60=====
+Players with level 60 or higher in the noted skill will receive the following:
+
+* [[Abyssal helm#tier 60|Abyssal helm (tier 60)]] (Defence)
+* [[Abyssal body#tier 60|Abyssal body (tier 60)]] (Defence)
+* [[Abyssal greaves#tier 60|Abyssal greaves (tier 60)]] (Defence)
+* [[Dragon abyssal sword]] and [[off-hand dragon abyssal sword|its off-hand]] (Attack)
+* [[Abyssal dragon crossbow]] and [[off-hand abyssal dragon crossbow|its off-hand]] (Ranged)
+* [[Abyssal grifolic wand]] and [[abyssal grifolic orb|orb]] (Magic)
+
+====Feed me====
+When opting for the "feed me" option, any empty slot in the player's inventory will be filled with the following scaled food:
+
+* [[Cooked chicken (Shattered Worlds)|Cooked chicken]] for players with a [[Constitution]] level lower than 10
+* [[Glazed chicken]] for players with a Constitution level between 10 and 19
+* [[Garlic chicken]] for players with a Constitution level between 20 and 29
+* [[Lemon and herb chicken]] for players with a Constitution level between 30 and 39
+* [[Sticky barbecue chicken]] for players with a Constitution level between 40 and 49
+* [[Karamja spiced chicken]] for players with a Constitution level between 50 and 59
+* [[Puro puro chicken]] (heals 1500 life points each) for players with a Constitution level of 60 or higher
+
+===The Shattered Worlds===
+Shortly after arriving at a new world, the Abyssal Knights will assign a main objective that needs to be completed prior to moving to the next world. Players need to defeat a variety of monsters to make progress towards the main objective. The monsters have no weakness to any particular combat style and their combat levels depend upon the world being attempted, with higher worlds giving rise to monsters with higher combat level. Difficulty also increases as different mutators are applied, some of which may be dangerous. The monsters use a variety of combat styles, though each will only use one, and are abyssal versions of monsters found on RuneScape itself. Monster kills count towards Slayer tasks, except for monsters spawned as part of side objectives. [[Shattered anima]] received after killing monsters and completing side objectives is automatically collected in the [[Currency pouch|currency pouch.]] 
+
+After completing the main objective, the next world can be attempted by entering the red portal. Before leaving the current world, a new mutator may need to be selected. Combat does not stop during the selection process. Moving behind the red portal before entering blocks the pursuit of any remaining enemies, allowing for the next mutator to be chosen safely.
+
+The minigame can be left at any time by entering the blue portal or teleporting, but this will terminate the minigame and any progress will not be saved.
+
+====World types====
+Although maps are randomly generated and can't be selected, this is the list of the easiest to hardest maps: Grass Plains > Snow Plains > Mazcab > Arc > Freneskae > Darkmeyer > Tarddiad. The wide open grass plains and fences (which can be ranged over and used to trap enemies) make the Grass Plains map the easiest. The extremely dense trees and other obstacles (which can't be ranged over) in the Tarddiad map makes it the hardest.
+
+====Skipping worlds====
+It is possible to skip worlds. World skips may only happen within a set of 5 worlds (e.g. W1-5, W26-30, W81-85, etc.) but the first and last world of each set is never skipped (e.g. If after playing W1, W2+W3 are skipped then no matter how fast the main objective in W4 is completed W5 will have to be played afterwards). 
+If within a set of 5 worlds:
+* the main objective in the first, second, or third world is completed within 3 minutes, the next world will be skipped,
+* the main objective in the first or second world is completed within 2 minutes, the next 2 worlds will be skipped,
+* the main objective in the first world is completed within 1 minute, the next 3 worlds will be skipped.
+
+====Checkpoints====
+Checkpoints (progress save points) occur every 5 worlds. After clearing a set of 5 worlds, players arrive at a checkpoint world before continuing to the next set. Checkpoints fully restore life and prayer points and cure any [[poison]] upon arrival. They also have [[bank chest]]s to allow restocking and a reward chest which contains bonus shattered anima based on the level of the previously completed world levels. Rewards do not compound, so there is no additional bonus to be gained by leaving the reward chest untouched. Entering the red portal starts a new match similar to entering the blue portal from the Abyssal Knight's headquarters, showing the match setup dialogue and choice of one of three positive mutators.
+
+Once a checkpoint is reached, progress and bonus anima is saved. Leaving the minigame can be done either by logging out, going through the blue portal, or teleporting. The next time Shattered Worlds is attempted, unclaimed bonus anima must be claimed. The player is teleported to the checkpoint world and must claim the anima from the reward chest before being allowed to enter the red portal to continue. 
+
+The maximum possible number of worlds is 4,000; the developers expected, however, that around 150 worlds would be a difficult number for players to reach. After reaching 200 worlds, no extra rewards for completing additional worlds will be received.
+
+===Main objective===
+[[File:Main objective shattered worlds.png|thumb|The main objective bar being filled by killing enemies]]
+Upon arriving at a new world, a main objective is generated which must be completed before proceeding to the next world.
+{| class="wikitable"
+|-
+! Objective text
+! Details
+|-
+| Bring this world under control. Kill '''x%''' of enemies.
+| '''x%''' of the enemies on the current world must be killed to proceed.
+|-
+| Go H.A.M. and deal '''x''' lifepoints of damage.
+| '''x''' amount of damage must be dealt to enemies on the current world to proceed.
+|-
+| Kill enough enemies to summon a boss, then kill it.
+| The progress bar must be filled by killing enemies in order to summon a boss to defeat. The boss will be summoned in a random location on the current world. Bosses typically have around 4x the health of the current world's enemies.
+|-
+| Your exit portal is broken. Repair it so you can escape!
+| Enemies must be killed to find 3 repair kits which are used to repair the red portal. Repair kits stack, and are automatically collected. If there is not enough room in the inventory, the repair kit drops to the ground.
+|}
+
+===Side objectives===
+While navigating through worlds, any of the following side objectives may be encountered. They can be completed for extra [[shattered anima]]. 
+
+====Chest====
+[[File:Shattered Worlds side objective Chest.png|thumb|The locked chest]]
+A [[warded chest]]. When activated, a timer will start and monsters will spawn. When the timer expires, anima is awarded based on how many creatures were killed. Any remaining creatures disappear at the expiration of the timer. Creatures summoned by the chest count towards completion of the main objective on the shattered world and can drop repair kits if the main objective is to repair the exit portal.
+
+====Fountain====
+[[File:Shattered Worlds ghosts side objective.png|thumb|The fountain and ghosts]]
+A [[mysterious fountain]], surrounded by eight ghosts. When activated, a timer will start and the ghosts become attackable. When the timer expires, anima is awarded based on how many ghosts were killed. Unlike the Chest, ghosts remain after the timer expires and continue to attack the player. Ghosts count towards completion of the main objective on the shattered world and can drop repair kits if the main objective is to repair the exit portal.
+
+These ghosts do not count towards a [[Slayer assignment]].
+
+====Goebies====
+Sometimes a [[Goebie]] will spawn which, when slain, gives a chunk of shattered anima. The amount of anima from a Goebie kill caps at ~1.2 million.
+
+====Sacrificial Altars====
+A set of three altars and a [[Shield (Shattered Worlds)|shield]] protecting an [[ancient relic]] will be found at two different locations on the same world. Destroying the shield, picking up the relic, and sacrificing the relic on one of the three altars provides one of the following bonuses:
+
+* The Altar of Boosted Anima: Rewards the player with increased shattered anima gain from slain enemies for 30 seconds.
+* The Altar of Restoration: Replaces the anima gained from slain enemies with increased health regeneration for 30 seconds.
+* The Altar of Instant Anima: Rewards the player with a sum of shattered anima - the amount depending on the current world.
+An unused ancient relic disappears after ending the current world.
+
+<gallery mode="nolines" heights="150" widths="300">
+File:Shattered Worlds Shield.png|An active shield containing an ancient relic
+File:Shattered Worlds Altars.png|Altars where a relic is sacrificed
+</gallery>
+
+===Mutators===
+At the beginning of a match, and periodically when progressing to the next world, the player must choose a mutator from the following set that will remain until completing the match or leaving the minigame. The mutators given for selection at the start of a match are always positive ones, and the mutators when progressing between worlds can also include neutral and negative ones.
+{| class="wikitable sortable align-center-1 align-left-3" style="max-width:900px;"
+! colspan="2" | Mutator
+! Type
+! class="unsortable" | Description
+|-
+| [[File:Blood Money mutator.png|32x32px]]
+| Blood Money
+| class="table-bg-green" | Positive
+| Enemies bleed anima currency when damaged. The amount is quite small despite the impressive animation - choose other positive mutators instead.
+|-
+| [[File:Catastrophe mutator.png|32x32px]]
+| Catastrophe
+ | class="table-bg-red" | Negative
+| Evil Bob is hunting you down to feast on your summoning points, your prayer points and then your run energy! Leg it! He spawns at the blue portal and cannot be trapped. '''Guaranteed death on worlds 250+.'''
+|-
+| [[File:Charged mutator.png|32x32px]]
+| Charged
+ | class="table-bg-green" | Positive
+| Collect electric orbs to deal large amounts of AoE damage to enemies within '''5''' squares distance. The player does not have to be in combat with the enemies, and the enemies will not become aggressive if only hit by the electric orbs. Damage dealt is increased with more charges. The effect lasts 30 seconds, and the damage boost is capped at 10 stacks. Getting a stack will refresh the 30 seconds timer.
+|-
+| [[File:Combustion mutator.png|32x32px]]
+| Combustion
+ | class="table-bg-red" | Negative
+| Some enemies will spawn patches of fire around them. Fires are 1 {{x}} 1 square and last several minutes. Fires can spawn on the square where the player is standing. Enemies walking backwards can lure the player into the fire(s) resulting in massive damage. Running or surging through the fire does not work. '''Guaranteed death on worlds 450+.'''
+|-
+| [[File:Die Together mutator.png|32x32px]]
+| Die Together
+ | class="table-bg-red" | Negative
+| Some enemies are now linked by the power of friendship. They both must be below 10% life points before they can die. Poison damage and damage from Explosive/Electric/Charged mutators is not able to skip the mechanic. Can be difficult to deal with if both a mage and a ranger are linked.
+|-
+| [[File:Electric mutator.png|32x32px]]
+| Electric
+ | class="table-bg-green" | Positive
+| Successfully hitting an enemy has a chance to trigger an electric surge, dealing damage and jumping to '''2''' enemies within '''6''' squares distance.
+|-
+| [[File:Explosive mutator.png|32x32px]]
+| Explosive
+ | class="table-bg-blue" | Neutral
+| Enemies explode on death, dealing damage to everything around them. The explosion is '''7x7 AoE''' and can easily be fatal. For larger sized mobs (2x2 squares or bigger), the explosion is '''10x10 AoE.''' Each explosion deals 10% of an enemy's max HP within the explosion radius.
+|-
+| [[File:Feeling Pumped mutator.png|32x32px]]
+| Feeling Pumped
+ | class="table-bg-green" | Positive
+| You have a 25% chance on successful hits to feel EPIC, gaining unlimited adrenaline for the next 10 seconds, but minimal combat XP. Bleed abilities and using weapon poison++ has a much higher chance to activate it. The effect can reset its duration while it is active.
+|-
+| [[File:Freezing mutator.png|32x32px]]
+| Freezing
+ | class="table-bg-red" | Negative
+| Some enemies will spawn moving freezing balls around them, get caught in the landing area of '''7x7 AoE''' and you'll get frozen! Players will be stunned for several seconds. '''Guaranteed death on worlds 200+.'''
+|-
+| [[File:Honourable mutator.png|32x32px]]
+| Honourable
+ | class="table-bg-blue" | Neutral
+| You deal more damage to adjacent enemies and take more damage from enemies at range.
+|-
+| [[File:Hungry mutator.png|32x32px]]
+| Hungry
+ | class="table-bg-red" | Negative
+| Food heals for half the normal amount. Unicorn Stallion's healing, Enhanced Excalibur's special, and Regenerate is not affected.
+|-
+| [[File:Hydra mutator.png|32x32px]]
+| Hydra
+ | class="table-bg-red" | Negative
+| Killing some enemies will cause them to erupt into numerous smaller versions of themselves! These mini-enemies will have their wander radius set based on where they spawn and each one is just as strong as their original. Between 2-6 enemies will spawn. Mini-enemy kills count towards the objective. '''Guaranteed death on worlds 200+.'''
+|-
+| [[File:Laser Lodestones mutator.png|32x32px]]
+| Laser Lodestones
+ | class="table-bg-blue" | Neutral
+| Unstable crystal shards appear around the world. Touch them to create barriers between them that will harm you and the enemy. When activated, the lasers exist for a few minutes before completely disappearing. The lasers do very little damage to mobs who get hit, but massive damage to players hit by the laser. More beneficial than some positive mutators. They can be used to trap enemies and safe-spot from a distance.
+|-
+| [[File:Leeching mutator.png|32x32px]]
+| Leeching
+ | class="table-bg-red" | Negative
+| Your opponents will heal a small amount of life each time they damage you. Decent option to choose if no positive mutators are given. The amount healed is roughly equal to 10% of damage dealt.
+|-
+| [[File:Power Grows mutator.png|32x32px]]
+| Power Grows
+ | class="table-bg-green" | Positive
+| Killing an enemy has a chance to buff some of your stats! This will occasionally add +1 to a combat stat, which falls back down naturally over time. This stat bonus is added on top of all current bonuses.
+|-
+| [[File:Protect mutator.png|32x32px]]
+| Protect
+ | class="table-bg-red" | Negative
+| One of the mobs will randomly be chosen in each group of mobs as a protector - none of the other mobs can be damaged until this chosen mob is killed. While this is simple if all mobs in the group use melee, it becomes extremely difficult in endgame when there are multiple mages and rangers that are effectively invulnerable guarding the protector. '''Guaranteed death on worlds 500+.'''
+|-
+| [[File:Rockfall mutator.png|32x32px]]
+| Rockfall
+ | class="table-bg-red" | Negative
+| Some enemies will spawn rockfalls around them, don't get crushed! The rocks are '''5x5 AoE''' and there will be shadows over the area 2.4 seconds before it falls. Being at the centre of the AoE will result in more damage. '''Guaranteed death on worlds 150+.'''
+|-
+| [[File:Static mutator.png|32x32px]]
+| Static
+ | class="table-bg-red" | Negative
+| The longer you stand still, the more damage you'll take! Simples! Caps at 20 stacks, resulting in +200% damage taken (triple damage from enemies).
+|-
+| [[File:Unstable Rifts mutator.png|32x32px]]
+| Unstable Rifts
+ | class="table-bg-blue" | Neutral
+| Rifts appear around the world which will teleport you to other rifts. Random teleports happen without warning if close to the shard or the shard spawns close to the player. '''Guaranteed death on worlds 200+.'''
+|-
+| [[File:Vampyric mutator.png|32x32px]]
+| Vampyric
+ | class="table-bg-green" | Positive
+| You will heal a small amount of life each time you damage an enemy. Has a cap of 50 life points per hit.<!--Stacks with [[Vampyrism]] for a total cap of 100.-->
+|-
+| [[File:Volcanic mutator.png|32x32px]]
+| Volcanic
+ | class="table-bg-red" | Negative
+| Some enemies will spawn volcanic eruptions around them. These meteors do damage in a '''5x5 AoE''' and there will be green markers indicating the hit area 2.4 seconds before it falls. Being at the centre of the AoE will result in more damage. '''Guaranteed death on worlds 350+.'''
+|-
+| [[File:Zombie Apocalypse mutator.png|32x32px]]
+| Zombie Apocalypse
+ | class="table-bg-red" | Negative
+| Defeating an enemy can summon a terrifying undead brood. Several undead chicken spawn and a short while later explode in a '''3x3 AoE'''. Easy to avoid if ranging from a distance and moving away as needed. Decent option to choose if no positive mutators are given.
+|-
+| [[File:Zone of Restoration mutator.png|32x32px]]
+| Zone of Restoration
+ | class="table-bg-green" | Positive
+| Conjures zones of restoration. They will restore your summoning points, then your prayer points, and then your life points. Staying in the centre will heal faster.
+|-
+|[[File:Zone of Suffering mutator.png|32x32px]]
+| Zone of Suffering
+ | class="table-bg-red" | Negative
+| Conjures zones of suffering. They will deplete your summoning points, then your prayer points and then your life points. Staying in the centre will deplete faster.
+|}
+
+Enemies currently affected by one or more negative mutators capable of spawning environmental effects which can harm you will be presented with one of the following symbols over their head, depending upon the number of mutators:
+{| class="wikitable"
+! #
+! Symbol
+|-
+| 1
+| [[File:Single mutator skull.png]]
+|-
+| 2
+| [[File:Multiple mutator skull.png]]
+|-
+| 3+
+| [[File:Red mutator skull.png]]
+|}
+
+==Strategies==
+===Choosing mutators===
+Prioritise selecting mutators in this order:
+: {{Shattered Worlds mutator|Feeling Pumped}} > {{Shattered Worlds mutator|Electric}} > {{Shattered Worlds mutator|Zone of Restoration}} > {{Shattered Worlds mutator|Charged}} > {{Shattered Worlds mutator|Vampyric}} > {{Shattered Worlds mutator|Power Grows}} > {{Shattered Worlds mutator|Laser Lodestones}} > {{Shattered Worlds mutator|Blood Money}} > {{Shattered Worlds mutator|Explosive}}
+
+If given only neutral or negative mutators, select them in this order:
+: {{Shattered Worlds mutator|Hungry}} > {{Shattered Worlds mutator|Leeching}} > {{Shattered Worlds mutator|Static}} > {{Shattered Worlds mutator|Honourable}} > {{Shattered Worlds mutator|Zone of Suffering}} > {{Shattered Worlds mutator|Zombie Apocalypse}} > {{Shattered Worlds mutator|Combustion}} > {{Shattered Worlds mutator|Die Together}} > {{Shattered Worlds mutator|Volcanic}} / {{Shattered Worlds mutator|Rockfall}}.
+
+Never select these mutators, as they hinder your progress the most:
+: {{Shattered Worlds mutator|Catastrophe}}<ref group="b">Evil Bob will diminish your stats in this order: Summoning, Prayer, Life points. It is possible to mitigate the effect of the Evil Bob mutator by periodically using [[super restore]] potions before running out of Prayer points. However, the amount of time it takes to complete higher level worlds and the inability to predict which negative mutators will be available for selection may exceed the number of available super restores, making this strategy unreliable at higher levels.</ref>, {{Shattered Worlds mutator|Unstable Rifts}}, {{Shattered Worlds mutator|Hydra}}, {{Shattered Worlds mutator|Freezing}}, {{Shattered Worlds mutator|Protect}}.
+
+===Low worlds (W1–100)===
+Aim to clear each world as fast as possible in order to [[Shattered Worlds#Skipping Worlds|skip worlds]]. The chicken from "[[#Feed me|feed me]]" is usually sufficient. Any combat style is suitable, but melee AoE abilities such as [[Meteor Strike]], [[Hurricane]], and two-handed [[Adaptive Strike]] are preferred for lower worlds. A [[Saradomin godsword]] can be utilised well while clearing these floors as it can restore both life points and prayer points with its special attack, which when paired with the Feeling Pumped mutator can be used almost exclusively back-to-back. Negative mutators at this point don't do much damage to you; however, keep in mind that using [[Berserk]] will increase the damage from negative mutators by 25%.
+
+===Medium worlds (W101–150)===
+It is inadvisable to use melee from this point onward, as mutators such as Explosive will become too harmful. Both Ranged and Magic can be used, but [[mechanised chinchompa]]s with ranged should be preferred until the accuracy becomes untenable at which point both ranged and magic are of similar strength.
+
+A good method of clearing worlds with the Feeling Pumped mutator active is to use an [[Essence of Finality amulet]] with a [[Dark bow]] special attack stored alongside [[mechanised chinchompa|mechanised chinchompas]]. By spamming the stored Essence of Finality during the mutator's effect while wielding chinchompas, incredible damage can be obtained against many mobs at once.
+
+Without that, use of a [[Decimation]] and its special attack, Locate, is recommended. With the Feeling Pumped mutator, it is advised to use the special attack, then use [[Death's Swiftness]] and repeatedly use [[Bombardment]] on a group of enemies whenever possible. [[Mechanised chinchompa]]s under Death's Swiftness are also very good for clearing mobs during these worlds. 
+
+It is also recommended to unlock the [[Corruption Shot]] from the [[Mazcab ability codex]] ({{nocoins|{{gep|Mazcab ability codex}}|c}}) for additional AoE damage.
+
+===High worlds (W151–200)===
+Using high-tiered weapons with 9 [[attack range]] such as [[Decimation]], [[noxious longbow]], [[Seren godbow]], or [[Eldritch crossbow]] to snipe from a distance is highly recommended. If using crossbows, [[diamond bakriminel bolts (e)]] are recommended for their hit chance passive. Pay careful attention to the surroundings and the terrain of the environment to look for safe-spots - edges or obstacles often help. Use abilities such as [[Corruption Shot]], [[Fragmentation Shot]], [[Ricochet]], [[Rapid Fire]], and [[Bombardment]]- bleeds and AoEs are very helpful for applying poison and give more procs of the Feeling Pumped mutator. Keeping enemies bound will prevent them from walking out of range. Use Death's Swiftness whenever you are under the effect of Feeling Pumped. 
+
+If maging, use magic tank armour, such as [[Primeval equipment|Primeval]], [[Seasinger's equipment|Seasinger's]], or [[Cryptbloom armour]], with the [[Animate Dead]] spell to help reduce a very large amount of damage. This allows players to tank a lot of damage for a good amount of time without having to use defensive abilities. At this stage low accuracy is a big issue, so bringing a [[defender]] variant is very useful for the 3% increase in accuracy, additional Animate Dead power (for magic defenders), and ability to use defensive abilities, such as [[Immortality]] and [[Reflect]]. Using [[Ingenuity of the Humans]] with [[Corruption Blast]] is good for dealing damage to large mobs. Another option while wearing an [[Igneous Kal-Mej]] or [[Igneous Kal-Zuk|Kal-Zuk]] is to use [[Greater Chain]] followed by Ingenuity of the Humans and [[Omnipower]]. Prioritise using ultimate damage abilities, such as Omnipower and [[Tsunami]].
+
+It is highly recommended to bring Ingenuity of the Humans and use [[Bombardment]] on a group of mobs whenever it is available. The Decimation/Mechanised chinchompa methods may still be used; however, due to increased incoming damage and defences, these will be less effective here. 
+
+The most optimal gear setup is to bring [[cinderbane gloves]] (with [[weapon poison+++]]) and 4 [[Achto]] armour pieces, as well as equipment that increases hit chance. Take advantage of the Achto cooldown resets to use [[Revenge]], [[Reflect]], [[Devotion]], [[Barricade]], and [[Immortality]] to deal as much damage as you can while invulnerable, without risk of dying. The majority of the player's damage in these worlds will come from deflect and weapon poison damage, as the monsters' defences scale up incredibly high.
+
+It is recommended to bring a high amount of prayer restoration, such as [[super restore]]s, [[super prayer]]s, [[elder overload salve]]s, [[blessed flask]], and an [[ancient elven ritual shard]], as trips start becoming lengthy at this point. An [[enhanced Excalibur]] and a [[unicorn stallion]] with scrolls are great for extended sustain. Rune pouches containing the Lunar Spells [[Disruption Shield]] and [[Vengeance]] will also be helpful when under attack. Defensive items such as the [[superior leviathan ring]] and an [[amulet of souls]] will help to increase survival. Tank armour will provide extra life points and PvM damage reduction; if skilled at kiting mobs, power armour will still suffice.
+
+Additionally, players seeking to push their worlds higher should pay attention to their recent clear times; as you approach W200, it may take up to 90 minutes to complete a set of 5 worlds. '''Progress is not saved upon log-out; you must complete a set of 5 worlds in one go.'''
+
+It is possible to bring an [[Oldak coil]] and use that to damage and kill enemies while the player is standing a safe distance away. Usage of Barricade (in conjunction with Feeling Pumped if possible) is very useful in running into a group of enemies and placing the Oldak Coil. To be safe, it is recommended to bring at least 5,000 cannonballs when using this method as the accuracy of the Oldak Coil is tied to the accuracy of the player. Given the high defences of the enemies on these worlds, it can take some time and many cannnonballs to clear out a cluster of enemies. Should the player die with an Oldak coil active, they will have to go and retrieve it from [[Nulodion]]. It is also recommended to purchase an [[Oldak coil upgrade kit]] for a further increase to damage dealt. Players should note that using an Oldak coil in this fashion will always keep them in combat, thus degrading armour and draining charges from the [[charge pack]].
+
+The use of [[poison bomb]]s in combination with cinderbane gloves and weapon poison+++ allows for a fairly AFK method of clearing out clusters of enemies. Place poison bombs onto an action bar on the 'Target' setting. Most bombs should be thrown at an enemy target as opposed to a selected tile, although there will be instances where it is better to throw at a selected tile (e.g. when throwing a bomb at maximum distance to cover an area that enemies will walk into). It is not necessary to throw bombs at all enemies in a cluster; throwing two or three and then running away as the enemies aggro the player can be enough to poison them all. Poison damage is tied to the player's damage, so make sure to have a good weapon equipped. For worlds approaching W200, one round of poisoning (from initial poisoning to the poison wearing off) usually removes at least 50% of an enemy's HP but is typically not enough to finish them off. The use of the Lunar spell [[Dream]] can be used in a safe area (the area behind a portal is always safe) to recover lifepoints to their maximum while AFKing. For worlds approaching W200, this method can take around 3 hours to complete, so players should plan accordingly.
+
+Additional tips with the usage of this poison bomb method:
+
+* Players may speed up the killing by using Ingenuity of the Humans along with Corruption Shot/Blast to deal damage.
+* Players can also use threshold defensive abilities like Devotion and Reflect when a target is not selected to reduce incoming damage without consuming adrenaline. 
+* The Constitution skillcape perk is helpful in life point recovery. If the spell Dream is not available, then simply resting will also recover life points, albeit at a slower rate.
+* It is better to save Excalibur (and emergency food) and instead rely on using Dream in a safe spot to recover life points. 
+* If players think they are in any danger of dying, then should use emergency food than attempt to conserve it. The Sign of Life effect does not proc in Shattered Worlds, so a death can potentially result in hours of lost progress.
+* When running into a cluster of enemies, it is a good idea to have the Fortitude curse active with a Deflect curse. If these curses are only used when running into and retreating from a cluster of enemies, then the ritual shard is usually enough to keep prayer points at maximum.
+* It is recommended to bring at least 500 Poison bombs, although only 200–300 may be used on a given set of five worlds. Given their low price, players can opt to spam throw bombs without much repercussion.
+* Similar to attacking at a distance, players can sometimes throw bombs over obstacles/clearings to hit enemies on the other side.
+* Poison appears to wear off at around 3 minutes after the initial poisoning.
+* This method, if done well, does not consume a lot of resources like food or prayer-restoring potions. It is still recommended to bring a Beast of Burden with additional pouches and supplies just in case.
+* The runes for the spell Dream are also the runes for the spell [[Spiritual Healing]]. Players can take advantage of this to extend the duration of each familiar if applicable.
+
+===High worlds (W151–200) Fairly fast tank magic method===
+{{Equipment
+|align = right
+|helm = Cryptbloom helm
+|pocket = Scripture of Amascut
+|cape = Igneous Kal-Mej
+|neck = Essence of Finality amulet
+|ammo = Grasping rune pouch (blue)
+|weap = Augmented Roar of Awakening
+|shield = Augmented Ode to Deceit
+|body = Augmented cryptbloom top
+|legs = Augmented cryptbloom bottoms
+|gloves = Cinderbane gloves
+|boots = Cryptbloom boots
+|ring = Channeller's ring
+}}
+{{Inventory|align=right
+|Elder overload potion (6)|Super prayer renewal potion (6)|Super restore flask (6)|Super restore flask (6)
+|Weapon poison+++ (4)|Augmented enhanced Excalibur|Powerburst of vitality (4)|Blessed flask
+|Vulnerability bomb|Poison bomb| Grasping rune pouch (black)| Grasping rune pouch (red)
+|Zemouregal's nexus|Shard of Genesis Essence|Binding contract (hellhound)|Greater Chain ability codex
+|Saradomin brew flask (6)|Saradomin brew flask (6)|Saradomin brew flask (6)|Saradomin brew flask (6)
+|Saradomin brew flask (6)|Saradomin brew flask (6)|Saradomin brew flask (6)|Saradomin brew flask (6)
+|Saradomin brew flask (6)|Saradomin brew flask (6)|Saradomin brew flask (6)|Saradomin brew flask (6)
+}}
+Here is an outline of a high-intensity "fairly fast" method that is viable up to at least world 205 in practice. There is no resting involved, and there is a few-percent chance of skipping 1 world in the 201-205 set (with good execution and lucky mutators). Further PVM unlocks are helpful but it's possible to execute this strategy with a bare-bones setup. Only the weapons, 4-piece [[Cryptbloom armour]], the [[Scripture of Amascut]] (a cheap item), [[Greater chain|Greater Chain]], and [[Corruption blast]] are essential. 
+
+The core of the strategy is to use Greater chain, then [[Soulfire]] (the [[special attack]] of the [[Roar of Awakening]]) with over a 91% chance of resetting the cooldown of Soulfire if Greater Chain hits 7 total targets (but due to technical game mechanics, it's possible that the chance is not this high). Soulfire should then be saved until Gchain is off cooldown and you think you can hit 7 targets (or a threshold of your choice), or it can be dumped on bosses. (Care should be taken while kiting that Soulfire is not consumed without combining with Gchain, although it's not a fatal mistake.) Furthermore, kiting is essential to cause a high chance of the rangers and mages to group together to maximize the effectiveness of Corruption Blast and [[Magma Tempest]] as further abilities (but running so far away that the enemies would be outside the wander radius is bad, as that causes enemies to walk more randomly). (Note: depending on the context, it can be safe to run into a group of enemies). When Soulfire is on cooldown, Gchain should be used into [[Asphyxiate]] or [[Omnipower]] (with the Igneous cape boost). Sunshine can be used but is not essential, as it does not boost any of Soulfire, Corruption Blast, nor Magma Tempest. [[Ingenuity of the Humans]] is not essential, because it only boosts Soulfire on the primary target, but there is a chance that it can help trigger "Explosive" chain reactions. Vulnerability bombs and Poison bombs can be used as desired. This strategy is generally not intensive on adrenaline usage.
+
+Notes about combat mechanics: This strategy became viable due to the [[Damage potential]] update that caused abilities to have a 100% hit rate. It also takes advantage of the passive effect of the weapons in that 200 "bonus" magic damage is added to hits, and currently, this addition is after the calculation of damage potential. For example, if the last hit of corruption blast would hit 300 at 100% damage potential, and the player has 20% damage potential, then 300 is multiplied by 20%, and then 200 damage is added, for a value of 260. Lastly, the [[Scripture of Amascut]]'s effect, which causes a 3-by-3 area of "DOT" damage, appears to bypass damage potential.
+
+Ranged is usually the best protect prayer because of the defensive effects of Cryptbloom. [[Soul Split]] is often safe to use when properly kiting or under Reflect. Soul Split should be activated for at least the first hit of [[Soulfire]], which lands after a small delay, and often during the duration of corruption blast unless under heavy attacks. 
+
+[[Reflect]] is the best defensive in this strategy, and it is used without a shield due to [[Greater Bone Shield]]. [[Devotion]] can also be used. [[Anticipate]] is also viable for its small damage reduction. [[Barricade]] and [[Immortality]] are not essential.
+
+In this strategy, the mutators are regarded quite differently. Explosive is the single best mutator (assuming that at high worlds, the monsters are at a critical density), because of its chance to cause chain reactions, especially if the monsters are grouped together properly with the help of kiting. Hydra is a very good mutator since it synergises with all types of world requirements as killing the hydras count as any other enemies. Catastrophe is not a threat. Honourable could be a big hindrance due to kiting.
+
+Spell: [[Emerald Aurora]] or [[Shadow Barrage]] paired with [[Animate Dead]].
+
+Familiar: [[Hellhound_(familiar)|Hellhound familiar]] greatly increases survivability and is highly recommended, with [[Prism of Restoration]] to be regularly cast to heal the familiar as needed. [[Ripper Demon (familiar)]] can also be used if extra DPS is preferred. 
+
+Relics: [[Conservation of Energy]], [[Fury of the Small]], [[Death Ward]].
+
+Perks: [[Caroming]] 4 to boost damage of Soulfire on secondary targets. [[Ruthless]] is useful.
+
+EOF: [[Guthix Staff]] for debuff or [[Legatus's emberstaff]] for DPS, though neither are required and are instead helpful to have.
+
+===Notes===
+{{Reflist|group=b}}
+
+==Rewards==
+{{Main|Shattered Worlds Reward Shop}}
+
+===Earning shattered anima===
+[[File:Shattered Worlds checkpoint.png|thumb|A checkpoint containing a bank and a rewards chest]]
+In addition to the [[shattered anima]] earned by killing enemies and completing side objectives, anima is awarded for completing worlds and reaching a new highest world. This reward and bonus anima is deposited in the reward chest available at checkpoints. As world level increases, the tougher the monsters become, and more shattered anima is received from mobs and reward chests. However, due to the increased difficulty level, the time it takes to complete higher worlds also increases. Therefore, the players must weigh the potential to gain more anima with the time requirements to play the highest level worlds.
+
+Starting with world 200, the shattered anima from killing enemies and goebies caps. Killing 75% of the enemies will yield ~1.2M shattered anima per world, and [[goebie]] kills reward ~1.2M anima per goebie. The rewards anima for completing worlds in the reward chest will still increase in amount as the worlds increase.
+
+=== Bonus shattered anima ===
+Bonus shattered anima is awarded upon reaching a world level for the first time. The amount of anima that is awarded increases with the world level. If the player [[Shattered Worlds#Skipping worlds|skips worlds]] as described above, bonus anima is still awarded for each skipped world in the same manner. The amount of bonus anima rewarded for each world and the cumulative bonus anima are given by the following formulae (W = highest world reached):
+
+<math>\text{Bonus anima} = (W - 1)^2 \times 100</math>
+
+<math>\text{Cumulative bonus anima} = \displaystyle\sum_{n=1}^{W} (n-1)^2 \times 100 =\frac{50}{3} \times (2W^3 - 3W^2 + W)</math>
+
+There are no further one-time bonuses in the worlds following world 200{{Citation needed}}.
+
+<div style="overflow: auto">
+{| class="wikitable mw-collapsible mw-collapsed"
+! colspan="20" |Bonus anima per world
+|-
+!World!!Bonus anima!!World!!Bonus anima!!World!!Bonus anima!!World!!Bonus anima!!World!!Bonus anima!!World!!Bonus anima!!World!!Bonus anima!!World!!Bonus anima!!World!!Bonus anima!!World!!Bonus anima
+|-
+|1||0||21||40,000||41||160,000||61||360,000||81||640,000||101||1,000,000||121||1,440,000||141||1,960,000||161||2,560,000||181||3,240,000
+|-
+|2||100||22||44,100||42||168,100||62||372,100||82||656,100||102||1,020,100||122||1,464,100||142||1,988,100||162||2,592,100||182||3,276,100
+|-
+|3||400||23||48,400||43||176,400||63||384,400||83||672,400||103||1,040,400||123||1,488,400||143||2,016,400||163||2,624,400||183||3,312,400
+|-
+|4||900||24||52,900||44||184,900||64||396,900||84||688,900||104||1,060,900||124||1,512,900||144||2,044,900||164||2,656,900||184||3,348,900
+|-
+|5||1,600||25||57,600||45||193,600||65||409,600||85||705,600||105||1,081,600||125||1,537,600||145||2,073,600||165||2,689,600||185||3,385,600
+|-
+|6||2,500||26||62,500||46||202,500||66||422,500||86||722,500||106||1,102,500||126||1,562,500||146||2,102,500||166||2,722,500||186||3,422,500
+|-
+|7||3,600||27||67,600||47||211,600||67||435,600||87||739,600||107||1,123,600||127||1,587,600||147||2,131,600||167||2,755,600||187||3,459,600
+|-
+|8||4,900||28||72,900||48||220,900||68||448,900||88||756,900||108||1,144,900||128||1,612,900||148||2,160,900||168||2,788,900||188||3,496,900
+|-
+|9||6,400||29||78,400||49||230,400||69||462,400||89||774,400||109||1,166,400||129||1,638,400||149||2,190,400||169||2,822,400||189||3,534,400
+|-
+|10||8,100||30||84,100||50||240,100||70||476,100||90||792,100||110||1,188,100||130||1,664,100||150||2,220,100||170||2,856,100||190||3,572,100
+|-
+|11||10,000||31||90,000||51||250,000||71||490,000||91||810,000||111||1,210,000||131||1,690,000||151||2,250,000||171||2,890,000||191||3,610,000
+|-
+|12||12,100||32||96,100||52||260,100||72||504,100||92||828,100||112||1,232,100||132||1,716,100||152||2,280,100||172||2,924,100||192||3,648,100
+|-
+|13||14,400||33||102,400||53||270,400||73||518,400||93||846,400||113||1,254,400||133||1,742,400||153||2,310,400||173||2,958,400||193||3,686,400
+|-
+|14||16,900||34||108,900||54||280,900||74||532,900||94||864,900||114||1,276,900||134||1,768,900||154||2,340,900||174||2,992,900||194||3,724,900
+|-
+|15||19,600||35||115,600||55||291,600||75||547,600||95||883,600||115||1,299,600||135||1,795,600||155||2,371,600||175||3,027,600||195||3,763,600
+|-
+|16||22,500||36||122,500||56||302,500||76||562,500||96||902,500||116||1,322,500||136||1,822,500||156||2,402,500||176||3,062,500||196||3,802,500
+|-
+|17||25,600||37||129,600||57||313,600||77||577,600||97||921,600||117||1,345,600||137||1,849,600||157||2,433,600||177||3,097,600||197||3,841,600
+|-
+|18||28,900||38||136,900||58||324,900||78||592,900||98||940,900||118||1,368,900||138||1,876,900||158||2,464,900||178||3,132,900||198||3,880,900
+|-
+|19||32,400||39||144,400||59||336,400||79||608,400||99||960,400||119||1,392,400||139||1,904,400||159||2,496,400||179||3,168,400||199||3,920,400
+|-
+|20||36,100||40||152,100||60||348,100||80||624,100||100||980,100||120||1,416,100||140||1,932,100||160||2,528,100||180||3,204,100||200||3,960,100
+|-
+! colspan="20" |Cumulative
+|-
+! colspan="2" |247,000!! colspan="2" |2,054,000!! colspan="2" |7,021,000!! colspan="2" |16,748,000!! colspan="2" |32,835,000!! colspan="2" |56,882,000!! colspan="2" |90,489,000!! colspan="2" |135,256,000!! colspan="2" |192,783,000!! colspan="2" |264,670,000
+|}
+</div>
+
+Players may also have a rare chance at obtaining the [[Abyssal hound]] pet upon opening the reward chest.
+
+==Weekly challenges==
+{{Reset|hard}}
+[[File:Shattered Worlds challenge.png|thumb|Completing a challenge involving many environmental dangers.]]
+Entering the red portal at the Abyssal Knights' headquarters brings up the weekly challenge interface to view and attempt the challenges. Three tiers of challenges, (bronze, silver, and gold) update weekly and will be the same for every player. Completing these weekly challenges rewards large amounts of shattered anima (250,000, 1,000,000 and 7,500,000 respectively). Bronze challenges are usually fairly easy to complete, whereas gold challenges are substantially more difficult.
+
+Challenges may involve achievements accomplished through normal gameplay (e.g. "clear 10 worlds over world 50" or "kill 50 demons"), which are tracked and completed while playing Shattered Worlds through the standard blue portal. Some challenges, however, require a unique set of conditions which can only be achieved by entering the red challenger portal, which will generate worlds at the appropriate level for the challenge tier, with the required mutators and enemies. If a challenge accessed through the red challenger portal spans across multiple worlds, the subsequent worlds will be the same level as the initial world. Those accessed through the standard blue portal will increment world level by 1 each time as normal.
+
+Challenges reset and change at 00:00 UTC every Wednesday. 
+
+===Current challenges===
+{{Shattered Worlds current challenges}}
+
+===Future challenges===
+{{Shattered Worlds future challenges|start=1|end=8}}
+
+===Past challenges===
+{{Shattered Worlds future challenges|start=-5|end=-1}}
+
+===Possible challenges===
+Weekly challenges of a given name will always have the same objectives and mutators. There are eight challenges of each tier (bronze, silver, gold), which form a set of three challenges that are always selected together in the order presented in the table below (for example, if Novice World Traveller is the bronze challenge, the silver challenge will always be Arachnophobia and the gold challenge will always be A Quick Trip to Hell).
+{| class="wikitable mw-collapsible"
+! colspan="5" |Possible weekly challenges
+|-
+!Title
+!In-game description
+!Task
+!Portal
+!Enforced Mutators
+|-
+! colspan="5" |Bronze: 250,000 shattered anima
+|-
+|Novice World Traveller
+|Clear any 5 worlds.
+|Clear 5 worlds
+|Standard portal (any world)
+|None
+|-
+|Shocking
+|Try not to get electrocuted whilst clearing 2 worlds with the following mutators:
+|Clear 2 worlds with the Shocking Mutators
+|Challenger portal (world 10)
+|{{Shattered Worlds mutator|Static}}, {{Shattered Worlds mutator|Charged}}, {{Shattered Worlds mutator|Electric}}, [[Shattered Worlds#Mutators|Random]]
+|-
+|Novice Adventurer
+|Explore and clear 2 worlds over world 10.
+|Clear 2 worlds over world 10
+|Standard portal (world 11+)
+|None
+|-
+|The Undead Rise
+|Clear this world using the following mutators:
+|Clear 1 world with the Undead Rise Mutators
+|Challenger portal (world 10)
+|{{Shattered Worlds mutator|Hydra}}, {{Shattered Worlds mutator|Zombie Apocalypse}}, [[Shattered Worlds#Mutators|Random]]
+|-
+|British Summer Time
+|Pack your coat and your shorts, you will need both when clearing this world
+|Clear 1 world with the British Summer Time Mutators
+|Challenger portal (world 10)
+|{{Shattered Worlds mutator|Volcanic}}, {{Shattered Worlds mutator|Freezing}}, [[Shattered Worlds#Mutators|Random]]
+|-
+|Bug Squasher
+|Weevil your way through worlds and squash 50 Spiders.
+|Kill 50 Spiders
+|Standard portal (any world)
+|None
+|-
+|Instability
+|Avoid the unstable rifts and clear 5 worlds with the following mutators:
+|Clear 5 worlds with the Instability Mutators
+|Challenger portal (world 10)
+|{{Shattered Worlds mutator|Unstable Rifts}}, {{Shattered Worlds mutator|Laser Lodestones}}, [[Shattered Worlds#Mutators|Random]]
+|-
+|Automata Adjustment
+|Kill 50 automata and teach them some respect while using the following mutators:
+|Kill 50 automata with the Automata Adjustment Mutators
+|Challenger portal (world 10)
+|[[Shattered Worlds#Mutators|Random]], [[Shattered Worlds#Mutators|Random]], [[Shattered Worlds#Mutators|Random]]
+|-
+! colspan="5" |Silver: 1,000,000 shattered anima
+|-
+|Arachnophobia
+|Face your fears and kill 50 spiders with the following mutators:
+|Kill 50 spiders with the Arachnophobia Mutators
+|Challenger portal (world 60)
+|[[Shattered Worlds#Mutators|Random]], [[Shattered Worlds#Mutators|Random]]
+|-
+|Experienced World Traveller
+|Clear 10 worlds over world 50.
+|Clear 10 worlds over world 50
+|Standard portal (world 51+)
+|None
+|-
+|Zones
+|Clear 3 worlds with the following mutators:
+|Clear 3 worlds with the Zones Mutators.
+|Challenger portal (world 50)
+|{{Shattered Worlds mutator|Zone of Suffering}}, {{Shattered Worlds mutator|Zone of Restoration}}, [[Shattered Worlds#Mutators|Random]]
+|-
+|Experienced Adventurer
+|Explore and clear 2 worlds over world 75.
+|Clear 2 worlds over world 75
+|Standard portal (world 76+) 
+|None
+|-
+|Hella Mental
+|Defeat 50 elementals with the following mutators:
+|Defeat 50 elementals with the Hella Mental Mutators.
+|Challenger portal (world 55)
+|{{Shattered Worlds mutator|Volcanic}}, {{Shattered Worlds mutator|Rockfall}}, {{Shattered Worlds mutator|Electric}}, {{Shattered Worlds mutator|Freezing}}, {{Shattered Worlds mutator|Combustion}}
+|-
+|Demon Slayer
+|Hunt down and slay 50 Demons on world 50 or above.
+|Kill 50 demons on world 50 or above
+|Standard portal (world 50+)
+|None
+|-
+|Starved
+|Try not to starve to death whilst clearing 5 worlds with the following mutators:
+|Clear 5 worlds with the Starved Mutators
+|Challenger portal (world 50)
+|{{Shattered Worlds mutator|Catastrophe}}, {{Shattered Worlds mutator|Zone of Suffering}}, {{Shattered Worlds mutator|Hungry}}, [[Shattered Worlds#Mutators|Random]]
+|-
+|Shelve The Elves
+|Kill 50 elves while using the following mutators.
+|Kill 50 elves with the Shelve the Elves Mutators
+|Challenger portal (world 40)
+|[[Shattered Worlds#Mutators|Random]], [[Shattered Worlds#Mutators|Random]], [[Shattered Worlds#Mutators|Random]]
+|-
+! colspan="5" |Gold: 7,500,000 shattered anima
+|-
+|A Quick Trip to Hell
+|Enter hell and slay 50 demons with the following mutators:
+|Kill 50 demons with the A Quick Trip to Hell Mutators
+|Challenger portal (world 100)
+|{{Shattered Worlds mutator|Zone of Suffering}}, {{Shattered Worlds mutator|Volcanic}}, [[Shattered Worlds#Mutators|Random]]
+|-
+|Master World Traveller
+|Clear 15 worlds over world 100.
+|Clear 15 worlds over world 100
+|Standard portal (world 101+)
+|None
+|-
+|Stardust Crusade
+|Stand against the undead and defeat 50 of them using the following mutators:
+|Kill 50 undead with the Stardust Crusade Mutators
+|Challenger portal (world 105)
+|[[Shattered Worlds#Mutators|{{Shattered Worlds mutator|Leeching}}]], [[Shattered Worlds#Mutators|Random]]
+|-
+|Just Keep Moving
+|Stopping here could prove deadly. Clear 5 worlds with the following mutators:
+|Clear 5 worlds with the Just Keep Moving Mutators
+|Challenger portal (world 100)
+|{{Shattered Worlds mutator|Static}}, {{Shattered Worlds mutator|Catastrophe}}, {{Shattered Worlds mutator|Zone of Suffering}}, {{Shattered Worlds mutator|Rockfall}}, [[Shattered Worlds#Mutators|Random]]
+|-
+|Master Adventurer
+|Explore and clear 2 worlds over world 125.
+|Clear 2 worlds over world 125
+|Standard portal (world 126+)
+|None
+|-
+|The Floor is Lava
+|Burning feet? Move fast and clear 5 worlds with the following mutators:
+|Clear 5 worlds with the The Floor is Lava Mutators
+|Challenger portal (world 90)
+|{{Shattered Worlds mutator|Combustion}}, {{Shattered Worlds mutator|Volcanic}}, {{Shattered Worlds mutator|Explosive}}, [[Shattered Worlds#Mutators|Random]]
+|-
+|Un-undead The Undead
+|Kill 50 Undead on world 100 or above.
+|Kill 50 undead on world 100 or above
+|Standard portal (world 100+)
+|None
+|-
+|Knightmare
+|Overthrow 50 knights using the following mutators:
+|Kill 50 knights with the Knightmare Mutators
+|Challenger portal (world 95)
+|[[Shattered Worlds#Mutators|Random]], [[Shattered Worlds#Mutators|Random]], [[Shattered Worlds#Mutators|Random]]
+|}
+
+==Ninja Strike==
+On [[14 April]] [[2020]], Shattered Worlds received a number of updates by the Ninja Team. This was celebrated with an event where all shattered anima gains were boosted by 25% until [[28 April]] [[2020]]. 
+
+The boost included the anima from killing monsters, side objectives, Blood Money, reaching new highest worlds, and completing the challenges.
+
+The event was notified by the login message {{RSFont|The shattered worlds have shifted and pulse with excess anima. They award 25% extra anima until the 28th of April!|color=#33C714|bg=#0A1720}} On entering a Shattered Worlds portal the following message was seen: {{RSFont|Shattered worlds award 25% extra anima until the 28th of April!|color=#33C714|bg=#0A1720}}
+
+This update rebalanced weekly challenges, with an undocumented change renaming Demon Rush, Frostburn, Demon Hunter and Firestorm to A Quick Trip to Hell, British Summer Time, Demon Slayer, and The Floor is Lava respectively. The description for Demon Slayer was updated to increase the minimum qualifying world level from 25 to 50. The text for gold challenge Un-undead The Undead was changed from requiring world 50+ to requiring world 100+. 
+
+==Gallery==
+===In game===
+<gallery mode="packed" heights="190">
+File:Shattered Worlds portals.png|The portals
+File:Shattered Worlds bank.png|[[Shattered Worlds bank]]
+File:Shattered Worlds Reward Shop.png|[[Shattered Worlds Reward Shop]]
+File:Shattered Worlds temple back.png|The temple as seen from the back
+File:Shattered Worlds temple symbols.png|Mysterious icons found around the temple
+File:Shattered Worlds illustration 1.png|Illustration 1
+File:Shattered Worlds illustration 2.png|Illustration 2
+File:Shattered Worlds illustration 3.png|Illustration 3
+</gallery>
+
+===Development===
+<gallery mode="packed" heights="190">
+Shattered Worlds logo.jpg|Shattered Worlds logo
+Shattered Worlds lobby banner.png|Lobby banner
+Shattered Worlds head banner 2.jpg|Head banner
+Crimson Guard concept art.png|Crimson Guard concept art
+Crimson Guard concept art 2.png|Crimson Guard concept art
+Anima Witch concept art.png|Anima Witch concept art
+Shattered World Pet Concept Art.jpg|Pet concept art
+Shattered World Chest Concept Art.jpg|Chest concept art
+File:Lumbridge declutter Shattered Worlds relocation 1.png|Early work-in-progress preview of relocation to the Void Knights' Outpost
+File:Lumbridge declutter Shattered Worlds relocation 2.png|Early work-in-progress preview of relocation to the Void Knights' Outpost
+File:Lumbridge declutter Shattered Worlds relocation 3.png|Early work-in-progress preview of relocation to the Void Knights' Outpost
+File:Lumbridge declutter Shattered Worlds relocation 4.png|More finalised work-in-progress preview of relocation to the Void Knights' Outpost
+</gallery>
+
+==Music tracks==
+
+*[[Alpha Omega]]
+*[[Shattered Worlds I]]
+*[[Shattered Worlds II]]
+*[[Shattered Worlds III]]
+*[[Shattered Worlds IV]]
+*[[Shattered Worlds V]]
+*[[Shattered Worlds VI]]
+*[[Shattered Worlds VII]]
+
+==Achievements==
+* [[Shattering Worlds]]:
+** {{Achievement|Shattering Worlds I}}
+** {{Achievement|Shattering Worlds II}}
+** {{Achievement|Shattering Worlds III}}
+** {{Achievement|Shattering Worlds IV}}
+** {{Achievement|Shattering Worlds V}}
+** {{Achievement|Shattering Worlds VI}}
+* {{Achievement|Unlocking Expertise}}
+
+==Transcript==
+{{Hastranscript}}
+
+==Update history==
+{{UH|
+* {{UL|type=update|update=Going Home to Lumbridge & Amascut 4k Enrage - This Week In RuneScape|date=17 November 2025}}
+** Shattered Worlds was relocated from Lumbridge Swamp to the Void Knights' Outpost.
+* {{UL|type=patch|update=Update:New Marketplace Outfit & Progression Newsletter - This Week In RuneScape|date=29 January 2024}}
+** The Shattered Worlds 'Equip me' checkbox now stays unchecked as long as any preset other than 'Current' is selected.
+
+* {{UL|type=patch|update=Combat Beta Launch & Community Hitlist Strike - This Week In RuneScape|date=30 October 2023}}
+** The Feeling Pumped Mutator in Shattered Worlds once again has a 25% chance to trigger, a 10 second duration, and its 18 second cooldown has been removed.
+*** To counterbalance this, Shattered Worlds monsters defeated while under the effect of Feeling Pumped award minimal combat XP, to decouple combat XP gains from unlimited adrenaline (Augmented item XP is unaffected).
+*** Feeling Pumped is still listed as a positive Mutator, to maintain expected availability.
+
+* {{UL|type=hotfix|update=Presents From The Sledge - This Week In RuneScape|date=12 December 2022}}
+** Lowered the up time of the 'feeling pumped' modifier in Shattered Worlds.
+*** ''Dev Note: This temporary change was made due to increasingly excessive XP rates players had been receiving in conjunction with recent changes to special attacks. The change is considered temporary, whilst the team is investigating more in depth resolutions to the XP issues.''
+
+* {{UL|type=patch|update=This Week In RuneScape: Improvements, Fixes & Senntisten Archaeology|date=9 August 2021}}
+** Updated the cubemaps for Shattered World maps to increase realism on certain materials.
+
+* {{UL|type=patch|update=Patch Notes (26 May 2020)|date=26 May 2020}}
+** Fixed an issue where text regarding anima gained in Shattered Worlds wasn't showing the correct translation on non-English worlds.
+
+* {{UL|type=ninja|update=Patch Notes (27 April 2020)|date=27 April 2020}}
+** The Ninjas have tackled certain Shattered Worlds bosses back into reachable locations. We'll get you next time, Dharok!
+
+* {{UL|type=update|update=Patch Notes (14 April 2020)|date=14 April 2020}}
+* '''Objectives'''
+** Three new objectives have been added and the original objectives now have more variety.
+** The original 'Kill x% of enemies' objective now varies between 65-80% instead of remaining at 75%.
+** A 'Deal X Damage' objective has been added. Deal a certain amount of damage in a single world to proceed.
+** A 'Repair the Portal' objective has been added. Enemies have a chance to drop a portal repair kit. Find 3 pieces and repair the portal.
+** A 'Summon and Kill the Boss' objective has been added. Kill enough enemies to summon a boss, then defeat it to proceed.
+** Bosses will appear once every 5th world, and the bosses that have been added are:
+*** God Wars Dungeon 1 Generals (not including Nex)
+*** Chaos Elemental
+*** Dagannoth Kings
+*** Barrows Brothers
+** Some weekly challenges have been rebalanced to better represent their difficulty and reward. Previously, Silver challenges would complete around world 25 but will ask you to complete worlds up to 50; Gold challenges took place around worlds 40-50 but will now require you to beat worlds 80-100+.
+** More descriptive examine texts have been added to the altars for the 'Ancient Relic' side objective.
+** The examine text for Ancient Relic itself has been updated to give hints as to its function.
+** 'Minion' enemies that spawn from normal enemies due to the Hydra mutator will now count towards the main world objective.
+** As such, the Hydra mutator has been redesignated as 'neutral', as it can now be used to the player's advantage. Its icon has also changed to reflect this.
+
+* '''Rewards'''
+** Players can now buy Spirits of Battle from the Slayer Mask tab of the Shattered Worlds Reward Shop. These cost 100million anima and can be used to reset the kill count on Slayer masks.
+** Slayer masks have been collected into one tab and are sorted by Slayer level. Greater demons and dagannoths do not have Slayer requirements but are placed in an appropriate slot on the list.
+** 3 new titles have been added to the Shattered Worlds Reward store. Each one costs 150million anima:
+*** The Abyssal Knight
+*** Animaniac
+*** Abyss Diver
+** Teleport scrolls have been added to the Reward Shop. These scrolls will teleport you directly to Shattered Worlds and cost 250,000 anima.
+** Some information will now appear when trying to purchase a locked anima pet.
+** Additionally, a bug has been fixed where this error message would show even if a player could buy the item
+** Additional info-boxes have been added to the reward shop.
+** Info-boxes will now show correctly on mobile.
+** Fixed an issue where some cosmetic rewards, such as the Abyssal Knight override, could not be purchased with a full Inventory.
+
+* '''General'''
+** Players can now use Weekly D&D tokens to reset their weekly Shattered Worlds challenges. This will reset all of your currently completed challenges, and as such can be used even when only one or two challenges are complete.
+** You can no longer repeat Shattered Worlds challenges in the same week without using a weekly D&D token.
+** Shattered Worlds has been added to the Minigames and D&D tracking interface. Here you'll be able to find information on the minigame, which weekly challenges you're currently able to complete, and a teleport to the nearest lodestone.
+** A 'Do not ask me again' option has been added to the chest on checkpoint worlds for players who no longer want to hear how they can save their chest for later.
+** The auto-pickup functionality for anima has been optimised to leave less anima on the ground.
+** The audio for Zones of Suffering and Zones of Restoration have been improved to be more noticeable and will now only trigger when inside the zone.
+** Kenton Decarte will now give players who are new to Shattered Worlds a tutorial on how to play the minigame.
+** The ability to skip worlds based on your performance is now calculated when completing an objective as opposed to when you reach and use the portal. A chat message will appear to remind you how many worlds you've skipped.
+** Being in combat will no longer interrupt and close the Mutator Selection interface.
+** The 'Static' mutator buff bar icon previously displayed stacks from 1-20, where your damage taken was the stack number multiplied by 10. This has now been changed to display a percentage from 10-200 instead. The description of this buff has also been improved.
+** A 'Skip' button has been added to the end of game summary to allow players to skip the animation that shows the calculations for anima gained during the session.
+
+* '''Interfaces & Messaging'''
+** Upon reaching a checkpoint world to inform players that their mutators have been reset and their stats replenished
+** Upon getting a new max hit
+** Upon progressing or completing a challenge
+** The info-box displayed to players when they complete an objective has been made green, so you can see at a glance whether the objective is finished.
+** Comma separators have been added to a number of places where bigger numbers are displayed in an info-box and/or chat message. This includes:
+*** When gaining anima from a side objective or the checkpoint chest
+*** When a weekly challenge is completed
+*** When reaching a new highest world
+** Minimap icons have been added to various items of interest within Shattered Worlds. This includes:
+*** Side objectives
+*** Bosses
+*** Entrance and exit portals
+*** Bank chests on checkpoint worlds
+** The start and end interfaces are now more consistent with each other.
+** Tooltips have been added to most interface elements.
+** Tooltips can now be viewed on mobile devices.
+** The 'Equip Me' and 'Feed Me' buttons now use the appropriate builders to show correctly and consistently on the default, legacy, and mobile interface.
+** You can no longer maximise the minigame HUD on mobile, but the interface has been improved so that all information is clearly shown without the need to maximise.
+** The 'anima gained' icon has been changed to use the same icon as the Inventory model for anima.
+** Mutator dropdowns have been removed from the HUD. They now appear in a horizontal list.
+** A tooltip will now appear if you are attempting to start a challenge when none are selected, or when one isn't started from the Challenge Portal.
+** The HUD tooltip for anima has had 'Lifetime' anima removed, and 'Available' anima changed to 'Total' anima.
+** The minigame HUD will now remain on screen when on the checkpoint world.
+** The 'Damage' stat shown on the end screen summary has had its cap increased from 1million to 30million.
+** The Weekly Challenge interface has been improved and will now better display the tier of the challenge in the colour of the title, the mutators that will be in effect, and the reward for completing them.
+** And we've changed the descriptions and titles of some of these challenges to be more thematic
+** The message received when you die during a Shattered World and attempt to open the chest has been adjusted to better describe why you're unable to open it.
+** The 'anima gained' messages that appear when an enemy is defeated have been made to float up more slowly for readability.
+
+* {{UL|type=patch|update=Patch Notes (16 September 2019)|date=16 September 2019}}
+** Increased [[Evil Bob]]'s stat draining effects in Shattered Worlds, so that they're a bit more worth avoiding.
+
+* {{UL|type=patch|update=Patch Notes (27 August 2019)|date=27 August 2019}}
+** The examine text for [[compressed anima]] in the Shattered Worlds Reward shop has been updated to reflect its recent change with the Sigil Removal update.
+
+* {{UL|type=patch|update=Patch Notes (12 August 2019)|date=12 August 2019}}
+** The Shattered Worlds max world reach count has been prevented from increasing before actually reaching the next world.
+
+* {{UL|type=patch|update=Patch Notes (11 March 2019)|date=11 March 2019}}
+** Compressed anima recharge costs for Shattered Worlds sigils have now been fixed.
+
+* {{UL|type=patch|update=Patch Notes (18 February 2019)|date=18 February 2019}} 
+** Made a change to Shattered Worlds that should stop rifts from spawning on inaccessible tiles.
+
+* {{UL|type=ninja|update=Patch Notes (21 January 2019)|date=21 January 2019}}
+** Reaching a Shattered Worlds checkpoint now restores lifepoints, prayer points, summoning points, run energy and cures poison.
+
+* {{UL|type=patch|update=Patch Notes (10 December 2018)|date=10 December 2018}}
+** Evil Bob will now steal the correct amount of summoning points from the player in Shattered Worlds with the "Catastrophe" mutator.
+** Tweaked Zone of restoration spawns in Shattered Worlds.
+
+* {{UL|type=patch|update=Weekly update: 29th October 2018|date=29 October 2018}}
+** Players can now purchase "Compressed anima" for 45000 Shattered anima each from the Shattered worlds reward shop. This can be used to recharge sigils (acting as the equivalent of 45000 shattered anima), and can also be traded to other players and on the Grand Exchange.
+
+* {{UL|type=patch|update=Patch Notes (14 May 2018)|date=14 May 2018}}
+** Slightly tweaked the message given when attempting to open the chest at a Shattered Worlds checkpoint.
+
+* {{UL|type=patch|update=Patch Notes (29 January 2018)|date=29 January 2018}}
+** Players no longer receive low combat XP drops from creatures on worlds 115 and above in Shattered Worlds.
+
+* {{UL|type=patch|update=Patch Notes (15 January 2018)|date=15 January 2018}}
+** Loot beams and related messages will no longer apply to Shattered Worlds anima.
+
+* {{UL|type=patch|update=Patch Notes (23 October 2017)|date=23 October 2017}}
+** Players can now use [[keepsake key]]s and the [[Magic cape]] perk at the Shattered Worlds bank.
+
+* {{UL|type=patch|update=Patch Notes (11 September 2017)|date=11 September 2017}}
+** By correcting a typo, there are now double the number of possible variations for straight tiles in Shattered Worlds.
+
+* {{UL|type=patch|update=Patch Notes (21 August 2017)|date=21 August 2017}}
+** Anima rates from Shattered Worlds have been increased significantly. Worlds 71 and above now reward 29m-37m+ an hour anima depending on your own personal combat ability (and the other random factors).
+** Amount awarded for completion challenges have now increased:
+*** Bronze - 250,000
+*** Silver - 1,000,000
+*** Gold - 7,500,000
+** Price of the Huge Slayer lamps from the Shattered Worlds reward shop has increased to 6,000,000 (from previous cost of 4,000,000 anima) to account for the new and improved anima rates.
+
+* {{UL|type=patch|update=Patch Notes (24 July 2017)|date=24 July 2017}}
+** Multiple typos have been fixed throughout Shattered Worlds.
+** The Quick Chat text for your deadliest Shattered World has been changed to state 'reached' instead of 'cleared'.
+
+* {{UL|type=patch|update=Patch Notes (22 May 2017)|date=22 May 2017}}
+** Some missing point lights in the Shattered Worlds staging area have been put back in.
+** Broken sigils from Shattered Worlds are now always kept on death.
+
+* {{UL|type=patch|update=Patch Notes (15 May 2017)|date=15 May 2017}}
+** The world select on the Shattered Worlds start interface now auto-selects a band based on your highest world reached, rather than starting at world 1.
+
+* {{UL|type=patch|update=Patch Notes (8 May 2017)|date=8 May 2017}}
+** The green pointlights on the Shattered World checkpoint islands have been switched to red, to match the corresponding portal.
+** Players will now be healed when reaching a checkpoint in Shattered Worlds.
+** A variety of blocked tiles in Shattered Worlds have been fixed.
+** Loading a bank preset via Shattered Worlds will now ask for a bank PIN.
+** The following quick chat messages have been added for Shattered Worlds:
+*** Total Shattered Anima earned
+*** Current Shattered Anima
+*** Max world reached
+*** Max hit ever dealt
+*** Max hit ever received
+*** Total deaths
+** An issue where sometimes not enough NPCs would spawn to complete a Shattered Worlds objective has been fixed.
+
+* {{UL|type=hotfix|update=Patch Notes (8 May 2017)|date=4 May 2017}}
+** Shattered Worlds' NPCs are now weak to everything, rather than having no particular weakness.
+
+* {{UL|type=hotfix|update=Patch Notes (8 May 2017)|date=2 May 2017}}
+** The 'Anima Gained' popup has been removed from Shattered Worlds when using the Java client, as it was causing rare a crash which can't otherwise be prevented.
+** Dying in the Shattered Worlds reward chest world is now considered a safe death.
+** Shattered Worlds side objectives which sometimes awarded 0 anima have been fixed.
+** The Shattered Worlds safe death check has been corrected to not apply outside of Shattered Worlds instances.
+** Shattered Worlds reward chests will once again correctly give anima.
+
+* {{UL|type=update|update=Shattered Worlds|date=2 May 2017}}
+** Shattered Worlds is released.
+}}
+
+==Trivia==
+* [[Mod Deg]] stated on the Shattered Worlds showcase he would be very impressed if players could reach world 150, since the difficulty of the mobs increase exponentially as players move from world to world.
+* The examine texts of the red portal and blue portals within the Shattered Worlds reference the red and blue pill from ''{{Wp|The Matrix}}''. The colours of the portals themselves may also be a reference to the game {{Wp|Portal}}.
+* The description for the Feeling Pumped buff references the "feel EPIC" line from the Money Supermarket adverts.
+* The description for the Static debuff references the "Simples!" line of the Compare the Market ad campaign.
+* It was originally planned for release in August 2016, however its release was pushed back to [[2 May]] [[2017]].{{fact}}
+* The challenge Stardust Crusade is a reference to {{Wp|JoJo's Bizarre Adventure: Stardust Crusaders}}, a Japanese manga and anime.
+* The objective "Go H.A.M. and deal x lifepoints of damage" is a pun on the in-game cult [[Humans Against Monsters]] (H.A.M.) and the phrase [https://en.wiktionary.org/wiki/go_ham "go H.A.M."], which means to go crazy or lose one's temper.
+* Upon the minigame's release, players that died while fighting certain [[boss]]es in RuneScape such as [[Telos, the Warden]] and [[Araxxi]] would be teleported to Shattered Worlds' checkpoint world instead of their respawn point, keeping all their items but losing any streaks they may have had. This has since been fixed.
+* It was possible to enter a portal to the checkpoint world while taking damage, which would result in the damage being taken once in the world. If this happened, it resulted in an [[Death (mechanic)|unsafe death]]. This has since been fixed.
+
+{{Shattered Worlds}}
+{{Minigames}}
+[[pt:Mundos Fragmentados]]

@@ -1,0 +1,80 @@
+--- Pay-to-play Magic training @ 37329140 (2026-12-06T20:05:37Z)
++++ Pay-to-play Magic training @ 37344658 (2026-12-15T12:43:01Z)
+@@ -1,7 +1,6 @@
+ {{External|os}}
+ {{Otheruses|def=no|the Free-to-play guide|Free-to-play Magic training}}
+ {{Otheruses|training Magic using pay-to-play methods|Magic, the skill|Magic}}
+-{{Incomplete|Needs to be updated considerably due to changes to combat XP in 2023}}
+ {{toc|right|limit=2}}
+ [[File:Magic.png|left]]
+ This guide is for '''pay-to-play Magic training''' and aims to help players find the most effective and efficient methods of [[Magic]] training. This guide aims to offer training methods for any level.
+@@ -11,20 +10,6 @@
+ ==Combat training==
+ As with any style of combat, you may choose to train it predominantly through [[Slayer]]. This has several benefits, such as the damage bonus from a [[full slayer helmet]], less crowded areas, and unique monsters to kill.
+ 
+-=== Equipment ===
+-{{Main|Magic_armour | Magic_weapons}}
+-In general, players should wear the best [[Magic_armour#Power armours|power armour]] they can. At low levels it may be worth it to use [[Magic_weapons#Elemental staves| elemental staves]] to save on the cost of runes, but at higher levels it is more important to maximize damage output. 
+-
+-=== Consumables ===
+-Boosting magic levels with [[extreme magic potion]]<nowiki/>s is worth the cost except at very low levels; they are cheap enough that using weaker potions is not worth it. Using [[super restore]]<nowiki/>s or [[prayer potion]]<nowiki/>s to maintain [[Prayers|damage-boosting prayer]]<nowiki/>s is also usually worth the cost.
+-
+-===Relic powers===
+-{{Main|Optimal PvM Relic Power Setup}}
+-[[Relic powers]] can be unlocked through the [[Archaeology]] skill to unlock permanent passive buffs which can enhance Magic training when utilising combat training methods. Only 3 Relic powers can be active at one time.
+-===Generic experience boosts===
+-Most experience-boosting effects that apply to all skills also apply to Magic. This includes but is not limited to the following boosts: 
+-{{Generic experience boosts|inspire=awe}}
+-
+ ===Levels 1/20-30===
+ It is recommended to use the [[Pay-to-play Magic training#Levels_1-20:_Balthazar_Beauregard's_Big_Top_Bonanza|Circus DnD]] to train to level 20, but if combat is preferred the following can be fought from level 1.
+ 
+@@ -349,10 +334,25 @@
+ * For those with required Slayer level, with high combat, Herblore, and equipment, kills can give much higher experience hour than other methods, making it ideal for those going for high virtual levels.
+ |disadvantages = 
+ * Requires 1 [[Key to the Crossing]] for every kill which can be expensive, especially when coupled with non-valuable drops.
+-* Requires 90 [[Slayer]] to kill; this can be boosted, but must last for the whole fight.
++* Requires 95 [[Slayer]] to kill; this can be boosted, but must last for the whole fight.
+ * High intensity and many high level skills are required to achieve maximum experience rates (i.e. [[Overload]]s, [[Turmoil]], etc).
+ |notes = Magister is more effective for players training Magic beyond level 99}}
+ 
++{{Members training monster
++|image = [[File:Abyssal_beast.png|center|70px]]
++|name = [[Abyssal beast]]
++|combat = 119
++|lifepoints = 39,000
++|experience = 1,950 (and {{Skill XP|Constitution|643.5}})
++|drops = [[Jaws of the Abyss]], [[Onyx bolts (e)]], [[Salvage]]
++|advantages = * One of the best AFK combat training methods in the game.
++* Wilderness [[Abyssal beast]]s do not lose aggression; no [[Aggression potion]] or [[Scrimshaw of aggression]] needed.
++* Use of the [[Advanced gold accumulator]] and [[Spring cleaner]] is recommended; raw gold drops can offset supply costs and even result in profit.
++|disadvantages = 
++* Requires 105 [[Slayer]] to kill; this can be boosted, but must last for the whole fight.
++* Full efficiency AFK training requires best-in-slot gear and perks, a style-matched multicannon variant with the [[Restocking Cannon]] upgrade unlocked, and the [[Stone of Jas (status)]] buff from the Glaacor cave (if training in the [[Wilderness]].
++|notes = Demon Hunter gear can speed up kills, and therefore xp/hr, as long as they don't drop your accuracy.|xphour=1,000,000 - 1,600,000}}
++
+ ==Non-combat training methods==
+ {{HasCalculator|Calculator:Magic}}
+ Note: this section only includes methods that are reasonably competitive with combat training at the same level, either in speed, profit, or AFK time.
+@@ -377,6 +377,21 @@
+ {{Main|Balthazar Beauregard's Big Top Bonanza}}
+ Past level 20 the [[circus]] still grants significant experience per hour once a week.
+ 
++==Useful items, equipment, and buffs==
++=== Equipment ===
++{{Main|Magic_armour | Magic_weapons}}
++In general, players should wear the best [[Magic_armour#Power armours|power armour]] they can. At low levels it may be worth it to use [[Magic_weapons#Elemental staves| elemental staves]] to save on the cost of runes, but at higher levels it is more important to maximize damage output. 
++
++=== Consumables ===
++Boosting magic levels with [[extreme magic potion]]<nowiki/>s is worth the cost except at very low levels; they are cheap enough that using weaker potions is not worth it. Using [[super restore]]<nowiki/>s or [[prayer potion]]<nowiki/>s to maintain [[Prayers|damage-boosting prayer]]<nowiki/>s is also usually worth the cost.
++
++===Relic powers===
++{{Main|Optimal PvM Relic Power Setup}}
++[[Relic powers]] can be unlocked through the [[Archaeology]] skill to unlock permanent passive buffs which can enhance Magic training when utilising combat training methods. Only 3 Relic powers can be active at one time.
++===Generic experience boosts===
++Most experience-boosting effects that apply to all skills also apply to Magic. This includes but is not limited to the following boosts: 
++{{Generic experience boosts|inspire=awe}}
++
+ ==Quests for Magic training==
+ ===Quests for Magic experience===
+ {{Main|Quests/Experience rewards#Magic}}

@@ -1,0 +1,184 @@
+{{External|os=Ironman Guide/Smithing}}
+Smithing as a skill primarily serves as support for melee. Early on it can provide weapons and armour, later on [[masterwork armour]] and [[armour spikes]].
+
+==Equipment==
+This is a condensed version of [[Pay-to-play Smithing training#Useful items]]. Note that improving progress speed will also improve experience per hour.
+{| class="wikitable lighttable align-center-1 align-center-2"
+!Image
+!Item
+!Explanation
+!Obtaining 
+!Category
+|-
+|{{plinkp|Blacksmith's helmet}} {{plinkp|Blacksmith's top}} {{plinkp|Blacksmith's apron}} {{plinkp|Blacksmith's gloves}} {{plinkp|Blacksmith's boots}} {{plinkp|Blacksmith's helmet add-on}}
+|[[Blacksmith's outfit]]
+|Each piece of the blacksmith's outfit increases Smithing experience by 1%. Wearing a full set will give an extra 1% bonus experience, for 6% bonus experience in total. The helmet add-on also gives a 1% chance to get double bars while smelting and adds a teleport option to the [[Artisans' Workshop]].
+|[[Respect (Artisans' Workshop)]]. XP-wise this is the best investment per respect.
+|Experience, resources
+|-
+|{{plinkp|Varrock armour 1}} {{plinkp|Varrock armour 2}} {{plinkp|Varrock armour 3}} {{plinkp|Varrock armour 4}}
+|[[Varrock armour]]
+|Gives a chance for bonus bars while smelting and double progress while smithing. 1 unlocks a 4% bonus for bronze, iron and steel. 2 unlocks a 3% bonus for mithril and adamant. 3 unlocks a 2% bonus for rune, orikalkum and necrite. 4 unlocks a 1% bonus for bane and elder rune. With the [[New Varrock achievements]] these effects can be provided without needing to wear the armour as well as doubling the effectiveness.
+|[[Varrock achievements]], [[New Varrock achievements]]
+|Resources, progress
+|-
+|{{plinkp|Smelting gauntlets}}
+|[[Smelting gauntlets]]
+|Smelted bars are automatically sent to the metal bank.
+|[[Family Crest]] reward
+|Other
+|-
+|{{plinkp|Scroll of efficiency}}
+|[[Scroll of efficiency]]
+|For every bar used while smithing this gives a 2% chance to return it.
+|Bought for 20,000 {{plinkp|Dungeoneering token}} at 55 {{scm|Smithing}} and {{scm|Dungeoneering}}.
+|Resources
+|-
+|{{plinkp|Crystal hammer}}
+|[[Crystal hammer]]
+|Gives a 1% chance for double progress while smithing.
+|Sing a [[crystal tool seed]] with {{scm|Smithing|80}} or {{Coins|7500}}.
+|Progress
+|-
+|{{perk link|Tinker|link=no}}{{perk link|Rapid|link=no}}{{perk link|Breakdown|link=no}}
+|[[Invention]] perks
+|Requires a [[hammer-tron]] or an [[augmented crystal hammer]]. Tinker perk is an all around boost to progress, the rapid perk makes progress a lot faster but also makes smithing more active, and the breakdown perk provides some free components while smithing.
+Additionally, {{perk link|wise}} can be put on an offhand for up to 4% additional experience for a limited time per day.
+|{{scm|Invention|22}} for augmented tools, {{scm|Archaeology|95}} (unboostable) and {{scm|Invention|85}} for [[ancient tool gizmo shell]]s.
+|
+* Tinker: progress
+* Rapid: progress
+* Breakdown: resources
+* Wise: experience
+|-
+|{{plinkp|Superheat Form|size=30}}
+|[[Superheat Form]]
+|Makes smelting speed 1 tick faster (reducing the time per bar from 2.4/1.8 seconds to 1.8/1.2 seconds) and heat levels impact smithing speed less, making smithing less active. The {{plink|grace of the elves}} necklace halves the prayer drain rate.
+|[[The Light Within]] and {{scm|Prayer|91}}
+|Other
+|-
+|{{plinkp|Perfect juju smithing potion (4)}}{{plinkp|Perfect plus potion (6)}}
+|[[Perfect juju smithing potion]]
+|Gives a 5% chance to double progress for 1 hour per dose (4 hours per dose of [[perfect plus potion]]).
+|{{scm|Herblore|82}} to add [[harmony moss]] to a [[juju hunter potion (3)]] or {{scm|Herblore|99}} to add [[harmony moss]], a [[crystal tree blossom]] and an [[overload (4)]] to a [[crystal flask]] to make the [[perfect plus potion]].
+|Progress
+|-
+|{{plinkp|Powerburst of masterstroke (4)}}
+|[[Powerburst of masterstroke]]
+|Multiplies progress by 10 for the next 4 swings (30 second limit) on a 2 minute cooldown.
+|{{scm|Herblore|108}} (boostable) and {{scm|Farming|106}} (unboostable) to create.
+|Progress
+|-
+|{{plinkp|Smithing autoheater}} {{plinkp|Advanced smithing autoheater}}
+|[[Smithing autoheater]]/[[Advanced smithing autoheater]]
+|Adds 30%/60% heat when heat runs out at the cost of 5/50 [[coal]]. Useful for smithing with minimal inputs.
+|Bought for 4,000/40,000 {{plinkp|Dungeoneering token}} at 35/70 {{scm|Smithing}} and {{scm|Dungeoneering}}.
+|-
+|{{plinkp|Cracked smithing urn}}{{plinkp|Fragile smithing urn}}{{plinkp|Plain smithing urn}}{{plinkp|Strong smithing urn}}{{plinkp|Decorated smithing urn}}
+|[[Urns]]
+|Provides 20% extra smithing experience, or 25% with an [[urn enhancer]]. Urns work while smelting in a furnace and smithing at an anvil.
+|4, 17, 35, 49, 80 {{scm|Crafting}} respectively.
+|Experience
+|-
+|{{plinkp|Smithing cape}}
+|[[Smithing cape]]
+|Whenever an unfinished Smithing item is reheated, the next strike generates +5 base progress
+|{{scm|Smithing|99}}
+|Progress
+|-
+|{{plinkp|Orthen furnace core}}
+|[[Orthen furnace core]]
+|Gives free resources, makes {{perk link|Breakdown}} give 5% bonus experience for 5 minutes (making this more efficient than an off-hand with [[Wise]] if the buff can be maintained), stops [[Superheat Form]] from draining prayer points and gives the [[scroll of efficiency]] a 2.5% chance to return bars instead of 2%.
+|Made at {{scm|Smithing|99}} and {{scm|Archaeology|102}} with a number of resources (see page) including 200 {{plink|tarromin incense sticks}} and {{plink|vital spark}}s ({{scm|Slayer|88}}).
+|Resources, experience
+|-
+|[[File:Inspire Genius.png|25x25px]]
+|[[Inspire Genius]]
+|Players with level 118 [[Archaeology]] can activate the [[Inspire Genius]] relic power at the [[mysterious monolith]] for a 2% experience increase to experience in smithing.
+|{{scm|Archaeology|118}} required. Costs {{formatnum:5000}} [[chronote]]s and 250 [[relic power]] to swap in.
+|Experience
+|}
+
+==Training the skill==
+The smithing skill is straightforward to train. Making the highest level armour and turning it into burial armour is generally the best way to gain experience. Always train at the [[Artisans' Workshop]] for the respect and possibly the [[luminite injector]] buff (often active on world 70).
+
+When smithing, it is possible to stock up multiple items in a row to smith by right-clicking the forge.
+
+===1-10 Bronze===
+It does not matter which item is smithed in terms of experience, so smith 73 sets of {{plink|bronze arrowheads}} or {{plink|bronze bolts (unf)}} to help with Fletching. Arrowheads are worth more total Fletching xp than unfinished bolts, but the latter is faster and simpler.
+
+===10-30 Iron and steel===
+Smith 79 [[iron bar]]s and 114 [[steel bar]]s worth of items. It does not matter for bar efficiency what item is made, but making [[iron platebody + 1|iron]]/[[steel platebody + 1]]s requires the least activity or make arrowheads/unfinished bolts for fletching.  Nails are another useful option that don't drop off in use as quickly as arrowheads.
+
+Alternatively, complete [[The Knight's Sword]] to skip most of this.
+
+===30-40 Mithril===
+Smith 191 [[mithril bar]]s worth of items. Again, [[mithril platebody + 2]] will require the least activity.
+
+===40-110 Burial sets===
+At this point the eastern half of the Artisans' Workshop opens up, where burial armour can be made. Making burial items improves the experience per bar by 50% at the cost of destroying the item. Making burial sets improves the experience per bar by a further 1.67%-3.33% (depending on the number of solemn smith upgrades bought). Besides orikalkum and in some cases primal, it is always the most efficient to do the highest level bar, unless you have stone spirits of the previous tier.
+
+'''Do not smelt all bars at once. Smelt bars as you need them for burial sets until reaching the Smithing level for double bar chance for that bar.''' For example, when smithing rune, that level is 57. After that level, rune bars have an (additional) 10% to be doubled.
+
+{| class="wikitable"
+|-
+! Levels !! Bars needed !! Burial sets !! Other burial items
+|-
+| 40-50 || 248 {{plink|adamant bar}}s || 5 {{plink|adamant burial set}}s || 1 {{plink|adamant burial full helm}}
+|-
+| 50-70 || 1744 {{plink|rune bar}}s || 18 {{plink|rune burial set}}s || 1 {{plink|rune burial full helm}}
+|-
+| 70-80 || 1648 {{plink|necronium bar}}s || 8 {{plink|necronium burial set}}s || 7 {{plink|necronium burial gauntlets}}
+|-
+| 80-90 || 3152 {{plink|bane bar}}s || 16 {{plink|bane burial set}}s || 1 {{plink|bane burial platebody}}
+|-
+| 90-100 || 5536 {{plink|elder rune bar}}s || 14 {{plink|elder rune burial set}}s || 1 {{plink|elder rune burial platebody}}
+|-
+| 100-110 (107+ Mining) || 10592 {{plink|primal bar}}s || 27 {{plink|primal burial set}}s || 7 {{plink|primal burial gauntlets}}
+|-
+| 100-103 (below 107 Mining) || 3072 {{plink|elder rune bar}}s || 8 {{plink|elder rune burial set}}s || {{NA}}
+|-
+| 103-110 || 8448 {{plink|primal bar}}s || 22 {{plink|primal burial set}}s || {{NA}}
+|}
+
+You can reduce the number of [[adamant bar]]s needed per burial set by purchasing the basic armour from armour shops.  4 are available between Varrock and Anachronia.  
+
+Note that due to experience boosts these numbers will likely be too much, use [[Calculator:Smithing]] to get a better approximation for the number of bars needed. In general, the optimal strategy is to make the displayed number of burial sets minus 1, and then use other burial items to fill up the rest of the experience to the next metal type.
+
+In the past, [[corrupted ore]] provided a decent alternative to bane and elder rune. However, due to nerfs this is no longer the case and it is around half as efficient as bane or elder rune in terms of smithing experience per hour after taking mining into account. Corrupted ore should only be used to train smithing if it is obtained from other sources, such as [[crystal key]]s.
+
+The reason for the exceptions (orikalkum/primal) is that it will take more time to mine the ores compared to the lower tiers than the increase in Smithing XP will offset. In the case of orikalkum; Mining drakolith and orichalcite takes a total of 2000 damage to be done to the rocks and gives 350 Smithing experience per bar. Rune however, takes 980 damage to mine the luminite and runite, but gives 240 Smithing experience. Even though orikalkum gives 1.46 times more experience per bar than Rune, it takes 2.04 times longer to mine. Thus, the total experience per hour is lower in the case of orikalkum verses runite for Ironmen.
+
+===Spending respect===
+The following order gives the biggest experience boost per respect available:
+# Start with the [[blacksmith's outfit]], including the headgear. This gives extra experience and also extra bars, reducing time mining. This costs 300% respect or 3,000,000 experience.
+# Get the solemn smith upgrades, increasing experience per bar by 0.33%. This costs 300% respect or 3,000,000 experience.
+# Get quick repairs and repair expert for some additional experience. This costs 20% respect or 200,000 experience.
+# Get ceremonial sword orders for 10% additional experience from ceremonial sword random events. This costs 100% respect or 1,000,000 experience.
+# Get ceremonial swordsmith I-V for 1% additional experience from ceremonial sword random events (multiplicative with the orders upgrade). This costs 150% respect or 1,500,000 experience.
+# Finally, the remaining upgrades do not affect experience. They are in no particular order:
+#* The dwarven cannon upgrades, which also affect the [[Oldak coil]] and [[kinetic cyclone]]. This costs 250% respect or 2,500,000 experience.
+#* The cosmetic armour sets which are required for the [[trimmed completionist cape]]. This costs 300% respect or 3,000,000 experience.
+
+The total cost for all smithing upgrades is 870% respect or 8,700,000 experience. The remaining articles cost 750% respect for a total of 16,200,000 experience to get everything, not counting bonus and reward experience.
+
+==Milestone rewards==
+Every level will also improve smithing rate.
+
+{| class="wikitable"
+|-
+! Level !! Reward
+|-
+| 10,20,...,90 || {{plinkp|Elder rune platebody + 5}} Smith your own weapons and tank armour.
+|-
+| 90 || {{plink|Armour spikes}}
+|-
+| 99 || {{plink|Smithing cape}} for quicker smithing.
+|-
+| 99 || {{plinkp|Masterwork melee platebody}} [[Masterwork melee armour]]
+|-
+| 110 || {{plinkp|Trimmed masterwork melee platebody}} [[Trimmed masterwork melee armour]]
+|}
+
+{{Training guides}}
+[[Category:Ironman Mode]]

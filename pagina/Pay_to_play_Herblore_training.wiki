@@ -1,0 +1,796 @@
+{{External|os|rsc=Herblaw training}}{{HasCalculator|Calculator:Herblore}}[[File:Herblore.png|left]]
+This guide lists methods and optimizations for training [[Herblore]] from 1 to 120. Costs shown are determined by the expected amount of money lost after selling the potions. For players growing their own herbs and gathering their own resources, these losses represent the difference between selling the raw materials and selling the finished potions. Net losses or gains will vary slightly as prices fluctuate between the date of purchase of the raw materials and the date of sale of the finished potions; some potions may sell rather slowly. Always bear in mind that updates, new quests, or other game changes can suddenly and dramatically alter the economics of base resources and finished potions, even so far as rendering resources briefly unavailable or making potions briefly unsellable; be patient and be prepared to change strategies as needed.
+
+The number and cost of the potions you need may vary slightly depending on whether you purchase herbs as [[Herbs#Clean versus grimy|grimy or clean]], or (where applicable) potions in their [[Unfinished potions|unfinished state]].
+
+==Fastest methods (1-99)==
+[[Herblore training#Harralander tar|Making tar]] provides the fastest experience per hour at any level (starting at level 19 after completion of [[Lunar Diplomacy]]), but requires upfront planning to acquire enough swamp tar. The following methods are the alternative fastest methods to get from level 1 to 99:
+
+* Before selling large amounts of potions, it may be worth checking the price per dose on the potion's page for the highest profit.
+* For the fastest methods, [[unfinished potion]]s will be used. If making unfinished potions, see the [[Calculator:Herblore/Unfinished potions|unfinished potion calculator]] for the most profitable potion.
+* [[Bank preset]]s can save '''a lot''' of time when making potions. Instead of repeatedly withdrawing 14 unfinished potions and 14 secondaries, create a preset to quickly refill your inventory.
+* If you are debating whether brewing a higher experience per hour potion is worth the extra cost, see [[efficiency]].
+* If you are concerned with the cost of Herblore, consider using a [[Botanist's amulet]]s, a [[Modified botanist's mask]] and unlocking [[scroll of cleansing]] or brew a profitable potion. For a list of profitable potions, see [[Calculator:Herblore/Potions|this calculator]]
+
+<tabber>
+Levels 1-19=
+[[File:Quest points.png|right|50px]]
+The following quests will get you from level 1 to level 19:
+*[[Druidic Ritual]]
+*[[Jungle Potion]]
+*[[Recruitment Drive]]
+*[[The Dig Site]]
+
+|-|
+9-12=
+{{Inventory|align=right
+|Guam potion (unfinished)|Guam potion (unfinished)|Guam potion (unfinished)|Guam potion (unfinished)|Guam potion (unfinished)|Guam potion (unfinished)|Guam potion (unfinished)|Guam potion (unfinished)|Guam potion (unfinished)|Guam potion (unfinished)|Guam potion (unfinished)|Guam potion (unfinished)|Guam potion (unfinished)|Guam potion (unfinished)|Eye of newt|Eye of newt|Eye of newt|Eye of newt|Eye of newt|Eye of newt|Eye of newt|Eye of newt|Eye of newt|Eye of newt|Eye of newt|Eye of newt|Eye of newt|Eye of newt}}
+
+It is best to do this if you don't have the requirements for [[The Dig Site]].
+
+Make {{plink|Attack potion|pic=Attack potion (4)}}s. An inventory setup on the right shows the bank preset required.
+
+'''Items needed:'''
+* 25 {{plink|Guam potion (unfinished)}}
+* 25 {{plink|Eye of newt}}
+
+These give 25 experience each. It will take 25 [[Attack potion]]s to get level 12.
+
+Assuming you buy all of the items on the Grand Exchange and all potions are sold at the end, you will spend (-) or earn (+):
+
+{{coins|{{GEP|Attack potion (3)|25}}-{{GEP|Eye of newt|25}}-{{GEP|Guam potion (unfinished)|25}}}} in total or {{coins|({{GEP|Attack potion (3)|25}}-{{GEP|Eye of newt|25}}-{{GEP|Guam potion (unfinished)|25}})/(25*25) round 2}} per experience point.
+
+If decanting potions to 4 doses, {{coins|{{GEP|Attack potion (4)|(25*.75)}}-{{GEP|Eye of newt|25}}-{{GEP|Guam potion (unfinished)|25}}}} in total or {{coins|({{GEP|Attack potion (4)|(25*.75)}}-{{GEP|Eye of newt|25}}-{{GEP|Guam potion (unfinished)|25}})/(25*25) round 2}} per experience point.
+
+|-|
+12-26=
+{{Inventory|align=right
+|Tarromin potion (unfinished)|Tarromin potion (unfinished)|Tarromin potion (unfinished)|Tarromin potion (unfinished)|Tarromin potion (unfinished)|Tarromin potion (unfinished)|Tarromin potion (unfinished)|Tarromin potion (unfinished)|Tarromin potion (unfinished)|Tarromin potion (unfinished)|Tarromin potion (unfinished)|Tarromin potion (unfinished)|Tarromin potion (unfinished)|Tarromin potion (unfinished)|Limpwurt root|Limpwurt root|Limpwurt root|Limpwurt root|Limpwurt root|Limpwurt root|Limpwurt root|Limpwurt root|Limpwurt root|Limpwurt root|Limpwurt root|Limpwurt root|Limpwurt root|Limpwurt root}}
+
+Make {{plink|Strength potion|pic=Strength potion (4)}}s. An inventory setup on the right shows the bank preset required.
+
+'''Items needed:'''
+* 176 {{plink|Tarromin potion (unfinished)}}
+* 176 {{plink|Limpwurt root}}
+
+These give 40 experience each. It will take '''176''' [[Strength potion]]s to get level 26.
+
+Assuming you buy all of the items on the Grand Exchange and clean herbs are used, and all 3-dose potions are sold at the end, you will spend (-) or earn (+):
+
+{{coins|{{GEP|Strength potion (3)|176}}-{{GEP|Limpwurt root|176}}-{{GEP|Tarromin potion (unfinished)|176}}}} in total or {{coins|({{GEP|Strength potion (3)|176}}-{{GEP|Limpwurt root|176}}-{{GEP|Tarromin potion (unfinished)|176}})/(176*40) round 2}} per experience point.
+
+If decanting potions to 4 doses, {{coins|{{GEP|Strength potion (4)|(144*.75)}}-{{GEP|Limpwurt root|144}}-{{GEP|Tarromin potion (unfinished)|144}}}} in total or {{coins|({{GEP|Strength potion (4)|(144*.75)}}-{{GEP|Limpwurt root|144}}-{{GEP|Tarromin potion (unfinished)|144}})/(144*40) round 2}} per experience point.
+
+|-|
+26-38=
+{{Inventory|align=right
+|Harralander potion (unfinished)|Harralander potion (unfinished)|Harralander potion (unfinished)|Harralander potion (unfinished)|Harralander potion (unfinished)|Harralander potion (unfinished)|Harralander potion (unfinished)|Harralander potion (unfinished)|Harralander potion (unfinished)|Harralander potion (unfinished)|Harralander potion (unfinished)|Harralander potion (unfinished)|Harralander potion (unfinished)|Harralander potion (unfinished)|Chocolate dust|Chocolate dust|Chocolate dust|Chocolate dust|Chocolate dust|Chocolate dust|Chocolate dust|Chocolate dust|Chocolate dust|Chocolate dust|Chocolate dust|Chocolate dust|Chocolate dust|Chocolate dust}}
+
+Make {{plink|Energy potion|pic=Energy potion (4)}}s. An inventory setup on the right shows the bank preset required.
+
+'''Items needed:'''
+* 322 {{plink|Harralander potion (unfinished)}}
+* 322 {{plink|Chocolate dust}}
+
+These give 67.5 experience each. It will take '''322''' [[Energy potion]]s to get level 38.
+
+Assuming you buy all of the items on the Grand Exchange and clean herbs are used, and all 3-dose potions are sold at the end, you will spend (-) or earn (+):
+
+{{coins|{{GEP|Energy potion (3)|322}}-{{GEP|Chocolate dust|322}}-{{GEP|Harralander potion (unfinished)|322}}}} in total or {{coins|({{GEP|Energy potion (3)|322}}-{{GEP|Chocolate dust|322}}-{{GEP|Harralander potion (unfinished)|322}})/(322*67.5) round 2}} per experience point.
+
+If decanting potions to 4 doses, {{coins|{{GEP|Energy potion (4)|(322*.75)}}-{{GEP|Chocolate dust|322}}-{{GEP|Harralander potion (unfinished)|322}}}} in total or {{coins|({{GEP|Energy potion (4)|(322*.75)}}-{{GEP|Chocolate dust|322}}-{{GEP|Harralander potion (unfinished)|322}})/(322*67.5) round 2}} per experience point.
+
+|-|
+38-55=
+{{Inventory|align=right
+|Ranarr potion (unfinished)|Ranarr potion (unfinished)|Ranarr potion (unfinished)|Ranarr potion (unfinished)|Ranarr potion (unfinished)|Ranarr potion (unfinished)|Ranarr potion (unfinished)|Ranarr potion (unfinished)|Ranarr potion (unfinished)|Ranarr potion (unfinished)|Ranarr potion (unfinished)|Ranarr potion (unfinished)|Ranarr potion (unfinished)|Ranarr potion (unfinished)|Snape grass|Snape grass|Snape grass|Snape grass|Snape grass|Snape grass|Snape grass|Snape grass|Snape grass|Snape grass|Snape grass|Snape grass|Snape grass|Snape grass}}
+
+Make {{plink|Prayer potion|pic=Prayer potion (4)}}s. An inventory setup on the right shows the bank preset required.
+
+'''Items needed:'''
+* 1,557 {{plink|Ranarr potion (unfinished)}}
+* 1,557 {{plink|Snape grass}}
+
+These give 87.5 experience each. It will take '''1,557''' [[Prayer potion]]s to get level 55.
+
+Assuming you buy all of the items on the Grand Exchange and clean herbs are used, and all potions are sold at the end, you will spend (-) or earn (+):
+
+{{coins|{{GEP|Prayer potion (3)|1066}}-{{GEP|Snape grass|1066}}-{{GEP|Ranarr potion (unfinished)|1066}}}} in total or {{coins|({{GEP|Prayer potion (3)|1066}}-{{GEP|Snape grass|1066}}-{{GEP|Ranarr potion (unfinished)|1066}})/(1066*87.5) round 2}} per experience point.
+
+If decanting potions to 4 doses, {{coins|{{GEP|Prayer potion (4)|799}}-{{GEP|Snape grass|1066}}-{{GEP|Ranarr potion (unfinished)|1066}}}} in total or {{coins|({{GEP|Prayer potion (4)|799}}-{{GEP|Snape grass|1066}}-{{GEP|Ranarr potion (unfinished)|1066}})/(1066*87.5) round 2}} per experience point.
+
+|-|
+55-63=
+{{Inventory|align=right
+|Kwuarm potion (unfinished)|Kwuarm potion (unfinished)|Kwuarm potion (unfinished)|Kwuarm potion (unfinished)|Kwuarm potion (unfinished)|Kwuarm potion (unfinished)|Kwuarm potion (unfinished)|Kwuarm potion (unfinished)|Kwuarm potion (unfinished)|Kwuarm potion (unfinished)|Kwuarm potion (unfinished)|Kwuarm potion (unfinished)|Kwuarm potion (unfinished)|Kwuarm potion (unfinished)|Limpwurt root|Limpwurt root|Limpwurt root|Limpwurt root|Limpwurt root|Limpwurt root|Limpwurt root|Limpwurt root|Limpwurt root|Limpwurt root|Limpwurt root|Limpwurt root|Limpwurt root|Limpwurt root}}
+
+Make {{plink|Super strength|pic=Super strength (4)}}s. An inventory setup on the right shows the bank preset required.
+
+'''Items needed:'''
+* 1,616 {{plink|Kwuarm potion (unfinished)}}
+* 1,616 {{plink|Limpwurt root}}
+
+These give 125 experience each. It will take '''1616''' super strength potions to get to level 63.
+
+Assuming you buy all of the items on the Grand Exchange and clean herbs are used, and all potions sold at the end, you will spend (-) or earn (+):
+
+{{coins|{{GEP|Super strength (3)|2637}}-{{GEP|Limpwurt root|2637}}-{{GEP|Kwuarm potion (unfinished)|2637}}}} in total or {{coins|({{GEP|Super strength (3)|2637}}-{{GEP|Limpwurt root|2637}}-{{GEP|Kwuarm potion (unfinished)|2637}})/(2637*100) round 2}} per experience point.
+
+If decanting potions to 4 doses, {{coins|{{GEP|Super strength (4)|(2637*.75)}}-{{GEP|Limpwurt root|2637}}-{{GEP|Kwuarm potion (unfinished)|2637}}}} in total or {{coins|({{GEP|Super strength (4)|(2637*.75)}}-{{GEP|Limpwurt root|2637}}-{{GEP|Kwuarm potion (unfinished)|2637}})/(2637*100) round 2}} per experience point.
+
+|-|
+63-72=
+{{Inventory|align=right
+|Snapdragon potion (unfinished)|Snapdragon potion (unfinished)|Snapdragon potion (unfinished)|Snapdragon potion (unfinished)|Snapdragon potion (unfinished)|Snapdragon potion (unfinished)|Snapdragon potion (unfinished)|Snapdragon potion (unfinished)|Snapdragon potion (unfinished)|Snapdragon potion (unfinished)|Snapdragon potion (unfinished)|Snapdragon potion (unfinished)|Snapdragon potion (unfinished)|Snapdragon potion (unfinished)|Red spiders' eggs|Red spiders' eggs|Red spiders' eggs|Red spiders' eggs|Red spiders' eggs|Red spiders' eggs|Red spiders' eggs|Red spiders' eggs|Red spiders' eggs|Red spiders' eggs|Red spiders' eggs|Red spiders' eggs|Red spiders' eggs|Red spiders' eggs}}
+
+Make {{plink|Super restore|pic=Super restore (4)}}s. An inventory setup on the right shows the bank preset required.
+
+'''Items needed:'''
+* 3,724 {{plink|Snapdragon potion (unfinished)}}
+* 3,724 {{plink|Red spiders' eggs}}
+
+These give 142.5 experience each. It will take '''3,724''' [[Super restore]]s to get level 72.
+
+Assuming you buy all of the items on the Grand Exchange, and clean herbs are used, and all potions sold at the end, you will spend (-) or earn (+):
+
+{{coins|{{GEP|Super restore (3)|3724}}-{{GEP|Red spiders' eggs|3724}}-{{GEP|Snapdragon potion (unfinished)|3724}}}} in total which is about {{coins|({{GEP|Super restore (3)|3724}}-{{GEP|Red spiders' eggs|3724}}-{{GEP|Snapdragon potion (unfinished)|3724}})/(3724*142.5) round 1}} per experience point.
+
+If decanting potions to 4 doses, {{coins|{{GEP|Super restore (4)|(3724*.75)}}-{{GEP|Red spiders' eggs|3724}}-{{GEP|Snapdragon potion (unfinished)|3724}}}} in total which is about {{coins|({{GEP|Super restore (4)|(3724*.75)}}-{{GEP|Red spiders' eggs|3724}}-{{GEP|Snapdragon potion (unfinished)|3724}})/(3724*142.5) round 1}} per experience point.
+
+|-|
+72-81=
+{{Inventory|align=right
+|Dwarf weed potion (unfinished)|Dwarf weed potion (unfinished)|Dwarf weed potion (unfinished)|Dwarf weed potion (unfinished)|Dwarf weed potion (unfinished)|Dwarf weed potion (unfinished)|Dwarf weed potion (unfinished)|Dwarf weed potion (unfinished)|Dwarf weed potion (unfinished)|Dwarf weed potion (unfinished)|Dwarf weed potion (unfinished)|Dwarf weed potion (unfinished)|Dwarf weed potion (unfinished)|Dwarf weed potion (unfinished)|Wine of Zamorak|Wine of Zamorak|Wine of Zamorak|Wine of Zamorak|Wine of Zamorak|Wine of Zamorak|Wine of Zamorak|Wine of Zamorak|Wine of Zamorak|Wine of Zamorak|Wine of Zamorak|Wine of Zamorak|Wine of Zamorak|Wine of Zamorak}}
+
+Make {{plink|Super ranging potion|pic=Super ranging potion (4)}}s. An inventory setup on the right shows the bank preset required.
+
+'''Items needed:'''
+* 7,961 {{plink|Dwarf weed potion (unfinished)}}
+* 7,961 {{plink|Wine of Zamorak}}
+
+These give 162.5 experience each. It will take '''7,961''' [[Super ranging potion]]s to get level 81.
+
+Assuming you buy all of the items on the Grand Exchange and clean herbs are used, and all potions sold at the end, you will spend (-) or earn (+):
+
+{{coins|{{GEP|Super ranging potion (3)|7961}}-{{GEP|Wine of Zamorak|7961}}-{{GEP|Dwarf weed potion (unfinished)|7961}}}} in total or {{coins|({{GEP|Super ranging potion (3)|7961}}-{{GEP|Wine of Zamorak|7961}}-{{GEP|Dwarf weed potion (unfinished)|7961}})/(7961*162.5) round 2}} per experience point.
+
+If decanting potions to 4 doses, {{coins|{{GEP|Super ranging potion (4)|(7961*.75)}}-{{GEP|Wine of Zamorak|7961}}-{{GEP|Dwarf weed potion (unfinished)|7961}}}} in total or {{coins|({{GEP|Super ranging potion (4)|(7961*.75)}}-{{GEP|Wine of Zamorak|7961}}-{{GEP|Dwarf weed potion (unfinished)|7961}})/(7961*162.5) round 2}} per experience point.
+
+|-|
+81-88=
+{{Inventory|align=right
+|Toadflax potion (unfinished)|Toadflax potion (unfinished)|Toadflax potion (unfinished)|Toadflax potion (unfinished)|Toadflax potion (unfinished)|Toadflax potion (unfinished)|Toadflax potion (unfinished)|Toadflax potion (unfinished)|Toadflax potion (unfinished)|Toadflax potion (unfinished)|Toadflax potion (unfinished)|Toadflax potion (unfinished)|Toadflax potion (unfinished)|Toadflax potion (unfinished)|Crushed nest|Crushed nest|Crushed nest|Crushed nest|Crushed nest|Crushed nest|Crushed nest|Crushed nest|Crushed nest|Crushed nest|Crushed nest|Crushed nest|Crushed nest|Crushed nest}}
+
+Make {{plink|Saradomin brew|pic=Saradomin brew (4)}}s. An inventory setup on the right shows the bank preset required.
+
+'''Items needed:'''
+* 12,184 {{plink|Toadflax potion (unfinished)}}
+* 12,184 {{plink|Crushed nest}}
+
+These give 180 experience each. It will take '''12,184''' [[Saradomin brew]]s to get level 88.
+
+Assuming you buy all of the items on the Grand Exchange and clean herbs are used, and all potions sold at the end, you will spend (-) or earn (+):
+
+{{coins|{{GEP|Saradomin brew (3)|12184}}-{{GEP|Crushed nest|12184}}-{{GEP|Toadflax potion (unfinished)|12184}}}} in total or {{coins|({{GEP|Saradomin brew (3)|12184}}-{{GEP|Crushed nest|12184}}-{{GEP|Toadflax potion (unfinished)|12184}})/(12184*180) round 2}} per experience point.
+
+If decanting potions to 4 doses, {{coins|{{GEP|Saradomin brew (4)|(12184*.75)}}-{{GEP|Crushed nest|12184}}-{{GEP|Toadflax potion (unfinished)|12184}}}} in total or {{coins|({{GEP|Saradomin brew (4)|(12184*.75)}}-{{GEP|Crushed nest|12184}}-{{GEP|Toadflax potion (unfinished)|12184}})/(12184*180) round 2}} per experience point.
+
+|-|
+88-99 =
+From 88 Herblore, extreme potions can be brewed. For the highest experience per hour, brew the highest level extreme potion. Below, the potions and profit are given from the required level to brew the potion to 99.
+
+
+
+{| class="wikitable sortable"
+! Level<br>required
+! width="140" |Product
+! Ingredients
+! XP per potion
+! Potions needed
+! Total profit/loss
+! Profit/loss per potion
+|-
+| {{scm|Herblore|88}}
+| {{plink|Extreme attack|pic=Extreme attack (4)}}
+| {{plink|Super attack (3)}}, {{plink|Clean avantoe}}
+| 220
+| 39,313
+| {{coins|{{GEP|Extreme attack (3)|39313}} - ({{GEP|Super attack (3)|39313}} + {{GEP|Clean avantoe|39313}} )}}
+| {{coins|({{GEP|Extreme attack (3)|39313}} - ({{GEP|Super attack (3)|39313}} + {{GEP|Clean avantoe|39313}} )) / 39313}}
+|-
+| {{scm|Herblore|89}}
+| {{plink|Extreme strength|pic=Extreme strength (4)}}
+| {{plink|Super strength (3)}}, {{plink|Clean dwarf weed}}
+| 230
+| 35,617
+| {{coins|{{GEP|Extreme strength (3)|35618}} - ({{GEP|Super strength (3)|35618}} + {{GEP|Clean dwarf weed|35618}} )}}
+| {{coins|({{GEP|Extreme strength (3)|35618}} - ({{GEP|Super strength (3)|35618}} + {{GEP|Clean dwarf weed|35618}} )) / 35618}}
+|-
+| {{scm|Herblore|90}}
+| {{plink|Extreme defence|pic=Extreme defence (4)}}
+| {{plink|Super defence (3)}}, {{plink|Clean lantadyme}}
+| 240
+| 32,034
+| {{coins|{{GEP|Extreme defence (3)|32034}} - ({{GEP|Super defence (3)|32034}} + {{GEP|Clean lantadyme|32034}} )}}
+| {{coins|({{GEP|Extreme defence (3)|32034}} - ({{GEP|Super defence (3)|32034}} + {{GEP|Clean lantadyme|32034}} )) / 32034}}
+|-
+| {{scm|Herblore|91}}
+| {{plink|Extreme magic|pic=Extreme magic (4)}}
+| {{plink|Super magic potion (3)}}, {{plink|Ground mud runes}}
+| 250
+| 28,527
+| {{coins|{{GEP|Extreme magic (3)|28527}} - ({{GEP|Super magic potion (3)|28527}} + {{GEP|Ground mud runes|28527}} )}}
+| {{coins|({{GEP|Extreme magic (3)|28527}} - ({{GEP|Super magic potion (3)|28527}} + {{GEP|Ground mud runes|28527}} )) / 28527}}
+|-
+| {{scm|Herblore|92}}
+| {{plink|Extreme ranging|pic=Extreme ranging (4)}}
+| {{plink|Super ranging potion (3)}}, 5 x {{plink|Grenwall spikes}}
+| 260
+| 25,067
+| {{coins|{{GEP|Extreme ranging (3)|25067}} - ({{GEP|Super ranging potion (3)|25067}} + {{GEP|Grenwall spikes|{{#expr:5*25067}}}} )}}
+| {{coins|({{GEP|Extreme ranging (3)|25067}} - ({{GEP|Super ranging potion (3)|25067}} + {{GEP|Grenwall spikes|{{#expr:5*25067}}}} )) / 25067}}
+|-
+| {{scm|Herblore|93}}
+| {{plink|Extreme necromancy|pic=Extreme necromancy (3)}}
+| {{plink|Super necromancy (3)}}, {{plink|Ground miasma rune}}
+| 265
+| 22,034
+| {{coins|{{GEP|Extreme necromancy (3)|22034}} - ({{GEP|Super necromancy (3)|22034}} + {{GEP|Ground miasma rune|22034}} )}}
+| {{coins|({{GEP|Extreme necromancy (3)|22034}} - ({{GEP|Super necromancy (3)|22034}} + {{GEP|Ground miasma rune|22034}} )) / 22034}}
+|}
+
+|-|
+96-99 (Overloads)=
+Overloads are frequently used in PvM. They are untradeable, thus if you want to use overloads, you will have to make them yourself anyway.
+* This method involves creating 3,350 overloads, which is the amount you need to level up to 99.
+* This method is expensive and currently costs {{coins|
+    {{GEP|Extreme attack (3)|3350}}
+  + {{GEP|Extreme strength (3)|3350}}
+  + {{GEP|Extreme defence (3)|3350}}
+  + {{GEP|Extreme magic (3)|3350}}
+  + {{GEP|Extreme ranging (3)|3350}}
+  + {{GEP|Extreme necromancy (3)|3350}}
+  + {{GEP|Clean torstol|3350}}}} for the ingredients listed below.
+
+'''You need to brew all of the following:'''
+:{| class="wikitable sortable"
+! Level<br>required
+! width="140" |Product
+! Ingredients
+! XP per potion
+! Potions needed
+|-
+| {{scm|Herblore|96}}
+| {{plink|Overload potion|pic=Overload (3)}}
+| {{plink|Extreme attack (3)}}, {{plink|Extreme strength (3)}}, {{plink|Extreme defence (3)}}<br>
+{{plink|Extreme magic (3)}}, {{plink|Extreme ranging (3)}}, {{plink|Extreme necromancy (3)}}, {{plink|Clean torstol}}
+| 1,000
+| 3,350
+|}
+
+'''XP calculation:'''
+*To get from level 96 to 99, 3,349,854 XP is required.
+**Brewing 3,350 overloads will grant 1,000 XP each, and 3,350,000 XP total, enough to reach 99.
+</tabber>
+
+''View [[Calculator:Herblore/Potions]] for cost and cost/experience for each potion.''
+
+==Fastest methods (99-120)==
+[[Herblore training#Harralander tar|Making tar]] provides the fastest experience per hour at any level (starting at level 19 after completion of [[Lunar Diplomacy]]), but requires upfront planning to acquire enough swamp tar. The following methods are the alternative fastest known methods to train Herblore to get to level 120. 
+<tabber>
+99-101=
+[[File:Poison bomb detail.png|right|50px]]
+Make {{plink|Poison bomb}}s.
+
+'''Items needed:'''
+* {{plink|Bomb vial}}
+* {{plink|Primal extract}}
+* {{plink|Clean irit}}
+* 2 {{plink|Poison slime}}
+* {{plink|Weapon poison++ (4)}}
+
+Poison bombs give 950 experience each. It will take '''3,005''' [[Poison bombs]] to reach 101.
+
+Assuming you buy all of the items on the Grand Exchange and clean herbs are used, you will spend:
+{{Coins|{{GEP|Poison bomb|3005}}-{{GEP|Bomb vial|3005}}-{{GEP|Primal extract|3005}}-{{GEP|Clean irit|3005}}-{{GEP|Poison slime|3005}}*2-{{GEP|Weapon poison++ (4)|3005}}}} in total or {{Coins|({{GEP|Poison bomb|3005}}-{{GEP|Bomb vial|3005}}-{{GEP|Primal extract|3005}}-{{GEP|Clean irit|3005}}-{{GEP|Poison slime|3005}}*2-{{GEP|Weapon poison++ (4)|3005}})/(950*3005) round 2}} per experience point.
+
+|-|
+101-107=
+[[File:Sticky bomb detail.png|right|50px]]
+Make {{plink|Sticky bomb}}s.
+
+'''Items needed:'''
+* {{plink|Bomb vial}}
+* {{plink|Primal extract}}
+*2 {{plink|Beak snot}} (1 at level 105)
+*2 {{plink|Dinosaur claws}} (1 at level 105)
+*{{plink|Clean cadantine}}
+
+Sticky bombs give 1,000 experience each. It will take '''12,894''' [[Sticky bombs]] to reach 107.
+
+Assuming you buy all of the items on the Grand Exchange and clean herbs are used, you will spend:
+{{Coins|{{GEP|Sticky bomb|12894}}-{{GEP|Bomb vial|12894}}-{{GEP|Primal extract|12894}}-{{GEP|Beak snot|20616}}-{{GEP|Dinosaur claws|20616}}-{{GEP|Clean cadantine|12894}}}} for 107 or {{Coins|({{GEP|Sticky bomb|12894}}-{{GEP|Bomb vial|12894}}-{{GEP|Primal extract|12894}}-{{GEP|Beak snot|20616}}-{{GEP|Dinosaur claws|20616}}-{{GEP|Clean cadantine|12894}})/(1000*7722) round 2}} per experience point.
+
+|-|
+107-118=
+[[File:Vulnerability bomb detail.png|right|50px]]
+Make {{plink|Vulnerability bomb}}s.
+
+'''Items needed:'''
+*{{plink|Bomb vial}}
+*{{plink|Primal extract}}
+*3 {{plink|Soul rune}}s
+*3 {{plink|Chaos rune}}s
+*{{plink|Bottled dinosaur roar}}
+*{{plink|Clean dwarf weed}}
+
+Vulnerability bombs give 1,100 experience each. It will take '''51,598''' [[Vulnerability bombs]] to reach 118. 
+
+Assuming you buy all of the items on the Grand Exchange and clean herbs are used, you will spend:
+{{coins|{{GEP|Vulnerability bomb|51598}}-{{GEP|Bomb vial|51598}}-{{GEP|Primal extract|51598}}-{{GEP|Soul rune|51598}}*3-{{GEP|Chaos rune|51598}}*3-{{GEP|Bottled dinosaur roar|51598}} -{{GEP|Clean dwarf weed|51598}}}} in total or {{coins|({{GEP|Vulnerability bomb|51598}}-{{GEP|Bomb vial|51598}}-{{GEP|Primal extract|51598}}-{{GEP|Soul rune|51598}}*3-{{GEP|Chaos rune|51598}}*3-{{GEP|Bottled dinosaur roar|51598}} -{{GEP|Clean dwarf weed|51598}})/(1100*51598) round 2}} per experience point.
+
+|-|
+118-120=
+[[File:Powerburst of feats detail.png|right|50px]]
+Make {{plink|Powerburst of feats|pic=Powerburst of feats (4)}}.
+
+'''Items needed:'''
+*{{plink|Powerburst vial}}
+*{{plink|Primal extract}}
+*{{plink|Clean snapdragon}}
+*{{plink|Summoning potion (3)}}
+*{{plink|Bottled dinosaur roar}}
+
+Powerburst of feats give 1,600 experience each. It will take '''11,709''' [[Powerburst of feats]] to reach 120.
+
+Assuming you buy all of the items on the Grand Exchange and clean herbs are used, you will spend:
+{{coins|{{GEP|Powerburst of feats (4)|11709}}-{{GEP|Powerburst vial|11709}}-{{GEP|Primal extract|11709}}-{{GEP|Clean snapdragon|11709}}-{{GEP|Summoning potion (3)|11709}}-{{GEP|Bottled dinosaur roar|11709}}}} in total or {{coins|({{GEP|Powerburst of feats (4)|11709}}-{{GEP|Powerburst vial|11709}}-{{GEP|Primal extract|11709}}-{{GEP|Clean snapdragon|11709}}-{{GEP|Summoning potion (3)|11709}}-{{GEP|Bottled dinosaur roar|11709}})/(11709*1600) round 2}} per experience point.
+</tabber>
+
+==Profitable methods==
+If you want to train herblore with profit, then the following items are recommended:
+* A [[modified botanist's mask]], this gives a 5% chance to brew a duplicate potion
+* A 3-piece [[factory outfit]], this provides a 12.5% chance to brew a 4-dose potion instead of a 3-dose
+* A [[botanist's amulet]], this gives a 5% chance to brew a 4-dose potion instead of a 3-dose
+* A [[Scroll of cleansing]], this gives a 10% chance to save the secondary item to brew potions
+
+Besides additional experience, using all of the above, you will get:
+* 19.5% more potions
+* 10% less secondaries used
+
+Below are the cost/profit for some frequently used potions '''using all the buffs above''', decanted to 3 or 4-dose:
+
+{| class="wikitable sortable"
+! rowspan="2"|Level<br>required
+! rowspan="2" width="140" |Product
+! rowspan="2"|XP per potion
+! rowspan="2"|Profit per potion
+! colspan="2"|[[Grand Exchange|GE]] trade volume
+! colspan="2"|GP/XP
+|-
+! 3-dose
+! 4-dose
+! 3-dose
+! 4-dose
+|-
+| {{scm|Herblore|38}}
+| {{plink|Prayer potion|pic=Prayer potion (3)}}
+| 87.5
+| {{coins|{{GEP|Prayer potion (3)|1.195}} - {{GEP|Ranarr potion (unfinished)}} - {{GEP|Snape grass|0.9}} - {{GEP|Botanist's amulet (new)|1/100}} }}
+| {{GEVolume|Prayer potion (3)}}
+| {{GEVolume|Prayer potion (4)}}
+| {{coins|({{GEP|Prayer potion (3)|1.195}} - {{GEP|Ranarr potion (unfinished)}} - {{GEP|Snape grass|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/87.5 }}
+| {{coins|({{GEP|Prayer potion (4)|1.195*3/4}} - {{GEP|Ranarr potion (unfinished)}} - {{GEP|Snape grass|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/87.5 }}
+|-
+| {{scm|Herblore|40}}
+| {{plink|Summoning potion|pic=Summoning potion (3)}}
+| 92
+| {{coins|{{GEP|Summoning potion (3)|1.195}} - {{GEP|Spirit weed potion (unfinished)}} - {{GEP|Cockatrice egg|0.9}} - {{GEP|Botanist's amulet (new)|1/100}} }}
+| {{GEVolume|Summoning potion (3)}}
+| {{GEVolume|Summoning potion (4)}}
+| {{coins|({{GEP|Summoning potion (3)|1.195}} - {{GEP|Spirit weed potion (unfinished)}} - {{GEP|Cockatrice egg|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/92 }}
+| {{coins|({{GEP|Summoning potion (4)|1.195*3/4}} - {{GEP|Spirit weed potion (unfinished)}} - {{GEP|Cockatrice egg|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/92 }}
+|-
+| {{scm|Herblore|43}}
+| {{plink|Divination potion|pic=Divination potion (3)}}
+| 97.5
+| {{coins|{{GEP|Divination potion (3)|1.195}} - {{GEP|Spirit weed potion (unfinished)}} - {{GEP|Rabbit foot|0.9}} - {{GEP|Botanist's amulet (new)|1/100}} }}
+| {{GEVolume|Divination potion (3)}}
+| {{GEVolume|Divination potion (4)}}
+| {{coins|({{GEP|Divination potion (3)|1.195}} - {{GEP|Spirit weed potion (unfinished)}} - {{GEP|Rabbit foot|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/97.5 }}
+| {{coins|({{GEP|Divination potion (4)|1.195*3/4}} - {{GEP|Spirit weed potion (unfinished)}} - {{GEP|Rabbit foot|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/97.5 }}
+|-
+| {{scm|Herblore|45}}
+| {{plink|Super attack|pic=Super attack (3)}}
+| 100
+| {{coins|{{GEP|Super attack (3)|1.195}} - {{GEP|Irit potion (unfinished)}} - {{GEP|Eye of newt|0.9}} - {{GEP|Botanist's amulet (new)|1/100}} }}
+| {{GEVolume|Super attack (3)}}
+| {{GEVolume|Super attack (4)}}
+| {{coins|({{GEP|Super attack (3)|1.195}} - {{GEP|Irit potion (unfinished)}} - {{GEP|Eye of newt|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/100 }}
+| {{coins|({{GEP|Super attack (4)|1.195*3/4}} - {{GEP|Irit potion (unfinished)}} - {{GEP|Eye of newt|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/100 }}
+|-
+| {{scm|Herblore|52}}
+| {{plink|Super energy|pic=Super energy (3)}}
+| 117.5
+| {{coins|{{GEP|Super energy (3)|1.195}} - {{GEP|Avantoe potion (unfinished)}} - {{GEP|Mort myre fungus|0.9}} - {{GEP|Botanist's amulet (new)|1/100}} }}
+| {{GEVolume|Super energy (3)}}
+| {{GEVolume|Super energy (4)}}
+| {{coins|({{GEP|Super energy (3)|1.195}} - {{GEP|Avantoe potion (unfinished)}} - {{GEP|Mort myre fungus|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/117.5 }}
+| {{coins|({{GEP|Super energy (4)|1.195*3/4}} - {{GEP|Avantoe potion (unfinished)}} - {{GEP|Mort myre fungus|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/117.5 }}
+|-
+| {{scm|Herblore|55}}
+| {{plink|Super strength|pic=Super strength (3)}}
+| 125
+| {{coins|{{GEP|Super strength (3)|1.195}} - {{GEP|Kwuarm potion (unfinished)}} - {{GEP|Limpwurt root|0.9}} - {{GEP|Botanist's amulet (new)|1/100}} }}
+| {{GEVolume|Super strength (3)}}
+| {{GEVolume|Super strength (4)}}
+| {{coins|({{GEP|Super strength (3)|1.195}} - {{GEP|Kwuarm potion (unfinished)}} - {{GEP|Limpwurt root|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/125 }}
+| {{coins|({{GEP|Super strength (4)|1.195*3/4}} - {{GEP|Kwuarm potion (unfinished)}} - {{GEP|Limpwurt root|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/125 }}
+|-
+| {{scm|Herblore|63}}
+| {{plink|Super restore|pic=Super restore (3)}}
+| 142.5
+| {{coins|{{GEP|Super restore (3)|1.195}} - {{GEP|Snapdragon potion (unfinished)}} - {{GEP|Red spiders' eggs|0.9}} - {{GEP|Botanist's amulet (new)|1/100}} }}
+| {{GEVolume|Super restore (3)}}
+| {{GEVolume|Super restore (4)}}
+| {{coins|({{GEP|Super restore (3)|1.195}} - {{GEP|Snapdragon potion (unfinished)}} - {{GEP|Red spiders' eggs|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/142.5 }}
+| {{coins|({{GEP|Super restore (4)|1.195*3/4}} - {{GEP|Snapdragon potion (unfinished)}} - {{GEP|Red spiders' eggs|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/142.5 }}
+|-
+| {{scm|Herblore|66}}
+| {{plink|Super defence|pic=Super defence (3)}}
+| 150
+| {{coins|{{GEP|Super defence (3)|1.195}} - {{GEP|Cadantine potion (unfinished)}} - {{GEP|White berries|0.9}} - {{GEP|Botanist's amulet (new)|1/100}} }}
+| {{GEVolume|Super defence (3)}}
+| {{GEVolume|Super defence (4)}}
+| {{coins|({{GEP|Super defence (3)|1.195}} - {{GEP|Cadantine potion (unfinished)}} - {{GEP|White berries|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/150 }}
+| {{coins|({{GEP|Super defence (4)|1.195*3/4}} - {{GEP|Cadantine potion (unfinished)}} - {{GEP|White berries|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/150 }}
+|-
+| {{scm|Herblore|70}}
+| {{plink|Super divination|pic=Super divination (3)}}
+| 160
+| {{coins|{{GEP|Super divination (3)|1.195}} - {{GEP|Divination potion (3)}} - {{GEP|Zygomite fruit|0.9}} - {{GEP|Botanist's amulet (new)|1/100}} }}
+| {{GEVolume|Super divination (3)}}
+| {{GEVolume|Super divination (4)}}
+| {{coins|({{GEP|Super divination (3)|1.195}} - {{GEP|Divination potion (3)}} - {{GEP|Zygomite fruit|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/160 }}
+| {{coins|({{GEP|Super divination (4)|1.195*3/4}} - {{GEP|Divination potion (3)}} - {{GEP|Zygomite fruit|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/160 }}
+|-
+| {{scm|Herblore|72}}
+| {{plink|Super ranging potion|pic=Super ranging potion (3)}}
+| 162.5
+| {{coins|{{GEP|Super ranging potion (3)|1.195}} - {{GEP|Dwarf weed potion (unfinished)}} - {{GEP|Wine of Zamorak|0.9}} - {{GEP|Botanist's amulet (new)|1/100}} }}
+| {{GEVolume|Super ranging potion (3)}}
+| {{GEVolume|Super ranging potion (4)}}
+| {{coins|({{GEP|Super ranging potion (3)|1.195}} - {{GEP|Dwarf weed potion (unfinished)}} - {{GEP|Wine of Zamorak|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/162.5 }}
+| {{coins|({{GEP|Super ranging potion (4)|1.195*3/4}} - {{GEP|Dwarf weed potion (unfinished)}} - {{GEP|Wine of Zamorak|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/162.5 }}
+|-
+| {{scm|Herblore|75}}
+| {{plink|Super runecrafting|pic=Super runecrafting (3)}}
+| 170
+| {{coins|{{GEP|Super runecrafting (3)|1.195}} - {{GEP|Runecrafting potion (3)}} - {{GEP|Yak milk|0.9}} - {{GEP|Botanist's amulet (new)|1/100}} }}
+| {{GEVolume|Super runecrafting (3)}}
+| {{GEVolume|Super runecrafting (4)}}
+| {{coins|({{GEP|Super runecrafting (3)|1.195}} - {{GEP|Runecrafting potion (3)}} - {{GEP|Yak milk|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/170 }}
+| {{coins|({{GEP|Super runecrafting (4)|1.195*3/4}} - {{GEP|Runecrafting potion (3)}} - {{GEP|Yak milk|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/170 }}
+|-
+| {{scm|Herblore|76}}
+| {{plink|Super magic potion|pic=Super magic potion (3)}}
+| 172.5
+| {{coins|{{GEP|Super magic potion (3)|1.195}} - {{GEP|Lantadyme potion (unfinished)}} - {{GEP|Potato cactus|0.9}} - {{GEP|Botanist's amulet (new)|1/100}} }}
+| {{GEVolume|Super magic potion (3)}}
+| {{GEVolume|Super magic potion (4)}}
+| {{coins|({{GEP|Super magic potion (3)|1.195}} - {{GEP|Lantadyme potion (unfinished)}} - {{GEP|Potato cactus|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/172.5 }}
+| {{coins|({{GEP|Super magic potion (4)|1.195*3/4}} - {{GEP|Lantadyme potion (unfinished)}} - {{GEP|Potato cactus|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/172.5 }}
+|-
+| {{scm|Herblore|81}}
+| {{plink|Saradomin brew|pic=Saradomin brew (3)}}
+| 180
+| {{coins|{{GEP|Saradomin brew (3)|1.195}} - {{GEP|Toadflax potion (unfinished)}} - {{GEP|Crushed nest|0.9}} - {{GEP|Botanist's amulet (new)|1/100}} }}
+| {{GEVolume|Saradomin brew (3)}}
+| {{GEVolume|Saradomin brew (4)}}
+| {{coins|({{GEP|Saradomin brew (3)|1.195}} - {{GEP|Toadflax potion (unfinished)}} - {{GEP|Crushed nest|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/180 }}
+| {{coins|({{GEP|Saradomin brew (4)|1.195*3/4}} - {{GEP|Toadflax potion (unfinished)}} - {{GEP|Crushed nest|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/180 }}
+|-
+| {{scm|Herblore|82}}
+| {{plink|Aggression potion|pic=Aggression potion (3)}}
+| 185
+| {{coins|{{GEP|Aggression potion (3)|1.195}} - {{GEP|Bloodweed potion (unfinished)}} - {{GEP|Searing ashes|0.9}} - {{GEP|Botanist's amulet (new)|1/100}} }}
+| {{GEVolume|Aggression potion (3)}}
+| {{GEVolume|Aggression potion (4)}}
+| {{coins|({{GEP|Aggression potion (3)|1.195}} - {{GEP|Bloodweed potion (unfinished)}} - {{GEP|Searing ashes|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/185 }}
+| {{coins|({{GEP|Aggression potion (4)|1.195*3/4}} - {{GEP|Bloodweed potion (unfinished)}} - {{GEP|Searing ashes|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/185 }}
+|-
+| {{scm|Herblore|88}}
+| {{plink|Extreme attack|pic=Extreme attack (3)}}
+| 220
+| {{coins|{{GEP|Extreme attack (3)|1.195}} - {{GEP|Super attack (3)}} - {{GEP|Clean avantoe|0.9}} - {{GEP|Botanist's amulet (new)|1/100}} }}
+| {{GEVolume|Extreme attack (3)}}
+| {{GEVolume|Extreme attack (4)}}
+| {{coins|({{GEP|Extreme attack (3)|1.195}} - {{GEP|Super attack (3)}} - {{GEP|Clean avantoe|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/220 }}
+| {{coins|({{GEP|Extreme attack (4)|1.195*3/4}} - {{GEP|Super attack (3)}} - {{GEP|Clean avantoe|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/220 }}
+|-
+| {{scm|Herblore|89}}
+| {{plink|Extreme strength|pic=Extreme strength (3)}}
+| 230
+| {{coins|{{GEP|Extreme strength (3)|1.195}} - {{GEP|Super strength (3)}} - {{GEP|Clean dwarf weed|0.9}} - {{GEP|Botanist's amulet (new)|1/100}} }}
+| {{GEVolume|Extreme strength (3)}}
+| {{GEVolume|Extreme strength (4)}}
+| {{coins|({{GEP|Extreme strength (3)|1.195}} - {{GEP|Super strength (3)}} - {{GEP|Clean dwarf weed|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/230 }}
+| {{coins|({{GEP|Extreme strength (4)|1.195*3/4}} - {{GEP|Super strength (3)}} - {{GEP|Clean dwarf weed|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/230 }}
+|-
+| {{scm|Herblore|90}}
+| {{plink|Extreme defence|pic=Extreme defence (3)}}
+| 240
+| {{coins|{{GEP|Extreme defence (3)|1.195}} - {{GEP|Super defence (3)}} - {{GEP|Clean lantadyme|0.9}} - {{GEP|Botanist's amulet (new)|1/100}} }}
+| {{GEVolume|Extreme defence (3)}}
+| {{GEVolume|Extreme defence (4)}}
+| {{coins|({{GEP|Extreme defence (3)|1.195}} - {{GEP|Super defence (3)}} - {{GEP|Clean lantadyme|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/240 }}
+| {{coins|({{GEP|Extreme defence (4)|1.195*3/4}} - {{GEP|Super defence (3)}} - {{GEP|Clean lantadyme|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/240 }}
+|-
+| {{scm|Herblore|91}}
+| {{plink|Extreme magic|pic=Extreme magic (3)}}
+| 250
+| {{coins|{{GEP|Extreme magic (3)|1.195}} - {{GEP|Super magic potion (3)}} - {{GEP|Ground mud runes|0.9}} - {{GEP|Botanist's amulet (new)|1/100}} }}
+| {{GEVolume|Extreme magic (3)}}
+| {{GEVolume|Extreme magic (4)}}
+| {{coins|({{GEP|Extreme magic (3)|1.195}} - {{GEP|Super magic potion (3)}} - {{GEP|Ground mud runes|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/250 }}
+| {{coins|({{GEP|Extreme magic (4)|1.195*3/4}} - {{GEP|Super magic potion (3)}} - {{GEP|Ground mud runes|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/250 }}
+|-
+| {{scm|Herblore|92}}
+| {{plink|Extreme ranging|pic=Extreme ranging (3)}}
+| 260
+| {{coins|{{GEP|Extreme ranging (3)|1.195}} - {{GEP|Super ranging potion (3)}} - {{GEP|Grenwall spikes|0.9}} - {{GEP|Botanist's amulet (new)|1/100}} }}
+| {{GEVolume|Extreme ranging (3)}}
+| {{GEVolume|Extreme ranging (4)}}
+| {{coins|({{GEP|Extreme ranging (3)|1.195}} - {{GEP|Super ranging potion (3)}} - {{GEP|Grenwall spikes|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/260 }}
+| {{coins|({{GEP|Extreme ranging (4)|1.195*3/4}} - {{GEP|Super ranging potion (3)}} - {{GEP|Grenwall spikes|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/260 }}
+|-
+| {{scm|Herblore|93}}
+| {{plink|Extreme necromancy|pic=Extreme necromancy (3)}}
+| 265
+| {{coins|{{GEP|Extreme necromancy (3)|1.195}} - {{GEP|Super necromancy (3)}} - {{GEP|Ground miasma rune|0.9}} - {{GEP|Botanist's amulet (new)|1/100}} }}
+| {{GEVolume|Extreme necromancy (3)}}
+| {{GEVolume|Extreme necromancy (4)}}
+| {{coins|({{GEP|Extreme necromancy (3)|1.195}} - {{GEP|Super necromancy (3)}} - {{GEP|Ground miasma rune|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/265 }}
+| {{coins|({{GEP|Extreme necromancy (4)|1.195*3/4}} - {{GEP|Super necromancy (3)}} - {{GEP|Ground miasma rune|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/265 }}
+|-
+| {{scm|Herblore|94}}
+| {{plink|Super prayer|pic=Super prayer (3)}}
+| 270
+| {{coins|{{GEP|Super prayer (3)|1.195}} - {{GEP|Prayer potion (3)}} - {{GEP|Wyvern bones|0.9}} - {{GEP|Botanist's amulet (new)|1/100}} }}
+| {{GEVolume|Super prayer (3)}}
+| {{GEVolume|Super prayer (4)}}
+| {{coins|({{GEP|Super prayer (3)|1.195}} - {{GEP|Prayer potion (3)}} - {{GEP|Wyvern bones|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/270 }}
+| {{coins|({{GEP|Super prayer (4)|1.195*3/4}} - {{GEP|Prayer potion (3)}} - {{GEP|Wyvern bones|0.9}} - {{GEP|Botanist's amulet (new)|1/100}})/270 }}
+|}
+
+==Other methods==
+===Harralander tar===
+{{#vardefine:profitPerHarralander|{{#expr:{{GEP|Harralander tar}}*15-(15*{{GEP|Swamp tar}}+{{GEP|Clean harralander}})}}}}{{#vardefine:profitPerTarromin|{{#expr:{{GEP|Tarromin tar}}*15-(15*{{GEP|Swamp tar}}+{{GEP|Clean tarromin}})}}}}At level 44, players may make 15 [[harralander tar]] ({{NoCoins|{{GEP|Harralander tar}}|c}} each) using 1 [[clean harralander]] ({{NoCoins|{{GEP|Clean harralander}}|c}} each) and 15 [[swamp tar]] ({{NoCoins|{{GEP|Swamp tar}}|c}} each). This grants 72.5 experience, and is often profitable. Currently, this generates a profit of {{NoCoins|{{#var:profitPerHarralander}}|c}} per set of 15 tars.<ref group="t">[[Clean tarromin|Tarromin]] can be used instead for 25% less experience, generating a profit of {{NoCoins|{{#var:profitPerTarromin}}|c}} per set of 15 tars.</ref> There are two options for making tar, one of which is more relaxed and the other is much faster.
+
+Since swamp tar is stackable, up to 27 harralander tar can be made per inventory, allowing for some [[AFK]] time. This method results in roughly 140,000 experience per hour.
+
+{{#vardefine:grindsPerHour|100/3*60}}{{#vardefine:geHours|15*27*{{#var:grindsPerHour}}/20000*4}}<!-- Assuming 1 cast every 3 ticks as a long-term average, though 1 cast per tick is technically possible with robot-like precision using right-click to load bank presets. -->Alternatively, [[Telekinetic Grind]] can be cast at level 85 Magic on a full inventory at once, resulting in roughly 3.9 million Herblore experience and {{NoCoins|({{#var:profitPerHarralander}}*27 - (2*{{GEP|Astral rune}}+{{GEP|Law rune}}))*{{#var:grindsPerHour}}|c}} per hour depending on banking speed. For each hour of training, this would require upfront spending of {{NoCoins|(15*{{GEP|Swamp tar}}+{{GEP|Clean harralander}})*27*{{#var:grindsPerHour}}|c}} over at least {{#expr:{{#var:geHours}}/24 round 1}} days if buying from the Grand Exchange ({{#expr:{{#var:geHours}}/3.9 round 1}} hours per 1 million experience).
+
+The Grand Exchange trading limit on swamp tar is 20,000 per 4 hours.
+
+{{Reflist|group=t}}
+
+===Making primal extracts===
+{{Main|Primal extract}}
+[[Primal extract]] are potions made by combining [[primal fruit pulp]] with empty vials at 90 Herblore. Between 2,450 and 1,800 fruit pulp can be turned into extract per hour depending on level, for {{formatnum:{{#expr:145*2450}}}}&ndash;{{formatnum:{{#expr:145*2050}}}} Herblore experience per hour.
+
+If pulp is purchased directly from G.E. for {{NoCoins|{{GEP|Primal fruit pulp}}|c}}, the following values can be expected:
+{| class="wikitable"
+|-
+! Range
+! Profit per pulp
+! Profit per XP
+! Expected extract per hour
+! XP per hour
+! Profit per hour
+|-
+| 90-101
+| {{Coins|{{GEP|Primal extract}}-{{GEP|Primal fruit pulp}}-{{GEP|Vial}}}}
+| {{Coins|({{GEP|Primal extract}}-{{GEP|Primal fruit pulp}}-{{GEP|Vial}})/145}}
+| {{formatnum:{{#expr:1*2450}}}}
+| {{formatnum:{{#expr:145*2450}}}}
+| {{Coins|({{GEP|Primal extract}}-{{GEP|Primal fruit pulp}}-{{GEP|Vial}})*2450}}
+|-
+| 102-111
+| {{Coins|2*{{GEP|Primal extract}}-{{GEP|Primal fruit pulp}}-2*{{GEP|Vial}}}}
+| {{Coins|(2*{{GEP|Primal extract}}-{{GEP|Primal fruit pulp}}-2*{{GEP|Vial}})/145}}
+| {{formatnum:{{#expr:2*2050}}}}
+| {{formatnum:{{#expr:145*2050}}}}
+| {{Coins|(2*{{GEP|Primal extract}}-{{GEP|Primal fruit pulp}}-2*{{GEP|Vial}})*2050}}
+|-
+| 112-120
+| {{Coins|3*{{GEP|Primal extract}}-{{GEP|Primal fruit pulp}}-3*{{GEP|Vial}}}}
+| {{Coins|(3*{{GEP|Primal extract}}-{{GEP|Primal fruit pulp}}-3*{{GEP|Vial}})/145}}
+| {{formatnum:{{#expr:3*1800}}}}
+| {{formatnum:{{#expr:145*1800}}}}
+| {{Coins|(3*{{GEP|Primal extract}}-{{GEP|Primal fruit pulp}}-3*{{GEP|Vial}})*1800}}
+|}
+
+===Combination potions===
+After completion of [[Plague's End]], the option to create [[combination potion]]s to train herblore is unlocked. Combination potions require a [[crystal flask]] as well as two or more four-dose potions to be made. Combination potions are usually slower experience than other high-level potions since only nine or fewer potions can be made per inventory. Since they use potions as their ingredients, and since players usually prefer to make other potions for faster experience, combinations potions often cost nothing to train with or can even make a small profit. However, it should certainly be noted that these potions have more ingredients used in their production stage than the two characteristics of almost every other potion, making each inventory produce fewer potions and finish production faster. This means that they are much more click-intensive than traditional training and require constant focus for the best experience rates.
+
+Combinations potions such as [[grand ranging potion]]s, [[grand magic potion]]s, [[grand strength potion]]s, [[grand defence potion]]s, and [[super prayer renewal potion]]s can be made with recipes that do not have to be unlocked in Daemonheim, and with constant focus can produce over 350,000 experience per hour. [[Super melee potion]]s and [[super warmaster's potion]]s require recipes that need to be unlocked by finding [[unreadable page]]s, which require long amounts of time and high dungeoneering levels to be unlocked. However, both of these potions can make over 450,000 experience per hour and 720,000 experience per hour, respectively. Most of these potions are on high demand, due to their stronger boosts and oftentimes cheaper usage than super potions. 
+
+While untradeable combination potions can often make more experience, the fact that money cannot be got back makes them unfeasibly expensive potions to make for training (more expensive and slower than extreme ranging and magic potions). 
+
+All combination potions have very unstable prices, so checking prices carefully and selling quickly is recommended when making them for profit. All of them, especially faster experience-making potions such as [[super warmaster's potion]]s, are sometimes profitable, sometimes mildly expensive and sometimes almost completely unaffordable to train with and hard to sell, so players are warned to be cautious of these fluctuations if they decide to make large investments.
+
+The [[scroll of cleansing]] considers all of the potions used to make these to be secondary ingredients, which means that each potion has a 10% chance to not be used up when making combination potions. Therefore, this item is most powerful when making combination potions compared to traditional ones (in terms of cost per item, reducing it by 10% of all ingredients rather than 10% of just the secondary one). This 10% can mean the difference between free, profitable and very expensive experience when making combination potions, and players should note that it is almost a requirement to reasonably train using this method.
+
+===Herbicide===
+Herblore can be trained by using [[herbicide]], acquired for 34,000 [[Dungeoneering tokens]] from [[Dungeoneering]]. During combat, the herbicide destroys dropped herbs and gives double the experience you would get for cleaning it. This is quite a slow way to train the skill, but this allows you to passively train Herblore, while, for example, completing slayer assignments.
+
+The herbicide can be added to the [[tool belt]] after purchasing the ability for 500 [[slayer points]] from any [[Slayer Master]].
+
+==Recurring methods==
+===Herby Werby===
+[[File:Herby Werby.png|thumb|The Ancient Zygomites' cavern]]
+{{Map|mtype=square|x=4081|y=4374|align=right|caption=The location of Herby Werby.}}
+[[Herby Werby]] is a safe, weekly [[Distraction and Diversion]] that takes place on [[Anachronia]]. The main objective is to aid some of Anachronia's Ancient Zygomites in destroying the corrupted flora in their cavern. The creatures however are frenzied and are burning both the corrupted and healthy plants alike, so the player must help burn corrupt herbs, and/or stop the burning of healthy herbs.
+
+Burning corrupted herbs gives Firemaking experience while stopping zygomites holding healthy (green) herbs gives Herblore experience. As a result, players wishing to maximize their Herblore gains should focus solely on stopping zygomites with ancient herbs.
+
+Every successful action rewards between 1 and 4 points and a maximum of 100 points can be earned weekly.
+
+At certain herblore milestones the experience will be increased as follows:
+* 85 Herblore: Herby Werby 150% Experience.
+* 95 Herblore: Herby Werby 200% Experience.
+* 105 Herblore: Herby Werby 250% Experience.
+* 115 Herblore: Herby Werby 300% Experience.
+
+It's also important to note that bonus experience, double XP and experience boosts (e.g. skilling outfit) work during this activity.
+
+===Supply runs===
+[[File:Supply run start.png|thumb|The start of a supply run]]
+[[Supply run]]s are a safe activity that take place on [[Mazcab]] every 12 hours (at midnight and noon game time). The activity begins with [[goebie supplies]] spawning at the [[supply rock]] near to [[Querci]] in [[Kanatah]] and is available until 25 minutes past the hour. Players may take up to 10 goebie supplies per day from the supply rock. Upon taking goebie supplies players become flagged for safe PvP and can be attacked by other players, with death resulting in the loss of all goebie supplies that the players are carrying. After obtaining goebie supplies players must travel north-west through the [[Nemi Forest]] to [[Otot]], where the supplies may be exchanged for experience with [[Quercy]]. The player will be given a choice between two skills in which to gain experience: Agility or Crafting, Farming or Herblore and Hunter or Woodcutting. Different skills are offered on different worlds. As of the updates on [[19 October]] [[2015]], carried goebie supplies disappear when logging out, entering the lobby, or hopping worlds, preventing players from switching worlds to find their preference in offered skills. 
+
+Between 495, with level 1, and 48,515, with level 99, experience can be gained from exchanging 10 goebie supplies. Assuming the activity is completed in 5 minutes, experience is awarded at a rate equivalent to between 5,940, with level 1, and 582,180, with level 99, experience an hour.
+
+===Dream of Iaia===
+[[File:Apothecary (scenery).png|left|frameless|width=100x100]]
+The [[Dream of Iaia]] area offers skilling locations that can be built and interacted with for moderate experience rates while being very AFK. Access to the Dream of Iaia requires completion of [[Extinction]]. Inside the area, players can build the [[Apothecary (scenery)|apothecary]] skilling station to gain Herblore experience; this requires 75 [[Herblore]] (cannot be boosted) and 50,000 of each [[Anachronia base camp]] resource and awards 135,000 experience stored in the station as well as 15,000 direct experience. When the station has experience stored, the player can skill at the station to "withdraw" the stored experience at a rate of 350,000 experience per hour. After being built, the apothecary can be restocked with leaves from Anachronia base camp. Contributing two leaves stores one experience in the station. The station can store a maximum of 350,000 experience points.
+
+== Useful equipment ==
+{| class="wikitable sortable align-center-1 align-center-4 align-center-6"
+! colspan="2" style="min-width: 200px;" | Item
+! Effect
+! Slot
+! class="unsortable" | Description
+! Requirements
+|- class="sortbottom"
+! colspan="6" | High priority
+|-
+| {{plinkp|Scroll of cleansing}}
+| [[Scroll of cleansing]]
+| 10% chance to save secondary ingredients
+| {{N/A}}
+| Grants a 10% chance to save secondary ingredients when making potions, unfinished potions, juju potions, combination potions, and extreme potions. Also grants 10% chance to mix potions faster.
+| {{sc|Herblore|49}}<br>{{sc|Dungeoneering|49}}
+|-
+| data-sort-value="Botanist outfit" | {{nowrap|{{plinkp|Botanist's mask}} {{plinkp|Botanist's top}}<br/>{{plinkp|Botanist's trousers}} {{plinkp|Botanist's gloves}}<br/>{{plinkp|Botanist's boots}}}}
+| [[Botanist's outfit]]
+| +1 to 6% XP
+| {{nowrap|{{plinkp|Head slot|size=30}} {{plinkp|Torso slot|size=30}}<br>{{plinkp|Legs slot|size=30}} {{plinkp|Hands slot|size=30}}<br>{{plinkp|Feet slot|size=30}}}}
+| Each piece of the Botanist's outfit increases Herblore experience by 1%. Wearing a full set will give an extra 1% bonus experience, for 6% bonus experience in total.
+| {{sc|Herblore|50}}<br>{{sc|Agility|75}}<br>{{sc|Thieving|75}}
+|- class="sortbottom"
+! colspan="6" | Cost reductions / Increased profit
+|-
+| {{plinkp|Botanist's amulet}}
+| [[Botanist's amulet]]
+| 5% chance to make 4-dose potions
+| {{plinkp|Neck slot|size=30}}
+| Grants 5% chance to create 4-dose potions instead of 3-dose. Has 5 charges and degrades to dust once all charges are used.
+| None
+|-
+| {{plinkp|Modified botanist's mask}}
+| [[Modified botanist's mask]]
+| 5% chance for double potions
+| {{plinkp|Head slot|size=30}}
+| In addition to granting a 1% Herblore experience bonus, gives a 5% chance to duplicate potions the player is making.
+| {{sc|Herblore|50}}<br>{{sc|Agility|75}}<br>{{sc|Thieving|75}}
+|-
+| {{plinkp|Brooch of the Gods}}
+| [[Brooch of the Gods]]
+| Increase double potion chance
+| {{plinkp|Pocket slot|size=30}}
+| If [[Invention]] has been unlocked, it will also regularly spawn [[divine blessing]]s which give [[Invention component]]s.
+| None
+|-
+| data-sort-value="Factory outfit" | {{nowrap|{{plinkp|Factory mask}} {{plinkp|Factory top}}<br>{{plinkp|Factory trousers}} {{plinkp|Factory gloves}}<br>{{plinkp|Factory boots}}}}
+| [[Factory outfit]]
+| 10% chance to make 4-dose potions
+| {{nowrap|{{plinkp|Head slot|size=30}} {{plinkp|Torso slot|size=30}}<br>{{plinkp|Legs slot|size=30}} {{plinkp|Hands slot|size=30}}<br>{{plinkp|Feet slot|size=30}}}}
+| Wearing three parts of the outfit gives a 10% chance of creating 4-dose potions instead of 3-dose. Stacks with bonuses from [[Morytania legs 4]] and [[Desert amulet 4]].
+Wearing all five parts will give bonus experience making unfinished potions equivalent to cleaning the relevant herb.
+| {{sc|Herblore|50}}<br>{{sc|Agility|75}}<br>{{sc|Thieving|75}}
+|- class="sortbottom"
+! colspan="6" | Potion specific additional experience
+|-
+| data-sort-value="Voice of Seren" | [[File:Meilyr Clan.png|15x26px]]
+| [[Voice of Seren]]
+| +20% XP from combination potions
+| {{N/A}}
+| During Meilyr Hour, 20% more Herblore experience from making combination potions in Meilyr District.
+| [[Plague's End]]
+|-
+| {{plinkp|Perfect juju herblore potion}} {{plinkp|Perfect plus potion}}
+| [[Perfect juju herblore potion]], [[Perfect plus potion]]
+| +5% XP from combination potions
+| {{plinkp|Herblore|size=30}}
+| 5% more experience from making combination potions for one/four hours. '''Only applies to 6-dose [[combination potions]].'''
+| None
+|-
+| {{plinkt|Guthix's gift}}
+| +10% XP from juju potions
+| {{plinkp|Herblore|size=30}}
+| Gives a 10% bonus to Herblore experience when making [[juju potions]] and cleaning grimy [[vine herb]]s. Experience from making unfinished juju potions is not boosted. Each dose lasts 6 minutes.
+| None
+|- class="sortbottom"
+! colspan="6" | Potion specific cost reductions / increased profit
+|-
+| {{plinkp|Morytania legs 4}}
+| [[Morytania legs 4]]
+| 20% chance to make 4-dose [[prayer renewal]]
+| {{plinkp|Legs slot|size=30}}
+| 20% chance of creating a 4-dose [[prayer renewal]] instead of 3-dose while mixing them in Morytania.
+| [[Elite Morytania achievements]]
+|-
+| {{plinkp|Desert amulet 4}}
+| [[Desert amulet 4]]
+| 20% chance to make 4-dose [[super antifire]]
+| {{plinkp|Neck slot|size=30}}
+| 20% chance to create a 4-dose [[super antifire]] instead of 3-dose, while in the desert.
+| [[Elite Desert achievements]]
+|-
+| {{plinkp|Underworld Grimoire 1}}
+| [[Underworld Grimoire 1]]
+| 10% chance to make 4-dose [[necromancy potion]]
+| {{plinkp|Pocket slot|size=30}}
+| 10% chance to mix [[Necromancy potion#(4)|four-dose necromancy potions]] when mixing three-dose necromancy potions in [[City of Um|Um]].
+| [[Easy Underworld achievements]]
+|-
+| {{plinkp|Underworld Grimoire 2}}
+| [[Underworld Grimoire 2]]
+| 10% chance to make 4-dose [[Necromancy potion|normal]] and [[super necromancy potion]]s
+| {{plinkp|Pocket slot|size=30}}
+| 10% chance to mix [[Necromancy potion#(4)|four-dose necromancy potions]] and [[Super necromancy#(4)|four-dose super necromancy potions]] when mixing the respective three-dose potions in [[City of Um|Um]].
+| [[Medium Underworld achievements]]
+|-
+|{{Plinkp|Underworld Grimoire 3}}{{Plinkp|Underworld Grimoire 4}}
+|[[Underworld Grimoire 3]] and [[Underworld Grimoire 4]]
+|10% chance to make 4-dose [[Necromancy potion|normal]], [[super necromancy potion|super]] and [[Extreme necromancy|extreme necromancy potions]]
+|{{plinkp|Pocket slot|size=30}}
+|10% chance to mix [[Necromancy potion#(4)|four-dose necromancy potions]], [[Super necromancy#(4)|four-dose super necromancy potions]] and [[Extreme necromancy|four-dose extreme necromancy potions]] when mixing the respective three-dose potions in [[City of Um|Um]]. Owning the [[Underworld Grimoire 4]] removes the requirement to wear it or be in Um to gain the 4-dose effect.
+|[[Hard Underworld achievements]]
+|-
+| data-sort-value="Envenomed perk" | {{plinkp|Feral dinosaur (player-owned farm)}} {{plinkp|Venomous dinosaur (player-owned farm)}} {{plinkp|Ripper dinosaur (player-owned farm)}} {{plinkp|Hypnotic dinosaur}}
+| [[Anachronia Dinosaur Farm#Perks|Envenomed perk]]
+| 10% chance to make 4-dose weapon poisons and antipoisons
+| {{plinkp|Perks (player-owned farm)|pic=Farm totem}}
+| 10% chance to create 4-dose potions when mixing weapon poison or antipoison potion variants instead of 3-dose.
+| {{sc|Farming|97}}
+|-
+| {{plinkp|Herblore master cape}}
+| [[Herblore master cape]]
+| Create overloads in batch
+| {{plinkp|Back slot|size=30}}
+| Lets the players batch create [[overload]]s and [[elder overload potion]]s 5 at a time using the ingredients of 4, and [[supreme overload potion]]s 4 at a time using the ingredients of 3.
+| {{sc|Herblore|120}}
+|}
+
+===Generic experience boosts===
+Most experience-boosting effects that apply to all skills also apply to Herblore. This includes but is not limited to the following boosts:
+{{Generic experience boosts|inspire=genius}}
+
+==Quests for Herblore experience==
+{{Main|Quests/Experience rewards#Herblore}}
+<!-- Edit at Template:Herblore Experience Rewards table -->
+{{Herblore Experience Rewards table}}
+
+{{Training guides}}

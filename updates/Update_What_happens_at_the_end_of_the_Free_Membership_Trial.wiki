@@ -1,0 +1,167 @@
+{{Update|date=11 December 2026|category=Community|toc=t|link=https://rs.runescape.com/news/19771-what-happens-at-the-end-of-the-free-membership-trial}}
+
+[[File:What happens at the end of the Free Membership Trial update header.png|580px|frameless|center]]
+
+This weekend, on Saturday December 12th at 1pm UTC, the Return to RuneScape free membership trial will be coming to a close. Thank you so much to everyone who entered Gielinor during this period, whether you were a new player, were returning from a longer break from playing RuneScape or perhaps even were just spinning up an alt account to see what the fuss during the early game was all about!
+
+It has been an absolute delight to see so many players in the community sharing their thoughts and generally coming out in support of RuneScape, whether that's with positive feedback about how improved things are or how their previous expectations of what RuneScape is have been subverted in the best way possible.
+
+But with the free membership trial now ending, some of you may be wondering what happens now?
+
+This blog will give you a rough overview of the most important features that membership to RuneScape unlocks. If you choose to subscribe to membership, do look out for our [https://rs.runescape.com/membership <span style="text-decoration: underline;">special December membership offers</span>], which include limited time cosmetics and will only be available until December 31st!
+
+{{UB|Index:|header=3}}
+* [https://runescape.wiki/w/membership Advantages of Membership at a glance]
+* [https://runescape.wiki/w/2027 What's coming up in 2027]
+* [https://runescape.wiki/w/options Your options for getting Membership (incl. limited time December offers)]
+* [https://runescape.wiki/w/happens What happens at the end of the Free Membership Trial]
+* [https://runescape.wiki/w/world Free-to-Play worlds and Members worlds]
+* [https://runescape.wiki/w/item What happens to Members Items you own]
+* [https://runescape.wiki/w/kingdom Access to Kingdoms and Areas]
+* [https://runescape.wiki/w/skill Skills]
+
+{{Anchor|membership}}
+{{UB|Advantages of Membership at a glance|header=3}}
+
+While this blog will provide a high-level overview of what to expect when transitioning out of the free trial, here are some of the advantages of a RuneScape Membership at a glance:
+* Access to Members worlds, which unlocks full access to members items, regions, content and features.
+* Full access to the much ''much ''wider world of Gielinor (a three times larger play area) and the (200+ extra) quests, NPCs, monsters and (45+ extra) bosses that inhabit members regions
+* Full access to all 29 skills, including all 12 Members skills
+* Additional Bank Spaces
+* Discounts on the RuneScape marketplace
+
+One of the most significant advantages of membership is, however, the ability to take advantage of ''every single update ''that RuneScape releases. The free-to-play experience is updated occasionally, but members' content receives updates, changes and fixes on a weekly basis.
+
+{{Anchor|2027}}
+{{UB|What's coming up in 2027|header=3}}
+
+Members will be able to take full advantage of all updates landing as part of the 2027 RuneScape Roadmap.
+
+<div style="text-align: center;">
+[[File:What happens at the end of the Free Membership Trial (1) update image.png|580px|frameless|center]]
+</div>
+
+To find out more about the Roadmap, do check out our dedicated [https://rs.runescape.com/news/19603-runescape-2027-roadmap-#roadmap <span style="text-decoration: underline;">blog for that here</span>], but if you're interested in knowing when it all kicks off: The Hoard of Dragons Arc will already be kicking off in January 2027 with the Clue Scrolls overhaul update!
+
+{{Anchor|options}}
+{{UB|Your options for getting Membership (incl. limited time December offers)|header=3}}
+
+This all sounds pretty great, but what are your options for acquiring RuneScape Membership?
+
+The dedicated Membership page will give you a good indication of [https://rs.runescape.com/membership <span style="text-decoration: underline;">our regular plans</span>], which give you the choice between various 1 month membership packages and a 12 month membership.
+
+Note that we have a special offer running through until the 31st of December, which adds extra limited time cosmetics onto existing membership plans that you subscribe to (on top of the existing benefits of that plan). Benefits vary according to the package purchased. These include:
+* '''Crunchy's Gear''', which includes a Helmet and Scimitar. Crunchy is the iconic skeleton that you'll remember from RuneScape's yesteryears!
+
+<div style="text-align: center;">
+[[File:What happens at the end of the Free Membership Trial (2) update image.png|580px|frameless|center]]
+</div>
+* '''Postie Pete Pet'''. Postie Pete is another iconic… character (?)… that has been a mainstay in RuneScape since the Crunchy days! Pets don't provide a gameplay advantage in RuneScape, but they do provide entertaining dialogue and emotes when interacted with.
+
+<div style="text-align: center;">
+[[File:What happens at the end of the Free Membership Trial (3) update image.png|580px|frameless|center]]
+</div>
+* '''Wrathful Armour'''. This was a very popular cosmetic armour override released earlier this year onto the RuneScape marketplace, and you can pick it up as part of our December membership bundles!
+
+<div style="text-align: center;">
+[[File:What happens at the end of the Free Membership Trial (4) update image.png|580px|frameless|center]]
+</div>
+
+Purchasing a 12 month membership before December 31st will net you all three of the above, but don't worry if you ''already ''have a 12 month membership: you're able to get these cosmetics as part of your membership too: just claim them in the marketplace!
+
+{{Anchor|happens}}
+{{UB|What happens at the end of the Free Membership Trial|header=3}}
+
+If you're curious as to what exactly happens at the end of the free Membership Trial and what the transition from Membership into free-to-play looks like, this section is for you!
+
+If you've been playing on an account that has taken advantage of the free membership period and have not yet subscribed to membership formally, your character will now automatically login to a free-to-play world and will be teleported to Lumbridge. All progress made on the character will be maintained, but access to members' items, skills, content and features will be restricted.
+
+If you prefer to, you can keep playing with access just to free-to-play content for as long as you like! Alternatively, you can regain instant access to everything you have been enjoying during the free trial simply by subscribing to ''any'' membership plan or package.
+
+How this all exactly works is laid out below, though do bear in mind that this is just a quick overview, rather than an exhaustive one:
+
+{{Anchor|world}}
+{{UB|Free-to-Play worlds and Members worlds:|header=3}}
+
+Any character on free-to-play worlds will only have access to free-to-play content, whereas members content is available to any character logging in to members worlds. Members can login to free-to-play worlds but will be unable to engage with members items and content while there.
+
+The "Type" column in the World Select screen will inform you whether a world is a free-to-play or a member's world.
+
+<div style="text-align: center;">
+[[File:What happens at the end of the Free Membership Trial (5) update image.png|580px|frameless|center]]
+</div>
+
+{{Anchor|item}}
+{{UB|What happens to Members Items you own:|header=3}}
+
+Members' items will have their interactivity limited to "use", "drop" and "examine" while you are in a free-to-play world.
+
+<div style="text-align: center;">
+[[File:What happens at the end of the Free Membership Trial (6) update image.png|580px|frameless|center]]''Amulet of Glory on a Members world.''
+</div>
+
+<div style="text-align: center;">
+[[File:What happens at the end of the Free Membership Trial (7) update image.png|580px|frameless|center]]''Amulet of Glory on a free-to-play world.''
+</div>
+
+Attempting to use or examine an item will inform you that you must login to a member's world in order to interact with them. You will not be able to equip any members items on a free-to-play world, even if you meet their requirements.
+
+Skilling resources in your inventory, such as magic logs for example, cannot be processed while in a free-to-play world. These limitations will be indicated by the red membership badge on the respective icons.
+
+<div style="text-align: center;">
+[[File:What happens at the end of the Free Membership Trial (8) update image.png|580px|frameless|center]]''Magic Logs fletching options while on a free-to-play world.''
+</div>
+
+You can drop members items just like any other item.
+
+The total amount of bank spaces available to free-to-play characters is limited, so you may find yourself having to clear out items that you no longer need more often than previously. If the items in your bank currently exceed the limit of free-to-play characters, you will need to remove items until you are below the limit once more. You will, however, still be able to add items to existing stacks within your bank space, even if you are over the limit.
+
+{{Anchor|kingdom}}
+{{UB|Access to Regions, Kingdoms and Areas:|header=3}}
+
+While on a free-to-play world you will have access to a good part of the world map of Gielinor, including:
+* The Kingdom of Misthalin
+* The Kingdom of Asgarnia
+* Part of Havenhythe
+* The Wilderness
+* Part of Karamja
+* Crandor
+* Ashdale
+
+You will find yourself able to fully traverse these lands as you normally would, but will be unable to access or teleport to other areas of Gielinor.
+
+While on Members world, you will have additional access to:
+* The Kingdom of Kandarin
+* The Kingdom of Morytania
+* The Elven lands of Tirannwn
+* The Barbarian lands of Fremennik Province
+* All of Karamja
+* All of Havenhythe
+* The Kharidian Desert
+* The Troll Lands
+* The Island of Mos Le' Harmless
+* Feldip
+* Ape Atoll
+
+{{Anchor|skill}}
+{{UB|Skills:|header=3}}
+
+Of the in-total 29 skills in RuneScape, you will maintain full access to 17 skills while on a free-to-play world, but will only be able to train the additional 12 skills up to level 5 (or level 20 in the case of Necromancy, Archaeology and Construction).
+
+Members skills include:
+* Agility (soon to be reworked!)
+* Herblore
+* Thieving
+* Slayer
+* Farming
+* Construction
+* Hunter
+* Summoning
+* Divination
+* Invention
+* Archaeology
+* Necromancy
+
+That's it for a quick rundown on what Membership to RuneScape offers. However you choose to engage with RuneScape from here, thank you for joining the free membership trial and we hope to see you in Gielinor very soon!
+
+{{UB|- RuneScape Team|header=3}}

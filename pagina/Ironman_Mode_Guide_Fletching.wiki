@@ -1,0 +1,303 @@
+{{External|os=Ironman Guide/Fletching}}
+{{toc|right|limit=3}}
+[[File:Fletching.png|left]]
+This guide aims to help [[Ironman Mode|ironmen]] train the [[Fletching]] skill. Fletching is an [[Skills#Skill types|artisan skill]] that involves making bows, crossbows and ammunition. Ironmen cannot buy materials from other players, so Fletching is limited by the time it takes to gather materials (logs, arrow tips, feathers, etc.) rather than by coins, so the route below is built around supplies that are easy to get in bulk: logs you cut yourself at low levels, [[#Broad arrows|broad arrowheads]] bought from [[Slayer Masters]] every week, and activities that need no materials at all. The logs you cut at higher [[Ironman Mode/Guide/Woodcutting|Woodcutting]] levels are also needed for [[Ironman Mode/Guide/Construction|Construction]] and [[Ironman Mode/Guide/Firemaking|Firemaking]], which is another reason to move from bows to arrows (using logs from [[Managing Miscellania]]) as soon as you can.
+
+==Training Fletching==
+{{Anchor|Training methods}}
+{{Main|Pay-to-play Fletching training}}
+===Summary===
+Once you count the time spent making [[headless shaft]]s, [[#Broad arrows|broad arrows]] are only slightly faster than [[#Zygomite Carestyling|Zygomite Carestyling]], which uses no materials and needs very little attention. From level 82 to 110, broad arrows save about 16 hours (27 in a tier 3 [[Ranger's Workroom]]) and cost about {{Coins|128000000}}<ref group="n">Levels 82 to 110 need 36,316,574 experience, which takes about 161 hours at 225,000 an hour, 145 at 250,000 and 134 at 270,000. That is about 2,220,000 arrows, at 50 coins for each arrowhead and 7.5 for each feather. From level 82 to 99, the saving is about 5 hours (8 in the workroom) for about {{Coins|37000000}}.</ref>. [[#Fenmoor Totems|Fenmoor Totems]] can be faster than both and also uses no materials, but it needs attention throughout.
+{| class="wikitable align-center-1 align-center-3"
+! {{sc|Fletching}} level
+! Method
+! Experience per hour
+! Materials
+! Notes
+|-
+| 1–52
+| [[#Levels 1–52: Bows|Bows]]
+| 9,000–82,800<ref group="n">Assumes 1,800 unstrung bows fletched an hour, as in the main guide: 9,000 an hour for shortbows at level 1, rising to 82,800 for maple longbows at level 45.</ref>
+| Logs
+| Fletch the best unstrung bow for your level. [[Temple of Ikov]] can replace levels 1–25.
+|-
+| 52–110
+| [[#Broad arrows|Broad arrows]]
+| 250,000, or 270,000 in a tier 3 [[Ranger's Workroom]]<ref group="n">Includes the time spent cutting the shafts and attaching the feathers, but not buying the supplies. Assumes 1,800 logs cut and 40,500 feathers attached or arrows tipped an hour, as in the main guide. Tipping alone gives 607,500 experience an hour, or 644,000 in the workroom.</ref>
+| [[Broad arrowheads]], [[feather]]s, [[maple logs]]
+| Limited to 63,000 arrowheads a week, which give 945,000 experience<ref group="n" name="hardcore">This includes the 21,000 arrowheads sold at [[Bandit Duty Free]], which only serves [[Skull (status)|skulled]] players. Hardcore ironmen may not wish to skull, which leaves them 42,000 arrowheads a week, for 630,000 experience and {{Coins|2100000}}.</ref>. Requires [[Smoking Kills]] and 300 [[Slayer points]].
+|-
+| 65–110
+| [[#Fenmoor Totems|Fenmoor Totems]]
+| Up to 400,000<ref group="n">At level 105 in both [[Woodcutting]] and Fletching, from the main guide. Rates at lower levels are lower.</ref>
+| None
+| High intensity. Trains [[Woodcutting]] at the same time, and is the only source of the [[fenshell knife]] and [[bogolin sogtorch]]. Requires level 65 Woodcutting and partial completion of [[Heralds of Crimson]].
+|-
+| 82–110
+| [[#Zygomite Carestyling|Zygomite Carestyling]]
+| About 225,000
+| None
+| Low intensity. Requires [[Extinction]].
+|-
+| colspan="5" style="text-align:left;" | <references group="n"/>
+|}
+Experience rates are taken from the main guide and the pages for each activity, and assume no experience boosts unless stated. Methods that are slower, more situational or use logs you need elsewhere, such as [[#Eternal magic shortbows|eternal magic shortbows]], the [[#Dream of Iaia|Dream of Iaia]] and [[#Fletching combat drops|ammunition from combat drops]], are covered under [[#Alternative methods of gaining experience|alternative methods]].
+
+===Levels 1–52: Bows===
+{{See also|Ironman Mode/Guide/Construction#Log sources}}
+Add a [[knife]] to your [[tool belt]], then fletch your logs into the best [[unstrung bow]] you can make. The whole stretch needs only 123,660 experience.
+
+{| class="wikitable align-center-1 align-center-3 align-center-4"
+! {{sc|Fletching}} level
+! Bow
+! Experience
+! Logs needed
+|-
+| 1–5
+| {{plink|Shortbow (unstrung)}}
+| 5
+| 78
+|-
+| 5–10
+| {{plink|Longbow (unstrung)}}
+| 7.5
+| 103
+|-
+| 10–15
+| {{plink|Oak shortbow (unstrung)}}
+| 10
+| 126
+|-
+| 15–20
+| {{plink|Oak longbow (unstrung)}}
+| 14.7
+| 141
+|-
+| 20–25
+| {{plink|Willow shortbow (unstrung)}}
+| 16.5
+| 205
+|-
+| 25–40
+| {{plink|Willow longbow (unstrung)}}
+| 25
+| 1,176
+|-
+| 40–45
+| {{plink|Maple shortbow (unstrung)}}
+| 41.5
+| 586
+|-
+| 45–52
+| {{plink|Maple longbow (unstrung)}}
+| 46
+| 1,352
+|}
+
+* [[Temple of Ikov]] rewards 8,000 Fletching experience and has no Fletching requirement, so completing it at level 1 takes you straight to level 25. It requires level 40 [[Ranged]] and 42 [[Thieving]]. See [[#Quests for Fletching experience|quests for Fletching experience]] for others.
+* Stringing a bow gives the same experience as fletching it, so stringing your bows halves the number of logs you need. [[Bowstring]]s are spun from [[flax]] on a [[spinning wheel]], obtained as a common drop from [[Flesh-hatcher Mhekarnahz]], or chosen as a reward from [[Temple Trekking]]<ref>It is not worth going out of your way to obtain flax or bowstrings, as you do not get much experience for doing so, but it is worth using any bowstrings you acquire passively from other activities, for example while levelling [[Slayer]], doing [[Soul Reaper|Reaper tasks]], or [[Temple Trekking]] for the [[Constructor's outfit]], [[Lumberjack outfit]] and [[Elite Morytania achievements]].</ref>.
+* [[Managing Miscellania]] supplies [[maple logs]] in bulk: up to 6,244 a week with ten subjects at 100% approval after [[Royal Trouble]]. You will want these for arrow shafts later too.
+* If you intend to make [[#Broad arrows|broad arrows]], make [[headless shaft]]s instead of maple bows from level 40. Cutting [[maple logs]] into shafts and attaching [[feather]]s takes you from level 40 to 52 with about 1,820 logs and 32 [[feather pack]]s<ref>86,436 experience at 47.5 per maple log: 12.5 for cutting it into 35 shafts and 35 for attaching the feathers.</ref>, and leaves you with about 63,700 headless shafts, which is almost exactly what your first week of arrowheads needs. At about 33,000 experience an hour this is slower than fletching bows, but it is work you would have to do anyway, and it saves the 1,938 maple logs that the bows would use. If you do not intend to make broad arrows, fletch bows as above.
+* From level 50, [[acadia shortbow (unstrung)|acadia shortbows]] (50 experience) are slightly better than maple longbows if you are cutting [[acadia tree]]s anyway, for example in the [[Menaphos Imperial district|Imperial district]] of [[Menaphos]].
+
+===Levels 52–110: Broad arrows===
+{{Anchor|Broad arrows}}
+Tipping [[headless shaft]]s with [[broad arrowheads]] gives 15 experience per arrow, which is as much as [[dragon arrow]]s, from a material you can simply buy. It requires level 52 Fletching, completion of [[Smoking Kills]], and 300 [[Slayer points]] spent with any Slayer Master to learn how to fletch broad arrows and bolts.
+
+Arrowheads cost 50 coins each, and three separate shop stocks hold 21,000 each:
+* [[Turael]] or [[Spria]]
+* Every other [[Slayer Masters|Slayer Master]] (one shared stock)
+* [[Bandit Duty Free]] in the [[Bandit Camp (Wilderness)|Wilderness Bandit Camp]]
+
+Stock builds up over seven days, so one visit a week to each is enough. A full week's 63,000 arrowheads cost {{Coins|3150000}} and give 945,000 experience.
+
+Bandit Duty Free is in level 23 [[Wilderness]] and only serves [[Skull (status)|skulled]] players, which means asking [[Vala]] in [[Edgeville]] to opt you into PvP. Take only coins, and bank the arrowheads with [[Neil]] nearby. Hardcore ironmen may prefer to leave this shop out: see the note under the [[#Summary|summary table]] for their weekly figures.
+
+Each arrow also needs an arrow [[shaft]] and a [[feather]]:
+* [[Maple logs]] give 35 shafts each at level 40 Fletching, so a full week's arrows need 1,800 logs, which Managing Miscellania covers several times over. Higher-level logs give more shafts per log (up to 60 from [[elder logs]] at level 90), but are best kept for other uses.
+* [[Feather pack]]s from [[fishing shops]] hold 2,000 feathers and cost {{Coins|15000}}. You need about 790,000 feathers for levels 52 to 99 and about 2,360,000 for levels 52 to 110. One [[Money making guide/Buying feathers|run of every shop]] gives 525,500 feathers for {{Coins|3873000}}<ref>Assuming you have access to all of them. Twelve [[Feather pack#Shop locations|shops]] stock 20 packs each, which is 240 packs (480,000 feathers) for {{Coins|3600000}}. Eleven of these shops, the [[Fishing Shop (Wendlewick)]] and the [[Survival Shop]] on [[Anachronia]] also sell 3,500 loose feathers each at 6 coins, which adds 45,500 feathers for {{Coins|273000}}.</ref>, and the stock takes a week to come back. Two full runs are enough for level 99 and five for level 110, so you can do these in your first few weeks and then never visit the shops again.
+* Fletching the shafts and attaching the feathers adds about 85,000 experience a week<ref>1,800 maple logs at 12.5 experience each, plus 63,000 headless shafts at one experience each.</ref>, which is about 8% of the week's experience. It takes about two and a half hours a week: an hour to cut the shafts and an hour and a half to attach the feathers<ref>Assumes 1,800 logs cut an hour, as for unstrung bows in the main guide, and 40,500 feathers attached an hour, the same rate as tipping arrows.</ref>. In total, that is about 32 hours from level 52 to 99, and about 96 hours to level 110.
+
+Standing inside the [[Ranger's Workroom]] (requires 50 [[Construction]]) at [[Fort Forinthry]] gives a chance to save arrowheads and shafts, a chance to make an extra bundle of arrows or headless shafts and, at tier 3, 5% more experience. See [[#Ranger's Workroom|the workroom's tiers]] for details. A [[fenshell knife]] adds a further 7% chance to save materials. In a tier 3 workroom, a week's arrowheads give about 1,110,000 experience instead of 1,030,000<ref>From 5% more experience, a 1% chance of an extra bundle when cutting shafts, attaching feathers and tipping arrows, and a 2% chance to save the arrowheads and headless shafts when tipping. The fenshell knife is not included.</ref>.
+
+At about 1,030,000 experience a week, broad arrows alone take 13 weeks to get from level 52 to 99, and 38 weeks to reach 110<ref>For hardcore ironmen, who have 42,000 arrowheads a week, this is 19 and 57 weeks.</ref>. Tipping a week's arrows takes about an hour and a half, or about four hours once you include making the headless shafts. Counting all of that time, broad arrows give about 250,000 experience an hour, or about 270,000 in a tier 3 workroom. That is only a little faster than [[#Zygomite Carestyling|Zygomite Carestyling]], which needs no materials. Use the methods below for the rest of the week if you want to level faster.
+
+===Levels 65–110: Fenmoor Totems===
+{{Anchor|Fenmoor Totems}}
+{{Main|Fenmoor Totems}}
+[[Fenmoor Totems]] is an activity in [[Fenmoor]] on [[Havenhythe]] in which you cut petrified wood and carve it into totems, training Woodcutting and Fletching together with no materials to bring. It requires level 65 in both skills and partial completion of [[Heralds of Crimson]]. Speak to [[Mossteeth]] near [[Linbog Village]] to start; the official world is 16.
+
+{| class="wikitable align-center-1 align-center-2 align-center-3"
+! {{sc|Woodcutting}} {{sc|Fletching}} level
+! Material
+! Fletching experience each
+! Totem
+! Reward
+|-
+| 65
+| [[Petrified roots]]
+| 310
+| [[Toad totem]]
+| [[Small totem reward bundle]] (one roll)
+|-
+| 85
+| [[Petrified bark]]
+| 430
+| [[Mollusc totem]]
+| [[Totem reward bundle]] (two rolls)
+|-
+| 105
+| [[Petrified logs]]
+| 660
+| [[Elemental totem]]
+| [[Grand totem reward bundle]] (three rolls)
+|}
+
+Carving uses one piece of wood every 2.4 seconds, but most of your time goes on cutting the wood. With level 105 in both skills you can earn upwards of 380,000 Woodcutting and 400,000 Fletching experience an hour.
+
+It is worth starting as soon as you reach level 65, because every roll of a reward bundle has a 1/180 chance of each of two tools that you cannot get anywhere else:
+* The [[fenshell knife]] gives a 7% chance to save materials whenever you fletch, which stretches your weekly [[#Broad arrows|broad arrowheads]].
+* The [[bogolin sogtorch]] is an off-hand that makes you 6% more likely to cut a log anywhere (10% in Fenmoor), so the sooner you have it, the more of your Woodcutting training it helps with.
+
+Neither is quick to get. With average luck you will have carved 180 toad totems, or the equivalent in rolls from larger totems, before you see each one. If you start at level 65, this would take you to about level 85<ref>180 toad totems need about 9,900 petrified roots and give about 3,070,000 Fletching experience.</ref>.
+
+===Levels 82–110: Zygomite Carestyling===
+{{Anchor|Zygomite Carestyling}}
+{{Main|'Accidental' Fletching and Firemaking#Zygomite Carestyling}}
+After [[Extinction]], you can style the [[scruffy zygomite]]s next to the [[Anachronia Dinosaur Farm]]. Talk to [[Ben]] to start, and set the zygomites to "cut" to receive only Fletching experience. This gives about 225,000 experience an hour for very little effort, uses no materials, and can be done for as long as you like, which makes it the natural thing to do between weekly batches of broad arrows.
+
+You also receive [[tempered fungal shaft]]s. Five of them can be spun into a [[fungal bowstring]], a stackable bowstring, and from level 95 they are a component of [[dinarrow]]s. A [[crystal knife]] gives a 5% chance of double shafts and experience, and does not degrade here.
+
+===Alternative methods of gaining experience===
+{{Main|Pay-to-play Fletching training#Other methods of gaining experience}}
+
+====Eternal magic shortbows====
+{{Anchor|Levels 100–110: Eternal magic shortbows}}
+{{Main|Pay-to-play Fletching training#Levels 100-110: Eternal magic bows and primal crossbows}}
+Fletching [[eternal magic logs]] from level 100 gives 209,000–279,000 experience an hour<ref>About 209,000 an hour when upgrading shortbows to Mk. 5 and about 279,000 when also fletching them into martial shortbows, from the times and experience on the [[eternal magic shortbow]] page.</ref>, which is about the same as [[#Broad arrows|broad arrows]] or [[#Zygomite Carestyling|Zygomite Carestyling]], but it is not part of this guide's route. It is better to save the logs for [[Ironman Mode/Guide/Construction|Construction training]], as level 120 Construction needs many more logs than you will cut while getting level 110 Woodcutting at [[eternal magic tree]]s.
+
+At level 100 you can fletch eternal magic logs into an [[eternal magic shortbow]] and then upgrade it five times at a [[fletching workbench]]. Each [[eternal magic shortbow Mk. 5]] uses 63 logs and one bowstring in total and gives 52,840 experience. The final upgrade needs 32 logs at once, so you need an [[eternal magic wood box]].
+
+A Mk. 5 bow can then be fletched into an [[eternal magic shortbow (martial)|martial shortbow]], which destroys it for another 27,200 experience (does not use any more logs). Levels 100 to 110 take about 19,000 logs this way<ref>24,346,501 experience at 80,040 per bow is 305 bows of 63 logs each. Martial bows give 5% more experience from level 105 and 10% more from level 108, so the real figure is slightly lower. Stopping at Mk. 5 would take about 29,000 logs.</ref>, on top of the 40,500–44,000 logs you need for 100–120 Construction via [[Ironman Mode/Guide/Construction#Levels 100–120: Eternal Construction Contracts|eternal Construction Contracts]].
+
+From level 103, [[primal crossbow]]s give about 25% more experience from the same 63 logs (65,235 for a Mk. 5, and 98,835 or more for a [[primal crossbow (martial)|martial crossbow]]). However, each one also needs [[primal limbs]], and [[primal bar]]s are best used to make [[primal burial set]]s to train to level 110 Smithing (see the [[Ironman Mode/Guide/Smithing#40-110 Burial sets|ironman Smithing guide]]).
+
+Making an eternal magic shortbow Mk. 5, a [[primal crossbow Mk. 5]] and an [[off-hand primal crossbow Mk. 5]] once each completes the [[Fletch Quest]] achievement, which unlocks the [[masterwork bow]] at level 110.
+
+====Dream of Iaia====
+{{Main|Dream of Iaia}}
+After completing [[Extinction]], you can build a [[fletcher's hut]] skilling station in the [[Dream of Iaia]]. Building it requires level 75{{Not boostable}} Fletching and 50,000 of each of the six [[Anachronia base camp]] resources. Using the station transfers its stored experience to you at 350,000 experience an hour.
+
+The station is refilled with base camp wood at two wood per point of experience, which is at most about 50,400 experience a day with all 70 workers gathering wood. The same workers supply the other five stations, including [[Herblore]], [[Crafting]] and [[Ironman Mode/Guide/Construction#Dream of Iaia|Construction]], which are harder skills for ironmen to train, so Fletching is rarely the best use of them.
+
+====Rune darts====
+From level 81, attaching feathers to [[rune dart tip]]s gives 18.8 experience per dart, and darts are the fastest items to fletch. One [[rune bar]] makes 50 tips (level 50 Smithing, after [[The Tourist Trap]]), so each bar is worth 940 Fletching experience. This is only worth doing if you have rune bars to spare, as an hour of fletching would use more than 1,000 of them.
+
+====Fletching combat drops====
+{{Anchor|Ascension bolts}}
+Some monsters drop fletching supplies that can be worth processing:
+* Fletch the [[yew logs|yew]], [[magic logs|magic]] and [[elder logs]] you receive as drops into the best unstrung bow you can make. String them if you have spare bowstrings. These give 75 to 116.4 experience each (150 to 232.8 if strung).
+* If you make an [[ascension crossbow]], you will build up [[ascension shard]]s while collecting [[Ascension Keystone|keystones]], and from level 90 they can be fletched into [[ascension bolts]] for 20 experience each. One crossbow takes on average 180 [[Legiones|Legio]] kills (each [[ascension signet]] is a 1/30 drop), and so 180 keystones. Getting those from [[Capsarius|capsarii]] (a 1/64 drop) takes about 11,500 kills. With the Legiones' own drops, that leaves about 20,800 shards after the 100 the crossbow uses, or roughly 415,000 experience per crossbow. One crossbow is required to make the [[masterwork bow]].
+* [[Telos, the Warden|Telos]] drops [[dragon dart tip]]s and [[dragon arrowheads]] in large stacks. Dragon darts give 25 experience each at level 95, and dragon arrows give 15 each at level 60. This is a bonus for ironmen who are fighting Telos anyway, not a reason to fight it.
+* From level 95, you can make [[Bik arrow]]s, [[Wen arrow]]s, [[Ful arrow]]s and [[Jas dragonbane arrow]]s by charging [[dinarrow]]s with [[resonant anima]] from the [[Elder God Wars Dungeon]]. This gives 19 experience per arrow and about 250,000 experience an hour. Charging 7,500 arrows of one type (500 sets of 15) unlocks its [[Wisdom of Anima]] benefit, so you will do this anyway if you want the benefits or the [[Minor Wisdom]] and [[Elder Wisdom]] achievements, and unlocking all four gives up to 570,000 experience. Once unlocked, a benefit makes charging that type of arrow faster and cheaper inside a tier 3 [[Ranger's Workroom]], but cuts the experience to 0.1 per arrow. If you want to keep training this way, disable the benefits at the workroom's [[Fletching workbench (Fort Forinthry)|fletching workbench]] or charge the arrows somewhere else.
+
+===Using what you make===
+* Unstrung and strung bows can be sold to a [[general stores|general store]] or [[Disassemble|disassembled]] for Invention [[materials]] (the latter is recommended).
+* Broad arrows cannot be sold to general stores. Either use them as ammunition (requires level 55 [[Slayer]] and 50 [[Ranged]]), disassemble them, or wear an [[Amulet of Fletcher's Offerings]] while making them, which destroys each batch for 10% more experience.
+* Eternal magic shortbows and primal crossbows are best sacrificed as [[martial equipment]], as described above.
+
+==Useful equipment==
+{{Anchor|Equipment}}
+{| class="wikitable sortable align-center-1 align-center-4 align-center-6"
+! colspan="2" style="min-width: 200px;" | Item
+! Effect
+! Slot
+! class="unsortable" | Description
+! Requirements
+|- class="sortbottom"
+! colspan="6" | High priority
+|-
+| {{plinkp|Ranger's Workroom|pic=Fort Forinthry lodestone icon|size=25}}
+| [[#Ranger's Workroom|Ranger's Workroom]]
+| +5% XP<br>Chance to save materials and make extra items
+| {{NA}}
+| Applies whenever you fletch while standing inside the workroom, which also has a bank chest, a spinning wheel and a fletching workbench. See [[#Ranger's Workroom|the tiers below]].
+| [[Dead and Buried]]<br>50/65/{{sc|Construction|80}}
+|-
+| {{plinkp|Fenshell knife}}
+| [[Fenshell knife]]
+| 7% chance to save materials
+| {{plinkp|Main hand slot|size=30}}
+| Applies to all fletching while wielded. Also speeds up carving [[Fenmoor Totems]]. A 1/180 reward from each roll of a totem reward bundle.
+| {{sc|Woodcutting|65}}{{sc|Fletching|65}}<br>[[Heralds of Crimson]]
+|-
+| {{plinkp|Fletcher's outfit|pic=Fletcher's headwear}} {{plinkp|Fletcher's outfit|pic=Fletcher's chestpiece}} {{plinkp|Fletcher's outfit|pic=Fletcher's legwear}}<br>{{plinkp|Fletcher's outfit|pic=Fletcher's gloves}} {{plinkp|Fletcher's outfit|pic=Fletcher's boots}}
+| [[Fletcher's outfit]]
+| +1 to 6% XP
+| {{plinkp|Head slot|size=30}} {{plinkp|Torso slot|size=30}} {{plinkp|Legs slot|size=30}}<br>{{plinkp|Hands slot|size=30}} {{plinkp|Feet slot|size=30}}
+| Provides a 1% experience boost per piece worn, and 6% for the full set. Each piece costs 100 [[Stealing Creation points]] or 360 [[thaler]].
+| {{NA}}
+|-
+| {{plinkp|Amulet of Offerings}}
+| [[Amulet of Offerings]]
+| +3% XP
+| {{plinkp|Neck slot|size=30}}
+| Stacks with the fletcher's outfit.
+| [[Ode of the Devourer]]
+|- class="sortbottom"
+! colspan="6" | Low priority
+|-
+| {{plinkp|Amulet of Fletcher's Offerings}}
+| [[Amulet of Fletcher's Offerings]]
+| +10% XP
+| {{plinkp|Neck slot|size=30}}
+| Destroys everything you fletch while wearing it. Well suited to broad arrows, which cannot be traded. Made from an Amulet of Offerings and a [[Latent Offering]] from [[The Gate of Elidinis]], and recharged with [[moonstone dust]].
+| [[Ode of the Devourer]]<br>{{sc|Prayer|50}}
+|-
+| {{plinkp|Crystal knife}}
+| [[Crystal knife]]
+| 5% chance of double [[shaft]]s<br>5% chance to make a strung bow
+| {{plinkp|Main hand slot|size=30}}
+| Also gives a 5% chance of double shafts and experience during [[#Zygomite Carestyling|Zygomite Carestyling]], where it does not degrade. Made from a [[crystal tool seed]].
+| [[The Eyes of Glouphrie]]<br>[[Plague's End]]
+|-
+| {{plinkp|Wood box|pic=Eternal magic wood box}}
+| [[Eternal magic wood box]]
+| Stores logs
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| Needed to hold the 32 logs for the final upgrade of [[#Levels 100–110: Eternal magic shortbows|eternal magic shortbows and primal crossbows]].
+| {{NA}}
+|-
+| {{plinkp|Chicken (player-owned farm)|pic=Common white hen}}
+| [[Chicken (player-owned farm)#Perks|"Headless Chicken" perk]]
+| Chance to halve feathers used
+| {{plinkp|Farming|size=30}}
+| A 3% chance to halve the feathers used when fletching arrows, darts or bolts, from an elder hen kept in a pen with a [[farm totem]]. A second elder hen in another pen raises this to 5%.
+| {{sc|Farming|28}}
+|-
+| {{plinkp|Fletching cape}}
+| [[Fletching cape]]
+| 0.75% chance to make extra ammunition
+| {{plinkp|Back slot|size=30}}
+| Experience is awarded for the extra ammunition.
+| {{sc|Fletching|99}}
+|}
+
+===Ranger's Workroom===
+{{Main|Ranger's Workroom}}
+{{Ranger's Workroom tiers}}
+
+===Generic experience boosts===
+Most experience-boosting effects that apply to all skills also apply to Fletching. This includes, but is not limited to, the following boosts:
+{{Generic experience boosts|inspire=genius|ironman=yes}}
+
+==Quests for Fletching experience==
+{{Main|Quests/Experience rewards#Fletching}}
+<!-- Edit at Template:Fletching Experience Rewards table -->
+{{Fletching Experience Rewards table}}
+
+==Notes==
+{{Reflist}}
+
+{{Training guides}}
+[[Category:Ironman Mode]]

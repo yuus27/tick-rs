@@ -1,0 +1,667 @@
+{{External|os|rsc}}
+{{toc|right|limit=2}}
+[[File:Thieving.png|left]]
+This guide describes the most effective methods to train the [[Thieving]] skill up to level 120. Thieving is a support skill that involves using techniques such as pickpocketing, coshing and lock picking to steal items and to gain access to restricted areas. As players level up the Thieving skill, they gain the ability to steal from NPCs and scenery objects, which award greater amounts of experience when they are successfully stolen from. Levelling up Thieving also decreases the chance of failing Thieving activities where there is a chance of being unsuccessful. The experience rate estimates in this guide do not incorporate the use of any experience-boosting items or bonus experience. For pickpocketing methods, success chance depends on the player's Thieving level, the target's level requirement, success chance boosts, and the number of consecutive pickpockets made from the same target. Actual experience rates and AFK time therefore vary depending on the player's setup and how often they refresh or change targets.
+
+==Methods==
+===Summary===
+{| class="wikitable"
+!Levels
+!Method
+!Experience per hour
+|-
+|1-62
+|Pickpocketing NPCs
+|11,000-87,400
+|-
+|62-76
+|Safecracking in Misthalin
+|Up to 300,000 (400,000 with flashing safes)
+|-
+|76-83
+|Safecracking in Asgarnia
+|Up to 400,000 (500,000 with flashing safes)
+|-
+|83-90
+|Safecracking in Kandarin
+|Up to 575,000 (600,000 with flashing safes)
+|-
+|90-95
+|Safecracking hidden safes
+|Up to 950,000
+|-
+|95-108
+|Vault of Hereditas heists
+|1,200,000–1,350,000
+|-
+|108-120+
+|Asuran Arsenal heists
+|1,600,000–2,260,000
+|}
+
+===Levels 1-62: Pickpocketing===
+[[File:Auto pickpocketing.mp4|right|250px]]
+Pickpocketing is a low-intensity training method in which the player automatically repeats the pickpocket action until they are caught, their inventory becomes full, or they stop the action. Success chance is based on the player's Thieving level compared with the target's level requirement, with an opening success boost for a limited number of pickpockets. After those boosted pickpockets, the success chance gradually falls until the player is caught or the pickpocketing chain is reset. Changing target or refreshing [[Crystal Mask]] resets the chain.
+
+The useful equipment table above lists the main success chance, stun avoidance, healing, and inventory-management items for pickpocketing. These boosts mainly increase the time before a player needs to change or refresh targets. The [[Calculator:Thieving/Chance|Thieving chance calculator]] can be used to check success chance, AFK duration, experience, and profit for a specific setup.
+
+Players should generally move to higher-level targets as they are unlocked, provided they can maintain a reasonable success chance. The table below lists pickpocketing targets that provide a useful experience progression. It omits targets that do not improve experience rates, are mainly useful for specific loot or currency, or have lock-out mechanics that make their practical rates route-dependent. Some targets are more practical than their experience rate alone suggests. [[Menaphite marketeer]]s require partial completion of [[The Jack of Spades]] and are a simple early option. [[Knight of Ardougne|Knights of Ardougne]] are useful Ardougne targets, as they can benefit from the [[Medium Ardougne achievements]] success chance boost and have convenient training spots. The [[Hard Ardougne achievements|hard]] and [[Elite Ardougne achievements|elite Ardougne achievements]] apply the same boost anywhere, including targets outside Ardougne.
+
+The rates below are idealised base rates using 2,000 successful pickpockets per hour and do not include experience boosts, bonus experience, banking, movement, failures, or time spent refreshing buffs. The [[Sticky Fingers]] relic increases the rate of auto-pickpocketing, but reduces experience per pickpocket, so experience rates are broadly similar if the player is not interrupted.
+
+{| class="wikitable sortable align-right-1 align-left-2 align-right-3"
+!Level
+!Target
+!Base XP/hr
+|-
+|1
+|[[Man]]/[[Woman]]
+|11,000
+|-
+|10
+|[[Farmer]]
+|17,800
+|-
+|15
+|[[H.A.M. member]]
+|21,600
+|-
+|25
+|[[Warrior woman]]
+|29,200
+|-
+|36
+|[[Cave goblin (Dorgesh-Kaan)|Cave goblin]]
+|39,200
+|-
+|38
+|[[Master Farmer]]<ref group="p" name="†"/><ref group="p" name="♦"/>
+|39,000
+|-
+|40
+|[[Guard (Varrock)|Guard]]
+|44,600
+|-
+|42
+|[[Druid (Garden of Kharid)|Druid]]<ref group="p" name="†"/>
+|47,800
+|-
+|45
+|[[Brigand]] or [[Fremennik citizen]]
+|59,000
+|-
+|46
+|[[Menaphite marketeer]]<ref group="p" name="*"/>
+|61,800
+|-
+|50
+|[[Trainee archaeologist]]<ref group="p" name="†"/>
+|71,400
+|-
+|53
+|[[Bandit (Kharidian Desert Bandit Camp)|Bandit]]
+|81,600
+|-
+|55
+|[[Knight of Ardougne]]<ref group="p" name="*"/> or [[Bandit (Pollnivneach)|Bandit]]
+|87,400
+|}
+<references group="p">
+<ref name="*">These targets have simple stackable loot, reducing the need to bank while training.</ref>
+<ref name="†"> These targets give useful loot for some players, but the inventory may fill without a [[Thieving cape]] or regular banking.</ref>
+<ref name="♦">Master Farmers now only have 27 seed drops, making it a no bank method.</ref>
+</references>
+
+===Levels 62-76: Safecracking in Misthalin===
+[[File:Safe (looted).png|right|250px]]
+At level 62 Thieving, and with the [[Thieves' Guild quest series|Thieves' Guild capers]] completed, players can begin [[safecracking]]. First speak to the [[safe-cracking trainer]] in the [[Thieves' Guild]] to receive a [[stethoscope]] and a [[small loot bag]] if you haven't already. 
+
+Begin by cracking safes in Misthalin with level 62 Thieving. Crack open safes by turning their dial. To open safes faster, players should keep an eye on the safe they are opening and wait for it to briefly flash blue or listen for an audio cue. Clicking on the safe again when this occurs will immediately unlock one of the remaining locks on the safe. At this level range you will need to crack three dial locks to open each safe. 405 experience is awarded for unlocking each of the first two dial locks. 1,600 experience is awarded for successfully unlocking a safe. After cracking a safe, fill up your loot bag. The loot can be fenced at the [[Thieves' Guild]] with [[Chief Thief Robin]] for Thieving experience and [[pilfer points]] to spend in [[Dodgy Derek's Dirty Deals]]. Uncommon looted special items can be handed in to [[Darren Lightfinger]] for 10 pilfer points each. 
+
+Pilfer points can be used to unlock the following upgrades:
+{| class="wikitable align-center-1 align-center-2"
+!colspan="2" | Item
+!Description
+|-
+| {{plinkp|Small loot bag}}{{plinkp|Medium loot bag}}{{plinkp|Large loot bag}}{{plinkp|Huge loot bag}}
+| [[Loot bag]]s
+| Upgrades the loot bag to carry more items.
+|-
+| {{plinkt|Master thief's lockpick}}
+| A master thief's [[lockpick]] that never breaks and which can be added to the tool belt.
+* It increases success chance at picking locks on chests by 7%, up from 3% provided by a lockpick.
+|-
+| {{plinkt|Master thief's stethoscope}}
+| A master thief's [[stethoscope]] which can be added to the tool belt.
+|-
+| {{plinkt|Five finger discount}}
+| Permanently increases success rate of Thieving by a cumulative 10%!
+|}
+
+Almost all safes around Gielinor take five minutes of in-game time to reset after being unlocked. Hop between locations and keep cracking safes for maximum XP, rather than waiting at an opened safe for it to close. 
+Safecracking provides around 300,000 experience an hour at level 62, with up to 400,000 experience an hour being possible if clicking when the blue flash cue appears. 
+
+{{Map:Safecracking Misthalin|align=right}}
+{| class="wikitable"
+|+
+!Location
+!Room
+!Safes
+!Getting there
+|-
+|[[Edgeville]]
+|General store, upstairs
+|1
+|{{plink|Wilderness sword 1}} Edgeville teleport, Edgeville lodestone run to general store, climb ladder
+|-
+|[[Lumbridge]]
+|House north of Lumbridge lodestone, upstairs
+|1
+|Lumbridge teleport, run north of the lodestone into the house, climb stairs
+|-
+|[[Lumbridge]]
+|[[Bob's Brilliant Axes]], upstairs
+|1
+|Leave the house, run south to Bob's, climb stairs
+|-
+|[[Varrock]]
+|Palace rooftop treasury (requires {{scm|Thieving|65}} and a [[lockpick]] or [[hair clip]])
+|3
+|{{plink|Ring of Fortune}} or  {{Pic link|Clan vexillum}} Grand Exchange teleport, up main palace stairs, up south east ladder, exit and run to south west tower, pick door lock
+|-
+|[[Pollnivneach]]
+|[[Hakeem the Mayor]]'s house (requires {{scm|Thieving|69}})
+|2
+|[[Ring of slaying]], [[master camouflage outfit]], [[Pollnivneach Teleport]], or [[Pollnivneach tablet]] (after [[Love Story]])
+|-
+|Wizard tower
+|{{floornumber|3}} small northeast room
+|1
+|[[Stardust]] teleport, run to small northeast room, safe is in south-west corner, Draynor lodestone run south, or wicked hood runecrafting guild teleport then descend one floor.
+|-
+|Wizard tower
+|{{floornumber|3}} small southwest room
+|1
+|Run across to the room on the opposite side of the tower (immediately west of the portal), safe is in north-east corner
+|-
+|Draynor
+|Wise Old Man's house, upstairs
+|1
+|[[Draynor lodestone]], or exit [[War's Retreat]] (run south to Wise Old Man's, climb stairs), or [[master archaeologist's outfit]] to teleport to Wise Old Man directly.
+|-
+|Draynor
+|Draynor Manor, ground floor
+|2
+|Run north to Manor, enter west room
+|-
+|[[Al Kharid]]
+|{{FloorNumber|2}} of [[Zeke]]'s scimitar shop west of the lodestone (requires {{scm|Thieving|69}})
+|1
+|Al Kharid teleport
+|-
+|[[Al Kharid]]
+|{{FloorNumber|1}} of the house directly north of the lodestone (requires {{scm|Thieving|69}})
+|1
+|Al Kharid teleport
+|}
+{{Clear}}
+
+===Levels 76-83: Safecracking in Asgarnia===
+At level 76 Thieving, players should continue to crack safes, moving to [[Asgarnia]]. The most efficient safes to loot are the two in the [[Black Knights' Fortress]] (assuming the player owns the [[Skull of Remembrance]] for fast teleportation – climb down the staircase and the two safes are in the treasure room west), then the two on the roof of [[Burthorpe Castle]] in the equipment room, and finally the two in [[Port Sarim]] above the jewellery store and forge. Depending on how attentive you choose to be, you may find that only the first four safes are enough for a 5-minute rotation.
+
+If the [[Skull of Remembrance]] is not an option, you should fill out your rotation with some of the four safes in Falador. Using the [[Mining Guild resource dungeon]] teleport on a [[Hoardstalker ring|Hoardstalker Ring]] or [[Dungeoneering cape|Dungeoneering Cape]] and climbing the ladders will bring you the closest to the Falador safes. The [[Arc Journal]] can teleport the player to [[Quartermaster Gully]] in [[Port Sarim]], which is close to the Port Sarim safes and requires no charges.
+
+This can provide up to 400,000 experience an hour. Clicking on the safes when they flash blue, for faster experience, you can gain up to 500,000 experience an hour.
+
+{{Map:Safecracking Asgarnia|align=right}}
+{| class="wikitable"
+|+
+!Location
+!Room
+!Safes
+!Getting there
+|-
+|[[Black Knights' Fortress]]
+|{{floornumber|3}} treasure room
+|2
+|{{plink|Skull of Remembrance}} climb down stairs, run west to the treasure room
+|-
+|[[Burthorpe Castle]]
+|{{floornumber|3}} (roof), building in the middle
+|2
+|[[Burthorpe lodestone]], run north and up to the roof
+|-
+|[[Falador Park]]
+|House far east, {{floornumber|1}}
+|1
+|[[Falador lodestone]], run east when inside falador
+|-
+|[[Falador]]
+|{{floornumber|2}} of the western house of the 3 directly north of [[Artisans' Workshop]]
+|1
+|[[Falador lodestone]], run south-east
+|-
+|[[Falador]]
+|{{floornumber|3}} of the southern house of the 3 directly north of [[Artisans' Workshop]]
+|1
+|[[Falador lodestone]], run south-east
+|-
+|[[Falador]]
+|{{floornumber|2}}, of the southern part of the [[Mining Guild|Mining Guild building]]
+|1
+|[[Falador lodestone]], run south-east
+|-
+|[[Port Sarim]]
+|[[Grum's Gold Exchange]], {{floornumber|2}}
+|1
+|{{Plink|Arc journal}}, run west and upstairs
+[[Port Sarim lodestone]], run north and upstairs
+|-
+|[[Port Sarim]]
+|[[Brian's Battleaxe Bazaar]], {{floornumber|2}}
+|1
+|{{Plink|Arc journal}}, run west and upstairs
+[[Port Sarim lodestone]], run north and upstairs
+|}
+
+{{clear}}
+===Levels 83-90: Safecracking in Kandarin===
+At level 83 Thieving, players should continue to crack safes, moving to [[Kandarin]]. At higher levels, Thieving proficiency and success (RNG) may, on your route, take you back to a safe that has not been reset yet. In this case, to maximize experience, have a selection of low-level safes to crack in case you encounter this situation.
+This can provide up to 500,000 experience an hour. Clicking on the safes when they flash blue can give up to 600,000 experience an hour.
+
+The optimal speed route for Kandarin safecracking is as follows:
+
+{{Map:Safecracking Kandarin|align=right}}
+{| class="wikitable"
+|+
+!Location
+!Room
+!Safes
+!Getting there
+|-
+|[[Camelot Castle]]
+|{{floornumber|1}} western corridor
+|2
+|[[Camelot Teleport]], run north inside the castle, then into the western corridor with the suits of armour.
+|-
+|[[Ardougne Market]]
+|{{floornumber|2}} house directly north from [[Ardougne Silver Stall]] 
+|1
+|[[Ardougne Teleport]], run north
+[[Ardougne lodestone]], run south-east towards [[ardougne market]], enter house directly north of [[Ardougne Silver Stall]]
+|-
+|[[Ardougne Market]]
+|{{floornumber|2}} house directly west from [[Ardougne Market]]'s western Silk Stall
+|1
+|[[Ardougne Teleport]], run west
+[[Ardougne lodestone]], run south-east towards [[ardougne market]], enter house directly west of the western silk stall
+|-
+|[[Yanille]]
+|{{floornumber|1}} Yanille Entrance 
+|1
+|[[Yanille lodestone]], open the southern door besides the bench and helmet rack. Safe is besides a bunch of crates.
+|}
+
+A route that encompasses all safes, which is not quite as fast as the above (due to time taken to travel to Ardougne Castle on foot), is as follows: start by casting the Ardougne teleport spell and then loot the safes upstairs in the two buildings in [[Ardougne Market]], then loot the two safes in [[Ardougne Castle]], loot the safe in Jimmy Dazzler's house northwest of Ardougne Castle, teleport to the Yanille lodestone and loot the two safes within the wall and in the pub, then teleport to Camelot and loot the two safes on the {{floornumber|1}} of the castle. This can provide up to 575,000 experience an hour. However, typically cracking 4 safes will take about 5 minutes similar to Asgarnian ones, so a number of safes can be skipped (see optimal procedure above). A less expensive way is to teleport to Seer's Village and loot from the 2 safes in Camelot, teleport to Yanille lodestone and loot the safe inside the wall, and finally the safe at the {{floornumber|2}} of the pub.
+{{clear}}
+===Levels 90-95: Safecracking hidden safes===
+At level 90 Thieving, players should incorporate hidden safes into their route, most notably the safes in the [[Rogues' Castle]] in the [[Wilderness]]. This is up to around 950,000 experience per hour if the player has completed the [[hard Wilderness achievements]]. For faster trips, [[Double surge codex|Double Surge]] and [[Dive]] or [[Bladed Dive]] are helpful for getting around. The [[armoured zombie]] at Zemouregal's fort and rogues in their castle can often be [[Barge]]d as another movement ability. 
+
+The Wilderness safes are prioritised because they give the most experience. The safes in the Wilderness and in Zemouregal's fort have a cooldown of 10 minutes, as opposed to the usual 5 minutes of other safes. Zanaris and Camelot are included to fill out the rotation because all of the special safes would otherwise still be on cooldown. With this, the Wilderness safes and the Zemouregal's fort's safes should be looted every 10 minutes. With 92 or higher Thieving, [[Abyssal Lurker scroll (Abyssal Stealth)|Abyssal Lurker scroll]]s can be used to get a +4 boost that will allow the player to loot all four safes in Zemouregal's fort.
+
+Bringing some [[Thieves' Guild teleport]] tablets will allow players to quick empty their loot bag without losing much XP. With the [[medium loot bag]], the bag will be filled roughly every two cycles.
+
+{| class="wikitable"
+|+
+!Location
+!Map
+!Getting there
+!Safes
+!Levels
+!Requirements
+|-
+|[[Zemouregal's fort]], southeastern room on the {{FloorNumber|1}}.
+|{{Object map|objectname=Safe|objectid:111221,x:2837,y:3847|objectid:111222,x:2843,y:3847|objectid:111223,x:2839,y:3847|objectid:111224,x:2841,y:3847|group=Zemouregal_safe|height=200|width=200}}
+|Players with a [[Quest Cape]] or [[master quest cape]] can quickly teleport here using option 5 (Glacor Cavern). Go north out of the cave, west to Zemouregal's fort, and loot the 4 safes. Alternatively use a [[fairy ring]] ({{Fairycode|dkq}}) to teleport to the Glacor Cave. A [[portable fairy ring]] could be used, but these have limited charges. Players could also use a [[cape of legends]], which has an unlimited teleport that is very close to a fairy ring. 
+|4
+|90, 92, 94, 96
+|Completion of [[Curse of Arrav]] is required to access the hidden safe room. Partial [[Dishonour among Thieves]] completion required for access to east door in fort. [[Ritual of the Mahjarrat]] completion is highly recommended for complete access to [[Glacor Cave]] for transportation. 
+|-
+|[[Rogues' Castle]], in the eastern room on {{FloorNumber|2}}.
+|{{Object map|objectname=Safe|objectid:111225,x:3296,y:3934|objectid:111226,x:3295,y:3932|objectid:111227,x:3293,y:3933|plane=1|group=Rogues_safe|height=200|width=200}}
+|Operate a [[portable obelisk]] or [[obelisk shard]]. Choose option 6 to teleport to level 50 [[Wilderness]]. If neither of these are available use the [[Wilderness Crater lodestone]] to access the [[Obelisk (Wilderness)|Wilderness obelisk]]. Go inside [[Rogues' Castle]] to loot the three safes upstairs.
+|3
+|90
+|None, however, completion of the [[hard Wilderness achievements]] is recommended to be able to choose [[Obelisk (Wilderness)|Wilderness Obelisk]] teleport destination. 
+|-
+|[[Zanaris]], in east [[Zanaris marketplace]], in the northwestern and southwestern houses.
+|{{Object map|objectname=Safe|objectid:111228,x:2468,y:4421|objectid:111229,x:2479,y:4447|mapID=1|zoom=1|group=Zanaris_safe|height=200|width=200}}
+|[[Fairy ring]]s or a [[Slayer cape]] are recommended for fast teleporting. The [[Slayer cape]] teleport to Chaeldar is a closer teleport to the Zanaris safes than the fairy ring. 
+|2
+|90, 94
+|Completion of [[Lost City]] is required. 
+|}
+
+===Levels 95-110: Vault of Hereditas heists===
+[[File:Vault of Hereditas.png|right|250px]]
+At level 95 Thieving, players can begin [[heists]]. Heists are active, route- and timing-focused content where players build up loot by stealing from chests/safes and other sources while avoiding guards, traps, and hazards. Experience rates vary depending on completion speed, route choice, and mistakes. Heists award loot points into the [[stolen goods]] bag received on entry. The bag holds up to 500 loot points. 
+Upon exiting a heist, stolen goods are removed and Thieving experience and item rewards are granted based on loot obtained. If the heist is exited without looting the relevant rare chest, loot points are halved for experience and rewards. Logging out within a heist resets progress and deletes any loot.
+
+The [[Vault of Hereditas]] heist requires level 95 Thieving to access; the requirement is not boostable. The vault is located within a sealed wing of the [[Kharid-et Dig Site]] and requires completion of the [[Breaking the Seal]] mystery to access. Players must speak to [[Liara]] outside the entrance before entering.
+
+See [[Vault of Hereditas/Strategies]] for route details and recommended setups. Safes require {{sc|Thieving|102}} to open; the [[stethoscope]] or [[master thief's stethoscope]] increases safe opening speed. [[Crevice (Vault of Hereditas)|Crevices]] require {{sc|Agility|72}} and are required for some loot sources/shortcuts. The base experience is 400 per loot; the total loot points available is 535 (with slightly more possible via multiple loot procs). There is a 500-point cap, so not all sources must be looted to reach this. Loot point penalties for being caught/expelled are reduced by the [[Thieving master cape]] perk. 
+
+At level 95, players can earn roughly 150,000 base experience per run, equivalent to about 900,000 experience per hour if completing runs in 10 minutes. When incorporating safes at level 98 with boosting, players can earn roughly 250,000 base experience per run, equivalent to about 1,000,000 experience per hour if completing runs in 15 minutes. From level 102, with everything fully looted, base experience nears 360,000 per 15 minute run, equalling 1,440,000 xp/hr.
+
+===Levels 110-120+: Asuran Arsenal heists===
+[[File:Asuran Arsenal.png|right|250px]]
+The [[Asuran Arsenal]] is a heist requiring level 108 Thieving to access; the requirement is not boostable. It is located on the far south-east shore of [[Anachronia]] in the [[Anachronia Swamp Fortress|Swamp Fortress]]. Players must speak to [[Liara]] outside the entrance to unlock it. Unlike the Vault of Hereditas heist, the Asuran Arsenal contains traps and hazards that can cause damage as well as a loss of loot. Logging out or dying will reset progress and delete any loot; deaths here are unsafe.
+
+It is not recommended to do the Asuran Arsenal from level 108 despite having access, because safes cannot be looted even with boosts, meaning the xp rate drops significantly from level 108 at the Vault of Hereditas.
+
+See [[Asuran Arsenal/Strategies]] for route details and recommended setups. Safes require {{sc|Thieving|114}} to open; the [[stethoscope]] or [[master thief's stethoscope]] increases safe opening speed. [[Rubble (Asuran Arsenal)|Rubble]], [[Crevice (Asuran Arsenal)|crevices]], and the [[Railing (Asuran Arsenal)|railing]] require {{sc|Agility|75}}, {{sc|Agility|85}}, and {{sc|Agility|97}} respectively, and are required for some loot sources/shortcuts. The base experience is 450 per loot. Total loot points available is 625; omitting the optional {{floornumber|2}} and {{floornumber|3}} side rooms can still reach 505 points (cap with minimal additional looting/backtracking).
+
+At levels 108 and 109, players can earn roughly 200,000 base experience per run, equivalent to about 1,200,000 xp/hr if completing runs in around 10 minutes. When incorporating safes at level 110 with boosting, players can earn roughly 420,000 base experience per run, equivalent to about 1,680,000 experience per hour if completing runs in 15 minutes.
+
+==Alternative methods==
+===Pickpocketing (levels 62-120+)===
+For a low-intensity training method you may wish to continue pickpocketing NPCs, progressing to higher level targets as you level up. You will continually pickpocket an NPC until you are caught or until your inventory becomes full. Success chance for pickpocketing is based on the player's Thieving level compared with the target's level requirement, with an opening success boost for a limited number of pickpockets. After those boosted pickpockets, the success chance gradually falls until the player is caught or the pickpocketing chain is reset. Changing target or refreshing [[Crystal Mask]] resets the chain. The [[Calculator:Thieving/Chance|Thieving chance calculator]] can be used to check success chance, AFK duration, experience, and profit for a specific setup. With higher [[Agility]] levels you may loot an NPC multiple times; this gives additional loot but no additional Thieving experience. 
+
+In general, players should move to the highest-level target that they can pickpocket comfortably. Lower-level targets may still be preferable where they have simpler loot, less movement, or better access to success chance boosts. The table below lists pickpocketing targets that provide a useful experience progression. It omits targets that do not improve experience rates, are mainly useful for specific loot or currency, or have lock-out mechanics that make their practical rates route-dependent. The listed rates assume 2,000 uninterrupted successful pickpockets per hour, with no experience boosts, bonus experience, banking, movement, failures, or time spent refreshing buffs. 
+
+{| class="wikitable sortable align-right-1 align-left-2 align-right-3"
+!Level
+!Target
+!Base XP/hr
+|-
+|55
+|[[Knight of Ardougne]]<ref group="p" name="*"/> or [[Bandit (Pollnivneach)|Bandit]]
+|87,400
+|-
+|64
+|[[Wizards' Tower mage]]
+|113,000
+|-
+|65
+|[[Menaphite thug]] or [[Watchman (Yanille)|Watchman]]
+|115,800
+|-
+|70
+|[[Paladin]]<ref group="p" name="*"/>
+|133,200
+|-
+|75
+|[[Gnome]]<ref group="p" name="†"/>
+|174,400
+|-
+|78
+|[[Archaeologist]]<ref group="p" name="†"/>
+|189,600
+|-
+|80
+|[[Hero]]<ref group="p" name="†"/>
+|215,600
+|-
+|83
+|[[Crux Eqal Knight]]
+|222,800
+|-
+|85
+|[[Elf]] ([[Lletya]])
+|256,800
+|-
+|90
+|[[Trader]]
+|291,000
+|-
+|100
+|[[Vyrewatch tither]]
+|411,400
+|-
+|102
+|[[Goebie scavenger]]
+|413,800
+|-
+|104
+|[[Menaphos market guard]]
+|436,800
+|-
+|106
+|[[Wizards' Tower master mage]]
+|483,800
+|-
+|108
+|[[Archaeology professor]]
+|495,400
+|-
+|111
+|[[TzHaar-Hur trader]]
+|544,200
+|-
+|113
+|[[Fairy trader]]
+|554,000
+|-
+|118
+|[[Vyrelord consumer]]/[[Vyrelady consumer]]
+|628,600
+|}
+<references group="p">
+<ref name="*">These targets have simple stackable loot, reducing the need to bank while training.</ref>
+<ref name="†"> These targets give useful loot for some players, but the inventory may fill without a [[Thieving cape]] or regular banking.</ref>
+</references>
+
+===Balthazar Beauregard's Big Top Bonanza===
+[[File:Circus hud.png|right|300px]]
+[[File:Water tank escape.gif|thumb|right|A player performing the water tank escape trick.]]
+Players can do a Thieving performance at the [[Balthazar Beauregard's Big Top Bonanza|Circus]] [[Distraction and Diversion]] once per week if they have completed the [[Some Like It Cold]] quest. To enter the circus the player must gain a [[circus ticket]] from the [[ticket vendor]], which is randomly located in one of 12 possible locations each week. Players can start their Thieving performance by standing on the star next to [[Teddy]].
+
+During the performance players have 5 attempts to perform up to 5 different tricks. Thieving experience is received upon the first successful attempt of each trick that the player performs: repeating a trick more than once does not grant additional experience. Each trick has a recommended Thieving level to attempt; however this level is not required in order to perform the trick, as it is possible to successfully perform or fail to perform a trick at any Thieving level. It may take several attempts for a trick is successfully performed. However, when a player performs a trick that has a higher recommended Thieving level than they currently have, the experience received will be the same as that given for performing a trick with half the recommended Thieving level, rounded down.
+
+To gain the most experience from the Thieving performance players should begin by performing the highest recommended level trick for their current Thieving level, and work down to the trick with a recommended level half of their current Thieving level. After this players should perform any tricks with a recommended Thieving level which is greater than their current Thieving level and then finally perform any tricks with a recommended level of less than half of their current Thieving level. The Distraction and Diversion's interface will display the recommended Thieving level for the performance's tricks, as well as show which tricks the player has performed successfully. Players can receive a total of 14,260 experience, in about 45 seconds, if they successfully perform all 5 tricks with level 90 Thieving or higher. With completion of the [[Back to the Freezer]] quest players may gain up to 1.5 times as much experience from each trick, at level 99.
+
+{| class="wikitable"
+!Name of trick
+!Recommended Thieving level
+!Experience
+|-
+|Pretend Levitate
+|50
+|2,206
+|-
+|Card Trick
+|60
+|2,647
+|-
+|Flowers from Sleeves
+|70
+|2,794
+|-
+|Rabbit from Hat
+|80
+|3,088
+|-
+|Water Tank
+|90
+|3,525
+|-
+|}
+
+
+==Useful equipment==
+The [[Calculator:Thieving/Chance|Thieving success chance calculator]] can be used to work out your success rate while Thieving based on your level and the boosts available to you. 
+
+{| class="wikitable sortable align-center-1 align-center-4 align-center-6"
+! colspan="2" style="min-width: 200px;" | Item
+! Effect
+! Slot
+! class="unsortable" | Description
+! Requirements
+|- class="sortbottom"
+! colspan="6" | High priority
+|-
+| data-sort-value="Black ibis outfit" | {{nowrap|{{plinkp|Black ibis mask}} {{plinkp|Black ibis body}}<br>{{plinkp|Black ibis legs}} {{plinkp|Black ibis boots}}}}
+| [[Black ibis outfit]]
+| +1 to 5% XP
+| {{nowrap|{{plinkp|Worn equipment|pic=Head slot|size=30}} {{plinkp|Worn equipment|pic=Torso slot|size=30}}<br>{{plinkp|Worn equipment|pic=Legs slot|size=30}} {{plinkp|Worn equipment|pic=Feet slot|size=30}}}}
+| Provides a 1% experience boost per piece of the outfit worn. Wearing a full set will give an extra 1% bonus experience, for 5% bonus experience in total. Items from the outfit can very rarely be found while looting urns and sarcophagi within the [[Pyramid Plunder]] minigame. 
+| {{sc|Thieving|21}}
+|-
+| {{plinkp|Exoskeleton headband}}{{plinkp|Exoskeleton torso}}{{plinkp|Exoskeleton legs}}{{plinkp|Exoskeleton bracers}}
+| [[Trahaearn exoskeleton set]]
+| 10% chance of avoiding being stunned and damaged following an unsuccessful pickpocketing attempt.
+| {{plinkp|Head slot|size=30}} {{plinkp|Torso slot|size=30}}<br>{{plinkp|Legs slot|size=30}} {{plinkp|Gloves slot|size=30}}
+| If the player owns pieces of the black ibis outfit, then they will receive their increased base experience effects while wearing the exoskeleton set. If the player has at least level 75 Thieving and level 75 Hunter, then they will gain a 5% increased chance of success when pickpocketing with the exoskeleton bracers equipped (this effect is equivalent to that given by equipping gloves of silence, so it is recommended that players use the bracers instead of gloves of silence if they are able to do so).
+| [[Plague's End]]
+|-
+| data-sort-value="Camouflage outfits" | {{plinkp|Desert camouflage head}} {{plinkp|Keldagrim camouflage head}} {{plinkp|Prifddinas camouflage head}} {{plinkp|Master camouflage head}}
+| [[Camouflage outfit]]s
+| 5% chance to double pickpocket (gives additional loot but no additional XP)<br>5% chance to avoid being stunned when pickpocketing<br>The master outfit increases these chances to 7%. 
+| {{plinkp|Head slot|size=30}} {{plinkp|Torso slot|size=30}}<br>{{plinkp|Legs slot|size=30}} {{plinkp|Gloves slot|size=30}}<br>{{plinkp|Feet slot|size=30}}
+| Acts as the [[Trahaearn exoskeleton set]] after completing [[Plague's End]]. It acts as gloves of silence when players are wearing the full set, as well as having 75 Hunter and 75 Thieving. Uses the [[black ibis outfit]]'s 5% experience boosting benefit if owned and worn once.
+| {{sc|Thieving|80}}<br>{{sc|Invention|20}}
+|-
+| {{plinkt|pic=Ardougne Tasks|Ardougne achievements|size=30}}
+| +10% pickpocketing success chance
+| {{NA}}
+| Completing the [[Medium Ardougne achievements]] (only within [[Ardougne]]) and the [[Hard Ardougne achievements|hard]] and [[Elite Ardougne achievements|elite Ardougne achievements]] (anywhere) provide a flat <math>+10%</math> to pickpocketing [[Thieving#Success chance|success chance]].
+| [[Ardougne achievements]]
+|-
+! colspan="6" | Low priority
+|-
+| {{plinkt|Finger discount|link=Dodgy Derek's Dirty Deals#Reward shop|Finger discount|pic=Thieving|size=30}}
+| +2 to 10% Thieving success chance
+| {{NA}}
+| Increases a player's chance of thieving successfully by 2% per rank, up to 10% at rank 5. Ranks are bought from [[Dodgy Derek's Dirty Deals]] using [[pilfer points]].
+| [[Buyers and Cellars]]
+|-
+| {{plinkp|Magpie pouch}}  
+| [[Magpie]]
+| +3 invisible Thieving levels
+| {{plinkp|Summoning|size=30}}
+| Using the special move grants a temporary boost of +2 Thieving levels.
+| {{sc|Summoning|47}}
+|-
+| {{plinkp|Abyssal lurker pouch}}  
+| [[Abyssal lurker]]
+| +4 temporary Thieving levels (scroll)
+| {{plinkp|Summoning|size=30}}
+| Using their special move grants a temporary boost of +4 Thieving levels.
+| {{sc|Summoning|62}}
+|-
+| [[File:Crystal Mask icon.png|30px]]
+| [[Crystal Mask]]
+| +15% pickpocketing success chance
+| {{plinkp|Magic|size=30}}
+| For 5 minutes after it is cast, Crystal Mask increases the player’s chance of pickpocketing successfully by 15%. Recasting the spell while pickpocketing resets the player's pickpocketing target, allowing the higher opening success chance to be refreshed without changing NPCs.
+| [[The Light Within]]<br>{{sc|Magic|90}}
+|-
+| {{plinkt|Light Form|size=30}}
+| Crystal Mask grants +30% pickpocketing success chance
+| {{plinkp|Prayer|size=30}}
+| Enhances the effects of Seren-aligned spells while it is activated, to further increase their chance of pickpocketing successfully to 30%. Players will need to consume around 53 doses of [[prayer potion]] per hour, with level 99 Prayer, to maintain the [[prayer points]] required to keep Light Form activated. Use of [[prayer renewal]] potions can be used to help regain prayer points. Additionally, players can use [[Grace of the elves]] to further cut [[Light Form]]'s cost in half, or to 0 per minute with the Dark Facet of Grace enchantment unlocked. The [[holy scarab]] familiar will also reduce the prayer drain rate by 50% for 64 minutes.
+| [[The Light Within]]
+|-
+| {{plinkt|Ring of Vitur}}
+| +5% pickpocketing success chance
+| {{plinkp|Ring slot|size=30}}
+| Increase players' success chance while pickpocketing (and hunting) by 5% while it is equipped. It also prevents aggression from [[vyrewatch]], which frees up slots from normal protection outfits, allowing for other thieving outfits to be equipped (i.e. [[master camouflage outfit]]).
+| None
+|- class="sortbottom"
+| {{plinkt|Gloves of silence}}
+| +5% pickpocketing success chance
+| {{plinkp|Gloves slot|size=30}}
+| Gloves of silence are degraded each time that the player is unsuccessful in a pickpocketing attempt and they are destroyed after 62 failures from when they are new. If a player has multiple gloves of silence then they will all display the same status when their condition is checked.
+| {{sc|Hunter|54}}
+|-
+| {{plinkt|Soul-in-a-box}}
+| +2% pickpocketing success chance
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| Used to summon a [[distracting soul]], which increases the chance to pickpocket successfully by 2% when within 10 tiles of the distracting soul. Each Distracting Soul costs 100 charges from the [[charge pack]] and lasts for 1 minute. 
+| [[Nomad's Elegy]]
+|-
+| {{plinkt|Featherfingered necklace}}
+| 10% chance to avoid being stunned
+| {{plinkp|Neck slot|size=30}}
+| Gives player a 10% chance to take no damage and avoid being stunned while pickpocketing. The necklace contains 10 charges and can be made by enchanting an [[opal necklace]] or bought from the [[Grand Exchange]] for {{NoCoins|{{GEP|Featherfingered necklace (new)}}|c}}.
+| None
+|-
+| {{Perk link|Oblivious|link=no}}
+| [[Oblivious]]
+| Longer AFK
+| {{plinkp|Invention|size=30}}
+| Increases the number of successive pickpockets the player can make before the target starts to get more suspicious, extending low-attention pickpocketing.
+| {{sc|Invention|1}}
+|-
+| {{plinkt|Sticky Fingers|size=30}}
+| Increased loot
+| {{plinkp|Relic power|pic=Monolith energy icon|size=30}}
+| Increases the rate of auto-pickpocketing by 50%, from 1.8 seconds (3 game ticks) to 1.2 seconds (2 game ticks). Each pickpocket gives 33% less experience. The suspicion increase per attempt is reduced while this relic is active.
+| {{sc|Archaeology|84}}
+|-
+| {{plinkt|Pickpocketing bag}}
+| Augmentable tool
+| {{plinkp|Main hand slot|size=30}}
+| Augmented with 2 gizmo slots.
+| {{sc|Thieving|71}}<br>{{sc|Invention|22}}
+|-
+| {{plinkt|Mushroomy pickpocketing bag}}
+| Augmentable tool
+| {{plinkp|Main hand slot|size=30}}
+| +5% chance to increase auto-pickpocketing speed by 0.6 seconds. Augmented with 2 gizmo slots.
+| {{sc|Thieving|81}}<br>{{sc|Invention|2=82}}
+|-
+| {{plinkt|Thieving cape}}
+| Notes pickpocketing loot
+| {{plinkp|Back slot|size=30}}
+| The Thieving cape is obtained at Thieving level 99 and notes almost all items obtained from pickpocketing, which can greatly reduce the need for banking items.
+| {{sc|Thieving|99}}
+|-
+| [[File:"Time engram".png]]
+| [[Time engram]]
+| Extra loot
+| {{NA}}
+| While active in the [[Memorial to Guthix]], pickpicketing will provide [[Memory shard]]s in addition to normal loot.
+| [[Memorial to Guthix]]
+|-
+| {{plinkt|Enhanced Excalibur}}
+| Augmentable off-hand<br>Healing
+| {{plinkp|Off-hand slot|size=30}}
+| Heals 20% of total life points over 20 seconds and has a cooldown of 5 minutes and the Elite Enhanced Excalibur heals 40% of total life points over 40 seconds. It is only useful when pickpocketing targets that can damage the player. Can also be augmented to make use of perks such as [[Wise]] for extra experience.
+| [[Seers' Village achievements]]
+|}
+
+===Generic experience boosts===
+Most experience-boosting effects that apply to all skills also apply to Thieving. This includes but is not limited to the following boosts: 
+{{Generic experience boosts|inspire=love}}
+
+==Quests for Thieving experience==
+{{Main|Quests/Experience rewards#Thieving}}
+<!-- Edit at Template:Thieving Experience Rewards table -->
+{{Thieving Experience Rewards table}}
+
+==Money-making using the Thieving skill==
+{| class="wikitable sortable autosort=2,d align-right-2 align-right-4 align-center-5"
+|+ Thieving [[money making guide]]s
+!Method
+!Profit
+!Levels
+!Experience
+!Members
+|-
+<!-- Needs to be fixed so the members column is not retained -->
+{{#dpl:
+|namespace=
+|uses=Template:Mmgtable
+|titlematch=%Thieving%¦%Pickpocket%¦%Steal%
+|include={Mmgtable}/row2
+|format=,,\n
+|allowcachedresults=true
+}}
+|}
+
+==References==
+{{Reflist}}
+
+{{Training guides}}
+[[Category:Thieving]]

@@ -1,0 +1,1576 @@
+{{External|os}}
+{{toc|right|limit=2}}
+[[File:Farming.png|left]]
+This guide describes the most effective methods to train the [[Farming]] skill. Farming is a gathering skill which mostly involves the player planting [[seeds]] in [[Farming/Patch locations|Farming patches]] that are found throughout RuneScape, or raising animals in their [[player-owned farm]] and at the [[Anachronia Dinosaur Farm]]. 
+
+When planting crops, they grow in real time through differing numbers of [[Farming#Mechanics|growth cycles]]. Once a crop is fully grown, the player may check its health to claim experience, and begin harvesting the crop for resources. Plants may become [[Farming#Disease and death|diseased]] over the course of their growth and will halt their growth until cured. To prevent crops from becoming diseased, [[G.A.G.|gardeners]] may be paid to watch over some plants; noted items can be used to save inventory space and time. Some farming patches do not have a gardener nearby, meaning that it is up to the player themselves to take care of the plant. The player can reduce the crop's chance of becoming diseased by applying [[compost]], [[supercompost]] or [[ultracompost]]. These three composts can also increase the yield of some crops. Most, if not all farming patches also have a [[tool leprechaun]] (or [[tool elf|elves]] in the [[Tirannwn]] region) nearby, who can store some farming equipment and also note various produce for free.
+
+A considerable amount of Farming experience is obtained from checking a fully grown trees' health, so levelling the Farming skill is most commonly done via "farm runs". A farm run involves the player quickly visiting as many patches of a particular type as possible to check the health of fully grown crops, remove them and replant new crops in their place. Farming training typically involves farm runs of trees, fruit trees and other special trees once the ability to plant these has been unlocked.
+
+Additionally, the [[player-owned farm]] offers an excellent way to passively train farming with minimal upkeep by raising and tending to animals. [[Beans]] earned from the [[Farmers' Market]] can also help to support more active methods described below.
+
+==Active methods==
+===Manure mound (level 1 - 3,750 XP/hr)===
+[[File:Manure_mound.png|right|200x200px]]
+The [[manure mound]]s at the north-east corner of Granny Potterington's house at the [[Manor Farm]] and at [[Anachronia Dinosaur Farm]] can be continuously dug for 2.5 XP every 2.4 seconds. This is the fastest training method to level 15 (unlocking trees) taking 39 minutes 20 seconds to go from 1-15. 
+
+===Seedicide (level 7 - 20,000 XP/hr | Level 74 - 250,000 XP/hr)===
+[[File:Seedicide detail.png|left|79x79px]]
+[[Seedicide]] is an item which automatically destroys selected seeds dropped by monsters, in exchange for double the experience the player would gain from planting the seeds in a Farming patch. If the player does not have the level required to plant the seeds, however, no Farming experience will be awarded. It can be obtained through playing [[Cabbage Facepunch Bonanza]], buying it from [[Stanley Limelight]] for 360 [[Thaler]] or purchasing from the [[Farmers' Market]] for 10,000 beans.
+
+The seedicide is a good way to passively gain Farming experience without waiting for timed runs, and make some profit on the side. 
+
+There are several monsters that yield significant Farming experience gain through the use of seedicide. The most notable ones are:
+
+* [[Aquanite]]s which can yield up to 160,000 experience an hour at level 91 Farming.
+* [[Vyrelord]]s which are able to drop seeds worth approximately 90,000 to 120,000 experience an hour at level 74 Farming.
+* [[Turoth]]s which can yield up to 130,000-250,000 Farming experience an hour at level 74 Farming.
+
+For lower levels, killing [[tortoise]]s in the northern part of the [[Tree Gnome Stronghold]] can yield approximately 20,000 experience an hour at level 7 Farming and higher.
+
+===Het's Oasis (level 30-86 alternative -15,000 to 100,000 XP/hr)===
+[[Het's Oasis]] is the easiest levelling method requiring no special items or unlocks and is more profitable yielding several [[Golden roses]] per hour from:
+* [[Rose bush]] level 30
+* [[Iris bush]] level 50
+* [[Hydrangea bush]] level 70
+* [[Hollyhock bush]] level 90
+
+Roses can then be used to train hunter and subsequently into various powders such as [[Powder of penance]]. You may also use [[Ultracompost]] or lower to increase the chance for golden roses and thus profit.
+
+===Foraging rumberry bushes (level 86 - 30,000 XP/hr)===
+There are several rumberry bushes on the south-western part of [[Tuai Leit]] in The Arc. The Arc can be accessed after completing the [[Impressing the Locals]] quest. Rumberry bushes can be harvested at level 86 Farming and give around 30,000 experience an hour. While harvesting from them players will gain rumberries and, on rare occasions, a rumberry seed. Players can be pricked by a thorn while foraging from the bushes: this interrupts the harvesting and causes the players to have to re-click the bushes.
+
+===Foraging mushroom clusters (level 94 - 50,000 XP/hr)===
+[[File:Mushroom cluster.png|right|200x200px]]
+Mushroom clusters are a Farming resource that can be found in The Arc region after completing the [[Impressing the Locals]] quest:
+
+* '''[[The Islands That Once Were Turtles]] and [[Goshima]]:'''
+** at level 90 Farming, 30,000 experience an hour
+** at level 99 Farming with 700 chimes an hour. Yields 25-30 every 4-5 minutes with 1 minute replenish wait time.
+* '''Randomly on some [[Uncharted Isles]]:'''
+** at level 94 Farming, 50,000 experience an hour
+** at level 99 Farming with 1200 chimes an hour. Limit is 100 a day for each cluster.
+
+Completion of the [[Flag Fall]] miniquest allows the player to claim an uncharted isle and return to it; is also required to hunt clusters effectively. To find mushroom clusters on Uncharted Isles, the player must first gain some chimes from skilling in The Arc so that they can purchase the supplies required to voyage to Uncharted Isles. Supplies can be purchased from Rosie. When the player finds an Uncharted Isle with mushroom clusters then they can claim the island using a claim island flag. Once an uncharted isle is claimed the player may return to it for the price of 3 supplies per voyage: 5 supplies per day can be claimed for free from the box next to Rosie, capped at 10 days' worth of missed claims.
+
+The mushroom clusters on Uncharted Isles can be harvested at level 94 Farming and yield 100 mushrooms before depleting. While harvesting the clusters players may be pricked by a thorn which deals damage and interrupts their foraging. Having a higher Farming level and using level boosts may reduce the chance of this occurring. At level 99 harvesting mushrooms grants an experience rate equivalent to 50,000 experience an hour. The harvested mushrooms can be sliced into sliced mushrooms and sold for more chimes, or be used as food for player-owned farm zygomites, and players have a 1/400 rate of finding zygomites while picking the clusters. The experience from harvesting mushroom clusters can further be bolstered by completing contracts given by Sojobo (contracts) on Waiko or via a Contract contact on an uncharted isle. Players may complete up to 3 contracts daily, and may purchase upgrades from Boni for a maximum of 7 daily contracts. Doing contracts, however, requires chimes to be able to reroll contracts until satisfactory Farming ones are assigned.
+
+===Supreme growth potions===
+To level up quickly, players can use [[supreme growth potions]] to instantly grow crops to their harvesting stage. This method is particularly useful during [[Double XP]]. However, it requires an ample supply of [[beans]] to buy the potions, which is why it's only recommended for players with a high level in Farming.
+
+====Tombshrooms (level 109)====
+[[File:Tombshroom detail.png|left|79x79px]]
+At level 109 Farming players can begin planting [[tombshroom]]s. All tombshrooms are harvested in one tick and are stackable, hence not much inventory space is required. With harvesting all at once, the base experience received is 9,032.4 regardless of how many are harvested since it is not received per item like other farming methods.
+
+''Steps to take''
+# Rake patch to remove [[weeds]] if weeds are present.
+# Overload on [[torstol incense sticks]], and activate the [[Brassica primer]] .
+# Use spore on the patch.
+# Apply [[Supreme growth potion (sundry)|sundry potion]] and pick the tombshroom
+# Repeat immediately steps 3 and 4 until boosts run out.
+
+* [[Master farmer's outfit]] - Benefits listed above.
+* [[Decorated farming urn]]s + [[urn enhancer]] - Extra 1,750 xp per 7,000 base xp gained.
+
+{| class="wikitable sortable"
+! colspan="2" | Boosts
+! Value per bean
+|-
+| colspan="2" | Base
+| {{Coins|({{GEP|Tombshroom}}*22.5-{{GEP|Tombshroom spore}})/1000 round 2}}
+|-
+! {{plinkp|Farm totem|pic=Gloomshroom zygomite}}
+| [[Farm totem|Uncapped Potential (tier 1)]]
+| {{Coins|({{GEP|Tombshroom}}*22.5*1.07-{{GEP|Tombshroom spore}})/1000 round 2}}
+|-
+! {{plinkp|Farm totem|pic=Gloomshroom zygomite}}{{plinkp|Farm totem|pic=Gloomshroom zygomite}}
+| [[Farm totem|Uncapped Potential (tier 2)]]
+| {{Coins|({{GEP|Tombshroom}}*22.5*1.1-{{GEP|Tombshroom spore}})/1000 round 2}}
+|-
+! {{plinkp|Morytania legs 4}}
+| [[Morytania achievements#Elite achievements|Elite Morytania achievements]] completed
+| {{Coins|({{GEP|Tombshroom}}*22.5*2-{{GEP|Tombshroom spore}})/1000 round 2}}
+|-
+! {{plinkp|Morytania legs 4}}{{plinkp|Farm totem|pic=Gloomshroom zygomite}}
+| [[Morytania achievements#Elite achievements|Elite Morytania achievements]] completed 
+[[Farm totem|Uncapped Potential (tier 1)]]
+| {{Coins|({{GEP|Tombshroom}}*22.5*2*1.07-{{GEP|Tombshroom spore}})/1000 round 2}}
+|-
+! {{plinkp|Morytania legs 4}}{{plinkp|Farm totem|pic=Gloomshroom zygomite}}{{plinkp|Farm totem|pic=Gloomshroom zygomite}}
+| [[Morytania achievements#Elite achievements|Elite Morytania achievements]] completed 
+[[Farm totem|Uncapped Potential (tier 2)]]
+| {{Coins|({{GEP|Tombshroom}}*22.5*2*1.1-{{GEP|Tombshroom spore}})/1000 round 2}}
+|-
+| colspan="2" | With above and [[gloomshroom zygomite]]s chance
+| {{Coins|({{GEP|Tombshroom}}*22.5*2*1.1-{{GEP|Tombshroom spore}}+({{GEP|Gloomshroom zygomite (unchecked)}}*(1/50)))/1000 round 2}}
+|-
+| colspan="2" | With above and [[harmony moss]] via [[perfect plus potion]]
+| {{Coins|({{GEP|Tombshroom}}*22.5*2*1.1-{{GEP|Tombshroom spore}}+({{GEP|Gloomshroom zygomite (unchecked)}}*(1/50))+{{GEP|Harmony moss}}*(1/20))/1000 round 2}}
+|-
+| colspan="2" | With above and [[Tirannwn quiver 3]] or [[Tirannwn quiver 4|4]]
+| {{Coins|({{GEP|Tombshroom}}*22.5*2*1.1-{{GEP|Tombshroom spore}}+({{GEP|Gloomshroom zygomite (unchecked)}}*(1/50))+{{GEP|Harmony moss}}*1.1*(1/20))/1000 round 2}}
+|}
+
+====Guarana trees (level 107) and carambola trees (level 113)====
+[[File:Supreme growth potion.gif|thumb|right|300px|Using a supreme growth potion to instantly grow a fruit tree]]
+The candidate fruit trees used for this method is [[guarana tree]]s and [[carambola tree]]s, as they are the second highest and highest level fruit tree, grant plenty of experience and their seeds cost {{NoCoins|{{GEP|Guarana seed}}|c}} and {{NoCoins|{{GEP|Carambola seed}}|c}} respectively.
+
+''Steps to take, carambola trees as an example:''
+# Purchase {{plink|Supreme growth potion (fruity)}} from the Farmer's market using Beans.
+# Prepare {{plink|Carambola seedling (w)}} from {{plink|Carambola seed}}s which can be purchased off the Grand Exchange.
+# Wear a charged {{plink|Grace of the elves}} or carry {{plink|Magic notepaper}} for the produce.
+# Go to the fruit tree patch in [[Prifddinas]] when the [[Voice of Seren]] is in the [[Meilyr District]], and plant the sapling, use the supreme growth potion on the tree, and harvest it.
+## Repeat this step as many times as needed. 
+## Compost of any tier is not required because trees grown with supreme growth potions can never get diseased.
+
+==Patches==
+===How to farm a patch===
+:''Required items'': 3 seeds per allotment patch or a sapling for a tree patch and teleports.
+:''Optional items'': [[Supercompost]]/[[Fertile Soil]] and payments.
+
+# Rake patch to remove [[weeds]], if weeds are present, ''or'', if seeds have been planted previously, remove dead/check health and harvest from fully grown plant. Harvested crops may be used on tool leprechauns to note them, to free up inventory space. Weeds can be automatically removed by the nearby gardener if the player has completed [[A Fairy Tale III - Battle at Ork's Rift]] and has opted for the feature.
+# Treat empty patch with supercompost (optional but highly recommended).
+# Use seeds or sapling on the patch
+# Pay farmer to watch crops (only for a few crops)
+
+===Allotments===
+[[File:Sweetcorn plant (stage 6).png|right|79x79px]]
+There are four main allotments that contain two allotment patches, as well as a flower patch and herb patch. An additional single allotment patch is located at [[Taverley]], that can only be used to grow [[potatoes]]. [[Head Farmer Jones]] will always protect this patch and potatoes to always recover from disease. '''Three''' seeds are required for each allotment patch. In addition to having the option of paying gardeners to look after them, allotment patches may be protected from disease if specific '''fully grown''' flowers are planted at nearby flower patches.
+
+{| class="wikitable sortable" style="text-align:center;"
+! rowspan="2" data-sort-type="number" | Level
+! rowspan="2" | Seed
+! rowspan="2" | Growth time
+! rowspan="2" | GP per patch
+! rowspan="2" | XP per patch
+! colspan="2" | Protection
+! rowspan="2" | GP/XP<br>(protected)
+|-
+! Flower<ref name="allot-protect" group="f">All allotment crops can be protected by a nearby fully grown [[Lily (Farming)|white lily]].</ref>
+! Farmer
+|-
+| {{scm|Farming|1}}
+| {{plink|Potato seed}}
+| 40 minutes
+(4 {{x}} 10 minutes)
+| {{coins|-{{GEP|Potato seed}}}} {{x}} 3
+| {{fe|8+(9*10)}}<br>
+(8 for planting and 9 {{x}} 10 for harvesting)
+| {{plink|Marigolds}}
+| {{plinkp|Compost}}<br>
+2 buckets of [[compost]]<br>
+{{coins|-{{GEP|Compost|2}}}}
+| {{coins|(9*{{GEP|Raw potato|10}} - 9*{{GEP|Potato seed|3}} - 9*{{GEP|Supercompost}} - 9*{{GEP|Compost|2}}) / (9*26+9*8+9*(9*10))}}
+|-
+| {{scm|Farming|5}}
+| {{plink|Onion seed}}
+| 40 minutes
+(4 {{x}} 10 minutes)
+| {{coins|-{{GEP|Onion seed}}}} {{x}} 3
+| {{fe|9.5+(10.5*10)}}<br>
+(9.5 for planting and 10.5 {{x}} 10 for harvesting)
+| {{plink|Marigolds}}
+| {{plinkp|Potatoes (10)}}<br>
+Sack of [[potatoes]]<br>
+{{coins|-{{GEP|Potatoes (10)}}}}
+| {{coins|(8*{{GEP|Onion|10}} - 8*{{GEP|Onion seed|3}} - 8*{{GEP|Supercompost}} - 8*{{GEP|Potatoes (10)}}) / (8*26+8*9.5+8*(10.5*10))}}
+|-
+| {{scm|Farming|7}}
+| {{plink|Cabbage seed}}
+| 40 minutes 
+(4 {{x}} 10 minutes)
+| {{coins|-{{GEP|Cabbage seed}}}} {{x}} 3
+| {{fe|10+(11.5*10)}}<br>
+(10 for planting and 11.5 {{x}} 10 for harvesting)
+| {{plink|Rosemary}}
+| {{plinkp|Onions (10)}}<br>
+Sack of [[onions]]<br>
+{{coins|-{{GEP|Onions (10)}}}}
+| {{coins|(8*{{GEP|Cabbage|10}} - 8*{{GEP|Cabbage seed|3}} - 8*{{GEP|Supercompost}} - 8*{{GEP|Onions (10)}}) / (8*26+8*10+8*(11.5*10))}}
+|-
+| {{scm|Farming|12}}
+| {{plink|Tomato seed}}
+| 40 minutes<br>
+(4 {{x}} 10 minutes)
+| {{coins|-{{GEP|Tomato seed}}}} {{x}} 3
+| {{fe|12.5+(14*10)}}<br>
+(12.5 for planting and 14 {{x}} 10 for harvesting)
+| {{plink|Marigolds}}
+| {{plinkp|Cabbages (10)}}<br>
+2 sacks of [[cabbages (sack)|cabbages]]<br>
+{{coins|-{{GEP|Cabbages (10)|2}}}}
+| {{coins|(8*{{GEP|Tomato|10}} - 8*{{GEP|Tomato seed|3}} - 8*{{GEP|Supercompost}} - 8*{{GEP|Cabbages (10)|2}}) / (8*26+8*12.5+8*(14*10))}}
+|-
+| {{scm|Farming|20}}
+| {{plink|Sweetcorn seed}}
+| 50 minutes<br>
+(5 {{x}} 10 minutes)
+| {{coins|-{{GEP|Sweetcorn seed}}}} {{x}} 3
+| {{fe|17+(19*10)}}<br>
+(17 for planting and 19 {{x}} 10 for harvesting)
+| {{plink|Scarecrow}}
+| 10 {{x}} {{plink|Jute fibre}}s<br>
+{{coins|-{{GEP|Jute fibre|10}}}}
+| {{coins|(8*{{GEP|Sweetcorn|10}} - 8*{{GEP|Sweetcorn seed|3}} - 8*{{GEP|Supercompost}} - 8*{{GEP|Jute fibre|10}}) / (8*26+8*17+8*(19*10))}}
+|-
+| {{scm|Farming|31}}
+| {{plink|Strawberry seed}}
+| 1 hours
+(6 {{x}} 10 minutes)
+| {{coins|-{{GEP|Strawberry seed}}}} {{x}} 3
+| {{fe|26+(29*10)}}<br>
+(26 for planting and 29 {{x}} 10 for harvesting)
+| {{NA}}
+| 1 {{x}} {{plink|Apples (5)}}<br>
+{{coins|-{{GEP|Apples (5)}}}}
+| {{coins|(8*{{GEP|Strawberry|10}} - 8*{{GEP|Strawberry seed|3}} - 8*{{GEP|Supercompost}} - 8*{{GEP|Apples (5)}}) / (8*26+8*26+8*(29*10))}}
+|-
+| {{scm|Farming|47}}
+| {{plink|Watermelon seed}}
+| 1 hour, 10 minutes
+(7 {{x}} 10 minutes)
+| {{coins|-{{GEP|Watermelon seed}}}} {{x}} 3
+| {{fe|48.5+(54.5*10)}}<br>
+(48.5 for planting and 54.5 {{x}} 10 for harvesting)
+| {{plink|Nasturtiums}}
+| 10 {{x}} {{plink|Curry leaf|txt=Curry leaves}}<br>
+{{coins|-{{GEP|Curry leaf|10}}}}
+| {{coins|(8*{{GEP|Watermelon|10}} - 8*{{GEP|Watermelon seed|3}} - 8*{{GEP|Supercompost}} - 8*{{GEP|Curry leaf|10}}) / (8*26+8*48.5+8*(54.5*10))}}
+|-
+| {{scm|Farming|80}}
+| {{plink|Snape grass seed}}
+| 3 hours, 20 minutes
+(5 {{x}} 40 minutes)
+| {{coins|-{{GEP|Snape grass seed}}}} {{x}} 3
+| {{fe|175+(80*10)}}<br>
+(175 for planting and 80 {{x}} 10 for harvesting)
+| {{NA}}
+| 15 {{x}} {{plink|Dwellberries}}<br>
+{{coins|-{{GEP|Dwellberries|15}}}}
+| {{coins|(8*{{GEP|Snape grass|10}} - 8*{{GEP|Snape grass seed|3}} - 8*{{GEP|Supercompost}} - 8*{{GEP|Dwellberries|15}}) / (8*26+8*175+8*(80*10))}}
+|-
+| {{scm|Farming|87}}
+| {{plink|Sunchoke seed}}
+| 3 hours, 20 minutes
+(5 {{x}} 40 minutes)
+| {{coins|-{{GEP|Sunchoke seed}}}} {{x}} 3
+| {{fe|208+(95*1)}}<br>
+(208 for planting and 95 {{x}} 1 for harvesting)
+| {{NA}}
+| 15 {{x}} {{plink|Yanillian hops}}<br>
+{{coins|-{{GEP|Yanillian hops|15}}}}
+| {{coins|(-8*{{GEP|Sunchoke seed|3}} - 8*{{GEP|Supercompost}} - 8*{{GEP|Yanillian hops|15}}) / (8*26+8*208+8*(95*1))}}
+|-
+| {{scm|Farming|93}}
+| {{plink|Fly trap seed}}
+| 3 hours, 20 minutes
+(5 {{x}} 40 minutes)
+| {{coins|-{{GEP|Fly trap seed}}}} {{x}} 3
+| {{fe|225+(50*1)}}<br>
+(225 for planting and 50 {{x}} 1 for harvesting)
+| {{NA}}
+| 15 {{x}} {{plink|Cadava berries}}<br>
+{{coins|-{{GEP|Cadava berries|15}}}}
+| {{coins|(-8*{{GEP|Fly trap seed|3}} - 8*{{GEP|Supercompost}} - 8*{{GEP|Cadava berries|15}}) / (8*26+8*225+8*(50*1))}}
+|}
+<references group="f" />
+
+{|
+|-
+| Experience gain and cost values are based on:
+
+* Using buckets of supercompost to fertilise patches
+* Obtaining a yield of 10 produce on average (1 for Sunchoke and Fly trap seeds)
+* Paying a farmer to protect crops
+| style="width:2em;" |
+| Monetary gain and cost values are based on:
+
+* Buying seeds and selling harvested crops at current Gold Exchange prices
+* Buying [[supercompost]] at current Gold Exchange price: {{coins|{{GEP|Supercompost}}}}
+* A 14% chance of dying if not protected
+|}
+
+{| class="wikitable"
+|+ Patch locations
+| [[Falador]], south of Falador and north of [[Port Sarim]]
+| West of [[Port Phasmatys]]
+| North of [[Catherby]]
+| North of [[Ardougne]]
+| [[Taverley]] - single patch (potatoes only)
+|-
+| {{Map|mtype=square|x=3055|y=3309|width=200|height=200}}
+| {{Map|mtype=square|x=3601|y=3526|width=200|height=200}}
+| {{Map|mtype=square|x=2788|y=3464|width=200|height=200}}
+| {{Map|mtype=square|x=2663|y=3375|width=200|height=200}}
+| {{Map|mtype=square|x=2891|y=3467|width=200|height=200}}
+|-
+|
+* Cabbage-port using [[Explorer's ring 3]] or better
+* [[Draynor lodestone]] teleport
+* [[Captain's log]] teleport
+|
+* [[Modified farmer's hat]] teleport
+* [[Ectophial]]
+* [[Canifis lodestone]] teleport
+* [[Fairy ring]] (code {{Fairycode|ALQ}})
+|
+* [[Catherby lodestone]] teleport
+* [[Camelot teleport]]
+* [[Modified botanist's mask]]
+|
+* Teleport to allotment using [[Ardougne cloak 2]] or better
+* [[Ardougne lodestone]] teleport
+* Teleport to [[Fishing Guild]] with [[Skills necklace]]
+|
+* [[Taverley tablet]]
+* [[Taverley lodestone]] teleport
+* [[Slayer cape]] teleport
+|-
+| [[Elstan]]
+| [[Lyra]]
+| [[Dantaera]]
+| [[Kragen]]
+| [[Head Farmer Jones]]
+|}
+
+===Trees===
+[[File:Magic tree (Farming, growth stage 12).png|right|168x168px]]
+There are eight [[tree patch]]es, although one requires completion of [[Plague's End]] and another requires [[Grove#Tier 2|tier 2 Grove]] in [[Fort Forinthry]].
+
+Tree seeds cannot be directly planted into a tree patch. Instead, they must be added to a [[plant pot]] to create a [[seedling]]. The seedling can then be watered using a [[watering can]] or [[magic watering can]]. After approximately five minutes, the seedling will become a [[sapling]] which can be planted in a tree patch. After planting a sapling the player will be left with an [[plant pot (empty)|empty plant pot]]. Players who do not wish to receive these plant pots can turn on the option "destroy empty plant pots when farming" in the Inventory tab of the Interfaces options. Seedlings and saplings are untradeable. Players wishing to reclaim tree seeds that have been put into plant pots can do so using the right-click "salvage seed" option on a tree sapling, though this has only approximately 75% chance of returning the seed.
+
+{| class="wikitable sortable" style="text-align:center;"
+! data-sort-type="number" | Level
+! Tree
+! Growth time
+! GP per seed
+! XP per seed
+! Payment
+! GP/XP
+(no payments)
+! GP/XP
+(payments)
+|-
+| {{scm|Farming|15}}
+| {{plinkp|Acorn}}<br>
+[[Acorn|Oak tree]]
+| 2 hours, 40 minutes
+(4 {{x}} 40 minutes)
+| {{coins|{{GEP|Acorn}}}}
+| {{fe|14+467.3}}<br>
+(14 for planting; 467.3 for checking health)
+| {{plinkp|Tomatoes (5)}}<br>
+1 [[Tomatoes#(5)|basket of tomatoes]]<br>
+{{coins|{{GEP|Tomatoes (5)}}}}
+| {{coins|(-6*{{GEP|Acorn}} + -6*{{GEP|Plant pot}} + -6*{{GEP|Supercompost}}) / (6*26+6*14+(6*467.3)*86/100)}}
+| {{coins|(-6*{{GEP|Acorn}} + -6*{{GEP|Plant pot}} + -6*{{GEP|Supercompost}} + -6*{{GEP|Tomatoes (5)}}) / (6*26+6*14+6*467.3)}}
+|-
+| {{scm|Farming|30}}
+| {{plinkp|Willow seed}}<br>
+[[Willow seed|Willow tree]]
+| 4 hours
+(6 {{x}} 40 minutes)
+| {{coins|{{GEP|Willow seed}}}}
+| {{fe|25+1456.5}}<br>
+(25 for planting; 1456.5 for checking health)
+| {{plinkp|Apples (5)}}<br>
+1 [[Apples#(5)|basket of apples]]<br>
+{{coins|{{GEP|Apples (5)}}}}
+| {{coins|(-6*{{GEP|Willow seed}} + -6*{{GEP|Plant pot}} + -6*{{GEP|Supercompost}}) / (6*26+6*25+(6*1456.5)*86/100)}}
+| {{coins|(-6*{{GEP|Willow seed}} + -6*{{GEP|Plant pot}} + -6*{{GEP|Supercompost}} + -6*{{GEP|Apples (5)}}) / (6*25+6*1456.5+6*26)}}
+|-
+| {{scm|Farming|45}}
+| {{plinkp|Maple seed}}<br>
+[[Maple seed|Maple tree]]
+| 5 hours, 20 minutes
+(8 {{x}} 40 minutes)
+| {{coins|{{GEP|Maple seed}}}}
+| {{fe|45+3403.4}}<br>
+(45 for planting; 3403.4 for checking health)
+| {{plinkp|Oranges (5)}}<br>
+1 [[Oranges#(5)|basket of oranges]]<br>
+{{coins|{{GEP|Oranges (5)}}}}
+| {{coins|(-6*{{GEP|Maple seed}} + -6*{{GEP|Plant pot}} + -6*{{GEP|Supercompost}}) / (6*26+6*45+(6*3403.4)*86/100)}}
+| {{coins|(-6*{{GEP|Maple seed}} + -6*{{GEP|Plant pot}} + -6*{{GEP|Supercompost}} + -6*{{GEP|Oranges (5)}}) / (6*26+6*45+6*3403.4)}}
+|-
+| {{scm|Farming|60}}
+| {{plinkp|Yew seed}}<br>
+[[Yew seed|Yew tree]]
+| 6 hours, 40 minutes
+(10 {{x}} 40 minutes)
+| {{coins|{{GEP|Yew seed}}}}
+| {{fe|81+7069.9}}<br>
+(81 for planting; 7069.9 for checking health)
+| {{plinkp|Cactus spine}}<br>
+10 [[cactus spine]]s<br>
+{{coins|{{GEP|Cactus spine|10}}}}
+| {{coins|(-6*{{GEP|Yew seed}} + -6*{{GEP|Plant pot}} + -6*{{GEP|Supercompost}}) / (6*26+6*81+(6*7069.9)*86/100)}}
+| {{coins|(-6*{{GEP|Yew seed}} + -6*{{GEP|Plant pot}} + -6*{{GEP|Supercompost}} + -6*{{GEP|Cactus spine|10}}) / (6*26+6*81+6*7069.9)}}
+|-
+| {{scm|Farming|75}}
+| {{plinkp|Magic seed}}<br>
+[[Magic seed|Magic tree]]
+| 8 hours
+(12 {{x}} 40 minutes)
+| {{coins|{{GEP|Magic seed}}}}
+| {{fe|145.5+13768.3}}<br>
+(145.5 for planting; 13,768.3 for checking health)
+| {{plinkp|Coconut}}<br>
+25 [[coconut]]s<br>
+{{coins|{{GEP|Coconut|25}}}}
+| {{coins|(-6*{{GEP|Magic seed}} + -6*{{GEP|Plant pot}} + -6*{{GEP|Supercompost}}) / (6*26+6*145.5+(6*13768.3)*86/100)}}
+| {{coins|(-6*{{GEP|Magic seed}} + -6*{{GEP|Plant pot}} + -6*{{GEP|Supercompost}} + -6*{{GEP|Coconut|25}}) / (6*26+6*145.5+6*13768.3)}}
+|-
+| {{scm|Farming|119}}
+| {{plinkp|Money tree seed}}<br>
+[[Money tree seed|Money tree]]
+| 1 day, 18 hours, 40 minutes
+(4 {{x}} 640 minutes)
+| {{NA}}
+| 61,000
+(1,000 for planting; 60,000 for checking health)
+| {{NA}}
+| {{NA}}
+| {{NA}}
+|}
+
+Experience gain and cost values are based on:
+* Using buckets of supercompost to fertilise patches
+
+{| class="wikitable lighttable align-left-3" style="text-align:center;"
+|+ Patch locations
+! Location
+! Image
+! Teleports
+! Requirements
+! Farmer
+|-
+| [[Lumbridge]], west of [[Lumbridge Castle]]
+| {{Map|mtype=square|x=3192|y=3230|width=150|height=150}}
+|
+* [[Lumbridge lodestone]] teleport
+* [[Lumbridge Teleport]]
+| {{NA}}
+| [[Fayeth]]
+|-
+| [[Varrock]], [[Varrock Palace]] courtyard
+| {{Map|mtype=square|x=3229|y=3459|width=150|height=150}}
+|
+* [[Varrock Teleport]]
+* [[Spirit tree]]
+* [[Ring of Wealth]] to [[Grand Exchange]]
+* [[Varrock lodestone]] teleport
+| {{NA}}
+| [[Treznor]]
+|-
+| [[Falador]], within [[Falador Park]]
+| {{Map|mtype=square|x=3004|y=3373|width=150|height=150}}
+|
+* [[Modified Blacksmith's Helmet]] teleport to [[Artisans' Workshop]]
+* [[Falador Teleport]]
+* [[Skills necklace]] to [[Mining Guild]]
+* [[Falador lodestone]] teleport
+| {{NA}}
+| [[Heskel]]
+|-
+| [[Taverley]], north of the [[Taverley lodestone|lodestone]]
+| {{Map|mtype=square|x=2885|y=3463|width=150|height=150}}
+|
+* [[Taverley tablet]]
+* [[Taverley lodestone]] teleport
+| {{NA}}
+| [[Alain]]
+|-
+| [[Tree Gnome Stronghold]], west of [[Gnome Stronghold Agility Course]]
+| {{Map|mtype=square|x=2438|y=3415|width=150|height=150}}
+|
+* [[Spirit tree]] in Tree Gnome Stronghold
+* [[Grand seed pod]]
+* [[Gnome glider]]
+| {{NA}}
+| [[Prissy Scilla]]
+|-
+| [[Trahaearn district]] of [[Prifddinas]]<ref>When the [[Voice of Seren]] is active in the Trahaearn district a tree growing in this patch has a chance of skipping growth stages and 20% more base experience is awarded for planting or checking health of the tree.</ref>
+| {{Map|mtype=square|x=2234|y=3298|width=150|height=150}}
+|
+* [[Crystal teleport seed]] to Trahaearn district
+* [[Prifddinas lodestone]] teleport
+* Spirit tree in Prifddinas
+| [[Plague's End]] quest
+| [[Eifion]]
+|-
+| [[Fort Forinthry]], in the [[Woodcutters' Grove]]
+| {{Map|mtype=square|x=3356|y=3545|width=150|height=150}}
+|
+* [[Fort Forinthry lodestone]]
+* [[Fairy ring]] to [[Fort Forinthry]] ({{Fairy ring|BJP}})
+| Built [[Woodcutters' Grove]] tier 2
+| [[Willow (Fort Forinthry)|Willow]]
+|-
+| [[Dalia's Tree Nursery]] west of [[Shrine of Inanna]]
+| {{Map|mtype=square|4204, 3202|width=150|height=150}}
+|
+* [[Wendlewick lodestone]] then run south
+* [[Fairy ring]] code {{Fairycode|bks}} then run west
+| [[Visions of Havenhythe]] quest
+| [[Dalia]]
+|}
+{{reflist}}
+
+===Fruit trees===
+At level 27 Farming players can begin to plant fruit trees. There are eight fruit tree patches, but three are quest locked.
+
+Although the Anachronia fruit tree seeds grow significantly faster than the typical fruit tree seed (one cycle less), it is highly recommended to start with [[guarana seed]]s (requiring 107 Farming), as [[ciku seed]]s are expensive due to their few drop sources. [[Carambola seed]]s are cheaper but require 113 Farming.
+
+{| class="wikitable sortable" style="text-align:center;"
+! data-sort-type="number"| Level
+! Tree
+! Growth time
+! GP per seed
+! XP per seed
+! Payment
+! GP/XP
+(no payments)
+! GP/XP
+(payments)
+|-
+| {{scm|Farming|27}}
+| {{plink|Apple tree|pic=Apple tree seed}}
+| 16 hours
+(6 {{x}} 160 minutes)
+| {{coins|{{GEP|Apple tree seed}}}}
+| {{fe|22+1199.5+(8.5*6)}}<br>
+(22 for planting, 1,199.5 for checking health, and 8.5 {{x}} 6 for harvesting)
+| 9 {{plink|Sweetcorn}}<br>
+{{coins|{{GEP|Sweetcorn|9}}}}
+| {{coins|(7*{{GEP|Cooking apple|6}}*86/100 - 7*{{GEP|Apple tree seed}} - 7*{{GEP|Plant pot}} - 7*{{GEP|Supercompost}}) / 7864.01}}
+| {{coins|(7*{{GEP|Cooking apple|6}} - 7*{{GEP|Apple tree seed}} - 7*{{GEP|Plant pot}} - 7*{{GEP|Supercompost}} - 7*{{GEP|Sweetcorn|9}}) / 9,089.5}}
+|-
+| {{scm|Farming|33}}
+| {{plink|Banana tree|pic=Banana tree seed}}
+| 16 hours
+(6 {{x}} 160 minutes)
+| {{coins|{{GEP|Banana tree seed}}}}
+| {{fe|28+1750.5+(10.5*6)}}<br>
+(28 for planting, 1750.5 for checking health, and 10.5 {{x}} 6 for harvesting)
+| 4 {{plink|Apples (5)|txt=baskets of apples}}<br>
+{{coins|{{GEP|Apples (5)|4}}}}
+| {{coins|(7*{{GEP|Banana|6}}*86/100 - 7*{{GEP|Banana tree seed}} - 7*{{GEP|Plant pot}} - 7*{{GEP|Supercompost}}) / 11295.27}}
+| {{coins|(7*{{GEP|Banana|6}} - 7*{{GEP|Banana tree seed}} - 7*{{GEP|Plant pot}} - 7*{{GEP|Supercompost}} - 7*{{GEP|Apples (5)|4}}) / 13,072.5}}
+|-
+| {{scm|Farming|39}}
+| {{plink|Orange tree|pic=Orange tree seed}}
+| 16 hours
+(6 {{x}} 160 minutes)
+| {{coins|{{GEP|Orange tree seed}}}}
+| {{fe|35+2470+13.5*6}}<br>
+(35 for planting, 2,470 for checking health, and 13.5 {{x}} 6 for harvesting)
+| 3 {{plink|Strawberries (5)|txt=baskets of strawberries}}<br>
+{{coins|{{GEP|Strawberries (5)|3}}}}
+| {{coins|(7*{{GEP|Orange|6}}*86/100 - 7*{{GEP|Orange tree seed}} - 7*{{GEP|Plant pot}} - 7*{{GEP|Supercompost}}) / 15784.02}}
+| {{coins|(7*{{GEP|Orange|6}} - 7*{{GEP|Orange tree seed}} - 7*{{GEP|Plant pot}} - 7*{{GEP|Supercompost}} - 7*{{GEP|Strawberries (5)|3}}) / 18,284}}
+|-
+| {{scm|Farming|42}}
+| {{plink|Curry tree|pic=Curry tree seed}}
+| 16 hours
+(6 {{x}} 160 minutes)
+| {{coins|{{GEP|Curry tree seed}}}}
+| {{fe|40+2907+15*6}}<br>
+(40 for planting, 2,907 for checking health, and 15 {{x}} 6 for harvesting)
+| 5 {{plink|Bananas (5)|txt=baskets of bananas}}<br>
+{{coins|{{GEP|Bananas (5)|5}}}}
+| {{coins|(7*{{GEP|Curry leaf|6}}*86/100 - 7*{{GEP|Curry tree seed}} - 7*{{GEP|Plant pot}} - 7*{{GEP|Supercompost}}) / 18503.94}}
+| {{coins|(7*{{GEP|Curry leaf|6}} - 7*{{GEP|Curry tree seed}} - 7*{{GEP|Plant pot}} - 7*{{GEP|Supercompost}} - 7*{{GEP|Bananas (5)|5}}) / 21,441}}
+|-
+| {{scm|Farming|51}}
+| {{plink|Pineapple plant (Farming)|txt=Pineapple plant|pic=Pineapple seed}}
+| 16 hours
+(6 {{x}} 160 minutes)
+| {{coins|{{GEP|Pineapple seed}}}}
+| {{fe|57+4605.7+21.5*6}}<br>
+(57 for planting, 4,605.7 for checking health, and 21.5 {{x}} 6 for harvesting)
+| 10 {{plink|Watermelon|txt=watermelons}}<br>
+{{coins|{{GEP|Watermelon|10}}}}
+| {{coins|(7*{{GEP|Pineapple|6}}*86/100 - 7*{{GEP|Pineapple seed}} - 7*{{GEP|Plant pot}} - 7*{{GEP|Supercompost}}) / 29083.894}}
+| {{coins|(7*{{GEP|Pineapple|6}} - 7*{{GEP|Pineapple seed}} - 7*{{GEP|Plant pot}} - 7*{{GEP|Supercompost}} - 7*{{GEP|Watermelon|10}}) / 33,723.9}}
+|-
+| {{scm|Farming|57}}
+| {{plink|Papaya tree|pic=Papaya tree seed}}
+| 16 hours
+(6 {{x}} 160 minutes)
+| {{coins|{{GEP|Papaya tree seed}}}}
+| {{fe|72+6146.4+27*6}}<br>
+(72 for planting, 6146.4 for checking health, and 27 {{x}} 6 for harvesting)
+| 10 {{plink|Pineapple|txt=pineapples}}<br>
+{{coins|{{GEP|Pineapple|10}}}}
+| {{coins|(7*{{GEP|Papaya fruit|6}}*86/100 - 7*{{GEP|Papaya tree seed}} - 7*{{GEP|Plant pot}} - 7*{{GEP|Supercompost}}) / 38662.568}}
+| {{coins|(7*{{GEP|Papaya fruit|6}} - 7*{{GEP|Papaya tree seed}} - 7*{{GEP|Plant pot}} - 7*{{GEP|Supercompost}} - 7*{{GEP|Pineapple|10}}) / 44,844.8}}
+|-
+| {{scm|Farming|68}}
+| {{plink|Palm tree (Farming)|pic=Palm tree seed|txt=Palm tree}}
+| 16 hours
+(6 {{x}} 160 minutes)
+| {{coins|{{GEP|Palm tree seed}}}}
+| {{fe|110.5+10150.1+41.5*6}}<br>
+(110.5 for planting, 10150.1 for checking health, and 41.5 {{x}} 6 for harvesting)
+| 15 {{plink|Papaya fruit|txt=papaya fruit}}<br>
+{{coins|{{GEP|Papaya fruit|15}}}}
+| {{coins|(7*{{GEP|Coconut|6}}*86/100 - 7*{{GEP|Palm tree seed}} - 7*{{GEP|Plant pot}} - 7*{{GEP|Supercompost}}) / 63558.082}}
+| {{coins|(7*{{GEP|Coconut|6}} - 7*{{GEP|Palm tree seed}} - 7*{{GEP|Plant pot}} - 7*{{GEP|Supercompost}} - 7*{{GEP|Papaya fruit|15}}) / 73,749.2}}
+|-
+| {{scm|Farming|101}}
+| {{plink|Ciku tree|pic=Ciku seed}}
+| 13 hours, 20 minutes
+(5 {{x}} 160 minutes)
+| {{coins|{{GEP|ciku seed}}}}
+| {{fe|471+22047+1048.7*3}}<br>
+(471 for planting, 22,047 for checking health, and 1,048.7 {{x}} 3 for harvesting)
+| 6 {{plink|Zygomite fruit|}}<br>
+{{coins|{{GEP|Zygomite fruit|6}}}}
+| {{coins|(7*{{GEP|Ciku|6}} - 7*{{GEP|Ciku seed}} - 7*{{GEP|Plant pot}} - 7*{{GEP|Supercompost}}) / 173437.404 }}
+| {{coins|(7*{{GEP|Ciku|6}} - 7*{{GEP|Ciku seed}} - 7*{{GEP|Plant pot}} - 7*{{GEP|Supercompost}} - 7*{{GEP|Zygomite fruit|6}}) / 201671.4}}
+|-
+| {{scm|Farming|107}}
+| {{plink|Guarana tree|pic=Guarana seed}}
+| 13 hours, 20 minutes
+(5 {{x}} 160 minutes)
+| {{Coins|{{GEP|Guarana seed}}}}
+| {{fe|590.61+28157+1339.8*3}}<br>
+(590.6 for planting, 28,157 for checking health, and 1,339.8 {{x}} 3 for harvesting)
+| 11 {{plink|Tombshroom}}<br>
+{{coins|{{GEP|Tombshroom|11}}}}
+| {{coins|(7*{{GEP|Guarana|6}} - 7*{{GEP|Guarana seed}} - 7*{{GEP|Plant pot}} - 7*{{GEP|Supercompost}}) / 221454.1882}}
+| {{coins|(7*{{GEP|Guarana|6}} - 7*{{GEP|Guarana seed}} - 7*{{GEP|Plant pot}} - 7*{{GEP|Supercompost}} - 7*{{GEP|Tombshroom|6}}) / 257504.87}}
+|-
+| {{scm|Farming|113}}
+| {{plink|Carambola tree|pic=Carambola seed}}
+| 13 hours, 20 minutes
+(5 {{x}} 160 minutes)
+| {{Coins|{{GEP|Carambola seed}}}}
+| {{fe|811.4+35057.7+1795*3}}<br>
+(811.4 for planting, 35,057.7 for checking health, and 1,795 {{x}} 3 for harvesting)
+| 9 {{plink|Dragonfruit|}}<br>
+{{coins|{{GEP|Dragonfruit|9}}}}
+| {{coins|(7*{{GEP|Carambola|6}} - 7*{{GEP|Carambola seed}} - 7*{{GEP|Plant pot}} - 7*{{GEP|Supercompost}}) / 221454.1882}}
+| {{coins|(7*{{GEP|Carambola|6}} - 7*{{GEP|Carambola seed}} - 7*{{GEP|Plant pot}} - 7*{{GEP|Supercompost}} - 7*{{GEP|Dragonfruit|9}}) / 257504.87}}
+|}
+
+Experience gain and cost values are based on:
+
+* Farming 8 fruit tree patches
+* Using buckets of supercompost to fertilise patches
+Planting Pineapple can be a self sufficient method to easily obtaining supercompost whilst still earning XP. The supercompost sells for more than the pineapple itself, and makes 6 buckets for every successful plant - thus an extreme surplus which can be sold whilst training. 
+
+{| class="wikitable lighttable align-left-3" style="text-align:center;"
+|+ Patch locations
+! Location
+! Image
+! Teleports
+! Requirements
+! Farmer
+|-
+| [[Tree Gnome Stronghold]], north of [[Gnome Stronghold Agility Course]]
+| {{Map|mtype=square|x=2476|y=3445|height=150|width=150}}
+|
+* [[Spirit tree]] in Tree Gnome Stronghold
+* [[Grand seed pod]]
+* [[Gnome glider]]
+| {{NA}}
+| [[Bolongo]]
+|-
+| West of [[Tree Gnome Village (city)|Tree Gnome Village]] maze
+| {{Map|mtype=square|x=2490|y=3180|height=150|width=150}}
+|
+* [[Gnome glider]]
+* Spirit tree to Tree Gnome Village, squeeze through the railings into the maze and follow [[Elkoy]] out of the maze
+* [[Fairy ring]] (code {{Fairycode|ciq}})
+* Use a [[ring of duelling]] to teleport to [[Castle Wars]] and then run north
+* Teleport to the [[Yanille lodestone]] and travel north-west
+| {{NA}}
+| [[Gileth]]
+|-
+| [[Catherby]], east of fishing spots
+| {{Map|mtype=square|x=2861|y=3433|height=150|width=150}}
+|
+* [[Catherby lodestone]] teleport
+* [[Catherby Teleport]]
+* [[Gnome glider]] to [[White Wolf Mountain]]
+* [[Camelot Teleport]]
+| {{NA}}
+| [[Ellena]]
+|-
+| North of [[Brimhaven]]
+| {{Map|mtype=square|x=2765|y=3213|height=150|width=150}}
+|
+* [[Brimhaven Tablet]]
+* [[Spirit tree]], if the player has one planted in Brimhaven
+* Take a [[Charter|charter ship]] to Brimhaven
+* [[Karamja lodestone]] teleport
+| {{NA}}
+| [[Garth]]
+|-
+| [[Lletya]]
+| {{Map|mtype=square|x=2346|y=3162|height=150|width=150}}
+|
+* [[Crystal teleport seed]]
+* [[Tirannwn quiver 1]] or higher
+* [[Tirannwn lodestone]] teleport and go east
+| Started [[Mourning's End Part I]] or after completing part of [[The Prisoner of Glouphrie]]
+| [[Amaethwr]]
+|-
+| [[Herblore Habitat]]
+| {{Map|mtype=square|x=2947|y=2909|height=150|width=150}}
+|
+* [[Juju teleport spiritbag]]
+* [[Witchdoctor mask]]
+* [[Gnome glider]] to [[Gandius]] (South Karamja)
+| {{NA}}
+| [[Zombie farmer]]
+|-
+| [[Meilyr Clan]] district of [[Prifddinas]]<ref>When the [[Voice of Seren]] is active in the Meilyr district a fruit tree growing in this patch has a chance of skipping growth stages and 20% more base experience is awarded for planting, checking health of and harvesting from the fruit tree.</ref>
+| {{Map|mtype=square|x=2219|y=3434|height=150|width=150}}
+|
+* [[Dungeoneering skillcape]] perk: Teleport to [[Gorajo resource dungeon]]
+* [[Crystal teleport seed]] to Meilyr district
+* [[Prifddinas lodestone]] teleport
+* [[Tirannwn quiver 4]] teleport to [[harmony pillar]]s
+| [[Plague's End]] quest
+| [[Alfon]]
+|-
+| [[Dalia's Tree Nursery]]
+| {{Map|mtype=square|4204, 3202|width=150|height=150}}
+|
+* [[Wendlewick lodestone]] then run south
+* [[Fairy ring]] code {{Fairycode|bks}} then run west
+| [[Visions of Havenhythe]] quest
+| [[Dalia]]
+|}
+{{reflist}}
+
+===Other trees===
+{| class="wikitable sortable" style="text-align:center;"
+! Level
+! Tree
+! Growth time
+! GP per seed
+! XP per seed
+! Payment
+! GP/XP
+(no payments)
+! GP/XP
+(payments)
+! Location
+|-
+| {{scm|Farming|72}}
+| {{plinkp|Calquat tree seed}}<br>[[Calquat tree seed|Calquat tree]]
+| 21 hours, 20 minutes<br>(8 {{x}} 160 minutes)
+| {{coins|{{GEP|Calquat tree seed}}}}
+| {{fe|129.5+12096.1+48.5*6}}<br>(129.5 for planting, 12,096 for checking health, and 48.5 {{x}} 6 for harvesting)
+| {{plinkp|Poison ivy berries}}<br>8 [[poison ivy berries]]<br>{{coins|{{GEP|Poison ivy berries|8}}}}
+| {{coins|({{GEP|Calquat fruit|6}}*86/100 - {{GEP|Calquat tree seed}} - {{GEP|Plant pot}} - {{GEP|Supercompost}}) / 10808.32}}
+| {{coins|({{GEP|Calquat fruit|6}} - {{GEP|Calquat tree seed}} - {{GEP|Plant pot}} - {{GEP|Supercompost}} - {{GEP|Poison ivy berries|8}}) / 12,542.6}}
+| {{Map|mtype=square|x=2796|y=3101|height=150|width=150}}
+|-
+| {{scm|Farming|83}}
+| {{plinkp|Spirit seed}}<br>[[Spirit seed|Spirit tree]]
+| 2 days, 10 hours, 40 minutes<br>(11 {{x}} 320 minutes)
+| ''Not tradeable''
+| {{fe|199.5+19301.8}}<br>(199.5 for planting and 19,301.8 for checking health)
+| 5 {{plink|Monkey nuts}}, 1 {{plink|Monkey bar}}, 1 {{plink|Ground tooth}}
+|
+| {{coins|(-{{GEP|Supercompost|3}} + -{{GEP|Plant pot|3}}) / 58,581.9}}
+| See below
+|-
+| {{scm|Farming|90}}
+| {{plinkp|Elder seed}}
+[[Elder tree (Farming)|Elder tree]]
+| 2 days, 22 hours
+| {{coins|{{GEP|Elder seed}}}}
+| {{fe|321+23142}}<br>(321 for planting and 23,142 for checking health)
+| {{plinkp|Morchella mushroom}}<br>25 [[morchella mushroom]]s <br>{{coins|{{GEP|Morchella mushroom|25}}}}
+| {{coins|(-{{GEP|Elder seed}} + -{{GEP|Plant pot}} + -{{GEP|Supercompost}}) / 20249.12}}
+| {{coins|(-{{GEP|Elder seed}} + -{{GEP|Plant pot}} + -{{GEP|Supercompost}} + -{{GEP|Morchella mushroom|25}}) / 23,489}}
+| {{Map|mtype=square|x=2273|y=3388|height=150|width=150}}
+|-
+| {{scm|Farming|94}}
+| {{plinkp|Crystal acorn}}
+[[Crystal acorn|Crystal tree]]
+| Instant
+| ''Not tradeable''
+| 50,000 for planting, 15,000 daily
+| {{NA}}
+| {{NA}}
+| {{NA}}
+| {{Map|mtype=square|x=2219|y=3350|height=150|width=150}}
+|}
+
+Experience gain and cost values are based on:
+
+* Farming 1 calquat tree patch
+* Using buckets of supercompost to fertilise patches
+
+At level 72 Farming players can begin planting calquat trees. The single calquat tree patch is found north of [[Tai Bwo Wannai]]. Players can get to the patch using a [[Tai Bwo Wannai Teleport]] or via the [[Karamja lodestone]] teleport and running south-east. [[Imiago]] the gardener can be paid to look after the calquat tree patch.
+
+At level 83 Farming players can begin planting [[Spirit Tree (Farming)|spirit tree]]s. Spirit trees are grown from rare, untradeable [[spirit seed]]s that may be obtained from [[Managing Miscellania#Farming|Managing Miscellania]], [[bird's nest]]s, the [[Motherlode Maw]], or as a drop from [[ganodermic beast]]s. At level 83 players can plant one spirit tree at a time; at level 86 players can plant two spirit trees at a time; at level 89 players can plant three spirit trees at a time; at level 114 players can plant four spirit trees at a time. The ability to plant three spirit trees at once is unlocked by talking to [[Glouron]] in the [[Crwys district]] of [[Prifddinas]] after completion of the [[Plague's End]] and [[Prisoner of Glouphrie]] quests. The ability to plant four spirit trees at once also requires Apprentice Farmer rank (or higher) to be reached at the [[Farming Guild]].
+
+At level 90 Farming players can begin planting elder trees. The single elder tree patch is located in the [[Crwys district]] of [[Prifddinas]] - completion of the [[Plague's End]] quest is required in order to access the area. When the [[Voice of Seren]] is active in the Crwys district an elder tree growing in the elder tree patch has a chance of skipping growth stages and 20% more base experience is awarded for planting or checking the health of an elder tree. Players can get to the elder tree patch using a [[crystal teleport seed]], the [[Prifddinas lodestone]] teleport, or the [[spirit tree]] located in Prifddinas. [[Sior]] the gardener can be paid to look after the elder tree patch. Elder tree seeds cost significant money and gathering the seeds themselves can be significantly troublesome due to its scarce drop sources.
+
+At level 94 a [[Crystal tree (Farming)|crystal tree]] can be grown. The acorn is an extremely rare drop from crystal implings, elven workers and fighters. One [[crystal acorn]] is obtained when entering the [[Max Guild]] and speaking to [[Challenge Mistress Heriau]] for the first time. The crystal tree patch is at the [[Tower of Voices]] in [[Prifddinas]]. This can be accessed by the Prifddinas lodestone teleport. Planting the crystal acorn instantly grants the player 50,000 Farming experience and creates a fully grown crystal tree. After this the player can check the crystal tree's health daily to harvest a [[crystal tree blossom]] and 15,000 Farming experience. This resets at 00:00 game time. Because of the acorn's rarity, the player '''should never''' remove a crystal tree unless they have extra acorns on hand. 
+
+{| class="wikitable lighttable"
+|+ Patch locations
+! Location
+! Image
+! Teleports
+! Requirements
+! Gardener
+|-
+| On south-east side of [[Etceteria]]
+| {{Map|mtype=square|x=2614|y=3859|height=150|width=150}}
+|
+* [[Miscellania Teleport]] and go east to Etceteria
+* Teleport to Miscellania with a [[ring of Wealth]]
+* [[Fairy ring]] code {{Fairycode|CIP}}
+* [[Fremennik Province lodestone]] teleport and travel to [[Miscellania]] from [[Rellekka]]
+| {{NA}}
+| [[Yulf Squecks]]
+|-
+| [[Port Sarim]]
+| {{Map|mtype=square|x=3060|y=3258|height=150|width=150}}
+|
+* Cabbage-port using [[Explorer's ring 3]] or better
+* [[Port Sarim lodestone]] teleport
+* [[Captain's log]] teleport
+* [[Draynor lodestone]] teleport
+| {{NA}}
+| [[Frizzy Skernip]]
+|- 
+| [[Brimhaven]]
+| {{Map|mtype=square|x=2802|y=3203|height=150|width=150}}
+|
+* [[Brimhaven Tablet]]
+* [[Spirit tree]] if planted in Brimhaven
+* Take a [[Charter|charter ship]] to Brimhaven
+* [[Karamja lodestone]] teleport
+| {{NA}}
+| [[Praistan Ebola]]
+|-
+| [[Manor Farm]]
+| {{Map|mtype=square|x=2659|y=3383|height=150|width=150}}
+|
+* [[Ardougne lodestone]] teleport
+* [[Manor farm teleport]]
+* [[Skills necklace]] to [[Fishing Guild]]
+| Apprentice Farming Rank (or higher) at [[Farming Guild]]
+| [[Wilfred Butternut]]
+|}
+
+==Player-owned farms==
+[[Player-owned farm]]s are a very easy way to obtain Farming experience, albeit slower than conventional farming. Animals raised on the farm also provide valuable materials for Herblore and some provide perks worthwhile for specific encounters.
+
+Both the [[Manor Farm]] and [[Anachronia Dinosaur Farm]] provide players with some animals, such as chicken, sheep, cows, frogs, and salamanders. The other animals will need to be obtained from killing, gathering, or [[Adam Antite]], although Adam is very unreliable for high-levelled animals. It is important to get at least one breeding pair (a male and female) to raise animals. (Although similar gendered animals have a chance of adopting, breeding is faster and more consistent.) Non-ironmen players can also trade with others or use the Grand Exchange, but be warned that unchecked animals always come with only one trait.
+{| class="wikitable"
+|+ Animals
+! Animal
+! Level
+! Pen size
+! Location
+! Eats
+! Produce
+! How to obtain unchecked animals
+|-
+| {{Plink|Rabbit (player-owned farm)|txt=Rabbits|pic=Common brown rabbit}}
+| {{scm|Farming|17}}
+| Small
+| Manor Farm
+| {{Plink|Flowers|pic=Flowery mush}}<br>
+{{Plink|Fruit|pic=Fruity mush}}<br>
+{{Plink|Seeds|pic=Seedy mush}}<br>
+{{Plink|Vegetables|pic=Veggie mush}}
+| {{Plink|Rabbit teeth}}
+|
+* Player-owned Farm tutorial (one time only)
+* Killing [[rabbit]]s and [[Bunny|bunnies]]
+* Hunting [[white rabbit]]s
+|-
+| {{Plink|Chicken (player-owned farm)|txt=Chickens|pic=Common white hen}}
+| {{scm|Farming|28}}
+| Small
+| Manor Farm
+| {{Plink|Fruit|pic=Fruity mush}}<br>
+{{Plink|Seeds|pic=Seedy mush}}<br>
+{{Plink|Vegetables|pic=Veggie mush}}
+| {{Plink|Feathers|pic=Feather}}<br>
+{{Plink|Eggs|pic=Egg}}<br>
+{{Plink|Swamp tar|pic=Swamp tar}}
+|
+* [[Farmers' Market|Farmer's Market]]
+|-
+| {{Plink|Sheep (player-owned farm)|txt=Sheep|pic=White ewe}}
+| {{scm|Farming|35}}
+| Medium
+| Manor Farm
+| {{Plink|Flowers|pic=Flowery mush}}<br>
+{{Plink|Fruit|pic=Fruity mush}}<br>
+{{Plink|Vegetables|pic=Veggie mush}}
+| {{Pic link|Wool}}<br>
+{{Pic link|Black wool}}<br>
+{{Pic link|Summerdown wool}}<br>
+{{Pic link|Fallfaced wool}}<br>
+{{Pic link|Winterwold wool}}<br>
+{{Pic link|Springsheared wool}}
+|
+* [[Farmers' Market|Farmer's Market]]
+|-
+| {{Plink|Frog (player-owned farm)|txt=Frogs|pic=Common green frog}}
+| {{scm|Farming|42}}
+| Small
+| Anachronia Dinosaur Farm
+| {{Plink|Insects|pic=Buggy mush}}
+| {{Pic link|Poison slime}}
+|
+* [[Farmers' Market (Anachronia Dinosaur Farm)|Farmer's Market (Anachronia)]]
+|-
+| {{Plink|Cow (player-owned farm)|txt=Cows|pic=Kandarin cow}}
+| {{scm|Farming|49}}
+|  Large
+| Manor Farm
+| {{Plink|Flowers|pic=Flowery mush}}<br>
+{{Plink|Fruit|pic=Fruity mush}}<br>
+{{Plink|Vegetables|pic=Veggie mush}}
+| {{Pic link|Cowhide}}<br>
+{{Pic link|Bucket of milk}}<br>
+{{Pic link|Strawberry milk}}<br>
+{{Pic link|Chocolatey milk}}<br>
+{{Pic link|Vanilla milk}}<br>
+{{Pic link|Bull horns}}
+|
+* [[Farmers' Market|Farmer's Market]]
+|-
+| {{Plink|Chinchompa (player-owned farm)|txt=Chinchompas|pic=Grey chinchompa}}
+| {{scm|Farming|54}}
+| Small
+| Manor Farm
+| [[File:Variety mush.png]] Anything
+| {{Plink|Chinchompas|pic=Chinchompa}}<br>
+{{Plink|Red chinchompas|pic=Red chinchompa}}<br>
+{{Plink|Black chinchompas|pic=Black chinchompa}}<br>
+{{Plink|Cobalt skillchompas|pic=Cobalt skillchompa}}<br>
+{{Plink|Viridian skillchompas|pic=Viridian skillchompa}}<br>
+{{Plink|Azure skillchompas|pic=Azure skillchompa}}<br>
+{{Plink|Crimson skillchompas|pic=Crimson skillchompa}}<br>
+{{Plink|Crystal skillchompas|pic=Crystal skillchompa}}<br>
+{{Pic link|Coins}}
+|
+* Hunting wild [[Chinchompa (Hunter)|chinchompas]], [[carnivorous chinchompa]]s or [[skillchompa]]s
+|-
+| {{Plink|Spider (player-owned farm)|txt=Spiders|pic=Spirit spider (player-owned farm)}}
+| {{scm|Farming|64}}
+| Medium
+| Manor Farm
+| {{Plink|Seeds|pic=Seedy mush}}<br>
+{{Plink|Raw meat|pic=Meaty mush}}
+| {{Pic link|Spider silk}}<br>
+{{Pic link|Spider fangs}}<br>
+{{Pic link|Spider venom}}
+|
+* Killing [[zombie spider|zombie]], [[Poison spider|poison]], [[Jungle spider|jungle]], [[Giant spider|giant]], [[Giant crypt spider|giant crypt]], [[Fever spider|fever]] or [[deadly red spider]]s
+* Killing [[Araxxi]]
+|-
+| {{Plink|Yak (player-owned farm)|txt=Yaks|pic=Fremennik yak (unchecked)}}
+|  {{scm|Farming|71}}
+| Large
+| Manor Farm
+| {{Plink|Flowers|pic=Flowery mush}}<br>
+{{Plink|Fruit|pic=Fruity mush}}<br>
+{{Plink|Vegetables|pic=Veggie mush}}
+| {{Pic link|Yakhide}}<br>
+{{Pic link|Hair}}<br>
+{{Pic link|Yak milk}}<br>
+{{Plink|Yak tuft|pic=Yak tuft}}<br>
+{{Plink|Sealed clue scrolls|pic=Sealed clue scroll (easy)}}
+|
+* Killing [[yak]]s and adopting orphaned baby yaks
+* Creating [[pack yak pouch]]es
+|-
+| {{Plink|Jadinko (player-owned farm)|txt=Jadinkos|pic=Common jadinko (player-owned farm)}}
+| {{scm|Farming|76}}
+| Medium
+| Anachronia Dinosaur Farm
+| {{Plink|Seeds|pic=Seedy mush}}
+| {{Plink|Withered vine|pic=Withered vine}}<br>
+{{Pic link|Shadow vine}}<br>
+{{Pic link|Marble vine}}<br>
+{{Pic link|Plant teeth}}<br>
+{{Plink|Aquatic vine|pic=Aquatic vine}}<br>
+{{Plink|Oily vine|pic=Oily vine}}<br>
+{{Pic link|Pungent vine}}<br>
+{{Pic link|Corrupt vine}}<br>
+{{Pic link|Striped vine}}<br>
+{{Pic link|Draconic vine}}<br>
+{{Plink|Stinkshroom spores|pic=Stinkshroom spore}}<br>
+{{Plink|Tombshroom spores|pic=Tombshroom spore}}<br>
+{{Plink|Ciku seeds|pic=Ciku seed}}
+|
+* Hunting wild [[jadinkos]] in the [[Herblore Habitat]] or on [[Anachronia]]
+|-
+| {{Plink|Zygomite (player-owned farm)|txt=Zygomites|pic=Gloomshroom zygomite}}
+| {{scm|Farming|81}}
+| Medium
+| Manor Farm
+| {{Plink|Mushy mush|pic=Mushy mush|txt=Mushrooms}}
+| {{Plink|Mort myre fungi|pic=Mort myre fungus}}<br>
+{{Plink|Zygomite fruit|pic=Zygomite fruit}}<br>
+{{Plink|Mycelial webbing|pic=Mycelial webbing}}<br>
+{{Plink|Morchella mushroom spores|pic=Morchella mushroom spore}}
+|
+* Harvesting from [[mushroom patch]]es
+* Picking [[mort myre fungus]]
+* Foraging [[mushroom cluster]]s in [[the Arc]] and [[Uncharted Isles]]
+* Performing [[Zygomite Carestyling]]
+|-
+| {{Plink|Dragon (player-owned farm)|txt=Dragons|pic=Green dragon (player-owned farm)}}
+| {{scm|Farming|92}}
+| Large
+| Manor Farm
+| {{Plink|Raw meat|pic=Meaty mush}}<br>
+{{Plink|Raw fish|pic=Fishy mush}}
+| {{Pic link|Green dragonhide}}<br>
+{{Pic link|Blue dragonhide}}<br>
+{{Pic link|Red dragonhide}}<br>
+{{Pic link|Black dragonhide}}<br>
+{{Pic link|Royal dragonhide}}<br>
+{{Pic link|Draconic visage}}
+|
+* Killing [[Green dragon|green]], [[Blue dragon|blue]], [[Red dragon|red]] or [[black dragon]]s
+* Killing [[King Black Dragon]]
+* Killing [[Queen Black Dragon]]
+|-
+| {{Plink|Varanusaur (player-owned farm)|txt=Varanusaurs|pic=Feral dinosaur (player-owned farm)}}
+| {{scm|Farming|97}}
+| Medium
+| Anachronia Dinosaur Farm
+| {{Plink|Raw meat|pic=Meaty mush}}
+| {{Pic link|Dinosaur claws}}<br>
+{{Pic link|Poison slime}}
+|
+* Killing [[Feral Dinosaur|feral]], [[Venomous dinosaur|venomous]] or [[ripper dinosaur]]s
+* [[Hunter Mark Shop]]
+|-
+| {{Plink|Arcane apoterrasaur (player-owned farm)|txt=Arcane apoterrasaurs|pic=Arcane apoterrasaur (player-owned farm)}}
+| {{scm|Farming|98}}
+| Large
+| Anachronia Dinosaur Farm
+| {{Plink|Raw meat|pic=Meaty mush}}
+| {{Pic link|Beak snot}}
+|
+* Hunting [[arcane apoterrasaur]]s in [[Big Game Hunter]]
+* [[Hunter Mark Shop]]
+|-
+| {{Plink|Brutish dinosaur (player-owned farm)|txt=Brutish dinosaurs|pic=Brutish dinosaur (player-owned farm)}}
+| {{scm|Farming|100}}
+| Large
+| Anachronia Dinosaur Farm
+| {{Plink|Raw meat|pic=Meaty mush}}
+| {{Pic link|Spark chitin}}
+|
+* Killing [[brutish dinosaur]]s
+* [[Hunter Mark Shop]]
+|-
+| {{Plink|Salamander (player-owned farm)|txt=Salamanders|pic=Green salamander (player-owned farm)}}
+| {{scm|Farming|102}}
+| Small
+| Anachronia Dinosaur Farm
+| {{Plink|Flowers|pic=Flowery mush}}<br>
+{{Plink|Seeds|pic=Seedy mush}}<br>
+{{Plink|Insects|pic=Buggy mush}}
+| {{Pic link|Swamp tar}}
+|
+* [[Farmers' Market (Anachronia Dinosaur Farm)|Farmer's Market (Anachronia)]]
+|-
+| {{Plink|Scimitops (player-owned farm)|txt=Scimitops|pic=Scimitops (player-owned farm)}}
+| {{scm|Farming|104}}
+| Large
+| Anachronia Dinosaur Farm
+| {{Plink|Raw meat|pic=Meaty mush}}
+| {{Pic link|Spark chitin}}
+|
+* Hunting [[scimitops]] in [[Big Game Hunter]]
+* [[Hunter Mark Shop]]
+|-
+| {{Plink|Bagrada rex (player-owned farm)|txt=Bagrada rex|pic=Bagrada rex (player-owned farm)}}
+| {{scm|Farming|106}}
+| Large
+| Anachronia Dinosaur Farm
+| {{Plink|Raw meat|pic=Meaty mush}}
+| {{Pic link|Bottled dinosaur roar}}
+|
+* Hunting [[bagrada rex]] in [[Big Game Hunter]]
+* [[Hunter Mark Shop]]
+* Killing [[Orikalka|Orichalka]]
+|-
+| {{Plink|Spicati apoterrasaur (player-owned farm)|txt=Spicati apoterrasaurs|pic=Spicati apoterrasaur (player-owned farm)}}
+| {{scm|Farming|108}}
+| Large
+| Anachronia Dinosaur Farm
+| {{Plink|Raw meat|pic=Meaty mush}}
+| {{Pic link|Beak snot}}
+|
+* Hunting [[spicati apoterrasaur]]<nowiki/>s in [[Big Game Hunter]]
+* [[Hunter Mark Shop]]
+|-
+| {{Plink|Asciatops (player-owned farm)|txt=Asciatops|pic=Asciatops (player-owned farm)}}
+| {{scm|Farming|110}}
+| Large
+| Anachronia Dinosaur Farm
+| {{Plink|Raw meat|pic=Meaty mush}}
+| {{Pic link|Spark chitin}}
+|
+* Hunting [[asciatops]] in [[Big Game Hunter]]
+* [[Hunter Mark Shop]]
+|-
+| {{Plink|Corbicula rex (player-owned farm)|txt=Corbicula rex|pic=Corbicula rex (player-owned farm)}}
+| {{scm|Farming|112}}
+| Large
+| Anachronia Dinosaur Farm
+| {{Plink|Raw meat|pic=Meaty mush}}
+| {{Pic link|Bottled dinosaur roar}}
+|
+* Hunting [[corbicula rex]] in [[Big Game Hunter]]
+* [[Hunter Mark Shop]]
+* Killing [[Rathis]]
+|-
+| {{Plink|Oculi apoterrasaur (player-owned farm)|txt=Oculi apoterrasaurs|pic=Oculi apoterrasaur (player-owned farm)}}
+| {{scm|Farming|115}}
+| Large
+| Anachronia Dinosaur Farm
+| {{Plink|Raw meat|pic=Meaty mush}}
+| {{Pic link|Beak snot}}
+|
+* Hunting [[oculi apoterrasaur]]s in [[Big Game Hunter]]
+* [[Hunter Mark Shop]]
+|-
+| {{Plink|Malletops (player-owned farm)|txt=Malletops|pic=Malletops (player-owned farm)}}
+| {{scm|Farming|117}}
+| Large
+| Anachronia Dinosaur Farm
+| {{Plink|Raw meat|pic=Meaty mush}}
+| {{Pic link|Spark chitin}}
+|
+* Hunting [[malletops]] in [[Big Game Hunter]]
+* [[Hunter Mark Shop]]
+|-
+| {{Plink|Pavosaurus rex (player-owned farm)|txt=Pavosaurus rex|pic=Pavosaurus rex (player-owned farm)}}
+| {{scm|Farming|118}}
+| Large
+| Anachronia Dinosaur Farm
+| {{Plink|Raw meat|pic=Meaty mush}}
+| {{Pic link|Bottled dinosaur roar}}
+|
+* Hunting [[pavosaurus rex]] in [[Big Game Hunter]]
+* [[Hunter Mark Shop]]
+* Killing [[Pthentraken]]
+|}
+
+====Feeding====
+Before starting the farm up, make sure to have an ample supply of food for the animals being raised on the farm. Keeping animals fed is important for preventing disease and keeping them happy and healthy, which is important for maximizing experience when gathering resources from them. Each animal will only eat specific kinds of food and will not accept other foods they will not like. As the sections below assume the player is raising the best animals possible for each pen size, meat, fish, mushrooms, and seed stocks will need to be maintained consistently. Most food items are tradeable and can be bought from the [[Grand Exchange]], however [[Ironman Mode|ironmen]] will have to seek out other sources for feeding animals. 
+
+Animals are fed by depositing the food items into [[trough]]s located in the animal pens, which each hold up to 1,000 food items maximum at a time. Be warned that deposited food will be converted [[mush]], which can only be used as animal food thereafter, so be careful when filling up the troughs.  
+{| class="wikitable"
+|-
+! Mush
+! Food type
+! Recommended source(s)
+! Note(s)
+|-
+| {{plink|Seedy mush}}
+| Farming seeds 
+| Pickpocketing [[Master Farmer]]s for various seeds
+|
+* [[Sticky Fingers]] relic speeds up pickpocketing by 50%
+* Recommended food for [[chicken]]s and [[Spider (player-owned farm)|spiders]], as seeds are easier to acquire than fruits and vegetables for chickens, and raw meat should be used to feed [[Dinosaur (player-owned farm)|dinosaurs]] rather than spiders
+* Only food option for [[Jadinko (player-owned farm)|jadinkos]]
+|-
+| {{plink|Veggie mush}}
+| Vegetables
+| Farming [[Allotment patch|Allotments]], picking [[potatoes]], [[cabbage]]s, or [[onion]]s
+|
+* Not recommended as a choice of food since it is difficult to obtain in bulk and no animals exclusively eat vegetables
+|-
+| {{plink|Fruity mush}}
+| Fruits
+| Killing [[kurask]]s for [[bananas]], picking banana trees at [[Musa Point|Musa point]]
+|
+* Not recommended as a choice of food since it is difficult to obtain in bulk and no animals exclusively eat fruit
+|-
+| {{plink|Flowery mush}} 
+| Flowers
+| Buying [[Woad leaf|woad leaves]] from [[Wyson the gardener]]
+|
+* Woad leaves can be bought in unlimited quantities for 25gp each in transactions of up to 10,000 maximum at a time
+* Recommended food for [[Rabbit (player-owned farm)|rabbits]], [[Chinchompa (player-owned farm)|chinchompas]], [[Sheep (player-owned farm)|sheep]], [[Cow (player-owned farm)|cows]], [[Yak (player-owned farm)|yaks]] and [[Salamander (player-owned farm)|salamanders]] due to being cheap and easy to obtain in large quantities compared to other foods
+|-
+| {{plink|Mushy mush}}
+| Mushrooms
+| Collecting [[mort myre fungus]], catching [[fungal spores]] or [[fungal algae]], farming [[tombshrooms]]
+|
+* Only food option for [[zygomite]]s
+|-
+| {{plink|Meaty mush}}
+| Raw meats
+| Buying meat packs from the [[Fresh Meat]] shop in Oo'glog, killing [[pig]]s for [[raw bacon]]
+|
+* Large raw beef stocks are also available in meat stores in [[Canifis]] and [[Darkmeyer]]
+* Only food option for [[Dinosaur (player-owned farm)|dinosaurs]]
+|-
+| {{plink|Fishy mush}}
+| Raw fish 
+| [[Fishing spot (Menaphos)|Menaphos fishing]], [[Managing Miscellania]]
+|
+* Recommended food for [[Dragon (player-owned farm)|dragons]], as raw meat should be used to feed [[Dinosaur (player-owned farm)|dinosaurs]]
+|-
+| {{plink|Variety mush}} 
+| Any valid food item 
+| Buying [[Woad leaf|woad leaves]] from [[Wyson the gardener]]
+|
+* Any type of food or mush will irreversibly convert to variety mush when placed in the trough of a small pen with [[Chinchompa (player-owned farm)|chinchompas]]
+* Woad leaves are recommended since they are the easiest food source to collect in bulk, and there is no difference between any of the other foods used to make variety mush
+|-
+| {{plink|Buggy mush}}
+| Insects
+| Buying [[flies]] and [[beetle bits]] from [[Pet Shop|pet shops]], farming [[stinkshroom]]s for [[Stinkfly|stinkflies]]
+|
+* Only food option for [[Frog (player-owned farm)|frogs]]
+|}
+
+Meat can be obtained quickly from the [[Fresh Meat]] shop in [[Oo'glog]], requiring completion of [[As a First Resort...]] in order to access. This shop should cover all of the player's meat needs at both farms. Meat is used to feed dragons and dinosaurs. Dragons can also eat fish, but very few shops have ample supplies of fish on hand. Mushrooms can be gathered cheaply from the [[Eastern Lands]] with at least level 90 Farming; [[gorajian mushroom]]s are a faster, but more expensive alternative. These are used to feed zygomites. Seeds are usually gathered en masse from thieving, which should be used to feed salamanders. Chinchompas should be given the most cheapest food mixed with one of another food source to create the right food for them. Animals treat all food of that category as the same, so use the cheapest sources when feeding them.
+
+There are four or five stages for animals; Egg > Child > Adolescent > Adult > Elder. The first stage of the animal never gives any experience, but the remaining ones do. At these stages, the player can check on the animal to collect experience and a few produce from them. Experience gained from animals are based on their happiness and health; the lower these two are, the less experience is obtained. Since the experience is gained upon collecting produce, the player may also opt to give the animal both [[delicious honeycomb|delicious]] and [[medicinal honeycomb]]s before collecting produce from the animal. The player can collect at any time, so there is no need to continually check on the animals after every growth stage.
+
+Assuming the player is raising the specific animals listed below, only the zygomites and chinchompas do not have any egg form. The remaining animals do. Likewise, the "Old at Heart" trait is very beneficial as it increases the animal's aging rate, while the "Young at Heart" is a negative trait because it slows the animal's aging rate. Sullen is also negative as it reduces the animal's happiness at times, reducing experience gained. Giver and Taker are fairly mixed traits, as the experience gain/loss is relatively minimal for smaller animals.
+
+The usage of [[decorated farming urn]]s and [[urn enhancer]] is highly recommended for an additional +25% Farming experience. This is increased further depending on how often players check and cure their animals. Checking on animals also consumes any available bonus experience + other boosts ([[master farmer outfit]], [[Wise]] 4%, [[clan avatar]] 6%, etc.) when curing.
+
+Players can also muck animal waste for extra experience as they are raised. Dragon waste should be the only one mucked, as green provides 120 experience per action, and dragon provides 500. Mammal (chinchompa) waste only gives 20 experience per action and is considered to be negligible at higher levels. The waste does not affect animal stats. Dragon manure (the waste left behind by adolescent and older dragons) should be collected in a bucket, as it is an item used to create ultracompost.
+
+While raising animals, it may prove to be useful to unlock the breeding capability for the small and medium Manor Farm pens and the Anachronia Dinosaur Farm's medium pen. Although this is far slower than normal breeding, it is cheaper than continually buying animals from the Grand Exchange or other players, especially when all of the animals are grown in the same time frame. This also allows the player to focus on large animals in the breeding pen for greater experience rates. In order for animals to raise children, they must be adults or elders.
+
+====Manor Farm====
+Players with level 17 [[Farming]] and level 20 [[Construction]] may start player-owned farm in [[Manor Farm]], but to maximise the XP returns, players need at least level 92 Farming and 60 Construction. 
+
+* 2 [[large paddock]]s + [[breeding paddock]]: 10 [[Dragon (player-owned farm)|dragon]]s × 100,000 XP each × 1.25 = 1,250,000 XP/week
+* 2 [[medium paddock]]s: 8 [[Zygomite (player-owned farm)|zygomite]]s × 40,000 XP each × 1.25 × 2x/week = 800,000 XP/week
+* 2 [[small paddock]]s: 12 [[Chinchompa (player-owned farm)|chinchompa]]s × 15,000 XP each × 1.25 × 4x/week = 900,000 XP/week
+
+1,250,000 + 800,000 + 900,000 = 2,950,000 Farming XP per week from the farm (maximum efficiency)
+
+====Anachronia Dinosaur Farm====
+Players with level 42 Farming and 45 Construction may expand into the [[Anachronia Dinosaur Farm]]. To maximise experience returns however, players need at least 119 Farming and 90 Construction. Note that animals on this farm grow significantly slower than those at the Manor Farm. Regardless, they still provide additional experience and generally better products to account for the slower raising and breeding time.
+
+The small pen can be easily maintained at 102 Farming when raising salamanders. The salamanders will net more beans than the price required to purchase them, even as elders, so they should always be bought from [[Prehistoric Potterington]] unless the player desires other salamander breeds. These salamanders are always green salamanders with one trait.
+
+* 2 [[large dinosaur pen]]s + [[dinosaur breeding pen]]: 10 [[Pavosaurus rex (player-owned farm)|pavosaurus rex]]es
+* 1 [[medium dinosaur pen]]: 4 [[Dinosaur (player-owned farm)|varanusaurs]] (any work)
+* 1 [[small dinosaur pen]]: 6 [[Salamander (player-owned farm)|salamander]]s
+
+==Alternative methods of gaining experience==
+===Giant Oyster===
+[[File:Delicious seaweed detail.png|left|62x59px]]
+[[File:Oyster (Giant Oyster, open).png|right|125x125px]]
+[[Giant Oyster]] is a monthly [[Distraction and Diversion]] that can be completed by players who have finished the [[Beneath Cursed Tides]] quest. Players can return to [[Tutorial Island]] by speaking to [[Wizard Myrtle]] near the [[Wizards' Tower]]. Once in the area, harvest from the tasty looking seaweed to obtain [[delicious seaweed]]. While attempting to harvest the delicious seaweed the player will gain Farming experience, dependent on their Farming level, 30 times. Players can gain up to 2,322 experience per attempt, at level 99 Farming, giving a total of up to 69,660 experience for harvesting the Tasty looking seaweed 30 times. This activity can be completed in approximately 1–2 minutes.
+
+===Supply runs===
+[[File:Supply run start.png|thumb|The start of a supply run]]
+[[Supply run]]s are a safe activity that take place on [[Mazcab]] every 12 hours (at midnight and noon game time). The activity begins with [[goebie supplies]] spawning at the [[supply rock]] near to [[Querci]] in [[Kanatah]] and is available until 25 minutes past the hour. Players may take up to 10 goebie supplies per day from the supply rock. Upon taking goebie supplies players become flagged for safe PvP and can be attacked by other players, with death resulting in the loss of all goebie supplies that the players are carrying. After obtaining goebie supplies players must travel north-west through the [[Nemi Forest]] to [[Otot]], where the supplies may be exchanged for experience with [[Quercy]]. The player will be given a choice between two skills in which to gain experience: Agility or Crafting, Farming or Herblore and Hunter or Woodcutting. Different skills are offered on different worlds, so players may [[World switching|change worlds]] to find a world where the skill in which they wish to gain experience is offered.
+
+Between 495, with level 1, and 48,515, with level 99, experience can be gained from exchanging 10 goebie supplies. Assuming the activity is completed in 5 minutes, experience is awarded at a rate equivalent to between 5,940, with level 1, and 582,180, with level 99, experience per hour.
+
+===Beehives===
+{{Main|Beehive (player-owned farm)}}
+[[File:Beehive.png|right|100px]]
+There are seven beehives to the east at [[Manor Farm]] that can be filled with different types of flowers to create a variety of [[Honeycomb (player-owned farm)|special honeycombs]]. This requires 17 [[Farming]], but not the completion of the tutorial. A beehive can be filled with 27 of each type of flower, which cannot be retrieved once deposited. Each beehive holds a maximum of 27 honeycombs.
+
+It takes roughly one hour for each honeycomb to be produced. The honeycombs can be collected when an option to collect honey is given when checking the beehive. [[Insect repellent]] is required when collecting from the hive.
+
+These beehives can be used as a low-level daily Farming method. Players can buy [[Woad leaf|woad leaves]] from [[Wyson the gardener]] in [[Falador Park]], for 25 coins each. This requires 35 [[Farming]] and then fill all seven beehives with them. This will slowly produce [[medicinal honeycomb]]s which award 37 Farming experience each when gathered. About 168 honeycombs are produced within a 24-hour period, granting a total of 6,216 Farming experience at a minimal cost.
+
+===Het's Oasis===
+{{Main|Het's Oasis}}
+Het's Oasis provides an alternative 'active', passive training for Farming experience in which the player character can simply click once and allow a progress bar to fill up with minimal additional input, comparable to [[cleansing crystal]]s or [[Construction Contracts]]. At level 90 Farming, a maximum of 91,000 XP per hour can be maintained here plus flowers for producing extra [[Honeycomb (player-owned farm)|honeycomb]]s at beehives.
+
+== Useful equipment ==
+{| class="wikitable sortable align-center-1 align-center-4 align-center-6"
+! colspan="2" style="min-width: 200px;" | Item
+! Effect
+! Slot
+! class="unsortable" | Description
+! Requirements
+|- class="sortbottom"
+! colspan="6" | High priority
+|-
+| data-sort-value="Farmer's outfit" | {{nowrap|{{plinkp|Farmer's hat}} {{plinkp|Farmer's jacket}}<br>{{plinkp|Farmer's legwear}} {{plinkp|Farmer's cuffs}}<br>{{plinkp|Farmer's boots}}}}
+| [[Farmer's outfit]]
+| +1 to 6% XP
+| {{nowrap|{{plinkp|Head slot|size=30}} {{plinkp|Torso slot|size=30}}<br>{{plinkp|Legs slot|size=30}} {{plinkp|gloves slot|size=30}}<br>{{plinkp|Feet slot|size=30}}}}
+| Provides a 1% experience boost per worn piece of the set. Wearing the full set provides a 6% experience boost.
+| {{NA}}
+|-
+| data-sort-value="Master farmer outfit" | {{nowrap|{{plinkp|Master farmer hat}} {{plinkp|Master farmer jacket}}<br>{{plinkp|Master farmer legwear}} {{plinkp|Master farmer gloves}}<br>{{plinkp|Master farmer boots}}}}
+| [[Master farmer outfit]]
+| Various
+| {{nowrap|{{plinkp|Head slot|size=30}} {{plinkp|Torso slot|size=30}}<br>{{plinkp|Legs slot|size=30}} {{plinkp|gloves slot|size=30}}<br>{{plinkp|Feet slot|size=30}}}}
+| Wearing the full [[master farmer outfit]] provides the following benefits:
+* Animals age 7% faster when the player is at the [[Manor Farm]].
+* Better chance of positive traits from breeding and checking.
+* 10% more beans from Farmers' Market sales.
+* 10% chance to harvest more hops, herbs and allotment crops.
+* Herbs auto-cleaned on harvest.
+* Planted hop, flower and allotment seeds are auto-watered.
+* Protection payment discount (reduce 2 to a minimum of 1).
+* Can cast [[Rapid Growth]] up to twice per patch, per day.
+* 10% chance to gain bonus produce when harvesting fruit trees and bushes.
+* Remote access to:
+** [[Morytania]] allotment teleport, if the [[modified farmer's hat]] is owned.
+** [[Manor Farm]], if [[ardougne cloak 2]] through [[ardougne cloak 4|4]] are owned.
+** [[Herblore Habitat]], if [[juju teleport spiritbag]] or [[witchdoctor mask]] are owned.
+** [[Grand seed pod]] teleports, if owned in bank.
+* Uses [[farmer's outfit]] bonus experience if owned.
+| {{sc|Farming|80}}<br>{{sc|Invention|20}}
+|-
+| data-sort-value="Farming urns" | {{nowrap|{{plinkp|Cracked farming urn}} {{plinkp|Fragile farming urn}}<br>{{plinkp|Plain farming urn}} {{plinkp|Strong farming urn}}<br>{{plinkp|Decorated farming urn}} {{plinkp|Exquisite farming urn}}}}
+| [[Urns#Farming|Farming urns]]
+| +20% XP
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| When carried in the inventory, these will fill automatically by earning Farming experience, providing a 20% bonus on the experience required to fill them. Cannot be used at the same time as effigies.
+| 5 to 84 {{sc|Crafting}}
+|- class="sortbottom"
+! colspan="6" | Low priority
+|-
+| {{plinkp|Scroll of life}}
+| [[Scroll of life]]
+| Save seeds
+| {{N/A}}
+| Grants 10% chance to recover seeds when harvesting a fully grown patch or 5% chance when removing a fully grown tree.
+| {{sc|Farming|25}}<br>{{sc|Dungeoneering|25}}
+|-
+| {{plinkp|Juju farming potion}}
+| [[Juju farming potion]]
+| Increase herbs per harvest
+| {{plinkp|Herblore|size=30}}
+| Grants 33% chance to gather an additional herb with each action when gathering [[herb patch]]es.
+| {{NA}}
+|-
+| {{plinkp|Magic secateurs}}
+| [[Magic secateurs]]
+| 10% chance to save a [[Farming#Harvesting|harvest life]]
+| {{nowrap|{{plinkp|Main hand slot|size=30}}/{{plinkp|Inventory|pic=Backpack icon|size=30}}/{{plinkp|Toolbelt|pic=Tool belt icon}}}}
+| Grants 10% chance to save a [[Farming#Harvesting|harvest life]] when gathering from allotments, hops, and herb patches, resulting in more experience and more resources being harvested.
+| [[A Fairy Tale I - Growing Pains]]
+|-
+| {{plinkp|Amulet of nature}}
+| [[Amulet of nature]]
+| +5% [[Farming#Low/high_pairs|yield roll]] floor and ceiling values at allotments
+| {{plinkp|Neck slot|size=30}}
+| Effectively increases the player's yield at [[Allotment patch|allotment]] patches when worn while harvesting; it increases by 5% the floor and ceiling of random yield rolls (see [[Farming#Low/high pairs|low/high pairs]] for more details).
+| {{NA}}
+|-
+| {{plinkp|Magic watering can}}
+| [[Magic watering can]]
+| Unlimited [[watering can]]
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}/{{plinkp|Toolbelt|pic=Tool belt icon}}
+| Acts as an unlimited [[watering can]] that never requires to be refilled with water. It can be stored in the [[tool belt]].
+| [[A Fairy Tale III - Battle at Ork's Rift]]
+|-
+| data-sort-value="Rapid Growth" | {{ilinkp|Rapid Growth}}
+| [[Rapid Growth]]
+| Skip growth stage
+| {{plinkp|Magic|size=30}}
+| Can be cast on a [[Tree patch|tree]], [[Fruit Tree Patch|fruit tree]], [[herb patch]] once per day to make it skip a growth stage. This is increased to twice per day when wearing the full [[tree farmer outfit]] or [[master farmer outfit]].
+| {{sc|Magic|88}}<br>[[The Light Within]]
+|-
+| {{plinkp|Sunburst bracelet}}
+| [[Sunburst bracelet]]
+| Skip growth stage
+| {{plinkp|gloves slot|size=30}}
+| When planting a seed, a charge is consumed to skip one growth stage.
+| {{NA}}
+|-
+| [[File:Green herb.png]]
+| [[Speedy Growth]]
+| Skip growth stage
+| {{na}}
+| Herb patches skip their first growth cycle, reducing their total growth time by 20 minutes.
+| {{NA}}
+|-
+| {{plinkp|Pharm Ecology|size=32}}
+| [[Pharm Ecology]]
+| Protect herb and mushroom patches from disease
+| {{plinkp|Relic power|pic=Monolith energy icon|size=30}}
+| [[Herb patch]]es and [[mushroom patch]]es will no longer become diseased.
+| {{sc|Archaeology|81}}<br>[[A Fairy Tale III - Battle at Ork's Rift]]
+|-
+| {{plinkp|Brassica primer}}
+| [[Brassica primer]]
+| +10% XP on certain patches
+| {{N/A}}
+| Grants a 10% experience boost when harvesting [[herb patch]]es, [[allotment patch]]es, and [[mushroom patch]]es for 15 minutes.
+| {{NA}}
+|-
+| {{plinkp|Patch bomb}}
+| [[Patch bomb]]
+| Harvest all produce at once
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| Clears a harvestable patch instantly, giving the produce from that patch as bank notes, along with the experience and consuming the bomb in the process.
+| {{NA}}
+|-
+| {{plinkp|Liquid patch bomb}}
+| [[Liquid patch bomb]]
+| Harvest all produce at once
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| Clears a harvestable patch instantly, giving the produce from that patch as bank notes, along with the experience and consuming the bomb in the process.
+| {{NA}}
+|-
+| data-sort-value="Effigies" | {{nowrap|{{plinkp|Unstable effigy}} {{plinkp|Erratic effigy}}}}
+| [[Effigy Incubator#Effigies|Effigies]]
+| Extra experience granted
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| Similar to urns, can be filled while gaining Farming experience. Once filled, grant experience (erratic) or bonus experience (unstable) in a chosen skill, including Divination. Cannot be used at the same time as urns. These will give more experience than using urns after level 90 and more experience than urns with an enhancer after level 95.
+| {{sc|Crafting|85}} or {{sc|Smithing|85}}<br>[[Sins of the Father]]
+|-
+| {{plinkp|Urn enhancer}}
+| [[Urn enhancer]]
+| +25% XP from urns
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| Increases experience urns give by 25%, consuming a small amount of [[charge pack|charges]] for each urn teleported.
+| {{sc|Invention|24}}<br>[[Nomad's Elegy]]
+|-
+| {{plinkp|Farming cape}} {{plinkp|Farming cape (t)}}
+| [[Farming cape]]
+| Chance to gather all resources at once
+| {{plinkp|Back slot|size=30}}
+| Provides a 5% chance per action to instantly harvest all remaining resources from a crop.
+| {{sc|Farming|99}}
+|-
+| {{plinkp|Farming master cape}}
+| [[Farming master cape]]
+| Treat patches with free supercompost
+| {{plinkp|Back slot|size=30}}
+| Automatically treats farming patches with [[supercompost]] for free. Also grants the perk of the [[Farming cape]].
+| {{sc|Farming|120}}
+|}
+
+===Tool leprechauns===
+[[File:Leprechaun 5a.png|left|110px]]
+[[Tool leprechaun]]s are found at nearly every [[farming patch]]. Players can store and later withdraw [[watering can]] from them. Tool leprechauns can also be used to store a maximum of 255 empty [[bucket]]s, 255 buckets of [[compost]], 2,000 buckets of [[supercompost]], 2,000 buckets of [[ultracompost]], 255 [[plant cure]]s, 5 [[scarecrow]]s, 255 [[plank]]s and 2,000 [[liquid patch bomb]]s. Harvested produce may be used on a tool leprechaun to note it. Tool leprechauns (or [[Tool elf|elves]] in the [[Tirannwn]] region) can be paid to automatically use compost, supercompost or ultracompost on patches when the player is tending to them given that compost, supercompost or ultracompost is stored with them.
+{{clear}}
+
+===Supercompost, ultracompost, and Fertile Soil===
+[[File:Supercompost detail.png|left|40px]]
+A bucket of [[supercompost]] or [[ultracompost]] may be used on a Farming patch prior to or soon after planting a crop. This increases the amount of produce that is yielded when harvesting the fully grown plant (such as herbs), as well as reducing the chance of the planted crops becoming diseased. The chance of a plant that has been treated with supercompost becoming diseased is ~14%, while for ultracompost it is 7%. A bucket of supercompost costs {{NoCoins|{{GEP|Supercompost}}|c}}, while ultracompost costs {{NoCoins|{{GEP|Ultracompost}}|c}} (or {{NoCoins|{{GEP|Infernus pyroclasts}}|c}} if making it yourself from [[infernus pyroclasts]]). After using a bucket of supercompost on a Farming patch, the player is left with an empty [[bucket]]. Players who do not wish to receive these buckets can turn on the option "Destroy empty buckets when farming" in the Gameplay settings, under the Interfaces/Inventory tab. Otherwise, empty buckets can be stored with the [[tool leprechaun]] for future use. Up to 2,000 supercompost and ultracompost may be stored with and later withdrawn from a tool leprechaun.
+
+Supercompost is obtained by placing specific produce into the [[compost bin]] (refer to the page for eligible produce), while ultracompost is obtained by placing [[dragon manure]] (the waste of adolescent and older dragons) or [[infernus pyroclasts]] in the compost bin. Because of the high price of ultracompost, it is advisable to purchase [[infernus pyroclasts]] instead and place it into your compost bin to be slowly converted to ultracompost over time.
+
+Players who are on the [[lunar spellbook]] can alternatively use the [[Fertile Soil]] spell to treat a targeted patch with supercompost. Casting Fertile Soil grants 18 Farming experience and 87 Magic experience.
+
+Always compost unprotected patches; there is no point in composting protected tree, fruit tree, calquat tree, spirit tree, elder tree, bush, vine bush, and cactus patches since the disease affecting a planted crop will be cured automatically. Composting allotment, hops, herb, vine herb, and nightshade patches will increase their yield.
+
+===Supreme growth potions===
+Players who have spent a lot of time with the Player-Owned Farm may find themselves starting to amass a stockpile of [[Beans]]. These can be spent at the [[Farmers' Market]] on [[supreme growth potion]]s. Also players having spare [[Crux Eqal favour]] after herb runs at above level 50 Farming can spend their favour at [[Sydekix's Shop of Balance]] on the potions. These potions, when used on a growing plant on the allotment, rapid-grows the plant to become ready for harvest. There are six different types of potions, each with different costs:
+
+{| class="wikitable"
+! Potion
+! Eligible patches
+! Bean cost
+! Crux Eqal favour cost
+|-
+| {{plink|Supreme growth potion (sundry)}}
+| Mushroom, Allotment, Evil turnip, Hops
+| 1,000
+| 7,500
+|-
+| {{plink|Supreme growth potion (leafy)}}
+| Herb, Flower, Cacti, Nightshade
+| 1,000
+| 7,500
+|-
+| {{plink|Supreme growth potion (bushy)}}
+| Bush
+| 1,200
+| 9,000
+|-
+| {{plink|Supreme growth potion (fruity)}}
+| Fruit, Calquat tree
+| 2,400
+| 18,000
+|-
+| {{plink|Supreme growth potion (woody)}}
+| Normal, Elder, Spirit tree
+| 4,000
+| 30,000
+|-
+| {{plink|Supreme growth potion (universal)}}
+| All
+| {{NA|colspan=2}}
+|}
+
+The potions are only recommended to be used during a double experience event, to make the most use out of the cost. It is also best to save these potions for high-end plants and continue farming at lower levels without them. At higher levels, checking the health of certain types of plants has a much noticeable different in experience and profit when compared to their lower level variants. For example, a player may neglect using bush patches while at low farming levels because the experience of checking a bush's health is quite low considering the options. High level bushes have a much better experience drop and potentially very profitable at high levels when considering high level seed cost and high level produce cost.
+The best value for potions are bushy ([[Avocado bush|Avocadoes]], [[Mango bush|mangoes]], [[Lychee bush|lychees]]), leafy ([[Dragonfruit cactus|dragonfruit]], [[Golden dragonfruit cactus|golden dragonfruit]]), and fruity ([[Papaya tree|papayas]], [[Palm tree (Farming)|coconuts]], [[Ciku tree|ciku]], [[Guarana tree|guaranas]], [[Carambola tree|carambolas]]).
+For a more detailed breakdown of using certain potions on certain plants, see the [[Beans#Experience_value|Experience value section]] of the Beans page. Note that some seeds are extremely expensive while their produce is not, like Ciku seeds and fruit.
+
+===Summoning familiars===
+Summoning familiars can be used to boost your farming level or increase yield.
+
+{| class="wikitable"
+! Familiar
+! GE cost of pouch
+! Summoning level required
+! Familiar duration (minutes)
+! Effect
+|-
+| [[Dreadfowl]]
+| {{coins|{{GEP|Dreadfowl pouch}}}}
+| 4
+| 4
+| Farming +1
+|-
+| [[Compost mound]]
+| {{coins|{{GEP|Compost mound pouch}}}}
+| 28
+| 24
+| Farming (+1 + 2% of level)
+|-
+| [[Stranger plant]]
+| {{coins|{{GEP|Stranger plant pouch}}}}
+| 64
+| 49
+| Farming (+1 + 4% of level) 
+|-
+| [[Giant ent]]
+| {{coins|{{GEP|Giant ent pouch}}}}
+| 78
+| 49
+| Improves yield when harvesting cave nightshade, cactus spines, bushes, or fruit trees
+|-
+| [[Wolpertinger]]
+| {{coins|{{GEP|Wolpertinger pouch}}}}
+| 92
+| 64
+| Doubles base experience and yield when harvesting from bushes
+|}
+
+===Generic experience boosts===
+Most experience-boosting effects that apply to all skills also apply to Farming. This includes but is not limited to the following boosts: 
+{{Generic experience boosts|inspire=effort}}
+
+==Quests for Farming experience==
+{{Main|Quests/Experience rewards#Farming}}
+<!-- Edit at Template:Farming Experience Rewards table -->
+{{Farming Experience Rewards table}}
+
+==Money-making using the Farming skill==
+Farming training can be a reliable source of passive income. Refer to [[Money making guide]] with Farming requirements to see an in-depth exploration of how to earn gold through Farming.
+
+{{Mmgsection|Farming spirit weed|Farming kwuarm|Farming lantadyme|Farming dwarf weed|Farming torstol|Farming toadflax|Farming starbloom flowers|Farming wergali|Farming fellstalk|Farming arbuck|Farming morchella mushrooms|Farming ranarr|Farming arbuck|Farming cadantine|Farming snapdragon|Farming irit|Farming avantoe|Farming bloodweed|Farming marigolds|Farming with harvest potion}}
+
+{{Farming}}
+{{Training guides}}

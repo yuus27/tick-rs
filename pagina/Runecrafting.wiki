@@ -1,0 +1,1571 @@
+{{External|os=Runecraft|dw}}
+{{Otheruses|def=no|a list of all requirements and unlockables within the Runecrafting skill|Runecrafting/Level up table}}
+{{Redirect|RC|the Solomon's Store currency|RuneCoins}}
+{{Has skill guide|members=Pay-to-play Runecrafting training|free=Free-to-play Runecrafting training|iron=Ironman Mode/Strategies/Runecrafting}}
+{{Incomplete|Needs information regarding catalytic and elemental anima stones, information regarding necromantic altars, ring of imbuing, Runespan}}
+{{Obsolete|[[Update:Amascut Combat Masteries & QoL Runecrafting - This Week In RuneScape|29 September 2025 Amascut Combat Masteries & QoL Runecrafting Update]]}}
+{{Infobox Skill
+|image = [[File:Runecrafting-icon.png|Runecrafting]]
+|AKA = RC, Runecraft
+|release = [[29 March]] [[2004]]
+|update = RS2 Launched!
+|members = No
+|type = Artisan
+|max = 110
+}}
+[[File:Runecrafting detail.png|left]]
+'''Runecrafting''' is a [[free-to-play]] artisan [[skills|skill]] released with the launch of ''[[RuneScape 2]]''. It allows players to craft [[runes]] from [[Rune essence|rune]], [[pure essence|pure]] or [[impure essence]] at [[Runecrafting altar]]s, which can then be used for casting [[Magic]] spells and [[Incantations]], and imbuing magic weapons made from [[eternal magic logs]]. Players can train the skill for runes at the various altars, which can be accessed from mysterious ruins dotted around the map with the respective [[talisman]]. All Runecrafting altars, except for the [[Ourania Runecrafting Altar|Ourania altar]] and the [[Necromantic Rune Temple]], can also be accessed through the [[Abyss]] via the [[Mage of Zamorak]] in the [[Wilderness]]; doing so offers a higher drop rate for [[magical thread]]. Alternatively, players can train at the [[Runespan]] for moderate experience at a lower intensity to conventional Runecrafting, but awarding [[Runespan points]] for various rewards instead of runes.
+
+{{Skill minimum rank|Runecrafting}} {{Skill 99s|Runecrafting}} {{Skill 120s|date=no|Runecrafting}}
+{{Listen
+| title = Runecrafting level up (1-49)
+| desc = The sound that plays after gaining a Runecrafting level.
+| format = ogg
+| filename = Runecrafting Level Up! (1-49).ogg
+}}
+{{Listen
+| title = Runecrafting level up (50-99)
+| desc = The sound that plays after gaining a Runecrafting level.
+| format = ogg
+| filename = Runecrafting Level Up! (50-110).ogg
+}}
+[[File:Crafting astral runes.gif|thumb|150px|A player crafting [[astral runes]]. The overhead animation is different at every altar.]]
+
+==Essence==
+In order to craft runes, players first need blank rune stones called 'essence'. There are three main types of essence: [[rune essence]], [[pure essence]], and [[impure essence]], all of which are unstackable. Another type of essence, [[unstable essence]], however, is stackable.
+
+===Rune essence===
+[[File:Rune essence.png|right|Rune essence]]
+[[Rune essence]] is dramatically limited in its potential on members servers. It is only capable of being bound at altars available to non-members - into [[Air rune|air]], [[Mind rune|mind]], [[Water rune|water]], [[Earth rune|earth]], [[Fire rune|fire]], or [[Body rune|body]] [[runes]]. Players will be unable to craft member's runes such as [[Chaos rune|chaos]] or [[Nature rune|nature]] by rune essences. It requires only level 1 [[Mining]] to mine from [[Rune essence (rock)|rune essence rock]]s.
+
+===Pure essence===
+[[File:Pure essence.png|right|Pure essence]]
+[[Pure essence]] can be used in the creation of any and all kinds of [[elemental runes|elemental]] and [[catalytic runes]]. This kind of essence, however, is the only kind of essence that can be used to craft certain kinds of catalytic runes; namely [[Cosmic rune|cosmic]], [[Chaos rune|chaos]], [[Astral rune|astral]], [[Nature rune|nature]], [[Law rune|law]], [[Death rune|death]], [[Blood rune|blood]], and the various [[combination runes]] such as [[Steam rune|steam]], [[Mud rune|mud]], [[Lava rune|lava]], and [[Dust rune|dust]] runes. (It may, of course, still be used to craft all of the runes a player may craft with rune essence.) Runes crafted at the [[Ourania Runecrafting Altar]] must also be made with pure essence. In order to mine any amount of pure essence, a player must be a [[Members|member]] with at least level 30 [[Mining]] and have access to the [[Rune Essence mine]].
+
+===Exalted essence===
+[[File:Exalted essence.png|right|Exalted essence]]
+[[Exalted essence]] can be used to craft the same runes as pure essence (except Armadyl and soul runes), but it is used more slowly; one essence at a time instead of the whole inventory at once. In return, exalted essence quadruples the amount of runes produced and triples the amount of experience received, though it does not stack with [[powerburst of sorcery]]. Using exalted essence requires level 30 Runecrafting. Mining exalted essence requires partial completion of the [[Heralds of Crimson]] quest and level 65 Mining.
+
+===Impure essence===
+[[File:Impure essence.png|right|Impure essence]]
+[[Impure essence]] is a type of essence needed to create [[necrotic runes]] ([[Spirit rune|spirit]], [[Flesh rune|flesh]], [[Bone rune|bone]], and [[Miasma rune|miasma]]), which are used in [[Necromancy]]. They are created by performing [[Rituals#Essence|essence rituals]] and require pure essence as input. The ratio at which the essence is created depends on the level of the ritual as well as which [[glyphs]] are used during the ritual. The [[Rune Mythos]] quest is required to make and use this type of essence.
+
+===Unstable essence===
+[[File:Unstable essence.png|right|Unstable essence]]
+[[Unstable essence]], unlike the former [[rune essence|rune]] and [[pure essence|pure]] essences, is the only kind of essence which is stackable in the inventory outside of [[Daemonheim]]. It may be obtained exclusively as a reward from [[Wizard Rinsit]] in exchange for [[Runespan points]], at a rate of 200 essence per 500 Runespan points. When used while imbuing runes, it is consumed at a rate of 10 unstable essence per action; granting the same amount of experience per essence as a player would receive while crafting runes with pure essence. Unlike rune or pure essence, however, crafting runes with unstable essence yields no runes - only Runecrafting experience (albeit at an enhanced rate, due to consuming ten essence per action).
+
+===Obtaining essence===
+There are multiple ways to obtain [[Rune essence#Obtaining rune essence|rune essence]] or [[Pure essence#Obtaining pure essence|pure essence]]. These include trading with other players and purchasing from the Grand Exchange, [[Rune Essence mine|mining it]], monster drops, rewards from the [[The Great Orb Project]], and the daily reward from [[Wizard Cromperty]] by completing the [[Medium Ardougne achievements|medium]] and [[hard Ardougne achievements]], as well as accessing [[Archmage Sedridor]]'s personal rune essence chest, provided that the quest [[Rune Memories]] has been completed.
+
+===Runespan essence===
+[[File:Rune essence (Runespan).png|right]]
+In the [[Runespan]], a different form of [[Rune essence (Runespan)|rune essence]] is utilised. It has jagged edges, unlike its siblings in [[Gielinor]]. It is obtained by catching some that are floating about in the Runespan, 'chipping off' from a creature or from siphoning all the elemental energy from a creature. Runes crafted from this essence cannot be used to cast conventional magic, and are converted into [[Runespan points|points]] as a player leaves the Runespan.
+
+===Pouches===
+Players can store [[Pure essance|pure]], regular [[rune essence]], and [[impure essence]] in [[runecrafting pouches]] to carry more essence per trip. The amount of essence held varies from pouch to pouch. There are five types of pouches, a graduated set holding an increasing number of essence. 
+
+{| class="wikitable align-center-1 align-left-2 align-left-5" style="text-align: center;" 
+! colspan="2" | Type of pouch
+! {{scm|Runecrafting}}
+! Essence held
+! Notes
+|-
+| {{plinkt|Small pouch|txt=Small}}
+| 1
+| 3
+| Obtained from the [[dark mage]] and a reward from the [[Enter the Abyss (miniquest)|Enter the Abyss]] miniquest
+|-
+| {{plinkt|Medium pouch|txt=Medium}}
+| 25
+| 6
+| Dropped by [[abyssal leech]]es, [[abyssal walker]]s, and [[abyssal guardian]]s or obtained from [[Wizard Korvak]] in the [[Runecrafting Guild]] for free
+|-
+| {{plinkt|Large pouch|txt=Large}}
+| 50
+| 9
+| Dropped by [[Abyssal leech|abyssal leeches]], [[Abyssal walker|abyssal walkers]], and [[Abyssal guardian|abyssal guardians]] or obtained from [[Wizard Korvak]] in the [[Runecrafting Guild]] for 25,000 [[coins]]
+|-
+| {{plinkt|Giant pouch|txt=Giant}}
+| 75
+| 12
+| Dropped by [[Abyssal leech|abyssal leeches]], [[Abyssal walker|abyssal walkers]], and [[Abyssal guardian|abyssal guardians]] or obtained from [[Wizard Korvak]] in the [[Runecrafting Guild]] for 50,000 [[coins]]
+|-
+| {{plinkt|Massive pouch|txt=Massive}}
+| 90
+| 18
+| Obtained from [[Wizard Finix]] outside of the [[Runecrafting Guild]] for 1,000 [[Runespan points]].
+|-
+| {{plinkt|Expansive pouch|txt=Expansive}}
+| 105
+| 70
+| Crafted with Runecrafting level 105.
+|}
+
+Players can possess only one of each type of pouch with the exception of the [[massive pouch]]. Players can own multiple massive pouches but may only use one at a time. Runecrafting pouches, with the exception of the [[small pouch]], degrade after several uses with larger pouches degrading at a faster than smaller ones. Players with level 36 [[Archaeology]] can activate the [[Pouch Protector]] relic power at the mysterious monolith to prevent pouches from degrading. Degraded pouches can be repaired by:
+
+* [[Dark mage]] at the Abyss' centre, contactable through [[NPC Contact]], fully repairs all degraded pouches to an unused state for free, whether the pouches are in the player's inventory or bank.
+* [[Repair Rune Pouch]] spell from the [[Livid Farm]] minigame will repair any visibly degraded pouches and also increase their durability.  
+* Pouches can also be bought and repaired by [[Wizard Korvak#Repairing pouches|Wizard Korvak]] in the [[Runecrafting Guild]].
+
+==Runecrafting altars==
+{{Main|Rune temples|Runecrafting altars}}
+[[File:Earth Altar outside.png|thumb|right|The entrance to the [[earth altar]]]]
+Runecrafting altars are used to create [[runes]] by imbuing [[rune essence|rune]] or [[pure essence]] with corresponding energies. Most of the altars used to craft runes are located within the [[rune temples]], which contain [[pocket dimension]]s accessed by entering the corresponding altar ruins throughout the world ([[#Altar locations|see locations]]).
+
+===Accessing the altars===
+Entry to each ruins requires either a specific talisman, tiara or talisman staff to be carried or equipped. The [[Omni-talisman]] and its corresponding [[Omni-tiara|tiara]] and [[Omni-talisman staff|talisman staff]] grant access to all altars. Within the temple, a small portal on the floor near the altar provides transportation back to the entrance ruins. The [[Wicked hood]] can be used to enter any altar provided the corresponding talisman was added to it. [[Ethereal outfit]]s inherit the functionality of the owned wicked hood.
+
+The [[Ourania Runecrafting Altar|Ourania]], [[Astral altar|astral]] and [[Time altar|time]] altars do not have talismans and their alternatives. The Ourania and astral altars can be accessed directly as they do not have the corresponding entrance ruins, while the time altar temple needs to be unlocked first and can be accessed freely afterwards.
+
+All altars except the Ourania altar can also be accessed through the [[Abyss]], and if the altar is contained within a pocket dimension inside the ruined altar, will teleport the player inside the pocket dimension.
+
+The altars entrances can be reached by teleporting with [[Runecrafting teleport tablets]] bought from either [[Runecrafting Guild Rewards]] shop or [[Wizard Rinsit's Runecrafting Shop]].
+
+====Talismans====
+[[Talisman]]s are the primary version of the three items which allow players access to the rune temples. Each altar has an individual ruins which reacts only with the corresponding talisman. For example, an [[air talisman]] is needed to enter the [[air rune temple]]. Talismans can be used on altars to create the corresponding tiaras and talisman-staves.
+
+Most talismans have a "locate" option, which points the player in the direction of their ruins or altar, related to the players current location, such as north-east. The message is generated in the chat.
+
+Since talismans occupy a backpack space and rune essence is not stackable, they are the least preferable method of accessing the altars.
+
+There are two talismans that are not directly related to a single altar. The [[elemental talisman]] is a multi-key type of talisman which functions for the [[Air altar|air]], [[Water altar|water]], [[Earth altar|earth]], and [[fire altar]]s, but no others. However this talisman has no tiara or talisman staff alternative, and is members only, severely limiting its usefulness. The other special talisman is the [[omni-talisman]], which acts as all other talismans and can be also used to create a tiara or a talisman staff alternative. It is untradeable and can only be obtained from the [[Runecrafting Guild]], which gives it an indirect requirement of level 50 Runecrafting to use.
+
+====Tiaras====
+[[Tiara (disambiguation)|Tiaras]] are headpieces crafted by players from [[silver bar]]s. Blank tiaras can be turned into rune specific tiaras at those altars, acting as a wearable alternative to a talisman, saving one backpack space. Unlike omni talismans, [[omni-tiara]]s are tradeable.
+
+To bind a tiara, the player must take a talisman and blank tiara to the altar which matches the talisman they intend to bind. With both items in their backpack, the player must use either item on the altar, granting specific tiara and experience. Making tiaras does not have level requirements, so players with no Runecrafting experience may immediately begin binding higher level talismans for accelerated experience at low levels.
+
+The omni-tiara is bound by [[Wizard Korvak]] in the Runecrafting Guild, not at an altar. The player needs to bring him an omni-talisman and a blank tiara.
+
+=====Experience table=====
+{| class="wikitable"
+|-
+! Element
+! XP
+! Element
+! XP
+! Element
+! XP
+! Element
+! XP
+|-
+| {{plink|Air tiara}}
+| 25
+| {{plink|Mind tiara}}
+| 27.5
+| {{plink|Water tiara}}
+| 30
+| {{plink|Earth tiara}}
+| 32.5
+|-
+| {{plink|Fire tiara}}
+| 35
+| {{plink|Body tiara}}
+| 37.5
+| {{plink|Cosmic tiara}}
+| 40
+| {{plink|Chaos tiara}}
+| 42.5
+|-
+| {{plink|Nature tiara}}
+| 45
+| {{plink|Law tiara}}
+| 47.5
+| {{plink|Death tiara}}
+| 50
+| {{plink|Blood tiara}}
+| 52.5
+|-
+| {{plink|Soul tiara}}
+| 55
+|}
+
+====Talisman staves====
+[[File:Death talisman staff equipped.png|thumb|right|A player wielding a [[death talisman staff]]]]
+[[Talisman staff|Talisman staves]] function both as a weak weapon as well as a wieldable substitute to talismans. Talisman staves are untradeable. These staves provide no assistance in magic and will not substitute for the runes they are related to in any way.
+
+A blank [[runecrafting staff]] can be purchased as a reward from [[The Great Orb Project]] minigame, is untradeable, and cannot be wielded while blank. The process of attaching a talisman to the staff is identical to the process of binding a tiara. The player must take both the staff and the talisman they want to attach to it to the corresponding altar, and use one of the two items on the altar. Unlike creating tiaras, this action does not give the player Runecrafting experience. Players are unable to change the talisman type once the staff is bound. As a blank staff takes many hours of work to obtain, players should carefully consider which staff they want to bind. Completed Runecrafting staves are also untradeable, and they cannot be dropped; if a player is killed while wielding a talisman staff it will be destroyed, unless included in the items kept on death.
+
+The [[omni-talisman staff]] is not created at an altar. The omni-talisman and a blank Runecrafting staff are bound together within the Runecrafting Guild by [[Wizard Korvak]]. The [[law talisman staff]] is unique in the fact that it has no [[Combat Stats|stat bonuses]]. Because of this, it is allowed onto [[Entrana]] allowing the player to reach the [[law altar]] while wielding it, as the mysterious ruins of the law altar are located on Entrana.
+
+The [[wicked hood]], when fed talismans or tiaras from any altar, allows the wearer to enter any altar currently available to them. It can be obtained from [[Tam McGrubor]] in [[Burthorpe]], or purchased from [[Wizard Finix's Runecrafting Shop]] for 175 [[Runespan points]].
+
+===Altar locations===
+{| class="wikitable sortable" width="100%"
+!Altar
+! width="60" |Level
+! width="90" |[[Members]]
+! class="leagues-global-flag" | {{CurrentLeague}}
+! class="unsortable" |Location
+! class="unsortable" |Directions
+! class="unsortable" |Recommended strategy
+! class="unsortable" |Map
+|-
+| align="center" |[[File:Air rune.png]]<br>[[Air altar]]
+| align="center" |1
+| align="center" |{{Members|no}}
+| align="center" |{{LeagueRegion|Misthalin}} {{LeagueRegion|Wilderness}}
+|
+* West of [[Varrock]]
+* East of [[Barbarian Village]]
+* South of [[Cooks' Guild]]
+|
+*[[Skull sceptre]] and [[War's Retreat Teleport]] to bank
+*[[Abyss]]
+|{{Map|mtype=pin|x=3128|y=3403}}
+|-
+| align="center" |[[File:Mind rune.png]]<br>[[Mind altar]]
+| align="center" |1
+| align="center" |{{Members|no}}
+| align="center" |{{LeagueRegion|Asgarnia}} {{LeagueRegion|Wilderness}}
+|
+*North of [[Falador]]
+*West of [[Edgeville]]
+|
+*[[Ethereal outfit]] or [[Mind altar teleport]]
+*[[Master archaeologist's outfit]] teleport to Generals [[General Bentnoze|Bentnoze]] & [[General Wartface|Wartface]]
+|{{Map|mtype=pin|x=2982|y=3514}}
+|-
+| align="center" |[[File:Water rune.png]]<br>[[Water altar]]
+| align="center" |5
+| align="center" |{{Members|no}}
+| align="center" |{{LeagueRegion|Misthalin}} {{LeagueRegion|Wilderness}}
+|
+*South of [[Lumbridge]] in the [[Lumbridge Swamp|Swamp]]
+*Near the shack to [[Zanaris]]
+|
+*[[Lumbridge Market]] bank chest
+*[[Draynor bank]]
+|{{Map|mtype=pin|x=3182|y=3157}}
+|-
+| align="center" |[[File:Earth rune.png]]<br>[[Earth altar]]
+| align="center" |9
+| align="center" |{{Members|no}}
+| align="center" |{{LeagueRegion|Misthalin}} {{LeagueRegion|Wilderness}}
+|
+*North-east of [[Varrock]]
+*South of [[Fort Forinthry]]
+*West of the [[Paterdomus]] entrance gate
+*North of [[Tolna's rift]]
+|
+*[[Infernal Source Dig Site]] bank chest
+*[[Fort Forinthry]]
+|{{Map|mtype=pin|x=3308|y=3474}}
+|-
+| align="center" |[[File:Fire rune.png]]<br>[[Fire altar]]
+| align="center" |14
+| align="center" |{{Members|no}}
+| align="center" |{{LeagueRegion|Desert}} {{LeagueRegion|Wilderness}}
+|
+*North-east of [[Al Kharid]]
+*West of [[Het's Oasis]]
+*South-east of the [[Al Kharid mine]]
+|
+*[[Ring of duelling]] teleport to [[Het's Oasis]] and [[War's Retreat Teleport]] to bank
+|{{Map|mtype=pin|x=3313|y=3255}}
+|-
+| align="center" |[[File:Body rune.png]]<br>[[Body altar]]
+| align="center" |20
+| align="center" |{{Members|no}}
+| align="center" |{{LeagueRegion|Asgarnia}} {{LeagueRegion|Wilderness}}
+|
+*South-east of [[Ice Mountain]]
+*North-west of [[Barbarian Village]]
+*South of the [[Edgeville Monastery]]
+*South-west of [[Edgeville]]
+|
+*[[Wilderness sword 1]] to bank at [[Edgeville]] bank then walk south-west
+*[[Soul Wars]] bank
+|{{Map|mtype=pin|x=3053|y=3445}}
+|-
+| align="center" |[[File:Cosmic rune.png]]<br>[[Cosmic altar]]
+| align="center" |27
+| align="center" |{{Members|yes}}
+''(Unlocked after [[Lost City]])''
+| align="center" |{{LeagueRegion|Misthalin}} {{LeagueRegion|Wilderness}}
+|
+*Southern part of [[Zanaris]]
+|
+*[[Abyss]]
+*Use the bank at the TzHaar Fight Cave using a [[TokKul-Zo]], and then using the nearby Fairy ring  (66 [[Agility]] recommended)
+*A [[Wilderness sword 1]] or [[amulet of glory]] to bank at Edgeville, then the [[fairy ring]] east of Edgeville can be used to enter [[Zanaris]] (66 [[Agility]] recommended)
+|[{{Map|mtype=pin|mapID=1|x=2408|y=4377}}
+|-
+| align="center" |[[File:Chaos rune.png]]<br>[[Chaos altar]]
+| align="center" |35
+| align="center" |{{Members|yes}}
+| align="center" |{{LeagueRegion|Wilderness}}
+|
+*[[Wilderness]] level 9
+*North-west of [[Edgeville]]
+*South-east of the [[Dark Warriors' Fortress]]
+|
+*[[Wilderness sword 1]] to bank at [[Edgeville]] bank then run north-west.
+*[[Tunnel of Chaos]] (unlocked during [[What Lies Below]])
+|{{Map|mtype=pin|x=3058|y=3591}}
+|-
+| align="center" |[[File:Astral rune.png]]<br>[[Astral altar]]
+| align="center" |40
+| align="center" |{{Members|yes}}
+''(Unlocked after [[Lunar Diplomacy]])''
+| align="center" |{{LeagueRegion|Fremennik}}
+|
+*South-eastern part of [[Lunar Isle]]
+|
+*[[Moonclan Teleport]] to bank then run south-east.
+*No talisman is required
+|{{Map|mtype=pin|x=2160|y=3864}}
+|-
+| align="center" |[[File:Nature rune.png]]<br>[[Nature altar]]
+| align="center" |44
+| align="center" |{{Members|yes}}
+| align="center" |{{LeagueRegion|Karamja}} {{LeagueRegion|Wilderness}}
+|
+*North of [[Shilo Village (location)|Shilo Village]]
+|
+*[[Abyss]]
+*[[Spirit graahk]] teleport then run east
+*[[Karamja gloves 4]]
+|{{Map|mtype=pin|x=2869|y=3021}}
+|-
+| align="center" |[[File:Law rune.png]]<br>[[Law altar]]
+| align="center" |54
+| align="center" |{{Members|yes}}
+| align="center" |{{LeagueRegion|Asgarnia}} {{LeagueRegion|Wilderness}}
+|
+*North-eastern part of [[Entrana]]
+|
+*[[Void Knights' Outpost]] via ship
+*[[Abyss]]
+*[[Ring of duelling]] teleport to [[Castle Wars]] to bank then the [[Balloon transport system|Balloon system]] to reach [[Entrana]]
+*No weapons, armour or familiars are allowed on Entrana
+|{{Map|mtype=pin|x=2858|y=3381}}
+|-
+| align="center" |[[File:Death rune.png]]<br>[[Death altar]]
+| align="center" |65
+| align="center" |{{Members|yes}}
+''(Unlocked after [[Mourning's End Part II]].)''
+| align="center" |{{LeagueRegion|Tirannwn}} {{LeagueRegion|Wilderness}}
+|
+*[[Temple of Light]]
+*[[Underground Pass (dungeon)|Underground pass]]
+|
+*[[Abyss]]
+*[[Tirannwn quiver 3]] teleport
+*[[Crystal teleport seed]] teleport to the [[Temple of Light]]
+|{{Map|mtype=pin|mapID=211|x=1861|y=4639}}
+|-
+| align="center" |[[File:Blood rune.png]]<br>[[Blood altar]]
+| align="center" |77
+| align="center" |{{Members|yes}}<br>''(Unlocked after [[Legacy of Seergaze]])''
+| align="center" |{{LeagueRegion|Morytania}} {{LeagueRegion|Wilderness}}
+|
+*Middle of the [[Meiyerditch tunnels]]
+|
+* [[Abyss]]
+* [[Ethereal outfit]] or [[Blood altar teleport]]
+* [[Drakan's medallion]] to teleport to the [[Meiyerditch laboratory|Meiyerditch Laboratories]] then run west, north, and west again
+|{{Map|mtype=pin|mapID=593|x=3561|y=9779}}
+|-
+| align="center" |[[File:Soul rune.png]]<br>[[Soul altar]]
+| align="center" |90
+| align="center" |{{Members|yes}}<br>''(Unlocked after [['Phite Club]])''
+| align="center" |{{LeagueRegion|Desert}} {{LeagueRegion|Wilderness}}
+|
+*[[Menaphos Imperial district]]
+|
+*[[Abyss]]
+|{{Map|mtype=pin|x=3086|y=2697}}
+|-
+|align="center"|[[File:Time rune.png]]<br>[[Time altar]]
+|align="center"|100
+|align="center"|{{Members|yes}}<br>''(Requires [[Enchanted key]] for first access)''
+| align="center" |{{LeagueRegion|Anachronia}} {{LeagueRegion|Wilderness}}
+|
+* North-west [[Anachronia]], near the [[carrion jadinko]] hunting spot
+|
+* [[North-western Anachronia Teleport]], then run to carrion jadinko hunting site
+|{{Map|mtype=pin|x=3814|y=4469}}
+|-
+| align="center" |[[Ourania Runecrafting Altar]]
+| align="center" |1
+| align="center" |{{Members|yes}}
+| align="center" |{{LeagueRegion|Kandarin}}
+|
+*West of the [[Battlefield]]
+*South-west of [[Ardougne]]
+|
+*[[Ourania Teleport]] to bank at [[Eniola]]
+**Requires a fee of 20 runes per bank use
+***{{MinPrice|format=none|coins=f|link=p|var=cheaprune|Air rune|Mind rune|Water rune|Earth rune|Fire rune|Body rune|Cosmic rune|Chaos rune|Nature rune|Law rune|Death rune|Astral rune|Blood rune|Soul rune}}The best runes for payment, if buying them from the [[Grand Exchange]], are {{#var:cheaprune_item}}s which cost {{Coins|{{#expr:{{#var:cheaprune_price}}*20}}}} coins per trip, at {{Coins|{{#var:cheaprune_price}}}} each rune.
+*No [[#Entering altars|talisman, tiara, or staff]] required
+|{{Map|mtype=pin|x=2453|y=3232|caption=Cave entrance, see [[Map:Ourania Cave]] for a detailed map of the cave}}
+|}
+
+=== Ourania Runecrafting Altar ===
+The [[Ourania Runecrafting Altar]] (sometimes called the ZMI altar) converts [[pure essence]] into a mixture of random runes (without the [[#Crafting multiple runes|multiple runes factor]] taking effect). The altar, which requires no talisman, tiara or staff to enter, gives double the normal experience for every rune crafted. Players do not need a specific Runecrafting level in order to craft at this altar, but the chance of crafting higher-levelled runes increases with a higher Runecrafting level.
+
+Once inside the Ourania Cave, quickly reached by an [[Ourania Teleport]], players may use a bank that requires 20 of any type of runes. They can then go to the altar by taking either a short and dangerous route or a longer and safe route. Note that the long, curving path has no monsters that can distract you from Runecrafting. At the end of the long path, there is a crack that requires no [[Agility]] level and gives no Agility experience.
+
+===Necromantic altars===
+With the release of the [[Necromancy]] skill, players can craft necrotic runes ([[Flesh rune|flesh]], [[Bone rune|bone]], [[Miasma rune|miasma]], and [[spirit rune]]) in the [[Necromantic Rune Temple]] by entering through the [[dark portal]] located in the [[Haunt on the Hill]]. Unlike other altars, to craft these new runes, players need to use [[impure essence]]. Players do not need any sort of talisman to enter to the temple (like the Ourania Runecrafting Altar), but need the appropriate Runecrafting levels to craft the runes.
+
+===Abyss===
+{{main|Abyss}}
+Members can also be teleported inside the ruins by using the Abyss, a 'focal point' leading to most altars that does ''not'' require a talisman, tiara or talisman staff. After the [[Enter the Abyss (miniquest)|Enter the Abyss]] miniquest, players can get teleported to the Abyss by the [[Mage of Zamorak]] at level 6 Wilderness north of Edgeville. Once teleported, players will be in an outer ring, have all prayer points drained, and be surrounded by [[abyssal]] monsters. They will need to pass through an obstacle to access the inner ring, containing the entries to most altars (except the [[Necromantic Rune Temple]] and [[Ourania Runecrafting Altar]]). With level 68 [[Archaeology]], the [[Nexus Mod]] relic power can be harnessed to teleport directly to the inner ring.
+
+==Crafting runes==
+When a player has entered the mysterious ruins with a tiara, a talisman, or runescrafting staff, all they have to do is click on the altar. They will then craft all the essence in their inventory, pouches, ethereal body, and essence stored into their familiar into runes.
+
+{| class="wikitable sortable align-center-7"
+! scope="col" class="unsortable" | Rune
+! scope="col" class="unsortable" | Essence
+!Level<ref>The differences in levels required to craft two subsequent types of runes always increase by 1 from mind to blood runes (excluding [[astral rune]]s, [[Armadyl rune]]s and [[time rune]]s).</ref>
+! scope="col" class="sortable" | XP
+! scope="col" class="unsortable" | Ourania altar XP
+![[Grand Exchange|GE]] Price
+! scope="col" | [[Members]]
+|-
+|{{plink|Air rune|txt=Air}}
+|Rune/Pure/Exalted
+|1
+|5<ref group="n" name="exalted" />
+|10
+|{{GEPrice|Air rune}}
+|{{Members|no}}
+|-
+|{{plink|Mind rune|txt=Mind}}
+|Rune/Pure/Exalted
+|1
+|5.5<ref group="n" name="exalted" />
+|11
+|{{GEPrice|Mind rune}}
+|{{Members|no}}
+|-
+|{{plink|Spirit rune|txt=Spirit}}
+|Impure
+|1
+|11
+|{{NA}}
+|{{GEPrice|Spirit rune}}
+|{{Members|yes}}
+|-
+|{{plink|Water rune|txt=Water}}
+|Rune/Pure/Exalted
+|5
+|6<ref group="n" name="exalted" />
+|12
+|{{GEPrice|Water rune}}
+|{{Members|no}}
+|-
+|{{plink|Earth rune|txt=Earth}}
+|Rune/Pure/Exalted
+|9
+|6.5<ref group="n" name="exalted" />
+|13
+|{{GEPrice|Earth rune}}
+|{{Members|no}}
+|-
+|{{plink|Fire rune|txt=Fire}}
+|Rune/Pure/Exalted
+|14
+|7<ref group="n" name="exalted" />
+|14
+|{{GEPrice|Fire rune}}
+|{{Members|no}}
+|-
+|{{plink|Body rune|txt=Body}}
+|Rune/Pure/Exalted
+|20
+|7.5<ref group="n" name="exalted" />
+|15
+|{{GEPrice|Body rune}}
+|{{Members|no}}
+|-
+|{{plink|Bone rune|txt=Bone}}
+|Impure
+|20
+|15
+|{{NA}}
+|{{GEPrice|bone rune}}
+|{{Members|yes}}
+|-
+|{{plink|Cosmic rune|txt=Cosmic}}
+|Pure/Exalted
+|27
+|8<ref group="n" name="exalted" />
+|16
+|{{GEPrice|Cosmic rune}}
+|{{Members|yes}}
+|-
+|{{plink|Chaos rune|txt=Chaos}}
+|Pure/Exalted
+|35
+|8.5<ref group="n" name="exalted" />
+|17
+|{{GEPrice|Chaos rune}}
+|{{Members|yes}}
+|-
+|{{plink|Astral rune|txt=Astral}}
+|Pure/Exalted
+|40
+|8.7<ref group="n" name="exalted" />
+|17.5
+|{{GEPrice|Astral rune}}
+|{{Members|yes}}
+|-
+|{{plink|Flesh rune|txt=Flesh}}
+|Impure
+|40
+|18
+|{{NA}}
+|{{GEPrice|flesh rune}}
+|{{Members|yes}}
+|-
+|{{plink|Nature rune|txt=Nature}}
+|Pure/Exalted
+|44
+|9<ref group="n" name="exalted" />
+|18
+|{{GEPrice|Nature rune}}
+|{{Members|yes}}
+|-
+|{{plink|Law rune|txt=Law}}
+|Pure/Exalted
+|54
+|9.5<ref group="n" name="exalted" />
+|19
+|{{GEPrice|Law rune}}
+|{{Members|yes}}
+|-
+|{{plink|Miasma rune|txt=Miasma}}
+|Impure
+|60
+|20
+|{{NA}}
+|{{GEPrice|miasma rune}}
+|{{Members|yes}}
+|-
+|{{plink|Death rune|txt=Death}}
+|Pure/Exalted
+|65
+|10<ref group="n" name="exalted" />
+|20
+|{{GEPrice|Death rune}}
+|{{Members|yes}}
+|-
+|{{plink|Armadyl rune|txt=Armadyl}}
+|Pure<ref group="n" name="armadyl" />
+|72
+|10
+|{{NA}}
+|{{GEPrice|Armadyl rune}}
+|{{Members|yes}}
+|-
+|{{plink|Blood rune|txt=Blood}}
+|Pure/Exalted
+|77
+|10.5<ref group="n" name="exalted" />
+|21
+|{{GEPrice|Blood rune}}
+|{{Members|yes}}
+|-
+|{{plink|Soul rune|txt=Soul}}<ref group="n" name="soul" />
+|Pure
+|90
+|220<ref group="n" name="unstable" />
+|22
+|{{GEPrice|Soul rune}}
+|{{Members|yes}}
+|-
+|{{plink|Time rune|txt=Time}}
+|Pure/Exalted
+|100
+|15.5<ref group="n" name="exalted" />
+|34
+|{{GEPrice|Time rune}}
+|{{Members|yes}}
+|}
+
+<references group="n">
+<ref group="n" name="exalted">Tripled when using [[exalted essence]].</ref>
+<ref group="n" name="armadyl">Also requires [[Dust of Armadyl]].</ref>
+<ref group="n" name="soul">See the [[#Crafting soul runes|Crafting soul runes]] section below.</ref>
+<ref group="n" name="unstable">11 when using unstable essence.</ref>
+</references>
+
+===Crafting soul runes===
+{{Soul rune crafting}}
+
+===Crafting multiple runes===
+{{Hatnote|For calculations of profit or loss from crafting multiple runes, see the [[Calculator:Runecrafting/Multiple runes|Multiple runes calculator]].}}
+[[File:Crafting runes (Dungeoneering).gif|thumb|150px|A player crafting runes in [[Daemonheim]]]]
+
+At higher Runecrafting levels, players are able to craft multiple runes from a single piece of rune or pure essence, although experience is not increased as it is gained per essence, not per rune.
+
+The number of individual runes a player can craft increases as their Runecrafting level increases, with each type of rune requiring different levels for multiplied output. As a player's Runecrafting level gets closer to the level required for the next number of runes, the player's probability of crafting that multiple of runes will increase linearly up to about a 60% chance to create an extra rune for levels below the requirement.
+
+After the last set level of multiple runes, players will always craft that multiple. For example, members will always craft double [[nature rune]]s after 91 Runecrafting. For [[Law rune|law]], [[Death rune|death]], [[Blood rune|blood]], and [[miasma rune]]s, the level for double runes would lie above 99. With the exception of miasma runes, there is still a chance of crafting double runes, the probability of doing so increasing towards 60% as your level increases just like for runes with the sub-99 level requirements. A table showing the set levels of multiple runes can be found below.
+
+Players can make more runes per essence if they boost their Runecrafting level. The Runecrafting skill can be boosted with the [[runecrafting potion]], which gives a +3 boost; the [[super runecrafting]] potion, which gives a +5 boost; or the [[extreme runecrafting]] potion, which gives up to 17 levels (based on current experience). Orange [[spicy stew]]s can also give -6 to +6 boost. -5, -6, +5 and +6 are very unlikely.
+
+A dose of a [[powerburst of sorcery]] doubles the rune multiplier for 10 seconds.
+
+The tier 1 arcane apoterrasaur [[Farm totem#Anachronia Dinosaur Farm perks|perk]] increases your "runes per essence" multiplier by 1 while crafting [[elemental runes]], and increases multiplier by 2 for tier 2. This effect is doubled by the powerburst of sorcery. 
+
+Additionally, [[elemental anima stone|elemental]], [[catalytic anima stone|catalytic]] and [[necrotic anima stone]]s can boost the 'runes per essence' multiplier by 2 while crafting elemental, [[catalytic runes|catalytic]] or [[necrotic runes]], respectively. 
+
+The passive effect from [[V]] (unlocked after completion of the quest [[Hero's Welcome]]) boosts the numbers of runes players craft by 5%.
+
+{| class="wikitable sticky-header align-center-1 align-left-2" style="text-align:center;"
+|+ Level required for X multiplier
+! colspan="2" | Rune
+! 1x
+! 2x
+! 3x
+! 4x
+! 5x
+! 6x
+! 7x
+! 8x
+! 9x
+! 10x
+! 11x
+! 12x
+! 13x
+! 14x
+|-
+| colspan="16" {{AnchorCell|Crafting_multiple_magic_runes}} '''Elemental and catalytic runes'''
+|-
+| {{plinkt|Air rune|txt=Air|border=no}}
+| 1
+| 11
+| 22
+| 33
+| 44
+| 55
+| 66
+| 77
+| 88
+| 99
+| 110
+| 121<ref group="n" name="boosts" />
+| {{NA|132<ref group="n" name="dungeoneering" />}}
+| {{NA|143<ref group="n" name="unreachable" />}}
+|-
+| {{plinkt|Mind rune|txt=Mind|border=no}}
+| 1
+| 14
+| 28
+| 42
+| 56
+| 70
+| 84
+| 98
+| 112<ref group="n" name="boosts" />
+| 126<ref group="n" name="boosts" />
+| {{NA|140<ref group="n" name="unreachable" />}}
+| {{NA||colspan=3}}
+|-
+| {{plinkt|Water rune|txt=Water|border=no}}
+| 5
+| 19
+| 38
+| 57
+| 76
+| 95
+| 114<ref group="n" name="boosts" />
+| {{NA|133<ref group="n" name="unreachable" />}}
+| {{NA||colspan=6}}
+|-
+| {{plinkt|Earth rune|txt=Earth|border=no}}
+| 9
+| 26
+| 52
+| 78
+| 104
+| {{NA|130<ref group="n" name="dungeoneering" />}}
+| {{NA|156<ref group="n" name="unreachable" />}}
+| {{NA||colspan=7}}
+|-
+| {{plinkt|Fire rune|txt=Fire|border=no}}
+| 14
+| 35
+| 70
+| 105
+| {{NA|140<ref group="n" name="unreachable" />}}
+| {{NA||colspan=9}}
+|-
+| {{plinkt|Body rune|txt=Body|border=no}}
+| 20
+| 46
+| 92
+| {{NA|138<ref group="n" name="unreachable" />}}
+| {{NA||colspan=10}}
+|-
+| {{plinkt|Cosmic rune|txt=Cosmic|border=no}}
+| 27
+| 59
+| 118<ref group="n" name="boosts" />
+| {{NA|177<ref group="n" name="unreachable" />}}
+| {{NA||colspan=10}}
+|-
+| {{plinkt|Chaos rune|txt=Chaos|border=no}}
+| 35
+| 74
+| {{NA|148<ref group="n" name="unreachable" />}}
+| {{NA||colspan=11}}
+|-
+| {{plinkt|Astral rune|txt=Astral|border=no}}
+| 40
+| 82
+| {{NA|164<ref group="n" name="unreachable" />}}
+| {{NA||colspan=11}}
+|-
+| {{plinkt|Nature rune|txt=Nature|border=no}}
+| 44
+| 91
+| {{NA|182<ref group="n" name="unreachable" />}}
+| {{NA||colspan=11}}
+|-
+| {{plinkt|Law rune|txt=Law|border=no}}
+| 54
+| 110
+| {{NA|220<ref group="n" name="unreachable" />}}
+| {{NA||colspan=11}}
+|-
+| {{plinkt|Death rune|txt=Death|border=no}}
+| 65
+| {{NA|131<ref group="n" name="dungeoneering" />}}
+| {{NA|262<ref group="n" name="unreachable" />}}
+| {{NA||colspan=11}}
+|-
+| {{plinkt|Armadyl rune|txt=Armadyl|border=no}}
+| {{NA||colspan=6}}
+| 72
+| 77
+| 88
+| 99
+| 110
+| 121<ref group="n" name="boosts" />
+| {{NA|132<ref group="n" name="unreachable" />}}
+| {{NA|}}
+|-
+| {{plinkt|Blood rune|txt=Blood|border=no}}
+| 77
+| {{NA|154<ref group="n" name="unreachable" />}}
+| {{NA||colspan=12}}
+|-
+| {{plinkt|Soul rune|txt=Soul|border=no}}
+| 90
+| {{NA|179<ref group="n" name="unreachable" />}}
+| {{NA||colspan=12}}
+|-
+| {{plinkt|Time rune|txt=Time|border=no}}
+| 100
+| {{NA|198<ref group="n" name="unreachable" />}}
+| {{NA||colspan=12}}
+|-
+| colspan="16" {{AnchorCell|Crafting_multiple_necrotic_runes}} '''Necrotic runes'''
+|-
+| {{plinkt|Spirit rune|txt=Spirit|border=no}}
+| 1
+| 11
+| 22
+| 33
+| 44
+| 55
+| 66
+| 77
+| 88
+| 99
+| 110
+| 121<ref group="n" name="boosts" />
+| {{NA|132<ref group="n" name="dungeoneering" />}}
+| {{NA|143<ref group="n" name="unreachable" />}}
+|-
+| {{plinkt|Bone rune|txt=Bone|border=no}}
+| 20
+| 46
+| 92
+| {{NA|138<ref group="n" name="unreachable" />}}
+| {{NA||colspan=10}}
+|-
+| {{plinkt|Flesh rune|txt=Flesh|border=no}}
+| 40
+| 82
+| {{NA|164<ref group="n" name="unreachable" />}}
+| {{NA||colspan=11}}
+|-
+| {{plinkt|Miasma rune|txt=Miasma|border=no}}
+| 60
+| 120<ref group="n" name="boosts" />
+| {{NA|180<ref group="n" name="unreachable" />}}
+| {{NA||colspan=11}}
+|}
+;Notes
+<references group="n">
+<ref group="n" name="boosts">This level threshold can only be reached with boosts.</ref>
+<ref group="n" name="dungeoneering">This level threshold can only be reached with boosts in [[Daemonheim]].</ref>
+<ref group="n" name="unreachable">This level threshold cannot be reached with currently available boosts.</ref>
+</references>
+
+[[Combination rune]]s can not be crafted in multiples, regardless of level.
+
+====Formulae====
+The Runecrafting levels needed for each rune, and rune multiplier, are as follows:
+
+Each rune, in sequence, is assigned a number <math>n</math>, starting with air runes at 1 through time runes at 13.7, summarised in this table:
+{| class="wikitable"
+! colspan="2" | Rune
+! <math>n</math>
+! rowspan="17" |
+! colspan="2" | Rune
+! <math>n</math>
+|-
+| {{plinkt|border=no|Air rune}} || rowspan="2" | 1
+| {{plinkt|border=no|rowspan=2|Spirit rune}} || rowspan="2" | 1
+|-
+| {{plinkt|border=no|Armadyl rune}}
+|-
+| {{plinkt|border=no|Mind rune}} || 2
+| colspan="3" rowspan="4" {{N/A|}}
+|-
+| {{plinkt|border=no|Water rune}} || 3
+|-
+| {{plinkt|border=no|Earth rune}} || 4
+|-
+| {{plinkt|border=no|Fire rune}} || 5
+|-
+| {{plinkt|border=no|Body rune}} || 6
+| {{plinkt|border=no|Bone rune}} || 6
+|-
+| {{plinkt|border=no|Cosmic rune}} || 7
+| colspan="3" rowspan="2" {{N/A|}}
+|-
+| {{plinkt|border=no|Chaos rune}} || 8
+|-
+| {{plinkt|border=no|Astral rune}} || 8.5
+| {{plinkt|border=no|Flesh rune}} || 8.5
+|-
+| {{plinkt|border=no|Nature rune}} || 9
+| colspan="3" {{N/A|}}
+|-
+| {{plinkt|border=no|Law rune}} || 10
+| {{plinkt|border=no|Miasma rune}} || 10.5
+|-
+| {{plinkt|border=no|Death rune}} || 11
+| colspan="3" rowspan="4" {{N/A|}}
+|-
+| {{plinkt|border=no|Blood rune}} || 12
+|-
+| {{plinkt|border=no|Soul rune}} || 13
+|-
+| {{plinkt|border=no|Time rune}} || 13.7
+|}
+
+The level requirement to craft the rune is:
+
+<math>levelreq = \frac{(n-1)(n+2)}{2}</math>
+
+And the required level to craft <math>k</math> runes per essence (<math>k>1</math>) is:
+
+<math>levelreq_{k} = (k-1)(n^2 +10)</math>
+
+;Exceptions
+* The level required [[air rune]]s calculates to 0, but is set at 1.
+* The level required for [[mind rune]]s calculates to 2, but is set to 1.
+
+====Dungeoneering====
+Inside Daemonheim, the player's Runecrafting level can be boosted by a maximum of +12 with a [[strong naturalist's potion]]. The passive effects of the artisan role of the [[ring of kinship]] can further add up to +10 levels when crafting multiple runes.
+
+===Combination runes===
+[[Members]] can craft [[combination rune]]s which are a fusion of two of the elemental runes in a single rune. The combinable elemental runes are limited to: Air, Water, Earth and Fire runes. Players cannot, for example, combine a fire and a nature rune, nor can any combination of non-elemental runes, such as cosmic and death, be made.
+
+The process requires:
+* A selected type of elemental runes ([[Air rune|air]], [[Water rune|water]], [[Earth rune|earth]], [[fire rune|fire]], or a mix if desired)
+* One matching [[talisman]] for every elemental rune type brought. (If the player brought fire and water runes, they will need a fire and a water talisman)
+* [[Pure essence]] ([[Rune essence|regular essence]] will not work)
+One pure essence is used per combination rune crafted, so the amount of pure essence brought should equal the number of runes brought. The usual maximum inventory is 1 talisman, 26 elemental runes, and 26 pure essence. The ingredients must be brought to an opposing altar from the runes being crafted. Players must be able to enter the opposing altar of their choice, which will require either another talisman, related accessories, or usage of the abyss. Once the player has accessed the altar whose element is the desired other half of the fusion, the player must use the runes on the altar, not the pure essence. If the player uses the essence on the altar, all essence in their inventory will be crafted as usual and the player will then have two stacks of unfused runes. The talisman may also be used on the altar, but this may generate an interface asking about tiaras and other options, using the runes themselves completes the combination without further prompting. The result will be thus:
+* The matching talisman is consumed in the process. One talisman is used every binding, so essence withdrawn from pouches and familiars will require another talisman.
+* All essence in the player's inventory will be consumed.
+* A number of elemental runes equal to the number of essence in the players inventory will be consumed.
+* There will be a 50% failure rate in crafting the combination runes. The failed runes will simply vanish.
+
+====Function and usage of combination runes====
+A combination rune saves inventory space when used for certain [[spells]]. This can also be especially useful on quests, where the players inventory is often very restricted. Mud runes are now highly sought after by members as they are an ingredient (when crushed) in a high level [[Herblore]] potion, but are also a common drop in decent quantity from various monsters. Runes which have been combined with the air element are especially useful in combat. Also, each combination rune counts as two separate runes, when applicable. For example, a [[lava rune]] will count for both 1 earth ''and'' 1 fire rune in any spellcast which uses these runes simultaneously. However, if a player casts a spell which only uses a fire rune and not an earth rune, the combination rune will still be expended. Combination runes have usage priority over basic runes. As an example, if a player were to withdraw and utilise the runes to cast the spell [[Varrock Teleport]] with a stack lava runes in their inventory, they would find that they had accidentally used one of their lava runes and still be in possession of the single fire rune required to cast the teleport.
+
+====Binding necklace====
+The [[binding necklace]] is crafted through a combination of the [[Crafting]] and [[Magic]] skills, and is tradeable. It is an [[emerald necklace]], which is crafted from an emerald and gold bar, which has been enchanted using the [[Lvl-2 Enchant]] spell. If this item is worn while crafting combination runes, players will be rewarded with a 100% success rate for each combination rune. However, each binding necklace will function only 15 times before dissolving into dust, at which point it will need to be replaced. The counter related to charges is player specific, and not connected to the item. If a player were to attempt to sell a necklace, which they believed to have 1 usage left, and purchase a replacement, the replacement will still function as if it only has one usage, and will dissolve upon the next crafting. Conversely, the player which purchases the mostly used necklace will find that it will function as many times as their individual charge counter dictates.
+
+When a charge is used, or the necklace breaks, the player will receive a notification in the chat window, which is easy to miss. Players are advised to pay careful attention to these messages or they will be unpleasantly surprised by an unexpected and abrupt return of the 50% failure rate if they continue to craft and do not realise that they have lost the necklace. As such, players planning on mass crafting combination runes will want to have a small stock of these stored in their bank, in plain sight.
+
+====Magic Imbue====
+[[Members]] with 82 [[Magic]] and [[Lunar spells]] may cast [[Magic Imbue]] to negate the need to sacrifice a talisman for 12 seconds. As usual, bringing pure essence and opposing elemental runes to the appropriate elemental altar is still required to craft combination runes.
+
+The spell saves a significant cost, as the runes to cast it are cheaper than most elemental talismans, especially when cast with a [[Steam battlestaff]]. Another benefit is that it yields a fair amount of Magic experience while training Runecrafting.
+
+However, the spell does not save inventory space as the player needs to carry [[astral rune]]s instead of a talisman; therefore, it does not make the runecrafting process more efficient unless the player is wearing a rune pouch. A [[large rune pouch]] is created from 100 [[magical thread]]s, which can be bought on the Grand Exchange. A [[small rune pouch]] is made from 30 magic threads but cannot be traded nor worn. Wearing a large rune pouch with the Astral runes in it while wielding an appropriate elemental staff would save the player the inventory space while crafting the runes, but they would still need to have the opposing elemental runes in order to use them on the altar.
+
+The recommended inventory for players intending to use this method is:
+* A [[steam battlestaff]]
+* [[Omni-tiara]], or one of the four elemental tiaras ([[Air tiara|air]], [[Water tiara|water]], [[Earth tiara|earth]], or [[Fire tiara|fire]])
+* A sizable stack of [[astral rune]]s (2 for every binding run)
+* A sizable stack of elemental runes ([[Air rune|air]], [[Water rune|water]], [[Earth rune|earth]], or [[Fire rune|fire]]) in denominations of 26
+* 26 [[pure essence]]
+* A [[binding necklace]] (to increase the chance of binding runes from 50% to 100%)
+
+====List of combination runes and experience rates====
+It is possible to craft each type of combination rune at two separate altars, however doing so would require inverting the elemental ingredients. Players will receive less experience if they chose to craft at the lower-levelled altars. For example if a player makes [[mist rune]]s at the [[Air altar]] they will receive 8 experience for each mist rune made, while crafting at the [[Water altar]] will give 8.5 experience for per mist rune. The following list reviews both the components and exp. rates of the different combination runes. The 'Low' list relates the experience from crafting at the lower-level altar, the 'High' list relates the experience if crafting at the higher-level altar.
+
+{| class="wikitable sortable align-center-1 align-left-2"  style="text-align: center;"
+! rowspan="2" colspan="2" class="unsortable" | Rune
+! rowspan="2" | {{scm|Runecrafting}} Lvl
+! rowspan="2" class="unsortable" | Combines
+! colspan="2" class="unsortable" |Exp. from type of altar
+! colspan="3" class="unsortable" |G.E. price
+|-
+! class="unsortable" | Low
+! class="unsortable" | High
+! class="unsortable" | Combination
+! class="unsortable" | Elemental
+! Difference
+|-
+| {{plinkp|Mist rune}}
+| [[Mist rune]]
+| 6
+| {{plinkp|Air rune}} & {{plinkp|Water rune}}
+| 8.0
+| 8.5
+| {{coins|{{GEP|Mist rune}}}}
+| {{coins|{{GEP|Air rune}}+{{GEP|Water rune}}}}
+| {{coins|{{GEP|Mist rune}}-{{GEP|Air rune}}-{{GEP|Water rune}}}}
+|-
+| {{plinkp|Dust rune}}
+| [[Dust rune]]
+| 10
+| {{plinkp|Air rune}} & {{plinkp|Earth rune}}
+| 8.3
+| 9.0
+| {{coins|{{GEP|Dust rune}}}}
+| {{coins|{{GEP|Air rune}}+{{GEP|Earth rune}}}} 
+| {{coins|{{GEP|Dust rune}}-{{GEP|Air rune}}-{{GEP|Earth rune}}}} 
+|-
+| {{plinkp|Mud rune}}
+| [[Mud rune]]
+| 13
+| {{plinkp|Water rune}} & {{plinkp|Earth rune}}
+| 9.3
+| 9.5
+| {{coins|{{GEP|Mud rune}}}}
+| {{coins|{{GEP|Earth rune}}+{{GEP|Water rune}}}} 
+| {{coins|{{GEP|Mud rune}}-{{GEP|Earth rune}}-{{GEP|Water rune}}}} 
+|-
+| {{plinkp|Smoke rune}}
+| [[Smoke rune]]
+| 15
+| {{plinkp|Air rune}} & {{plinkp|Fire rune}}
+| 8.5
+| 9.5
+| {{coins|{{GEP|Smoke rune}}}}
+| {{coins|{{GEP|Air rune}}+{{GEP|Fire rune}}}} 
+| {{coins|{{GEP|Smoke rune}}-{{GEP|Air rune}}-{{GEP|Fire rune|View=price}}}} 
+|-
+| {{plinkp|Steam rune}}
+| [[Steam rune]]
+| 19
+| {{plinkp|Water rune}} & {{plinkp|Fire rune}}
+| 9.3
+| 10.0
+| {{coins|{{GEP|Steam rune}}}}
+| {{coins|{{GEP|Fire rune}}+{{GEP|Water rune}}}} 
+| {{coins|{{GEP|Steam rune}}-{{GEP|Fire rune}}-{{GEP|Water rune}}}} 
+|-
+| {{plinkp|Lava rune}}
+| [[Lava rune]]
+| 23
+| {{plinkp|Earth rune}} & {{plinkp|Fire rune}}
+| 10.0
+| 10.5
+| {{coins|{{GEP|Lava rune}}}} 
+| {{coins|{{GEP|Earth rune}}+{{GEP|Fire rune}}}} 
+| {{coins|{{GEP|Lava rune}}-{{GEP|Earth rune}}-{{GEP|Fire rune}}}} 
+|-
+|}
+
+==Imbuing weapons==
+At 100 Runecrafting, players can take inert wands and orbs created from [[eternal magic logs]] to the various [[Runecrafting altars]] and use [[pure essence]] or [[rune essence]] (at the altars where rune essence can be used to craft runes) to imbue them. This serves as an alternative way to gain Runecrafting [[experience]] involving less time travelling to altars than crafting runes at the cost of slower experience rates. At 104 Runecrafting, players can imbue staves as well. Staves yield more and faster experience than wands and orbs.
+
+Fully upgraded weapons can then be ascended at the [[Ourania Runecrafting Altar]], where the items are destroyed in exchange for a large amount of Runecrafting experience (akin to [[burial equipment]] in [[Smithing]] and [[martial equipment]] in [[Fletching]]).
+
+When imbuing weapons, essence is taken from the player in the following order:
+# [[Backpack]]
+# [[Summoning familiars|Familiar's]] inventory
+# [[Runecrafting pouches]]
+# [[Rune ethereal outfit]]
+
+While imbuing or ascending weapons, the weapon to be imbued first transforms into an [[unfinished imbued weapon]], and two bars show up above the player's head. The light blue bar indicates the player's progress towards fully imbuing the weapon, while the yellow bar indicates how much essence the player has left (starting at 100% and depleting as essence is consumed). 10 progress towards completion is gained every {{Ticks|3|long}}, and this can be improved to 12 or 13 with elemental imbuing leveling benefit at level 101 Runecrafting or catalytic imbuing at level 106 Runecrafting, respectively. Each time progress is gained a piece of essence is used and a portion of total experience for the project corresponding to the progress gained is given. Each piece of essence has a 2% or 4% chance to be saved with at least 102 or 107 Runecrafting, respectively.
+
+The experience gained for ascending wands and orbs is increased by 5% with at least level 105 Runecrafting, and by 10% with at least 108 Runecrafting. For staves the corresponding increases are gained at levels 106 and 109.
+
+Ascending any weapon with at least 103 Runecrafting yields 50 [[runes]] of a random type.
+
+===Eternal magic wands===
+{{Switch infobox
+|text1 = Regular
+|item1 = {{Eternal magic wand upgrades (Regular)}}
+|text2 = Elemental imbuing
+|item2 = {{Eternal magic wand upgrades (Elemental Imbuing)}}
+|text3 = Catalytic imbuing
+|item3 = {{Eternal magic wand upgrades (Catalytic Imbuing)}}
+}}
+
+===Eternal magic orbs===
+{{Switch infobox
+|text1 = Regular
+|item1 = {{Eternal magic orb upgrades (Regular)}}
+|text2 = Elemental imbuing
+|item2 = {{Eternal magic orb upgrades (Elemental Imbuing)}}
+|text3 = Catalytic imbuing
+|item3 = {{Eternal magic orb upgrades (Catalytic Imbuing)}}
+}}
+
+===Eternal magic staves===
+{{Switch infobox
+|text1 = Regular
+|item1 = {{Eternal magic staff upgrades (Regular)}}
+|text2 = Elemental imbuing
+|item2 = {{Eternal magic staff upgrades (Elemental Imbuing)}}
+|text3 = Catalytic imbuing
+|item3 = {{Eternal magic staff upgrades (Catalytic Imbuing)}}
+}}
+
+==Bonuses==
+===Savvy runecrafting===
+Players can gain a certain percentage of extra experience through [[Savvy runecrafting]] from level 25 (total 175% experience) to level 105 Runecrafting (experience is quadrupled). It is available when crafting runes at [[Runecrafting altars|altars]], excluding [[Necromantic Rune Temple|necromancy altars]].
+{| class="wikitable"
+|+Levelling benefits
+! rowspan="2" |Level
+! colspan="2" |Experience gain
+|-
+!Base
+!Cumulative
+|-
+|25
+| +75%
+|75%
+|-
+|35
+| +75%
+|150%
+|-
+|60
+| +50%
+|200%
+|-
+|70
+| +50%
+|250%
+|-
+|95
+| +25%
+|275%
+|-
+|105
+| +25%
+|300%
+|}
+
+===Abyssal familiars===
+These special [[Beasts of Burden]] are the only ones capable of carrying unnoted rune, pure, impure, or exalted essence, but cannot hold any other kind of item. There are three: the [[abyssal parasite]], [[abyssal lurker]], and [[abyssal titan]], able to hold 7, 12 and 20 essence respectively. They aid runecrafting by increasing the inventory size of the player, though some are also quite combat capable. They are not allowed onto [[Entrana]] and may not be used when law runecrafting, except when teleporting directly to the altar.
+
+{| class="wikitable text-align-right align-left-2"
+! colspan="2" | Familiar
+! {{scm|Summoning}} level
+! Time<br>(min)
+! Pouch<br>cost
+! Essence<br>capacity
+|-
+| {{plinkt|Abyssal parasite|size=55}}
+| 54
+| 32
+| {{Coins|{{GEP|Abyssal parasite pouch}}}}
+| 7
+|-
+| {{plinkt|Abyssal lurker|size=55}}
+| 62
+| 48
+| {{Coins|{{GEP|Abyssal lurker pouch}}}}
+| 12
+|-
+| {{plinkt|Abyssal titan|size=55}}
+| 93
+| 48
+| {{Coins|{{GEP|Abyssal titan pouch}}}}
+| 20
+|}
+
+===Achievement diary rewards===
+These must be equipped to confer their benefits. Superior versions work in place of lower-tiered versions.
+
+{| class="wikitable"
+! colspan="2" | Item
+! Benefit
+|-
+| {{plinkt|Ardougne cloak 2}}
+| 15% more runes from the [[Ourania Runecrafting Altar]], for no additional experience. Does not need to be worn for this effect.
+|-
+| {{plinkt|Explorer's ring 2}}
+| 10% chance of an extra rune per essence at the [[Air altar|air]], [[Water altar|water]], [[Earth altar|earth]], or [[fire altar]]s.
+|-
+| {{plinkt|Explorer's ring 3}}
+| Three daily charges that restore 50% run energy.
+|-
+| {{plinkt|Morytania legs 2}}
+| 10% chance of an extra rune per essence at the [[blood altar]].
+|-
+| {{plinkt|Morytania legs 3}}
+| 50% chance for [[blood altar teleport]]s to not be lost on use.
+|-
+| {{plinkt|Tirannwn quiver 3}}
+| Five daily [[death altar]] teleports.
+|-
+| {{plinkt|Wilderness sword 1}}
+| Infinite [[Edgeville]] teleports, useful for [[Abyss]] runs.
+|-
+| {{plinkt|Wilderness sword 3}}
+| The [[Mage of Zamorak]] may teleport the player to the Abyss' centre, bypassing the outer ring.
+|}
+
+===Master runecrafter robes===
+[[File:Master runecrafter hat chathead.png|left|113px]]
+[[File:Master runecrafter robe detail.png|right|100px]]
+[[Master runecrafter robes]] are an [[experience-boosting set]] that may be purchased using either [[Runecrafting guild token]]s, [[Runespan points]], or [[Thaler]]s. The set consists of four pieces - a [[Master runecrafter hat|hat]], [[Master runecrafter robe|body]], [[Master runecrafter skirt|skirt]] and [[Master runecrafter boots|boots]] - each piece provides a 1% stackable experience boost across the board, and wearing the full set raises this to 5% in total. Unlike the regular runecrafter robes, this set is members only.
+{{clear}}
+
+===Ethereal outfits===
+[[File:Infinity ethereal head chathead.png|left|80px]]
+[[File:Infinity ethereal outfit equipped.png|right|150px]]
+There are three lesser ethereal outfits that aid runecrafting: [[Blood ethereal outfit|blood]], [[Death ethereal outfit|death]], and [[law ethereal outfit]]s. The three can be combined into the superior [[infinity ethereal outfit]].
+
+Runecrafting yields [[rune ethereal fragments]] after 70 Runecrafting. They are gained at five-minute intervals, for 1,200 fragments hourly. The rate is double at 99 Runecrafting, triple at virtual level 120, and quadruple at 200 million experience.
+
+At 80 Runecrafting and 20 Invention, the player can use 3,600 fragments to manufacture a random ethereal piece among those that they do not own. With five pieces per outfit, one can expect to obtain full ethereal in ''45 hours''. Once all pieces are obtained, it is impossible to manufacture any more.
+
+All five pieces of an outfit must be worn to enjoy its benefits (this does not apply to the weight reduction benefit).
+
+The blood, death, or law ethereal outfits provide the following bonuses: 
+* Free movement between Runespan islands (Runecrafting level requirement still applies).
+* 5% chance to siphon double runes in the Runespan for 2x experience.
+* 25% chance for runecrafting pouches to not degrade.
+* Gives [[master runecrafter robes]]' +5% experience if owned, even if stored in the bank or player-owned house. However, the player must have equipped the Master runecrafter robes at least once in order to receive said benefit.
+* The head acts as a Wicked hood if owned, and benefits similarly from Wicked robes. If robes are stored in the player owned house, another hood must be obtained from [[Tam McGrubor]].
+* The body grants 9.5 kg weight reduction when worn and can store 6 essence.
+* The legs grant 7.5 kg weight reduction when worn and act as [[Morytania legs 2]] if owned, at the blood altar.
+
+The infinity ethereal outfit provides the same bonuses with minor improvements:
+* 7% chance to siphon double runes in the Runespan.
+* 50% chance for runecrafting pouches to not degrade.
+* The body stores 12 essence.
+* Five daily teleports to the Runespan [[yellow wizard]] and back.
+
+===Runecrafting gloves===
+There are seven types of runecrafting gloves, all rewards from the [[Fist of Guthix]] minigame. They are sold by [[Reggie]] for [[Fist of Guthix token]]s. Runecrafting gloves provide double the experience per essence crafted. However, these gloves have a limited number of usages and will crumble to dust after crafting 1,000 essence. Players may only have one pair of each type at a time, but an unlimited number may be bought in total. The elemental rune gloves are available to free players, the other three are for members only. The bonuses stack with other experience boosters, such as master runecrafter robes.
+
+{| class="wikitable text-align-right align-left-2"
+! colspan="2" | Gloves
+! Normal XP
+! XP with gloves
+! Cost
+! {{scm|Runecrafting}} requirement
+|-
+| {{plinkt|Air runecrafting gloves}}
+| 5.0
+| 10
+| 75 [[File:Fist of Guthix token.png|link=Fist of Guthix token]]
+| 10
+|-
+| {{plinkt|Water runecrafting gloves}}
+| 6.0
+| 12
+| 75 [[File:Fist of Guthix token.png|link=Fist of Guthix token]]
+| 20
+|-
+| {{plinkt|Earth runecrafting gloves}}
+| 6.5
+| 13
+| 75 [[File:Fist of Guthix token.png|link=Fist of Guthix token]]
+| 30
+|-
+| {{plinkt|Fire runecrafting gloves}}
+| 7.0
+| 14
+| 75 [[File:Fist of Guthix token.png|link=Fist of Guthix token]]
+| 40
+|-
+| {{plinkt|Chaos runecrafting gloves}}
+| 8.5
+| 17
+| 150 [[File:Fist of Guthix token.png|link=Fist of Guthix token]]
+| 50
+|-
+| {{plinkt|Death runecrafting gloves}}
+| 10.0
+| 20
+| 200 [[File:Fist of Guthix token.png|link=Fist of Guthix token]]
+| 92
+|-
+| {{plinkt|Blood runecrafting gloves}}
+| 10.5
+| 21
+| 200 [[File:Fist of Guthix token.png|link=Fist of Guthix token]]
+| 94
+|}
+
+===Runecrafting urns===
+A runecrafting urn will collect rune remnants while crafting runes, excluding combination runes. It can also be used while siphoning in Runespan. Additional experience will be received with an [[urn enhancer]] in the [[backpack]].
+{| class="wikitable text-align-right align-left-2 align-left-6"
+! colspan="2" rowspan="2" | Urn
+! rowspan="2" | Crafting<br>level
+! rowspan="2" | Teleport<br>XP
+! rowspan="2" | XP with enhancer
+! rowspan="2" | Accepts
+! rowspan="2" | Price (nr) versions
+! colspan="2" | Cost/XP
+|-
+! Base
+! With enhancer{{Refn|group=n|Includes the cost of the 20 [[charge pack|charges]] consumed with each teleport using the GE price of a [[divine charge]] ({{NoCoins|{{#vardefineecho:dcharge|{{GEP|Divine charge}}}}}}).}}
+|-
+| {{Plinkt|Cracked runecrafting urn|txt=Cracked}}
+| 4
+| 210
+| 262.5
+| Creating runes and siphoning in the Runespan up to level 9
+| {{Coins|{{GEP|Cracked runecrafting urn (no rune)}}}}
+| {{Coins|{{GEP|Cracked runecrafting urn (no rune)}} / 210}}
+| {{Coins|({{GEP|Cracked runecrafting urn (no rune)}} + {{#var:dcharge}} / 150) / 262.5}}
+|-
+| {{Plinkt|Fragile runecrafting urn|txt=Fragile}}
+| 18
+| 350
+| 437.5
+| Creating runes and siphoning in the Runespan up to level 27
+| {{Coins|{{GEP|Fragile runecrafting urn (no rune)}}}}
+| {{Coins|{{GEP|Fragile runecrafting urn (no rune)}} / 350}}
+| {{Coins|({{GEP|Fragile runecrafting urn (no rune)}} + {{#var:dcharge}} / 150) / 437.5}}
+|-
+| {{plinkt|Plain runecrafting urn|txt=Plain}}
+| 33
+| 700
+| 875.0
+| Creating runes and siphoning in the Runespan up to level 54
+| {{Coins|{{GEP|Plain runecrafting urn (no rune)}}}}
+| {{Coins|{{GEP|Plain runecrafting urn (no rune)}} / 700}}
+| {{Coins|({{GEP|Plain runecrafting urn (no rune)}} + {{#var:dcharge}} / 150) / 875}}
+|-
+| {{Plinkt|Strong runecrafting urn|txt=Strong}}
+| 52
+| 1,000
+| 1,250.0
+| Creating runes and siphoning in the Runespan up to level 77
+| {{Coins|{{GEP|Strong runecrafting urn (no rune)}}}}
+| {{Coins|{{GEP|Strong runecrafting urn (no rune)}} / 1000}}
+| {{Coins|({{GEP|Plain runecrafting urn (no rune)}} + {{#var:dcharge}} / 150) / 875}}
+|-
+| {{Plinkt|Decorated runecrafting urn|txt=Decorated}}
+| 77
+| 1,400
+| 1,750.0
+| Creating runes and siphoning in the Runespan up to level 99
+| {{Coins|{{GEPrice|Decorated runecrafting urn (no rune)}}}}
+| {{Coins|{{GEPrice|Decorated runecrafting urn (no rune)}} / 1400}}
+| {{Coins|({{GEP|Decorated runecrafting urn (no rune)}} + {{#var:dcharge}} / 150) / 1750}}
+|-
+| {{Plinkt|Exquisite runecrafting urn|txt=Exquisite}}
+| 107
+| 2,362
+| 2,953
+| Creating runes and siphoning in the Runespan up to level 100
+| {{Coins|{{GEPrice|Exquisite runecrafting urn (no rune)}}}}
+| {{Coins|{{GEPrice|Exquisite runecrafting urn (no rune)}} / 2362}}
+| {{Coins|({{GEP|Exquisite runecrafting urn (no rune)}} + {{#var:dcharge}} / 150) / 2953}}
+|}
+<references group="n" />
+
+===Focused Siphoning===
+A passive 7.5% siphoning success rate boost in [[Runespan]] can be purchased from [[Wizard Rinsit's Runecrafting Shop]] for 20,000 [[Runespan points]].
+
+Players who owned the [[master focused siphoning aura]] or higher prior to the [[Aura Overhaul]] update will have this passive automatically unlocked.
+
+===Other===
+Completion of the [[Hero's Welcome]] quest grants a passive increase to crafted runes by 5% across the board.
+
+Wearing a [[ring of imbuing]] grants +10% additional runes when runecrafting at [[runecrafting altars]].
+
+{{clear}}
+
+==Rune running==
+Rune running is when a player (the "runner") brings essence to an [[Runecrafting altar|altar]], which they trade to the crafter in exchange for noted essence, [[runes]], [[coins]], or a combination of the three. The crafters let the runners borrow their high Runecrafting levels to craft multiple (or in the case of some, single) runes from one essence. In exchange, the assisters get all of the Runecrafting experience, while the runners get many more runes than they would have gotten if they crafted the runes themselves, but they do not earn the Runecrafting experience. Rune running can be beneficial to the runner, by helping them earn money, and it can also benefit the crafter, by saving them running to the bank and back to the altar again to craft runes and gain Runecrafting experience.
+
+The most common kinds of rune running used to be [[nature rune]] running, [[law rune]] running, and [[air rune]] running. However, rune running existed for [[chaos rune|chaos]], [[mind rune|mind]], and [[water rune|water]] runes.
+
+The introduction of the [[Runespan]] decreased the popularity of rune running.
+
+World 36 is the official world for rune running and the [[Ourania Runecrafting Altar|Ourania altar]].
+
+==Runecrafting Guild==
+[[File:Runecrafting guild view.png|thumb|right|The interior of the Runecrafting Guild]]
+The [[Runecrafting Guild]] is a guild accessible to players having at least level 50 Runecrafting through a teal portal on the top floor of the [[Wizards' Tower]].
+
+The Guild features a map of all the Runecrafting altars that are entered through mysterious ruins, wizards, and a two-party minigame called [[The Great Orb Project]] with rewards including the [[Talisman staff]], [[Runecrafting teleport tablets]], [[Rune essence|rune]] or [[pure essence]], the various sets of [[Runecrafter robes]], and talismans. The runecrafting guild is the location where players may obtain an [[Omni-talisman]]. Also Wizard Korvak sells and repairs the various pouches, and will give the player a medium pouch for free, without having to complete any of the related quests. If a player owns and uses a [[Runecrafting guild teleport]] tablet, they are able to access the Runecrafting Guild without 50 Runecrafting.
+
+==Temporary boosts==
+{{main|Temporary skill boost}}
+[[File:Crafting runes.gif|right|frame|The old animation of crafting runes]]
+
+{| class="wikitable sortable"
+! Boost
+! Level<br>increase
+! class="unsortable" | Skill<br>reqs
+! style="width: 63%" class="unsortable" | Notes
+|-
+| [[File:Oldak chathead.png|35px]] Talking to [[Oldak]]
+| +2 or -2
+| 
+| After completing the [[Land of the Goblins]] quest.
+|-
+| {{plink|Runecrafting potion|pic=Runecrafting potion (4)}}
+| 3
+| 
+| 
+|-
+| {{plink|Super runecrafting|pic=Super runecrafting (4)}}
+| 5
+| 
+| 
+|-
+| {{plink|Extreme runecrafting|pic=Extreme runecrafting (4)}}
+| 3 + 15%
+| {{Sc|Herblore|91}}
+| 
+|-
+| {{plink|Spicy stew|pic=Spicy stew|txt=Orange spicy stew}}
+| -6 to 6
+| 
+| After completing the [[Recipe for Disaster: Freeing Evil Dave|Freeing Evil Dave]] section of [[Recipe for Disaster]]. Upon completion of the [[Evil Dave's Big Day Out]] quest, spicy stews will give a guaranteed boost of 2 to 6 levels.
+|-
+| {{plink|Runecrafting cape|pic=Runecrafting cape}}
+| 1
+| {{Sc|Runecrafting|99}}
+| 
+|-
+| {{plink|Runecrafting master cape|pic=Runecrafting master cape}}
+| 1
+| {{Sc|Runecrafting|120}} (virtual)
+| 
+|-
+| {{plink|God banner|pic=Banner of Seren (tier 4)}}
+| 2
+| Completed [[God Emissaries/Tasks#Skilling tasks|skilling tasks]] given by [[God Emissaries]]
+| Can be activated once a day, for a 30 minute duration.
+|-
+|}
+
+==Other uses==
+* 90 Runecrafting is required to attract Zu Zu [[The Occultist]] to the [[Player-owned port]]
+* 90 Runecrafting is required to unlock the ability to create the [[Seasinger's equipment|seasinger's robe set]] in the Player-owned port distraction & diversion.
+* 92 Runecrafting is required to unlock the ability to create the [[Seasinger kiba]] and [[Seasinger makigai]] dual-wield magic weaponry in the [[player-owned port]]s distraction & diversion.
+* Craft [[tectonic armour]] and the [[elite tectonic armour|elite variants]], starting at 91 Runecrafting.
+* Create the [[masterwork staff]] at 110 Runecrafting.
+
+==99 Runecrafting, 120 Runecrafting, and 200M xp==
+[[File:Runecrafting Emote.gif|thumb|160px|A player wearing a [[Runecrafting cape]] and performing the Skillcape emote]]
+[[File:Runecrafting hood.png]]
+[[File:Runecrafting cape.png]]
+[[File:Runecrafting cape (t).png]]
+[[File:Runecrafting master cape.png]]
+Once a member has reached [[Skill mastery|level 99]] Runecrafting, [[Larriar]] in the [[Runecrafting Guild]] will sell the [[Runecrafting cape]] for 99,000 coins. She will also sell the [[Runecrafting master cape]] at the virtual level of 120.
+* After completing [[Rune Memories]], the title {{TitleAnchor|Archmage}} can be unlocked from [[Archmage Sedridor]] with 99 [[Magic]] and Runecrafting.
+* Before the [[Update:Dungeoneering Skill!|Dungeoneering update]], Runecrafting was one of only 4 skills (the other three being [[Summoning]], [[Smithing]] and [[Construction]]) where a new feature or ability other than the ability to buy a skillcape is unlocked at level 99—the ability to craft 10 [[Air rune]]s per [[essence]], without an [[Explorer's ring]].
+* Runecrafting was previously the only remaining skill in which no player had earned 200M experience. However, on [[1 December]] [[2010]] Phoenix Odin became the first player to achieve 200M Runecrafting experience.
+* A bug on [[14 April]] [[2010]] lead to an exponential increase in Runecrafting experience when crafting within [[Daemonheim]] (on the order of 2,000 experience per nature rune). This led to a high number of players reaching level 99 in Runecrafting within half an hour of the glitch being released, with players making 2 and 3 levels at 70+ with a single crafting session. This forced Jagex to shut RuneScape down for approximately 4 hours during which time they made a rollback of player data to before the glitch was released.
+
+==Skilling pet (Rue)==
+[[File:Rue chathead.png|left|100px]]
+{{Main|Rue}}
+Like all skills, there is a [[skilling pets|skilling pet]] obtainable from training this skill. The pet for the Runecrafting skill is called Rue.
+
+{{Clear|left}}
+
+==Quests with a Runecrafting requirement==
+{{list|c=2
+|{{Quest skill requirement|Runecrafting|icon=yes}}
+}}
+
+==Quests for Runecrafting experience==
+{{Main|Quests/Experience rewards#Runecrafting}}
+<!-- Edit at Template:Runecrafting Experience Rewards table -->
+{{Runecrafting Experience Rewards table}}
+
+==History==
+{{Main|Runecrafting/History}}
+[[File:Runecrafting guild playing with runes.gif|align=right|Runecrafting guild playing with runes.gif|thumb|A researcher at the guild.]]
+In the year 1952 of the [[Fourth Age]], [[human]]s rediscovered magic when the [[rune essence]] mine was discovered in the frozen wastes to the north, where the [[Stone of Jas]] had once rested. By bringing Rune essence to the altars around RuneScape, runestones could be created. Thus the mainland regained access to runecrafting and magic after millennia, allowing humans to dominate the various other races and ushering RuneScape into its [[Fifth Age]]. As [[King Botolph|King Botolph Remanis]] of [[Misthalin]] declared: it was the Age of Man. Institutes devoted to its study and practice were erected, most notably the [[Wizards' Tower]], the [[Mage Training Arena]] and the [[Wizards' Guild]], a relic from the First Age.
+
+In the new Wizards' Tower, the [[Runecrafting Guild]] was founded by [[Wizard Elriss]], located in a realm of the [[Runespan]]. There, researchers devote themselves to the study of runecrafting, attempting to learn its many secrets. The guild remains one of the most prestigious and advanced scientific institutes to this day.
+
+==Achievements==
+{{Main|Runecrafting achievements}}
+* {{Achievement|Altar Native}}
+* {{Achievement|Runecrafting - Rue}}
+* {{Achievement|Splinters of Power}}
+* {{Achievement|All Good}}
+* {{Achievement|Rinsit Transit}}
+* {{Achievement|Energy Aficionado}}
+* [[Y'all Got Any More of that Rune Dust?]]:
+** {{Achievement|Y'all Got Any More of that Rune Dust? I}}
+** {{Achievement|Y'all Got Any More of that Rune Dust? II}}
+** {{Achievement|Y'all Got Any More of that Rune Dust? III}}
+** {{Achievement|Y'all Got Any More of that Rune Dust? IV}}
+* {{Achievement|Runecraft Carrier}}
+* {{Achievement|I Know A Shortcut}}
+* {{Achievement|Slippery When Wet}}
+* {{Achievement|Fire At Will}}
+* {{Achievement|Mass Production}}
+* {{Achievement|At One With Nature}}
+* {{Achievement|Not Waving But Drowning}}
+* {{Achievement|Pretty And Witty And Dead}}
+* {{Achievement|As You Might Expect}}
+* {{Achievement|A Ton of Earth}}
+* {{Achievement|Astronomical!}}
+* {{Achievement|Fetch Me Their Souls}}
+* {{Achievement|At One Plus Fifty-Five With Nature}}
+* {{Achievement|Honestly, It's Not a Purse}}
+* {{Achievement|Abyssal Valet}}
+* {{Achievement|Journey To The Centre of the Earth Altar}}
+* {{Achievement|Promised the Earth}}
+* {{Achievement|Making My Mind Up}}
+* {{Achievement|Water On The Brain}}
+* {{Achievement|Tis Merely a Flesh Rune}}
+* {{Achievement|My, My, Miasma}}
+* {{Achievement|Nobody Tell Guthix}}
+* {{Achievement|Lawful Crafting}}
+* {{Achievement|The Wanderer}}
+* {{Achievement|Weave Come A Long Way}}
+
+==Transcript==
+{{Hastranscript}}
+
+==Update history==
+{{UH|
+* {{UL|type=patch|update=Amascut Combat Masteries & QoL Runecrafting - This Week In RuneScape|date=29 September 2025}}
+** Reviewed the chance mechanics for [[abyssal runic synapse]] and [[Ilme's thread]]. Now, the chances are 1/50 to allow for more of an organic spread, but bad luck mitigation works with the amount of times crafted rather than runes crafted to stop low level runes from being the meta method to obtain these items.
+*** If the player doesn't receive the item within 74 crafts, they are now guaranteed the item on their 75th craft.
+** Added functionality to use abyssal runic synapses at [[Ourania Runecrafting Altar]] to get 250 runes and a [[magical thread]].
+*** Added dialogue to the [[Zamorak mage (Runecrafting Guild)|mage]] at Ourania altar hinting that this can be done.
+*** Added an inspect to the abyssal runic synapse that tells players that it can either be used for the [[masterwork staff]] or brought to Ourania to get runes.
+** Stopped the [[Abyss]] buff for Runecrafting if the player teleports to the [[chaos altar]] using the wicked hood.
+** The [[runic attuner]] has been improved in a variety of ways.
+*** The runic attuner now moves players close to their attuned altar when entering the Abyss.
+*** The runic attuner now linearly boosts the chance to attune to higher-level altars with every charge, rather than at 20 and 40 charge.
+*** The runic attuner now attunes to ANY altar every 7 charges, allowing players to go to an altar of their choice.
+**** The tooltip is changed to reflect the above changes.
+*** The runic attuner now works for [[Armadyl rune]]s and [[combination runes]] if attuned to the air altar / one of the elemental altars.
+** The Abyss no longer gives XP boosts.
+*** Runecrafting XP benefits [[Savvy runecrafting|have been built into the skill levels directly]] and give XP boosts to crafting runes at altars (including the Ourania altar) that, at lvl 105, add up to +300% XP.
+** The [[demonic skull]] no longer gives XP boosts to Runecrafting and no longer boosts magical thread chance.
+*** The magical thread chance boost is now a part of the [[Wilderness achievements|Wilderness Area tasks]] reward, increasing with every set until the old amount is reached at elite.
+** The [[Wilderness sword]] effect that has a chance to teleport the player into the Abyss' inner ring now also works if the sword is in the backpack.
+** Changed the Ourania altar XP balancing from 2x XP to 1.5x XP compared to regular rune XP, since it now also benefits from the Abyss boosts.
+** Slightly buffed [[eternal magic weapon]] imbuing to account for slightly higher overall core runecrafting XP rates.
+
+* {{UL|type=patch|update=Shifting Sands & March Patches - This Week In RuneScape|date=17 March 2025}}
+** The [[blood altar]] can now be configured to imbue weapons as well as to craft runes.
+** The [[expansive pouch]] can no longer be used when other [[Runecrafting pouches|essence pouches]] are stored in the Inventory at the same time.
+** [[Armadyl rune]]s now show up in the Skill Guide.
+** Added a progress bar to show how much essence is left when imbuing magic weapons at altars.
+
+* {{UL|type=patch|update=Black Celestial Robes Market Pack & RC Patches|date=10 March 2025}}
+** There is now appropriate messaging when trying to use [[protean essence]]s at the [[time altar]].
+** Fixed a bug causing the [[Masterwork staff]] to have level 95 stats instead of level 100 stats.
+** Tooltip informing about requirements to purchase the [[Hungry hood]] has been added.
+** The "2 [[Law Rune]]s per Essence" entry in the skillguide is now listed as members only.
+** [[Meagre]] versions of the new eternal magic weapons no longer have VFX applied.
+** The [[Calendar (interface)|calendar]] now only shows Runecrafting 110 for one week.
+
+* {{UL|type=update|update=110 Runecrafting & RSAhead Roundup - This Week In RuneScape|date=3 March 2025}}
+** Level cap increased to 110 and related features added in [[2025 Runecrafting update]].
+
+* {{UL|type=hidden|update=110 Runecrafting & RSAhead Roundup - This Week In RuneScape|date=3 March 2025}}
+** Blocking of actions for a while after crafting runes removed.
+
+* {{UL|type=patch|update=Murder On The Border & Graphical Updates - This Week In RuneScape|date=20 March 2023}}
+** Fixed an issue where the accumulated XP wasn't displayed in the Runecrafting window.
+
+* {{UL|type=patch|update=Max FSW XP & DXP LIVE Continues! - This Week In RuneScape|date=14 November 2022}}
+** Players no longer encounter a crash when creating Astral or Dungeoneering Runes.
+
+* {{UL|type=patch|update=Summer Break - This Week In RuneScape|date=22 August 2022}}
+** Fixed an issue where [[balloon fragments]] were not being received while runecrafting in certain areas.
+
+* {{UL|type=patch|update=Patch Notes (14 October 2019)|date=14 October 2019}}
+** A large number of items now have tooltips on mobile! These items include the Clan vexillum, Rune Pouches, Ring of Slaying and more.
+** Fixed an issue causing massive pouches to empty an incorrect amount of pure essence.
+
+* {{UL|type=patch|update=Patch Notes (11 March 2019)|date=11 March 2019}}
+** The Runecrafting skill guide now correctly displays the level requirement for the Runespan high-level entrance portal as 66 Runecrafting.
+
+* {{UL|type=ninja|update=Patch Notes (7 September 2015)|date=7 September 2015}}
+** Re-entering a runecrafting altar via the abyss with the Demonic Skull will now guarantee the XP bonus, regardless of how quickly the player returned.
+
+* {{UL|type=ninja|update=Patch Notes (7 April 2014)|date=7 April 2014}}
+** All animations for crafting runes at an altar have been updated.
+
+* {{UL|type=patch|update=Patch Notes (13 August 2013)|date=13 August 2013}}
+** [[Tectonic armour]] now appears in the Runecrafting Skill Advance Guide.
+
+* {{UL|type=patch|update=Patch Notes (14 August 2012)|date=14 August 2012}}
+** Weapons are now hidden when playing the Runecrafting animation.
+
+* {{UL|type=patch|update=Patch Notes (16 May 2011)|date=16 May 2011}}
+** The Runecrafting level-up message now states to go to Larriar for the skillcape.
+
+* {{UL|type=patch|update=Patch Notes (10 August 2009)#Miscellaneous|date=10 August 2009}}
+** New message to tell you your assister's Runecrafting level, if you're being assisted near the altars.
+
+* {{UL|type=patch|update=Patch Notes (12 May 2009)|date=12 May 2009}}
+** Adjusted the text on the Runecrafting skill guide regarding Rune Mysteries.
+
+* {{UL|type=patch|update=Patch Notes (10 February 2009)|date=10 February 2009}}
+** The Runecrafting skill guide has been updated as some changes were left off recently.
+
+* {{UL|update=RS2 Launched!|date=29 March 2004}}
+** '''''[[RuneScape 2]]''''' launched.
+** '''Runecrafting''' skill added to game - allows players to craft their own Runes!
+}}
+
+==Trivia==
+* Prior to [[Update:Potions, Spells and Runes|an update]] to Runecrafting on [[17 November]] [[2009]], players could only craft multiple runes after reaching the set levels. Now, however, each level before the set level adds a percentage chance to multi-craft, up to 60% the level before the guaranteed level.
+* Prior to an update{{nameupdate}} between [[6 May]] and [[6 July]] [[2008]], Runecrafting was referred to as "Runecraft" in-game, despite largely being referred to as "Runecrafting" on the website and in updates.
+* Due to bugs around release of cinder core bonuses, it's possible for players to lose every bonus given after the effect wears off, entirely negating the game play levelling which can be in the millions of experience.
+* Runecrafting is (along with [[Mining]]) one of the only two skills that unlock additional abilities at 99 in free-to-play (crafting 10 air runes per essence).
+
+==See also==
+* [[Runes]]
+* [[Magic]]
+* [[Runecrafting Guild]] and [[The Great Orb Project]]
+* [[Wizard Hallam]]
+* [[Unified Runecrafting Theory]]
+* [[Free-to-play Runecrafting training]], a guide to training Runecrafting for free-to-play players
+* [[Pay-to-play Runecrafting training]], a guide to training Runecrafting for pay-to-play players
+* [[RuneScape:Grand Exchange Market Watch/Runecrafting]]
+* [[Runecrafting/Experience table]], a list of all Runecrafting experience sources
+* [[Runecrafting/Level up table]], a list of all requirements and unlockables within the Runecrafting skill
+* [[Runespan]]
+
+{{Runecrafting}}
+{{Skills}}
+[[Category:Skills]]
+[[Category:Runecrafting| ]]
+[[Category:Studies]]
+[[pt:Criação de Runas]]

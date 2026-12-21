@@ -1,0 +1,257 @@
+{{External|os}}
+{{otheruses|the members' guide|the free-to-play guide|Free-to-play Prayer training}}
+{{toc|right|limit=2}}
+[[File:Prayer.png|left]]
+[[Prayer]] is a [[Combat#Combat skills|combat skill]] that provides access to [[prayers|prayer]] buffs, including prayers which reduce damage taken in combat and prayers which greatly increase combat stats while activated. Prayer is factored into the [[combat level]] formula; levelling up in Prayer will count towards increasing a player's combat level. 
+
+==Methods==
+None of these methods are affected by [[Double XP]] events. 
+
+===Comparison===
+Below is a comparison table of the cost and experience gained per hour for the main Prayer training methods, using common choices for bones/ashes used. [[Calculator:Prayer]] can used to compare all possible choices of bones/ashes. 
+
+{| class="wikitable align-center" 
+! rowspan="2" | 
+! colspan="2" | Powder of burials<ref>Using two powders of burial and 5,800 bones per hour</ref>
+! colspan="2" | Chaos altar<ref>Using 1,900 bones/ashes per hour, with elite achievements complete</ref>
+! colspan="2" | POH altar<ref>Using 1,800 bones/ashes per hour, with burners lit</ref>
+! colspan="2" | Tier 3 chapel<ref>Using 1,800 bones/ashes per hour, 10% offerings saved</ref>
+! colspan="2" | Tier 2 chapel<ref>Using 1,800 bones/ashes per hour, 6% offerings saved</ref>
+|-
+! {{scm|Prayer}} XP/hr
+! [[File:Coins 10000.png]] GP/hr
+! {{scm|Prayer}} XP/hr
+! [[File:Coins 10000.png]] GP/hr
+! {{scm|Prayer}} XP/hr
+! [[File:Coins 10000.png]] GP/hr
+! {{scm|Prayer}} XP/hr
+! [[File:Coins 10000.png]] GP/hr
+! {{scm|Prayer}} XP/hr
+! [[File:Coins 10000.png]] GP/hr
+|-
+| {{plink|Infernal ashes}}
+| {{NA}}
+| {{NA}} 
+| {{formatnum:{{#expr:218.7*1900}}}}
+| {{NoCoins|({{GEP|infernal ashes}}*1900)}}
+| {{formatnum:{{#expr:218.7*1800}}}}
+| {{NoCoins|({{GEP|infernal ashes}}*1800)}}
+| {{formatnum:{{#expr:187.5*1800}}}}
+| {{NoCoins|({{GEP|infernal ashes}}*1620)}}
+| {{formatnum:{{#expr:156.2*1800}}}}
+| {{NoCoins|({{GEP|infernal ashes}}*1692)}}
+|-
+| {{plink|Dragon bones}}
+| {{formatnum:{{#expr:252*5800}}}}
+| {{NoCoins|({{GEP|dragon bones}}*5800 + {{GEP|powder of burials}}*2)}}
+| {{formatnum:{{#expr:252*1900}}}}
+| {{NoCoins|({{GEP|dragon bones}}*1900)}}
+| {{formatnum:{{#expr:252*1800}}}}
+| {{NoCoins|({{GEP|dragon bones}}*1800)}}
+| {{formatnum:{{#expr:216*1800}}}}
+| {{NoCoins|({{GEP|dragon bones}}*1620)}}
+| {{formatnum:{{#expr:180*1800}}}}
+| {{NoCoins|({{GEP|dragon bones}}*1692)}}
+|-
+| {{plink|Tortured ashes}}
+| {{NA}}
+| {{NA}}
+| {{formatnum:{{#expr:315*1900}}}}
+| {{NoCoins|({{GEP|tortured ashes}}*1900)}}
+| {{formatnum:{{#expr:315*1800}}}}
+| {{NoCoins|({{GEP|tortured ashes}}*1800)}}
+| {{formatnum:{{#expr:270*1800}}}}
+| {{NoCoins|({{GEP|tortured ashes}}*1620)}}
+| {{formatnum:{{#expr:225*1800}}}}
+| {{NoCoins|({{GEP|tortured ashes}}*1692)}}
+|-
+| {{plink|Dragonkin bones}}
+| {{formatnum:{{#expr:560*5800}}}}
+| {{NoCoins|({{GEP|dragonkin bones}}*5800 + {{GEP|powder of burials}}*2)}}
+| {{formatnum:{{#expr:560*1900}}}}
+| {{NoCoins|({{GEP|dragonkin bones}}*1900)}}
+| {{formatnum:{{#expr:560*1800}}}}
+| {{NoCoins|({{GEP|dragonkin bones}}*1800)}}
+| {{formatnum:{{#expr:480*1800}}}}
+| {{NoCoins|({{GEP|dragonkin bones}}*1620)}}
+| {{formatnum:{{#expr:400*1800}}}}
+| {{NoCoins|({{GEP|dragonkin bones}}*1692)}}
+|-
+| {{plink|Dinosaur bones}}
+| {{formatnum:{{#expr:595*5800}}}}
+| {{NoCoins|({{GEP|dinosaur bones}}*5800 + {{GEP|powder of burials}}*2)}}
+| {{formatnum:{{#expr:595*1900}}}}
+| {{NoCoins|({{GEP|dinosaur bones}}*1900)}}
+| {{formatnum:{{#expr:595*1800}}}}
+| {{NoCoins|({{GEP|dinosaur bones}}*1800)}}
+| {{formatnum:{{#expr:510*1800}}}}
+| {{NoCoins|({{GEP|dinosaur bones}}*1620)}}
+| {{formatnum:{{#expr:425*1800}}}}
+| {{NoCoins|({{GEP|dinosaur bones}}*1692)}}
+|-
+| {{plink|Frost dragon bones}}
+| {{formatnum:{{#expr:630*5800}}}}
+| {{NoCoins|({{GEP|frost dragon bones}}*5800 + {{GEP|powder of burials}}*2)}}
+| {{formatnum:{{#expr:630*1900}}}}
+| {{NoCoins|({{GEP|frost dragon bones}}*1900)}}
+| {{formatnum:{{#expr:630*1800}}}}
+| {{NoCoins|({{GEP|frost dragon bones}}*1800)}}
+| {{formatnum:{{#expr:540*1800}}}}
+| {{NoCoins|({{GEP|frost dragon bones}}*1620)}}
+| {{formatnum:{{#expr:450*1800}}}}
+| {{NoCoins|({{GEP|frost dragon bones}}*1692)}}
+|-
+| {{plink|Searing ashes}}
+| {{NA}}
+| {{NA}}
+| {{formatnum:{{#expr:700*1900}}}}
+| {{NoCoins|({{GEP|searing ashes}}*1900)}}
+| {{formatnum:{{#expr:700*1800}}}}
+| {{NoCoins|({{GEP|searing ashes}}*1800)}}
+| {{formatnum:{{#expr:600*1800}}}}
+| {{NoCoins|({{GEP|searing ashes}}*1620)}}
+| {{formatnum:{{#expr:500*1800}}}}
+| {{NoCoins|({{GEP|searing ashes}}*1692)}}
+|}
+{{Reflist}}
+
+===Powders of burials===
+[[File:Powder of burials detail.png|left|100px]]
+Training using powders of burials is the fastest way to train Prayer, but it is also the most costly. Scattering a [[powder of burials]] activates a 30 minute buff which gives extra 250% Prayer experience for any bones buried. Players can log out at any time, and the powder's countdown timer will pause. Upon logging in, the timer will resume. Scattering [[ashes]] is not affected by the buff. Each powder of burials costs {{coins|{{GEP|Powder of burials}}}}.
+
+To bury bones quickly, add them to a slot on your [[action bar]], assign it a hotkey, and hold down the hotkey to bury the bones. Set up a bank preset with a full inventory of bones and use the right-click "Load Last Preset" option at any bank to quickly withdraw more bones from your bank each time that your inventory is empty. Using this method players can bury around 5,800 bones an hour (up to 5,999 is possible if tick perfect).
+
+===Chaos altar===
+[[File:Chaos altar (Wilderness).png|left|100px]]
+Training using the Chaos altar is less costly, but it requires completion of the [[Wilderness achievements]]. The [[Chaos altar (Wilderness)|Wilderness Chaos altar]] gives up to 350% Prayer experience for offering bones and ashes on it. As it is located in the [[Wilderness]], ensure you have not [[Skull (status)|opted into PvP combat]]. 
+
+{| class="wikitable align-right"
+! colspan="2" | [[Wilderness achievements]]<br>completed
+! Experience<br>multiplier
+|-
+| {{NA}}
+| None
+| 1.5
+|-
+| {{plinkt|Easy Wilderness achievements|pic=Wilderness - Easy achievement icon|size=30}}
+| 2
+|-
+| {{plinkt|Medium Wilderness achievements|pic=Wilderness - Medium achievement icon|size=30}}
+| 2.5
+|-
+| {{plinkt|Hard Wilderness achievements|pic=Wilderness - Hard achievement icon|size=30}}
+| 3
+|-
+| {{plinkt|Elite Wilderness achievements|pic=Wilderness - Elite achievement icon|size=30}}
+| 3.5
+|}
+
+Players who have completed at least the [[Hard Wilderness achievements]] can train at the altar using noted bones or ashes. Noted items can be used on [[Harrison]], who is located within steps of the altar, to un-note them. Using this method allows you to offer around 1,900 bones an hour. 
+
+If you have not completed the hard achievements you can use [[Simon]], who is located just outside of the temple walls, to [[bank]] and restock on bones/ashes using a [[bank preset]]. Roughly 1,600 bones can be offered an hour using this method. More may be offered if using a [[beast of burden]] to carry additional items. 
+
+===Gilded altar===
+[[File:Gilded altar (scenery).png|left|100px]]
+A more accessible cheap option is to train using a [[gilded altar]] built in a [[player-owned house]]. Building a gilded altar in your own house requires level 75 [[Construction]]. The gilded altar also gives up to 350% Prayer experience for offering bones and ashes on it. To get the full experience boost two [[Incense burners (furniture)|incense burners]] must also be built and kept lit using [[clean marrentill]]. It is possible to use an altar in another player's house but, due to a lack of players hosting open altars, it may be more effective to use a different Prayer training method rather than rely on this. 
+
+In your own house the gilded altar should be placed next to your house portal to allow faster trips. The altar must be placed two steps away from the portal to allow space to light the incense burners. If you are training past level 99 using this method a [[prayer cape]] can be worn to remove the need to keep incense burners lit. The altar can be placed one space away from the portal in this case. 
+
+To train using a gilded altar set up a [[bank preset]] to fill your inventory with bones/ashes and two clean marrentill. Using a [[beasts of Burden|beast of burden]] such as a [[war tortoise]] is highly recommended to bring more bones/ashes each trip. A full familiar inventory [[Bank#Presets|preset]] can be added to your bank preset. Teleport to your house using the [[House Teleport]], which requires no runes once you have level 50 Construction. The teleport arrival destination should be set to inside the player-owned house in [[settings]] (Settings → Gameplay → Skills & XP → Construction → Teleport arrival location). Light your incense burners and offer your bones/ashes at the altar. All bones/ashes of the same type in the player's inventory will automatically be offered, one at a time. Items in a beast of burden's inventory are not used automatically and must be taken from the familiar before they can be used. When you are out of bones/ashes, teleport to bank using a teleport such as [[War's Retreat Teleport]], [[TokKul-Zo]], [[ring of kinship]], or [[ring of duelling]]. Refill your inventory using a [[bank preset]] and repeat. 
+
+Using a war tortoise around 1,800 bones/ashes can be offered an hour using this method. 
+
+===Fort Forinthry chapel===
+[[File:Altar (Fort Forinthry, tier 3, Saradomin).png|left|100px]]
+The [[chapel]] in [[Fort Forinthry]] grants 200%–300% experience when offering bones/ashes, depending on what tier of chapel the player has built. Herbs can be used on [[chapel burner]]s next to the altar to give a chance to save bones/ashes while training. Chapel burners share their timers for all players in a world; this makes training on populated worlds an attractive option, as all players can extend and benefit from longer-duration timers. 
+
+Training at the chapel is a less intensive method to train, as it does not require burners to be lit on every trip and there is a bank chest to refill your inventory next to the chapel entrance, but it has a high Construction level requirement to access the best experience boost. Roughly the same amount of bones/ashes can be offered an hour at the chapel as using a player-owned house altar (1,800). 
+
+{| class="wikitable align-right"
+! Chapel tier
+! Construction level required
+! Experience multiplier
+! Chance to save offerings when chapel burners lit
+|-
+| 1
+| {{scm|Construction|15}} 
+| 200%
+| 3%
+|-
+| 2
+| {{scm|Construction|55}} 
+| 250%
+| 6%
+|-
+| 3
+| {{scm|Construction|90}} 
+| 300%
+| 10%
+|}
+
+==Alternative methods==
+===Prayer experience during combat===
+There are a number of items which can be used to gain small amounts of Prayer experience while killing monsters: 
+
+* {{plink|Bonecrusher}} - converts bones dropped by monsters into the Prayer experience that would be gained by manually burying them. Can be bought for 50,000 [[Dungeoneering tokens]]. Can be stored in the [[tool belt]]. 
+* {{plink|Ectoplasmator}} - gives Prayer experience for killing ghosts. Obtained as a rare drop from ghosts. Can be upgraded to an {{Plink|Attuned ectoplasmator}} which increases the amount of experience gained from killing ghosts as well as automatically burying [[demonic ashes]] for Prayer experience. 
+* {{plink|Infernal urn}} - are filled while killing monsters which drop demonic ashes. Once full they are teleported away for 1,562.5 Prayer experience. The amount of experience can be increased by 20% by using an {{plink|Urn enhancer}}.  {{plink|Impious urn|txt=Impious}} and {{Plink|Accursed urn|txt=Accursed urns}} are lower level versions which are filled when killing a more limited range of monsters. 
+
+===Killing Ivar, King of Bones===
+[[Ivar, King of Bones]] is a low-level boss found in [[Havenhythe]]. Each kill is guaranteed to drop a [[colossal bone]] which can be buried for 400 Prayer experience. To fight this boss, players need partial completion of [[Visions of Havenhythe]], and a [[combat level]] of at least 50 is recommended. These requirements make fighting him a viable way to train Prayer alongside combat early on.
+
+===Killing vyres with sunspear===
+[[File:Vyre training spot.png|thumb|300px|A player killing vyres with a sunspear (standing on the correct square).]]
+Players can train Prayer in combat by killing [[vyrelord]]s and [[Vyrelady|vyreladies]] in [[Darkmeyer]] with an [[Augmented Sunspear (magic)|augmented Sunspear]]. Using this method, players can expect to gain approximately 400,000 Prayer experience per hour with [[Morytania legs 4]] (266,000 Prayer XP an hour without them), in addition to 600,000 experience in their chosen combat style, 200,000 [[Constitution]] experience, 270,000 [[Firemaking]] experience, 140,000 [[Farming]] experience (if using [[Seedicide]]), and [[Invention]] experience from siphoning. Players should also reap approximately {{NoCoins|5000000|c}} in profit per hour from the vyres' consistent drops of Herblore ingredients, runes, and alchable Rune items. The [[River of Blood]] quest must be completed for access to [[Darkmeyer]] and the reforged augmentable [[Sunspear (melee)|Sunspear]]. Completion of the elite [[Morytania achievements]] is highly recommended for [[Morytania legs 4]] which increases Prayer experience gained by 50%. 
+
+To kill vyres effectively stand between the building south of the bank and the tree immediately to its west, one square south of the corner of the nearby path (see image). In this spot, a minimum of 6 vyre spawns are within attack range. Vyres are permanently aggressive towards players who are not wearing a [[darkmeyer disguise]], players can pay very little attention, only needing to drink potions and drop an item below their character to [[area loot]] once every 90 to 120 seconds or set a keybind for area loot. Players should use a [[Revolution]]++ bar which includes all AoE [[abilities]] for their combat style: [[Chain]], [[Corruption Blast]], [[Dragon Breath]], and [[Sunshine]] for magic; [[Ricochet]], [[Corruption Shot]], and [[Death's Swiftness]] for ranged; and two-handed [[Adaptive Strike]], [[Hurricane]], and [[Meteor Strike]] for melee. Players using melee should be especially careful to stand in the correct spot, otherwise the vyres will not walk into melee distance and will drag the player around the area. Players using magic or ranged can add the [[Caroming]] 3 perk to their Sunspear to maximise damage output. 
+
+Players who cannot use [[Soul Split]] will need to pay much more attention, eat food, and bank more frequently. An [[amulet of zealots]] combined with [[Leech Melee Strength]], [[Leech Ranged Strength]] or [[Leech Magic Strength]] provides a huge boost to the curse's effectiveness, increasing damage in the respective combat style by 18%, up from 8%, making them the best damage boosting curse, as you are 100% accurate against vyres with a Sunspear anyway. Killing vyres with the [[Sunspear]] or any of its variants restores 1-5% prayer points per kill, depending on how many [[vyre corpse]]s have been cremated in the [[Columbarium]]. This should allow you to sustain prayer points without the need for prayer restoring potions. If needed the [[Penance]] aspect or [[ancient elven ritual shard]] can be used for extra Prayer regeneration. 
+
+===Cleansing crystals===
+[[Cleansing crystal]]s can be bought from the monks in the [[Hefin Cathedral]] in [[Prifddinas]] for 110,000 coins each. Cleansing one crystal takes 2 minutes and gives 9,800 Prayer experience in total, working out to 294,000 Prayer experience gained an hour. Training while the Hefin [[Voice of Seren]] is active gives an additional 20% experience. If a crystal is fully cleansed while wearing the Tirannwn quiver 3 or 4, and there are more crystals carried in the inventory, the next crystal will automatically be used to continue cleansing. This makes this method much less intense than others. Additionally, this method grants increased experience during [[Double XP]] events while others are unaffected.
+
+==Useful equipment==
+{| class="wikitable sortable align-center-1 align-center-4 align-center-6"
+! colspan="2" style="min-width: 200px;" | Item
+! Effect
+! Slot
+! class="unsortable" | Description
+! Requirements
+|- class="sortbottom"
+! colspan="6" | High priority
+|-
+| {{nowrap|{{plinkp|First age tiara}}{{plinkp|First age amulet}}{{plinkp|First age cape}}<br>{{plinkp|First age bracelet}}{{plinkp|First age ring}}}}
+| [[First age outfit]]
+| +1 to 6% XP
+| {{nowrap|{{plinkp|Head slot|size=30}} {{plinkp|Neck slot|size=30}} {{plinkp|Back slot|size=30}}<br>{{plinkp|Hands slot|size=30}} {{plinkp|Ring slot|size=30}}}}
+| Provides a 1% experience boost per worn piece of the outfit. Wearing the full set provides a 6% experience boost.
+| Access to [[Morytania]]
+|- class="sortbottom"
+! colspan="6" | Low priority
+|-
+| {{plinkp|Modified first age tiara}}
+| [[Modified first age tiara]]
+| Save bones and ashes
+| {{plinkp|Head slot|size=30}}
+| Provides 2% chance to save bones and ashes when buried, scattered, or offered on an altar. Can be bought using [[ecto-token]]s at the [[Ectofuntus]].
+| Access to [[Morytania]]
+|-
+| {{plinkp|Perfect juju prayer potion (4)}} {{plinkp|Perfect plus potion}}
+| [[Perfect juju prayer potion]], [[perfect plus potion]]
+| +5% XP
+| {{plinkp|Herblore|size=30}}
+| Each dose grants a 5% Prayer experience boost when offering bones or ashes at [[Chapel|Fort Forinthry chapel]], [[gilded altar]]s or [[Chaos Temple (Wilderness)|Chaos Temple]], and when using [[cleansing crystal]]s in the [[Hefin Cathedral]].
+| {{Skillreq|Herblore|99}} for perfect plus potions
+|}
+
+===Generic experience boosts===
+Most experience-boosting effects that apply to all skills also apply to Prayer. This includes but is not limited to the following boosts: 
+{{Generic experience boosts|inspire=awe}}
+
+==Quests for Prayer experience==
+{{Main|Quests/Experience rewards#Prayer}}
+<!-- Edit at Template:Prayer Experience Rewards table -->
+{{Prayer Experience Rewards table}}
+
+{{Training guides}}
+[[Category:Prayer]]

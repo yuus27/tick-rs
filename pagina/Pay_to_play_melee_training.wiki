@@ -1,0 +1,346 @@
+{{External|os}}
+{{Otheruses|the members' guide|the free players' guide|Free-to-play melee training}}
+{{toc|right|limit=2}}
+[[File:Strength.png|left]]
+This article provides information for [[members]] about effective ways to train the [[Attack]], [[Strength]], [[Defence]], and [[Constitution]] skills through [[melee]] combat. It contains some general training tips and suggestions for suitable [[bestiary|monsters]] to kill at a wide range of [[combat level]]s. In this article, monsters are sorted according to the level of the skill being trained, not their recommended overall combat level. 
+
+This article assumes that players are training Attack, Strength, and Constitution more or less equally.
+
+It is possible to choose which skills gain experience during combat. These can be selected in the [[Settings#Skills & Experience|skills and experience]] section of the settings menu. Experience will automatically go to [[Constitution]].
+
+==General training notes==
+The experience gained from killing each monster is directly related to the amount of Hitpoints they have; 50 experience for every 1000 Hitpoints. This has the following consequences for melee training:
+* [[Hit chance]] on monsters has a direct effect on experience per hour, as damage dealt is equal to the base damage multiplied by your hit chance.
+** Monsters often have a [[weakness]] to certain combat styles and weapon types. As killing monsters with 100% hit chance is preferable, it is recommended to kill monsters with a weakness against melee and if possible, your equipped weapon.
+* Being able to utilise [[Area of effect|area of effect]] abilities increases experience per hour a lot, as the damage dealt is multiplied by the number of monsters hit.
+** For Melee, area of effect abilities are: [[Flurry]], [[Hurricane]], and [[Meteor Strike]]. [[Adaptive Strike]] also has an area of effect when using a two-handed weapon.
+
+* An [[emergency teleport]] that can be activated with one click can be useful to avoid [[death]]. With a total of 10 [[boss]] kills, it is recommended to use the [[War's Retreat Teleport]], as it provides quick bank access, and with 200 boss kills, prayer can be restored at the [[altar of War]].
+
+=== Attack vs Strength ===
+Because Attack unlocks abilities and new weapons, it is usually better to level Attack before Strength. However the weapon's damage is capped by Strength level, so after reaching the new tier you should switch to leveling Strength until it matches your Attack level.
+
+===Abilities===
+{{Main|Revolution/Bars#Bars_for_levelling}}
+
+Abilities are the main method of dealing damage to monsters. Using the [[Revolution]] combat mode lets the player automatically use the first available ability on their [[action bar]]. Revolution can be activated from the [[Settings#Combat_&_Action_Bar|Combat Settings interface]], or by right-clicking the gear icon in the action bar. 
+
+See [[Revolution/Bars#Bars_for_levelling|the guide for revolution bars]] for examples of action bar setups.
+
+===Common equipment, accessories, and setups===
+====Weaponry====
+{{Main|Halberds}}
+Halberds are almost always the best weapon to train with, since their extra range applies to area-of-effect abilities. Weapon upgrades have the largest impact on damage output, and should be prioritized.
+
+====Armour====
+{{Main|Melee armour}}
+For training (and most other combat) players should use the highest-tier [[power armor]] available.
+
+====Accessories and other equipment====
+Having a good equipment setup includes using good accessories, such as [[capes]], rings, and [[neckwear]]. Consider the suggestions below:
+
+<tabber>
+High level items=
+{{Recommended equipment
+|style = Melee training
+|neck1 = {{plink|Essence of Finality amulet}}
+|neck2 = {{plink|Amulet of souls}}
+|neck3 = {{plink|Reaper necklace}}
+|neck4 = {{plink|Brawler's knockout necklace}}
+|neck5 = {{plink|Saradomin's whisper}}
+|cape1 = {{plink|Igneous Kal-Ket}}
+|cape2 = {{plink|Max cape}} (With the {{plink|Cape of accomplishment|pic=Strength cape}} perk)
+|cape3 = {{plink|TokHaar-Kal-Ket}}
+|cape4 = {{plink|Fire cape}}
+|cape5 = {{plink|Cape of accomplishment|pic=Strength cape}}
+|gloves1 = {{plink|Gloves of passage}}
+|gloves2 = {{plink|Masterwork melee gloves}}
+|gloves3 = {{plink|Torva gloves}}
+|gloves4 = {{plink|Bandos gloves}}
+|gloves5 = {{plink|Dragon gauntlets}}
+|boots1 = {{plink|Vestments of havoc boots}}
+|boots2 = {{plink|Masterwork melee boots}}
+|boots3 = {{plink|Torva boots}}
+|boots4 = {{plink|Bandos boots}}
+|boots5 = {{plink|Dragon boots}}
+|ring1 = {{plink|Reaver's ring}} (if 100% hit chance)
+|ring2 = {{plink|Champion's ring}}
+|ring3 = {{plink|Asylum surgeon's ring}}
+|ring4 = {{plink|Ring of death}}
+|ring5 = {{plink|Sixth-Age circuit}}
+}}
+
+|-|
+Low level items=
+{{Recommended equipment
+|style = Melee training
+|neck1 = {{plink|Amulet of fury}}
+|neck2 = {{plink|Am-zi}}
+|neck3 = {{plink|Amulet of glory}}
+|neck4 = {{plink|Amulet of power}}
+|cape1 = {{plink|Obsidian cape}}
+|gloves1 = {{plink|Rock-shell gloves}}
+|boots1 = {{plink|Rock-shell boots}}
+|ring1 = {{plink|Luck of the Dwarves}}
+|ring2 = {{plink|Warrior ring}}
+|ring3 = {{plink|Ring of Wealth}}
+}}
+</tabber>
+
+===Healing===
+{{Main|Life_points#Healing}}
+
+There are plenty methods of healing during or after combat. These include:
+* Using food
+* Using the [[Dismember]], [[Slaughter]], and [[Massacre]] abilities, which heal for 4%-12% of the damage they deal, depending on the ability.
+* Using [[Vampyrism]], which restores a maximum of 50 hitpoints per hit against monsters.
+* [[Soul Split]], which requires 92 [[Prayer]] and access to [[Ancient Curses]]. It heals its user for 10% hitpoints of damage dealt, scaling down for higher hits. This costs around 300 prayer points every minute.
+** Using an [[Essence of Finality amulet|Essence of Finality]] or [[Amulet of souls]] increases the healing by an average 18.75% extra healing.
+** A combination of the following can be used to restore prayer:
+*** [[Penance]] restores prayer based on damage taken. If enough damage is taken, this can sustain the prayer drain entirely.
+*** An [[Ancient elven ritual shard]], [[prayer renewal]]s and [[super prayer renewal potion]]s can be used to regenerate prayer points over time, but likely won't fully mitigate the prayer drain of Soul Split.
+*** [[Super restore]]s and [[Prayer potion]]s, which directly restore prayer.
+* The [[Saradomin godsword (passive)|Saradomin godsword]]'s passive effect (requires 70 [[Agility]]), Healing Blade, has a 25% chance of healing the player 3% life points and 3% prayer points every hit or special attack Healing Blade, which deals 75-275% ability damage and restores life points by half of the damage dealt and prayer points by 2.5% of it.
+* [[Summoning familiars]] with healing effects, such as the [[bunyip]] and the [[unicorn stallion]].
+
+To reduce the amount of healing required, the following can be used:
+*[[Protection prayers]], to reduce damage taken by 50%.
+** Combined with [[Powder of protection]], Essence of Finality amulet or amulet of souls, damage is reduced by a further 10%.
+** The [[Perks|Invention perk]] [[Enhanced Devoted]] and its [[Devoted|lesser variant]] have, on each hit taken, a chance to reduce damage taken by 100% for 3 seconds.
+* Tank armour reduces damage taken by 2% for each piece worn.
+* A higher amour rating on equipment reduces the amount of damage taken.
+
+===Potions===
+There are some notable [[potion]]s that can be used to increase experience per hour:
+* Potions that temporarily increase [[Strength]], [[Attack]] and [[Defence]] levels. These increase damage, hit chance and decrease damage taken. [[Extreme potion]]s are recommended at higher levels.
+* Potions that restore prayer points. These can allow players to use [[Protection prayers]] or [[Soul Split]]. [[Super restore]]s and [[prayer potion]]s are the cheapest prayer restoring potions.
+* [[Aggression potion]]s make nearby monsters aggressive. For melee training, this means that non-aggressive melee monsters walk into melee distance, making them easier to hit with area of effect abilities.
+
+===Relic powers===
+{{Main|Optimal PvM Relic Power Setup}}
+[[Relic powers]] can be unlocked through the [[Archaeology]] skill to unlock permanent passive buffs to assist in combat training among other things. Only three relic powers can be active at one time.
+===Kinetic cyclone===
+Players who already have other combat skills trained, or who have a low melee level, can use the [[kinetic cyclone]]. It requires level 70 [[Invention]], 55 or more [[Dwarven Currency]], and consumes a high number of [[cannonball]] per hour—approximately 2,000 cannonballs per hour.
+
+It is recommended to use it on monsters that provide decent GP per hour, so the profit can cover the cost per hour. Examples include [[abyssal demon]]s, [[abyssal beast]]s, and some Slayer monsters.
+
+Using a [[kinetic cyclone upgrade kit]] is also recommended.
+
+With 100% [[Respect (Artisans' Workshop)|respect]] in [[Artisans' Workshop]], it is possible to unlock [[Restocking Cannon]], which makes the setup significantly less click-intensive.
+
+===Generic experience boosts===
+Most experience-boosting effects that apply to all skills also apply to melee skills. This includes but is not limited to the following boosts: 
+{{Generic experience boosts|inspire=awe}}
+
+==Suggested monsters to train on==
+
+=== Levels 1-40: Quests ===
+At levels 1-40, it is strongly recommended to level skills by completing the following quests:
+* 40 Attack, by completing [[Waterfall Quest]], [[Tree Gnome Village]] and [[Fight Arena]]
+* 41 Strength, by completing [[Waterfall Quest]], [[Scorpion catcher]] and [[Haunted Mine]]
+* 23 Constitution, by completing [[Witch's House]]
+* 31 Defence, by completing [[Holy Grail]]
+
+{{MonsterTableHead}}
+{{MonsterLine
+| name            = Troll chucker
+| locations       = 
+* [[Burthorpe Troll Cave]]
+| combat          = 1
+| lifepoints      = 250
+| combatXP        = 12.5
+| constitutionXP  = 4.1
+| notes           = Game sometimes complains about clicking too fast.
+| drops           = 
+| advantages      = 
+| disadvantages   = 
+}}
+{{MonsterLine
+| name            = Chicken
+| locations       = 
+* North of [[Lumbridge]]
+| combat          = 1
+| lifepoints      = 250
+| combatXP        = 12.5
+| constitutionXP  = 4.1
+| notes           = 
+| drops           = 
+| advantages      = 
+| disadvantages   = 
+}}
+{{MonsterLine
+| name            = Hill Giant
+|image=hill Giant (2)
+| locations       = 
+* Southern end of the [[Edgeville Dungeon]]
+| combat          = 26
+| lifepoints      = 4,500
+| combatXP        = 225
+| constitutionXP  = 74.2
+| notes           = Only after 30 Attack and upgrading to a [[mithril halberd]].
+| drops           = 
+| advantages      = 
+| disadvantages   = 
+}}
+{{MonsterLine
+| name            = Rock Crab
+| locations       = 
+* North of [[Fremennik Province]]
+| combat          = 47
+| lifepoints      = 8,400
+| combatXP        = 420
+| constitutionXP  = 138.6
+| notes           = 
+| drops           = 
+| advantages      = Low damage output making it a safe fast grind. Good to start training at mid 20's to low 30's for melee. A few safe spots to range. Lodestone nearby.
+| disadvantages   = Can't be targeted by Range or Magic until triggered by approaching via 1 tile proximity.
+}}
+{{MonsterTableBottom}}
+
+=== Levels 40-70 ===
+{{Seealso|Abyss/Combat_training}}Because of the extremely high damage output of {{Ability link|Hurricane}} with halberds, melee skills can be trained in the [[Abyssal Area|Abyss]] with just [[adamant equipment]]. This continues to be the best melee experience per hour until [[sanguine bogolin]]<nowiki/>s are available.
+{| class="wikitable sortable"
+! class="unsortable" | Image
+! Monster
+! data-sort-type="number" | Combat
+! data-sort-type="number" | Life points
+! Experience
+! data-sort-type="number" | XP/hour
+! Requirements
+! class="unsortable" | Drops
+! class="unsortable" | Advantages
+! class="unsortable" | Disadvantages
+! class="unsortable" | Notes
+{{Members training monster row
+|image=[[File:Abyssal walker.png|center|60px]]
+|name=[[Abyss#Outer ring|Abyssal creatures]]
+|combat=72 / 77 / 79
+|lifepoints=2,600 / 2,750 / 2,850
+|experience=130 / 137.5 / 142.5
+|xphour=240,000–500,000
+|requirements={{Questreq bullet|Enter the Abyss (miniquest)}}
+|drops=[[Green charm]]s and [[ashes]]
+|advantages= *Aggressive
+|disadvantages= *Sometimes crowded
+|notes= 
+}}
+|}
+
+=== Level 70+ ===
+[[Sanguine bogolin]]<nowiki/>s are the best experience per hour until high level [[Slayer]] creatures are unlocked. The [[Havensilver halberd +2]] can be wielded at level 60, but their high damage will make it difficult or impossible for most players to train on them at that level.
+{| class="wikitable sortable"
+! class="unsortable" | Image
+! Monster
+! data-sort-type="number" | Combat
+! data-sort-type="number" | Life points
+! Experience
+! data-sort-type="number" | XP/hour
+! Requirements
+! class="unsortable" | Drops
+! class="unsortable" | Advantages
+! class="unsortable" | Disadvantages
+! class="unsortable" | Notes
+{{Members training monster row
+|image=[[File:Sanguine bogolin (level 81).png|center|70px]]
+|name=[[Sanguine bogolin]]s
+|combat=81 / 85 / 89
+|lifepoints=8,800 / 9,000 / 9,450
+|experience=660 / 675 / 708.7
+|xphour=880,000-1,000,000+
+|requirements=Partial completion of [[Heralds of Crimson]]
+|drops=[[Crimson ichor]]
+|advantages= * Permanently aggressive
+|disadvantages= * Crowded
+* High damage. Sustain is difficult without access to at least [[Vampyrism]]. 
+|notes= 
+}}
+|}
+
+=== Level 80+ ===
+{{See also|Vyrewatch/Strategies}}[[Sanguine bogolin]]<nowiki/>s continue to be the best experience per hour, but the following are completely AFK alternatives:
+{| class="wikitable sortable"
+! class="unsortable" | Image
+! Monster
+! data-sort-type="number" | Combat
+! data-sort-type="number" | Life points
+! Experience
+! data-sort-type="number" | XP/hour
+! Requirements
+! class="unsortable" | Drops
+! class="unsortable" | Advantages
+! class="unsortable" | Disadvantages
+! class="unsortable" | Notes
+{{Members training monster row
+|image=[[File:Ravenous ghoul.png|center|70px]]
+|name=[[Ravenous ghoul]]
+|combat=105
+|lifepoints=14,500
+|experience=725 (and {{Skill XP|Constitution|239.2}})
+|xphour=640,000
+|requirements={{Questreq bullet|River of Blood}} for [[blood essence]]
+|drops=
+|advantages= * Permanently aggressive while wearing [[blood essence]]
+* A [[demon horn necklace]] and [[bone crusher]] fully sustain prayer
+* Fully AFK with the above and [[Soul Split]], or [[Vampyrism]] and [[Protect from Melee]]
+|disadvantages= *Crowded
+* Bad drops
+|notes=
+}}
+{{Members training monster row
+|image=[[File:Vyrelord.png|center|50px]]
+|name=[[Vyrelord]]s and [[Vyrelady|Vyreladies]]
+|combat=98
+|lifepoints=11,370
+|experience=568.5 (and {{Skill XP|Constitution|187.6}})
+|xphour=490,000
+|requirements={{Questreq bullet|River of Blood}}
+|drops=Alchables, herbs
+|advantages= *Using the [[Sunspear (melee)]] will provide 150,000 to 250,000 [[Prayer]] and [[Firemaking]] experience per hour, and restore [[prayer points]] on every kill (requires cremating [[vyre corpses]] at the [[columbarium]] first).
+* Permanently aggressive
+|disadvantages= *Crowded
+|notes= * Can be fought with [[Blisterwood#weapons|blisterwood weapons]] after [[Branches of Darkmeyer]], but for reduced melee experience, no [[Prayer]] or [[Firemaking]] experience, and no prayer point restoration.
+* Damage is increased for every [[vyre corpse]] cremated in the [[columbarium]] (up to 500 corpses). Prayer restoration is increased by 1% every 50 corpses, up to 5% at 250.
+}}
+|}
+
+==Alternative methods of gaining experience==
+===Slayer===
+{{Main|Slayer training}}
+[[Slayer]] is the preferred method of training combat stats for many players. The [[black mask]]/[[slayer helmet]] gives bonuses against assigned monsters and [[slayer assignment]]s keep combat more interesting when compared to killing the same monster for hours at a time. Depending on gear and combat levels, experience rates can reach anywhere from 50,000 - 2,000,000 experience per hour.
+
+===Sophanem Slayer Dungeon===
+Starting at level 88 Slayer, players can kill [[corrupted creatures]] in the [[Sophanem Slayer Dungeon]]. With high combat stats and high level gear, alongside a [[scrimshaw of aggression]] or [[aggression potion]]s, it is possible to AFK these monsters for an extremely long time. The chest in the dungeon can be set to automatically collect drops as well in order to make GP. Approximately 500,000 experience per hour can be expected if using tier 90 gear.
+
+===Shattered Worlds===
+{{Main|Shattered Worlds#Strategies}}
+At worlds 50+, [[Shattered Worlds]] can be a very good source of experience. In general, each world offers better experience per kill than the one before it until the player no longer has enough resources to continue. In addition to experience, Shattered Worlds awards the player with [[shattered anima]] for rewards like [[Bladed Dive]] and [[Slayer mask]]s. It is recommended that players train around worlds 70-80, bringing their own armour and weapons, for the fastest experience rates. Players should avoid the [[Shattered Worlds#Mutators|Feeling Pumped]] mutator for training purposes, as it greatly reduces experience gained. 
+
+As an additional bonus, Shattered Worlds is a '''safe''' [[minigames|minigame]].
+
+==Quests for melee training==
+Completing quests with low combat level requirements, including [[Fight Arena]], [[Holy Grail]], [[Waterfall Quest]], [[Scorpion Catcher]], and [[Tree Gnome Village]], gives efficient combat experience at low combat levels.
+
+Completing [[Waterfall Quest]] early is a common strategy; it grants enough Attack and Strength experience to bring the player directly to level 30 in both skills, and has no requirements or combat at all.
+
+===Quests for Attack experience===
+{{Main|Quests/Experience rewards#Attack}}
+<!-- Edit at Template:Attack Experience Rewards table -->
+{{Attack Experience Rewards table}}
+
+===Quests for Strength experience===
+{{Main|Quests/Experience rewards#Strength}}
+<!-- Edit at Template:Strength Experience Rewards table -->
+{{Strength Experience Rewards table}}
+
+===Quests for Defence experience===
+{{Main|Quests/Experience rewards#Defence}}
+<!-- Edit at Template:Defence Experience Rewards table -->
+{{Defence Experience Rewards table}}
+
+===Quests for Constitution experience===
+{{Main|Quests/Experience rewards#Constitution}}
+<!-- Edit at Template:Constitution Experience Rewards table -->
+{{Constitution Experience Rewards table}}
+
+{{Training guides}}
+[[pt:Treinamento de Combate (P2P)]]

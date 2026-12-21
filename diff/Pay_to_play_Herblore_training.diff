@@ -1,0 +1,44 @@
+--- Pay-to-play Herblore training @ 37320393 (2026-12-03T03:43:01Z)
++++ Pay-to-play Herblore training @ 37333866 (2026-12-08T21:22:06Z)
+@@ -50,14 +50,14 @@
+ Make {{plink|Strength potion|pic=Strength potion (4)}}s. An inventory setup on the right shows the bank preset required.
+ 
+ '''Items needed:'''
+-* 144 {{plink|Tarromin potion (unfinished)}}
+-* 144 {{plink|Limpwurt root}}
++* 176 {{plink|Tarromin potion (unfinished)}}
++* 176 {{plink|Limpwurt root}}
+ 
+-These give 40 experience each. It will take '''144''' [[Strength potion]]s to get level 26.
++These give 40 experience each. It will take '''176''' [[Strength potion]]s to get level 26.
+ 
+ Assuming you buy all of the items on the Grand Exchange and clean herbs are used, and all 3-dose potions are sold at the end, you will spend (-) or earn (+):
+ 
+-{{coins|{{GEP|Strength potion (3)|144}}-{{GEP|Limpwurt root|144}}-{{GEP|Tarromin potion (unfinished)|144}}}} in total or {{coins|({{GEP|Strength potion (3)|144}}-{{GEP|Limpwurt root|144}}-{{GEP|Tarromin potion (unfinished)|144}})/(144*40) round 2}} per experience point.
++{{coins|{{GEP|Strength potion (3)|176}}-{{GEP|Limpwurt root|176}}-{{GEP|Tarromin potion (unfinished)|176}}}} in total or {{coins|({{GEP|Strength potion (3)|176}}-{{GEP|Limpwurt root|176}}-{{GEP|Tarromin potion (unfinished)|176}})/(176*40) round 2}} per experience point.
+ 
+ If decanting potions to 4 doses, {{coins|{{GEP|Strength potion (4)|(144*.75)}}-{{GEP|Limpwurt root|144}}-{{GEP|Tarromin potion (unfinished)|144}}}} in total or {{coins|({{GEP|Strength potion (4)|(144*.75)}}-{{GEP|Limpwurt root|144}}-{{GEP|Tarromin potion (unfinished)|144}})/(144*40) round 2}} per experience point.
+ 
+@@ -671,8 +671,6 @@
+ | {{N/A}}
+ | Grants a 10% chance to save secondary ingredients when making potions, unfinished potions, juju potions, combination potions, and extreme potions. Also grants 10% chance to mix potions faster.
+ | {{sc|Herblore|49}}<br>{{sc|Dungeoneering|49}}
+-|- class="sortbottom"
+-! colspan="6" | Additional experience
+ |-
+ | data-sort-value="Botanist outfit" | {{nowrap|{{plinkp|Botanist's mask}} {{plinkp|Botanist's top}}<br/>{{plinkp|Botanist's trousers}} {{plinkp|Botanist's gloves}}<br/>{{plinkp|Botanist's boots}}}}
+ | [[Botanist's outfit]]
+@@ -680,13 +678,6 @@
+ | {{nowrap|{{plinkp|Head slot|size=30}} {{plinkp|Torso slot|size=30}}<br>{{plinkp|Legs slot|size=30}} {{plinkp|Hands slot|size=30}}<br>{{plinkp|Feet slot|size=30}}}}
+ | Each piece of the Botanist's outfit increases Herblore experience by 1%. Wearing a full set will give an extra 1% bonus experience, for 6% bonus experience in total.
+ | {{sc|Herblore|50}}<br>{{sc|Agility|75}}<br>{{sc|Thieving|75}}
+-|-
+-| {{plinkp|Scripture of Elidinis}}
+-| [[Scripture of Elidinis]]
+-| Extra experience granted
+-| {{plinkp|Pocket slot|size=30}}
+-| Periodically spawn a soul that when caught, grants experience on average to that of a [[small XP lamp]]. Experience awarded stacks additively with other generic experience boosts, including outfits. At level 99, this equates to roughly 100k experience per hour.
+-| None
+ |- class="sortbottom"
+ ! colspan="6" | Cost reductions / Increased profit
+ |-

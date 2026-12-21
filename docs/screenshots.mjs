@@ -18,15 +18,13 @@ const SHOTS = [
   { game: 'rs3', path: '#/skills', file: 'skills', h: 900 },
   { game: 'rs3', path: '#/wealth', file: 'wealth', h: 900, slow: true },
   { game: 'rs3', path: '#/goals', file: 'goals', h: 900 },
-  { game: 'rs3', path: '#/money', file: 'money-making', h: 1000 },
+  { game: 'rs3', path: '#/gear', file: 'gear', h: 1000, slow: true },
   { game: 'rs3', path: '#/', file: 'telefoon', h: 844, w: 390, slow: true },
   { game: 'osrs', path: '#/', file: 'overzicht-osrs', h: 900, slow: true },
   { game: 'osrs', path: '#/play', file: 'play-now', h: 1000, deep: true },
   { game: 'osrs', path: '#/ge', file: 'ge-terminal', h: 1000 },
   { game: 'osrs', path: '#/quests', file: 'quests', h: 1000 },
   { game: 'osrs', path: '#/map', file: 'map', h: 1000, slow: true },
-  { game: 'osrs', path: '#/gear', file: 'gear', h: 1100, slow: true },
-  { game: 'osrs', path: '#/pvm', file: 'pvm', h: 1000 },
 ];
 
 const put = (key, value) => fetch(`${BASE}/api/store/${key}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(value) });
@@ -50,10 +48,10 @@ async function settle(page, { deep, slow }) {
 await put('goals', [
   { id: 'demo1', type: 'skill', game: 'osrs', skill: 'Woodcutting', level: 60, startXp: 0, createdAt: Date.now() },
   { id: 'demo2', type: 'quest', game: 'osrs', title: 'Monkey Madness I', skills: [], createdAt: Date.now() },
-  { id: 'demo3', type: 'skill', game: 'rs3', skill: 'Necromancy', level: 80, startXp: 900000, createdAt: Date.now() },
+  { id: 'demo3', type: 'skill', game: 'rs3', skill: 'Necromancy', level: 75, startXp: 1050000, createdAt: Date.now() },
   { id: 'demo4', type: 'skill', game: 'rs3', skill: 'Prayer', level: 80, startXp: 700000, createdAt: Date.now() },
-  { id: 'demo5', type: 'gp', game: 'rs3', amount: 150000000, createdAt: Date.now() },
-  { id: 'demo6', type: 'plan', game: 'rs3', title: 'Versla Hermod', steps: [{ id: 'a', skill: 'Necromancy', level: 70, text: 'Necromancy 70' }, { id: 'b', text: 'Tier 70 power armour', done: true }, { id: 'c', text: 'Versla Hermod, één keer' }], createdAt: Date.now() },
+  { id: 'demo5', type: 'gp', game: 'rs3', amount: 500000000, createdAt: Date.now() },
+  { id: 'demo6', type: 'plan', game: 'rs3', title: 'Versla Hermod', steps: [{ id: 'a', skill: 'Necromancy', level: 70, text: 'Necromancy 70' }, { id: 'b', text: 'Tier 70 power armour', done: true }, { id: 'c', text: 'Rank 6 bij de Necromancy-rituelen' }, { id: 'd', text: 'Versla Hermod, één keer' }], createdAt: Date.now() },
 ]);
 
 // Voorbeeld-sessies, zodat de sessiegeschiedenis iets laat zien

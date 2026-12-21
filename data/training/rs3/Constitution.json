@@ -1,16 +1,16 @@
 {
  "skill": "Constitution",
- "checked": "2026-12-04",
+ "checked": "2026-12-21",
  "status": "geverifieerd",
  "methods": [
   {
    "id": "passive",
    "from": 1,
-   "to": 120,
+   "to": 70,
    "kind": "best",
    "title": "Gewoon vechten",
    "where": "Waar je combat traint",
-   "why": "Constitution groeit vanzelf mee: elke schade die je doet geeft ook Constitution-XP. Train een combatskill op de beste plek (zoals sanguine bogolins vanaf 70) en dit gaat vanzelf.",
+   "why": "Constitution groeit vanzelf mee: van al je combat-XP krijg je ongeveer een derde er ook als Constitution-XP bij. Train dus een combatskill op de beste plek voor je level; vanaf 70 zijn dat sanguine bogolins.",
    "effort": "actief",
    "iron": true,
    "gp": {
@@ -19,6 +19,9 @@
    "src": [
     {
      "wiki": "Constitution"
+    },
+    {
+     "wiki": "Pay-to-play Constitution training"
     }
    ]
   },
@@ -29,13 +32,9 @@
    "kind": "best",
    "title": "Sanguine bogolins",
    "where": "Globin Village, ten zuiden van Fenmoor (Havenhythe)",
-   "why": "Ze geven 50% meer combat-XP dan andere monsters met evenveel life points en zijn altijd agressief. Met een Havensilver-wapen (+2) doe je extra schade en raak je veel vaker. Ze slaan wel hard en het is er vaak druk, dus neem goede sustain mee. Crimson ichor-drops maken het bovendien winstgevend.",
+   "why": "Ze geven 50% meer combat-XP dan andere monsters met evenveel life points, en daarmee ook meer Constitution-XP (op level 81: 217,8 per kill tegen 660 combat-XP). Bij de 880K–1M combat-XP per uur uit de gidsen is dat ruwweg 290–330K Constitution-XP. Ze slaan hard en het is er druk; crimson ichor maakt het winstgevend.",
    "effort": "actief",
    "iron": true,
-   "xph": [
-    880000,
-    1000000
-   ],
    "gp": {
     "type": "profit",
     "note": "Crimson ichor is goed geld waard"
@@ -56,5 +55,11 @@
    ]
   }
  ],
- "notes": "Constitution train je nooit los: het gaat mee met al je combat."
+ "notes": "Constitution train je nooit los: het gaat mee met al je combat.",
+ "log": [
+  {
+   "date": "2026-12-21",
+   "text": "Vanaf 70 zijn sanguine bogolins nu het enige advies. Het XP-cijfer dat er stond was combat-XP; Constitution krijgt daar ongeveer een derde van (ruwweg 290–330K per uur)."
+  }
+ ]
 }

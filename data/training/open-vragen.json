@@ -44,7 +44,17 @@
   "skill": "Mining",
   "vraag": "De Mining-methode Exalted Quarry noemt nog niet dat het verwerken van de brokken ook Crafting-XP geeft (lumps 51, chunks 71, slabs 91). Aanvullen bij de volgende Mining-check.",
   "sinds": "2026-12-14",
+  "status": "opgelost",
+  "bronnen": [{ "wiki": "Exalted essence" }],
+  "opgelost": "2026-12-21",
+  "uitkomst": "Aangevuld in de Mining-methode Exalted Quarry: lumps 51 (300 XP), chunks 71 (450), slabs 91 Crafting (600), volgens de tabellen op de wiki-pagina Exalted essence."
+ },
+ {
+  "id": "mhek-ranged-level",
+  "skill": "Ranged",
+  "vraag": "Is Flesh-hatcher Mhekarnahz echt de beste Ranged-methode vanaf 60? De boss is combat 368 met 125.000 life points; zijn wiki-pagina noemt geen aanbevolen level of XP per uur, en de Ranged-trainingspagina noemt hem niet.",
+  "sinds": "2026-12-21",
   "status": "open",
-  "bronnen": [{ "wiki": "Exalted essence" }]
+  "bronnen": [{ "wiki": "Flesh-hatcher Mhekarnahz" }, { "wiki": "Pay-to-play Ranged training" }]
  }
 ]

@@ -1,16 +1,16 @@
 {
  "skill": "Fletching",
- "checked": "2026-12-10",
+ "checked": "2026-12-21",
  "status": "geverifieerd",
  "methods": [
   {
    "id": "arrows",
    "from": 1,
-   "to": 10,
+   "to": 11,
    "kind": "best",
    "title": "Pijlen maken (arrowheads op headless arrows)",
    "where": "Overal (arrowheads en headless arrows via de GE)",
-   "why": "De snelste start: ongeveer 52K XP per uur met bronze arrows. Sinds de mid-game rebalance kun je iron vanaf 10, steel 20, mithril 30, adamant 40 en rune 50 maken. Vanaf 11 zijn darts sneller; pijlen blijven daarna een goedkopere tussenoptie.",
+   "why": "De snelste start: ongeveer 52K XP per uur met bronze arrows en op 10 al rond 101K met iron arrows. Sinds de mid-game rebalance volgen steel (20), mithril (30), adamant (40) en rune (50). Bronze darts kunnen pas vanaf 11 en zijn dan sneller; pijlen blijven daarna een goedkopere tussenoptie.",
    "effort": "actief",
    "iron": false,
    "xph": [
@@ -213,5 +213,24 @@
    ]
   }
  ],
- "notes": "De mid-game rebalance van juli 2026 heeft bogen en pijlen opnieuw ingedeeld: yew-bogen vanaf 70/75, magic 80/85, rune arrows vanaf 50. Darts en broad arrows zijn niet veranderd. XP per uur is zonder boosts."
+ "notes": "De mid-game rebalance van juli 2026 heeft bogen en pijlen opnieuw ingedeeld: yew-bogen vanaf 70/75, magic 80/85, rune arrows vanaf 50. Darts en broad arrows zijn niet veranderd. XP per uur is zonder boosts.",
+ "temp": [
+  {
+   "title": "Kerstdorp: sneeuwballen",
+   "note": "In het kerstdorp (portaal bij de GE) pak je sneeuwballen samen tot grotere sneeuwballen en uiteindelijk snowglobes, waarmee je sneeuwpoppen afmaakt. Dat geeft Fletching-XP; hoeveel hangt af van je level.",
+   "from": "2026-12-08",
+   "until": "2027-01-03",
+   "src": [
+    {
+     "wiki": "2026 Christmas event"
+    }
+   ]
+  }
+ ],
+ "log": [
+  {
+   "date": "2026-12-21",
+   "text": "Level 10 had geen advies: tot en met 10 maak je pijlen (op 10 iron arrows, rond 101K XP per uur), vanaf 11 darts."
+  }
+ ]
 }

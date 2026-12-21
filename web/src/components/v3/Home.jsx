@@ -2,7 +2,9 @@ import { useMemo } from 'react';
 import { useApp } from '../../lib/store.jsx';
 import { useQuestPlan } from '../../lib/useQuestPlan.js';
 import { useSession } from '../../lib/useSession.js';
-import { artUrl } from '../../lib/places.js';
+import { lastDay } from '../../lib/focus.js';
+import { useFocus } from '../../lib/useFocus.js';
+import { artUrl, figureUrl } from '../../lib/places.js';
 import { wikiFile } from '../../lib/theme.js';
 import { SkillIcon, Bar, Skel } from '../ui.jsx';
 import { href, wikiHref } from '../../lib/router.js';
@@ -11,35 +13,24 @@ import { hideImg } from './TopNav.jsx';
 
 const COMBAT = new Set(['Attack', 'Strength', 'Defence', 'Constitution', 'Hitpoints', 'Ranged', 'Magic', 'Prayer', 'Necromancy', 'Slayer', 'Summoning']);
 
-// Laatste dag waarop je speelde: XP opgeteld, plus de grootste levelsprong
-function lastDay(hist) {
-  if (!hist.length) return null;
-  const last = hist.reduce((a, h) => (h.start > a.start ? h : a), hist[0]);
-  const key = new Date(last.start).toDateString();
-  const list = hist.filter((h) => new Date(h.start).toDateString() === key);
-  const sk = {};
-  for (const h of list) for (const s of h.skills || []) { const k = (sk[s.skill] ||= { skill: s.skill, xp: 0, from: s.from, to: s.to }); k.xp += s.xp || 0; k.from = Math.min(k.from, s.from); k.to = Math.max(k.to, s.to); }
-  const all = Object.values(sk).sort((a, b) => b.xp - a.xp);
-  const diff = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(last.start).setHours(0, 0, 0, 0)) / 864e5);
-  return { label: diff === 0 ? 'Vandaag' : diff === 1 ? 'Gisteren' : `Je speelde ${diff} dagen geleden`, xp: list.reduce((a, h) => a + (h.xp || 0), 0), top: all[0], jump: all.find((s) => s.to > s.from) };
-}
-
 export default function Home({ nextGoal, goalRows, skills, views, closest, wnow, flips, updates, notice }) {
   const { game, cfg, rsn, player, sessions } = useApp();
   const { active, start } = useSession();
   const { plan } = useQuestPlan('zwak', !!rsn);
   const day = useMemo(() => lastDay((sessions?.history || []).filter((h) => h.game === game)), [sessions, game]);
-  // Waar gaat het vandaag om? Je doel, anders de skill waar je het laatst aan werkte, anders wat het dichtst bij een level is
-  const focus = [day?.top?.skill, closest[0]?.name].map((n) => views[n]).find((v) => v?.toNext) || null;
-  const hero = nextGoal ? { title: nextGoal.sub ? `${nextGoal.sub} tot ${nextGoal.label}` : nextGoal.label, prog: nextGoal.prog, a: 'Start', b: nextGoal.label, to: nextGoal.to, skill: nextGoal.g.skill }
+  // Waar gaat het nu om? Beeld en kop volgen dezelfde skill (lib/focus.js)
+  const { skill, place } = useFocus();
+  const focus = [skill, closest[0]?.name].map((n) => views[n]).find((v) => v?.toNext) || null;
+  const hero = nextGoal ? { title: nextGoal.sub ? `${nextGoal.sub} tot ${nextGoal.label.replace(' → ', ' ')}` : nextGoal.label, prog: nextGoal.prog, a: 'Start', b: nextGoal.label, to: nextGoal.to, skill: nextGoal.g.skill }
     : focus ? { title: `Nog ${focus.toNext >= 1e4 ? short(focus.toNext, 0) : nl(focus.toNext)} XP tot ${focus.name} ${focus.shown + 1}`, prog: focus.prog, a: focus.shown, b: focus.shown + 1, to: href('skills', focus.name), skill: focus.name } : null;
+  const figure = game === 'rs3' ? figureUrl(game, place) : (!hero?.skill || COMBAT.has(hero.skill)) ? artUrl(game, 'held') : null;
   const q = plan?.route[0];
   const j = q?.jumps[0];
   const flip = flips[0];
   return (
     <div className="page v3-home">
       <section className="v3-hero">
-        {(!hero?.skill || COMBAT.has(hero.skill)) && <img className="v3-held" src={artUrl(game, 'held')} alt="" onError={hideImg} />}
+        {figure && <img key={figure} className="v3-held" src={figure} alt="" onError={hideImg} />}
         <p>{greeting()}{rsn ? '' : ', welkom bij tick.'}</p>
         <h1>{hero ? <a href={hero.to}>{hero.title}</a> : player.loading ? <Skel h={150} w="80%" /> : rsn ? 'Waar ga je vandaag heen?' : 'Koppel je account en we kunnen op pad'}</h1>
         <div className="row wrap" style={{ gap: 10 }}>

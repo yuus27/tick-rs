@@ -1,12 +1,17 @@
 // De deelbare Wrapped-afbeelding (1600 × 1000), getekend op een canvas. Zonder spelersnaam.
 import { wikiFile } from './theme.js';
+import { SKILL_PLACES, artUrl, figureUrl } from './places.js';
 import { bigXp, wrappedText } from './wrapped.js';
 import { short } from './format.js';
 
-export const ART = {
-  rs3: { bg: 'City of Um.png', fig: 'Rasial, the First Necromancer.png', bar: '#5dffc0', shade: '3,12,22' },
-  osrs: { bg: 'Varrock.png', fig: null, bar: '#ffce5c', shade: '14,10,5' },
-};
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(',');
+// RS3: de plek van de skill waar je dat jaar de meeste XP in haalde
+export function artFor(game, w) {
+  if (game !== 'rs3') return { bg: wikiFile(game, 'Varrock.png'), fig: null, bar: '#ffce5c', shade: '14,10,5' };
+  const skill = w.top[0]?.skill;
+  const p = SKILL_PLACES[skill];
+  return { bg: artUrl('rs3', 'vandaag', skill), fig: figureUrl('rs3', skill), bar: p?.accent || '#ffd98a', shade: rgb(p?.ground || '#0f150c') };
+}
 
 // Lukt een plaatje niet, dan maken we de kaart zonder. ?tick zorgt dat een eerder geladen versie zonder CORS niet in de weg zit.
 const load = (src) => new Promise((res) => {
@@ -14,12 +19,12 @@ const load = (src) => new Promise((res) => {
   const t = setTimeout(() => res(null), 12000);
   i.crossOrigin = 'anonymous'; i.referrerPolicy = 'no-referrer';
   i.onload = () => { clearTimeout(t); res(i); }; i.onerror = () => { clearTimeout(t); res(null); };
-  i.src = src + '?tick=1';
+  i.src = src.startsWith('/') ? src : src + '?tick=1';
 });
 
 export async function drawWrapped(w, game) {
-  const W = 1600, H = 1000, a = ART[game], F = "'Space Grotesk', sans-serif";
-  const [bg, fig] = await Promise.all([load(wikiFile(game, a.bg)), a.fig ? load(wikiFile(game, a.fig)) : null, document.fonts?.load(`700 40px ${F}`), document.fonts?.load(`500 40px ${F}`)]);
+  const W = 1600, H = 1000, a = artFor(game, w), F = "'Space Grotesk', sans-serif";
+  const [bg, fig] = await Promise.all([load(a.bg), a.fig ? load(a.fig) : null, document.fonts?.load(`700 40px ${F}`), document.fonts?.load(`500 40px ${F}`)]);
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d');
   x.fillStyle = `rgb(${a.shade})`; x.fillRect(0, 0, W, H);
@@ -28,7 +33,7 @@ export async function drawWrapped(w, game) {
   g.addColorStop(0, `rgba(${a.shade},.76)`); g.addColorStop(0.45, `rgba(${a.shade},.2)`); g.addColorStop(1, `rgba(${a.shade},.9)`);
   x.fillStyle = g; x.fillRect(0, 0, W, H);
   if (fig) {
-    const h = 700, fw = (fig.width / fig.height) * h, o = document.createElement('canvas'); o.width = fw; o.height = h;
+    const h = Math.min(700, (560 * fig.height) / fig.width), fw = (fig.width / fig.height) * h, o = document.createElement('canvas'); o.width = fw; o.height = h;
     const y = o.getContext('2d'); y.drawImage(fig, 0, 0, fw, h);
     const m = y.createLinearGradient(0, h * 0.68, 0, h); m.addColorStop(0, '#000'); m.addColorStop(1, 'transparent');
     y.globalCompositeOperation = 'destination-in'; y.fillStyle = m; y.fillRect(0, 0, fw, h);

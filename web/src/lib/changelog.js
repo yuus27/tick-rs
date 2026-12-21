@@ -4,6 +4,14 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.25.1',
+    title: 'Een plek voor elke skill',
+    items: [
+      { icon: 'spark', text: 'Nieuw ontwerp (preview): het beeld van Vandaag volgt in RS3 de skill waar je mee bezig bent. Alle 29 skills hebben een eigen plek in Gielinor met eigen kleuren. Liever een vaste plek? Die kies je in Instellingen.', to: '#/settings' },
+      { icon: 'star', text: 'Wrapped gebruikt in RS3 nu de plek van de skill waar je dat jaar de meeste XP in haalde.', to: '#/wrapped' },
+    ],
+  },
+  {
     v: '0.25.0',
     title: 'Probeer het nieuwe ontwerp',
     items: [

@@ -1,9 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { wrapped, wrappedYears, wrappedText, bigXp } from '../lib/wrapped.js';
-import { drawWrapped, ART } from '../lib/wrappedcard.js';
+import { drawWrapped, artFor } from '../lib/wrappedcard.js';
 import { SkillIcon, PageHead, Empty, Icon } from '../components/ui.jsx';
-import { wikiFile } from '../lib/theme.js';
 import { nl, short } from '../lib/format.js';
 
 const hide = (e) => { e.currentTarget.style.display = 'none'; };
@@ -24,7 +23,7 @@ export default function Wrapped() {
           <div className="row" style={{ justifyContent: 'center' }}><a className="btn primary" href="#/sessions">Naar Sessies</a></div></div></div>
     );
   }
-  const art = ART[game];
+  const art = artFor(game, w);
   const max = Math.max(...w.bars.map((b) => b.xp), 1);
   const few = w.bars.length <= 14;
   const save = async () => {
@@ -44,9 +43,9 @@ export default function Wrapped() {
   ];
   return (
     <div className="page">
-      <section className={`art-hero wr-hero ${game}`}>
-        <img className="art-bg" src={wikiFile(game, art.bg)} alt="" referrerPolicy="no-referrer" onError={hide} />
-        {art.fig && <img className="wr-fig" src={wikiFile(game, art.fig)} alt="" referrerPolicy="no-referrer" onError={hide} />}
+      <section className="art-hero wr-hero" style={{ '--bar': art.bar, '--shade': art.shade }}>
+        <img className="art-bg" src={art.bg} alt="" referrerPolicy="no-referrer" onError={hide} />
+        {art.fig && <img className="wr-fig" src={art.fig} alt="" referrerPolicy="no-referrer" onError={hide} />}
         <div className="wr-lead"><p>Jouw {w.year} in Gielinor</p><h1>{bigXp(w.xp)}</h1><p className="wr-text">{wrappedText(w)}</p></div>
         <div className="wr-bars" role="img" aria-label={`XP per ${w.unit === 'day' ? 'dag' : w.unit === 'week' ? 'week' : 'maand'}: ${w.bars.map((b) => `${b.label} ${short(b.xp)}`).join(', ')}`}>
           {w.bars.map((b, i) => (

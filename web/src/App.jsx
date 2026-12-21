@@ -15,6 +15,7 @@ import LevelWatcher from './components/LevelWatcher.jsx';
 import GoalWatcher from './components/GoalWatcher.jsx';
 import LimitWatcher from './components/LimitWatcher.jsx';
 import TopNav, { hideImg } from './components/v3/TopNav.jsx';
+import { useFocus } from './lib/useFocus.js';
 import { isPreview, placeOf, artUrl } from './lib/places.js';
 import { MusicEngine } from './components/Music.jsx';
 import Watcher from './components/Watcher.jsx';
@@ -138,7 +139,8 @@ export default function App() {
   const route = useRoute();
   const v3 = isPreview(settings);
   const place = placeOf(route.parts[0]).key;
-  const colors = themeColors(settings, game, cfg, route.parts[0]);
+  const { place: skillPlace } = useFocus();
+  const colors = themeColors(settings, game, cfg, route.parts[0], skillPlace);
 
   // useLayoutEffect: de kleuren staan er al vóór het tekenen, zodat een overgang (View Transition) het nieuwe thema vastlegt
   useLayoutEffect(() => {
@@ -201,7 +203,7 @@ export default function App() {
       <MusicEngine section={route.parts[0] || ''} />
       {!v3 && <div className="ambient" aria-hidden="true"><div className="orb a" /><div className="orb b" /><div className="grain" /></div>}
       <div className="shell">
-        {v3 && !['questroute', 'wrapped', 'map'].includes(section) && <div className={`v3-place ${section === '' || section === 'skills' ? 'tall' : ''}`} aria-hidden="true"><img key={`${game}-${place}`} src={artUrl(game, place)} alt="" onError={hideImg} /></div>}
+        {v3 && !['questroute', 'wrapped', 'map'].includes(section) && <div className={`v3-place ${section === '' || section === 'skills' ? 'tall' : ''}`} aria-hidden="true"><img key={artUrl(game, place, skillPlace)} src={artUrl(game, place, skillPlace)} alt="" onError={hideImg} /></div>}
         {!v3 && <Sidebar section={section} />}
         <div className="content">
           {v3 ? <TopNav section={section} /> : <Topbar />}

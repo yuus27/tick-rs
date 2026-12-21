@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../../lib/store.jsx';
 import { PLACES, pagesOf, placeOf, artUrl, placeColors } from '../../lib/places.js';
+import { useFocus } from '../../lib/useFocus.js';
 import Topbar from '../Topbar.jsx';
 import { Icon } from '../ui.jsx';
 
@@ -43,6 +44,7 @@ export default function TopNav({ section }) {
 
 function AllPages({ section, onClose }) {
   const { game, accounts, rsn, switchAccount } = useApp();
+  const { place: skillPlace } = useFocus();
   const ref = useRef(null);
   useEffect(() => {
     const prev = document.activeElement;
@@ -67,9 +69,9 @@ function AllPages({ section, onClose }) {
         <button type="button" onClick={onClose}>Sluiten</button>
       </div>
       <div className="v3-cols">
-        {PLACES.map((p) => { const c = placeColors(game, p.key); return (
+        {PLACES.map((p) => { const c = placeColors(game, p.key, skillPlace); return (
           <section key={p.key} style={{ '--pc': c.accent, '--pg': c.ground }}>
-            <img src={artUrl(game, p.key)} alt="" onError={hideImg} />
+            <img src={artUrl(game, p.key, skillPlace)} alt="" onError={hideImg} />
             <div><h2>{p.label}</h2>{pagesOf(p, game).map(([k, l]) => <a key={k} href={`#/${k}`} className={(section || '') === k ? 'on' : ''} onClick={onClose}>{l}</a>)}</div>
           </section>
         ); })}

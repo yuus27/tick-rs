@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { setupArt, ART } from '../server/art.js';
-import { PLACES, placeOf, pagesOf, placeColors } from '../web/src/lib/places.js';
+import { PLACES, placeOf, pagesOf, placeColors, artUrl } from '../web/src/lib/places.js';
 
 class UpstreamError extends Error { constructor(s, m) { super(m); this.status = s; } }
 const make = async (fetchImpl) => {
@@ -27,7 +27,7 @@ test('game-art: alleen sleutels uit de lijst en alleen echte plaatjes', async ()
   await assert.rejects(get('rs3-geld'), { status: 502 });
 });
 test('plekken: elke pagina hoort ergens en elke plek heeft beeld en kleur', () => {
-  for (const g of ['rs3', 'osrs']) for (const p of PLACES) { assert.ok(ART[`${g}-${p.key}`]); assert.match(placeColors(g, p.key).ground, /^#/); assert.ok(pagesOf(p, g).every(([, l]) => typeof l === 'string')); }
+  for (const g of ['rs3', 'osrs']) for (const p of PLACES) { assert.ok(ART[artUrl(g, p.key).slice(9)]); assert.match(placeColors(g, p.key).ground, /^#/); assert.ok(pagesOf(p, g).every(([, l]) => typeof l === 'string')); }
   assert.equal(placeOf('ge').key, 'geld'); assert.equal(placeOf(undefined).key, 'vandaag');
   assert.ok(!pagesOf(PLACES[2], 'osrs').some(([k]) => k === 'questroute'));
 });

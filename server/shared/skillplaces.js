@@ -1,0 +1,35 @@
+// RS3: bij elke skill hoort een plek in Gielinor (beeld en kleuren) en bij combat-skills ook een figuur.
+// Gebruikt door de server (welke plaatjes mag /api/art ophalen) en de app (Overzicht en Wrapped).
+// [plek, plaatje, accent, ondergrond, figuur?]
+const P = {
+  Attack: ["Warriors' Guild", "Warriors'_Guild_builiding.png", '#ffcf7a', '#0f131b', 'Vindicta.png'],
+  Strength: ['Barbarian Village', 'Barbarian_Village.png', '#ffb271', '#17100a', 'General_Graardor.png'],
+  Defence: ["White Knights' Castle", "White_Knights'_Castle_full.png", '#a9cbff', '#0b1524', 'Commander_Zilyana.png'],
+  Constitution: ["Heroes' Guild", "Heroes'_Guild.png", '#ff9f98', '#190e10', 'Corporeal_Beast.png'],
+  Ranged: ["Armadyl's Eyrie", "Armadyl's_Eyrie.png", '#8fe0ff', '#06181f', "Kree'arra.png"],
+  Prayer: ['Edgeville Monastery', 'Edgeville_Monastery_entrance.png', '#ffe59a', '#12141c', 'Saradomin.png'],
+  Magic: ["Wizards' Tower", "Wizards'_Tower.png", '#a9bbff', '#0a1026', 'Kerapac,_the_bound.png'],
+  Necromancy: ['City of Um', 'City_of_Um.png', '#5ff0cf', '#041018', 'Hermod,_the_Spirit_of_War.png'],
+  Slayer: ['Slayer Tower', 'Slayer_tower_building.png', '#c4e07a', '#10140a', 'Abyssal_demon.png'],
+  Summoning: ['Taverley', 'Taverley_stone_circle.png', '#8ff0b0', '#0b170f', 'Wolpertinger.png'],
+  Mining: ['Mining Guild', 'Mining_Guild.png', '#e6ba83', '#150f08'],
+  Fishing: ['Deep Sea Fishing hub', 'Deep_Sea_Fishing_hub.png', '#7fd4ff', '#061626'],
+  Woodcutting: ["Woodcutters' Grove", "Woodcutters'_Grove.png", '#b6dd7c', '#0f1609'],
+  Farming: ['Manor Farm', 'Manor_Farm.png', '#c6e36f', '#10160a'],
+  Hunter: ["Het's Oasis", "Het's_Oasis.png", '#ffc08a', '#1a0f0b'],
+  Divination: ['Hall of Memories', 'Hall_of_Memories.png', '#7ff5c6', '#05140f'],
+  Archaeology: ['Archaeology Campus', 'Archaeology_Campus.png', '#f0c987', '#12130c'],
+  Smithing: ["Artisans' Workshop", "Artisans'_Workshop.png", '#ffb074', '#190e08'],
+  Crafting: ['Crafting Guild', 'Crafting_Guild_exterior.png', '#f0c793', '#14110d'],
+  Fletching: ['Ranging Guild', 'Ranging_Guild_view.png', '#d9d584', '#11140a'],
+  Construction: ['Fort Forinthry', 'Fort_Forinthry.png', '#e2c4a4', '#13110f'],
+  Cooking: ["Cooks' Guild", 'Cooking_Guild.png', '#ffcb79', '#181008'],
+  Firemaking: ['TzHaar City', 'TzHaar_City.png', '#ff9c62', '#1a0804'],
+  Herblore: ['Herblore Habitat', 'Herblore_Habitat.png', '#9be08a', '#0b160c'],
+  Runecrafting: ['Runecrafting Guild', 'Runecrafting_Guild.png', '#ffbd98', '#161016'],
+  Invention: ['Invention Guild', 'Invention_Guild_entrance.png', '#ffd06b', '#12120d'],
+  Agility: ['Hefin Agility Course', 'Hefin_Agility_Course.png', '#9ff0dc', '#0a1820'],
+  Thieving: ["Thieves' Guild", "Thieves'_Guild.png", '#e8c196', '#120c08'],
+  Dungeoneering: ['Daemonheim', 'Daemonheim_entrance.png', '#a7c6ff', '#0b1020'],
+};
+export const SKILL_PLACES = Object.fromEntries(Object.entries(P).map(([s, [place, img, accent, ground, fig]]) => [s, { place, img, accent, ground, ...(fig ? { fig } : {}) }]));

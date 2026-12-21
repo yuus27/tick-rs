@@ -1,0 +1,71 @@
+// Quest-route: welke quests je nu kunt doen en in welke volgorde, op basis van je levels, quests en quest points.
+// De route wordt gesimuleerd: XP en quest points van een quest tellen mee voor de volgende, dus er spelen quests vrij.
+import { levelFor, xpFor } from './xp.js';
+
+const HOURS = [[/very, very/i, 6], [/long to very long/i, 2.5], [/very long/i, 3.5], [/medium to long/i, 1.25], [/long/i, 1.75], [/short to medium/i, 0.6], [/medium/i, 0.9], [/very short/i, 0.2], [/short/i, 0.35]];
+export const questHours = (len) => HOURS.find(([re]) => re.test(len || ''))?.[1] ?? 1;
+const LEN_NL = [[/very, very/i, 'Enorm lang'], [/long to very long|very long/i, 'Zeer lang'], [/medium to long/i, 'Vrij lang'], [/long/i, 'Lang'], [/short to medium/i, 'Vrij kort'], [/medium/i, 'Middellang'], [/very short/i, 'Heel kort'], [/short/i, 'Kort']];
+export const lengthNl = (len) => LEN_NL.find(([re]) => re.test(len || ''))?.[1] || '';
+
+// XP in een lage skill is meer waard: daar train je langzaam en spelen levels het meeste vrij
+const weight = (lv) => (lv < 30 ? 3 : lv < 50 ? 0.8 : 0.1);
+const CAP = 120;
+
+export function startState({ skills = [], qp = 0 }) {
+  const xp = {}, lv = {};
+  for (const s of skills) { lv[s.name] = s.level || 1; xp[s.name] = Math.max(s.xp ?? 0, s.xp == null ? xpFor(s.level || 1, s.name) : 0); }
+  return { xp, lv, qp: qp || 0 };
+}
+
+// Wat er nog mist voor een quest: { levels: [[skill, nodig, nu]], quests: [naam], qp }
+export function missingFor(q, st, statusOf) {
+  const levels = Object.entries(q.lv || {}).filter(([s, l]) => (st.lv[s] ?? 1) < l).map(([s, l]) => [s, l, st.lv[s] ?? 1]);
+  const quests = (q.q || []).filter((r) => { const v = statusOf(r.n); return !(v === 'done' || (r.part && v === 'started')); }).map((r) => r.n);
+  return { levels, quests, qp: q.rqp > st.qp ? q.rqp : 0 };
+}
+export const isReady = (m) => !m.levels.length && !m.quests.length && !m.qp;
+
+const value = (q, st) => Object.entries(q.xp || {}).reduce((a, [s, x]) => a + x * weight(st.lv[s] ?? 1), 0) + (q.ch || []).reduce((a, [, x]) => a + x * 0.8, 0);
+const SCORE = {
+  zwak: (q, st) => (value(q, st) / questHours(q.len)) * (q.m?.length ? 0.6 : 1), // eisen die tick. niet kan nagaan: iets lager
+  kort: (q, st) => 1e9 - questHours(q.len) * 1e8 + Math.min(9e6, value(q, st)),
+  qp: (q, st) => (q.qp || 0) / questHours(q.len) * 1e6 + Math.min(9e5, value(q, st)),
+};
+
+// Voert een quest uit in de simulatie; geeft de levelsprongen terug (grootste eerst)
+function apply(q, st) {
+  const jumps = [];
+  for (const [s, x] of Object.entries(q.xp || {})) {
+    const from = st.lv[s] ?? 1;
+    st.xp[s] = (st.xp[s] || 0) + x;
+    st.lv[s] = Math.max(from, levelFor(st.xp[s], s, CAP));
+    jumps.push({ skill: s, xp: x, from, to: st.lv[s] });
+  }
+  st.qp += q.qp || 0;
+  return jumps.sort((a, b) => (b.to - b.from) - (a.to - a.from) || b.xp - a.xp);
+}
+
+export function planRoute(quests, { skills, qp, statusOf, mode = 'zwak', count = 10 }) {
+  const st = startState({ skills, qp });
+  const begin = { ...st.lv }, qp0 = st.qp;
+  const open = quests.filter((q) => !q.se && statusOf(q.n) !== 'done');
+  const done = new Set();
+  const status = (n) => (done.has(n) ? 'done' : statusOf(n));
+  const readyNow = open.filter((q) => !q.nr && isReady(missingFor(q, st, status)));
+  const route = [];
+  while (route.length < count) {
+    let best = null, top = 0;
+    for (const q of open) {
+      if (done.has(q.n) || q.nr || (!Object.keys(q.xp || {}).length && !q.ch && mode === 'zwak')) continue;
+      if (!isReady(missingFor(q, st, status))) continue;
+      const v = SCORE[mode](q, st);
+      if (v > top) { top = v; best = q; }
+    }
+    if (!best) break;
+    const now = readyNow.includes(best);
+    route.push({ ...best, jumps: apply(best, st), now });
+    done.add(best.n);
+  }
+  const gains = Object.entries(st.lv).map(([skill, to]) => ({ skill, from: begin[skill] ?? 1, to })).filter((g) => g.to > g.from).sort((a, b) => (b.to - b.from) - (a.to - a.from));
+  return { route, gains, levels: gains.reduce((a, g) => a + g.to - g.from, 0), xp: route.reduce((a, q) => a + Object.values(q.xp).reduce((x, y) => x + y, 0), 0), qp: [qp0, st.qp], ready: readyNow.length, open: open.length };
+}

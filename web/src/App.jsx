@@ -50,6 +50,8 @@ const PAGES = {
   Invention: () => import('./pages/Invention.jsx').catch(reloadOnce),
   Archaeology: () => import('./pages/Archaeology.jsx').catch(reloadOnce),
   Clues: () => import('./pages/Clues.jsx').catch(reloadOnce),
+  QuestRoute: () => import('./pages/QuestRoute.jsx').catch(reloadOnce),
+  Wrapped: () => import('./pages/Wrapped.jsx').catch(reloadOnce),
 };
 const GE = lazy(PAGES.GE);
 const Quests = lazy(PAGES.Quests);
@@ -77,6 +79,8 @@ const Pathway = lazy(PAGES.Pathway);
 const Invention = lazy(PAGES.Invention);
 const Archaeology = lazy(PAGES.Archaeology);
 const Clues = lazy(PAGES.Clues);
+const QuestRoute = lazy(PAGES.QuestRoute);
+const Wrapped = lazy(PAGES.Wrapped);
 
 function prefetchPages() {
   const run = () => Object.values(PAGES).forEach((load, i) => setTimeout(() => load().catch(() => {}), i * 120));
@@ -121,6 +125,8 @@ function View({ route }) {
     case 'invention': return <Invention />;
     case 'archaeology': return <Archaeology />;
     case 'clues': return <Clues />;
+    case 'questroute': return <QuestRoute />;
+    case 'wrapped': return <Wrapped />;
     default: return <div className="page"><div className="card"><ErrorBox error={new Error('Pagina bestaat niet')} /></div></div>;
   }
 }

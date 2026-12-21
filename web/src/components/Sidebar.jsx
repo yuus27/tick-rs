@@ -22,6 +22,7 @@ const GROUPS = [
   ] },
   { title: 'Spel', items: [
     { key: 'quests', label: 'Quests', icon: 'quest' },
+    { key: 'questroute', label: 'Quest-route', icon: 'route', only: 'rs3' },
     { key: 'skills', label: 'Skill guides', icon: 'skills' },
     { key: 'diaries', label: 'Diaries', rs3: 'Achievements', icon: 'star' },
     { key: 'pvm', label: 'PvM', icon: 'sword' },
@@ -31,6 +32,7 @@ const GROUPS = [
   ] },
   { title: 'Hulpmiddelen', items: [
     { key: 'sessions', label: 'Sessies', icon: 'clock' },
+    { key: 'wrapped', label: 'Wrapped', icon: 'spark' },
     { key: 'tools', label: 'Calculators', icon: 'calc' },
     { key: 'invention', label: 'Invention', icon: 'bolt', only: 'rs3' },
     { key: 'archaeology', label: 'Archaeology', icon: 'flag', only: 'rs3' },

@@ -4,6 +4,14 @@ export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ 
 
 export const CHANGELOG = [
   {
+    v: '0.24.0',
+    title: 'Quest-route en Wrapped',
+    items: [
+      { icon: 'route', text: 'Quest-route (RS3): welke quest je nu het beste kunt doen en wat daarna komt, berekend uit je eigen levels, quests en quest points. Kies zelf: zwakste skills eerst, kortste eerst of meeste quest points.', to: '#/questroute' },
+      { icon: 'spark', text: 'Wrapped: je jaar in Gielinor, gemaakt van je tick.-sessies. Bewaar hem als afbeelding om te delen; je naam staat er niet op.', to: '#/wrapped' },
+    ],
+  },
+  {
     v: '0.23.0',
     title: 'Vraag AI: ook met ChatGPT',
     items: [

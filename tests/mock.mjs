@@ -202,6 +202,17 @@ const __rs3data = (q) => {
     return { bucket: [d('Bandos chestplate', 'General Graardor', '1/384'), d('Torva platebody', 'Nex', '1/50'), d('Omni guard', 'Rasial, the First Necromancer', '1/500'), d('Zaros godsword', 'Nex: Angel of Death', '1/320'), d('Rune platebody', 'Steel dragon', '1/128')] };
   }
   if (q.startsWith("bucket('storeline')")) return { bucket: [{ page_name: "Oziach's Armour", sold_item: 'Rune platebody', store_buy_price: '84500', store_currency: ['coins'] }, { page_name: 'Old shop', sold_item: 'Mithril platebody', store_buy_price: '5000', store_currency: ['coins'], is_historical: '' }] };
+  if (q.startsWith("bucket('quest')")) return { bucket: [
+    { page_name: 'Watchtower', official_length: 'Long', requirement_skill_level: ['Magic:15'] },
+    { page_name: 'Haunted Mine', official_length: 'Long', requirement_skill_level: ['Agility:15'] },
+    { page_name: 'Fishing Contest', official_length: 'Short' },
+    { page_name: 'Great Egg-spectations', official_length: 'Short' },
+    { page_name: "Mourning's End Part II", official_length: 'Very Long' },
+  ] };
+  if (q.startsWith("bucket('quest_rewards')") && q.includes('quest_points')) { const x = (s, v) => `* <span class="xpreward" data-skill="${s}" data-xp="${v}" data-bonus="false">x</span>`; return { bucket: [
+    { page_name: 'Watchtower', quest_points: 4, rewards: x('Magic', 15250) }, { page_name: 'Haunted Mine', quest_points: 2, rewards: x('Strength', 22000) },
+    { page_name: 'Fishing Contest', quest_points: 1, rewards: x('Fishing', 2437) }, { page_name: 'Great Egg-spectations', rewards: x('Cooking', 5000) }, { page_name: "Mourning's End Part II", quest_points: 2, rewards: x('Agility', 20000) },
+  ] }; }
   if (q.startsWith("bucket('quest_rewards')")) return { bucket: [{ page_name: 'Dragon Slayer', rewards: '* Ability to wear [[Rune platebody]]\n* [[Mithril platebody|a plate]]' }] };
   if (q.startsWith("bucket('usage_cost')")) return { bucket: [
     { page_name: 'Torva platebody', json: JSON.stringify({ type: 'CombatCharge', charges: 60000, methods: [{ duration: 0, iqprs: [{ item: 'Coins', price: 1, qty: 2400000 }] }] }) },
@@ -335,6 +346,9 @@ globalThis.fetch = async (input, init) => {
   if (u.host === 'raw.githubusercontent.com' && u.pathname.includes('/data/training/')) return new Response('nf', { status: 404 });
   if (u.host.endsWith('runescape.wiki') && u.pathname === '/api.php' && u.searchParams.get('action') === 'bucket') return json(__bucket(u));
   if (u.host.endsWith('runescape.wiki') && u.pathname === '/api.php' && u.searchParams.get('prop') === 'wikitext') { const t = u.searchParams.get('page'); return json({ parse: { title: t, wikitext: { '*': __wt[t] || 'Een item.' } } }); }
+  if (u.host === 'runescape.wiki' && u.searchParams.get('titles') === 'Module:Questreq/data') return json({ query: { pages: [{ revisions: [{ slots: { main: { content: 'local quests = {\n["Watchtower"] = {},\n["Haunted Mine"] = {},\n["Fishing Contest"] = {},\n["Mourning\'s End Part II"] = {"Watchtower"},\n}' } } }] }] } });
+  if (u.host === 'runescape.wiki' && u.searchParams.get('cmtitle') === 'Category:Seasonal quests') return json({ query: { categorymembers: [{ title: 'Great Egg-spectations' }] } });
+  if (u.host === 'runescape.wiki' && u.searchParams.get('prop') === 'pageimages' && u.searchParams.get('piprop') === 'name') return json({ query: { pages: (u.searchParams.get('titles') || '').split('|').map((t) => ({ title: t, pageimage: t.replace(/ /g, '_') + '.png' })) } });
   if (u.host.endsWith('runescape.wiki') && u.pathname === '/api.php') return json(wiki(u));
   if (u.pathname.includes('m=hiscore/index_lite.ws')) { // RS3CSV
     const names = ['Overall', 'Attack', 'Defence', 'Strength', 'Constitution', 'Ranged', 'Prayer', 'Magic', 'Cooking', 'Woodcutting', 'Fletching', 'Fishing', 'Firemaking', 'Crafting', 'Smithing', 'Mining', 'Herblore', 'Agility', 'Thieving', 'Slayer', 'Farming', 'Runecrafting', 'Hunter', 'Construction', 'Summoning', 'Dungeoneering', 'Divination', 'Invention', 'Archaeology', 'Necromancy'];

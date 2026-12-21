@@ -5,6 +5,7 @@
 //   /api/rs3/data/arch         Archaeology: hotspots, artefacten en collecties
 //   /api/rs3/data/clues        clue-stappen met oplossing en plek op de kaart
 //   /api/rs3/data/ach          achievements met categorie, RuneScore en eisen
+//   /api/rs3/data/quests       quests met XP-beloning, eisen, vereiste quests en plaatje (voor de quest-route)
 //   /api/rs3/slayer/<master>   de takenlijst van een Slayer master (gewicht, aantal, XP, eisen)
 // De datasets zijn groot, dus tick. bewaart ze op schijf en ververst ze op de achtergrond (na 3 dagen).
 import fs from 'node:fs/promises';
@@ -205,6 +206,57 @@ export function compactClue(row) {
   };
 }
 
+// Vereiste quests (Module:Questreq/data): { quest: [{ n, part }], ... } en eisen die tick. niet kan controleren
+export function parseQuestReqs(lua) {
+  const out = {};
+  for (const m of String(lua || '').matchAll(/\["([^"]+)"\]\s*=\s*\{([^}]*)\}/g)) {
+    if (m[1].startsWith('Full:')) continue; // alleen nodig voor de volledige versie van het verhaal
+    const o = (out[m[1].replace(/^Follows:/, '')] ||= { q: [], m: [] });
+    for (const [, v] of m[2].matchAll(/"([^"]+)"/g)) {
+      if (v.startsWith('Misc:')) { o.m.push(linkText(v.slice(5))); continue; }
+      const part = /^(Partial|Started):/.test(v);
+      const n = v.replace(/^(Partial|Started|Full|Follows):/, '');
+      if (!o.q.some((x) => x.n === n)) o.q.push({ n, ...(part ? { part: 1 } : {}) });
+    }
+  }
+  return out;
+}
+
+// Quest: { n, len, qp, xp: { skill: xp }, ch: [[soort, xp]] (keuze-lamp), lv: { skill: level }, rqp, q, m, im, se }
+export function compactQuests(rows, rewards, reqs, seasonal, images) {
+  const names = [...new Set(rows.map((r) => r.page_name))];
+  const rw = new Map();
+  for (const r of rewards) if (!rw.has(r.page_name)) rw.set(r.page_name, r);
+  const seen = new Set();
+  const out = [];
+  for (const r of rows) {
+    const n = r.page_name;
+    // Een quest die uit deelquests bestaat, telt niet nog eens als geheel mee
+    if (!n || seen.has(n) || names.some((x) => x.startsWith(n + ': '))) continue;
+    seen.add(n);
+    const xp = {}, ch = [], lv = {};
+    let rqp = 0;
+    for (const [, sk, x, bonus] of String(rw.get(n)?.rewards || '').matchAll(/data-skill="([^"]+)"\s+data-xp="([^"]+)"\s+data-bonus="([^"]+)"/g)) {
+      const v = Math.floor(num(x) || 0);
+      if (!v || bonus === 'true') continue;
+      if (/^(Combat|Skill|Any)$/i.test(sk)) ch.push([sk === 'Combat' ? 'combat' : 'vrij', v]); else xp[sk] = (xp[sk] || 0) + v;
+    }
+    for (const s of arr(r.requirement_skill_level)) {
+      const i = String(s).lastIndexOf(':');
+      const k = String(s).slice(0, i), v = num(String(s).slice(i + 1));
+      if (i < 1 || !v) continue;
+      if (/quest points/i.test(k)) rqp = Math.max(rqp, v); else lv[k] = Math.max(lv[k] || 0, v);
+    }
+    const q = reqs[n];
+    out.push({
+      n, len: r.official_length || '', qp: num(rw.get(n)?.quest_points) || 0, xp, lv,
+      ...(ch.length ? { ch } : {}), ...(rqp ? { rqp } : {}), ...(q?.q.length ? { q: q.q } : {}), ...(q?.m.length ? { m: q.m } : {}),
+      ...(q ? {} : { nr: 1 }), ...(images[n] ? { im: images[n] } : {}), ...(seasonal.has(n) ? { se: 1 } : {}),
+    });
+  }
+  return out;
+}
+
 // ---------- ophalen met schijf-cache ----------
 
 export function setupRs3Wiki({ app, wrap, UpstreamError, api, dataDir, root = null, userAgent, fetchImpl = fetch }) {
@@ -285,6 +337,28 @@ export function setupRs3Wiki({ app, wrap, UpstreamError, api, dataDir, root = nu
         all("bucket('achievement_requirement').select('page_name','regular')"),
       ]);
       return { achievements: compactAchievements(ach, req) };
+    },
+    quests: async () => {
+      const pages = (extra) => getJson(`${api}?action=query&format=json&formatversion=2&${extra}`);
+      const [rows, rewards, mod, cat] = await Promise.all([
+        all("bucket('quest').select('page_name','requirement_skill_level','official_length')"),
+        all("bucket('quest_rewards').select('page_name','quest_points','rewards')"),
+        pages('prop=revisions&rvprop=content&rvslots=main&titles=' + encodeURIComponent('Module:Questreq/data')),
+        pages('list=categorymembers&cmlimit=500&cmtitle=' + encodeURIComponent('Category:Seasonal quests')),
+      ]);
+      const reqs = parseQuestReqs(mod?.query?.pages?.[0]?.revisions?.[0]?.slots?.main?.content);
+      // Zonder de vereiste quests zou de route dingen aanraden die je nog niet kunt doen
+      if (!Object.keys(reqs).length) throw new UpstreamError(502, 'De vereiste quests konden niet worden gelezen');
+      const seasonal = new Set((cat?.query?.categorymembers || []).map((x) => x.title));
+      const names = [...new Set(rows.map((r) => r.page_name).filter(Boolean))];
+      const images = {};
+      for (let i = 0; i < names.length; i += 50) {
+        try {
+          const j = await pages('prop=pageimages&piprop=name&pilimit=50&titles=' + encodeURIComponent(names.slice(i, i + 50).join('|')));
+          for (const p of j?.query?.pages || []) if (p.pageimage) images[p.title] = p.pageimage;
+        } catch { /* zonder plaatje werkt de route ook */ }
+      }
+      return { quests: compactQuests(rows, rewards, reqs, seasonal, images) };
     },
     clues: async () => {
       const rows = await all("bucket('clue').select('page_name','difficulty','clue_type','title','clue','solution','requirements','location_title','location','travel','x_coordinate','y_coordinate','map_id','plane','image')");

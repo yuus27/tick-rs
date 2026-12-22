@@ -13,7 +13,7 @@ function useClock() {
 }
 
 // tall: hoge plek (Overzicht, bosses); alive: met deeltjes en diepte; home: ook de kerstlampjes
-export default function World({ scene, tall, alive, home }) {
+export default function World({ scene, tall, full, alive, home }) {
   const { settings } = useApp();
   const now = useClock();
   const w = worldSettings(settings);
@@ -53,7 +53,7 @@ export default function World({ scene, tall, alive, home }) {
 
   const look = `brightness(${light.bright.toFixed(3)}) saturate(${(0.8 + light.bright * 0.25).toFixed(3)}) ${scene.sun === 1 ? SEASON_LOOK[season] || '' : ''}`;
   return (
-    <div ref={box} className={`v3-place ${tall ? 'tall' : ''} ${alive ? 'alive' : ''}`} data-season={season || 'uit'} data-scene={scene.key} aria-hidden="true">
+    <div ref={box} className={`v3-place ${tall ? 'tall' : ''} ${full ? 'full' : ''} ${alive ? 'alive' : ''}`} data-season={season || 'uit'} data-scene={scene.key} aria-hidden="true">
       {shown.map((s) => <img key={s.key} src={s.img} alt="" referrerPolicy={s.remote ? 'no-referrer' : undefined} style={{ filter: look }} />)}
       <div className="w-grade" style={{ background: light.grade }} /><div className="w-glow" style={{ background: light.glow }} />
       <div className="w-tint" style={{ background: season ? seasonTint(season, scene.sky, dark) : 'none' }} />

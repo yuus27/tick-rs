@@ -3,6 +3,13 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.31.0', title: 'Wrapped, Sessions en Titles opnieuw gemaakt', items: [
+    { icon: 'spark', text: 'Wrapped is nu een verhaal over jouw jaar: je XP, je skill, je topdag, wanneer je speelt, je quests en bosses, en welk type speler je bent.', to: '#/wrapped' },
+    { icon: 'star', text: 'Aan het eind maak je er een poster van: staand, vierkant of liggend, met de plek die jij kiest. Je naam staat er alleen op als je dat aanzet.', to: '#/wrapped' },
+    { icon: 'clock', text: 'Sessions is nu een logboek. Elke sessie heeft een naam, een plek en een tijdlijn met je levels, quests en kills. Eronder zie je per dag hoe laat je speelde.', to: '#/sessions' },
+    { icon: 'sword', text: 'Titles is nu een kleedkamer: klik op een title en je ziet hem meteen groot op je naam. De volgende titles zie je als quest, zonder muur van tekst.', to: '#/titles' },
+    { icon: 'check', text: 'tick. bewaart nu veel meer van je log en je sessies, zodat je jaaroverzicht compleet blijft.', to: '#/wrapped' },
+  ] },
   { v: '0.30.0', title: 'Een Overview die met je meebeweegt', items: [
     { icon: 'spark', text: 'De titel kiest nu wat op dit moment belangrijk is: verder waar je bleef, een level dat dichtbij is, je volgende quest of boss, of een update die jouw goals raakt. De reden staat er altijd bij.', to: '#/' },
     { icon: 'target', text: 'Vier ideeën om uit te kiezen. Geen zin? Klik op "Niet vandaag" en er komt iets anders.', to: '#/' },

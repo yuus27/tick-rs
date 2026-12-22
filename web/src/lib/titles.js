@@ -32,3 +32,13 @@ export function missText(r) {
   const l = [...r.miss.levels.map(([s, n]) => `${s} ${n}`), ...r.miss.quests, ...(r.miss.qp ? [`${r.miss.qp} quest points`] : [])];
   return `Je mist nog ${l.slice(0, 2).join(' en ')}${l.length > 2 ? ` en ${l.length - 2} meer` : ''}`;
 }
+
+// Waar komt een title vandaan? Kort, zonder "completed" en andere wiki-taal
+export const titleFrom = (t) => String(t.how || t.src || '').replace(/ (?:partially )?completed$/, '').trim() || 'RuneScape';
+// In vijf herkenbare groepen
+const GROUPS = [['Quests', /^Quest/], ['Bosses en skills', /^Gameplay/], ['Minigames', /^Minigames/], ['Feestdagen', /^Holiday/], ['Winkel en overig', /./]];
+export function titleGroups(list) {
+  const out = GROUPS.map(([name]) => ({ name, list: [] }));
+  for (const t of list) out[Math.max(0, GROUPS.findIndex(([, re]) => re.test(t.src || 'overig')))].list.push(t);
+  return out.filter((g) => g.list.length);
+}

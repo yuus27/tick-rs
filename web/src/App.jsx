@@ -147,6 +147,8 @@ function View({ route }) {
   }
 }
 
+const WIDE = ['wrapped', 'sessions', 'titles'];
+
 export default function App() {
   const { ready, cfg, game, toasts, settings, dismissToast } = useApp();
   const route = useRoute();
@@ -155,7 +157,7 @@ export default function App() {
   // De plek: wat de pagina zelf kiest, en anders wat bij de pagina hoort. Een vaste plek uit Instellingen wint overal van je skill.
   const chosen = useSceneOverride();
   const fixed = game === 'rs3' ? fixedPlace(settings) : null;
-  const scene = chosen && !(fixed && route.parts[0]) ? chosen : routeScene({ game, parts: route.parts, skill: focusSkill, fixed });
+  const scene = chosen && !(fixed && route.parts[0] && route.parts[0] !== 'wrapped') ? chosen : routeScene({ game, parts: route.parts, skill: focusSkill, fixed });
   const colors = themeColors(settings, game, cfg, scene);
 
   // useLayoutEffect: de kleuren staan er al vóór het tekenen, zodat een overgang (View Transition) het nieuwe thema vastlegt
@@ -221,7 +223,7 @@ export default function App() {
       <MusicEngine section={route.parts[0] || ''} />
       {!v3 && <div className="ambient" aria-hidden="true"><div className="orb a" /><div className="orb b" /><div className="grain" /></div>}
       <div className="shell">
-        {v3 && !['questroute', 'wrapped', 'map', 'patch'].includes(section) && <World scene={scene} tall={['', 'skills', 'bosses'].includes(section)} alive={section === '' || (!!route.parts[1] && ['skills', 'bosses', 'quests'].includes(section))} home={section === ''} />}
+        {v3 && !['questroute', 'map', 'patch', ...(game === 'rs3' ? [] : ['wrapped'])].includes(section) && <World scene={scene} tall={['', 'skills', 'bosses', ...WIDE].includes(section)} full={game === 'rs3' && section === 'wrapped'} alive={section === '' || (game === 'rs3' && WIDE.includes(section)) || (!!route.parts[1] && ['skills', 'bosses', 'quests'].includes(section))} home={section === ''} />}
         {!v3 && <Sidebar section={section} />}
         <div className="content">
           {v3 ? <TopNav section={section} /> : <Topbar />}

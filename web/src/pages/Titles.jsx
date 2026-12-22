@@ -8,6 +8,8 @@ import { useQuestPlan } from '../lib/useQuestPlan.js';
 import { sortTitles, titleParts, missText } from '../lib/titles.js';
 import { wikiFile } from '../lib/theme.js';
 import { href } from '../lib/router.js';
+import Wardrobe from '../components/v3/Wardrobe.jsx';
+import { isV3 } from '../lib/places.js';
 import { nl } from '../lib/format.js';
 import { PageHead, Empty, ErrorBox, Skel } from '../components/ui.jsx';
 
@@ -19,6 +21,11 @@ export function Titled({ t, name }) {
 }
 
 export default function Titles() {
+  const { game, settings } = useApp();
+  return game === 'rs3' && isV3(settings) ? <Wardrobe /> : <Classic />;
+}
+
+function Classic() {
   const { game, rsn, questMap, rs3log, update } = useApp();
   const on = game === 'rs3';
   const key = acctKey('rs3', rsn);

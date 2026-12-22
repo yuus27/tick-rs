@@ -5,6 +5,7 @@ import { href } from '../lib/router.js';
 import { snapshot, diff } from '../lib/session.js';
 import { useSession } from '../lib/useSession.js';
 import { Icon, PageHead, SkillIcon, CountUp, Empty, Gp, delay } from '../components/ui.jsx';
+import Logbook from '../components/v3/Logbook.jsx';
 import { nl, short } from '../lib/format.js';
 
 const fmtDur = (ms) => { const m = Math.max(0, Math.round(ms / 60000)); return m >= 60 ? `${Math.floor(m / 60)}u ${String(m % 60).padStart(2, '0')}m` : `${m} min`; };
@@ -66,7 +67,13 @@ function Gains({ d, ms }) {
   );
 }
 
+// RS3 in het nieuwe ontwerp: het logboek. OSRS en Legacy layout houden deze pagina.
 export default function Sessions() {
+  const { game, settings } = useApp();
+  return game === 'rs3' && isV3(settings) ? <Logbook /> : <Classic />;
+}
+
+function Classic() {
   const { game, cfg, player, questMap, journal, sessions, settings, update, toast } = useApp();
   const { active, start, stop, refresh, rsn } = useSession();
   const [now, setNow] = useState(Date.now());

@@ -22,7 +22,7 @@ export function useSession() {
     const now = snapshot(game, player.data, questMap, journal);
     const d = diff(game, active.snap, now, questMap, journal, settings);
     const entry = { id: Date.now().toString(36), game, rsn: active.rsn, start: active.startedAt, end: Math.max(active.startedAt, end), ...(active.auto ? { auto: true } : {}), ...d };
-    update('sessions', (s) => ({ active: null, history: [entry, ...((s?.history) || [])].slice(0, 200) }));
+    update('sessions', (s) => ({ active: null, history: [entry, ...((s?.history) || [])].slice(0, 1500) }));
     const txt = `${d.levels} level${d.levels === 1 ? '' : 's'}, ${d.quests.length} quest${d.quests.length === 1 ? '' : 's'}${d.xp ? `, +${short(d.xp)} XP` : ''}`;
     if (!quiet) toast(`Sessie opgeslagen: ${txt}`, 'ok');
     return { entry, txt };

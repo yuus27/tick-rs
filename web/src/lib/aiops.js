@@ -80,7 +80,7 @@ export function aiOps(ev) {
     if (v.op === 'start') return { apply: [['sessions', (ss) => (ss?.active ? ss : { ...(ss || {}), active: v.active })]], undo: [['sessions', (ss) => (ss?.active?.startedAt === v.active.startedAt ? { ...ss, active: null } : ss)]] };
     if (v.op === 'stop') {
       return {
-        apply: [['sessions', (ss) => ((ss?.history || []).some((h) => h.id === v.entry.id) ? ss : { active: ss?.active?.startedAt === v.prev.startedAt ? null : ss?.active || null, history: [v.entry, ...((ss?.history) || [])].slice(0, 200) })]],
+        apply: [['sessions', (ss) => ((ss?.history || []).some((h) => h.id === v.entry.id) ? ss : { active: ss?.active?.startedAt === v.prev.startedAt ? null : ss?.active || null, history: [v.entry, ...((ss?.history) || [])].slice(0, 1500) })]],
         undo: [['sessions', (ss) => ({ active: ss?.active || v.prev, history: (ss?.history || []).filter((h) => h.id !== v.entry.id) })]],
       };
     }

@@ -1,6 +1,6 @@
 // RS3 Adventurer's Log: de API geeft alleen je laatste 20 events, dus tick. bewaart ze zelf
 // (per account) zodat je log steeds langer wordt.
-const KEEP = 500;
+const KEEP = 2000; // ruim een half jaar spelen, zodat Wrapped en Sessions genoeg hebben
 const keyOf = (e) => `${e.date}|${e.text}`;
 
 // Nieuwe events erbij, nieuwste eerst, zonder dubbele. Geeft null als er niets nieuws is.

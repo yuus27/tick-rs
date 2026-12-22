@@ -15,6 +15,9 @@ const SHOTS = [
   { game: 'rs3', path: '#/questroute', file: 'quest-route', h: 1000, slow: true },
   { game: 'rs3', path: '#/patch', file: 'patch-impact', h: 1050, slow: true },
   { game: 'rs3', path: '#/titles', file: 'titles', h: 1000, slow: true },
+  { game: 'rs3', path: '#/sessions', file: 'sessions', h: 1000, slow: true },
+  { game: 'rs3', path: '#/wrapped', file: 'wrapped', h: 900, slow: true, click: '.wst-segs button:nth-child(2)' },
+  { game: 'rs3', path: '#/wrapped', file: 'wrapped-poster', h: 900, slow: true, click: '.wst-segs button:last-child' },
   { game: 'rs3', path: '#/skills', file: 'skills', h: 900 },
   { game: 'rs3', path: '#/wealth', file: 'wealth', h: 900, slow: true },
   { game: 'rs3', path: '#/goals', file: 'goals', h: 900 },
@@ -57,11 +60,14 @@ await put('goals', [
 // Voorbeeld-sessies, zodat de sessiegeschiedenis iets laat zien
 const H = 3600e3, now = Date.now();
 const sess = (d, mins, skills, quests, flips, gp) => ({ id: 'demo' + d, game: 'osrs', rsn: RSN, start: now - d * 24 * H - mins * 60e3, end: now - d * 24 * H, skills, xp: skills.reduce((a, x) => a + x.xp, 0), levels: skills.reduce((a, x) => a + x.to - x.from, 0), quests, flips, gp });
+// Voorbeeldlogboek voor Sessions en Wrapped: hetzelfde als in de tests, met de laatste sessie van vandaag
+const book = JSON.parse(await fs.readFile('tests/fixtures/logbook.json', 'utf8')), move = Math.floor((now - book.history[0].end) / (24 * H)) * 24 * H;
+await put('advlog', { [`rs3:${RSN.toLowerCase()}`]: book.log.map((e) => ({ ...e, date: new Date(Date.parse(e.date) + move).toISOString() })) });
 await put('sessions', { active: null, history: [
+  ...book.history.map((x) => ({ ...x, start: x.start + move, end: x.end + move })),
   sess(0, 95, [{ skill: 'Woodcutting', xp: 48210, from: 61, to: 63 }, { skill: 'Firemaking', xp: 12400, from: 58, to: 58 }], [], 3, 412000),
   sess(1, 140, [{ skill: 'Attack', xp: 61200, from: 70, to: 71 }, { skill: 'Strength', xp: 58800, from: 72, to: 73 }, { skill: 'Hitpoints', xp: 39900, from: 74, to: 74 }, { skill: 'Slayer', xp: 21300, from: 66, to: 67 }], ['The Grand Tree'], 0, 0),
   sess(2, 60, [{ skill: 'Agility', xp: 22100, from: 52, to: 53 }], ['Monkey Madness I'], 5, 1180000),
-  { ...sess(0, 128, [{ skill: 'Necromancy', xp: 214000, from: 72, to: 74 }, { skill: 'Slayer', xp: 18400, from: 50, to: 51 }], [], 0, 0), id: 'demo-rs3', game: 'rs3' },
   sess(4, 75, [{ skill: 'Fishing', xp: 31500, from: 68, to: 69 }, { skill: 'Cooking', xp: 18900, from: 72, to: 72 }], [], 2, 260000),
 ] });
 
@@ -104,6 +110,7 @@ for (const s of SHOTS) {
   }, NAME_RE.source);
   await page.goto(BASE + '/' + s.path);
   await settle(page, s);
+  if (s.click) { await page.locator(s.click).click(); await page.waitForTimeout(4000); }
   await page.screenshot({ path: `${OUT}/${s.file}.jpg`, type: 'jpeg', quality: 86 });
   console.log('✓', s.file);
   await page.close();

@@ -3,12 +3,20 @@ import { useApp } from '../lib/store.jsx';
 import { wrapped, wrappedYears, wrappedText, bigXp } from '../lib/wrapped.js';
 import { drawWrapped, artFor } from '../lib/wrappedcard.js';
 import { SkillIcon, PageHead, Empty, Icon } from '../components/ui.jsx';
+import Story from '../components/v3/Story.jsx';
+import { isV3 } from '../lib/places.js';
 import { nl, short } from '../lib/format.js';
 
 const hide = (e) => { e.currentTarget.style.display = 'none'; };
 const day = (t) => new Date(t).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
 
+// RS3 in het nieuwe ontwerp: het verhaal. OSRS en Legacy layout houden deze pagina.
 export default function Wrapped() {
+  const { game, settings } = useApp();
+  return game === 'rs3' && isV3(settings) ? <Story /> : <Classic />;
+}
+
+function Classic() {
   const { game, sessions, toast } = useApp();
   const hist = useMemo(() => (sessions?.history || []).filter((h) => h.game === game), [sessions, game]);
   const years = useMemo(() => wrappedYears(hist), [hist]);

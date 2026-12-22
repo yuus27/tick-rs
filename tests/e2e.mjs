@@ -3,6 +3,7 @@
 // scrollen op mobiel en kapotte kern-API's.
 //   TICK_URL=http://localhost:5177 node tests/e2e.mjs
 import { chromium } from 'playwright';
+import fs from 'node:fs/promises';
 
 const BASE = process.env.TICK_URL || 'http://localhost:5177';
 const ROUTES = ['', 'bosses', 'bosses/hermod', 'bosses/kq', 'bosses/collection', 'patch', 'titles', 'map?x=3228&y=3148&t=Mijn', 'progress', 'play', 'path', 'radar', 'ge', 'market', 'wealth', 'quests', "quests/Cook's Assistant", 'skills', 'skills/Mining', 'skills/Attack', 'wiki', 'wiki/Abyssal whip', 'map', 'money', 'pvm', 'gear', 'diaries', 'goals', 'sessions', 'tools', 'settings', 'diag', 'invention', 'archaeology', 'clues', 'questroute', 'wrapped'];
@@ -216,6 +217,40 @@ try {
     await hp.goto(`${BASE}/#/`); await need('.v3-place[data-season="uit"]', 'seizoenen gaan niet uit');
     if (await hp.locator('.v3-place canvas').count()) fail('overzicht', 'deeltjes blijven bij Beweging uit');
     await hp.close(); await put('sessions', saved.body || { active: null, history: [] });
+  }
+  // Wrapped als verhaal, Sessions als logboek, Titles als kleedkamer
+  {
+    await seed('rs3'); await put('rs3log', {});
+    const F = JSON.parse(await fs.readFile(new URL('./fixtures/logbook.json', import.meta.url), 'utf8'));
+    const saved = await api('/api/store/sessions'); await put('sessions', { active: null, history: F.history }); await put('advlog', { 'rs3:speler': F.log });
+    const lp = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    lp.on('pageerror', (e) => fail('logboek', `JS-fout: ${String(e.message || e).slice(0, 200)}`));
+    const need = async (sel, what) => { if (await lp.waitForSelector(sel, { timeout: 15000 }).catch(() => null) == null) fail('logboek', what); };
+    await lp.goto(`${BASE}/#/wrapped`); await need('.wst-stage[data-chapter="begin"]', 'Wrapped begint niet');
+    const n = await lp.locator('.wst-segs button').count(); if (n !== 9) fail('logboek', `Wrapped heeft ${n} hoofdstukken`);
+    for (let k = 1; k < n; k++) { await lp.keyboard.press('ArrowRight'); await lp.waitForTimeout(150); const t = await lp.locator('.wst-stage').innerText(); if (/undefined|NaN|null/.test(t)) fail('logboek', `hoofdstuk ${k}: ${t.slice(0, 120)}`); }
+    await need('.wst-stage[data-chapter="poster"]', 'Wrapped eindigt niet bij de poster');
+    for (const [f, size] of [['Staand', '1080x1350'], ['Liggend', '1600x1000']]) {
+      await lp.click(`.wst-pick button:text-is("${f}")`);
+      const [d] = await Promise.all([lp.waitForEvent('download', { timeout: 30000 }).catch(() => null), lp.click('.wst-post .btn.primary')]);
+      if (!d) { fail('logboek', `poster ${f} wordt niet opgeslagen`); continue; }
+      const b = await fs.readFile(await d.path()); if (`${b.readUInt32BE(16)}x${b.readUInt32BE(20)}` !== size) fail('logboek', `poster ${f} heeft de verkeerde maat`);
+      if (process.env.POSTER_DIR) await fs.writeFile(`${process.env.POSTER_DIR}/poster-${f}.png`, b);
+      await lp.waitForTimeout(400);
+    }
+    await lp.goto(`${BASE}/#/sessions`); await need('.lb-line .ev', 'geen tijdlijn bij een sessie');
+    const first = await lp.textContent('.lb-hero h1'); await lp.locator('.lb-board button').nth(6).click(); await lp.waitForTimeout(500);
+    if (await lp.textContent('.lb-hero h1') === first) fail('logboek', 'een blok opent geen andere sessie');
+    const before = (await api('/api/store/sessions')).body.history.length; await lp.click('.lb-hero .btn.ghost'); await lp.click('.lb-hero .btn.ghost'); await lp.waitForTimeout(1500);
+    if ((await api('/api/store/sessions')).body.history.length !== before - 1) fail('logboek', 'verwijderen werkt niet');
+    await lp.click('.lb-hero button:text-is("Start sessie")'); await need('.lb-hero[data-session="live"] .lb-time', 'een sessie start niet'); await lp.click('.lb-hero button:text-is("Stop sessie")'); await need('.lb-hero button:text-is("Start sessie")', 'een sessie stopt niet');
+    await lp.goto(`${BASE}/#/titles`); await need('.tw-wear h1', 'geen title op je naam'); await lp.waitForTimeout(800);
+    await lp.click('.tw-all .wst-pick button'); await need('.tw-all .tw-mine button', 'een groep toont geen titles');
+    const old = await lp.textContent('.tw-wear h1'), other = lp.locator('.tw-all .tw-mine button[aria-pressed="false"]').first(); await other.click(); await lp.waitForTimeout(300);
+    if (await lp.textContent('.tw-wear h1') === old) fail('logboek', 'een title passen werkt niet');
+    await put('advlog', {}); await put('sessions', { active: null, history: [] });
+    for (const r of ['wrapped', 'sessions']) { await lp.goto(`${BASE}/#/${r}`); await lp.reload(); await need('.empty, .lb-hero', `${r} zonder sessies is leeg`); }
+    await lp.close(); await put('sessions', saved.body || { active: null, history: [] });
   }
   // Boss prep: stijl kiezen, gear afvinken en een drop in je collection zetten blijft bewaard
   {

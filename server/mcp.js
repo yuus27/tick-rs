@@ -778,7 +778,7 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
         let gone = false;
         await storeMutate('sessions', (cur) => {
           if (!cur?.active || cur.active.startedAt !== act.startedAt) { gone = true; return undefined; }
-          return { active: null, history: [entry, ...(cur.history || [])].slice(0, 200) };
+          return { active: null, history: [entry, ...(cur.history || [])].slice(0, 1500) };
         });
         if (gone) return { ok: true, note: 'De sessie was net al gestopt.' };
         const summary = `sessie opgeslagen: ${d.levels} level${d.levels === 1 ? '' : 's'}, ${d.quests.length} quest${d.quests.length === 1 ? '' : 's'}${d.xp ? `, +${gp(d.xp)} XP` : ''}`;

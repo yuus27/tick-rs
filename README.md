@@ -50,7 +50,7 @@ Elk deel van tick. is een plek in Gielinor, met een eigen beeld en kleur. Alles 
 - **Boss collection** (RS3): alle drops en pets van de bosses op één plek. Vink af wat je hebt en zie hoe groot de kans op de rest is.
 - **Quest route** (RS3): de volgorde die jouw account het meest oplevert, berekend uit je levels, quest points en alle eisen.
 - **Quests**: de optimale volgorde van de wiki met jouw voortgang, en per quest de quick guide met jouw levels naast de eisen.
-- **Titles** (RS3): je naam in de echte titelkleuren, en welke quest de volgende titles geeft.
+- **Titles** (RS3): een kleedkamer. Klik op een title en zie hem groot op je naam, in de echte kleur, met de quests die je volgende titles geven.
 - **PvM en Gear**: je kills en drops, wat een kill oplevert, en welke upgrade nu de beste is.
 - **Achievements en diaries**: wat je nu kunt halen en wat er bijna is.
 
@@ -80,13 +80,19 @@ Elk deel van tick. is een plek in Gielinor, met een eigen beeld en kleur. Alles 
 
 ### Skills en voortgang
 
+<table><tr>
+<td width="50%"><img src="docs/screenshots/sessions.jpg" alt="Sessions: een sessie met tijdlijn, en wanneer je speelde" width="100%"></td>
+<td width="50%"><img src="docs/screenshots/wrapped-poster.jpg" alt="Wrapped: de poster van je jaar" width="100%"></td>
+</tr></table>
+
 <img src="docs/screenshots/skills.jpg" alt="Skills: al je levels als skyline" width="100%">
 
 - **Skills**: al je levels in één beeld, met per skill een advies voor jouw level: snel, AFK, goedkoop of ironman.
 - **Play now**: kies hoeveel tijd je hebt en waar je zin in hebt, en krijg een plan.
 - **Goals**: levels, quests, GP of een eigen checklist. tick. vinkt zelf af wat je haalt.
-- **Progress en Sessions**: wat je per dag, week, maand of speelavond hebt gehaald. RS3-sessies starten en stoppen vanzelf.
-- **Wrapped**: je jaar in RuneScape als kaart om te delen.
+- **Progress**: wat je per dag, week of maand hebt gehaald.
+- **Sessions**: je logboek. In RS3 krijgt elke sessie een naam en een tijdlijn met je levels, quests en kills, en starten en stoppen ze vanzelf.
+- **Wrapped**: je jaar in RuneScape. In RS3 als verhaal in hoofdstukken, met een poster om te delen.
 
 <table><tr>
 <td width="50%"><img src="docs/screenshots/goals.jpg" alt="Goals met voortgang per doel" width="100%"></td>

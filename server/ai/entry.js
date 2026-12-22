@@ -620,7 +620,7 @@ async function bossPrep(ctx, player, plan, x, drops, book, ev) {
   const style = Prep.pickStyle(options, gearCfg?.rs3?.bossStyle || null);
   const rec = Prep.recOf(x.b, p);
   const items = gear ? Prep.styleGear(gear, style, { levels: ctx.levels, questDone: (q) => questStatus(ctx.questMap, q) === 'done', price, cost: (r) => (book ? recipeCost(r, book) : { cost: 0, missing: (r.m || []).map(([n]) => n) }), upkeep: () => null }) : null;
-  const doll = items ? Prep.gearDoll({ items, owned, rec, iron, level: Prep.styleLevel(ctx.levels, style) }) : null;
+  const doll = items ? Prep.gearDoll({ items, owned, rec, iron, level: Prep.styleLevel(ctx.levels, style), style }) : null;
   const a = Prep.assess({ x, prep: p, levels: ctx.levels, style, doll, owned });
   const u = items ? Prep.lootUpgrades({ items, drops: drops?.[x.b.key], log: p.log, doll, rec, ev, price }) : null;
   const stored = (adv || {})[ctx.akey] || [];

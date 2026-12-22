@@ -3,6 +3,10 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.29.1', title: 'Een beter gear-voorstel', items: [
+    { icon: 'shield', text: 'Weet tick. nog niet welke gear je hebt, dan stelt Boss prep nu één complete set voor in plaats van losse stukken. Heb je al een paar stukken, dan vult hij die set aan.', to: '#/bosses' },
+    { icon: 'check', text: 'Gear die alleen in Daemonheim werkt en Golden- en Forsaken-varianten staan niet meer in de keuzelijst.' },
+  ] },
   { v: '0.29.0', title: 'Ben je klaar voor die boss?', items: [
     { icon: 'sword', text: 'Elke boss heeft nu een Boss prep: tick. kijkt naar je levels, prayer, quests en gear en zegt of je er klaar voor bent. Voor Melee, Ranged, Magic en Necromancy.', to: '#/bosses' },
     { icon: 'shield', text: 'Vink af welke gear je hebt. Je ziet dan wat je draagt, wat je mist en welke drops voor jou een upgrade zijn, met de vraag of kopen of farmen sneller is.', to: '#/bosses/graardor' },

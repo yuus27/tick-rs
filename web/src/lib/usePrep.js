@@ -44,7 +44,7 @@ export function usePrep({ plan, data, book, value }, { gear = true } = {}) {
       const style = P.pickStyle(options, chosen);
       const rec = P.recOf(x.b, p);
       const list = styleGear ? styleGear(style) : null;
-      const doll = list ? P.gearDoll({ items: list, owned, rec, iron, level: P.styleLevel(levels, style) }) : null;
+      const doll = list ? P.gearDoll({ items: list, owned, rec, iron, level: P.styleLevel(levels, style), style }) : null;
       return { p, options, style, rec, items: list, doll, a: P.assess({ x, prep: p, levels, style, doll, owned }) };
     };
   }, [on, prep.data, levels, styleGear, owned, iron]);

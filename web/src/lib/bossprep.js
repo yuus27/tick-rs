@@ -35,7 +35,7 @@ export function pickStyle(opts, prefer = null) {
 // ---------- gear ----------
 export const ALL_SOURCES = { ge: true, make: true, drop: true, shop: true, quest: true };
 // Alleen binnen Daemonheim te gebruiken, of zo tijdelijk (Corrupt) dat je er geen boss mee plant
-const NOT_HERE = /^(?:off-hand |superior )?(?:novite|bathus|marmaros|kratonite|fractite|zephyrium|argonite|katagon|gorgonite|promethium|primal|sagittarian|celestial|spiritbloom|runic staff|ecto(?:hood|robe|gloves|shoes)|nectro|bovistrangler|thigat|corpsethorn|entgallow|grave creeper|spinebeam|utuku|corrupt)\b|dungeoneering/i;
+const NOT_HERE = /^(?:off-hand |superior )?(?:novite|bathus|marmaros|kratonite|fractite|zephyrium|argonite|katagon|gorgonite|promethium|primal|sagittarian|celestial|spiritbloom|runic staff|ecto(?:hood|robe|gloves|shoes)|nectro|entropic|(?:proto|sub|para|arch|dromo|spino|galli|stego|mega|tyranno)leather|bovistrangler|thigat|corpsethorn|entgallow|grave creeper|spinebeam|utuku|corrupt)\b|dungeoneering/i;
 // Wel te dragen, maar geen wapen om iemand aan te raden: gereedschap en dingen die je opgebruikt
 const ODD = /hatchet|pickaxe|mattock|machete|harpoon|chinchompa|holy water|\bdarts?\b|\bknife\b|javelin|throwing axe|salamander|\bcane\b/i;
 // Alles wat bij een stijl past: power, tank en hybrid door elkaar, zonder dubbele
@@ -43,7 +43,10 @@ export function styleGear(d, style, opts) {
   const seen = new Set();
   const names = new Set(d.items.map((x) => x.n));
   // "Rune platebody (Bandos)" is hetzelfde als "Rune platebody"; bane-wapens werken alleen tegen één soort monster
-  const extra = (n) => /\bbane\b/i.test(n) || NOT_HERE.test(n) || /^nectro/i.test(n) || (!necroPiece(n) && names.has(n.replace(/ \([^)]*\)$/, '')) && / \([^)]*\)$/.test(n));
+  // Golden en Forsaken zijn alleen een ander uiterlijk
+  const plain = new Set(d.items.map((x) => norm(x.n)));
+  const look = (n) => { const m = /^(?:golden|forsaken) (.+)$/i.exec(n); return !!m && plain.has(norm(m[1])); };
+  const extra = (n) => look(n) || /\bbane\b/i.test(n) || NOT_HERE.test(n) || /^nectro/i.test(n) || (!necroPiece(n) && names.has(n.replace(/ \([^)]*\)$/, '')) && / \([^)]*\)$/.test(n));
   return ['power', 'tank', 'hybrid'].flatMap((armour) => enrichGear(d, { ...opts, style: style.toLowerCase(), armour, srcOn: opts.srcOn || ALL_SOURCES }))
     .filter((x) => !seen.has(x.n) && seen.add(x.n) && !extra(x.n));
 }
@@ -51,25 +54,58 @@ export const ARMOUR_SLOTS = ['head', 'torso', 'legs', 'hands', 'feet'];
 export const SLOT_LABEL = { '2h': 'Two-handed', mh: 'Main hand', ohw: 'Off-hand', oh: 'Shield', head: 'Head', torso: 'Body', legs: 'Legs', hands: 'Gloves', feet: 'Boots' };
 const wearable = (x) => !x.missing.length;
 
-// Een redelijk voorstel voor een leeg slot: van de aangeraden tier het goedkoopste dat je kunt dragen, anders het beste daaronder
-function suggest(list, rec, iron) {
-  const can = list.filter((x) => wearable(x) && !ODD.test(x.n));
+// Een redelijk voorstel voor een leeg slot: van de aangeraden tier het goedkoopste dat je kunt dragen, anders het beste
+// daaronder. Gear van de stijl zelf gaat voor hybrid.
+const usable = (x) => wearable(x) && !ODD.test(x.n);
+const isStyle = (x, style) => (x.c === norm(style) ? 0 : 1);
+// Kun je het alleen maken met drops van Hermod, dan is het geen logische eerste stap
+const plated = (x) => x.make.length > 0 && x.make.every((r) => (r.m || []).some(([n]) => n === 'Hermodic plate'));
+const effort = (l, iron) => l.reduce((a, x) => a + (iron ? (x.src.make || x.src.shop ? 0 : 2) + (plated(x) ? 1 : 0) : x.cost ?? (plated(x) ? 2e12 : 1e12)), 0);
+function suggest(list, rec, iron, style) {
+  const can = list.filter(usable);
   if (!can.length) return null;
   const inTier = rec ? can.filter((x) => x.t >= rec && x.t < rec + 10) : [];
-  if (inTier.length) return [...inTier].sort((a, b) => (iron ? (a.src.make || a.src.shop ? 0 : 1) - (b.src.make || b.src.shop ? 0 : 1) : (a.cost ?? 9e15) - (b.cost ?? 9e15)) || b.score - a.score)[0];
-  return [...can].filter((x) => !rec || x.t < rec).sort((a, b) => b.score - a.score)[0] || [...can].sort((a, b) => a.t - b.t || (a.cost ?? 9e15) - (b.cost ?? 9e15))[0];
+  if (inTier.length) return [...inTier].sort((a, b) => isStyle(a, style) - isStyle(b, style) || effort([a], iron) - effort([b], iron) || b.score - a.score)[0];
+  return [...can].filter((x) => !rec || x.t < rec).sort((a, b) => b.score - a.score)[0] || [...can].sort((a, b) => a.t - b.t || effort([a], iron) - effort([b], iron))[0];
+}
+
+// "Bandos helmet" en "Bandos tassets" horen bij elkaar: de naam zonder het woord voor het slot
+const SLOT_WORD = /\b(?:full helm|helmet|helm|hood|hat|cowl|coif|mask|crown|robe|top|bottoms?|platebody|chainbody|chestplate|cuirass|brassard|hauberk|body|garb|gown|platelegs|plateskirt|chainskirt|leggings|legs|tassets|skirt|chaps|greaves|gauntlets|gloves|vambraces|boots|shoes)\b/gi;
+export const setName = (n) => norm(n).replace(/ \(tier \d+\)$/, '').replace(SLOT_WORD, ' ').replace(/\s+/g, ' ').trim();
+// Een hele set voor de armour-slots die je nog niet hebt ingevuld. Heb je al stukken van een set, dan gaat die voor.
+function suggestSet(items, rec, iron, style, mine) {
+  const own = new Set(mine.map((x) => setName(x.n)));
+  const sets = new Map();
+  for (const x of items) {
+    if (!ARMOUR_SLOTS.includes(x.s) || !usable(x) || (rec && x.t >= rec + 10)) continue;
+    const name = setName(x.n), k = `${name}|${x.t}`;
+    if (!name) continue;
+    if (!sets.has(k)) sets.set(k, { name, t: x.t, by: {} });
+    const by = sets.get(k).by;
+    if (!by[x.s] || x.score > by[x.s].score) by[x.s] = x;
+  }
+  const l = [...sets.values()].map((s) => ({ ...s, list: Object.values(s.by) })).filter((s) => s.by.torso && s.by.legs && s.list.length >= 3);
+  // Op of boven de aangeraden tier maakt de tier niet meer uit; daaronder juist wel
+  const tier = (s) => (rec ? Math.min(s.t, rec) : s.t);
+  const cls = (s) => isStyle(s.by.torso, style);
+  return l.sort((a, b) => tier(b) - tier(a) || own.has(b.name) - own.has(a.name) || cls(a) - cls(b) || b.list.length - a.list.length || effort(a.list, iron) - effort(b.list, iron) || b.by.torso.score - a.by.torso.score)[0]?.by || {};
 }
 
 // De pop: per slot wat je hebt (owned) of een voorstel. items = styleGear(...), owned = Set van itemnamen
-export function gearDoll({ items, owned = new Set(), rec = null, iron = false, level = 99 }) {
+export function gearDoll({ items, owned = new Set(), rec = null, iron = false, level = 99, style = null }) {
   const slot = (s, tier) => {
     const list = items.filter((x) => x.s === s);
     const mine = list.filter((x) => owned.has(x.n) && wearable(x)).sort((a, b) => b.score - a.score)[0];
-    return mine ? { it: mine, owned: true } : { it: suggest(list, tier, iron), owned: false };
+    return mine ? { it: mine, owned: true } : { it: suggest(list, tier, iron, style), owned: false };
   };
   const wt = rec?.weapon || null, at = rec?.armour || null;
   const doll = Object.fromEntries(ARMOUR_SLOTS.map((s) => [s, slot(s, at)]));
+  const set = suggestSet(items, at, iron, style, ARMOUR_SLOTS.filter((s) => doll[s].owned).map((s) => doll[s].it));
+  for (const s of ARMOUR_SLOTS) if (!doll[s].owned && set[s]) doll[s] = { it: set[s], owned: false };
   const two = slot('2h', wt), mh = slot('mh', wt), ohw = slot('ohw', wt), oh = slot('oh', at);
+  // Bij een los wapen hoort dezelfde off-hand, als die bestaat
+  const pair = !ohw.owned && mh.it ? items.find((x) => x.s === 'ohw' && norm(x.n) === `off-hand ${norm(mh.it.n)}` && usable(x)) : null;
+  if (pair) ohw.it = pair;
   // Wapens: wat je hebt gaat voor; heb je beide soorten, dan de hoogste tier
   const dualOwn = mh.owned && (ohw.owned || oh.owned);
   const dual = two.owned && (dualOwn || mh.owned) ? mh.it.t > two.it.t : mh.owned ? true : two.owned ? false : !!mh.it && (!two.it || mh.it.t > two.it.t);

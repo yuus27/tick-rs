@@ -24,7 +24,7 @@ function run(name, key, { style = null, own = null, tally = [], quest, iron = fa
   const x = l.list.find((y) => y.b.key === key), prep = F.prep[key];
   const options = P.styleOptions(x.b, prep, acc.levels), st = P.pickStyle(options, style), rec = P.recOf(x.b, prep);
   const items = P.styleGear(F.gear, st, { levels: acc.levels, questDone: () => done, price, cost: (r) => ({ cost: 0, missing: r.m }), upkeep: () => null });
-  const doll = P.gearDoll({ items, owned, rec, iron, level: P.styleLevel(acc.levels, st) });
+  const doll = P.gearDoll({ items, owned, rec, iron, level: P.styleLevel(acc.levels, st), style: st });
   const a = P.assess({ x, prep, levels: acc.levels, style: st, doll, owned });
   return { x, l, st, options, rec, items, doll, a, loot: (ev = null) => P.lootUpgrades({ items, drops: F.drops[key], log: prep.log, doll, rec, ev, price }), st1: (id) => a.checks.find((c) => c.id === id)?.st };
 }
@@ -102,6 +102,19 @@ test('gear: geen Daemonheim-, bane- of dubbele items in het voorstel', () => {
   for (const bad of ['Fractite 2h sword', 'Dragon bane longsword', 'Rune platebody (Bandos)']) assert.ok(!n.includes(bad), bad);
   assert.ok(n.includes('Rune platebody') && n.includes('Deathwarden hood (tier 70)') === false);
   assert.ok(!run('melee', 'supreme').loot()?.list.some((l) => /hatchet/.test(l.it.n)));
+});
+
+test('gear: het voorstel is één set, geen losse stukken', () => {
+  const names = (r) => P.ARMOUR_SLOTS.map((s) => r.doll[s].it && P.setName(r.doll[s].it.n));
+  const n = run('necro', 'hermod', { own: [] });
+  assert.equal(new Set(names(n)).size, 1); assert.match(n.doll.torso.it.n, /^Deathwarden robe top \(tier 70\)$/);
+  assert.match(run('necro', 'hermod', { own: [], iron: true }).doll.torso.it.n, /^Deathwarden/); // Deathdealer vraagt drops van Hermod zelf
+  assert.equal(new Set(names(run('melee', 'graardor'))).size, 1);
+  // Al stukken van een set? Dan vult tick. die set aan
+  const mix = run('necro', 'hermod', { own: ['Deathdealer hood (tier 70)', 'Deathdealer boots (tier 70)'] });
+  assert.deepEqual(names(mix), Array(5).fill('deathdealer'));
+  assert.equal(P.setName('Garb of subjugation'), P.setName('Gloves of subjugation')); assert.notEqual(P.setName('Bandos boots'), P.setName('Armadyl boots'));
+  assert.ok(!run('max', 'kril', { style: 'Magic' }).items.some((x) => /^(Golden|Forsaken)/.test(x.n)));
 });
 
 test('collection: kansen, afvinken, Adventurer\'s Log en de gedeelde kings', () => {

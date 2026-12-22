@@ -22,7 +22,7 @@ import { restoreMap, bestHotspots, restoreList, collectionsFor } from '../../web
 import { judgeAch } from '../../web/src/lib/rs3ach.js';
 import { searchClues, parseCoords, coordToTile, fmtCoords } from '../../web/src/lib/clues.js';
 import { timeline, compare, records, wealthBetween, goalsBetween, dropsBetween, threeWay } from '../../web/src/lib/progress.js';
-import { kindOf, dropItem, killTally } from '../../web/src/lib/advlog.js';
+import { kindOf, dropItem, killTally, mergeLog } from '../../web/src/lib/advlog.js';
 import { snapshot, diff as sessionDiff } from '../../web/src/lib/session.js';
 import { loadPriceBook, priceOf } from '../../web/src/lib/pricebook.js';
 import { xpFor, levelFor } from '../../web/src/lib/xp.js';
@@ -30,6 +30,7 @@ import { skillMax } from '../../web/src/lib/games.js';
 
 import { questPlanFor, bossPlanFor } from '../../web/src/lib/rs3plans.js';
 import { bossName, bossValue, RS3_BOSSES } from '../../web/src/lib/bosses.js';
+import * as Prep from '../../web/src/lib/bossprep.js';
 import { questHours } from '../../web/src/lib/questroute.js';
 import { sortTitles, titleParts } from '../../web/src/lib/titles.js';
 import { mentioned, ownItems, otherItems, priceMoves } from '../../web/src/lib/patch.js';
@@ -606,6 +607,34 @@ export function matchBoss(q) {
   const exact = RS3_BOSSES.filter((b) => names(b).some((n) => n === t));
   return exact.length ? exact.slice(0, 1) : t.length < 3 ? [] : RS3_BOSSES.filter((b) => names(b).some((n) => n.includes(t)));
 }
+// Boss prep: dezelfde beoordeling als op de bosspagina in tick.
+async function bossPrep(ctx, player, plan, x, drops, book, ev) {
+  const [prep, gear, logs, adv, gearCfg] = await Promise.all([rs3Data('prep'), rs3Data('gear').catch(() => null), storeGet('rs3log'), storeGet('advlog'), storeGet('gear')]);
+  const p = prep?.bosses?.[x.b.key];
+  if (!p) return { note: 'No preparation data from the wiki right now.' };
+  const mine = (logs || {})[ctx.akey] || {};
+  const owned = new Set([...(mine.own || []), ...(mine.necroCrafted || [])]);
+  const iron = ctx.settings?.acct?.rs3?.iron ?? player?.ironman ?? false;
+  const price = (n) => gePrice(book, n);
+  const options = Prep.styleOptions(x.b, p, ctx.levels);
+  const style = Prep.pickStyle(options, gearCfg?.rs3?.bossStyle || null);
+  const rec = Prep.recOf(x.b, p);
+  const items = gear ? Prep.styleGear(gear, style, { levels: ctx.levels, questDone: (q) => questStatus(ctx.questMap, q) === 'done', price, cost: (r) => (book ? recipeCost(r, book) : { cost: 0, missing: (r.m || []).map(([n]) => n) }), upkeep: () => null }) : null;
+  const doll = items ? Prep.gearDoll({ items, owned, rec, iron, level: Prep.styleLevel(ctx.levels, style) }) : null;
+  const a = Prep.assess({ x, prep: p, levels: ctx.levels, style, doll, owned });
+  const u = items ? Prep.lootUpgrades({ items, drops: drops?.[x.b.key], log: p.log, doll, rec, ev, price }) : null;
+  const stored = (adv || {})[ctx.akey] || [];
+  const same = plan.list.filter((y) => y !== x && Prep.logKey(y.b.key) === Prep.logKey(x.b.key));
+  const c = Prep.collectionOf({ b: x.b, prep: p, drops: drops?.[x.b.key], manual: new Set(mine.coll || []), auto: Prep.collFromLog(mergeLog(stored, player?.activities) || stored, RS3_BOSSES, prep.bosses), kills: x.kills, others: same.map((y) => ({ b: y.b, drops: drops?.[y.b.key], kills: y.kills })) });
+  return {
+    style, immuneStyles: options.filter((o) => o.off).map((o) => o.s), verdict: { ready: 'ready', almost: 'possible but tight', check: 'levels fine, gear or access not confirmed by the user', no: 'not ready yet' }[a.verdict],
+    checks: a.checks.map((r) => ({ [r.title]: { ok: 'ok', soft: 'tight', no: 'missing', ask: 'unknown', info: 'reminder' }[r.st], info: r.text })),
+    hardestHit: a.hit.big ? { damage: a.hit.big.v, yourLifePoints: a.hit.lp, withoutPrayer: true } : undefined, alwaysLethalAttack: a.hit.kill || undefined, tip: a.tip || undefined,
+    bring: Prep.bagFor({ rec, prep: p, levels: ctx.levels, style }).map((b) => `${b.q ? `${b.q}x ` : ''}${b.n}`),
+    upgradesForYou: u ? { items: u.list.map((l) => l.it.n), tier: u.tier, needs: u.via ? `${u.plates}x ${u.via}` : undefined, averageKills: r0(u.all ?? u.first), buyPrice: iron ? undefined : r0(u.total) ?? undefined } : undefined,
+    collection: { found: `${c.found}/${c.total}`, missing: c.items.filter((i) => !i.found).slice(0, 12).map((i) => `${i.n}${i.p ? ` (1/${Math.round(1 / i.p)})` : ''}`) },
+  };
+}
 export async function rs3Bosses(player, { boss = null, status = null, limit = 10 } = {}) {
   const ctx = await ctxOf('rs3', player);
   const [plan, data, book, tr] = await Promise.all([bossPlan(ctx, player), rs3Data('bosses').catch(() => null), loadPriceBook('rs3').catch(() => null), travelCtx(ctx)]);
@@ -635,7 +664,9 @@ export async function rs3Bosses(player, { boss = null, status = null, limit = 10
     const hit = matchBoss(boss);
     if (!hit.length) throw new Error(`Onbekende boss "${boss}". Kies uit: ${RS3_BOSSES.map(bossName).join(', ')}.`);
     if (hit.length > 1) return { ambiguous: hit.map(bossName), note: 'More bosses match. Ask again with one of these names.' };
-    return { ...head, ...full(plan.list.find((r) => r.b.key === hit[0].key)), note, source: 'RuneScape Wiki, GE prices' };
+    const x = plan.list.find((r) => r.b.key === hit[0].key);
+    const preparation = await bossPrep(ctx, player, plan, x, data?.bosses, book, value(x.b).ev).catch(() => ({ note: 'Preparation data could not be loaded from the wiki right now.' }));
+    return { ...head, ...full(x), preparation, note, source: 'RuneScape Wiki, GE prices' };
   }
   const st = { ready: 'open', locked: 'locked', done: 'done' }[status];
   const list = plan.list.filter((r) => (st ? r.status === st : status === 'all' ? true : r.status !== 'done')).slice(0, clip(limit, 1, 40, 10));

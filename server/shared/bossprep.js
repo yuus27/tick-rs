@@ -1,0 +1,42 @@
+// Voorbereiding per RS3-boss: waar de cijfers op de wiki staan en wat je over het gevecht moet weten.
+//   mon: monsterpagina's (stats en hardste klappen), ver: welke versie telt mee, strat: pagina met het advies van de wiki,
+//   log: collection log op de wiki, lk: sleutel waaronder je afvinkt (de drie Dagannoth Kings delen er één),
+//   tip: zelf geschreven, gecontroleerd op de strategy-pagina's van de RuneScape Wiki (december 2026),
+//   sp: wat de zwaarste klap is, kill: één aanval is altijd dodelijk, gear: aangeraden tier als het advies dat niet los noemt,
+//   skip: advies dat hier in de praktijk niet helpt, protect: ander prayer-advies (bij de kings valt er meer dan één tegelijk aan)
+const p = (mon, log, tip, x = {}) => ({ mon: [mon], strat: `${x.strat || mon}/Strategies`, log, tip, ...x, ...(x.strat ? { strat: `${x.strat}/Strategies` } : {}) });
+const KINGS = "Bukalla's Heir";
+export const BOSS_PREP = {
+  mole: p('Giant mole', 'Of the Underground', 'Na ongeveer 8.000 schade graaft ze zich in en duikt ze op in een van de vier kamers. Volg het stofspoor.'),
+  kbd: p('King Black Dragon', 'The Last Rider', 'Houd je bescherming tegen dragonfire de hele tijd aan. Een Anti-dragon shield, Antifire of Protect from Magic is genoeg.', { sp: 'Dragonfire zonder bescherming' }),
+  kq: p('Kalphite Queen', 'The Queenslayer', 'Ze heeft twee vormen. De eerste is immuun voor Magic en Ranged, de tweede voor Melee. Necromancy werkt op allebei.'),
+  rex: p('Dagannoth Rex', KINGS, 'Je vecht vaak tegen meer kings tegelijk. Lok Rex met Magic naar de hoek in het zuidoosten, dan heb je hem alleen.', { strat: 'Dagannoth Kings', lk: 'kings', protect: 'all' }),
+  prime: p('Dagannoth Prime', KINGS, 'Prime doet de meeste schade van de drie kings. Rex en Supreme kunnen tegelijk aanvallen, dus dood er steeds één.', { strat: 'Dagannoth Kings', lk: 'kings', protect: 'all' }),
+  supreme: p('Dagannoth Supreme', KINGS, 'Supreme staat meestal in het zuidwesten. Rex en Prime kunnen tegelijk aanvallen, dus dood er steeds één.', { strat: 'Dagannoth Kings', lk: 'kings', protect: 'all' }),
+  hermod: p('Hermod, the Spirit of War', 'The Spirit of War', 'Loop twee tiles weg als hij zijn zwaard heft. Roept hij twee phantoms op, dood die eerst: tot dan is hij immuun.', { gear: 70, sp: 'Zijn zwaardslag' }),
+  graardor: p('General Graardor', 'Strength of Ourgs', 'Zijn ranged-aanval raakt iedereen in de kamer. Dood eerst Graardor en daarna Sergeant Steelwill.'),
+  zilyana: p('Commander Zilyana', 'Finesse of the Icyene', 'Ze valt snel aan, met magic en melee door elkaar. Dood eerst haar en daarna de drie bodyguards.'),
+  kree: p("Kree'arra", 'Swiftness of the Aviansie', 'Zijn aanvallen duwen je opzij. Ga in een hoek staan en dood na hem eerst Wingman Skree.'),
+  kril: p("K'ril Tsutsaroth", 'Brawn of a Tsutsaroth', 'Zijn zwaarste klap gaat door je prayer heen en kost je de helft van je prayer points. Debilitate halveert hem.', { sp: 'Zijn klap door je prayer heen' }),
+  qbd: p('Queen Black Dragon', 'The Experiment', 'Vier fases van 25.000 life points. Activeer na elke fase het nieuwe artefact en blijf niet lang op de extra platforms staan.', { sp: 'Haar zwaarste aanval' }),
+  corp: p('Corporeal Beast', 'Dark Core', 'Neem een spear of hasta mee: elk ander wapen doet de helft van de schade. Laat je familiar thuis, want die eet hij op.'),
+  osseous: p('Osseous', 'The Skeletal', 'Dood de kleine skeletten voordat ze bij haar zijn, anders healt ze. Pakt ze je vast, doe dan 5.000 schade en loop weg.', { sp: 'Haar zwaarste aanval' }),
+  helwyr: p('Helwyr', 'Shapeshifter', 'Loop meteen uit het gas van de mushrooms. Zijn klauwaanval laat je bloeden, en dat stapelt op.', { sp: 'Zijn klauwaanval' }),
+  vindicta: p('Vindicta', 'The Dragonrider', 'Loop meteen uit het paarse vuur: dat doet tot 1.000 schade per tick. Op de helft gaat ze op Gorvek verder.', { strat: 'Vindicta & Gorvek' }),
+  gregorovic: p('Gregorovic', 'The Faceless One', 'Hij raakt je twee keer tegelijk. Op 140.000 en 60.000 life points roept hij shadows op.', { skip: ['antipoison'] }),
+  furies: p('Nymora, the Vengeful', 'The Lone Fury', 'Samen hebben ze 200.000 life points. Springt Avaryss tegen de muur, stap dan opzij voor haar charge.', { mon: ['Nymora, the Vengeful', 'Avaryss, the Unceasing'], strat: 'The Twin Furies', sp: 'De zwaarste aanval' }),
+  magister: p('The Magister', 'Of the Crossing', 'Vier fases van 50.000 life points. Stuns werken op hem, dus gebruik ze zoveel je kunt.', { sp: 'Zijn zwaarste aanval' }),
+  kk: p('Kalphite King', 'The Kingslayer', 'Hij wisselt tussen drie vormen met elk een eigen zwakte. Prayer houdt hier maar 25% van de schade tegen. Ga liefst met een groep.'),
+  nex: p('Nex', 'Tenacity of Zarytes', 'Ze heeft vijf fases. Bid tegen de juiste aanval, dan doet die bijna niets.', { sp: 'Haar zwaarste aanval' }),
+  araxxor: p('Araxxi', 'The Araxyte', 'Drie fases tegen Araxxor en daarna Araxxi. Elke kill verhoogt je enrage met 20%, en daarmee zijn schade.', { mon: ['Araxxor', 'Araxxi'], strat: 'Araxxi', kill: 1, sp: 'De zwaarste aanval van Araxxi' }),
+  glacor: p('Arch-Glacor', 'The Cold-Blooded', 'Een goede eerste boss om mechanics te leren. Zet ze buiten allemaal uit en later één voor één aan. In normal mode kost doodgaan je niets.', { kill: 1 }),
+  kerapac: p('Kerapac, the bound', 'Timeweaver', 'Bij Shatter stunt hij je en haalt hij energie uit een scheur achter je. Zijn gewone aanval vang je op met je prayer.'),
+  raksha: p('Raksha, the Shadow Colossus', 'The Shackled', 'Wissel je prayer mee met zijn aanvallen, want onbeschermd raakt hij je voor meer dan 4.000. Ranged werkt het best.', { sp: 'Zijn zwaarste aanval' }),
+  telos: p('Telos, the Warden', 'The Dormant', 'Grijpt hij je vast, doe dan snel veel schade om los te komen. Hoe hoger de enrage, hoe harder hij healt.', { sp: 'Zijn zwaarste aanval' }),
+  vorago: p('Vorago', 'Of Omens', 'Dit is een boss voor een groep. Begin met vijf of zes spelers om de mechanics te leren.', { sp: 'Zijn zwaarste aanval' }),
+  rasial: p('Rasial, the First Necromancer', 'The Lich King/Queen', 'Na ongeveer een minuut schiet hij vijf zielen tegelijk af, samen tot 11.000 schade. Zet dan je prayer tegen Necromancy aan.', { sp: 'Vijf zielen tegelijk' }),
+  solak: p('Solak, Guardian of the Grove', 'The Guardian of the Grove', 'Dit is een boss voor een groep. Oefen met vier spelers. Met Magic of Ranged leer je hem het makkelijkst.', { sp: 'Zijn zwaarste aanval' }),
+  zamorak: p('Zamorak, Lord of Chaos', 'Godslayer', 'Zeven fases, met magic en ranged door elkaar. Haal het zwarte vuur weg, want daarmee beschermt hij zich.', { strat: 'The Zamorakian Undercity', whole: 1, sp: 'Zijn zwaarste aanval' }),
+  zuk: p('TzKal-Zuk', 'TzKal', 'Eerst 17 waves, met een checkpoint na wave 5, 10 en 15. Je kunt dus in stukken oefenen.', { sp: 'Zijn zwaarste aanval' }),
+};
+export const logKey = (key) => BOSS_PREP[key]?.lk || key;

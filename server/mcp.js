@@ -1160,7 +1160,7 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
     {
       name: 'rs3_bosses',
       title: 'RS3 boss ladder',
-      description: "RS3 bosses for this account: the next one to try, what is missing for others, average gp per kill. Pass boss for one boss with drops and how to get there.",
+      description: "RS3 bosses for this account: the next one to try, what is missing for others, average gp per kill. Pass boss for one boss: is the user ready, gear, drops, collection log, how to get there.",
       inputSchema: { type: 'object', properties: { boss: { type: 'string', description: 'E.g. "Giant mole".' }, status: { type: 'string', enum: ['ready', 'locked', 'done', 'all'], description: 'Default: not defeated yet.' }, limit: { type: 'integer', minimum: 1, maximum: 40, default: 10 } } },
       async run(a) {
         const { player } = await playerOf('rs3');

@@ -26,6 +26,8 @@ const QUESTS = [
 const TITLES = [{ n: 'of the Elves', how: 'Watchtower', src: 'Quest', q: 'Watchtower' }, { n: 'Don', how: 'Haunted Mine', src: 'Quest', q: 'Haunted Mine', pre: 1 }, { n: 'the Brave', how: 'Daily', src: 'Other' }, { n: 'the Red', how: 'A', src: 'Other' }, { n: 'the Red', how: 'B', src: 'Other' }];
 const SPOTS = { skills: { Mining: { 'Runite rock': { spots: [[2628, 3147, 8], [2838, 3246, 4]], under: 25 }, 'Copper rock': { spots: [[3229, 3148, 6]], under: 0 } }, Woodcutting: { Yew: { spots: [[3087, 3235, 5]], under: 0 } } } };
 const DATA = { quests: { quests: QUESTS }, titles: { titles: TITLES }, spots: SPOTS, bosses: { bosses: { mole: { unknown: 0, drops: [{ n: 'Dragon bones', p: 1, q: 2 }] } } }, updates: { updates: [{ n: 'Whip Rebalance', t: T0, text: 'We changed the Abyssal whip.' }] } };
+const PREP = JSON.parse(await fs.readFile(new URL('./fixtures/bossprep.json', import.meta.url), 'utf8'));
+DATA.prep = { bosses: PREP.prep }; DATA.gear = PREP.gear;
 let store, srv, call, rpc, slow = null;
 
 before(async () => {
@@ -83,6 +85,8 @@ test('bosses, quest route en titles zeggen hetzelfde als de pagina', async () =>
 
 test('een boss: drops en de weg; onbekend of dubbel wordt niet geraden', async () => {
   const m = await call('rs3_bosses', { boss: 'giant mole' });
+  // Dezelfde voorbereiding als op de bosspagina
+  assert.ok(m.preparation?.style && m.preparation.checks.length > 1); assert.match(m.preparation.collection.found, /\/3$/); assert.equal(m.preparation.hardestHit.damage, 4000); assert.ok(m.preparation.bring.length > 1);
   assert.equal(m.gpPerKill, 4000);
   assert.equal(m.status, 'done');
   assert.equal(m.nearestTeleport.teleport, 'Falador lodestone');

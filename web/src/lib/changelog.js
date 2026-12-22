@@ -3,6 +3,13 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.29.0', title: 'Ben je klaar voor die boss?', items: [
+    { icon: 'sword', text: 'Elke boss heeft nu een Boss prep: tick. kijkt naar je levels, prayer, quests en gear en zegt of je er klaar voor bent. Voor Melee, Ranged, Magic en Necromancy.', to: '#/bosses' },
+    { icon: 'shield', text: 'Vink af welke gear je hebt. Je ziet dan wat je draagt, wat je mist en welke drops voor jou een upgrade zijn, met de vraag of kopen of farmen sneller is.', to: '#/bosses/graardor' },
+    { icon: 'target', text: 'Nog niet klaar? Dan zie je wat je moet trainen en welke boss je tot die tijd wel aankunt.', to: '#/bosses' },
+    { icon: 'star', text: 'Nieuw: je boss collection. Alle drops en pets van 31 bosses op één plek, met de kans per kill. Drops uit je Adventurer\'s Log vinkt tick. zelf af.', to: '#/bosses/collection' },
+    { icon: 'chat', text: 'Vraag je AI "ben ik klaar voor K\'ril?" en hij kijkt met dezelfde gegevens mee.', to: '#/settings' },
+  ] },
   { v: '0.28.0', title: 'Je AI weet nu alles wat tick. weet', items: [
     { icon: 'chat', text: 'Vraag Claude of ChatGPT "wat zal ik doen?". Je AI krijgt in één keer je volgende quest, boss, goal, skillplek en geldmethode.', to: '#/settings' },
     { icon: 'sword', text: 'Je AI kent nu ook je Boss ladder, Quest route, Titles, Patch impact en de plekken om te skillen, met de lodestone die het dichtst bij is.', to: '#/bosses' },

@@ -5,8 +5,8 @@
 import { chromium } from 'playwright';
 
 const BASE = process.env.TICK_URL || 'http://localhost:5177';
-const ROUTES = ['', 'bosses', 'bosses/hermod', 'patch', 'titles', 'map?x=3228&y=3148&t=Mijn', 'progress', 'play', 'path', 'radar', 'ge', 'market', 'wealth', 'quests', "quests/Cook's Assistant", 'skills', 'skills/Mining', 'skills/Attack', 'wiki', 'wiki/Abyssal whip', 'map', 'money', 'pvm', 'gear', 'diaries', 'goals', 'sessions', 'tools', 'settings', 'diag', 'invention', 'archaeology', 'clues', 'questroute', 'wrapped'];
-const SKIP = { rs3: ['diaries'], osrs: ['questroute', 'bosses', 'bosses/hermod', 'patch', 'titles'] };
+const ROUTES = ['', 'bosses', 'bosses/hermod', 'bosses/kq', 'bosses/collection', 'patch', 'titles', 'map?x=3228&y=3148&t=Mijn', 'progress', 'play', 'path', 'radar', 'ge', 'market', 'wealth', 'quests', "quests/Cook's Assistant", 'skills', 'skills/Mining', 'skills/Attack', 'wiki', 'wiki/Abyssal whip', 'map', 'money', 'pvm', 'gear', 'diaries', 'goals', 'sessions', 'tools', 'settings', 'diag', 'invention', 'archaeology', 'clues', 'questroute', 'wrapped'];
+const SKIP = { rs3: ['diaries'], osrs: ['questroute', 'bosses', 'bosses/hermod', 'bosses/kq', 'bosses/collection', 'patch', 'titles'] };
 const failures = [];
 const fail = (where, msg) => { failures.push(`${where}: ${msg}`); console.log(`  ✗ ${where}: ${msg}`); };
 
@@ -190,6 +190,28 @@ try {
     await mp.goto(`${BASE}/#/bosses/mole`);
     if (await mp.waitForSelector('.pm-side li', { timeout: 15000 }).catch(() => null) == null) fail('kaart', 'boss heeft geen "Zo kom je er"');
     await mp.close();
+  }
+  // Boss prep: stijl kiezen, gear afvinken en een drop in je collection zetten blijft bewaard
+  {
+    await seed('rs3'); await put('rs3log', {}); await put('gear', {});
+    const bp = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    bp.on('pageerror', (e) => fail('boss prep', `JS-fout: ${String(e.message || e).slice(0, 200)}`));
+    const need = async (sel, what) => { if (await bp.waitForSelector(sel, { timeout: 15000 }).catch(() => null) == null) fail('boss prep', what); };
+    const log = async () => { await bp.waitForTimeout(1500); return (await api('/api/store/rs3log')).body?.['rs3:speler'] || {}; };
+    await bp.goto(`${BASE}/#/bosses/mole`);
+    await need('.bp-verdict', 'geen oordeel'); await need('.bp-slot', 'geen pop met gear');
+    await bp.click('.bp-dollnote .btn').catch(() => fail('boss prep', 'kan het voorstel niet afvinken'));
+    if (!(await log()).own?.length) fail('boss prep', 'gear afvinken wordt niet bewaard');
+    await bp.click('.bp-slot').catch(() => {}); await need('.bp-picklist input', 'de keuzelijst opent niet');
+    await bp.click('.bp-styles button:not(.on):not([disabled])'); await bp.waitForTimeout(1500);
+    if (!(await api('/api/store/gear')).body?.rs3?.bossStyle) fail('boss prep', 'gekozen stijl wordt niet bewaard');
+    await bp.click('.bp-coll:not([disabled])').catch(() => fail('boss prep', 'geen collection log'));
+    if ((await log()).coll?.[0] !== 'mole:Abyssal whip') fail('boss prep', 'collection wordt niet bewaard');
+    await bp.goto(`${BASE}/#/bosses/hermod`); await bp.waitForSelector('.bp-verdict');
+    if (await bp.locator('.bp-styles button[disabled]').count() !== 3) fail('boss prep', 'Hermod moet drie stijlen doorstrepen');
+    await bp.goto(`${BASE}/#/bosses/collection`); await need('.bp-wall button', 'de collection-wand is leeg');
+    for (const t of ['Bijna compleet', 'Pets']) { await bp.click(`.bp-styles button:text-is("${t}")`); await need('.bp-coll', `filter ${t} is leeg`); }
+    await bp.close();
   }
   await seed('rs3');
   const pg = await browser.newPage({ viewport: { width: 1440, height: 900 } });

@@ -7,6 +7,7 @@
 //   /api/rs3/data/ach          achievements met categorie, RuneScore en eisen
 //   /api/rs3/data/quests       quests met XP-beloning, eisen, vereiste quests en plaatje (voor de quest-route)
 //   /api/rs3/data/bosses       droptabel per boss van de ladder (kans, hoeveelheid)
+//   /api/rs3/data/prep         per boss: hardste klappen, zwakte, advies van de wiki en de collection log
 //   /api/rs3/data/updates      de laatste game-updates met datum, kopafbeelding en tekst
 //   /api/rs3/data/titles       alle titles met kleur, plek voor of na je naam en waar ze vandaan komen
 //   /api/rs3/data/spots        waar je grondstoffen vindt, per skill en soort, in groepjes
@@ -15,6 +16,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { RS3_BOSSES } from './shared/rs3bosses.js';
+import { BOSS_PREP } from './shared/bossprep.js';
 import { SKILL_SPOTS } from './shared/skillspots.js';
 import { SLAYER_MASTERS, parseSlayerTable } from './shared/rs3slayer.js';
 
@@ -290,6 +292,62 @@ export function compactBossDrops(rows, groups) {
   return { drops: [...by.values()], unknown };
 }
 
+// Het adviesblok {{PvM recommendations}} van een strategy-pagina → { combat, weapon, armour, prayer, protect, ... }
+export function parsePvm(wikitext) {
+  const t = String(wikitext || '').replace(/<!--[\s\S]*?-->/g, '');
+  const start = t.search(/\{\{\s*PvM recommendations/i);
+  if (start < 0) return null;
+  const parts = [];
+  let cur = '', braces = 0, links = 0;
+  for (let i = start; i < t.length; i++) {
+    const two = t.slice(i, i + 2);
+    if (two === '{{' || two === '}}') { braces += two === '{{' ? 1 : -1; i++; if (!braces) break; cur += two; continue; }
+    if (two === '[[' || two === ']]') { links += two === '[[' ? 1 : -1; i++; cur += two; continue; }
+    if (t[i] === '|' && braces === 1 && links <= 0) { parts.push(cur); cur = ''; continue; }
+    cur += t[i];
+  }
+  parts.push(cur);
+  const raw = Object.fromEntries(parts.slice(1).map((x) => [x.slice(0, x.indexOf('=')).trim(), x.slice(x.indexOf('=') + 1).trim()]).filter(([k]) => k));
+  const out = {};
+  for (const k of ['combat', 'weapon', 'armour', 'prayer']) { const n = num(raw[k]); if (n) out[k] = n; }
+  const protect = String(raw.protect || '').toLowerCase();
+  if (['melee', 'ranged', 'magic', 'necromancy', 'all'].includes(protect)) out.protect = protect;
+  if (/overload/i.test(raw.potion || '')) out.overload = 1;
+  for (const [k, to] of [['protection_prayer_disabled', 'protOff'], ['antifire', 'antifire'], ['antipoison', 'antipoison']]) if (raw[k] === '1') out[to] = 1;
+  const lv = {};
+  for (const s of ['attack', 'strength', 'defence', 'ranged', 'magic', 'constitution', 'agility', 'slayer', 'summoning', 'necromancy']) { const n = num(raw[`${s}_level`] ?? (s === 'defence' ? raw.defence : null)); if (n) lv[cap(s)] = n; }
+  if (Object.keys(lv).length) out.levels = lv;
+  return Object.keys(out).length ? out : null;
+}
+
+// Monsterdata: de gewone versie van de boss, met per stijl de hardste klap. INSTANT en hoger is geen echte schade maar "altijd dood".
+export const INSTANT = 20000;
+const NORMAL_VER = ['Normal', 'Normal mode', 'Normal Mode', 'Boss', 'Standard', 'During fight', 'Solak', 'Second form', ''];
+export function compactMonster(rows) {
+  const rank = (x) => { const n = NORMAL_VER.indexOf(x.version_anchor || ''); return n < 0 ? 99 : n; };
+  const r = [...rows].sort((a, b) => rank(a) - rank(b))[0];
+  if (!r) return null;
+  // Alleen vormen die elkaar afwisselen (Kalphite King): dan is er niet één zwakte
+  if (rank(r) === 99 && rows.length > 1) return { ...mergeMonsters(rows.map((x) => compactMonster([x]))), weak: [] };
+  const hit = Math.max(0, ...['melee_max_hit', 'magic_max_hit', 'ranged_max_hit'].map((k) => num(r[k]) || 0));
+  const sp = num(r.special_max_hit) || 0;
+  const list = (v) => [...new Set(arr(v).map((x) => String(x).toLowerCase()).filter((x) => x && x !== 'none' && x !== 'nothing' && x !== 'na'))];
+  return { at: list(r.attack_style_text), ...(hit ? { hit } : {}), ...(sp > hit && sp < INSTANT ? { sp } : {}), weak: list(r.weakness_text), sus: list(r.susceptible_to) };
+}
+// Meer monsters in één gevecht (Twin Furies, Araxxor en Araxxi): de zwaarste klap telt
+export function mergeMonsters(list) {
+  const l = list.filter(Boolean);
+  if (l.length < 2) return l[0] || null;
+  const u = (k) => [...new Set(l.flatMap((x) => x[k]))];
+  const hit = Math.max(0, ...l.map((x) => x.hit || 0)), sp = Math.max(0, ...l.map((x) => x.sp || 0));
+  return { at: u('at'), ...(hit ? { hit } : {}), ...(sp > hit ? { sp } : {}), weak: u('weak'), sus: u('sus') };
+}
+// Collection log → [[item, drop waar je het mee krijgt]]
+export function compactLog(json) {
+  const j = parse(json) || {};
+  return Object.keys(j).filter((k) => /^item\d+$/.test(k)).sort((a, b) => a.slice(4) - b.slice(4)).map((k) => { const d = j[`drop${k.slice(4)}`]; return d ? [String(j[k]), String(d)] : [String(j[k])]; });
+}
+
 // Update-pagina: kopafbeelding en leesbare tekst (om jouw items in terug te vinden)
 export function compactUpdate(title, date, wikitext) {
   const t = String(wikitext || '');
@@ -437,6 +495,29 @@ export function setupRs3Wiki({ app, wrap, UpstreamError, api, dataDir, root = nu
         for (let b = todo.shift(); b; b = todo.shift()) out[b.key] = compactBossDrops(await all(`bucket('dropsline').select('item_name','drop_json').where('page_name','${esc(b.page)}')`), b.grp);
       }));
       if (!Object.values(out).some((x) => x.drops.length)) throw new UpstreamError(502, 'De droptabellen konden niet worden gelezen');
+      return { bosses: out };
+    },
+    prep: async () => {
+      const F = "'page_name','version_anchor','attack_style_text','melee_max_hit','magic_max_hit','ranged_max_hit','special_max_hit','weakness_text','susceptible_to'";
+      const mons = {};
+      const todo = [...new Set(Object.values(BOSS_PREP).flatMap((x) => x.mon))];
+      await Promise.all(Array.from({ length: 5 }, async () => {
+        for (let m = todo.shift(); m; m = todo.shift()) mons[m] = compactMonster(await all(`bucket('infobox_monster').select(${F}).where('page_name','${esc(m)}')`));
+      }));
+      const logs = new Map((await all("bucket('boss_collection_log').select('id','json')")).map((r) => [r.id, compactLog(r.json)]));
+      const strat = [...new Set(Object.values(BOSS_PREP).map((x) => x.strat))];
+      const text = new Map();
+      // Het advies mag ontbreken: dan rekent tick. met de eisen en stats alleen
+      for (let i = 0; i < strat.length; i += 20) {
+        try {
+          const j = await getJson(`${api}?action=query&format=json&formatversion=2&redirects=1&prop=revisions&rvprop=content&rvslots=main&titles=${encodeURIComponent(strat.slice(i, i + 20).join('|'))}`);
+          const from = new Map([...(j?.query?.normalized || []), ...(j?.query?.redirects || [])].map((r) => [r.to, r.from]));
+          for (const pg of j?.query?.pages || []) { const c = pg.revisions?.[0]?.slots?.main?.content; if (c) { text.set(pg.title, c); if (from.has(pg.title)) text.set(from.get(pg.title), c); } }
+        } catch { /* volgende ronde beter */ }
+      }
+      const out = {};
+      for (const [key, b] of Object.entries(BOSS_PREP)) out[key] = { mon: mergeMonsters(b.mon.map((m) => mons[m])), rec: parsePvm(text.get(b.strat)), log: logs.get(b.log) || [] };
+      if (!Object.values(out).some((x) => x.log.length)) throw new UpstreamError(502, 'De collection logs konden niet worden gelezen');
       return { bosses: out };
     },
     spots: async () => {

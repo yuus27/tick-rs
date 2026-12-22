@@ -38,7 +38,9 @@ Elk deel van tick. is een plek in Gielinor, met een eigen beeld en kleur. In RS3
 
 <img src="docs/screenshots/boss-ladder.jpg" alt="Boss ladder: alle bosses op een rij, met een silhouet voor wat je nog mist" width="100%">
 
-- **Boss ladder** (RS3): 31 bosses van makkelijk naar zwaar. Mis je nog een level of quest, dan zie je een silhouet met wat er ontbreekt. Elke boss heeft een eigen pagina met drops, kansen en eisen.
+- **Boss ladder** (RS3): 31 bosses van makkelijk naar zwaar. Mis je nog een level of quest, dan zie je een silhouet met wat er ontbreekt. Elke boss heeft een eigen pagina met drops en kansen.
+- **Boss prep** (RS3): ben je er klaar voor? tick. vergelijkt je levels, prayer, quests en gear met het advies van de wiki, voor alle vier de vechtstijlen. Je ziet hoe hard hij raakt, wat je meeneemt, welke drops voor jou een upgrade zijn en welke boss je tot die tijd wel aankunt.
+- **Boss collection** (RS3): alle drops en pets van de bosses op één plek. Vink af wat je hebt en zie hoe groot de kans op de rest is.
 - **Quest route** (RS3): de volgorde die jouw account het meest oplevert, berekend uit je levels, quest points en alle eisen.
 - **Quests**: de optimale volgorde van de wiki met jouw voortgang, en per quest de quick guide met jouw levels naast de eisen.
 - **Titles** (RS3): je naam in de echte titelkleuren, en welke quest de volgende titles geeft.
@@ -180,7 +182,7 @@ server/db.js        opslag in SQLite (node:sqlite), automatisch overzetten vanaf
 server/backup.js    automatische back-ups, terugzetten, exporteren en importeren
 server/maplayers.js kaartlagen: teleports, kaartpunten van de wiki, plek van een wiki-pagina
 server/pathfinder.js routeplanner (OSRS): botsingskaart + verbindingen, Dijkstra; draait in server/pathworker.js
-server/rs3wiki.js   RS3-datasets van de wiki: recepten, gear, quests, bosses, updates en titles
+server/rs3wiki.js   RS3-datasets van de wiki: recepten, gear, quests, bosses, boss prep, updates en titles
 server/art.js       de achtergronden en figuren (vaste lijst, één keer opgehaald)
 server/lan.js       telefoon-ingang: LAN-poort met koppelcode en QR
 server/gear.js      DPS-data, aanbevolen uitrusting en itemvereisten van de wiki

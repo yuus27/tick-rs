@@ -2,7 +2,7 @@
 // [opslagsleutel, (huidige waarde) => nieuwe waarde] terug, die de app met update() uitvoert. Zo gebruiken de toast
 // met "Ongedaan maken" en het AI-logboek in Instellingen precies dezelfde logica.
 import { applyAdj, removeAdj } from './wealth.js';
-import { markDone, reopenGoal, removeGoal, restoreGoal } from './goals.js';
+import { markDone, reopenGoal, removeGoal, restoreGoal, editSteps } from './goals.js';
 
 export { AI_TOPICS, TOPIC_OF_KEY, TOOL_TOPIC, permsFrom } from '../../../server/shared/aiperms.js';
 
@@ -31,7 +31,19 @@ export function aiOps(ev) {
     if (v.op === 'complete') return { apply: [['goals', (g) => markDone(g, [v.id], v.doneAt || Date.now(), { manual: true, doneBy: 'ai' })]], undo: [['goals', (g) => reopenGoal(g, v.id)]] };
     if (v.op === 'reopen') return { apply: [['goals', (g) => reopenGoal(g, v.id)]], undo: [['goals', (g) => markDone(g, [v.id], Date.now(), { manual: true })]] };
     if (v.op === 'remove') return { apply: [['goals', (g) => removeGoal(g, v.id).list]], undo: [['goals', (g) => restoreGoal(g, v.goal, v.index)]] };
+    if (v.op === 'steps') return { apply: [['goals', (g) => editSteps(g, v.id, { done: v.done, undone: v.undone, add: v.add })]], undo: [['goals', (g) => editSteps(g, v.id, { done: v.undone, undone: v.done, drop: (v.add || []).map((s) => s.id) })]] };
     return { apply: [['goals', (g) => ((g || []).some((x) => x.id === v.id) ? g : [...(g || []), v])]], undo: [['goals', (g) => (g || []).filter((x) => x.id !== v.id)]] };
+  }
+  if (k === 'watchlist' && v.op === 'remove') {
+    return {
+      apply: [['watchlist', (wl) => ({ ...(wl || {}), [ev.game]: (wl?.[ev.game] || []).filter((x) => x.id !== v.item.id) })]],
+      undo: [['watchlist', (wl) => {
+        const cur = [...(wl?.[ev.game] || [])];
+        if (cur.some((x) => x.id === v.item.id)) return wl;
+        cur.splice(v.index >= 0 && v.index <= cur.length ? v.index : cur.length, 0, v.item);
+        return { ...(wl || {}), [ev.game]: cur };
+      }]],
+    };
   }
   if (k === 'watchlist') {
     return {
@@ -82,10 +94,9 @@ export function aiOps(ev) {
   }
   if (k === 'rs3log') {
     const edit = (fn) => (all) => { const cur = (all || {})[v.acct] || {}; return { ...(all || {}), [v.acct]: { ...cur, [v.field]: fn(new Set(cur[v.field] || [])) } }; };
-    return {
-      apply: [['rs3log', edit((have) => { v.names.forEach((n) => have.add(n)); return [...have]; })]],
-      undo: [['rs3log', edit((have) => { v.names.forEach((n) => have.delete(n)); return [...have]; })]],
-    };
+    const put = ['rs3log', edit((have) => { v.names.forEach((n) => have.add(n)); return [...have]; })];
+    const pull = ['rs3log', edit((have) => { v.names.forEach((n) => have.delete(n)); return [...have]; })];
+    return v.op === 'remove' ? { apply: [pull], undo: [put] } : { apply: [put], undo: [pull] };
   }
   if (k === 'lodestones') {
     return {

@@ -95,7 +95,7 @@ Elk deel van tick. is een plek in Gielinor, met een eigen beeld en kleur. In RS3
 
 ### Met je eigen AI
 
-Koppel Claude of ChatGPT (Codex) aan tick. Je AI leest dan je echte levels, quests en prijzen in plaats van te gokken. Je zet dit aan bij **Instellingen → AI-koppeling**. Standaard kan de AI alleen lezen; per onderwerp bepaal je of hij ook iets mag toevoegen, en elke wijziging kun je terugdraaien.
+Koppel Claude of ChatGPT (Codex) aan tick. Je AI leest dan je echte levels, quests en prijzen in plaats van te gokken. Je zet dit aan bij **Instellingen → AI-koppeling**. Vraag bijvoorbeeld "wat zal ik doen?", "welke boss kan ik aan?" of "waar mine ik runite?". Standaard kan de AI alleen lezen; per onderwerp bepaal je of hij ook iets mag wijzigen, en elke wijziging kun je terugdraaien.
 
 Zonder koppeling werkt de knop **Vraag AI** (**Ctrl+J**) ook: die maakt een vraag met de gegevens van de pagina waar je bent, en je ziet altijd eerst wat er verstuurd wordt.
 

@@ -16,8 +16,8 @@ import { slayerCompare, missingLabel, SLAYER_MASTERS, DEFAULT_MASTER, DEFAULT_SK
 import { rs3Data, gePrice, recipeCost, usagePerHour, methodsFor, cheapestPath, perItem, researchFactor, usable } from '../../web/src/lib/rs3cost.js';
 import { enrichGear, gearPlan, gearUpkeep, GEAR_SLOTS } from '../../web/src/lib/rs3gear.js';
 import { forgingPlan } from '../../web/src/lib/rs3smith.js';
-import { parseSteps, stepsFromPath } from '../../web/src/lib/goals.js';
-export { parseSteps };
+import { parseSteps, stepsFromPath, editSteps } from '../../web/src/lib/goals.js';
+export { parseSteps, editSteps };
 import { restoreMap, bestHotspots, restoreList, collectionsFor } from '../../web/src/lib/rs3arch.js';
 import { judgeAch } from '../../web/src/lib/rs3ach.js';
 import { searchClues, parseCoords, coordToTile, fmtCoords } from '../../web/src/lib/clues.js';
@@ -27,6 +27,19 @@ import { snapshot, diff as sessionDiff } from '../../web/src/lib/session.js';
 import { loadPriceBook, priceOf } from '../../web/src/lib/pricebook.js';
 import { xpFor, levelFor } from '../../web/src/lib/xp.js';
 import { skillMax } from '../../web/src/lib/games.js';
+
+import { questPlanFor, bossPlanFor } from '../../web/src/lib/rs3plans.js';
+import { bossName, bossValue, RS3_BOSSES } from '../../web/src/lib/bosses.js';
+import { questHours } from '../../web/src/lib/questroute.js';
+import { sortTitles, titleParts } from '../../web/src/lib/titles.js';
+import { mentioned, ownItems, otherItems, priceMoves } from '../../web/src/lib/patch.js';
+import { timeseries } from '../../web/src/lib/market.js';
+import { SKILL_SPOTS, spotLabel, wayTo, spotsNear, bestResource, placeName } from '../../web/src/lib/mapplaces.js';
+import { focusSkill } from '../../web/src/lib/focus.js';
+import { skillView, virtualOn } from '../../web/src/lib/vlevels.js';
+import { stepDone } from '../../web/src/lib/goals.js';
+import { goalTargetXp } from '../../web/src/lib/xptrack.js';
+export { bossName, RS3_BOSSES };
 
 const win = new Window();
 globalThis.DOMParser = win.DOMParser;
@@ -546,5 +559,289 @@ export async function rs3SlayerTasks(player, { master = null, blocks = null, ski
     tasks: res.rows.slice(0, Math.max(1, Math.min(60, limit))).map((r) => ({ task: r.n, chancePct: Math.round(r.p * 1000) / 10, amount: r.amountRange, xpPerKill: r.xpKill, xpPerKillRange: r.xpRange, xpPerKillIsGuess: r.xpGuess || undefined, xpPerTask: r0(r.xpTask), available: r.eligible === true ? true : r.eligible === false ? false : 'unknown', missing: r.missing.length ? r.missing.map(missingLabel) : undefined, unknown: r.unknown.length ? r.unknown.map(missingLabel) : undefined, blocked: r.blocked || undefined, skip: r.skip || undefined })),
     note: "Chance = weight / total weight of tasks the user can get (not blocked). XP per kill is the lowest wiki variant unless the user filled in their own; xpPerKillIsGuess means the wiki range is wide. This is Slayer XP per task, not per hour, and ignores task streaks. Blocks/skips default to what the user set in tick. (PvM page).",
     source: data.source, sourceFrom: data.from,
+  };
+}
+
+// ======================================================================
+// Bosses, quest route, plekken, patch impact, titles en "wat zal ik doen?" (RS3)
+// Zelfde berekening als de pagina's: web/src/lib/rs3plans.js, titles.js, patch.js en mapplaces.js
+// ======================================================================
+const DIR = { oosten: 'east', noordoosten: 'north-east', noorden: 'north', noordwesten: 'north-west', westen: 'west', zuidwesten: 'south-west', zuiden: 'south', zuidoosten: 'south-east' };
+const clip = (n, lo, hi, d) => (Number.isFinite(Number(n)) && n != null ? Math.max(lo, Math.min(hi, Math.round(Number(n)))) : d);
+const norm = (x) => String(x || '').toLowerCase().replace(/[’`]/g, "'").replace(/^the /, '').trim();
+const LODE_NOTE = 'The user has not filled in their lodestones, so every lodestone counts as unlocked.';
+
+// Teleports en eisen van het account (node-versie van web/src/lib/useTravel.js)
+async function travelCtx(ctx) {
+  const [tp, lodes] = await Promise.all([getJSON('/api/rs3/teleports', 24 * 3600e3).catch(() => null), storeGet('lodestones')]);
+  const mine = (lodes || {})[ctx.akey];
+  const known = Object.keys(ctx.questMap || {}).length > 0;
+  return {
+    teleports: tp?.teleports || [],
+    lodestonesKnown: Array.isArray(mine),
+    req: { levels: ctx.levels, questOf: (q) => (known ? questStatus(ctx.questMap, q) || 'none' : null), lodestones: Array.isArray(mine) ? new Set(mine) : null },
+  };
+}
+const fmtWay = (w) => (!w ? undefined : w.island
+  ? { island: w.island.name, note: w.island.text }
+  : { teleport: w.t.name, distanceTiles: w.dist, direction: DIR[w.dir] || undefined });
+
+async function questPlan(ctx, player, { mode = 'zwak', count = 10 } = {}) {
+  if (!player?.quests && !Object.keys(ctx.questMap || {}).length) return null;
+  const d = await rs3Data('quests');
+  return questPlanFor({ player, questMap: ctx.questMap, quests: d.quests, mode, count });
+}
+const QUESTS_UNKNOWN = "Quest progress is unknown: the Adventurer's Log is private and the user has not ticked off quests on tick.'s Quests page, so there is no route.";
+const missList = (m) => (!m ? null : [...m.levels.map(([s, l, h]) => `${s} ${l} (you: ${h})`), ...m.quests, ...(m.qp ? [`${m.qp} quest points`] : [])]);
+
+// ---------- bosses ----------
+async function bossPlan(ctx, player) {
+  const [advlog, log] = await Promise.all([storeGet('advlog'), storeGet('rs3log')]);
+  return bossPlanFor({ player, levels: ctx.levels, questMap: ctx.questMap, stored: (advlog || {})[ctx.akey] || [], manual: (log || {})[ctx.akey]?.bosses || [] });
+}
+export function matchBoss(q) {
+  const t = norm(q);
+  if (!t) return [];
+  const names = (b) => [b.key, b.n, b.s, b.page].filter(Boolean).map(norm);
+  const exact = RS3_BOSSES.filter((b) => names(b).some((n) => n === t));
+  return exact.length ? exact.slice(0, 1) : t.length < 3 ? [] : RS3_BOSSES.filter((b) => names(b).some((n) => n.includes(t)));
+}
+export async function rs3Bosses(player, { boss = null, status = null, limit = 10 } = {}) {
+  const ctx = await ctxOf('rs3', player);
+  const [plan, data, book, tr] = await Promise.all([bossPlan(ctx, player), rs3Data('bosses').catch(() => null), loadPriceBook('rs3').catch(() => null), travelCtx(ctx)]);
+  if (!plan) throw new Error('Geen levels bekend voor dit account.');
+  const value = (b) => bossValue(b, data?.bosses?.[b.key], (n) => gePrice(book, n));
+  const why = (r) => (r.status === 'done' ? (r.kills ? `${r.kills} kills in the Adventurer's Log` : 'ticked off in tick.') : undefined);
+  const fmt = (r) => ({
+    boss: bossName(r.b), status: { open: 'ready', locked: 'locked', done: 'done' }[r.status], doneBecause: why(r),
+    combatLevel: r.b.lv ?? undefined, lifePoints: r.b.lp ?? undefined,
+    missing: r.miss.length ? r.miss : undefined, alsoNeeds: r.b.need || undefined,
+    immuneToYourStyle: r.immune || undefined, onlyStyle: r.b.only || undefined,
+    gpPerKill: r0(value(r.b).ev) ?? 'not fixed (enrage, mechanics or unknown drop rates)',
+    where: r.b.where || undefined,
+  });
+  const full = (r) => {
+    const v = value(r.b);
+    return {
+      ...fmt(r), howToGetThere: r.b.way || undefined, nearestTeleport: fmtWay(wayTo(r.b.loc, tr.teleports, tr.req)),
+      exactLocationKnown: r.b.loc ? undefined : false, killCountNeeded: r.b.kc || undefined, solo: r.b.solo ? true : undefined,
+      topDrops: v.rows.filter((x) => x.gp > 0).sort((a, b) => b.gp - a.gp).slice(0, 6).map((x) => ({ item: x.n, chancePct: Math.round(Math.min(1, x.p) * 1e5) / 1e3, price: r0(x.price), gpPerKill: r0(x.gp) })),
+      wikiPage: r.b.n,
+    };
+  };
+  const head = { bestStyle: `${plan.style} ${plan.styleLevel}`, defeated: `${plan.done}/${plan.list.length}` };
+  const note = `Order = roughly easy to hard, tick.'s estimate. "ready" means no known level or quest is missing; it does not say the user's gear and skill are enough. gpPerKill = average from drop rates × GE prices.${tr.lodestonesKnown ? '' : ` ${LODE_NOTE}`}`;
+  if (boss) {
+    const hit = matchBoss(boss);
+    if (!hit.length) throw new Error(`Onbekende boss "${boss}". Kies uit: ${RS3_BOSSES.map(bossName).join(', ')}.`);
+    if (hit.length > 1) return { ambiguous: hit.map(bossName), note: 'More bosses match. Ask again with one of these names.' };
+    return { ...head, ...full(plan.list.find((r) => r.b.key === hit[0].key)), note, source: 'RuneScape Wiki, GE prices' };
+  }
+  const st = { ready: 'open', locked: 'locked', done: 'done' }[status];
+  const list = plan.list.filter((r) => (st ? r.status === st : status === 'all' ? true : r.status !== 'done')).slice(0, clip(limit, 1, 40, 10));
+  return { ...head, next: plan.next ? full(plan.next) : null, list: list.filter((r) => r !== plan.next || status).map(fmt), note, source: 'RuneScape Wiki, GE prices' };
+}
+
+// ---------- quest route ----------
+const MODES = { best_xp: 'zwak', short: 'kort', quest_points: 'qp' };
+const minutesOf = (q) => (q.len ? Math.round(questHours(q.len) * 60) : null);
+async function questFormat(ctx) {
+  const [tr, starts] = await Promise.all([travelCtx(ctx), getJSON('/api/rs3/queststarts', 6 * 3600e3).catch(() => null)]);
+  const byName = new Map((starts?.quests || []).map((q) => [q.title.toLowerCase(), q]));
+  const fmt = (q, i) => {
+    const p = byName.get(q.n.toLowerCase());
+    const up = (q.jumps || []).filter((j) => j.to > j.from).slice(0, 4);
+    return {
+      n: i + 1, quest: q.n, readyNow: q.now, length: q.len || undefined, estimatedMinutes: minutesOf(q) ?? undefined, questPoints: q.qp || undefined,
+      why: up.length ? up.map((j) => `${j.skill} ${j.from} → ${j.to}`) : Object.entries(q.xp || {}).slice(0, 4).map(([s, x]) => `${x} ${s} XP`),
+      xpLampsOfChoice: q.ch?.length ? q.ch.map(([kind, x]) => `${x} XP (${kind})`) : undefined, checkYourself: q.m?.length ? q.m : undefined,
+      startAt: p ? { x: p.x, y: p.y, plane: p.plane || 0 } : undefined, nearestTeleport: p ? fmtWay(wayTo(p, tr.teleports, tr.req)) : undefined,
+    };
+  };
+  return { fmt, tr };
+}
+export async function rs3QuestRoute(player, { mode = 'best_xp', count = 5 } = {}) {
+  const ctx = await ctxOf('rs3', player);
+  const [plan, f] = await Promise.all([questPlan(ctx, player, { mode: MODES[mode] || 'zwak' }), questFormat(ctx)]);
+  if (!plan) return { route: [], note: QUESTS_UNKNOWN };
+  return {
+    mode: MODES[mode] ? mode : 'best_xp', readyNow: plan.ready, openQuests: plan.open, questPointsNow: plan.qp[0],
+    route: plan.route.slice(0, clip(count, 1, 10, 5)).map(f.fmt),
+    note: `Do them in this order: XP and quest points of earlier quests unlock later ones (readyNow: false = unlocks along the way). estimatedMinutes is a rough guess from the wiki's length label. Distance is a straight line, not a walking route. checkYourself = requirements tick. cannot check.${f.tr.lodestonesKnown ? '' : ` ${LODE_NOTE}`}`,
+    source: 'RuneScape Wiki',
+  };
+}
+
+// ---------- waar vind je het? ----------
+const singular = (x) => x.replace(/\b(ores?|rocks?|logs?|trees?|wisps?|energy|spots?|raw|dig sites?|hunter areas?)\b/g, ' ').replace(/\s+/g, ' ').trim().replace(/ies$/, 'y').replace(/s$/, '');
+export function matchSpots(what) {
+  const t = norm(what);
+  const all = Object.entries(SKILL_SPOTS).flatMap(([skill, l]) => l.map((r) => ({ skill, r, label: norm(spotLabel(r)), page: norm(r[0]) })));
+  const exact = all.filter((x) => x.label === t || x.page === t);
+  if (exact.length) return exact;
+  const s = singular(t);
+  if (s.length < 3) return [];
+  const same = all.filter((x) => singular(x.label) === s);
+  return same.length ? same : all.filter((x) => singular(x.label).split(/[ ,]+/).includes(s) || (s.length > 4 && x.label.includes(s)));
+}
+async function spotPlaces(ctx, skill, r, n) {
+  const [d, tr, pts] = await Promise.all([rs3Data('spots'), travelCtx(ctx), getJSON('/api/rs3/mappoints', 12 * 3600e3).catch(() => null)]);
+  const e = d.skills?.[skill]?.[r[0]];
+  const named = skill === 'Archaeology' || skill === 'Hunter';
+  const places = spotsNear(e?.spots, tr.teleports, tr.req, n).map((x) => ({ place: named ? r[0] : placeName(x, pts?.points, x.way).replace(/^Omgeving /, 'near '), amount: x.n > 1 ? x.n : undefined, x: x.x, y: x.y, nearestTeleport: fmtWay(x.way) }));
+  return { places, under: e?.under || 0, tr, data: d };
+}
+export async function rs3Where(player, { what = null, skill = null, limit = 5 } = {}) {
+  const ctx = await ctxOf('rs3', player);
+  const skills = Object.keys(SKILL_SPOTS);
+  const sk = skills.find((k) => k.toLowerCase() === String(skill || (skills.some((x) => x.toLowerCase() === norm(what)) ? what : '')).trim().toLowerCase());
+  let hit;
+  if (what && !(sk && norm(what) === sk.toLowerCase())) {
+    const l = matchSpots(what).filter((x) => !sk || x.skill === sk);
+    if (!l.length) return { found: false, note: `tick. has no gathering spot for "${what}". For shops, banks, NPCs and other places use map_search.`, choices: Object.fromEntries(Object.entries(SKILL_SPOTS).filter(([k]) => !sk || k === sk).map(([k, v]) => [k, v.map(spotLabel)])) };
+    if (l.length > 1) return { ambiguous: l.map((x) => `${spotLabel(x.r)} (${x.skill})`), note: 'More things match. Ask again with one of these.' };
+    hit = l[0];
+  } else if (sk) {
+    const r = bestResource(sk, ctx.levels[sk], (await rs3Data('spots')).skills);
+    if (!r) return { found: false, note: `No spots known for ${sk}.` };
+    hit = { skill: sk, r };
+  } else throw new Error(`Geef what (bv. "runite") of skill (${skills.join(', ')}).`);
+  const { places, under, tr } = await spotPlaces(ctx, hit.skill, hit.r, clip(limit, 1, 10, 5));
+  const lvl = ctx.levels[hit.skill] ?? null;
+  return {
+    what: spotLabel(hit.r), skill: hit.skill, levelNeeded: hit.r[1] ?? 'unknown', yourLevel: lvl ?? 'unknown',
+    canGatherNow: hit.r[1] == null || lvl == null ? 'unknown' : lvl >= hit.r[1], places, alsoUnderground: under > 0 || undefined,
+    note: `Closest to a teleport first; islands last. Distance is a straight line, not a walking route.${places.length ? '' : ' No surface spots are known.'}${tr.lodestonesKnown ? '' : ` ${LODE_NOTE}`}`,
+    source: 'RuneScape Wiki',
+  };
+}
+
+// ---------- patch impact ----------
+export async function rs3PatchImpact({ update = null } = {}) {
+  const ctx = await ctxOf('rs3', null);
+  const [d, book, wealth, watch] = await Promise.all([rs3Data('updates'), loadPriceBook('rs3'), storeGet('wealth'), storeGet('watchlist')]);
+  const list = d.updates || [];
+  const day = (t) => new Date(t).toISOString().slice(0, 10);
+  const q = String(update ?? '').trim();
+  const u = !q ? list[0] : /^\d+$/.test(q) ? list[Number(q) - 1] : list.find((x) => norm(x.n) === norm(q)) || list.find((x) => norm(x.n).includes(norm(q)));
+  const recent = list.map((x, i) => `${i + 1}: ${x.n} (${day(x.t)})`);
+  if (!u) return { found: false, recentUpdates: recent, note: 'No such update. Pass a number or name from recentUpdates.' };
+  const own = ownItems((wealth || {})[ctx.akey]?.holdings, (watch || {}).rs3);
+  const named = mentioned(u.text, Object.values(book.byId));
+  const others = otherItems(named, own);
+  const mv = await priceMoves([...own, ...others], u.t, (id, range) => timeseries('rs3', id, range));
+  const row = (x) => ({ item: x.name, before: mv[x.id].before, now: mv[x.id].after, changePct: Math.round(mv[x.id].pct * 1000) / 10, ...(x.qty ? { youHold: x.qty, valueChange: r0((mv[x.id].after - mv[x.id].before) * x.qty) } : {}), namedInUpdate: named.some((n) => n.id === x.id) || undefined });
+  const mine = own.filter((x) => mv[x.id]);
+  const held = mine.filter((x) => x.qty > 0);
+  return {
+    update: u.n, date: day(u.t),
+    holdings: held.map(row), holdingsValueChange: held.length ? r0(held.reduce((a, x) => a + (mv[x.id].after - mv[x.id].before) * x.qty, 0)) : null,
+    watchlist: mine.filter((x) => !x.qty).map(row),
+    otherItemsInUpdate: others.filter((x) => mv[x.id]).sort((a, b) => Math.abs(mv[b.id].pct) - Math.abs(mv[a.id].pct)).slice(0, 10).map(row),
+    withoutEnoughPriceData: own.filter((x) => !mv[x.id]).map((x) => x.name), recentUpdates: recent,
+    note: `Median price of the 3 days before the update against the last 24 hours. Prices also move for other reasons, so this is no proof that the update caused it.${own.length ? '' : " The user has no holdings (Wealth page) or watchlist items in tick., so only items named in the update are shown."}`,
+    source: 'RuneScape Wiki',
+  };
+}
+
+// ---------- titles ----------
+const TITLE_SHAPE = (t) => { const p = titleParts(t); return `${p.before}${p.before ? p.gap : ''}[name]${p.after ? p.gap : ''}${p.after}`; };
+export async function rs3Titles(player, { query = null, limit = 10 } = {}) {
+  const ctx = await ctxOf('rs3', player);
+  const [d, plan, log] = await Promise.all([rs3Data('titles'), questPlan(ctx, player), storeGet('rs3log')]);
+  const s = sortTitles(d.titles, { questStatus: (n) => questStatus(ctx.questMap, n), manual: (log || {})[ctx.akey]?.titles || [], missing: plan?.missing });
+  const n = clip(limit, 1, 50, 10);
+  const src = 'RuneScape Wiki';
+  if (query) {
+    const t = norm(query);
+    const l = s.list.filter((x) => `${x.n} ${x.how}`.toLowerCase().includes(t));
+    return { total: l.length, titles: l.slice(0, n).map((x) => ({ title: x.n, shownAs: TITLE_SHAPE(x), how: x.how, source: x.src, owned: x.own })), note: 'owned: false can also mean that the user did not tick it off yet; tick. only sees titles from quests.', source: src };
+  }
+  const q = (r) => ({ quest: r.q, titles: r.ts.map(TITLE_SHAPE), readyNow: r.ready ?? 'unknown', missing: r.ready ? undefined : missList(r.miss) ?? undefined });
+  return {
+    owned: s.count, ownedTitles: s.wall.slice(0, n).map(TITLE_SHAPE), next: s.quests[0] ? q(s.quests[0]) : null, thenQuests: s.quests.slice(1, n).map(q),
+    note: `"next" is the quest with a title that needs the least. Titles from other sources only count when the user ticked them off.${plan ? '' : ` ${QUESTS_UNKNOWN}`}`, source: src,
+  };
+}
+export async function titleList() { return (await rs3Data('titles')).titles || []; }
+
+// ---------- wat zal ik doen? ----------
+// Elk onderdeel los: is er één traag of kapot, dan komt de rest gewoon.
+const PART_MS = 9000;
+const timed = (p, ms) => { let t; return Promise.race([p, new Promise((_, no) => { t = setTimeout(() => no(new Error('timeout')), ms); })]).finally(() => clearTimeout(t)); };
+
+// Het doel dat het verst is. Alleen doelen waarvan de voortgang echt te berekenen is.
+export function closestGoal(goals, { akey, player, questMap, levels, missing }) {
+  const rows = [];
+  for (const g of goals || []) {
+    if (g.game !== 'rs3' || g.doneAt || (g.owner && g.owner !== akey)) continue;
+    const name = g.title || g.name || (g.skill ? `${g.skill} ${g.level ? `level ${g.level}` : `${g.targetXp} XP`}` : g.type);
+    if (g.type === 'skill') {
+      const xp = (player?.skills || []).find((x) => x.name === g.skill)?.xp;
+      if (xp == null) continue;
+      const to = goalTargetXp(g), from = g.startXp ?? 0;
+      if (xp < to) rows.push({ id: g.id, goal: name, skill: g.skill, p: Math.max(0, (xp - from) / Math.max(1, to - from)), left: `${to - xp} ${g.skill} XP to go` });
+    } else if (g.type === 'plan' && g.steps?.length) {
+      const open = g.steps.filter((x) => !stepDone(x, levels));
+      if (open.length) rows.push({ id: g.id, goal: name, p: 1 - open.length / g.steps.length, left: `${open.length} of ${g.steps.length} steps to go`, nextStep: open[0].text });
+    } else if (g.type === 'quest' && questStatus(questMap, g.title) !== 'done') {
+      const m = missing?.[g.title];
+      if (m) { const l = missList(m); rows.push({ id: g.id, goal: name, estimate: true, p: l.length ? Math.max(0, 0.9 - l.length * 0.2) : 0.95, left: l.length ? `missing: ${l.slice(0, 4).join(', ')}` : 'ready to start' }); }
+    }
+  }
+  return rows.sort((a, b) => b.p - a.p)[0] || null;
+}
+
+export async function rs3Today(player, { minutes = null, focus = 'any' } = {}) {
+  const ctx = await ctxOf('rs3', player);
+  const time = Number(minutes) > 0 ? Number(minutes) : null;
+  const plan = questPlan(ctx, player);
+  plan.catch(() => {});
+  const goalsP = storeGet('goals');
+  goalsP.catch(() => {});
+  const parts = {
+    quests: async () => {
+      const pl = await plan;
+      if (!pl) return { note: QUESTS_UNKNOWN };
+      const ready = pl.route.filter((q) => q.now);
+      const fits = time ? ready.find((q) => minutesOf(q) != null && minutesOf(q) <= time) : ready[0];
+      const q = fits || ready[0];
+      if (!q) return { note: 'No quest in the route can be done right now.' };
+      const { n, ...x } = (await questFormat(ctx)).fmt(q, 0); // eslint-disable-line no-unused-vars
+      return { ...x, ...(time ? { fitsInTime: minutesOf(q) == null ? 'unknown' : minutesOf(q) <= time } : {}) };
+    },
+    bosses: async () => {
+      const r = (await rs3Bosses(player, { limit: 1 })).next;
+      return r ? { boss: r.boss, gpPerKill: r.gpPerKill, alsoNeeds: r.alsoNeeds, where: r.where, howToGetThere: r.howToGetThere, nearestTeleport: r.nearestTeleport, why: 'first boss on the ladder the user has not defeated and has the known requirements for; tick. does not check gear or skill' } : { note: 'No boss left that the user has the known requirements for.' };
+    },
+    goal: async () => {
+      const g = closestGoal(await goalsP, { akey: ctx.akey, player, questMap: ctx.questMap, levels: ctx.levels, missing: (await plan.catch(() => null))?.missing });
+      return g ? { id: g.id, goal: g.goal, progressPct: g.estimate ? undefined : Math.round(g.p * 100), left: g.left, nextStep: g.nextStep } : { note: 'No open goal with measurable progress.' };
+    },
+    skilling: async () => {
+      const [goals, sessions, d] = await Promise.all([goalsP, storeGet('sessions'), rs3Data('spots')]);
+      const virtual = virtualOn(ctx.settings, 'rs3');
+      const views = Object.fromEntries((player?.skills || []).filter((x) => x.name !== 'Overall').map((x) => [x.name, skillView('rs3', x, virtual)]));
+      const f = focusSkill({ game: 'rs3', goals: (goals || []).filter((g) => !g.doneAt && (!g.owner || g.owner === ctx.akey)), hist: (sessions?.history || []).filter((h) => h.game === 'rs3' && (!h.rsn || `rs3:${String(h.rsn).trim().toLowerCase()}` === ctx.akey)), views });
+      const skill = SKILL_SPOTS[f] ? f : 'Mining';
+      const r = bestResource(skill, ctx.levels[skill], d.skills);
+      if (!r) return { note: `No spots known for ${skill}.` };
+      const v = views[skill];
+      return { skill, yourLevel: ctx.levels[skill], xpToNextLevel: v?.toNext ?? undefined, gather: spotLabel(r), levelNeeded: r[1] ?? undefined, spot: (await spotPlaces(ctx, skill, r, 1)).places[0], why: SKILL_SPOTS[f] ? 'the skill the user is working on' : `gathering skill to do on the side${f ? ` (working on ${f})` : ''}` };
+    },
+    money: async () => {
+      const m = await moneyMaking('rs3', player, { limit: 3, includeStretch: false });
+      return m.canDoNow.length ? { methods: m.canDoNow.map((x) => ({ method: x.method, profitPerHour: x.profitPerHour, intensity: x.intensity })) } : { note: 'No verified method found; see money_making_for_me.' };
+    },
+  };
+  const keys = Object.keys(parts);
+  const first = keys.includes(focus) ? [focus, ...keys.filter((k) => k !== focus)] : keys;
+  const res = await Promise.allSettled(first.map((k) => timed(parts[k](), PART_MS)));
+  const out = {}, unavailable = {};
+  first.forEach((k, i) => { if (res[i].status === 'fulfilled') out[k] = res[i].value; else unavailable[k] = res[i].reason?.message === 'timeout' ? 'took too long; try the separate tool' : String(res[i].reason?.message || res[i].reason).slice(0, 160); });
+  return {
+    minutes: time ?? undefined, focus: keys.includes(focus) ? focus : 'any', ...out,
+    unavailable: Object.keys(unavailable).length ? unavailable : undefined,
+    note: `One suggestion per kind, the user's focus first. Make a short plan from this; do not list everything. Only quests have a time estimate (rough, from the wiki's length label); say so if you guess other times. More detail: rs3_quest_route, rs3_bosses, rs3_where, money_making_for_me, rs3_achievements.`,
   };
 }

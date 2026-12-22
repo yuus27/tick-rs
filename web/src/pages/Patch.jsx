@@ -5,7 +5,7 @@ import { useAsync } from '../lib/api.js';
 import { rs3Data } from '../lib/rs3cost.js';
 import { usePriceBook } from '../lib/pricebook.js';
 import { timeseries } from '../lib/market.js';
-import { priceMove, mentioned, DAY } from '../lib/patch.js';
+import { mentioned, ownItems, otherItems, priceMoves } from '../lib/patch.js';
 import { wikiFile } from '../lib/theme.js';
 import { href, wikiHref } from '../lib/router.js';
 import { nl, short } from '../lib/format.js';
@@ -22,15 +22,7 @@ function Art({ name, icon }) {
   return <img key={String(big)} src={wikiFile('rs3', big ? `${name} detail.png` : icon || `${name}.png`)} className={big ? '' : 'pix'} alt="" referrerPolicy="no-referrer" onError={(e) => (big ? setBig(false) : hide(e))} />;
 }
 
-// Prijsverloop van een lijstje items, een paar tegelijk
-async function moves(items, at) {
-  const range = Date.now() - at > 26 * DAY ? '6m' : '30d';
-  const todo = [...items], out = {};
-  await Promise.all(Array.from({ length: 4 }, async () => {
-    for (let it = todo.shift(); it; it = todo.shift()) { try { out[it.id] = priceMove(await timeseries('rs3', it.id, range), at); } catch { out[it.id] = null; } }
-  }));
-  return out;
-}
+const moves = (items, at) => priceMoves(items, at, (id, range) => timeseries('rs3', id, range));
 
 export default function Patch() {
   const { game, rsn, wealth, watchlist } = useApp();
@@ -41,14 +33,9 @@ export default function Patch() {
   const u = data.data?.updates?.[i] || null;
   const holdings = (rsn && wealth?.[acctKey('rs3', rsn)]?.holdings) || [];
   const watch = watchlist?.rs3 || [];
-  const own = useMemo(() => {
-    const m = new Map(holdings.map((h) => [h.id, { id: h.id, name: h.name, qty: h.qty }]));
-    for (const w of watch) if (!m.has(w.id)) m.set(w.id, { id: w.id, name: w.name, qty: 0 });
-    return [...m.values()].slice(0, 24);
-  }, [holdings, watch]);
+  const own = useMemo(() => ownItems(holdings, watch), [holdings, watch]);
   const named = useMemo(() => (u && book.data ? mentioned(u.text, Object.values(book.data.byId)) : []), [u, book.data]);
-  // Van de genoemde items die waarmee gehandeld wordt; de duurste eerst
-  const others = useMemo(() => named.filter((x) => x.price && !own.some((o) => o.id === x.id)).sort((a, b) => b.price - a.price).slice(0, 18), [named, own]);
+  const others = useMemo(() => otherItems(named, own), [named, own]);
   const ids = [...own, ...others].map((x) => x.id).join(',');
   const mv = useAsync(() => moves([...own, ...others], u.t), [u?.t, ids], { enabled: !!u && !!ids });
 

@@ -63,6 +63,21 @@ export function toggleStep(list, goalId, stepId) {
   return (list || []).map((g) => (g.id !== goalId ? g : { ...g, steps: (g.steps || []).map((s) => (s.id === stepId ? { ...s, done: !s.done } : s)) }));
 }
 
+// Stappen bijwerken: done/undone = stap-id's, add = nieuwe stappen. drop = id's die weer weg moeten (terugdraaien).
+export function editSteps(list, goalId, { done = [], undone = [], add = [], drop = [] } = {}) {
+  return (list || []).map((g) => {
+    if (g.id !== goalId) return g;
+    const steps = (g.steps || []).filter((s) => !drop.includes(s.id)).map((s) => {
+      if (done.includes(s.id)) return { ...s, done: true };
+      if (undone.includes(s.id)) { const { done: _weg, ...rest } = s; return rest; } // eslint-disable-line no-unused-vars
+      return s;
+    });
+    for (const s of add) if (!steps.some((x) => x.id === s.id)) steps.push(s);
+    if (!steps.length && !g.steps) return g;
+    return { ...g, steps };
+  });
+}
+
 // Een eigen checklist uit losse regels: "7x Ensouled cloth", "125 Spirit rune", "Crafting 55", "Defence 60 om te dragen", of vrije tekst
 export function parseSteps(text, skills = []) {
   const out = [];

@@ -59,12 +59,12 @@ async function apiChecks() {
   const rpc = async (method, params) => (await fetch(BASE + '/api/mcp', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + mi.token }, body: JSON.stringify({ jsonrpc: '2.0', id: ++rid, method, params }) })).json();
   const tl = await rpc('tools/list');
   const names = (tl.result?.tools || []).map((x) => x.name);
-  if (names.length < 38 || !names.includes('complete_goal') || !names.includes('remove_goal')) fail('mcp tools/list', `maar ${names.length} tools`);
+  if (names.length < 48 || !names.includes('complete_goal') || !names.includes('remove_goal')) fail('mcp tools/list', `maar ${names.length} tools`);
   const pl = await rpc('prompts/list');
   if ((pl.result?.prompts || []).length < 6) fail('mcp prompts/list', JSON.stringify(pl).slice(0, 120));
   const pg = await rpc('prompts/get', { name: 'skill_plan', arguments: { skill: 'Herblore' } });
   if (!/Herblore naar level 99/.test(pg.result?.messages?.[0]?.content?.text || '')) fail('mcp prompts/get', JSON.stringify(pg).slice(0, 160));
-  const reads = [['rs3_gear_advice', {}, 'slots'], ['rs3_necro_gear', {}, 'Death guard (tier 80)'], ['rs3_ghostly_ink', {}, 'Regular ghostly ink'], ['rs3_slayer_tasks', {}, 'averageSlayerXpPerTask'], ['rs3_xp_cost', { skill: 'Herblore' }, 'cheapestPath'], ['rs3_invention', { component: 'Living components' }, 'cheapest'], ['rs3_archaeology', {}, 'bestHotspots'], ['rs3_clue', { text: 'real na' }, 'Ranael'], ['rs3_achievements', { status: 'all' }, 'categories'], ['progress_compare', {}, 'period'], ['activity_log', {}, 'events'], ['get_notifications', {}, 'notifications'], ['map_search', { query: 'bank' }, 'results'], ['map_route', { from: 'Lumbridge', to: '3165,3485' }, 'options']];
+  const reads = [['rs3_today', { minutes: 60 }, '"quests":{"quest"'], ['rs3_bosses', {}, 'Giant mole'], ['rs3_quest_route', {}, 'estimatedMinutes'], ['rs3_where', { what: 'runite' }, 'Yanille'], ['rs3_patch_impact', {}, 'Whip Rebalance'], ['rs3_titles', {}, 'thenQuests'], ['rs3_gear_advice', {}, 'slots'], ['rs3_necro_gear', {}, 'Death guard (tier 80)'], ['rs3_ghostly_ink', {}, 'Regular ghostly ink'], ['rs3_slayer_tasks', {}, 'averageSlayerXpPerTask'], ['rs3_xp_cost', { skill: 'Herblore' }, 'cheapestPath'], ['rs3_invention', { component: 'Living components' }, 'cheapest'], ['rs3_archaeology', {}, 'bestHotspots'], ['rs3_clue', { text: 'real na' }, 'Ranael'], ['rs3_achievements', { status: 'all' }, 'categories'], ['progress_compare', {}, 'period'], ['activity_log', {}, 'events'], ['get_notifications', {}, 'notifications'], ['map_search', { query: 'bank' }, 'results'], ['map_route', { from: 'Lumbridge', to: '3165,3485' }, 'options']];
   for (const [n, args, want] of reads) {
     const r = await rpc('tools/call', { name: n, arguments: args });
     const txt = r.result?.content?.[0]?.text || '';
@@ -82,7 +82,7 @@ async function apiChecks() {
   if (!pinfo?.perms || !Object.values(pinfo.perms).every(Boolean) || (pinfo.topics || []).length !== 7) fail('mcp perms', JSON.stringify(pinfo?.perms || null).slice(0, 160));
   await api('/api/mcp/config', { method: 'POST', body: JSON.stringify({ perms: { pins: false } }) });
   const nopin = await rpc('tools/call', { name: 'add_map_pin', arguments: { name: 'x', place: '3200,3200' } });
-  if (!nopin.result?.isError || !/Kaartpins/.test(nopin.result?.content?.[0]?.text || '')) fail('mcp perms pins', (nopin.result?.content?.[0]?.text || '').slice(0, 160));
+  if (!nopin.result?.isError || !/Map pins/.test(nopin.result?.content?.[0]?.text || '')) fail('mcp perms pins', (nopin.result?.content?.[0]?.text || '').slice(0, 160));
   // Doelen: een plan toevoegen, afvinken, heropenen en verwijderen
   const call = async (name, args) => { const r = await rpc('tools/call', { name, arguments: args }); return { err: r.result?.isError, txt: r.result?.content?.[0]?.text || '' }; };
   const goalsNow = async () => (await api('/api/store/goals')).body || [];
@@ -95,6 +95,13 @@ async function apiChecks() {
     if (c1.err || !(await goalsNow()).find((g) => g.id === tg.id)?.doneAt) fail('mcp complete_goal', c1.txt.slice(0, 160));
     const c2 = await call('complete_goal', { id: tg.id, undo: true });
     if (c2.err || (await goalsNow()).find((g) => g.id === tg.id)?.doneAt) fail('mcp complete_goal undo', c2.txt.slice(0, 160));
+    const us = await call('update_goal_steps', { id: tg.id, done: ['Ensouled cloth'], add: ['Naar de bank'] });
+    const ug = (await goalsNow()).find((g) => g.id === tg.id);
+    if (us.err || !ug?.steps[0].done || ug.steps.length !== 6) fail('mcp update_goal_steps', us.txt.slice(0, 160));
+    const tb = await call('tick_rs3_bosses', { names: ['Vorago'] });
+    if (tb.err || !(await api('/api/store/rs3log')).body?.['rs3:speler']?.bosses?.includes('vorago')) fail('mcp tick_rs3_bosses', tb.txt.slice(0, 160));
+    const tu = await call('tick_rs3_bosses', { names: ['Vorago'], undo: true });
+    if (tu.err || (await api('/api/store/rs3log')).body?.['rs3:speler']?.bosses?.includes('vorago')) fail('mcp tick_rs3_bosses undo', tu.txt.slice(0, 160));
     const rm = await call('remove_goal', { id: tg.id });
     if (rm.err || (await goalsNow()).some((g) => g.id === tg.id)) fail('mcp remove_goal', rm.txt.slice(0, 160));
     const bad = await call('remove_goal', { id: 'bestaat-niet' });

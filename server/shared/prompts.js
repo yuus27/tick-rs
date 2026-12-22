@@ -7,8 +7,8 @@ export const arg = (v, d = '') => String(v ?? d).trim().slice(0, 120);
 export const TEMPLATES = {
   rs3_vandaag: {
     title: 'Wat zal ik vandaag in RS3 doen?',
-    description: 'Een plan voor vandaag op basis van je account, stappenplan, achievements en voortgang.',
-    text: () => 'Wat zal ik vandaag in RS3 doen? Kijk naar mijn account (get_account), waar ik ben in mijn stappenplan (pathway_next), welke achievements ik nu kan halen (rs3_achievements), hoe mijn week gaat (progress_compare) en wat er recent gebeurde (get_notifications). Geef 3 tot 5 concrete dingen, met waarom en hoe lang ongeveer.',
+    description: 'Een plan voor vandaag op basis van je account: quest, boss, goal, skillplek en geld.',
+    text: () => 'Wat zal ik vandaag in RS3 doen? Gebruik rs3_today voor mijn volgende quest, boss, goal, skillplek en geldmethode. Kies daaruit 3 tot 5 dingen die goed bij elkaar passen, met waarom en hoe ik er kom. Noem een tijd alleen als tick. die geeft.',
     vraag: () => 'Wat zal ik in mijn volgende RS3-sessie doen? Geef 3 tot 5 concrete dingen op basis van mijn account hieronder, met waarom en hoe lang ongeveer.',
   },
   skill_plan: {

@@ -303,7 +303,7 @@ function McpCard() {
       <div className="row wrap between" style={{ gap: 12 }}>
         <div className="col" style={{ gap: 2, maxWidth: 640 }}>
           <h3 className="h">AI-koppeling (MCP)</h3>
-          <span className="small muted">Laat een AI-app zoals Claude Desktop of de ChatGPT-desktopapp je tick.-data lezen: je account, quests, de wiki, GE-prijzen, money-making, diaries en je stappenplan. Werkt alleen op deze pc. Wat de AI mag wijzigen, zet je hieronder per onderwerp aan.</span>
+          <span className="small muted">Laat een AI-app zoals Claude Desktop of de ChatGPT-desktopapp je tick.-data lezen: je account, quest route, bosses, goals, de wiki, GE-prijzen en money-making. Werkt alleen op deze pc. Wat de AI mag wijzigen, zet je hieronder per onderwerp aan.</span>
         </div>
         <Toggle on={info.enabled} onChange={(v) => set({ enabled: v }, v ? 'AI-koppeling staat aan' : 'AI-koppeling staat uit')} label="AI-koppeling" />
       </div>

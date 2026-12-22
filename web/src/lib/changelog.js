@@ -3,6 +3,12 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.28.0', title: 'Je AI weet nu alles wat tick. weet', items: [
+    { icon: 'chat', text: 'Vraag Claude of ChatGPT "wat zal ik doen?". Je AI krijgt in één keer je volgende quest, boss, goal, skillplek en geldmethode.', to: '#/settings' },
+    { icon: 'sword', text: 'Je AI kent nu ook je Boss ladder, Quest route, Titles, Patch impact en de plekken om te skillen, met de lodestone die het dichtst bij is.', to: '#/bosses' },
+    { icon: 'check', text: 'Je AI kan bosses, titles en stappen van een goal afvinken, en items van je watchlist halen. Dat valt onder de rechten die je al had: staat Pathway, Goals of Watchlist aan, dan mag dit nu ook. Alles is terug te draaien.', to: '#/settings' },
+    { icon: 'spark', text: 'De koppeling gebruikt minder tokens: de uitleg is een kwart korter, terwijl er tien tools bij zijn gekomen.' },
+  ] },
   { v: '0.27.0', title: 'De nieuwe kaart', items: [
     { icon: 'map', text: 'De kaart is helemaal nieuw. Onderin kies je wat je wilt zien: For you, Quests, Bosses, Skilling, Travel of Everything.', to: '#/map' },
     { icon: 'quest', text: 'Je quest route staat nu op de kaart: genummerd, met de lodestone die het dichtst bij is.', to: '#/map?lens=quests' },

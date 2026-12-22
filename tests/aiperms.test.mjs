@@ -21,7 +21,7 @@ test('migratie: de oude schakelaar "AI mag toevoegen" wordt alles aan of alles u
 test('elke schrijf-tool hoort bij een onderwerp', () => {
   const topics = new Set(AI_TOPICS.map(([k]) => k));
   for (const [tool, t] of Object.entries(TOOL_TOPIC)) assert.ok(topics.has(t), `${tool} → ${t}`);
-  assert.equal(Object.keys(TOOL_TOPIC).length, 15);
+  assert.equal(Object.keys(TOOL_TOPIC).length, 19);
 });
 
 test('AI-wijzigingen: toepassen en daarna terugdraaien geeft de oude stand', () => {

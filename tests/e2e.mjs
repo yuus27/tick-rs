@@ -191,6 +191,32 @@ try {
     if (await mp.waitForSelector('.pm-side li', { timeout: 15000 }).catch(() => null) == null) fail('kaart', 'boss heeft geen "Zo kom je er"');
     await mp.close();
   }
+  // Dynamisch Overzicht: tegels, "niet vandaag", eigen plek per pagina, en de sfeer aan en uit
+  {
+    await seed('rs3'); await put('rs3log', {});
+    const hp = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    hp.on('pageerror', (e) => fail('overzicht', `JS-fout: ${String(e.message || e).slice(0, 200)}`));
+    const need = async (sel, what) => { if (await hp.waitForSelector(sel, { timeout: 15000 }).catch(() => null) == null) fail('overzicht', what); };
+    const scene = () => hp.locator('.v3-place').getAttribute('data-scene');
+    const saved = await api('/api/store/sessions'); await put('sessions', { active: null, history: [] });
+    await hp.goto(`${BASE}/#/`); await hp.reload();
+    await need('.v3-ideas button.on', 'geen tegels'); await hp.waitForTimeout(2500);
+    if (await hp.locator('.v3-ideas button').count() !== 4) fail('overzicht', 'er horen vier tegels te staan');
+    const before = await scene(), title = await hp.textContent('.v3-lead h1');
+    await hp.click('.v3-ideas button:not(.on)'); await hp.waitForTimeout(700);
+    if (await scene() === before || await hp.textContent('.v3-lead h1') === title) fail('overzicht', 'een andere tegel verandert plek of titel niet');
+    const name = await hp.textContent('.v3-ideas button.on b');
+    await hp.click('.v3-lead button:text-is("Niet vandaag")'); await hp.waitForTimeout(700);
+    if ((await hp.locator('.v3-ideas button b').allTextContents()).includes(name)) fail('overzicht', '"Niet vandaag" laat het idee staan');
+    if (await hp.locator('.v3-place canvas').count() !== 1) fail('overzicht', 'geen deeltjes bij Beweging aan');
+    await hp.goto(`${BASE}/#/bosses/kril`); await need('.v3-place[data-scene="boss:kril"]', 'een boss krijgt niet zijn eigen plek');
+    await hp.goto(`${BASE}/#/skills/Magic`); await need('.v3-place[data-scene="skill:Magic"]', 'een skill krijgt niet zijn eigen plek');
+    await hp.goto(`${BASE}/#/settings`); await need('[aria-label="Beweging"]', 'geen schakelaar voor beweging');
+    for (const l of ['Beweging', 'Seizoenen']) await hp.click(`[aria-label="${l}"]`);
+    await hp.goto(`${BASE}/#/`); await need('.v3-place[data-season="uit"]', 'seizoenen gaan niet uit');
+    if (await hp.locator('.v3-place canvas').count()) fail('overzicht', 'deeltjes blijven bij Beweging uit');
+    await hp.close(); await put('sessions', saved.body || { active: null, history: [] });
+  }
   // Boss prep: stijl kiezen, gear afvinken en een drop in je collection zetten blijft bewaard
   {
     await seed('rs3'); await put('rs3log', {}); await put('gear', {});

@@ -14,9 +14,13 @@ import AutoSession from './components/AutoSession.jsx';
 import LevelWatcher from './components/LevelWatcher.jsx';
 import GoalWatcher from './components/GoalWatcher.jsx';
 import LimitWatcher from './components/LimitWatcher.jsx';
-import TopNav, { hideImg } from './components/v3/TopNav.jsx';
+import TopNav from './components/v3/TopNav.jsx';
 import { useFocus } from './lib/useFocus.js';
-import { isV3, placeOf, artUrl } from './lib/places.js';
+import { isV3, fixedPlace } from './lib/places.js';
+import { routeScene } from './lib/world.js';
+import { useSceneOverride } from './lib/scene.js';
+import World from './components/v3/World.jsx';
+import Moments from './components/v3/Moments.jsx';
 import { MusicEngine } from './components/Music.jsx';
 import Watcher from './components/Watcher.jsx';
 import AskClaudeDialog from './components/AskClaude.jsx';
@@ -147,9 +151,12 @@ export default function App() {
   const { ready, cfg, game, toasts, settings, dismissToast } = useApp();
   const route = useRoute();
   const v3 = isV3(settings);
-  const place = placeOf(route.parts[0]).key;
-  const { place: skillPlace } = useFocus();
-  const colors = themeColors(settings, game, cfg, route.parts[0], skillPlace);
+  const { skill: focusSkill } = useFocus();
+  // De plek: wat de pagina zelf kiest, en anders wat bij de pagina hoort. Een vaste plek uit Instellingen wint overal van je skill.
+  const chosen = useSceneOverride();
+  const fixed = game === 'rs3' ? fixedPlace(settings) : null;
+  const scene = chosen && !(fixed && route.parts[0]) ? chosen : routeScene({ game, parts: route.parts, skill: focusSkill, fixed });
+  const colors = themeColors(settings, game, cfg, scene);
 
   // useLayoutEffect: de kleuren staan er al vóór het tekenen, zodat een overgang (View Transition) het nieuwe thema vastlegt
   useLayoutEffect(() => {
@@ -214,7 +221,7 @@ export default function App() {
       <MusicEngine section={route.parts[0] || ''} />
       {!v3 && <div className="ambient" aria-hidden="true"><div className="orb a" /><div className="orb b" /><div className="grain" /></div>}
       <div className="shell">
-        {v3 && !['questroute', 'wrapped', 'map', 'patch'].includes(section) && <div className={`v3-place ${['', 'skills', 'bosses'].includes(section) ? 'tall' : ''}`} aria-hidden="true"><img key={artUrl(game, place, skillPlace)} src={artUrl(game, place, skillPlace)} alt="" onError={hideImg} /></div>}
+        {v3 && !['questroute', 'wrapped', 'map', 'patch'].includes(section) && <World scene={scene} tall={['', 'skills', 'bosses'].includes(section)} alive={section === '' || (!!route.parts[1] && ['skills', 'bosses', 'quests'].includes(section))} home={section === ''} />}
         {!v3 && <Sidebar section={section} />}
         <div className="content">
           {v3 ? <TopNav section={section} /> : <Topbar />}
@@ -232,8 +239,9 @@ export default function App() {
       <AiSync />
       <AskClaudeDialog />
       <WealthWatcher />
+      {v3 && <Moments />}
       <div className="toasts" aria-live="polite">
-        {toasts.map((t) => t.kind === 'milestone' ? (
+        {toasts.filter((t) => !(v3 && t.kind === 'milestone')).map((t) => t.kind === 'milestone' ? (
           <div key={t.id} className="toast milestone" role="status">
             <span className="ms-glow" aria-hidden="true">{t.img && <img src={t.img} alt="" referrerPolicy="no-referrer" />}</span>
             <span className="col" style={{ gap: 2 }}><span className="ms-eyebrow">{t.eyebrow || 'Level-up'}</span><span className="ms-title">{t.msg}</span>{t.sub && <span className="small muted">{t.sub}</span>}</span>

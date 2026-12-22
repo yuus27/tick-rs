@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { SKILL_PLACES } from './shared/skillplaces.js';
 import { RS3_BOSSES } from './shared/rs3bosses.js';
+import { BOSS_PLACES } from './shared/bossplaces.js';
 
 const RS3 = 'https://runescape.wiki/images/', OSRS = 'https://oldschool.runescape.wiki/images/';
 export const ART = {
@@ -12,6 +13,7 @@ export const ART = {
   'osrs-vandaag': [OSRS, 'Prifddinas.png'], 'osrs-geld': [OSRS, 'Grand_Exchange.png'], 'osrs-avontuur': [OSRS, 'Darkmeyer.png'], 'osrs-skills': [OSRS, 'Farming_Guild.png'],
   'osrs-held': [OSRS, 'TzKal-Zuk.png'],
   ...Object.fromEntries(RS3_BOSSES.map((b) => [`rs3-boss-${b.key}`, [RS3, b.img]])),
+  ...Object.fromEntries(Object.entries(BOSS_PLACES).map(([k, [img]]) => [`rs3-bossplek-${k}`, [RS3, img]])),
   ...Object.fromEntries(Object.entries(SKILL_PLACES).flatMap(([s, p]) => [[`rs3-skill-${s.toLowerCase()}`, [RS3, p.img]], ...(p.fig ? [[`rs3-figuur-${s.toLowerCase()}`, [RS3, p.fig]]] : [])])),
 };
 const MAX = 12 * 1024 * 1024;

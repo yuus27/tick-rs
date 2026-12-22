@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useApp, acctKey } from '../lib/store.jsx';
 import { short, nl } from '../lib/format.js';
-import { timeline, compare, records, story, wealthBetween, goalsBetween, dropsBetween, threeWay } from '../lib/progress.js';
+import { timeline, compare, lastActive, records, story, wealthBetween, goalsBetween, dropsBetween, threeWay } from '../lib/progress.js';
 import { usePriceBook, priceOf } from '../lib/pricebook.js';
 import { kindOf, dropItem } from '../lib/advlog.js';
 import { PageHead, Empty, Skel, SkillIcon, Icon, delay } from '../components/ui.jsx';
@@ -163,18 +163,23 @@ export default function Progress() {
   const log = advlog?.[acctKey(game, rsn)] || null;
   // Met het Adventurer's Log (RS3) verdeelt tick. XP uit een periode zonder metingen over de juiste dagen
   const tl = useMemo(() => (fresh ? timeline(xphist, game, rsn, skills, Date.now(), Array.isArray(log) ? log : null) : []), [xphist, game, rsn, skills, fresh, log]);
-  const c = useMemo(() => (tl.length ? compare(kind, { tl, game, log: Array.isArray(log) ? log : null, sessions: hist }) : null), [tl, kind, game, log, hist]);
+  const [empty, setEmpty] = useState(false); // toch de lege periode van nu bekijken
+  const fresh0 = useMemo(() => (tl.length ? compare(kind, { tl, game, log: Array.isArray(log) ? log : null, sessions: hist }) : null), [tl, kind, game, log, hist]);
+  // Nog niets gedaan deze dag, week of maand? Dan laat tick. de laatste periode zien waarin je wel speelde
+  const past = useMemo(() => (fresh0 && !fresh0.cur ? lastActive(kind, { tl, game, log: Array.isArray(log) ? log : null, sessions: hist }) : null), [fresh0, tl, kind, game, log, hist]);
+  const c = past && !empty ? past : fresh0;
   const rec = useMemo(() => records(tl), [tl]);
-  const s = c ? story(c, rec) : null;
+  const quiet = { day: 'Vandaag nog niet gespeeld', week: 'Deze week nog niet gespeeld', month: 'Deze maand nog niet gespeeld' }[kind];
+  const s = !c ? null : c.past ? { headline: quiet, text: `Dit is ${c.P.curName.toLowerCase()}, ${c.P.range}: ${K(c.cur)} XP en ${nl(c.levels.cur)} ${c.levels.cur === 1 ? 'level' : 'levels'}.${c.perSkill[0]?.cur ? ` De meeste XP ging naar ${c.perSkill[0].skill}.` : ''}` } : story(c, rec);
   // Het grote getal: tegen heel de vorige periode als je die al voorbij bent, anders tegen hetzelfde moment
   const beat = c && c.prev > 0 && c.cur >= c.prev;
   const ratio = !c || !c.cur ? null : beat ? c.cur / c.prev : c.prevSoFar > 0 ? c.cur / c.prevSoFar : null;
-  const atLbl = c?.P.kind === 'day' ? 'Gisteren rond nu' : `${c?.P.prevName} tot nu`;
+  const atLbl = c?.past ? 'Toen' : c?.P.kind === 'day' ? 'Gisteren rond nu' : `${c?.P.prevName} tot nu`;
   const ahead = c && c.prevSoFar != null && c.cur != null ? c.cur - c.prevSoFar : null;
   // GP, gehaalde doelen en (RS3) drops in dezelfde periodes
   const extra = useMemo(() => {
     if (!c) return null;
-    const now = Date.now();
+    const now = c.past ? c.P.curEdges[c.P.curEdges.length - 1] - 1 : Date.now();
     const owner = acctKey(game, rsn);
     const w = rsn ? wealth?.[owner] : null;
     const mine = (goals || []).filter((g) => g.game === game && (!g.owner || g.owner === owner));
@@ -218,7 +223,7 @@ export default function Progress() {
                 <span className="rsp-kicker">{c.P.kicker}</span>
                 <h2 className="rsp-headline">{s.headline}</h2>
                 <p style={{ margin: 0, lineHeight: 1.55 }}>{s.text}</p>
-                <div className="row"><AskButton ask={() => ({ ...ask(), vraag: `Wat ging goed en wat minder ${periodName}?` })} label={`Wat ging goed of slecht ${periodName}?`} /></div>
+                <div className="row wrap" style={{ gap: 10 }}>{past && <button type="button" className="btn sm" onClick={() => setEmpty(!empty)}>{empty ? `Toon ${past.P.curName.toLowerCase()}` : `Toon toch ${periodName}`}</button>}<AskButton ask={() => ({ ...ask(), vraag: `Wat ging goed en wat minder ${periodName}?` })} label={`Wat ging goed of slecht ${periodName}?`} /></div>
               </div>
               {ratio != null && c.cur > 0 && (
                 <div className="rsp-mult">

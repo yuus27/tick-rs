@@ -1,0 +1,30 @@
+// RS3: de plek waar je elke boss vindt, als achtergrond voor zijn pagina en het Overzicht.
+// [plaatje op de wiki, accent, ondergrond, sfeer]. Osseous en Arch-Glacor hebben op de wiki geen bruikbaar beeld: die krijgen War's Retreat.
+const HEART = 'Heart_of_Gielinor_Encampment.png', KINGS = 'Dagannoth_Kings_lair.png';
+export const BOSS_PLACES = {
+  mole: ['Falador_Mole_Lair.png', '#e6bd86', '#140e08', 'dust'],
+  kbd: ['KBD_lair.png', '#ffb25c', '#180a06', 'ember'],
+  kq: ["Kalphite_Queen's_lair.png", '#ffa98a', '#180b07', 'dust'],
+  rex: [KINGS, '#9ed3e0', '#07141a', 'mist'], prime: [KINGS, '#9ed3e0', '#07141a', 'mist'], supreme: [KINGS, '#9ed3e0', '#07141a', 'mist'],
+  hermod: ['The_Spirit_of_War.png', '#6fe6b4', '#04120f', 'mist'],
+  graardor: ['Graardor_boss_room.png', '#86e0c8', '#06120f', 'torch'],
+  zilyana: ['Zilyana_boss_room.png', '#9be4ec', '#061316', 'torch'],
+  kree: ["Kree'arra_boss_room.png", '#8fd8f2', '#06131a', 'torch'],
+  kril: ["K'ril_boss_room.png", '#ff9c8e', '#150a0c', 'ember'],
+  qbd: ['QBD_Arena.png', '#8ce8cf', '#04140f', 'ember'],
+  corp: ["Corporeal_Beast's_Lair.png", '#dcc6a4', '#110d08', 'dust'],
+  helwyr: ["Seren's_Encampment.png", '#9fc8ff', '#0a1424', 'spark'],
+  vindicta: [HEART, '#ecd49c', '#15100a', 'dust'], gregorovic: [HEART, '#d9c8e8', '#130f16', 'dust'], furies: [HEART, '#ffab98', '#170d0a', 'dust'],
+  magister: ['Sophanem_Slayer_Dungeon.png', '#ffd08a', '#181007', 'dust'],
+  kk: ['Exiled_Kalphite_Hive.png', '#ffb088', '#190d07', 'dust'],
+  nex: ["Nex's_chamber.png", '#8fe8d4', '#05120f', 'mist'],
+  araxxor: ['Araxyte_Hive.png', '#d6e06a', '#0c1005', 'mist'],
+  kerapac: ["Kerapac's_laboratory.png", '#ffa9b4', '#190a0d', 'spark'],
+  raksha: ['Raksha_arena.png', '#b3b6ff', '#0c0c1a', 'mist'],
+  telos: ['Heart_of_Gielinor_skybox.png', '#92cfff', '#05122a', 'spark'],
+  vorago: ['Phase_5_Vorago_arena.png', '#97e2a0', '#06130b', 'mist'],
+  rasial: ["Rasial's_Citadel_(interior).png", '#72ecb0', '#041210', 'mist'],
+  solak: ['The_Lost_Grove.png', '#a8cdff', '#0a1626', 'spark'],
+  zamorak: ['The_Zamorakian_Undercity.png', '#ff9a94', '#170809', 'ember'],
+  zuk: ['TzKal-Zuk_arena.png', '#ffb266', '#1b0a05', 'ember'],
+};

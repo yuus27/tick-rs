@@ -1,3 +1,4 @@
+import { sinceAtOf } from './visit.js';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { withTransition } from './motion.js';
 import { storeGet, storePut, playerApi } from './api.js';
@@ -88,9 +89,10 @@ export function AppProvider({ children }) {
       Object.assign(next, mig.next);
       for (const k of mig.changed) storePut(k, next[k]).catch(() => {});
       setPrevVisit(next.settings.lastVisit);
+      const sinceAt = sinceAtOf(next.settings); // vergelijkpunt voor "Sinds je vorige bezoek"
       const today = new Date().toISOString().slice(0, 10);
       const days = Array.from(new Set([...(next.settings.days || []), today])).sort().slice(-180);
-      next.settings = { ...next.settings, lastVisit: Date.now(), days };
+      next.settings = { ...next.settings, lastVisit: Date.now(), sinceAt, days };
       setData(next);
       setReady(true);
       storePut('settings', next.settings).catch(() => {});
@@ -254,7 +256,7 @@ export function AppProvider({ children }) {
 
   const value = {
     ready, ...data, goals, allGoals: data.goals || [], sessions, pathway, update, toast, toasts, dismissToast, notify,
-    game, cfg, rsn, prevVisit,
+    game, cfg, rsn, prevVisit, sinceAt: data.settings.sinceAt || null,
     setGame: (g) => withTransition(() => update('settings', (s) => ({ ...s, game: g }))),
     player, levels, loadPlayer, pushHistory,
     questMap, questSource, manualQuests, setQuest, setQuestsBulk,

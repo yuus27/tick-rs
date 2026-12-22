@@ -242,6 +242,25 @@ export function compare(kind, { tl, game, log, sessions, now = Date.now() }) {
   };
 }
 
+// Is de huidige dag, week of maand nog leeg, dan de laatste periode waarin je wel speelde (hooguit een jaar terug)
+const PAST = { day: ['Je laatste speeldag', 'De dag ervoor', 'de dag ervoor', 'hele dag ervoor'], week: ['Je laatste actieve week', 'De week ervoor', 'de week ervoor', 'hele week ervoor'], month: ['Je laatste actieve maand', 'De maand ervoor', 'de maand ervoor', 'hele maand ervoor'] };
+export function lastActive(kind, opts) {
+  const now = opts.now ?? Date.now();
+  let end = periodOf(kind, now).cur;
+  const first = opts.tl?.[0]?.t ?? now;
+  for (let i = 0; i < (kind === 'day' ? 366 : kind === 'week' ? 53 : 12) && end > first; i++) {
+    const p = periodOf(kind, end - 1);
+    if (gainBetween(opts.tl, p.cur, end - 1)?.total > 0) {
+      const c = compare(kind, { ...opts, now: end - 1 });
+      const [curName, prevName, vsShort, full] = PAST[kind];
+      const range = kind === 'day' ? new Date(p.cur).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' }) : kind === 'week' ? c.P.range : c.P.curName.toLowerCase();
+      return { ...c, past: true, P: { ...c.P, curName, prevName, vsShort, full, range, kicker: `${range}`.toUpperCase() } };
+    }
+    end = p.cur;
+  }
+  return null;
+}
+
 // ---------- records ----------
 // Beste dag, week en maand sinds tick. meet, en je langste en huidige reeks dagen met XP
 export function records(tl, now = Date.now()) {

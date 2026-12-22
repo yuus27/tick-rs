@@ -32,7 +32,14 @@ tick. leest alleen openbare gegevens en doet niets in de game. Het is geen bot e
 
 ## Wat kan tick.?
 
-Elk deel van tick. is een plek in Gielinor, met een eigen beeld en kleur. In RS3 volgt het overzicht de skill waar je mee bezig bent. Alles hieronder werkt voor beide games, tenzij er RS3 of OSRS bij staat.
+Elk deel van tick. is een plek in Gielinor, met een eigen beeld en kleur. Alles hieronder werkt voor beide games, tenzij er RS3 of OSRS bij staat.
+
+### Een app die met je meebeweegt (RS3)
+
+- **Overview**: de titel vertelt wat nu het belangrijkste is, met de reden erbij: verder waar je bleef, een level dat dichtbij is, je volgende quest of boss, of een update die jouw goals raakt. Geen zin? Klik op "Niet vandaag".
+- **Sinds je vorige bezoek**: je XP, wealth, prijzen en behaalde goals sinds de laatste keer dat je keek.
+- **Een eigen plek voor alles**: skills, bosses en quests nemen hun eigen achtergrond en kleur mee.
+- **Dag, nacht en seizoenen**: het licht volgt je klok en het jaar kleurt mee, van kerst en oud en nieuw tot zomer en Halloween. Uitzetten kan bij **Instellingen → Sfeer**.
 
 ### Bosses, quests en titles
 

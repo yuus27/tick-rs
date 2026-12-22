@@ -3,6 +3,13 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.30.0', title: 'Een Overview die met je meebeweegt', items: [
+    { icon: 'spark', text: 'De titel kiest nu wat op dit moment belangrijk is: verder waar je bleef, een level dat dichtbij is, je volgende quest of boss, of een update die jouw goals raakt. De reden staat er altijd bij.', to: '#/' },
+    { icon: 'target', text: 'Vier ideeën om uit te kiezen. Geen zin? Klik op "Niet vandaag" en er komt iets anders.', to: '#/' },
+    { icon: 'map', text: 'De app neemt de sfeer over van wat je doet: elke skill, boss en quest heeft zijn eigen plek en kleur.', to: '#/bosses/graardor' },
+    { icon: 'star', text: 'Dag en nacht op je eigen klok, en zeven seizoenen: van kerst en vuurwerk met oud en nieuw tot zomer en Halloween. Liever rustig? Zet het uit bij Sfeer in Instellingen.', to: '#/settings' },
+    { icon: 'chart', text: 'Nieuw: "Sinds je vorige bezoek". En is je week nog leeg, dan laat Progress je laatste actieve week zien.', to: '#/progress' },
+  ] },
   { v: '0.29.1', title: 'Een beter gear-voorstel', items: [
     { icon: 'shield', text: 'Weet tick. nog niet welke gear je hebt, dan stelt Boss prep nu één complete set voor in plaats van losse stukken. Heb je al een paar stukken, dan vult hij die set aan.', to: '#/bosses' },
     { icon: 'check', text: 'Gear die alleen in Daemonheim werkt en Golden- en Forsaken-varianten staan niet meer in de keuzelijst.' },

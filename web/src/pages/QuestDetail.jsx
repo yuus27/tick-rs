@@ -10,6 +10,10 @@ import { href } from '../lib/router.js';
 import { normTitle } from '../lib/format.js';
 import { questStarts } from '../lib/map.js';
 import { isV3 } from '../lib/places.js';
+import { useScene } from '../lib/scene.js';
+import { questScene } from '../lib/world.js';
+import { rs3Data } from '../lib/rs3cost.js';
+import { wikiFile } from '../lib/theme.js';
 import PlaceMap from '../components/PlaceMap.jsx';
 
 function annotate(el, pq, isQuest) {
@@ -29,6 +33,10 @@ export default function QuestDetail({ title }) {
   const v3 = isV3(settings);
   const starts = useAsync(() => questStarts(game), [game], { enabled: v3 });
   const pq = questMap;
+  // Een RS3-quest krijgt de sfeer van zijn eigen plaatje
+  const shots = useAsync(() => rs3Data('quests'), [game], { enabled: v3 && game === 'rs3' });
+  const shot = (shots.data?.quests || []).find((q) => q.n.toLowerCase() === String(title).toLowerCase())?.im;
+  useScene(game === 'rs3' && shot ? questScene(title, wikiFile('rs3', shot)) : null);
 
   const page = useAsync(async () => {
     const p = await parsePage(game, title);

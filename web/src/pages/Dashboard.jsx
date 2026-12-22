@@ -93,7 +93,7 @@ export default function Dashboard() {
   const combat = !p ? null : game === 'osrs' ? osrsCombat(levels) : (p.combat || rs3Combat(levels));
   const qDone = p?.quests || (manualQuests && Object.keys(questMap).length) ? Object.values(questMap).filter((v) => v === 'done').length : null;
   const qTotal = p?.quests ? Object.keys(p.quests).length : null;
-  const myGoals = (goals || []).filter((g) => g.game === game).slice(0, 4);
+  const myGoals = (goals || []).filter((g) => g.game === game);
   const v3 = isV3(settings);
   const hasGp = v3 || myGoals.some((g) => g.type === 'gp' || g.type === 'item');
   const book = usePriceBook(hasGp ? game : null);
@@ -109,7 +109,7 @@ export default function Dashboard() {
   const hpName = game === 'rs3' ? 'Constitution' : 'Hitpoints';
 
   // Voortgang per doel (gedeeld door "Je volgende stap" en de doelenlijst)
-  const goalRows = myGoals.map((g) => {
+  const allRows = myGoals.map((g) => {
     let prog = 0, label = '', sub = '';
     if (g.type === 'skill') {
       const s = skills.find((x) => x.name === g.skill);
@@ -135,6 +135,7 @@ export default function Dashboard() {
     const to = g.type === 'skill' ? href('skills', g.skill) : g.type === 'gp' || g.type === 'item' ? href('wealth') : href('quests', g.title);
     return { g, prog, label, sub, to };
   });
+  const goalRows = allRows.slice(0, 4);
   const nextGoal = [...goalRows].filter((r) => r.prog < 1).sort((a, b) => b.prog - a.prog)[0] || null;
 
   const ask = () => ({
@@ -159,7 +160,7 @@ export default function Dashboard() {
 
   if (v3) {
     const notice = !rsn ? <Onboarding /> : player.error ? <p className="v3-note">{player.error.status === 404 ? <>{rsn} staat niet in de {cfg.short}-hiscores. <a href="#/settings">Pas je RSN aan</a></> : <>De {cfg.short}-hiscores zijn even niet bereikbaar. <button type="button" className="btn sm" onClick={loadPlayer}>Probeer opnieuw</button></>}</p> : null;
-    return <V3Home {...{ nextGoal, goalRows, skills, views, closest, wnow, flips, updates, notice }} />;
+    return <V3Home {...{ goalRows, allRows, skills, views, wnow, flips, updates, notice }} />;
   }
 
   return (

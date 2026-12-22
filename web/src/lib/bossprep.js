@@ -139,7 +139,7 @@ export function assess({ x, prep, levels, style, doll = null, owned = new Set() 
   const c = [];
   const add = (id, st, title, text, extra = {}) => c.push({ id, st, title, text, ...extra });
 
-  for (const r of x.skills) add(`skill:${r.s}`, r.ok ? 'ok' : 'no', `${r.s} ${r.have}`, r.ok ? `Je hebt ${r.l} nodig om binnen te komen` : `Je hebt ${r.l} nodig${b.noBoost ? ', en boosten kan hier niet' : ' om binnen te komen'}`, { hard: true, skill: r.s, need: r.l });
+  for (const r of x.skills) add(`skill:${r.s}`, r.ok ? 'ok' : 'no', `${r.s} ${r.have}`, r.ok ? `Je hebt ${r.l} nodig om binnen te komen` : `Je hebt ${r.l} nodig${b.noBoost ? ', en boosten kan hier niet' : ' om binnen te komen'}`, { hard: true, skill: r.s, need: r.l, have: r.have });
   for (const q of x.quests) {
     // Is je profiel niet openbaar, dan vink je de quest zelf af
     const self = q.ok == null && owned.has(questKey(q.q));
@@ -150,17 +150,17 @@ export function assess({ x, prep, levels, style, doll = null, owned = new Set() 
   // Het advies van de wiki: geen harde eis, wel een goede maatstaf
   if (rec.combat) {
     const cb = rs3Combat(levels);
-    add('combat', cb >= rec.combat ? 'ok' : cb >= rec.combat - 10 ? 'soft' : 'no', `Combat level ${cb}`, cb >= rec.combat ? `De wiki raadt ${rec.combat} aan` : `De wiki raadt ${rec.combat} aan`, { need: rec.combat, skill: STYLE_TRAIN[style] });
+    add('combat', cb >= rec.combat ? 'ok' : cb >= rec.combat - 10 ? 'soft' : 'no', `Combat level ${cb}`, cb >= rec.combat ? `De wiki raadt ${rec.combat} aan` : `De wiki raadt ${rec.combat} aan`, { need: rec.combat, skill: STYLE_TRAIN[style], have: cb });
   }
   for (const [s, l] of Object.entries(rec.levels || {})) {
     if (x.skills.some((r) => r.s === s) || have(s) >= l) continue;
-    add(`rec:${s}`, have(s) >= l - 10 ? 'soft' : 'no', `${s} ${have(s)}`, `De wiki raadt ${l} aan`, { skill: s, need: l });
+    add(`rec:${s}`, have(s) >= l - 10 ? 'soft' : 'no', `${s} ${have(s)}`, `De wiki raadt ${l} aan`, { skill: s, need: l, have: have(s) });
   }
   if (rec.prayer || rec.protect) {
     const pr = PROTECT[rec.protect] || PROTECT.all;
     const want = Math.max(rec.prayer || 0, pr[1]);
     const h = have('Prayer');
-    add('prayer', h >= want ? 'ok' : h >= pr[1] ? 'soft' : 'no', `Prayer ${h}`, h >= want ? `Genoeg voor ${pr[0]}` : h >= pr[1] ? `Genoeg voor ${pr[0]}. De wiki raadt ${want} aan` : `Je hebt ${pr[1]} nodig voor ${pr[0]}`, { skill: 'Prayer', need: h >= pr[1] ? want : pr[1] });
+    add('prayer', h >= want ? 'ok' : h >= pr[1] ? 'soft' : 'no', `Prayer ${h}`, h >= want ? `Genoeg voor ${pr[0]}` : h >= pr[1] ? `Genoeg voor ${pr[0]}. De wiki raadt ${want} aan` : `Je hebt ${pr[1]} nodig voor ${pr[0]}`, { skill: 'Prayer', need: h >= pr[1] ? want : pr[1], have: h });
   }
   if (doll) {
     const row = (id, tier, can, want, label) => {
@@ -191,6 +191,12 @@ export function recOf(b, prep) {
   if (own.protect) rec.protect = own.protect;
   for (const k of own.skip || []) delete rec[k];
   return rec;
+}
+
+// Hetzelfde oordeel zonder je gear: alleen wat je met je levels zou kunnen dragen (voor het Overzicht)
+export function quickJudge(x, prep, levels, prefer = null) {
+  const style = pickStyle(styleOptions(x.b, prep, levels), prefer);
+  return assess({ x, prep, levels, style, doll: { weaponTier: null, armourTier: null, canWeapon: styleLevel(levels, style), canArmour: levels?.Defence ?? 1 } });
 }
 
 export const VERDICT = { ready: 'Je bent er klaar voor', almost: 'Bijna klaar', check: 'Je levels kloppen', no: 'Nog niet klaar' };

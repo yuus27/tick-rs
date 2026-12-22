@@ -445,11 +445,21 @@ export default function Settings() {
       </section>
       {isV3(settings) && (
         <section className="card row wrap between" style={{ gap: 16 }}>
-          <div className="col" style={{ gap: 4, maxWidth: 640 }}><h3 className="h">Jouw plek in RS3</h3><span className="small muted">Automatisch volgt het beeld van Today de skill waar je mee bezig bent: je skill-doel, of anders wat je het laatst trainde. Kies een vaste plek als je er één het mooist vindt.</span></div>
+          <div className="col" style={{ gap: 4, maxWidth: 640 }}><h3 className="h">Jouw plek in RS3</h3><span className="small muted">Automatisch volgt het beeld wat je doet: de skill die je traint, of de boss of quest die je bekijkt. Kies een vaste plek als je er één het mooist vindt.</span></div>
           <select className="input" style={{ width: 300 }} aria-label="Jouw plek in RS3" value={fixedPlace(settings) || 'auto'} onChange={(e) => update('settings', (s) => ({ ...s, place: e.target.value }))}>
             <option value="auto">Automatisch</option>
             {Object.entries(SKILL_PLACES).map(([s, p]) => <option key={s} value={s}>{p.place} ({s})</option>)}
           </select>
+        </section>
+      )}
+      {isV3(settings) && (
+        <section className="card col" style={{ gap: 14 }}>
+          <h3 className="h">Sfeer</h3>
+          {[['motion', 'Beweging', 'Sneeuw, vonken, mist en een groot moment bij een level-up. Stopt vanzelf als je tick. niet voor je hebt.', settings.motion !== 'rust', (v) => (v ? 'dyn' : 'rust')],
+            ['daylight', 'Dag en nacht', 'Het licht volgt je eigen klok.', settings.daylight !== false, (v) => v],
+            ['seasons', 'Seizoenen', 'Van kerst en oud en nieuw tot zomer en Halloween, op de datum.', settings.seasons !== false, (v) => v]].map(([k, l, t, on, to]) => (
+            <div key={k} className="row between" style={{ gap: 16 }}><span className="col" style={{ gap: 2 }}><b>{l}</b><span className="small muted">{t}</span></span><Toggle on={on} onChange={(v) => update('settings', (s) => ({ ...s, [k]: to(v) }))} label={l} /></div>
+          ))}
         </section>
       )}
       {!isV3(settings) && <ThemeCard />}

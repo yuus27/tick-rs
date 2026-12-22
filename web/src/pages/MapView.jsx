@@ -13,7 +13,16 @@ import { mapMeta, questStarts, teleportsOf, mapPoints, locatePage, planRoute, re
 import { questStatus, searchWiki } from '../lib/wiki.js';
 import { howToGet, missingText, fmtSecs, checkReq } from '../lib/howto.js';
 import { Icon, PageHead, ErrorBox, Skel, Toggle } from '../components/ui.jsx';
-import { navigate } from '../lib/router.js';
+import { navigate, href } from '../lib/router.js';
+import { isV3 } from '../lib/places.js';
+import { wikiFile } from '../lib/theme.js';
+import { useQuestPlan } from '../lib/useQuestPlan.js';
+import { useBosses } from '../lib/useBosses.js';
+import { bossName } from '../lib/bosses.js';
+import { useFocus } from '../lib/useFocus.js';
+import { optimalRoute } from '../lib/wiki.js';
+import { lensesOf, lensLayers, REGIONS, SKILL_SPOTS, spotLabel, wayTo, spotsNear, bestResource, placeName, islandAt } from '../lib/mapplaces.js';
+import MapLens, { wayText } from '../components/MapLens.jsx';
 
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
@@ -55,7 +64,8 @@ const loadPrefs = () => { try { return { ...DEFAULT_ON, ...JSON.parse(localStora
 const PIN_COLORS = ['#F07A68', '#5FD3A4', '#7FCBFF', '#E9B85A', '#B9A2FF'];
 
 export default function MapView({ query }) {
-  const { game, cfg, questMap, levels, pins: allPins, lodestones: allLodes, rsn, update, toast } = useApp();
+  const { game, cfg, questMap, levels, player, pins: allPins, lodestones: allLodes, rsn, update, toast, settings } = useApp();
+  const v3 = isV3(settings);
   const meta = useAsync(() => mapMeta(game), [game]);
   const starts = useAsync(() => questStarts(game), [game]);
   const teles = useAsync(() => teleportsOf(game), [game]);
@@ -67,7 +77,14 @@ export default function MapView({ query }) {
 
   const [mapId, setMapId] = useState(null);
   const [plane, setPlane] = useState(0);
-  const [on, setOn] = useState(loadPrefs);
+  const [prefs, setOn] = useState(loadPrefs);
+  // Nieuwe kaart: een lens bepaalt wat je ziet; "Everything" gebruikt je eigen lagen
+  const [lensRaw, setLensRaw] = useState(() => { try { return localStorage.getItem('tick.maplens') || 'you'; } catch { return 'you'; } });
+  const lens = v3 ? (lensesOf(game).some(([k]) => k === (query.lens || lensRaw)) ? query.lens || lensRaw : 'you') : 'all';
+  const setLens = (k) => { setLensRaw(k); try { localStorage.setItem('tick.maplens', k); } catch { /* geen opslag */ } setHowTo(null); if (query.lens || query.x) navigate('#/map'); };
+  const lastLens = useRef(lens);
+  useEffect(() => { if (lastLens.current !== lens) { lastLens.current = lens; if (!query.x) setHowTo(null); } }, [lens]); // eslint-disable-line react-hooks/exhaustive-deps
+  const on = useMemo(() => ({ ...prefs, ...(lensLayers(lens, game) || {}) }), [prefs, lens, game]);
   const [pos, setPos] = useState(null);
   const [mapQ, setMapQ] = useState('');
   const [pickOpen, setPickOpen] = useState(false);
@@ -129,12 +146,13 @@ export default function MapView({ query }) {
       if (mapId == null || !basemaps.some((b) => b.mapId === mapId)) {
         // Terug naar waar je de vorige keer was
         const saved = loadPos(game);
+        if (saved && game === 'rs3') saved.mapId = resolveMapId(game, meta.data, saved.mapId, saved.lng, saved.lat);
         if (saved && basemaps.some((b) => b.mapId === saved.mapId)) {
           restoreRef.current = saved;
           setMapId(saved.mapId);
           setPlane(saved.plane || 0);
         } else {
-          setMapId(basemaps.some((b) => b.mapId === WORLD) ? WORLD : SURFACE[game]);
+          setMapId(game !== 'rs3' && basemaps.some((b) => b.mapId === WORLD) ? WORLD : SURFACE[game]);
           setPlane(0);
         }
       }
@@ -154,7 +172,7 @@ export default function MapView({ query }) {
       attributionControl: true,
     });
     m.attributionControl.setPrefix(false);
-    m.setView([3218, 3222], 0, { animate: false });
+    m.setView(v3 && game === 'rs3' ? [3340, 2960] : [3218, 3222], 0, { animate: false });
     L.control.zoom({ position: 'bottomright' }).addTo(m);
     m.on('mousemove', (e) => setPos({ x: Math.floor(e.latlng.lng), y: Math.floor(e.latlng.lat) }));
     m.on('mouseout', () => setPos(null));
@@ -170,6 +188,8 @@ export default function MapView({ query }) {
       try { localStorage.setItem('tick.mappos.' + k.game, JSON.stringify({ mapId: k.mapId, plane: k.plane, lat: Math.round(c.lat), lng: Math.round(c.lng), z: m.getZoom() })); } catch { /* geen opslag */ }
     });
     layers.current = {
+      region: L.layerGroup().addTo(m),
+      spots: L.layerGroup().addTo(m),
       quest: L.layerGroup().addTo(m),
       pts: L.markerClusterGroup({
         showCoverageOnHover: false, maxClusterRadius: 42, disableClusteringAtZoom: 1, spiderfyOnMaxZoom: false, chunkedLoading: true,
@@ -182,7 +202,10 @@ export default function MapView({ query }) {
       from: L.layerGroup().addTo(m),
       how: L.layerGroup().addTo(m),
       target: L.layerGroup().addTo(m),
+      lens: L.layerGroup().addTo(m),
     };
+    const setZ = () => { m.getContainer().dataset.zoom = m.getZoom() < 0 ? 'ver' : m.getZoom() < 1 ? 'midden' : 'dicht'; };
+    m.on('zoomend', setZ); setZ();
     // Knoppen en links in pop-ups
     m.getContainer().addEventListener('click', (e) => {
       const a = e.target.closest?.('a[data-nav]');
@@ -229,7 +252,7 @@ export default function MapView({ query }) {
       restoreRef.current = null;
       if (tgtHere) m.setView(ll(target), target.zoom ?? 2, { animate: false });
       else if (back) m.setView([back.lat, back.lng], back.z ?? 0, { animate: false });
-      else if (bm.mapId === WORLD || bm.mapId === SURFACE[game]) m.setView([3218, 3222], 0, { animate: false });
+      else if (bm.mapId === WORLD || bm.mapId === SURFACE[game]) m.setView(v3 && game === 'rs3' ? [3340, 2960] : [3218, 3222], 0, { animate: false });
       else if (bm.center) m.setView([bm.center[1], bm.center[0]], 1, { animate: false });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -247,7 +270,7 @@ export default function MapView({ query }) {
     if (id !== mapId) setMapId(id);
     if ((p.plane || 0) !== plane) setPlane(p.plane || 0);
     setTimeout(() => mapRef.current?.flyTo(ll(p), Math.max(2, mapRef.current.getZoom()), { duration: 0.8 }), id !== mapId ? 250 : 0);
-    if (how) { setHowTo({ ...p }); setSel(0); }
+    if (how) { setHowTo({ ...p }); setSel(0); setNearest(null); }
   };
 
   // Pins
@@ -346,7 +369,7 @@ export default function MapView({ query }) {
     const lg = layers.current.hits;
     if (!lg) return;
     lg.clearLayers();
-    if (!pts.data) return;
+    if (!pts.data || (game === 'rs3' && !on.icons)) return;
     const icons = pts.data.icons || {};
     for (const [k, x, y, p, mid, label, page] of pts.data.points) {
       if (p !== plane || k === 'transport_rl' || on[catOf(k)]) continue;
@@ -503,6 +526,116 @@ export default function MapView({ query }) {
     if (m) m.flyToBounds(L.latLngBounds([ll(t), ll(howTo)]).pad(0.35), { duration: 0.8, maxZoom: 2 });
   }, [how, sel, mapId, plane, rt, routeMode]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // ---------- lenzen (nieuwe kaart) ----------
+  const rs3 = game === 'rs3';
+  const wantQ = v3 && (lens === 'you' || lens === 'quests');
+  const { plan, data: qd } = useQuestPlan('zwak', wantQ && rs3 && !!rsn);
+  const wantB = v3 && rs3 && (lens === 'you' || lens === 'bosses');
+  const { plan: bossPlan } = useBosses(wantB && !!rsn);
+  const { skill: focus } = useFocus();
+  const wantS = v3 && rs3 && (lens === 'you' || lens === 'skilling');
+  const spots = useAsync(() => rs3Data('spots'), [wantS], { enabled: wantS });
+  const osrsRoute = useAsync(() => optimalRoute('osrs', (starts.data?.quests || []).map((q) => q.title)), [wantQ && !rs3 && !!starts.data], { enabled: wantQ && !rs3 && !!starts.data });
+  const [skillPick, setSkillPick] = useState(null);
+  const [resPick, setResPick] = useState(null);
+  const skill = skillPick || (SKILL_SPOTS[focus] ? focus : 'Mining');
+  const resource = (resPick?.skill === skill && resPick.page) || bestResource(skill, levels?.[skill], spots.data?.skills)?.[0] || null;
+  const spotsOf = (sk, page) => {
+    const d = spots.data?.skills?.[sk]?.[page];
+    if (!d) return null;
+    return spotsNear(d.spots, teleList, reqCtx, 7).map((x) => { const name = sk === 'Archaeology' || sk === 'Hunter' ? page : placeName(x, pts.data?.points, x.way); return { ...x, name, p: { x: x.x, y: x.y, plane: 0, mapId: -1, label: name, card: { sub: `${spotLabel((SKILL_SPOTS[sk] || []).find((r) => r[0] === page) || [page])}${x.n > 1 ? `, ${x.n} stuks` : ''}`, to: href('skills', sk), btn: `Open de ${sk}-gids` } } }; });
+  };
+  const skillList = useMemo(() => (lens === 'skilling' && resource ? spotsOf(skill, resource) : null), [lens, skill, resource, spots.data, teleList, reqCtx, pts.data]); // eslint-disable-line react-hooks/exhaustive-deps
+  const questList = useMemo(() => {
+    if (!wantQ) return [];
+    const byName = new Map((starts.data?.quests || []).map((q) => [q.title.toLowerCase(), q]));
+    const order = rs3 ? (plan?.route || []) : (osrsRoute.data || []).filter((t) => questStatus(questMap, t) !== 'done').slice(0, 8).map((n) => ({ n }));
+    return order.slice(0, 8).map((q, i) => {
+      const st = byName.get(q.n.toLowerCase());
+      const j = q.jumps?.[0];
+      const img = q.im ? wikiFile('rs3', q.im) : null;
+      return { n: i + 1, title: q.n, img, way: st ? wayTo(st, teleList, reqCtx) : null, p: st ? { x: st.x, y: st.y, plane: st.plane, mapId: st.mapId ?? -1, label: q.n, card: { img, sub: j && j.to > j.from ? `${j.skill} gaat van ${j.from} naar ${j.to}` : 'Volgende open quest', to: href('quests', q.n), btn: 'Open de quest' } } : null };
+    });
+  }, [wantQ, rs3, plan, osrsRoute.data, starts.data, teleList, reqCtx, questMap]);
+  const bossList = useMemo(() => (wantB && bossPlan ? bossPlan.list.map((r) => {
+    const img = `/api/art/rs3-boss-${r.b.key}`;
+    return { key: r.b.key, title: bossName(r.b), img, locked: r.status === 'locked', done: r.status === 'done', next: bossPlan.next === r, sub: r.miss.length ? `Je mist ${r.miss[0]}` : `Bij ${r.b.where || 'onbekende plek'}`, p: r.b.loc ? { ...r.b.loc, label: bossName(r.b), card: { img, boss: true, sub: `Je vindt hem bij ${r.b.where}`, way: r.b.way, to: href('bosses', r.b.key), btn: 'Open de boss' } } : null };
+  }) : []), [wantB, bossPlan]);
+  const youList = useMemo(() => {
+    if (lens !== 'you') return [];
+    const out = [];
+    const q = questList[0];
+    if (q) out.push({ key: 'q', title: q.title, sub: `Next quest. ${q.p ? wayText(q.way) : 'Geen startpunt op de kaart'}`, img: q.img, p: q.p });
+    const b = bossList.find((x) => x.next);
+    if (b) out.push({ key: 'b', title: b.title, sub: `Next boss. ${b.sub}`, img: b.img, p: b.p });
+    const res = rs3 && bestResource(skill, levels?.[skill], spots.data?.skills);
+    const sp = res && spotsOf(skill, res[0])?.[0];
+    if (sp) out.push({ key: 's', title: spotLabel(res), skill, sub: `${skill} ${levels?.[skill] ?? ''}. ${wayText(sp.way)}`, p: sp.p });
+    if (!rs3) for (const x of questList.slice(1, 4)) out.push({ key: x.title, title: x.title, sub: x.p ? wayText(x.way) : 'Geen startpunt op de kaart', p: x.p });
+    return out;
+  }, [lens, questList, bossList, skill, spots.data, teleList, reqCtx, levels, rs3, pts.data]); // eslint-disable-line react-hooks/exhaustive-deps
+  const artPins = useMemo(() => {
+    if (lens === 'you') return [...questList.slice(0, 5).filter((q) => q.p).map((q, i) => ({ ...q, n: null, big: !i, show: !i })), ...youList.filter((x) => x.key === 'b' && x.p).map((x) => ({ ...x, boss: true, big: true, show: true }))];
+    if (lens === 'quests') return questList.filter((q) => q.p).map((q, i) => ({ ...q, big: !i, show: !i }));
+    if (lens === 'bosses') {
+      // Meerdere bosses op dezelfde plek (God Wars Dungeon) delen één speld
+      const by = new Map();
+      for (const b of bossList) if (b.p) { const k = `${b.p.x},${b.p.y}`; const c = by.get(k); if (c) { c.more++; if (b.next) Object.assign(c, { ...b, more: c.more }); } else by.set(k, { ...b, boss: true, more: 0 }); }
+      return [...by.values()].map((b) => ({ ...b, n: b.more ? b.more + 1 : null, big: b.next, show: true }));
+    }
+    return [];
+  }, [lens, questList, bossList, youList]);
+  useEffect(() => {
+    const lg = layers.current.lens;
+    if (!lg) return;
+    lg.clearLayers();
+    // Quest route: een stippellijn van de dichtstbijzijnde teleport naar de start
+    if (lens === 'quests') for (const a of artPins) if (a.way && !a.way.island && a.way.dist > 6 && a.way.dist <= 260 && sameMap(a.p)) for (const o of [{ color: '#0d0616', weight: 8, opacity: 0.6 }, { color: getComputedStyle(document.documentElement).getPropertyValue('--acc').trim() || '#E9B85A', weight: 4, dashArray: '1 9' }]) L.polyline([ll(a.way.t), ll(a.p)], { ...o, lineCap: 'round', interactive: false }).addTo(lg);
+    for (const a of artPins) {
+      if (!sameMap(a.p) || (a.p.mapId > 0 && a.p.mapId !== SURFACE[game] && (a.p.plane || 0) !== plane)) continue;
+      const s = a.big ? 74 : 50;
+      const html = `<span class="tk-art ${a.boss ? 'boss' : ''} ${a.locked ? 'locked' : ''}" style="--s:${s}px"><em>${a.img ? `<img src="${esc(a.img)}" alt="" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">` : ''}</em>${a.n ? `<i>${a.n}</i>` : ''}${a.show ? `<b>${esc(a.more ? `${a.title} en ${a.more} meer` : a.title)}</b>` : ''}</span>`;
+      const mk = L.marker(ll(a.p), { icon: L.divIcon({ className: 'tk-artpin', html, iconSize: [s, s + 8], iconAnchor: [s / 2, s + 8] }), zIndexOffset: a.big ? 900 : 600, title: a.title, alt: a.title }).addTo(lg);
+      mk.on('click', () => goTo(a.p));
+    }
+  }, [artPins, mapId, plane, meta.data]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Skillplekken: hoe groter de cirkel, hoe meer er bij elkaar staan
+  useEffect(() => {
+    const lg = layers.current.spots;
+    if (!lg) return;
+    lg.clearLayers();
+    const raw = lens === 'skilling' && rs3 ? spots.data?.skills?.[skill]?.[resource]?.spots || [] : [];
+    if (!raw.length || plane) return;
+    for (const [x, y, n] of raw) {
+      if (!sameMap({ x, y })) continue;
+      const mk = L.circleMarker(ll({ x, y }), { radius: Math.min(26, 9 + Math.sqrt(n) * 3.4), color: '#7fe0d6', weight: 3, fillColor: '#7fe0d6', fillOpacity: 0.25 }).addTo(lg);
+      const hit = skillList?.find((q) => q.x === x && q.y === y);
+      mk.bindTooltip(esc(hit?.name || `${n} stuks`), { direction: 'top', className: 'tk-tip' });
+      mk.on('click', () => goTo(hit?.p || { x, y, plane: 0, mapId: -1, label: spotLabel((SKILL_SPOTS[skill] || []).find((r) => r[0] === resource) || [resource]) }));
+    }
+  }, [lens, skill, resource, spots.data, skillList, mapId, plane, meta.data]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Bij een andere lens of grondstof: in beeld brengen wat erbij hoort
+  const fitOf = lens === 'skilling' ? (skillList || []).slice(0, 5).map((x) => x.p) : lens === 'quests' ? questList.filter((q) => q.p && sameMap(q.p)).map((q) => q.p) : lens === 'you' && window.innerWidth <= 900 ? artPins.filter((a) => a.big && sameMap(a.p)).slice(0, 1).map((a) => a.p) : [];
+  const fitKey = `${lens}|${lens === 'skilling' ? resource : ''}|${fitOf.length}`;
+  const fitDone = useRef('');
+  useEffect(() => {
+    const m = mapRef.current;
+    if (!v3 || !m || howTo || target || fitOf.length < 1 || fitDone.current === fitKey) return;
+    fitDone.current = fitKey;
+    const wide = window.innerWidth > 900;
+    m.flyToBounds(L.latLngBounds(fitOf.map(ll)), { paddingTopLeft: [70, 110], paddingBottomRight: [wide ? 400 : 40, wide ? 110 : 330], maxZoom: lens === 'you' ? 0 : 1, duration: 0.7 });
+  }, [fitKey, meta.data, mapId]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Namen van gebieden (uitgezoomd) en steden (ingezoomd)
+  useEffect(() => {
+    const lg = layers.current.region;
+    if (!lg) return;
+    lg.clearLayers();
+    if (!v3 || (mapId !== SURFACE[game] && mapId !== WORLD) || plane) return;
+    const name = (t, x, y, c) => L.marker(ll({ x, y }), { icon: L.divIcon({ className: `tk-region ${c}`, html: `<span>${esc(t)}</span>`, iconSize: [0, 0] }), interactive: false, keyboard: false, zIndexOffset: -500 }).addTo(lg);
+    for (const [t, x, y] of REGIONS[game]) name(t, x, y, 'gebied');
+    for (const [k, x, y, p, mid, label] of pts.data?.points || []) if (k === 'rs3_city' && !p && sameMap({ x, y, mapId: mid })) name(label, x, y, 'stad');
+  }, [v3, mapId, plane, meta.data, pts.data, game]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // Route met meerdere stops (uit "Wat zal ik nu doen?" of elders)
   useEffect(() => {
     let alive = true;
@@ -624,9 +757,20 @@ export default function MapView({ query }) {
     toast('Coördinaat gekopieerd', 'ok');
   };
 
+  // De kaart vult precies de ruimte onder de navigatie, hoe hoog die ook is
+  useEffect(() => {
+    const nav = v3 && document.querySelector('.v3-nav');
+    if (!nav || !wrapRef.current) return undefined;
+    const set = () => { wrapRef.current?.style.setProperty('--navh', `${nav.offsetHeight}px`); mapRef.current?.invalidateSize(); };
+    const ro = new ResizeObserver(set);
+    ro.observe(nav); set();
+    return () => ro.disconnect();
+  }, [v3]);
+  const boxes = !v3 || lens === 'all';
+  const offSurface = !!plane || (mapId != null && mapId !== WORLD && mapId !== SURFACE[game]);
   return (
-    <div className="page">
-      <PageHead
+    <div className={v3 ? 'page tk-page' : 'page'}>
+      {v3 ? <h1 className="sr-only">Map</h1> : <PageHead
         eyebrow={<><span>{cfg.label}</span><span className="dim">tegels van de wiki, altijd de nieuwste versie</span></>}
         title="Wereldkaart"
         sub="Rechtsklik ergens voor de snelste weg erheen. Elke “Toon op kaart” in tick. opent hier."
@@ -636,9 +780,9 @@ export default function MapView({ query }) {
             <button className="btn sm" onClick={() => setFull(true)}><Icon name="expand" size={13} /> Volledig scherm</button>
           </div>
         )}
-      />
+      />}
       {meta.error && <div className="card"><ErrorBox error={meta.error} onRetry={meta.reload} /></div>}
-      <div ref={wrapRef} className={`tk-mapwrap rise ${full ? 'tk-full' : ''} ${howTo ? 'has-how' : ''}`}>
+      <div ref={wrapRef} className={`tk-mapwrap rise ${v3 ? 'tk-v3' : ''} ${offSurface ? 'under' : ''} ${full ? 'tk-full' : ''} ${howTo ? 'has-how' : ''}`}>
         {!meta.data && !meta.error && <Skel h="100%" r={18} />}
         <div ref={el} className="tk-map" />
         {meta.data && (
@@ -670,7 +814,7 @@ export default function MapView({ query }) {
                 </div>
               )}
 
-              <div className="tk-mapbox col" style={{ gap: 8 }}>
+              {(boxes || offSurface) && <div className="tk-mapbox col" style={{ gap: 8 }}>
                 <button className="tk-mappick row between" onClick={() => setPickOpen((v) => !v)} aria-expanded={pickOpen}>
                   <span className="col" style={{ gap: 0, minWidth: 0 }}><span className="small dim">Map</span><b className="ellipsis">{mapName(current) || '…'}</b></span>
                   <Icon name={pickOpen ? 'x' : 'search'} size={15} />
@@ -688,9 +832,10 @@ export default function MapView({ query }) {
                   <span className="small dim">Verdieping</span>
                   <div className="seg">{[0, 1, 2, 3].map((p) => <button key={p} className={plane === p ? 'on' : ''} onClick={() => setPlane(p)}>{p}</button>)}</div>
                 </div>
-              </div>
+                {!boxes && <button type="button" className="btn sm" onClick={() => { setMapId(game === 'rs3' ? SURFACE.rs3 : basemaps.some((b) => b.mapId === WORLD) ? WORLD : SURFACE[game]); setPlane(0); setHowTo(null); if (target) navigate('#/map'); }}>{mapId === SURFACE[game] || mapId === WORLD ? 'Terug naar de begane grond' : 'Terug naar de oppervlakte'}</button>}
+              </div>}
 
-              <div className="tk-mapbox col" style={{ gap: 2 }}>
+              {boxes && <div className="tk-mapbox col" style={{ gap: 2 }}>
                 <span className="tk-boxhead">Lagen</span>
                 {shownLayers.map((l) => (
                   <button key={l.k} className={`tk-layer ${on[l.k] ? 'on' : ''}`} onClick={() => setPref(l.k, !on[l.k])} aria-pressed={!!on[l.k]}>
@@ -719,9 +864,9 @@ export default function MapView({ query }) {
                   </div>
                 )}
                 <div className="row between small" style={{ padding: '8px 8px 0' }}><span className="dim">Minikaart</span><Toggle on={on.mini} onChange={(v) => setPref('mini', v)} label="Minikaart" /></div>
-              </div>
+              </div>}
 
-              {game === 'rs3' && lodes.length > 0 && (
+              {game === 'rs3' && lodes.length > 0 && (boxes || lens === 'travel') && (
                 <div className="tk-mapbox col" style={{ gap: 6 }}>
                   <div className="row between">
                     <span className="tk-boxhead" style={{ padding: 0 }}>Mijn lodestones</span>
@@ -761,7 +906,7 @@ export default function MapView({ query }) {
                 </div>
               )}
 
-              {on.pins && (
+              {on.pins && (boxes || (lens === 'you' && pins.length > 0)) && (
                 <div className="tk-mapbox col" style={{ gap: 6 }}>
                   <div className="row between"><span className="tk-boxhead" style={{ padding: 0 }}>Mijn pins</span><span className="small dim">rechtsklik op de kaart</span></div>
                   {!pins.length && <span className="small dim">Nog geen pins. Rechtsklik op de kaart en kies "Pin hier plaatsen".</span>}
@@ -775,10 +920,27 @@ export default function MapView({ query }) {
               )}
             </div>
 
+            {v3 && (
+              <>
+                <div className="tk-lens" role="group" aria-label="Wat wil je zien?">
+                  {lensesOf(game).map(([k, l]) => <button key={k} type="button" className={lens === k ? 'on' : ''} aria-pressed={lens === k} onClick={() => setLens(k)}>{l}</button>)}
+                </div>
+                {!howTo && !query.route && <MapLens lens={lens} you={youList} quests={questList} bosses={bossList} go={goTo}
+                  loading={player.loading || starts.loading || qd.loading || spots.loading || osrsRoute.loading}
+                  tele={{ known: !rs3 || !!myLodes, total: teleList.length, have: teleList.filter((t) => checkReq(t, reqCtx).status !== 'locked').length }}
+                  skilling={{ skill, setSkill: (x) => { setSkillPick(x); setResPick(null); }, page: resource, setPage: (pg) => setResPick({ skill, page: pg }), list: skillList, under: spots.data?.skills?.[skill]?.[resource]?.under || 0 }} />}
+              </>
+            )}
+
             {howTo && (
               <aside className="tk-how" aria-label="Hoe kom ik hier?">
                 <div className="row between"><span className="tk-how-eyebrow">{nearest ? `Dichtstbijzijnde ${nearest === 'bank' ? 'bank' : 'altaar'}` : 'Hoe kom ik hier?'}</span><button className="btn sm icon ghost" onClick={() => { setHowTo(null); setNearest(null); layers.current.how?.clearLayers(); }} aria-label="Sluiten"><Icon name="x" size={14} /></button></div>
+                {v3 && howTo.card?.img && <img className={`tk-how-img ${howTo.card.boss ? 'boss' : ''}`} src={howTo.card.img} alt="" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.style.display = 'none'; }} />}
                 <span className="tk-how-title">{nearest ? `Vanaf ${howTo.label || 'deze plek'}` : howTo.label || 'Deze plek'}</span>
+                {v3 && howTo.card && <span className="muted">{howTo.card.sub}{howTo.plane && (!(howTo.mapId > 0) || howTo.mapId === SURFACE[game]) ? `. Start op verdieping ${howTo.plane}` : ''}.</span>}
+                {v3 && !howTo.card?.way && rs3 && islandAt(howTo) && <span>{islandAt(howTo).text}.</span>}
+                {v3 && howTo.card?.way && <span>{howTo.card.way}.</span>}
+                {v3 && howTo.card?.to && <div><a className="btn primary" href={howTo.card.to}>{howTo.card.btn}</a></div>}
                 <div className="tk-from row between">
                   <span className="small"><span className="dim">Vanaf: </span>{from ? <b>{from.label || 'mijn plek'}</b> : <b>waar je ook bent</b>}{from && <span className="dim"> (+ teleports)</span>}</span>
                   {from ? <button className="btn sm ghost" onClick={() => setFrom(null)}>Wissen</button> : <span className="small dim">rechtsklik → Ik sta hier</span>}

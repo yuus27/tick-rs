@@ -1,9 +1,9 @@
-// Kleine wereldkaart voor de clue-hulp: plekken, kompaslijnen, scan-cirkels, en klikken om aan te geven waar je staat.
+// Kleine wereldkaart binnen een pagina (clues, quests, bosses, skill guides): plekken, kompaslijnen, scan-cirkels, en klikken om aan te geven waar je staat.
 import { useEffect, useRef, useState } from 'react';
 import L from '../lib/leafletGlobal.js';
 import 'leaflet/dist/leaflet.css';
 import { useAsync } from '../lib/api.js';
-import { mapMeta, tileUrl, resolveMapId, SURFACE } from '../lib/map.js';
+import { mapMeta, tileUrl, resolveMapId } from '../lib/map.js';
 import { Skel } from './ui.jsx';
 
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
@@ -16,7 +16,7 @@ const dot = (color, size, ring) => L.divIcon({ className: '', iconSize: [size, s
 
 // points: [{ x, y, label, color, size, strong }] · rays: [{ x, y, angle, spread, color }] · rings: [{ x, y, r, color }]
 // me: [{ x, y, label }] (waar je stond) · onPick(x, y): klik op de kaart · fitKey: verandert → opnieuw inzoomen op de punten
-export default function ClueMap({ points = [], rays = [], rings = [], me = [], onPick, mapId = SURFACE.rs3, plane = 0, height = 360, fitKey, focus, onPoint }) {
+export default function ClueMap({ points = [], rays = [], rings = [], me = [], onPick, mapId = -1, plane = 0, height = 360, fitKey, focus, onPoint, game = 'rs3', links = [], bare = false }) {
   const el = useRef(null);
   const mapRef = useRef(null);
   const layer = useRef(null);
@@ -25,9 +25,9 @@ export default function ClueMap({ points = [], rays = [], rings = [], me = [], o
   pickRef.current = onPick;
   const pointRef = useRef(onPoint);
   pointRef.current = onPoint;
-  const meta = useAsync(() => mapMeta('rs3'), []);
+  const meta = useAsync(() => mapMeta(game), [game]);
   const [ready, setReady] = useState(0);
-  const mid = meta.data ? resolveMapId('rs3', meta.data, mapId, points[0]?.x ?? 3222, points[0]?.y ?? 3218) : null;
+  const mid = meta.data ? resolveMapId(game, meta.data, mapId, points[0]?.x ?? 3222, points[0]?.y ?? 3218) : null;
 
   useEffect(() => {
     if (!el.current || mapRef.current || !meta.data) return undefined;
@@ -48,7 +48,7 @@ export default function ClueMap({ points = [], rays = [], rings = [], me = [], o
     tiles.current = new WikiTiles('', {
       meta: meta.data, mapId: mid, plane, tileSize: 256, noWrap: true, minZoom: meta.data.zoom.min, maxZoom: meta.data.zoom.max + 2,
       minNativeZoom: meta.data.zoom.min, maxNativeZoom: meta.data.zoom.max, errorTileUrl: BLANK, keepBuffer: 3,
-      attribution: 'Kaart © <a href="https://runescape.wiki" target="_blank" rel="noopener noreferrer">RuneScape Wiki</a> / Weird Gloop · Jagex',
+      attribution: `Kaart © <a href="https://${game === 'osrs' ? 'oldschool.' : ''}runescape.wiki" target="_blank" rel="noopener noreferrer">RuneScape Wiki</a> / Weird Gloop · Jagex`,
     }).addTo(m);
   }, [mid, plane, meta.data, ready]);
 
@@ -66,14 +66,18 @@ export default function ClueMap({ points = [], rays = [], rings = [], me = [], o
       L.polygon([ll(r), end(r.angle - sp), end(r.angle + sp)], { color: r.color || '#E9B85A', weight: 1, opacity: 0.7, fillOpacity: 0.12, interactive: false }).addTo(g);
       L.polyline([ll(r), end(r.angle)], { color: r.color || '#E9B85A', weight: 2, interactive: false }).addTo(g);
     }
+    for (const [a, b] of links) {
+      L.polyline([ll(a), ll(b)], { color: '#0d0616', weight: 8, opacity: 0.6, interactive: false }).addTo(g);
+      L.polyline([ll(a), ll(b)], { color: getComputedStyle(document.documentElement).getPropertyValue('--acc').trim() || '#E9B85A', weight: 4, dashArray: '1 9', lineCap: 'round', interactive: false }).addTo(g);
+    }
     for (const p of points) {
-      const mk = L.marker(ll(p), { icon: dot(p.color || '#9AA3B2', p.size || (p.strong ? 16 : 10), p.strong ? '#fff' : undefined), zIndexOffset: p.strong ? 500 : 0, keyboard: false });
-      if (p.label) mk.bindTooltip(esc(p.label), { direction: 'top', offset: [0, -6] });
+      const mk = L.marker(ll(p), { icon: p.lode ? L.divIcon({ className: 'tk-lodeic', html: '<i></i>', iconSize: [18, 18] }) : dot(p.color || '#9AA3B2', p.size || (p.strong ? 16 : 10), p.strong ? '#fff' : undefined), zIndexOffset: p.strong ? 500 : 0, keyboard: false });
+      if (p.label) mk.bindTooltip(esc(p.label), { permanent: !!p.show, className: p.show ? 'tk-name' : '', direction: 'top', offset: [0, -6] });
       if (p.id != null) mk.on('click', () => pointRef.current?.(p.id));
       mk.addTo(g);
     }
     for (const p of me) L.marker(ll(p), { icon: dot('#F07A68', 14, '#fff'), zIndexOffset: 800, keyboard: false }).bindTooltip(esc(p.label || 'Hier stond je'), { direction: 'top', offset: [0, -6] }).addTo(g);
-  }, [points, rays, rings, me, ready]);
+  }, [points, rays, rings, me, links, ready]);
 
   // Inzoomen op de plekken (alleen als fitKey verandert, zodat klikken de kaart niet laat verspringen)
   useEffect(() => {
@@ -89,7 +93,7 @@ export default function ClueMap({ points = [], rays = [], rings = [], me = [], o
 
   if (meta.error) return <div className="small dim">De kaart kon niet laden: {meta.error.message}</div>;
   return (
-    <div style={{ position: 'relative', height, borderRadius: 12, overflow: 'hidden', border: '1px solid var(--line)' }}>
+    <div className="tk-mini" style={bare ? { position: 'absolute', inset: 0 } : { position: 'relative', height, borderRadius: 12, overflow: 'hidden', border: '1px solid var(--line)' }}>
       {!meta.data && <Skel h={height} />}
       <div ref={el} style={{ position: 'absolute', inset: 0, cursor: onPick ? 'crosshair' : undefined }} />
     </div>

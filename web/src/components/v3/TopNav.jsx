@@ -8,7 +8,7 @@ import { Icon } from '../ui.jsx';
 export const hideImg = (e) => { e.currentTarget.style.visibility = 'hidden'; };
 
 export default function TopNav({ section }) {
-  const { game, update, toast } = useApp();
+  const { game } = useApp();
   const place = placeOf(section);
   const [menu, setMenu] = useState(false);
   const [solid, setSolid] = useState(false);
@@ -18,7 +18,6 @@ export default function TopNav({ section }) {
     f(); window.addEventListener('scroll', f, { passive: true });
     return () => window.removeEventListener('scroll', f);
   }, []);
-  const back = () => { update('settings', (s) => ({ ...s, ui: 'v2' })); toast('Je bent terug in het oude ontwerp. In Instellingen zet je de preview weer aan.', 'info'); };
   const tab = section === 'settings' || section === 'diag' ? null : place.key;
   return (
     <>
@@ -34,7 +33,6 @@ export default function TopNav({ section }) {
         </div>
         <div className="v3-row v3-subrow">
           <nav className="v3-sub" aria-label={place.label}>{tab && pagesOf(place, game).map(([k, l]) => <a key={k} href={`#/${k}`} className={(section || '') === k ? 'on' : ''} aria-current={(section || '') === k ? 'page' : undefined}>{l}</a>)}</nav>
-          <button type="button" className="v3-back" onClick={back}>Terug naar het oude ontwerp</button>
         </div>
       </header>
       {menu && <AllPages section={section} onClose={() => setMenu(false)} />}

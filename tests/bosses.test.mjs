@@ -57,8 +57,8 @@ test('titles: kleur, plek, quest en varianten', () => {
   const mk = (name, position, q, c, title) => compactTitle(JSON.stringify({ name, position, source: 'Quest', notes: `[[${q}]]`, title: title || `<span style="color:${c}">${name}</span> [Name]` }), qs);
   const red = mk('the Red', 'Suffix', 'Rune Mysteries', '#F50202');
   assert.equal(red.c, '#F50202'); assert.equal(red.q, 'Rune Mysteries'); assert.equal(red.pre, undefined);
-  const s = sortTitles([red, mk('Duke', 'Prefix', 'New Foundations', '#C86400'), mk('Duchess', 'Prefix', 'New Foundations', '#c86400'), mk('Don', 'Prefix', 'Stolen Hearts', '#C12006')], { questStatus: (q) => (q === 'Stolen Hearts' ? 'none' : 'done'), missing: { 'Stolen Hearts': { levels: [], quests: [], qp: 0 } } });
-  assert.equal(s.count, 2); assert.equal(s.own.length, 3);
+  const s = sortTitles([red, mk('Duchess', 'Prefix', 'New Foundations', '#c86400'), mk('Duke', 'Prefix', 'New Foundations', '#C86400'), mk('Don', 'Prefix', 'Stolen Hearts', '#C12006')], { questStatus: (q) => (q === 'Stolen Hearts' ? 'none' : 'done'), missing: { 'Stolen Hearts': { levels: [], quests: [], qp: 0 } } });
+  assert.equal(s.count, 2); assert.ok(s.wall.some((t) => t.n === 'Duke') && !s.wall.some((t) => t.n === 'Duchess')); assert.equal(s.own.length, 3);
   assert.deepEqual(s.quests.map((q) => [q.q, q.ready]), [['Stolen Hearts', true]]);
   assert.equal(missText({ ready: false, miss: { levels: [['Magic', 60, 28]], quests: ['A', 'B'], qp: 0 } }), 'Je mist nog Magic 60 en A en 1 meer');
   assert.deepEqual(titleParts({ n: 'TzHaar-', pre: 1 }), { before: 'TzHaar-', gap: '', after: '' });

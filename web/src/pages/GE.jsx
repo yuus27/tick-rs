@@ -8,7 +8,7 @@ import { wikiHref } from '../lib/router.js';
 import FUImport from '../components/FUImport.jsx';
 import { AskButton } from '../components/AskClaude.jsx';
 import { useAskClaude } from '../lib/askClaude.js';
-import { isPreview } from '../lib/places.js';
+import { isV3 } from '../lib/places.js';
 import { wikiFile } from '../lib/theme.js';
 import { REL_LABEL } from '../lib/geprice.js';
 
@@ -215,7 +215,7 @@ export default function GE({ query }) {
     return { flips: myJ.length, prof, prof7, taxPaid };
   }, [journal, game, cfg, settings]);
 
-  const v3 = isPreview(settings);
+  const v3 = isV3(settings);
   const wide = useWide(v3);
   const selItem = sel != null ? byId[sel] : null;
   const shownItem = selItem || (wide ? rows[0] : null);

@@ -263,6 +263,9 @@ const __bucket = (u) => {
   }
   if (q.includes("bucket('coordinates')") && u.host === 'runescape.wiki' && q.includes('.offset(0)')) {
     const c = (page_name, x, y, extra = {}) => ({ page_name, type: 'generic', x: [x], y: [y], plane: 0, mapid: 28, ...extra });
+    const SPOTS = { 'Copper rock': [[3229, 3148], [3230, 3149], [3227, 3147]], 'Iron rock': [[3180, 3370], [3181, 3371]], 'Mithril rock': [[3043, 9737]], 'Runite rock': [[2628, 3147], [2630, 3146], [2838, 3246]], 'Willow': [[3087, 3235], [3088, 3232]], 'Oak': [[3190, 3240]], 'Pale wisp': [[3120, 3218]], 'Kharid-et Dig Site': [[3367, 3189]], 'Fishing spot (crayfish)': [[3258, 3206]] };
+    const sp = q.match(/where\('page_name','([^']+)'\)/)?.[1];
+    if (sp) return { bucket: (SPOTS[sp] || []).map(([x, y]) => c(sp, x, y)) };
     if (q.includes('Category:Banks')) return { bucket: [c('Varrock west bank', 3185, 3436), c('Lumbridge Castle bank', 3208, 3220, { plane: 2 }), c('List of bank locations', 1, 1)] };
     if (q.includes('Category:Shops')) return { bucket: [c("Lumbridge General Store", 3212, 3247), c("Bob's Brilliant Axes", 3230, 3203)] };
     if (q.includes('Category:Altars')) return { bucket: [c('Altar', 3243, 3207), c('Altar', 3244, 3208)] };

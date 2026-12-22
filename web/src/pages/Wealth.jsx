@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useApp, acctKey } from '../lib/store.jsx';
-import { isPreview } from '../lib/places.js';
+import { isV3 } from '../lib/places.js';
 import { href } from '../lib/router.js';
 import { nl, short, ago } from '../lib/format.js';
 import { usePriceBook, sellValue, isStale } from '../lib/pricebook.js';
@@ -300,7 +300,7 @@ function GeSyncCard({ w, rsn, save }) {
 
 export default function Wealth() {
   const { game, cfg, rsn, wealth, journal, settings, update, toast } = useApp();
-  const v3 = isPreview(settings);
+  const v3 = isV3(settings);
   const key = rsn ? acctKey(game, rsn) : null;
   const w = key ? wealth?.[key] : null;
   const book = usePriceBook(game);

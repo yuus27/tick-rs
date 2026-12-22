@@ -11,6 +11,8 @@ import { href, wikiHref } from '../lib/router.js';
 import { nl, short } from '../lib/format.js';
 import { xpFor, levelFor } from '../lib/xp.js';
 import TrainingAdvice from '../components/TrainingAdvice.jsx';
+import { isV3 } from '../lib/places.js';
+import SkillSpot from '../components/SkillSpot.jsx';
 import { parseRange, routeGroups, currentStep, stepDone } from '../lib/guideRoute.js';
 
 const MODES = [
@@ -183,7 +185,7 @@ function QuestTab({ skill, xp }) {
 }
 
 export default function SkillGuide({ skill, query }) {
-  const { cfg, player, update, goals, game, toast } = useApp();
+  const { cfg, player, update, goals, game, toast, settings } = useApp();
   const known = cfg.skills.find((s) => s.toLowerCase() === skill.toLowerCase()) || skill;
   const s = (player.data?.skills || []).find((x) => x.name === known);
   const isF2P = cfg.f2p.includes(known);
@@ -240,6 +242,8 @@ export default function SkillGuide({ skill, query }) {
           <AskButton ask={() => ({ ...ask(), vraag: TEMPLATES.skill_plan.vraag({ skill: known, level: target }) })} label={`Plan naar ${target}`} title={`Vraag AI: plan naar level ${target}`} />
         </div>
       </header>
+
+      {isV3(settings) && game === 'rs3' && <SkillSpot skill={known} />}
 
       <section className="card rise" style={{ padding: 0, animationDelay: '.08s' }}>
         <div className="tabs" style={{ padding: '0 14px' }} role="tablist">

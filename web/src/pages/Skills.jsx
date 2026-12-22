@@ -8,7 +8,7 @@ import { skillView, virtualOn } from '../lib/vlevels.js';
 import { SKILL_COLORS } from '../lib/games.js';
 import { wikiFile, skillCapeFile } from '../lib/theme.js';
 import Skyline from '../components/v3/Skyline.jsx';
-import { isPreview } from '../lib/places.js';
+import { isV3 } from '../lib/places.js';
 import { useTraining, advise } from '../lib/training.js';
 
 export default function Skills() {
@@ -41,7 +41,7 @@ export default function Skills() {
   const remaining = rows.reduce((a, r) => a + (r.toCap || 0), 0);
   const capLabel = game === 'rs3' ? 'max' : '99';
 
-  const v3 = isPreview(settings) && !!player.data;
+  const v3 = isV3(settings) && !!player.data;
   return (
     <div className="page">
       {v3 && <Skyline rows={rows} total={player.data.total?.level} />}

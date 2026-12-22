@@ -8,6 +8,9 @@ import { AskButton } from '../components/AskClaude.jsx';
 import { useAskClaude } from '../lib/askClaude.js';
 import { href } from '../lib/router.js';
 import { normTitle } from '../lib/format.js';
+import { questStarts } from '../lib/map.js';
+import { isV3 } from '../lib/places.js';
+import PlaceMap from '../components/PlaceMap.jsx';
 
 function annotate(el, pq, isQuest) {
   if (!el) return '';
@@ -22,7 +25,9 @@ function annotate(el, pq, isQuest) {
 }
 
 export default function QuestDetail({ title }) {
-  const { game, cfg, levels, player, update, goals, toast, pushHistory, questMap, manualQuests, setQuest } = useApp();
+  const { game, cfg, levels, player, update, goals, toast, pushHistory, questMap, manualQuests, setQuest, settings } = useApp();
+  const v3 = isV3(settings);
+  const starts = useAsync(() => questStarts(game), [game], { enabled: v3 });
   const pq = questMap;
 
   const page = useAsync(async () => {
@@ -53,6 +58,8 @@ export default function QuestDetail({ title }) {
 
   useEffect(() => { setTab(null); }, [title]);
   useEffect(() => { if (view?.title) pushHistory({ title: view.title, game, kind: 'quest' }); /* eslint-disable-next-line */ }, [view?.title, game]);
+
+  const start = v3 && view ? (starts.data?.quests || []).find((q) => normTitle(q.title) === normTitle(view.title)) : null;
 
   const activeTab = tab || (page.data?.quick ? 'quick' : 'full');
   const hasLevels = Object.keys(levels).length > 0;
@@ -177,6 +184,8 @@ export default function QuestDetail({ title }) {
               )}
             </div>
           </section>
+
+          {start && <PlaceMap p={start} name={view.display} title="Hier begin je" />}
 
           <section className="grid g3">
             {[['Benodigde items', view.d?.items, 'coins'], ['Aanbevolen', view.d?.recommended, 'star'], ['Vijanden', view.d?.enemies, 'flame']].map(([lbl, el, ic], i) => el && (

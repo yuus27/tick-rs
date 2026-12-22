@@ -36,6 +36,8 @@ export const WORLD = -1;
 export function resolveMapId(game, meta, mapId, x, y) {
   const bm = meta?.basemaps || [];
   const id = Number(mapId);
+  // RS3: de kaart van de oppervlakte is mooier dan "hele wereld" (die heeft naden tussen de tegels)
+  if (game === 'rs3' && (id === WORLD || !Number.isFinite(id))) { const sf = bm.find((b) => b.mapId === SURFACE.rs3); if (sf && inBounds(sf.bounds, x, y)) return SURFACE.rs3; }
   if (Number.isFinite(id) && bm.some((b) => b.mapId === id)) return id;
   if (bm.some((b) => b.mapId === WORLD)) return WORLD;
   const surf = bm.find((b) => b.mapId === SURFACE[game]);

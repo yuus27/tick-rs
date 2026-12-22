@@ -8,10 +8,12 @@ import { usePriceBook } from '../lib/pricebook.js';
 import { rs3Data, recipeCost } from '../lib/rs3cost.js';
 import { restoreMap, bestHotspots, restoreList, collectionsFor } from '../lib/rs3arch.js';
 import { PageHead, Gp, SkelRows, ErrorBox, Empty, Bar, Toggle, Icon } from '../components/ui.jsx';
+import SkillSpot from '../components/SkillSpot.jsx';
+import { isV3 } from '../lib/places.js';
 import ShowOnMap from '../components/ShowOnMap.jsx';
 
 export default function Archaeology() {
-  const { game, cfg, levels, rsn, rs3log, update } = useApp();
+  const { game, cfg, levels, rsn, rs3log, update, settings } = useApp();
   const on = game === 'rs3';
   const arch = useAsync(() => (on ? rs3Data('arch') : Promise.resolve(null)), [on]);
   const rec = useAsync(() => (on ? rs3Data('recipes') : Promise.resolve(null)), [on]);
@@ -40,6 +42,7 @@ export default function Archaeology() {
         right={<span className="row" style={{ gap: 8 }}><span className="small">Alleen binnen mijn level</span><Toggle on={onlyMine} onChange={setOnlyMine} label="Alleen binnen mijn level" /></span>} />
       {arch.error ? <ErrorBox error={arch.error} onRetry={arch.reload} /> : !hotspots ? <SkelRows n={6} h={48} /> : (
         <>
+          {isV3(settings) && <SkillSpot skill="Archaeology" page={hotspots[0]?.d} />}
           <div className="grid g2" style={{ alignItems: 'start' }}>
             <section className="card col" style={{ gap: 8 }}>
               <h2 className="h">Best hotspots</h2>

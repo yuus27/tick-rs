@@ -18,7 +18,7 @@ import { wealthNow } from '../lib/wealth.js';
 import { acctKey } from '../lib/store.jsx';
 import { AskButton } from '../components/AskClaude.jsx';
 import V3Home from '../components/v3/Home.jsx';
-import { isPreview } from '../lib/places.js';
+import { isV3 } from '../lib/places.js';
 import { useAskClaude, TEMPLATES } from '../lib/askClaude.js';
 
 function Onboarding() {
@@ -94,7 +94,7 @@ export default function Dashboard() {
   const qDone = p?.quests || (manualQuests && Object.keys(questMap).length) ? Object.values(questMap).filter((v) => v === 'done').length : null;
   const qTotal = p?.quests ? Object.keys(p.quests).length : null;
   const myGoals = (goals || []).filter((g) => g.game === game).slice(0, 4);
-  const v3 = isPreview(settings);
+  const v3 = isV3(settings);
   const hasGp = v3 || myGoals.some((g) => g.type === 'gp' || g.type === 'item');
   const book = usePriceBook(hasGp ? game : null);
   const wkey = rsn ? acctKey(game, rsn) : null;

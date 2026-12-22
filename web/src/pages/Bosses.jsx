@@ -5,6 +5,8 @@ import { bossName } from '../lib/bosses.js';
 import { wikiFile } from '../lib/theme.js';
 import { href, wikiHref } from '../lib/router.js';
 import { nl, short } from '../lib/format.js';
+import { isV3 } from '../lib/places.js';
+import PlaceMap from '../components/PlaceMap.jsx';
 import { PageHead, Empty, ErrorBox, Icon, SkillIcon, Skel, SkelRows } from '../components/ui.jsx';
 
 const hide = (e) => { e.currentTarget.style.visibility = 'hidden'; };
@@ -36,7 +38,7 @@ function useBossGoal() {
 }
 
 export default function Bosses({ boss }) {
-  const { game, rsn, player } = useApp();
+  const { game, rsn, player, settings } = useApp();
   const { plan, data, book, value, toggle, manual } = useBosses();
   const addGoal = useBossGoal();
   if (game !== 'rs3') return <div className="page"><PageHead title="Boss ladder" /><Empty icon="sword" title="Alleen voor RS3">Voor OSRS staan je bosses op de pagina PvM.</Empty></div>;
@@ -74,6 +76,8 @@ export default function Bosses({ boss }) {
           </div>
         </div>
       </section>
+
+      {open && isV3(settings) && (x.b.loc ? <PlaceMap key={x.b.key} p={x.b.loc} name={bossName(x.b)} way={x.b.way} /> : x.b.where && <section className="col" style={{ gap: 6 }}><h2 className="h">Zo kom je er</h2><p style={{ margin: 0 }}>{x.b.way ? `${x.b.way}.` : `Je vindt deze boss op ${x.b.where}.`}</p></section>)}
 
       {open ? <Detail x={x} v={v} icon={(n) => book.data?.byName?.[n.toLowerCase()]?.icon} ready={ready} error={data.error} retry={data.reload} /> : (
         <>

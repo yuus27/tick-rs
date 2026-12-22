@@ -134,7 +134,7 @@ export default function Sidebar({ section }) {
         ))}
       </div>
 
-      <button type="button" className="btn sm" onClick={() => update('settings', (s) => ({ ...s, ui: 'v3' }))} title="Je kunt altijd terug"><Icon name="spark" size={14} /> Probeer het nieuwe ontwerp</button>
+      <button type="button" className="btn sm" onClick={() => update('settings', (s) => ({ ...s, ui: 'v3' }))} title="Je kunt altijd terug"><Icon name="spark" size={14} /> Naar het nieuwe ontwerp</button>
       <div className="me" ref={meRef}>
         {pick && (
           <div className="acct-pop" role="menu" aria-label="Account kiezen">

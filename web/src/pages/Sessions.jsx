@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
-import { isPreview } from '../lib/places.js';
+import { isV3 } from '../lib/places.js';
 import { href } from '../lib/router.js';
 import { snapshot, diff } from '../lib/session.js';
 import { useSession } from '../lib/useSession.js';
@@ -83,7 +83,7 @@ export default function Sessions() {
 
   return (
     <div className="page">
-      <PageHead eyebrow={<><span className={`dot ${active ? 'live' : ''}`} /><span>{cfg.label}</span></>} title={isPreview(settings) && totals.xp ? `+${short(totals.xp)} XP in ${hist.length} ${hist.length === 1 ? 'sessie' : 'sessies'}` : 'Sessions'} sub={isPreview(settings) && totals.xp ? `${fmtDur(totals.ms)} gespeeld, gemiddeld ${short(perHour(totals.xp, totals.ms) || 0)} XP per uur. Je ging ${nl(totals.levels)} levels omhoog${totals.quests ? ` en deed ${nl(totals.quests)} quests` : ''}.` : game === 'rs3' && window.tick?.games ? 'tick. start en stopt je RS3-sessies vanzelf als je RuneScape opent en sluit, en meet wat je eraan overhoudt: XP, levels, quests en GE-winst.' : 'Start een sessie als je gaat spelen. tick. meet wat je eraan overhoudt: XP, levels, quests en GE-winst.'} />
+      <PageHead eyebrow={<><span className={`dot ${active ? 'live' : ''}`} /><span>{cfg.label}</span></>} title={isV3(settings) && totals.xp ? `+${short(totals.xp)} XP in ${hist.length} ${hist.length === 1 ? 'sessie' : 'sessies'}` : 'Sessions'} sub={isV3(settings) && totals.xp ? `${fmtDur(totals.ms)} gespeeld, gemiddeld ${short(perHour(totals.xp, totals.ms) || 0)} XP per uur. Je ging ${nl(totals.levels)} levels omhoog${totals.quests ? ` en deed ${nl(totals.quests)} quests` : ''}.` : game === 'rs3' && window.tick?.games ? 'tick. start en stopt je RS3-sessies vanzelf als je RuneScape opent en sluit, en meet wat je eraan overhoudt: XP, levels, quests en GE-winst.' : 'Start een sessie als je gaat spelen. tick. meet wat je eraan overhoudt: XP, levels, quests en GE-winst.'} />
 
       {!rsn && <div className="card accent row wrap between"><span>Zonder RSN kan tick. je voortgang niet meten.</span><a className="btn primary sm" href="#/settings">RSN instellen</a></div>}
 

@@ -6,7 +6,7 @@ import { GAMES } from '../lib/games.js';
 import { Icon, PageHead, Toggle } from '../components/ui.jsx';
 import { initials, nl } from '../lib/format.js';
 import { virtualOn } from '../lib/vlevels.js';
-import { SKILL_PLACES, fixedPlace } from '../lib/places.js';
+import { isV3, SKILL_PLACES, fixedPlace } from '../lib/places.js';
 import { themeOf } from '../lib/theme.js';
 import { VERSION } from '../lib/changelog.js';
 import { openWhatsNew } from '../components/WhatsNew.jsx';
@@ -440,19 +440,19 @@ export default function Settings() {
         <AccountsCard g="rs3" />
       </section>
       <section className="card row wrap between" style={{ gap: 16 }}>
-        <div className="col" style={{ gap: 4, maxWidth: 640 }}><h3 className="h">Nieuw ontwerp (preview)</h3><span className="small muted">Elk deel van tick. is een plek in Gielinor, met de navigatie bovenin. Je data verandert niet en je kunt altijd terug. Overzicht, Skills en de GE-terminal zijn volledig vernieuwd; de andere pagina's hebben alleen de nieuwe stijl.</span></div>
-        <Toggle on={settings.ui === 'v3'} onChange={(v) => update('settings', (s) => ({ ...s, ui: v ? 'v3' : 'v2' }))} label="Nieuw ontwerp (preview)" />
+        <div className="col" style={{ gap: 4, maxWidth: 640 }}><h3 className="h">Legacy layout</h3><span className="small muted">Zet dit aan als je liever het oude ontwerp gebruikt, met het menu links en je eigen thema en kleuren. Je data blijft hetzelfde en je kunt altijd wisselen.</span></div>
+        <Toggle on={!isV3(settings)} onChange={(v) => update('settings', (s) => ({ ...s, ui: v ? 'v2' : 'v3' }))} label="Legacy layout" />
       </section>
-      {settings.ui === 'v3' && (
+      {isV3(settings) && (
         <section className="card row wrap between" style={{ gap: 16 }}>
-          <div className="col" style={{ gap: 4, maxWidth: 640 }}><h3 className="h">Jouw plek in RS3</h3><span className="small muted">Automatisch volgt het beeld van Vandaag de skill waar je mee bezig bent: je skill-doel, of anders wat je het laatst trainde. Kies een vaste plek als je er één het mooist vindt.</span></div>
+          <div className="col" style={{ gap: 4, maxWidth: 640 }}><h3 className="h">Jouw plek in RS3</h3><span className="small muted">Automatisch volgt het beeld van Today de skill waar je mee bezig bent: je skill-doel, of anders wat je het laatst trainde. Kies een vaste plek als je er één het mooist vindt.</span></div>
           <select className="input" style={{ width: 300 }} aria-label="Jouw plek in RS3" value={fixedPlace(settings) || 'auto'} onChange={(e) => update('settings', (s) => ({ ...s, place: e.target.value }))}>
             <option value="auto">Automatisch</option>
             {Object.entries(SKILL_PLACES).map(([s, p]) => <option key={s} value={s}>{p.place} ({s})</option>)}
           </select>
         </section>
       )}
-      {settings.ui !== 'v3' && <ThemeCard />}
+      {!isV3(settings) && <ThemeCard />}
       <section className="grid g2">
         <div className="card col" style={{ gap: 14 }}>
           <h3 className="h">Geluid</h3>

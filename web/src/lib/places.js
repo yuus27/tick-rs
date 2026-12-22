@@ -1,4 +1,5 @@
-// Nieuw ontwerp (preview): elk deel van tick. is een plek in Gielinor, met eigen beeld en kleur.
+// Het ontwerp van tick.: elk deel is een plek in Gielinor, met eigen beeld en kleur.
+// Standaard voor iedereen; settings.ui === 'v2' is het oude ontwerp (legacy), aan te zetten in Instellingen.
 import { SKILL_PLACES } from '../../../server/shared/skillplaces.js';
 
 export { SKILL_PLACES };
@@ -12,7 +13,7 @@ const COLORS = {
   rs3: { vandaag: ['#ffd98a', '#0f150c'], geld: ['#ffb35c', '#170b09'], avontuur: ['#c9a2ff', '#130a20'], skills: ['#9af0c4', '#0b1726'] },
   osrs: { vandaag: ['#8fe3c8', '#0a1311'], geld: ['#ffc861', '#15110a'], avontuur: ['#ff9382', '#170a0c'], skills: ['#b9dc7a', '#0e150a'] },
 };
-export const isPreview = (settings) => settings?.ui === 'v3';
+export const isV3 = (settings) => settings?.ui !== 'v2';
 export const pagesOf = (place, game) => place.pages.filter(([, , only]) => !only || only === game).map(([k, l]) => [k, typeof l === 'string' ? l : l[game]]);
 // Bij welke plek hoort een pagina? Instellingen en onbekende pagina's vallen onder Vandaag.
 export const placeOf = (section) => PLACES.find((p) => p.pages.some(([k]) => k === (section || ''))) || PLACES[0];

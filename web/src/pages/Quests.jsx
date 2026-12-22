@@ -3,7 +3,7 @@ import { useApp } from '../lib/store.jsx';
 import { useAsync } from '../lib/api.js';
 import { playerQuestPoints, questList, optimalRoute, questStatus } from '../lib/wiki.js';
 import { Icon, PageHead, Skel, SkelRows, Empty, ErrorBox, Ring, Bar, delay, CountUp } from '../components/ui.jsx';
-import { isPreview } from '../lib/places.js';
+import { isV3 } from '../lib/places.js';
 import { href } from '../lib/router.js';
 import { nl, normTitle } from '../lib/format.js';
 
@@ -50,7 +50,7 @@ export default function Quests() {
   const total = countable.length || Object.keys(pq || {}).length;
   const done = list.data ? countable.filter((x) => st(x.title) === 'done').length : Object.values(pq || {}).filter((v) => v === 'done').length;
   const qp = playerQuestPoints(player, list.data, pq);
-  const v3 = isPreview(settings) && total > 0 && qp != null;
+  const v3 = isV3(settings) && total > 0 && qp != null;
   const hasProgress = !manualQuests || Object.keys(pq).length > 0;
 
   const routeItems = useMemo(() => (route.data || []).map((t, i) => ({ t, i: i + 1, s: st(t), meta: byTitle[normTitle(t)] })), [route.data, pq, byTitle]);

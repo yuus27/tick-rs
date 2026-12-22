@@ -110,7 +110,7 @@ async function apiChecks() {
 }
 
 async function pages(browser, game, mobile, look) {
-  const where = `${game}${mobile ? ' mobiel' : ''}${look ? ` (${look.theme} · ${look.base})` : ''}`;
+  const where = `${game}${mobile ? ' mobiel' : ''}${look ? ` (legacy, ${look.theme} · ${look.base})` : ''}`;
   console.log(`Pagina's: ${where}`);
   await seed(game, look);
   const ctx = await browser.newContext(mobile ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1440, height: 1000 } });
@@ -158,24 +158,42 @@ async function pages(browser, game, mobile, look) {
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH, args: ['--no-sandbox'] } : {});
 try {
   await apiChecks();
+  // Het ontwerp dat iedereen standaard krijgt: alle pagina's, beide games, ook mobiel
   for (const game of ['osrs', 'rs3']) {
     await pages(browser, game, false);
     await pages(browser, game, true);
   }
-  // Ook de lichte en de minimale thema's
-  await pages(browser, 'osrs', false, { theme: 'ingame', base: 'dag' });
-  await pages(browser, 'rs3', true, { theme: 'strak', base: 'schemer', accent: 'robijn' });
-  // Het nieuwe ontwerp (preview): alle pagina's, beide games, ook mobiel, en de weg terug
-  await pages(browser, 'rs3', false, { ui: 'v3', theme: 'v3', base: 'nacht' });
-  await pages(browser, 'osrs', true, { ui: 'v3', theme: 'v3', base: 'nacht' });
-  await pages(browser, 'rs3', true, { ui: 'v3', theme: 'v3', base: 'nacht' });
+  // Legacy layout, ook met een licht en een minimaal thema
+  await pages(browser, 'osrs', false, { ui: 'v2', theme: 'ingame', base: 'dag' });
+  await pages(browser, 'rs3', false, { ui: 'v2', theme: 'ingame', base: 'nacht' });
+  await pages(browser, 'osrs', true, { ui: 'v2', theme: 'ingame', base: 'nacht' });
+  await pages(browser, 'rs3', true, { ui: 'v2', theme: 'strak', base: 'schemer', accent: 'robijn' });
+  // Kaart: elke lens heeft zijn eigen paneel, en een plek openen laat zien hoe je er komt
+  await seed('rs3');
+  {
+    const mp = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    mp.on('pageerror', (e) => fail('kaart', `JS-fout: ${String(e.message || e).slice(0, 200)}`));
+    await mp.goto(`${BASE}/#/map`);
+    for (const [l, sel] of [['Quests', '.ml[aria-label="Quests op de kaart"]'], ['Bosses', '.ml[aria-label="Bosses op de kaart"] .ml-row b'], ['Travel', '.ml[aria-label="Reizen"]'], ['Everything', '.tk-layer'], ['For you', '.ml[aria-label="Voor jou op de kaart"]'], ['Skilling', '.ml .ml-row']]) {
+      await mp.click(`.tk-lens button:text-is("${l}")`, { timeout: 15000 }).catch(() => fail('kaart', `lens ${l} ontbreekt`));
+      if (await mp.waitForSelector(sel, { timeout: 15000 }).catch(() => null) == null) fail('kaart', `lens ${l} toont niets`);
+    }
+    await mp.click('.ml .ml-row:not([disabled])').catch(() => {});
+    if (await mp.waitForSelector('.tk-how .tk-opt', { timeout: 10000 }).catch(() => null) == null) fail('kaart', 'een skillplek openen toont geen route');
+    await mp.goto(`${BASE}/#/bosses/mole`);
+    if (await mp.waitForSelector('.pm-side li', { timeout: 15000 }).catch(() => null) == null) fail('kaart', 'boss heeft geen "Zo kom je er"');
+    await mp.close();
+  }
   await seed('rs3');
   const pg = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await pg.goto(`${BASE}/#/`);
-  await pg.click('text=Probeer het nieuwe ontwerp');
-  if (await pg.waitForSelector('.v3-nav', { timeout: 8000 }).catch(() => null) == null) fail('preview', 'schakelt niet in');
-  await pg.click('text=Terug naar het oude ontwerp');
-  if (await pg.waitForSelector('aside.side', { timeout: 8000 }).catch(() => null) == null) fail('preview', 'kan niet terug');
+  // Standaard het nieuwe ontwerp; de schakelaar in Instellingen zet het oude aan, en de zijbalk brengt je terug
+  if (await pg.waitForSelector('.v3-nav', { timeout: 8000 }).catch(() => null) == null) fail('ontwerp', 'het nieuwe ontwerp is niet de standaard');
+  await pg.goto(`${BASE}/#/settings`);
+  await pg.click('[aria-label="Legacy layout"]');
+  if (await pg.waitForSelector('aside.side', { timeout: 8000 }).catch(() => null) == null) fail('ontwerp', 'Legacy layout schakelt niet in');
+  await pg.click('text=Naar het nieuwe ontwerp');
+  if (await pg.waitForSelector('.v3-nav', { timeout: 8000 }).catch(() => null) == null) fail('ontwerp', 'kan niet terug naar het nieuwe ontwerp');
   await pg.close();
 } finally {
   await browser.close();

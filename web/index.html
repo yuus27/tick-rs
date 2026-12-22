@@ -10,9 +10,11 @@
       // Thema van de vorige keer meteen toepassen, zodat er geen flits van het verkeerde thema is
       try {
         var l = JSON.parse(localStorage.getItem('tick.look') || 'null');
-        if (l) {
-          var d = document.documentElement;
+        var d = document.documentElement;
+        if (!l) { d.dataset.ui = 'v3'; d.dataset.theme = 'strak'; d.dataset.base = 'nacht'; d.style.setProperty('--ground', '#0f150c'); d.style.setProperty('--acc', '#ffd98a'); d.style.setProperty('--acc-ink', '#0f150c'); d.style.colorScheme = 'dark'; }
+        else {
           d.dataset.theme = l.theme; d.dataset.base = l.base; d.dataset.game = l.game;
+          if (l.ui === 'v3' && l.ground) { d.dataset.ui = 'v3'; d.style.setProperty('--ground', l.ground); }
           d.style.setProperty('--acc', l.acc); d.style.setProperty('--acc-soft', l.soft); d.style.setProperty('--acc-ink', l.ink);
           d.style.colorScheme = l.base === 'dag' ? 'light' : 'dark';
         }

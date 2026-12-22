@@ -86,9 +86,9 @@ Elk deel van tick. is een plek in Gielinor, met een eigen beeld en kleur. In RS3
 
 ### Kaart, wiki en hulpmiddelen
 
-<img src="docs/screenshots/map.jpg" alt="De wereldkaart met jouw quest-startpunten" width="100%">
+<img src="docs/screenshots/map.jpg" alt="De kaart met je volgende quests genummerd en de lodestone erbij" width="100%">
 
-- **Map**: de wereldkaart van de wiki met quests, teleports, banken en eigen pins. Voor OSRS rekent tick. ook de snelste route uit.
+- **Map**: kies wat je wilt zien: je quest route, bosses, plekken om te skillen of alles tegelijk. tick. wijst je de dichtstbijzijnde lodestone of teleport, en rekent voor OSRS de hele route uit.
 - **Wiki**: de hele RS3- en OSRS-wiki in de app, met **Ctrl+K**.
 - **Clue helper, Archaeology en Invention** (RS3): los een clue op, zie de beste hotspots en vind het goedkoopste item om te ontmantelen.
 - **Calculators**: XP-tempo, kosten per XP, kopen of zelf grinden en drop-kansen.
@@ -111,6 +111,7 @@ Zet *Op je telefoon* aan in Instellingen en scan de QR-code. Je telefoon moet op
 - Elke dag een back-up van je data, met terugzetten in één klik.
 - Meldingen voor levels, doelen, drops en prijsalerts.
 - Muziek uit de game, als je die aanzet.
+- Oude ontwerp fijner? Dat zet je aan bij **Instellingen → Legacy layout**.
 
 <br clear="right">
 

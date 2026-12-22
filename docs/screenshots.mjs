@@ -24,7 +24,7 @@ const SHOTS = [
   { game: 'osrs', path: '#/play', file: 'play-now', h: 1000, deep: true },
   { game: 'osrs', path: '#/ge', file: 'ge-terminal', h: 1000 },
   { game: 'osrs', path: '#/quests', file: 'quests', h: 1000 },
-  { game: 'osrs', path: '#/map', file: 'map', h: 1000, slow: true },
+  { game: 'rs3', path: '#/map?lens=quests', file: 'map', h: 1000, slow: true },
 ];
 
 const put = (key, value) => fetch(`${BASE}/api/store/${key}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(value) });
@@ -51,7 +51,7 @@ await put('goals', [
   { id: 'demo3', type: 'skill', game: 'rs3', skill: 'Necromancy', level: 75, startXp: 1050000, createdAt: Date.now() },
   { id: 'demo4', type: 'skill', game: 'rs3', skill: 'Prayer', level: 80, startXp: 700000, createdAt: Date.now() },
   { id: 'demo5', type: 'gp', game: 'rs3', amount: 500000000, createdAt: Date.now() },
-  { id: 'demo6', type: 'plan', game: 'rs3', title: 'Versla Hermod', steps: [{ id: 'a', skill: 'Necromancy', level: 70, text: 'Necromancy 70' }, { id: 'b', text: 'Tier 70 power armour', done: true }, { id: 'c', text: 'Rank 6 bij de Necromancy-rituelen' }, { id: 'd', text: 'Versla Hermod, één keer' }], createdAt: Date.now() },
+  { id: 'demo6', type: 'plan', game: 'rs3', title: 'Versla Hermod', steps: [{ id: 'a', skill: 'Necromancy', level: 70, text: 'Necromancy 70' }, { id: 'b', text: 'Tier 70 power armour', done: true }, { id: 'c', text: 'Prayer potions en eten voor de trip' }, { id: 'd', text: 'Versla Hermod, één keer' }], createdAt: Date.now() },
 ]);
 
 // Voorbeeld-sessies, zodat de sessiegeschiedenis iets laat zien

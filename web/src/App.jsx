@@ -16,7 +16,7 @@ import GoalWatcher from './components/GoalWatcher.jsx';
 import LimitWatcher from './components/LimitWatcher.jsx';
 import TopNav, { hideImg } from './components/v3/TopNav.jsx';
 import { useFocus } from './lib/useFocus.js';
-import { isPreview, placeOf, artUrl } from './lib/places.js';
+import { isV3, placeOf, artUrl } from './lib/places.js';
 import { MusicEngine } from './components/Music.jsx';
 import Watcher from './components/Watcher.jsx';
 import AskClaudeDialog from './components/AskClaude.jsx';
@@ -146,13 +146,14 @@ function View({ route }) {
 export default function App() {
   const { ready, cfg, game, toasts, settings, dismissToast } = useApp();
   const route = useRoute();
-  const v3 = isPreview(settings);
+  const v3 = isV3(settings);
   const place = placeOf(route.parts[0]).key;
   const { place: skillPlace } = useFocus();
   const colors = themeColors(settings, game, cfg, route.parts[0], skillPlace);
 
   // useLayoutEffect: de kleuren staan er al vóór het tekenen, zodat een overgang (View Transition) het nieuwe thema vastlegt
   useLayoutEffect(() => {
+    if (!ready) return; // tot dan het uiterlijk van de vorige keer (zie index.html), anders flitst het verkeerde ontwerp
     const root = document.documentElement;
     const r = root.style;
     r.setProperty('--acc', colors.accent);
@@ -165,10 +166,10 @@ export default function App() {
     root.style.colorScheme = colors.base === 'dag' ? 'light' : 'dark';
     document.title = `tick. · ${cfg.short}`;
     // Onthouden voor de volgende start, zodat het laadscherm meteen in het goede thema staat
-    try { localStorage.setItem('tick.look', JSON.stringify({ theme: colors.theme, base: colors.base, game, acc: colors.accent, soft: colors.soft, ink: colors.ink })); } catch { /* geen opslag */ }
-  }, [cfg, game, colors.theme, colors.base, colors.accent, colors.soft, colors.ink, colors.ground, v3]);
+    try { localStorage.setItem('tick.look', JSON.stringify({ theme: colors.theme, base: colors.base, game, ui: v3 ? 'v3' : 'v2', ground: v3 ? colors.ground : null, acc: colors.accent, soft: colors.soft, ink: colors.ink })); } catch { /* geen opslag */ }
+  }, [ready, cfg, game, colors.theme, colors.base, colors.accent, colors.soft, colors.ink, colors.ground, v3]);
 
-  useEffect(() => { window.tick?.overlay?.(v3)?.catch?.(() => {}); }, [v3]);
+  useEffect(() => { if (ready) window.tick?.overlay?.(v3)?.catch?.(() => {}); }, [v3, ready]);
   useEffect(() => { window.scrollTo({ top: 0 }); }, [route.path]);
   useEffect(() => { if (ready) prefetchPages(); }, [ready]);
 

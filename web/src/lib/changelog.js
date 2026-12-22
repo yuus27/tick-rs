@@ -3,6 +3,13 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.27.0', title: 'De nieuwe kaart', items: [
+    { icon: 'map', text: 'De kaart is helemaal nieuw. Onderin kies je wat je wilt zien: For you, Quests, Bosses, Skilling, Travel of Everything.', to: '#/map' },
+    { icon: 'quest', text: 'Je quest route staat nu op de kaart: genummerd, met de lodestone die het dichtst bij is.', to: '#/map?lens=quests' },
+    { icon: 'target', text: 'Waar vind je runite, yews of wisps? Kies een skill en tick. toont de plekken met de kortste weg.', to: '#/map?lens=skilling' },
+    { icon: 'sword', text: 'Bosses, quests, skill guides en dig sites laten op hun eigen pagina zien hoe je er komt.', to: '#/bosses/mole' },
+    { icon: 'spark', text: 'Het nieuwe ontwerp is nu standaard. Liever het oude? Zet Legacy layout aan bij Instellingen.', to: '#/settings' },
+  ] },
   {
     v: '0.26.0',
     title: 'Boss ladder, Patch impact en Titles',

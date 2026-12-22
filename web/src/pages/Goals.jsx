@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { Icon, PageHead, Ring, Bar, SkillIcon, ItemIcon, Empty, delay, CountUp, Gp } from '../components/ui.jsx';
-import { isPreview } from '../lib/places.js';
+import { isV3 } from '../lib/places.js';
 import { href } from '../lib/router.js';
 import { nl, short } from '../lib/format.js';
 import { xpFor, levelFor, MAX_XP } from '../lib/xp.js';
@@ -208,7 +208,7 @@ export default function Goals() {
     tools: ['get_tick_data'],
   }));
 
-  const v3 = isPreview(settings);
+  const v3 = isV3(settings);
   // Het doel dat het dichtst bij de finish is
   const lead = [...active].sort((a, b) => b.prog - a.prog)[0];
 
@@ -217,7 +217,7 @@ export default function Goals() {
 
   return (
     <div className="page">
-      <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">voortgang uit hiscores &amp; {cfg.questSourceName}</span></>} title={v3 && lead ? `${Math.round(lead.prog * 100)}% op weg naar ${goalName(lead)}` : 'Goals'} sub={v3 && lead ? `${active.length} ${active.length === 1 ? 'doel' : 'doelen'} open, ${achieved.length} gehaald.` : 'Grote doelen, opgeknipt in stappen die je per sessie kunt afvinken'} />
+      <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">voortgang uit hiscores &amp; {cfg.questSourceName}</span></>} title={v3 && lead ? lead.type === 'plan' ? `${goalName(lead)}: ${Math.round(lead.prog * 100)}% klaar` : `${Math.round(lead.prog * 100)}% op weg naar ${goalName(lead)}` : 'Goals'} sub={v3 && lead ? `${active.length} ${active.length === 1 ? 'doel' : 'doelen'} open, ${achieved.length} gehaald.` : 'Grote doelen, opgeknipt in stappen die je per sessie kunt afvinken'} />
 
       <section className="row wrap v3-last" style={{ gap: 16, alignItems: 'stretch' }}>
         <div className="card accent rise col v3-hide" style={{ flex: '1 1 280px', alignItems: 'center', justifyContent: 'center', gap: 12 }}>

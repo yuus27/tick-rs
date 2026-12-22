@@ -15,7 +15,7 @@ export function sortTitles(titles, { questStatus = () => null, manual = [], miss
     .sort((a, b) => gap(a.miss) - gap(b.miss) || b.ts.length - a.ts.length);
   // De varianten (Duke, Duchess, Dux) samen als één title
   const seen = new Set();
-  const wall = own.filter((t) => { const k = t.q && VARIANT[t.n] ? `${VARIANT[t.n]}|${t.how}` : t.key; if (seen.has(k)) return false; seen.add(k); return true; });
+  const wall = [...own].sort((a, b) => !!VARIANT[a.n] - !!VARIANT[b.n]).filter((t) => { const k = t.q && VARIANT[t.n] ? `${VARIANT[t.n]}|${t.how}` : t.key; if (seen.has(k)) return false; seen.add(k); return true; });
   return { list, own, quests, wall, count: wall.length };
 }
 

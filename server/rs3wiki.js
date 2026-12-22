@@ -9,11 +9,13 @@
 //   /api/rs3/data/bosses       droptabel per boss van de ladder (kans, hoeveelheid)
 //   /api/rs3/data/updates      de laatste game-updates met datum, kopafbeelding en tekst
 //   /api/rs3/data/titles       alle titles met kleur, plek voor of na je naam en waar ze vandaan komen
+//   /api/rs3/data/spots        waar je grondstoffen vindt, per skill en soort, in groepjes
 //   /api/rs3/slayer/<master>   de takenlijst van een Slayer master (gewicht, aantal, XP, eisen)
 // De datasets zijn groot, dus tick. bewaart ze op schijf en ververst ze op de achtergrond (na 3 dagen).
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { RS3_BOSSES } from './shared/rs3bosses.js';
+import { SKILL_SPOTS } from './shared/skillspots.js';
 import { SLAYER_MASTERS, parseSlayerTable } from './shared/rs3slayer.js';
 
 const TTL = 3 * 24 * 3600e3;
@@ -296,6 +298,21 @@ export function compactUpdate(title, date, wikitext) {
   return { n: title.replace(/^Update:/, ''), t: (num(date) || 0) * 1000, ...(im ? { im } : {}), text: text.slice(0, 60000) };
 }
 
+// Losse rocks en bomen samenvoegen tot plekken: [[x, y, aantal]], grootste eerst. Alleen de oppervlakte; under = hoeveel ondergronds.
+export function clusterSpots(rows, R = 32) {
+  const out = [];
+  let under = 0;
+  for (const r of rows) {
+    const [x, y, plane, mid] = [r.x, r.y, r.plane, r.mapid].map((v) => num(arr(v)[0]));
+    if (x == null || y == null) continue;
+    if ((mid != null && mid !== -1 && mid !== 28) || y > 4600 || x < 1856) { under++; continue; }
+    if (plane) continue;
+    const c = out.find((o) => Math.max(Math.abs(o.sx / o.n - x), Math.abs(o.sy / o.n - y)) <= R);
+    if (c) { c.sx += x; c.sy += y; c.n++; } else out.push({ sx: x, sy: y, n: 1 });
+  }
+  return { spots: out.map((o) => [Math.round(o.sx / o.n), Math.round(o.sy / o.n), o.n]).sort((a, b) => b[2] - a[2]), under };
+}
+
 // Title: { n, pre (vóór je naam), c: kleur, q: quest, src, cat, how }
 export function compactTitle(json, quests) {
   const j = parse(json);
@@ -421,6 +438,18 @@ export function setupRs3Wiki({ app, wrap, UpstreamError, api, dataDir, root = nu
       }));
       if (!Object.values(out).some((x) => x.drops.length)) throw new UpstreamError(502, 'De droptabellen konden niet worden gelezen');
       return { bosses: out };
+    },
+    spots: async () => {
+      const out = {};
+      const todo = Object.entries(SKILL_SPOTS).flatMap(([sk, l]) => l.map((r) => [sk, r]));
+      await Promise.all(Array.from({ length: 5 }, async () => {
+        for (let t = todo.shift(); t; t = todo.shift()) {
+          const [sk, [page]] = t;
+          (out[sk] ||= {})[page] = clusterSpots(await all(`bucket('coordinates').select('x','y','plane','mapid').where('page_name','${esc(page)}')`), sk === 'Archaeology' || sk === 'Hunter' ? 200 : 32);
+        }
+      }));
+      if (!Object.values(out).some((o) => Object.values(o).some((x) => x.spots.length))) throw new UpstreamError(502, 'De plekken konden niet worden gelezen');
+      return { skills: out };
     },
     updates: async () => {
       const j = await getJson(`${api}?action=bucket&format=json&query=${encodeURIComponent("bucket('update').select('page_name','date').where('type','Game update').orderBy('date','desc').limit(8).run()")}`);

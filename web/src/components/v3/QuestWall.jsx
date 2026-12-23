@@ -1,0 +1,45 @@
+// Quests (RS3, nieuw ontwerp): je volgende quests als beelden, in de volgorde die jou het meest oplevert.
+import { useMemo, useState } from 'react';
+import { useQuestPlan } from '../../lib/useQuestPlan.js';
+import { useBosses } from '../../lib/useBosses.js';
+import { hallOf, questTime, questGain, questsForBoss, tileOf } from '../../lib/hall.js';
+import { questHours, startState } from '../../lib/questroute.js';
+import { levelFor } from '../../lib/xp.js';
+import { useApp } from '../../lib/store.jsx';
+import { bossName } from '../../lib/bosses.js';
+import { missText } from '../../lib/titles.js';
+import { useScene } from '../../lib/scene.js';
+import { questScene, placeScene } from '../../lib/world.js';
+import { wikiFile } from '../../lib/theme.js';
+import { href } from '../../lib/router.js';
+import { nl } from '../../lib/format.js';
+import { fallImg } from './GoalWall.jsx';
+
+export default function QuestWall({ plan, quests, done, total, list }) {
+  const { player } = useApp();
+  const { plan: short } = useQuestPlan('kort'), { plan: ladder } = useBosses();
+  const [f, setF] = useState('route');
+  const boss = useMemo(() => (ladder ? [ladder.next && ladder.next.miss.length ? ladder.next : null, ...ladder.list.filter((x) => x.status === 'locked' && !x.immune), hallOf(ladder).next].filter(Boolean) : []), [ladder]);
+  const st = useMemo(() => startState({ skills: player.data?.skills || [], qp: 0 }), [player.data]);
+  // Sprong vanaf je levels van nu (de route rekent met quests die je ervoor doet)
+  const withJump = (q) => (q.jumps ? q : { ...q, jumps: Object.entries(q.xp || {}).map(([s, x]) => ({ skill: s, xp: x, from: st.lv[s] ?? 1, to: Math.max(st.lv[s] ?? 1, levelFor((st.xp[s] || 0) + x, s, 120)) })).sort((a, b) => (b.to - b.from) - (a.to - a.from) || b.xp - a.xp) });
+  const target = useMemo(() => { for (const x of boss) { const l = questsForBoss(x, quests, plan.missing); if (l.length) return { x, l }; } return null; }, [boss, quests, plan]);
+  const rows = f === 'kort' ? (short?.route || []).filter((q) => questHours(q.len) <= 0.6) : f === 'boss' && target ? target.l.slice(0, 11).map(withJump) : plan.route;
+  const free = (q) => { const m = plan.missing[q.n]; return q.now ?? !!(m && !m.levels.length && !m.quests.length && !m.qp); };
+  const head = rows[0];
+  useScene((head && questScene(head.n, head.im ? wikiFile('rs3', head.im) : null)) || placeScene('rs3', 'avontuur'));
+  return (
+    <div className="page qw">
+      <header className="nx-hd"><h1>{done >= total ? 'Alle quests gedaan' : plan.ready ? `${nl(done)} gedaan, ${nl(plan.ready)} kun je nu spelen` : `${nl(done)} van de ${nl(total)} gedaan`}</h1></header>
+      <div className="row wrap between" style={{ gap: 12 }}>
+        <div className="wst-pick" role="group" aria-label="Welke quests">{[['route', 'Beste volgorde'], ['kort', 'Binnen een half uur'], ...(target ? [['boss', `Voor ${bossName(target.x.b)}`]] : [])].map(([k, l]) => <button key={k} type="button" aria-pressed={k === f} onClick={() => setF(k)}>{l}</button>)}</div>
+        <button type="button" className="btn" onClick={list}>Alle quests als lijst</button>
+      </div>
+      {rows.length ? <div className="qw-wall">{rows.map((q, i) => { const ok = free(q), miss = plan.missing[q.n]; return (
+        <a key={q.n} href={href('quests', q.n)} className={`${tileOf(i, rows.length)} ${ok ? '' : 'lk'}`}><img src={q.im ? wikiFile('rs3', q.im) : '/api/art/rs3-avontuur'} alt="" loading={i ? 'lazy' : undefined} referrerPolicy="no-referrer" onError={fallImg} />
+          <em>{questGain(q)}</em><b>{q.n}</b><span>{ok ? `${questTime(q.len)}${q.m?.length && !i ? `. Controleer zelf: ${q.m[0]}` : ''}` : f === 'route' ? 'Komt vrij door de quests hiervoor' : miss ? missText({ ready: false, miss }) : 'Controleer zelf de eisen'}</span></a>); })}</div>
+        : <p className="fm-none">{f === 'kort' ? 'Je hebt nu geen korte quest openstaan.' : 'Voor je open quests mis je nog levels of een eerdere quest. Bekijk de lijst om te zien wat.'}</p>}
+      <p className="wst-small">{f === 'route' ? 'Zwakste skills eerst: zo leveren de beloningen je de meeste levels op.' : f === 'boss' ? `Quests die ${bossName(target.x.b)} eist, en quests met XP in wat je nog mist.` : 'De tijden zijn een schatting op basis van de wiki.'} <a href="#/questroute">Bekijk de hele route</a></p>
+    </div>
+  );
+}

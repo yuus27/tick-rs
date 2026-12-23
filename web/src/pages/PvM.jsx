@@ -9,6 +9,8 @@ import { usePriceBook, priceOf } from '../lib/pricebook.js';
 import PvmUpkeep from '../components/PvmUpkeep.jsx';
 import SlayerCompare from '../components/SlayerCompare.jsx';
 import { mergeLog, kindOf, dropItem, killTally } from '../lib/advlog.js';
+import Hall from '../components/v3/Hall.jsx';
+import { isV3 } from '../lib/places.js';
 import { useApp, acctKey } from '../lib/store.jsx';
 import { Icon, PageHead, Empty, Gp, Drawer, CountUp, Skel, delay } from '../components/ui.jsx';
 
@@ -185,7 +187,7 @@ function Rs3Log() {
 }
 
 export default function PvM({ boss }) {
-  const { game, cfg, player, rsn, xphist, sessions } = useApp();
+  const { game, cfg, player, rsn, xphist, sessions, settings } = useApp();
   const acts = player.data?.activities || [];
   const bosses = acts.filter((a) => a.score > 0 && a.name && !NOT_BOSS.test(a.name)).sort((a, b) => b.score - a.score);
   const clues = acts.filter((a) => /^Clue Scrolls \((.+)\)$/.test(a.name || '')).map((a) => ({ tier: a.name.match(/\((.+)\)/)[1], n: a.score }));
@@ -197,6 +199,14 @@ export default function PvM({ boss }) {
   const week = g7 ? Object.entries(g7.per).filter(([n]) => !NOT_BOSS.test(n)).reduce((a, [, v]) => a + v, 0) : null;
   const open = boss ? bosses.find((b) => b.name === boss) : null;
 
+  if (game === 'rs3' && isV3(settings)) {
+    return (
+      <Hall>
+        <details className="nx-more"><summary>Alles uit je Adventurer's Log</summary><div className="col" style={{ gap: 16, paddingTop: 14 }}><Rs3Log /></div></details>
+        <details className="nx-more"><summary>Slayer-taken en onderhoudskosten</summary><div className="col" style={{ gap: 16, paddingTop: 14 }}><SlayerCompare /><PvmUpkeep /></div></details>
+      </Hall>
+    );
+  }
   if (game === 'rs3') {
     return (
       <div className="page col" style={{ gap: 18 }}>

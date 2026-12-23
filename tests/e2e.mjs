@@ -275,6 +275,24 @@ try {
     if (errs.length) fail('today v3', errs[0]);
     await gp.close(); for (const k of Object.keys(keep)) await put(k, keep[k] ?? (k === 'goals' ? [] : {}));
   }
+  // Gear, PvM en Quests in het nieuwe ontwerp
+  {
+    const F = JSON.parse(await fs.readFile(new URL('./fixtures/logbook.json', import.meta.url), 'utf8'));
+    const keep = {}; for (const k of ['goals', 'advlog', 'settings', 'gear', 'rs3log']) keep[k] = (await api(`/api/store/${k}`)).body;
+    await put('settings', { ...keep.settings, game: 'rs3', ui: 'v3' }); await put('advlog', { 'rs3:speler': F.log }); await put('goals', []); await put('gear', {}); await put('rs3log', {});
+    const ap = await browser.newPage({ viewport: { width: 1440, height: 900 } }); const errs = []; ap.on('pageerror', (e) => errs.push(e.message));
+    await ap.goto(`${BASE}/#/gear`); await ap.locator('.mq-info h1').waitFor({ timeout: 30000 });
+    for (const t of ['Melee', 'Ranged', 'Magic', 'Hybrid', 'Power', 'Necromancy']) { await ap.locator('.mq .wst-pick button', { hasText: t }).first().click(); await ap.waitForTimeout(250); if (!(await ap.locator('.mq-info h1').textContent())) fail('gear v3', `leeg bij ${t}`); }
+    if (!(await ap.locator('.mq-doll button').count())) fail('gear v3', 'geen slots'); await ap.locator('.mq-doll button').last().click();
+    const own = await ap.locator('.mq-info h1').textContent(); await ap.locator('.mq-info button', { hasText: 'Dit heb ik' }).click(); await ap.waitForTimeout(1500);
+    if (!(await api('/api/store/rs3log')).body?.['rs3:speler']?.own?.includes(own)) fail('gear v3', 'heb ik wordt niet bewaard');
+    await ap.goto(`${BASE}/#/pvm`); await ap.locator('.hl-hall a').first().waitFor({ timeout: 20000 }); if (!(await ap.locator('.hl-run > div').count())) fail('pvm v3', 'geen laatste kills'); if (!(await ap.locator('.nx-more').count())) fail('pvm v3', 'log ontbreekt');
+    await ap.goto(`${BASE}/#/quests`); await ap.locator('.qw-wall a').first().waitFor({ timeout: 20000 });
+    for (const t of ['Binnen een half uur', 'Beste volgorde']) { await ap.locator('.qw .wst-pick button', { hasText: t }).click(); await ap.waitForTimeout(250); }
+    await ap.getByRole('button', { name: 'Alle quests als lijst' }).click(); await ap.getByRole('button', { name: 'Terug naar de beelden' }).click(); if (!(await ap.locator('.qw-wall a').count())) fail('quests v3', 'terug werkt niet');
+    if (errs.length) fail('adventure v3', errs[0]);
+    await ap.close(); for (const k of Object.keys(keep)) await put(k, keep[k] ?? (k === 'goals' ? [] : {}));
+  }
   // Boss prep: stijl kiezen, gear afvinken en een drop in je collection zetten blijft bewaard
   {
     await seed('rs3'); await put('rs3log', {}); await put('gear', {});

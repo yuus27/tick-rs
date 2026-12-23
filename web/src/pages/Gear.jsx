@@ -6,6 +6,8 @@ import { nl } from '../lib/format.js';
 import { wikiFile } from '../lib/theme.js';
 import { usePriceBook } from '../lib/pricebook.js';
 import { SLOTS, SLOT_NL, STYLES, calcDps, gearOf, swap, fitsStyle } from '../lib/dps.js';
+import Mannequin from '../components/v3/Mannequin.jsx';
+import { isV3 } from '../lib/places.js';
 import Rs3Gear from './Rs3Gear.jsx';
 import NecroGear from '../components/NecroGear.jsx';
 import { parseGp } from '../lib/wealth.js';
@@ -324,10 +326,16 @@ function reqOk(req, levels) {
 
 // ---------- RS3: tiers in plaats van DPS ----------
 export default function Gear() {
-  const { game, cfg, gear, update } = useApp();
+  const { game, cfg, gear, update, settings } = useApp();
   // RS3: de gewone gear-advisor of het Necromancy-overzicht (Kili's uitrusting per tier)
   const tab = game === 'rs3' && gear?.rs3?.tab === 'necro' ? 'necro' : 'advisor';
   const setTab = (t) => update('gear', (g) => ({ ...(g || {}), rs3: { ...((g || {}).rs3 || {}), tab: t } }));
+  if (game === 'rs3' && isV3(settings)) return (
+    <Mannequin>{(style) => <>
+      {style === 'necromancy' && <details className="nx-more" open={tab === 'necro'}><summary>Alle tiers bij Kili</summary><div style={{ paddingTop: 14 }}><NecroGear /></div></details>}
+      <details className="nx-more"><summary>Alle opties per slot</summary><div style={{ paddingTop: 14 }}><Rs3Gear /></div></details>
+    </>}</Mannequin>
+  );
   return (
     <div className="page col" style={{ gap: 18 }}>
       <PageHead

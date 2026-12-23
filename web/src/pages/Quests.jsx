@@ -3,6 +3,8 @@ import { useApp } from '../lib/store.jsx';
 import { useAsync } from '../lib/api.js';
 import { playerQuestPoints, questList, optimalRoute, questStatus } from '../lib/wiki.js';
 import { Icon, PageHead, Skel, SkelRows, Empty, ErrorBox, Ring, Bar, delay, CountUp } from '../components/ui.jsx';
+import QuestWall from '../components/v3/QuestWall.jsx';
+import { useQuestPlan } from '../lib/useQuestPlan.js';
 import { isV3 } from '../lib/places.js';
 import { href } from '../lib/router.js';
 import { nl, normTitle } from '../lib/format.js';
@@ -28,7 +30,20 @@ function BulkPaste({ list, onDone }) {
   );
 }
 
+// RS3 in het nieuwe ontwerp: eerst de beelden, de lijst zit achter een knop. Zonder bekende voortgang meteen de lijst.
 export default function Quests() {
+  const { game, settings, questMap } = useApp();
+  const on = game === 'rs3' && isV3(settings);
+  const { plan, data } = useQuestPlan('zwak', on);
+  const [asList, setAsList] = useState(false);
+  if (on && plan && !asList) {
+    const all = data.data.quests.filter((q) => !q.se && !q.n.includes('/'));
+    return <QuestWall plan={plan} quests={data.data.quests} done={all.filter((q) => questStatus(questMap, q.n) === 'done').length} total={all.length} list={() => setAsList(true)} />;
+  }
+  return <QuestList back={on && plan ? () => setAsList(false) : null} />;
+}
+
+function QuestList({ back }) {
   const { game, cfg, player, rsn, questMap, questSource, manualQuests, setQuest, setQuestsBulk, toast, settings } = useApp();
   const list = useAsync(() => questList(game), [game]);
   const pq = questMap;
@@ -95,7 +110,7 @@ export default function Quests() {
         eyebrow={<><span>{cfg.label}</span>{!manualQuests ? <span className="tag ok">voortgang via {questSource}</span> : <span className="tag acc">handmatige questlijst · vink af wat je gedaan hebt</span>}</>}
         title={v3 ? (total === done ? 'Alle quests gedaan' : `Nog ${nl(total - done)} quests te gaan`) : 'Quests'}
         sub={v3 ? `${nl(done)} van de ${nl(total)} quests gedaan, goed voor ${nl(qp)} quest points.` : 'Requirements, quick guides en de meest efficiënte volgorde, afgezet tegen jouw account'}
-        right={manualQuests && <button className={`btn ${bulk ? '' : 'primary'}`} onClick={() => setBulk((b) => !b)}><Icon name={bulk ? 'x' : 'plus'} size={15} /> {bulk ? 'Sluiten' : 'Snel invullen'}</button>}
+        right={<span className="row wrap" style={{ gap: 8 }}>{back && <button type="button" className="btn" onClick={back}>Terug naar de beelden</button>}{manualQuests && <button className={`btn ${bulk ? '' : 'primary'}`} onClick={() => setBulk((b) => !b)}><Icon name={bulk ? 'x' : 'plus'} size={15} /> {bulk ? 'Sluiten' : 'Snel invullen'}</button>}</span>}
       />
 
       {manualQuests && bulk && (

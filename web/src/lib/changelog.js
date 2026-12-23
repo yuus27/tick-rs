@@ -3,6 +3,12 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.33.0', title: 'Gear, PvM en Quests opnieuw gemaakt', items: [
+    { icon: 'shield', text: 'Gear laat nu een personage zien met je set aan. Klik op een stuk en je ziet de volgende stap, wat die kost en wat je mist. De hele volgende tier zet je met één klik als goal.', to: '#/gear' },
+    { icon: 'check', text: 'Heb je een stuk al? Klik op "Dit heb ik", dan rekent Gear daarmee. Boss prep gebruikt dezelfde lijst.', to: '#/gear' },
+    { icon: 'sword', text: 'PvM is nu een zaal met de bosses die je versloeg: hoe groter, hoe vaker. Je volgende boss staat er als silhouet bij, met wat je nog mist.', to: '#/pvm' },
+    { icon: 'quest', text: 'Quests opent met beelden in de beste volgorde voor jou, met de levels die je krijgt. Je kunt ook kiezen voor korte quests, of voor quests die je dichter bij je volgende boss brengen. De lijst staat er nog.', to: '#/quests' },
+  ] },
   { v: '0.32.0', title: 'Goals, Play now en Progress opnieuw gemaakt', items: [
     { icon: 'target', text: 'Goals is nu een muur van beelden. Hoe dichter je bij een goal komt, hoe meer kleur het beeld krijgt. Klik op een beeld voor wat je nog mist en je volgende stap.', to: '#/goals' },
     { icon: 'sword', text: 'Een nieuw goal kies je met plaatjes: een skill, boss, quest, bedrag of je eigen plan.', to: '#/goals' },

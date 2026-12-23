@@ -51,7 +51,8 @@ Elk deel van tick. is een plek in Gielinor, met een eigen beeld en kleur. Alles 
 - **Quest route** (RS3): de volgorde die jouw account het meest oplevert, berekend uit je levels, quest points en alle eisen.
 - **Quests**: de optimale volgorde van de wiki met jouw voortgang, en per quest de quick guide met jouw levels naast de eisen.
 - **Titles** (RS3): een kleedkamer. Klik op een title en zie hem groot op je naam, in de echte kleur, met de quests die je volgende titles geven.
-- **PvM en Gear**: je kills en drops, wat een kill oplevert, en welke upgrade nu de beste is.
+- **PvM**: je kills en drops. In RS3 als zaal met de bosses die je versloeg, met je volgende boss als silhouet.
+- **Gear**: welke upgrade nu de beste is. In RS3 zie je een personage met je set aan, en wat de volgende tier kost.
 - **Achievements en diaries**: wat je nu kunt halen en wat er bijna is.
 
 <table><tr>
@@ -60,7 +61,7 @@ Elk deel van tick. is een plek in Gielinor, met een eigen beeld en kleur. Alles 
 </tr></table>
 <table><tr>
 <td width="50%"><img src="docs/screenshots/boss.jpg" alt="Een boss met drops, kansen en eisen" width="100%"></td>
-<td width="50%"><img src="docs/screenshots/gear.jpg" alt="Gear-advisor: het beste per slot voor jouw levels" width="100%"></td>
+<td width="50%"><img src="docs/screenshots/gear.jpg" alt="Gear: een personage met je set aan en de volgende stap" width="100%"></td>
 </tr></table>
 
 ### Geld

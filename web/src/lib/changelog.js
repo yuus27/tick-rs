@@ -3,6 +3,12 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.32.0', title: 'Goals, Play now en Progress opnieuw gemaakt', items: [
+    { icon: 'target', text: 'Goals is nu een muur van beelden. Hoe dichter je bij een goal komt, hoe meer kleur het beeld krijgt. Klik op een beeld voor wat je nog mist en je volgende stap.', to: '#/goals' },
+    { icon: 'sword', text: 'Een nieuw goal kies je met plaatjes: een skill, boss, quest, bedrag of je eigen plan.', to: '#/goals' },
+    { icon: 'clock', text: 'Play now laat je speeltijd zien als filmstrook: hoe breder het beeld, hoe langer het duurt. Je wisselt per beeld, en je ziet wat de avond oplevert.', to: '#/play' },
+    { icon: 'chart', text: 'Progress begint nu met de conclusie, zoals "Dit werd je Slayer-week". Daaronder je dagen en de skills waar je tijd in ging. De rest staat bij Meer cijfers.', to: '#/progress' },
+  ] },
   { v: '0.31.0', title: 'Wrapped, Sessions en Titles opnieuw gemaakt', items: [
     { icon: 'spark', text: 'Wrapped is nu een verhaal over jouw jaar: je XP, je skill, je topdag, wanneer je speelt, je quests en bosses, en welk type speler je bent.', to: '#/wrapped' },
     { icon: 'star', text: 'Aan het eind maak je er een poster van: staand, vierkant of liggend, met de plek die jij kiest. Je naam staat er alleen op als je dat aanzet.', to: '#/wrapped' },

@@ -7,6 +7,12 @@ import { useAdvisor, makePlan } from '../lib/advisor.js';
 import { useMarket, buildItems } from '../lib/market.js';
 import { Icon, PageHead, Skel, SkillIcon, delay, CountUp, Empty, Bar } from '../components/ui.jsx';
 import { nl, short } from '../lib/format.js';
+import { acctKey } from '../lib/store.jsx';
+import { isV3 } from '../lib/places.js';
+import { mergeLog } from '../lib/advlog.js';
+import { readLog } from '../lib/logbook.js';
+import { bossBlock } from '../lib/today.js';
+import Film from '../components/v3/Film.jsx';
 
 const TIMES = [[30, '30 min'], [60, '1 uur'], [90, '1,5 uur'], [120, '2 uur'], [180, '3 uur'], [240, '4 uur+']];
 const MOODS = [
@@ -18,7 +24,7 @@ const MOODS = [
 ];
 const KIND = { quest: 'Quest', skill: 'Training', money: 'Money', run: 'Run', ge: 'GE', combo: 'Combo' };
 // Een plek op de kaart voor een blok: de quest zelf, of de trainingsmethode als die een wiki-pagina is
-const stopPage = (b) => (b.kind === 'quest' ? b.title : b.kind === 'skill' && b.method ? b.method : null);
+const stopPage = (b) => (b.kind === 'boss' ? b.title : b.kind === 'quest' ? b.title : b.kind === 'skill' && b.method ? b.method : null);
 const fmtT = (m) => `${Math.floor(m / 60)}:${String(Math.round(m % 60)).padStart(2, '0')}`;
 
 function Reasons({ items, max = 4 }) {
@@ -51,7 +57,8 @@ function IdeaCard({ title, icon, items, onAdd, inPlan, empty, render }) {
 }
 
 export default function Play() {
-  const { game, cfg, goals, player, settings, update, rsn, toast, levels, questMap } = useApp();
+  const { game, cfg, goals, player, settings, update, rsn, toast, levels, questMap, advlog } = useApp();
+  const film = game === 'rs3' && isV3(settings);
   const intel = useIntel();
   const m = useMarket(game);
   const acct = useMemo(() => {
@@ -60,7 +67,7 @@ export default function Play() {
   }, [settings.acct, game, player.data]);
   const setAcct = (patch) => update('settings', (s) => ({ ...s, acct: { ...(s.acct || {}), [game]: { ...acct, ...patch } } }));
 
-  const [time, setTime] = useState(90);
+  const [time, setTime] = useState(game === 'rs3' && isV3(settings) ? 120 : 90);
   const [mood, setMood] = useState('mix');
   const [seed, setSeed] = useState(0);
   const [alt, setAlt] = useState({});
@@ -72,7 +79,11 @@ export default function Play() {
 
   const flips = useMemo(() => buildItems(game, m.mapping, m.latest, m.hour, settings).filter((i) => i.margin > 0 && i.vol >= 50 && i.age < 1800 * (game === 'osrs' ? 1 : 6) && i.roi < 40).sort((a, b) => b.profit - a.profit).slice(0, 8), [game, m.mapping, m.latest, m.hour, settings]);
   const adv = useAdvisor({ game, intel, levels, player, questMap, goals, flips, acct });
-  const base = useMemo(() => makePlan(adv, { time, mood, seed, alt, removed }), [adv, time, mood, seed, alt, removed]);
+  // Nieuw ontwerp: de boss die je de laatste tijd doet hoort ook bij een avond spelen
+  const stored = advlog?.[acctKey('rs3', rsn)];
+  const boss = useMemo(() => (film && (mood === 'mix' || mood === 'actief') && time >= 60 ? bossBlock(readLog(mergeLog(stored, player.data?.activities) || stored), Date.now(), time >= 120 ? 45 : 30) : null), [film, mood, time, stored, player.data]);
+  const withBoss = boss && !removed.includes(boss.id) && seed % 3 !== 2 ? boss : null;
+  const base = useMemo(() => [...(withBoss ? [withBoss] : []), ...makePlan(adv, { time: time - (withBoss?.mins || 0), mood, seed, alt, removed })], [adv, time, mood, seed, alt, removed, withBoss]);
   const blocks = useMemo(() => {
     const all = [...base, ...extras.filter((e) => !removed.includes(e.id)).map((e) => ({ ...e, extra: true }))];
     let t = 0;
@@ -117,6 +128,44 @@ export default function Play() {
     ['near', 'Bijna te doen', adv.nearQuests?.length],
     ['money', 'Geld & runs', (adv.money?.length || 0) + (adv.runs?.length || 0)],
   ];
+
+  const ideas = (
+      <section className="col rise" style={{ gap: 12, animationDelay: '.25s' }}>
+        <div className="row wrap between" style={{ gap: 10 }}>
+          <h2 className="h">Meer ideeën voor jou</h2>
+          <div className="row wrap" style={{ gap: 6 }}>{TABS.map(([k, l, n]) => <button key={k} className={`chip ${tab === k ? 'on' : ''}`} onClick={() => setTab(k)}>{l}{n != null ? <span className="dim" style={{ marginLeft: 6 }}>{n}</span> : null}</button>)}</div>
+        </div>
+        {!adv.ready && <div className="card"><Skel h={160} /></div>}
+        {adv.ready && (
+          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 14 }}>
+            {tab === 'quests' && <>
+              <IdeaCard title="Beste quests nu" icon="quest" items={adv.quests} onAdd={addIdea} inPlan={inPlan} empty="Geen quests waarvoor je alle eisen hebt." render={(it) => <Reasons items={it.reasons} max={3} />} />
+              <IdeaCard title="Snelle quests (≤ 20 min)" icon="clock" items={adv.quests.filter((q) => q.mins <= 20)} onAdd={addIdea} inPlan={inPlan} empty="Geen korte quests open." render={(it) => <Reasons items={it.reasons} max={3} />} />
+              <IdeaCard title="Quests met level-ups" icon="skills" items={adv.quests.filter((q) => q.ups?.length).sort((a, b) => b.ups.length - a.ups.length)} onAdd={addIdea} inPlan={inPlan} empty="Geen quest-XP die je nu een level geeft." render={(it) => <span className="small dim">{it.ups.map((u) => `${u.skill} ${u.from}→${u.to}`).join(', ')}</span>} />
+            </>}
+            {tab === 'train' && <>
+              <IdeaCard title="Trainen dat iets opent" icon="route" items={adv.train.filter((t) => !t.quick)} onAdd={addIdea} inPlan={inPlan} empty="Geen unlocks in zicht." render={(it) => <Reasons items={it.reasons} max={3} />} />
+              <IdeaCard title="Snelle level-ups" icon="star" items={adv.train.filter((t) => t.quick)} onAdd={addIdea} inPlan={inPlan} empty="Geen skill zit vlak voor een level." render={(it) => <Reasons items={it.reasons} max={3} />} />
+            </>}
+            {tab === 'combos' && <IdeaCard title="Trainen → quest" icon="route" items={adv.combos} onAdd={addIdea} inPlan={inPlan} empty="Geen quests waar je net een paar levels voor mist." render={(it) => <Reasons items={it.reasons} max={3} />} />}
+            {tab === 'near' && <IdeaCard title="Wat je nog mist" icon="lock" items={adv.nearQuests} inPlan={inPlan} empty="Niets in de buurt." render={(it) => <span className="small dim">Mist: {[...it.missSk.map((m) => `${m.skill} ${m.cur}/${m.level}`), ...it.missQ].slice(0, 4).join(', ')}</span>} />}
+            {tab === 'money' && <>
+              <IdeaCard title="Money" icon="coins" items={adv.money} onAdd={addIdea} inPlan={inPlan} empty="Geen methodes die je nu kunt doen." render={(it) => <Reasons items={it.reasons} max={3} />} />
+              <IdeaCard title="Korte runs" icon="clock" items={[...adv.runs, ...adv.ge]} onAdd={addIdea} inPlan={inPlan} empty="Geen runs gevonden." render={(it) => <Reasons items={it.reasons} max={2} />} />
+            </>}
+          </div>
+        )}
+      </section>
+  );
+  if (film) return (
+    <Film blocks={blocks} ready={adv.ready} done={done} setDone={(id) => setDone((d) => ({ ...d, [id]: !d[id] }))} time={time} setTime={(v) => { setTime(v); reset(); }} times={[[30, '30 min'], [60, '1 uur'], [120, '2 uur'], [180, '3 uur']]} mood={mood} setMood={(k) => { setMood(k); reset(); }}
+      moods={[['mix', 'Verras me'], ['quest', 'Questen'], ['actief', 'Bossen'], ['afk', 'Rustig'], ['geld', 'GP verdienen']]} swap={swap} remove={remove} again={() => { setSeed((x) => x + 1); reset(); }} gains={levelGain} qp={qp} gp={gp}
+      mapHref={blocks.some(stopPage) ? routeHref(blocks.filter(stopPage).map((b) => ({ page: stopPage(b), label: b.title }))) : null}>
+      <details className="nx-more"><summary>Zelf iets toevoegen</summary><div className="col" style={{ gap: 16, paddingTop: 14 }}>
+        <div className="row wrap" style={{ gap: 8 }}><div className="wst-pick" role="group" aria-label="Account"><button type="button" aria-pressed={acct.members} onClick={() => { setAcct({ members: true }); reset(); }}>Members</button><button type="button" aria-pressed={!acct.members} onClick={() => { setAcct({ members: false }); reset(); }}>F2P</button><button type="button" aria-pressed={!!acct.iron} onClick={() => { setAcct({ iron: !acct.iron }); reset(); }}>Ironman</button></div></div>
+        {ideas}</div></details>
+    </Film>
+  );
 
   return (
     <div className="page">
@@ -253,32 +302,7 @@ export default function Play() {
         </div>
       </section>
 
-      <section className="col rise" style={{ gap: 12, animationDelay: '.25s' }}>
-        <div className="row wrap between" style={{ gap: 10 }}>
-          <h2 className="h">Meer ideeën voor jou</h2>
-          <div className="row wrap" style={{ gap: 6 }}>{TABS.map(([k, l, n]) => <button key={k} className={`chip ${tab === k ? 'on' : ''}`} onClick={() => setTab(k)}>{l}{n != null ? <span className="dim" style={{ marginLeft: 6 }}>{n}</span> : null}</button>)}</div>
-        </div>
-        {!adv.ready && <div className="card"><Skel h={160} /></div>}
-        {adv.ready && (
-          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 14 }}>
-            {tab === 'quests' && <>
-              <IdeaCard title="Beste quests nu" icon="quest" items={adv.quests} onAdd={addIdea} inPlan={inPlan} empty="Geen quests waarvoor je alle eisen hebt." render={(it) => <Reasons items={it.reasons} max={3} />} />
-              <IdeaCard title="Snelle quests (≤ 20 min)" icon="clock" items={adv.quests.filter((q) => q.mins <= 20)} onAdd={addIdea} inPlan={inPlan} empty="Geen korte quests open." render={(it) => <Reasons items={it.reasons} max={3} />} />
-              <IdeaCard title="Quests met level-ups" icon="skills" items={adv.quests.filter((q) => q.ups?.length).sort((a, b) => b.ups.length - a.ups.length)} onAdd={addIdea} inPlan={inPlan} empty="Geen quest-XP die je nu een level geeft." render={(it) => <span className="small dim">{it.ups.map((u) => `${u.skill} ${u.from}→${u.to}`).join(', ')}</span>} />
-            </>}
-            {tab === 'train' && <>
-              <IdeaCard title="Trainen dat iets opent" icon="route" items={adv.train.filter((t) => !t.quick)} onAdd={addIdea} inPlan={inPlan} empty="Geen unlocks in zicht." render={(it) => <Reasons items={it.reasons} max={3} />} />
-              <IdeaCard title="Snelle level-ups" icon="star" items={adv.train.filter((t) => t.quick)} onAdd={addIdea} inPlan={inPlan} empty="Geen skill zit vlak voor een level." render={(it) => <Reasons items={it.reasons} max={3} />} />
-            </>}
-            {tab === 'combos' && <IdeaCard title="Trainen → quest" icon="route" items={adv.combos} onAdd={addIdea} inPlan={inPlan} empty="Geen quests waar je net een paar levels voor mist." render={(it) => <Reasons items={it.reasons} max={3} />} />}
-            {tab === 'near' && <IdeaCard title="Wat je nog mist" icon="lock" items={adv.nearQuests} inPlan={inPlan} empty="Niets in de buurt." render={(it) => <span className="small dim">Mist: {[...it.missSk.map((m) => `${m.skill} ${m.cur}/${m.level}`), ...it.missQ].slice(0, 4).join(', ')}</span>} />}
-            {tab === 'money' && <>
-              <IdeaCard title="Money" icon="coins" items={adv.money} onAdd={addIdea} inPlan={inPlan} empty="Geen methodes die je nu kunt doen." render={(it) => <Reasons items={it.reasons} max={3} />} />
-              <IdeaCard title="Korte runs" icon="clock" items={[...adv.runs, ...adv.ge]} onAdd={addIdea} inPlan={inPlan} empty="Geen runs gevonden." render={(it) => <Reasons items={it.reasons} max={2} />} />
-            </>}
-          </div>
-        )}
-      </section>
+      {ideas}
     </div>
   );
 }

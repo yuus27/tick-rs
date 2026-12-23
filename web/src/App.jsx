@@ -147,7 +147,7 @@ function View({ route }) {
   }
 }
 
-const WIDE = ['wrapped', 'sessions', 'titles'];
+const WIDE = ['wrapped', 'sessions', 'titles', 'goals', 'play', 'progress'];
 
 export default function App() {
   const { ready, cfg, game, toasts, settings, dismissToast } = useApp();

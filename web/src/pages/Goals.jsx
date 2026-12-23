@@ -16,6 +16,7 @@ import { timeseries } from '../lib/market.js';
 import { useAsync } from '../lib/api.js';
 import { AskButton } from '../components/AskClaude.jsx';
 import { useAskClaude } from '../lib/askClaude.js';
+import GoalWall from '../components/v3/GoalWall.jsx';
 import { completeGoal, reopenGoal, removeGoal, restoreGoal, toggleStep, parseSteps, stepDone, openCost } from '../lib/goals.js';
 
 // Hoeveel de prijs van een item de afgelopen week veranderde
@@ -130,22 +131,24 @@ export default function Goals() {
     return { ...g, reqs, prog, done: st === 'done', status: st };
   }), [mine, skills, levels, pq, book.data, wnow, gpRate]);
 
-  const add = (e) => {
-    e.preventDefault();
+  const add = (e) => { e.preventDefault(); addSkill(skill, lvl); };
+  // Geeft true als het goal erbij staat
+  const addSkill = (skill, lvl) => {
     const s = skills.find((x) => x.name === skill);
     // Een level (tot de virtuele max) of een XP-bedrag zoals 50m of 200m
     const v = parseXp(lvl);
     const vmax = virtualMax(game, skill);
-    if (!v || v < 2) { toast('Vul een level of XP in, bv. 85 of 50m', 'warn'); return; }
+    if (!v || v < 2) { toast('Vul een level of XP in, bv. 85 of 50m', 'warn'); return false; }
     if (v <= 200) {
-      if (v > vmax) { toast(`${skill} gaat tot level ${vmax}; voor meer vul je XP in, bv. 200m`, 'warn'); return; }
-      if (s && (s.xp != null ? s.xp >= xpFor(v, skill) : s.level >= v)) { toast(`Je bent al ${s.level} ${skill}`, 'warn'); return; }
+      if (v > vmax) { toast(`${skill} gaat tot level ${vmax}; voor meer vul je XP in, bv. 200m`, 'warn'); return false; }
+      if (s && (s.xp != null ? s.xp >= xpFor(v, skill) : s.level >= v)) { toast(`Je bent al ${s.level} ${skill}`, 'warn'); return false; }
       update('goals', (g) => [...(g || []), { id: Date.now().toString(36), type: 'skill', game, skill, level: v, startXp: s?.xp ?? 0, createdAt: Date.now() }]);
     } else {
       const xp = Math.min(MAX_XP, v);
-      if (s?.xp != null && s.xp >= xp) { toast(`Je hebt al ${nl(s.xp)} XP in ${skill}`, 'warn'); return; }
+      if (s?.xp != null && s.xp >= xp) { toast(`Je hebt al ${nl(s.xp)} XP in ${skill}`, 'warn'); return false; }
       update('goals', (g) => [...(g || []), { id: Date.now().toString(36), type: 'skill', game, skill, level: Math.min(goalMax(game, skill), levelFor(xp, skill, goalMax(game, skill))), targetXp: xp, startXp: s?.xp ?? 0, createdAt: Date.now() }]);
     }
+    return true;
   };
   const del = (id) => {
     let removed = null;
@@ -160,15 +163,17 @@ export default function Goals() {
   const tick = (gid, stepId) => update('goals', (g) => toggleStep(g, gid, stepId));
   const [planTitle, setPlanTitle] = useState('');
   const [planText, setPlanText] = useState('');
-  const addPlan = (e) => {
+  const addPlan = (e, after) => {
     e.preventDefault();
     const steps = parseSteps(planText, cfg.skills);
     if (!planTitle.trim() || !steps.length) { toast('Geef je doel een naam en minstens één stap', 'warn'); return; }
     update('goals', (g) => [...(g || []), { id: Date.now().toString(36), type: 'plan', game, title: planTitle.trim().slice(0, 80), steps, createdAt: Date.now() }]);
     setPlanTitle(''); setPlanText('');
     toast('Doel met plan toegevoegd', 'ok');
+    after?.();
   };
-  const addGp = (e) => {
+  const addQuest = (title) => { if (active.some((r) => r.type === 'quest' && r.title === title)) { toast('Dit doel staat al bij je Goals', 'info'); return; } update('goals', (g) => [...(g || []), { id: Date.now().toString(36), type: 'quest', game, title, skills: [], createdAt: Date.now() }]); };
+  const addGp = (e, after) => {
     e.preventDefault();
     if (gpKind === 'gp') {
       const v = parseGp(gpVal);
@@ -180,6 +185,7 @@ export default function Goals() {
       update('goals', (g) => [...(g || []), { id: Date.now().toString(36), type: 'item', game, itemId: it.id, name: it.name, createdAt: Date.now() }]);
     }
     setGpVal('');
+    after?.();
   };
   const itemOptions = useMemo(() => Object.values(book.data?.byId || {}).filter((x) => x.price >= 1e6).sort((a, b) => b.price - a.price).slice(0, 2500), [book.data]);
   const active = rows.filter((r) => !r.doneAt);
@@ -215,6 +221,33 @@ export default function Goals() {
   // weekplan: openstaande XP per skill-doel, verdeeld over stappen
   const plan = active.flatMap((r) => r.type === 'skill' && !r.done && r.left ? [{ key: r.id, label: goalLabel(r), skill: r.skill, xp: r.left }] : (r.reqs || []).filter((q) => !q.ok).map((q) => ({ key: r.id + q.skill, label: `${q.skill} ${q.mine ?? '?'} → ${q.level} (voor ${r.title})`, skill: q.skill, xp: q.left })));
 
+  const gpForm = (after) => (
+          <form onSubmit={(e) => addGp(e, after)} className="row wrap">
+            <div className="seg" role="group" aria-label="Soort GP-doel">
+              <button type="button" className={gpKind === 'gp' ? 'on' : ''} onClick={() => { setGpKind('gp'); setGpVal(''); }}>Wealth</button>
+              <button type="button" className={gpKind === 'item' ? 'on' : ''} onClick={() => { setGpKind('item'); setGpVal(''); }}>Buy an item</button>
+            </div>
+            {gpKind === 'gp'
+              ? <input className="input mono" style={{ width: 160 }} value={gpVal} onChange={(e) => setGpVal(e.target.value)} placeholder="bv. 1b of 500m" aria-label="Bedrag" />
+              : <><input className="input" style={{ flex: '1 1 200px' }} list="goal-items" value={gpVal} onChange={(e) => setGpVal(e.target.value)} placeholder="bv. Twisted bow" aria-label="Item" /><datalist id="goal-items">{itemOptions.map((o) => <option key={o.id} value={o.name} />)}</datalist></>}
+            <button className="btn primary" type="submit"><Icon name="plus" size={16} /> Toevoegen</button>
+          </form>
+  );
+  const planForm = (after) => (
+          <form onSubmit={(e) => addPlan(e, after)} className="col" style={{ gap: 8 }}>
+            <input className="input" value={planTitle} onChange={(e) => setPlanTitle(e.target.value)} placeholder="bv. Tier 60-deathwarden-robes" aria-label="Naam van je doel" />
+            <textarea className="input" rows={4} value={planText} onChange={(e) => setPlanText(e.target.value)} style={{ resize: 'vertical', lineHeight: 1.5, paddingTop: 8 }} aria-label="Stappen, één per regel"
+              placeholder={'Eén stap per regel, bijvoorbeeld:\n7x Ensouled cloth\n5x Ensouled thread\n125 Spirit rune\nCrafting 55\nDefence 60 om te dragen'} />
+            <button className="btn primary" type="submit" style={{ alignSelf: 'flex-start' }}><Icon name="plus" size={16} /> Toevoegen</button>
+          </form>
+  );
+
+  if (v3 && game === 'rs3') return (
+    <GoalWall active={active} achieved={achieved} goalName={goalName} levels={levels} wnow={wnow} gpRate={gpRate} addSkill={addSkill} addQuest={addQuest} gpForm={gpForm} planForm={planForm} onDone={complete} onDelete={del} onReopen={reopen}
+      askButton={(r) => <AskButton ask={() => askGoal(r)} label="Vraag AI" />}
+      renderMore={(r) => (r.steps?.length ? <section className="gw-steps"><Steps goal={r} levels={levels} book={book.data} onToggle={(sid) => tick(r.id, sid)} /></section> : null)} />
+  );
+
   return (
     <div className="page">
       <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">voortgang uit hiscores &amp; {cfg.questSourceName}</span></>} title={v3 && lead ? lead.type === 'plan' ? `${goalName(lead)}: ${Math.round(lead.prog * 100)}% klaar` : `${Math.round(lead.prog * 100)}% op weg naar ${goalName(lead)}` : 'Goals'} sub={v3 && lead ? `${active.length} ${active.length === 1 ? 'doel' : 'doelen'} open, ${achieved.length} gehaald.` : 'Grote doelen, opgeknipt in stappen die je per sessie kunt afvinken'} />
@@ -233,24 +266,10 @@ export default function Goals() {
           </form>
           <span className="small muted">Doel als level (tot {virtualMax(game, skill)}) of als XP, bijvoorbeeld <span className="mono">50m</span> of <span className="mono">200m</span>. Quest-doelen voeg je toe vanaf een questpagina (“Maak er een doel van”). De skill-requirements komen dan automatisch mee.</span>
           <h2 className="h" style={{ marginTop: 4 }}>New GP goal</h2>
-          <form onSubmit={addGp} className="row wrap">
-            <div className="seg" role="group" aria-label="Soort GP-doel">
-              <button type="button" className={gpKind === 'gp' ? 'on' : ''} onClick={() => { setGpKind('gp'); setGpVal(''); }}>Wealth</button>
-              <button type="button" className={gpKind === 'item' ? 'on' : ''} onClick={() => { setGpKind('item'); setGpVal(''); }}>Buy an item</button>
-            </div>
-            {gpKind === 'gp'
-              ? <input className="input mono" style={{ width: 160 }} value={gpVal} onChange={(e) => setGpVal(e.target.value)} placeholder="bv. 1b of 500m" aria-label="Bedrag" />
-              : <><input className="input" style={{ flex: '1 1 200px' }} list="goal-items" value={gpVal} onChange={(e) => setGpVal(e.target.value)} placeholder="bv. Twisted bow" aria-label="Item" /><datalist id="goal-items">{itemOptions.map((o) => <option key={o.id} value={o.name} />)}</datalist></>}
-            <button className="btn primary" type="submit"><Icon name="plus" size={16} /> Toevoegen</button>
-          </form>
+          {gpForm()}
           <span className="small muted">Je voortgang komt uit je <a href={href('wealth')}>Wealth</a>{wnow ? ` (nu ${short(wnow.total)})` : ': vul daar eerst je cash in'}. Een item-doel loopt mee met de live GE-prijs.</span>
           <h2 className="h" style={{ marginTop: 4 }}>Custom goal with a plan</h2>
-          <form onSubmit={addPlan} className="col" style={{ gap: 8 }}>
-            <input className="input" value={planTitle} onChange={(e) => setPlanTitle(e.target.value)} placeholder="bv. Tier 60-deathwarden-robes" aria-label="Naam van je doel" />
-            <textarea className="input" rows={4} value={planText} onChange={(e) => setPlanText(e.target.value)} style={{ resize: 'vertical', lineHeight: 1.5, paddingTop: 8 }} aria-label="Stappen, één per regel"
-              placeholder={'Eén stap per regel, bijvoorbeeld:\n7x Ensouled cloth\n5x Ensouled thread\n125 Spirit rune\nCrafting 55\nDefence 60 om te dragen'} />
-            <button className="btn primary" type="submit" style={{ alignSelf: 'flex-start' }}><Icon name="plus" size={16} /> Toevoegen</button>
-          </form>
+          {planForm()}
           <span className="small muted">Regels met een aantal (<span className="mono">7x Ensouled cloth</span>) tellen mee in de kosten tegen GE-prijs. Regels met een skill en level (<span className="mono">Crafting 55</span>) vinkt tick. zelf af zodra je dat level hebt. De rest vink je zelf af.</span>
           <Streak days={settings.days || []} />
         </div>

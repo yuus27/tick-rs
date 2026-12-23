@@ -88,9 +88,9 @@ Elk deel van tick. is een plek in Gielinor, met een eigen beeld en kleur. Alles 
 <img src="docs/screenshots/skills.jpg" alt="Skills: al je levels als skyline" width="100%">
 
 - **Skills**: al je levels in één beeld, met per skill een advies voor jouw level: snel, AFK, goedkoop of ironman.
-- **Play now**: kies hoeveel tijd je hebt en waar je zin in hebt, en krijg een plan.
-- **Goals**: levels, quests, GP of een eigen checklist. tick. vinkt zelf af wat je haalt.
-- **Progress**: wat je per dag, week of maand hebt gehaald.
+- **Play now**: kies hoeveel tijd je hebt en waar je zin in hebt, en krijg een plan. In RS3 als filmstrook, met wat het oplevert.
+- **Goals**: levels, quests, GP of een eigen checklist. tick. vinkt zelf af wat je haalt. In RS3 krijgt het beeld van een goal meer kleur naarmate je dichterbij komt.
+- **Progress**: hoe je dag, week of maand ging, in één zin en daarna in cijfers.
 - **Sessions**: je logboek. In RS3 krijgt elke sessie een naam en een tijdlijn met je levels, quests en kills, en starten en stoppen ze vanzelf.
 - **Wrapped**: je jaar in RuneScape. In RS3 als verhaal in hoofdstukken, met een poster om te delen.
 

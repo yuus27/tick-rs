@@ -9,6 +9,7 @@ import { bossName } from '../lib/bosses.js';
 import { alternative, logKey, uniqueLogs, VERDICT, whyText } from '../lib/bossprep.js';
 import { wikiFile } from '../lib/theme.js';
 import { href, wikiHref } from '../lib/router.js';
+import { useBossGoal } from '../lib/useBossGoal.js';
 import { nl, short } from '../lib/format.js';
 import { isV3 } from '../lib/places.js';
 import PlaceMap from '../components/PlaceMap.jsx';
@@ -29,18 +30,6 @@ function why(x, plan) {
   if (x.b.only === plan.style) return `Je kunt ${n} alleen met ${plan.style} aanvallen, en dat is met level ${plan.styleLevel} jouw sterkste stijl.`;
   if (x.skills.length || x.quests.length) return x.quests.some((q) => q.ok == null) ? 'Je hebt de levels. Controleer zelf of je de quest hebt gedaan.' : 'Je voldoet aan alle eisen.';
   return 'De wiki noemt geen vaste eis om binnen te komen. Begin rustig en kijk hoe ver je komt.';
-}
-
-function useBossGoal() {
-  const { update, toast, goals } = useApp();
-  return (x, a = null) => {
-    const title = `Versla ${bossName(x.b)}`;
-    if ((goals || []).some((g) => g.game === 'rs3' && g.type === 'plan' && g.title === title)) { toast('Dit doel staat al bij je Goals', 'info'); return; }
-    const id = Date.now().toString(36);
-    const steps = [...x.skills.map((r) => ({ skill: r.s, level: r.l, text: `${r.s} ${r.l}` })), ...x.quests.map((q) => ({ text: `Quest: ${q.q}`, done: q.ok === true })), ...(x.b.need ? [{ text: x.b.need }] : []), ...(a ? [...a.no, ...a.soft] : []).filter((c) => !c.hard && c.id !== 'combat').map((c) => (c.skill && !x.skills.some((k) => k.s === c.skill && k.l >= c.need) ? { skill: c.skill, level: c.need, text: `${c.skill} ${c.need}` } : c.gear ? { text: `${c.id === 'weapon' ? 'Weapon' : 'Armour'} van tier ${c.need}` } : null)).filter(Boolean), { text: `${title}, één keer` }].map((s, i) => ({ id: `${id}${i}`, ...s }));
-    update('goals', (g) => [...(g || []), { id, type: 'plan', game: 'rs3', title, steps, createdAt: Date.now()}]);
-    toast(`${title} staat bij je Goals`, 'ok');
-  };
 }
 
 export default function Bosses({ boss }) {

@@ -40,7 +40,7 @@ export default function GoalWatcher() {
     update('goals', (list) => markDone(list, ids, now));
     for (const g of hit) {
       notify({ key: `goal:${g.id}`, kind: 'goal', game, title: `Doel gehaald: ${nameOf(g)}`, href: href('goals') });
-      toast(`Doel behaald: ${nameOf(g)}`, { kind: 'milestone', eyebrow: 'Doel behaald', sub: 'Je vindt het onder Behaald op de Doelen-pagina.', ms: 6000 });
+      toast(`Doel behaald: ${nameOf(g)}`, { kind: 'milestone', eyebrow: 'Doel behaald', sub: 'Je vindt het terug bij Goals.', ms: 6000 });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [player.data, game, rsn, open.length, questMap, wnow?.total, wnow?.cashNow, book.data]);

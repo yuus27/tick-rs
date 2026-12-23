@@ -5,6 +5,8 @@ import { timeline, compare, lastActive, records, story, wealthBetween, goalsBetw
 import { usePriceBook, priceOf } from '../lib/pricebook.js';
 import { kindOf, dropItem } from '../lib/advlog.js';
 import { PageHead, Empty, Skel, SkillIcon, Icon, delay } from '../components/ui.jsx';
+import Period from '../components/v3/Period.jsx';
+import { isV3 } from '../lib/places.js';
 import { AskButton } from '../components/AskClaude.jsx';
 import { useAskClaude, TEMPLATES } from '../lib/askClaude.js';
 
@@ -153,7 +155,7 @@ function CatchUpNote({ c }) {
 }
 
 export default function Progress() {
-  const { game, cfg, player, rsn, xphist, sessions, advlog, wealth, goals } = useApp();
+  const { game, cfg, player, rsn, xphist, sessions, advlog, wealth, goals, settings } = useApp();
   const book = usePriceBook(game);
   const [kind, setKind] = useState('week');
   const skills = player.data?.skills;
@@ -204,35 +206,8 @@ export default function Progress() {
   });
   useAskClaude(ask);
 
-  return (
-    <div className="page col rsp" style={{ gap: 20 }}>
-      <PageHead
-        eyebrow={<><span>{cfg.label}</span><span className="dim">{rsn ? `progress van ${rsn}` : 'progress'}</span></>}
-        title="Hoe ver ben je gekomen?"
-        sub={c ? `${c.P.curName}${c.P.range ? ` (${c.P.range})` : ''}, vergeleken met ${c.P.vsShort}` : 'Je XP, levels en quests, vergeleken met de dag, week of maand ervoor'}
-        right={<div className="rsp-seg" role="group" aria-label="Periode">{[['day', 'Dag'], ['week', 'Week'], ['month', 'Maand']].map(([k, l]) => <button key={k} type="button" aria-pressed={kind === k} className={kind === k ? 'on' : ''} onClick={() => setKind(k)}>{l}</button>)}</div>}
-      />
-
-      {!rsn ? <Empty icon="info" title="Stel je RSN in">Dan meet tick. je XP en zie je hier hoe je vooruitgaat.</Empty>
-        : player.loading && !player.data ? <Skel h={320} />
-        : !c ? <Empty icon="chart" title="tick. meet vanaf nu">Elke keer dat tick. je stats ophaalt, bewaart het een meting. Morgen zie je hier je eerste vergelijking.</Empty>
-        : (
+  const numbers = c && (
           <>
-            <section className="rsp-scroll rise">
-              <div className="col grow" style={{ gap: 6, minWidth: 0, flex: '1 1 380px' }}>
-                <span className="rsp-kicker">{c.P.kicker}</span>
-                <h2 className="rsp-headline">{s.headline}</h2>
-                <p style={{ margin: 0, lineHeight: 1.55 }}>{s.text}</p>
-                <div className="row wrap" style={{ gap: 10 }}>{past && <button type="button" className="btn sm" onClick={() => setEmpty(!empty)}>{empty ? `Toon ${past.P.curName.toLowerCase()}` : `Toon toch ${periodName}`}</button>}<AskButton ask={() => ({ ...ask(), vraag: `Wat ging goed en wat minder ${periodName}?` })} label={`Wat ging goed of slecht ${periodName}?`} /></div>
-              </div>
-              {ratio != null && c.cur > 0 && (
-                <div className="rsp-mult">
-                  <span className="rsp-multv" style={{ color: ratio >= 1 ? 'var(--rsp-good, #1F6A1F)' : 'var(--rsp-bad, #8A2A12)' }}>{ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1).replace('.', ',')}×</span>
-                  <span>zoveel XP als {beat ? `heel ${c.P.vsShort}` : `${c.P.vsShort} op dit moment`}</span>
-                </div>
-              )}
-            </section>
-
             <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 148px), 1fr))', gap: 14 }}>
               <Tile i={0} label="XP gained" cur={c.cur} soFar={c.prevSoFar} prev={c.prev} fmt={K} at={atLbl} full={c.P.full} vs={c.P.prevName} note={c.partialPrev ? 'deels gemeten' : null} />
               <Tile i={1} label="Levels gained" cur={c.levels.cur} soFar={c.levels.soFar} prev={c.prev == null ? null : c.levels.prev} at={atLbl} full={c.P.full} vs={c.P.prevName} />
@@ -281,6 +256,43 @@ export default function Progress() {
               </section>
             </div>
             <span className="small dim">tick. meet je XP elke keer dat het je stats ophaalt. Dagen waarop tick. dicht was, tellen mee bij de eerstvolgende meting.</span>
+          </>
+  );
+  if (game === 'rs3' && isV3(settings) && rsn && c) return (
+    <Period c={c} rec={rec} kind={kind} setKind={(k) => { setKind(k); setEmpty(false); }} hist={hist} log={log} note={c.past ? `${quiet}. Dit is ${c.P.curName.toLowerCase()}, ${c.P.range}.` : null}
+      actions={<div className="row wrap" style={{ gap: 10, marginTop: 14 }}>{past && <button type="button" className="btn" onClick={() => setEmpty(!empty)}>{empty ? `Toon ${past.P.curName.toLowerCase()}` : `Toon toch ${periodName}`}</button>}<AskButton ask={() => ({ ...ask(), vraag: `Wat ging goed en wat minder ${periodName}?` })} label="Vraag AI wat goed ging" /></div>}>{numbers}</Period>
+  );
+
+  return (
+    <div className="page col rsp" style={{ gap: 20 }}>
+      <PageHead
+        eyebrow={<><span>{cfg.label}</span><span className="dim">{rsn ? `progress van ${rsn}` : 'progress'}</span></>}
+        title="Hoe ver ben je gekomen?"
+        sub={c ? `${c.P.curName}${c.P.range ? ` (${c.P.range})` : ''}, vergeleken met ${c.P.vsShort}` : 'Je XP, levels en quests, vergeleken met de dag, week of maand ervoor'}
+        right={<div className="rsp-seg" role="group" aria-label="Periode">{[['day', 'Dag'], ['week', 'Week'], ['month', 'Maand']].map(([k, l]) => <button key={k} type="button" aria-pressed={kind === k} className={kind === k ? 'on' : ''} onClick={() => setKind(k)}>{l}</button>)}</div>}
+      />
+
+      {!rsn ? <Empty icon="info" title="Stel je RSN in">Dan meet tick. je XP en zie je hier hoe je vooruitgaat.</Empty>
+        : player.loading && !player.data ? <Skel h={320} />
+        : !c ? <Empty icon="chart" title="tick. meet vanaf nu">Elke keer dat tick. je stats ophaalt, bewaart het een meting. Morgen zie je hier je eerste vergelijking.</Empty>
+        : (
+          <>
+            <section className="rsp-scroll rise">
+              <div className="col grow" style={{ gap: 6, minWidth: 0, flex: '1 1 380px' }}>
+                <span className="rsp-kicker">{c.P.kicker}</span>
+                <h2 className="rsp-headline">{s.headline}</h2>
+                <p style={{ margin: 0, lineHeight: 1.55 }}>{s.text}</p>
+                <div className="row wrap" style={{ gap: 10 }}>{past && <button type="button" className="btn sm" onClick={() => setEmpty(!empty)}>{empty ? `Toon ${past.P.curName.toLowerCase()}` : `Toon toch ${periodName}`}</button>}<AskButton ask={() => ({ ...ask(), vraag: `Wat ging goed en wat minder ${periodName}?` })} label={`Wat ging goed of slecht ${periodName}?`} /></div>
+              </div>
+              {ratio != null && c.cur > 0 && (
+                <div className="rsp-mult">
+                  <span className="rsp-multv" style={{ color: ratio >= 1 ? 'var(--rsp-good, #1F6A1F)' : 'var(--rsp-bad, #8A2A12)' }}>{ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1).replace('.', ',')}×</span>
+                  <span>zoveel XP als {beat ? `heel ${c.P.vsShort}` : `${c.P.vsShort} op dit moment`}</span>
+                </div>
+              )}
+            </section>
+
+            {numbers}
           </>
         )}
     </div>

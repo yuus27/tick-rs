@@ -252,6 +252,29 @@ try {
     for (const r of ['wrapped', 'sessions']) { await lp.goto(`${BASE}/#/${r}`); await lp.reload(); await need('.empty, .lb-hero', `${r} zonder sessies is leeg`); }
     await lp.close(); await put('sessions', saved.body || { active: null, history: [] });
   }
+  // Goals, Play now en Progress in het nieuwe ontwerp
+  {
+    const F = JSON.parse(await fs.readFile(new URL('./fixtures/logbook.json', import.meta.url), 'utf8'));
+    const keep = {}; for (const k of ['goals', 'advlog', 'sessions', 'settings']) keep[k] = (await api(`/api/store/${k}`)).body;
+    await put('settings', { ...keep.settings, game: 'rs3', ui: 'v3' }); await put('sessions', { active: null, history: F.history }); await put('advlog', { 'rs3:speler': F.log }); await put('goals', []);
+    const gp = await browser.newPage({ viewport: { width: 1440, height: 900 } }); const errs = []; gp.on('pageerror', (e) => errs.push(e.message));
+    const goals = async () => { await gp.waitForTimeout(1500); return (await api('/api/store/goals')).body || []; };
+    await gp.goto(`${BASE}/#/goals`); await gp.getByRole('button', { name: 'Nieuw goal' }).click(); await gp.locator('.gw-new button', { hasText: 'Magic' }).click(); await gp.locator('.gw-lvl input').fill('99'); await gp.getByRole('button', { name: 'Zet dit goal' }).click();
+    if (!(await goals()).some((g) => g.type === 'skill' && g.skill === 'Magic' && g.level === 99)) fail('goals v3', 'skillgoal niet opgeslagen');
+    await gp.getByRole('button', { name: 'Nieuw goal' }).click(); await gp.locator('.gw-dlg .wst-pick button', { hasText: 'Boss' }).click(); await gp.locator('.gw-new button').first().click();
+    if (!(await goals()).some((g) => g.type === 'plan' && /^Versla /.test(g.title))) fail('goals v3', 'bossgoal niet opgeslagen');
+    if (await gp.locator('.gw-wall button').count() !== 2) fail('goals v3', 'niet elk goal staat aan de muur');
+    await gp.locator('.gw-wall button', { hasText: 'Magic 99' }).click(); if (await gp.locator('.gw-wall button[aria-pressed="true"]').getAttribute('aria-label').then((x) => !x.includes('Magic'))) fail('goals v3', 'kiezen werkt niet');
+    await gp.getByRole('button', { name: 'Vink af' }).click(); if (!(await goals()).some((g) => g.skill === 'Magic' && g.doneAt)) fail('goals v3', 'afvinken werkt niet');
+    await gp.goto(`${BASE}/#/play`); await gp.locator('.fm-strip > div').first().waitFor({ timeout: 30000 }); const n = await gp.locator('.fm-strip > div').count();
+    await gp.locator('.fm-strip .tp button', { hasText: 'Weg' }).first().click(); await gp.waitForTimeout(400); await gp.locator('.fm-strip input').first().check(); if (!n || !(await gp.locator('.fm-strip .done').count())) fail('play v3', 'weg of gedaan werkt niet');
+    for (const t of ['Questen', 'Bossen', 'Rustig', 'GP verdienen']) { await gp.locator('.fm .wst-pick button', { hasText: t }).first().click(); await gp.waitForTimeout(300); if (!(await gp.locator('.fm-strip > div').count()) && !(await gp.locator('.fm-none').count())) fail('play v3', `leeg bij ${t}`); }
+    await gp.goto(`${BASE}/#/progress`); await gp.locator('.pd h1').waitFor({ timeout: 20000 });
+    for (const t of ['Dag', 'Maand', 'Week']) { await gp.locator('.pd .wst-pick button', { hasText: t }).click(); await gp.waitForTimeout(200); if (!(await gp.locator('.pd h1').textContent())?.trim()) fail('progress v3', `geen conclusie bij ${t}`); }
+    await gp.locator('.nx-more summary').click(); if (!(await gp.locator('.nx-more .rsp > *').count())) fail('progress v3', 'meer cijfers is leeg');
+    if (errs.length) fail('today v3', errs[0]);
+    await gp.close(); for (const k of Object.keys(keep)) await put(k, keep[k] ?? (k === 'goals' ? [] : {}));
+  }
   // Boss prep: stijl kiezen, gear afvinken en een drop in je collection zetten blijft bewaard
   {
     await seed('rs3'); await put('rs3log', {}); await put('gear', {});

@@ -4,6 +4,7 @@ import { useApp, acctKey } from '../lib/store.jsx';
 import { useAsync } from '../lib/api.js';
 import { rs3Data } from '../lib/rs3cost.js';
 import { questStatus } from '../lib/wiki.js';
+import { titleFacts } from '../lib/bossproof.js';
 import { useQuestPlan } from '../lib/useQuestPlan.js';
 import { sortTitles, titleParts, missText } from '../lib/titles.js';
 import { wikiFile } from '../lib/theme.js';
@@ -26,15 +27,17 @@ export default function Titles() {
 }
 
 function Classic() {
-  const { game, rsn, questMap, rs3log, update } = useApp();
+  const { game, rsn, questMap, rs3log, update, player } = useApp();
   const on = game === 'rs3';
   const key = acctKey('rs3', rsn);
   const data = useAsync(() => rs3Data('titles'), [on], { enabled: on });
   const { plan, data: quests } = useQuestPlan('zwak', on && !!rsn);
+  const synced = !!player.data?.achIds?.length;
+  const ach = useAsync(() => rs3Data('ach'), [synced], { enabled: synced });
   const manual = rs3log?.[key]?.titles;
   const [q, setQ] = useState('');
   const [src, setSrc] = useState('Quest');
-  const s = useMemo(() => (data.data ? sortTitles(data.data.titles, { questStatus: (n) => questStatus(questMap, n), manual: manual || [], missing: plan?.missing }) : null), [data.data, questMap, manual, plan]);
+  const s = useMemo(() => (data.data ? sortTitles(data.data.titles, { questStatus: (n) => questStatus(questMap, n), manual: manual || [], proven: titleFacts(data.data.titles, ach.data?.achievements, player.data?.achIds), missing: plan?.missing }) : null), [ach.data, player.data, data.data, questMap, manual, plan]);
   const toggle = (k) => update('rs3log', (all) => { const cur = new Set(all?.[key]?.titles || []); if (cur.has(k)) cur.delete(k); else cur.add(k); return { ...(all || {}), [key]: { ...((all || {})[key] || {}), titles: [...cur] } }; });
   const name = rsn || 'Speler';
   if (!on) return <div className="page"><PageHead title="Titles" /><Empty icon="star" title="Alleen voor RS3">OSRS kent geen titles voor je naam.</Empty></div>;

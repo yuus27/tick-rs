@@ -15,7 +15,7 @@ import { setupLan } from './lan.js';
 import { setupGear } from './gear.js';
 import { setupGeSync } from './gesync.js';
 import { setupRoute } from './route.js';
-import { setupRs3Wiki } from './rs3wiki.js';
+import { setupRs3Wiki, mergeQuests } from './rs3wiki.js';
 import { setupQuestInfo } from './questinfo.js';
 import { setupArt } from './art.js';
 import { setupMapLayers } from './maplayers.js';
@@ -358,18 +358,6 @@ app.get('/api/:game/queststarts', wrap(async (req, res) => {
 
 // ---------- speler ----------
 // Zelfde correcties als de questchecker van de RS3 Wiki: naam uit de sync-data -> wiki-paginanaam
-const RS3_QUEST_FIX = {
-  'Finale': 'Once Upon a Time in Gielinor: Finale',
-  'Flashback': 'Once Upon a Time in Gielinor: Flashback',
-  'Foreshadowing': 'Once Upon a Time in Gielinor: Foreshadowing',
-  'Fortunes': 'Once Upon a Time in Gielinor: Fortunes',
-  'Father and Son': 'Father and Son (miniquest)',
-  'Helping Laniakea': 'Helping Laniakea (miniquest)',
-  'My One and Only Lute': 'That Old Black Magic: My One and Only Lute',
-  'Skelly By Everlight': 'That Old Black Magic: Skelly By Everlight',
-  'Flesh and Bone': 'That Old Black Magic: Flesh and Bone',
-  'Hermy and Bass': 'That Old Black Magic: Hermy and Bass',
-};
 const NAME_RE = /^[A-Za-z0-9 _-]{1,12}$/;
 
 async function settle(p) {
@@ -470,26 +458,20 @@ app.get('/api/:game/player/:name', wrap(async (req, res) => {
         if (RS3_SKILLS.includes(nm) && nm !== 'Overall') out.skills.push({ name: nm, level: v.level, xp: Math.floor((v.fine_xp || 0) / 10), rank: null });
       }
     }
+    // Quests uit beide bronnen: WikiSync is het snelst bij, maar kent nieuwe quests soms nog niet. Jagex' eigen log kent ze allemaal.
+    const log = rq.ok && rq.value?.quests && typeof rq.value.quests === 'object' ? rq.value.quests : null;
     if (sync.ok && sync.value?.quests) {
       const v = sync.value;
-      out.quests = {};
-      for (const [title, st] of Object.entries(v.quests)) {
-        const val = st === 2 ? 'done' : st === 1 ? 'started' : 'none';
-        out.quests[RS3_QUEST_FIX[title] || title] = val;
-      }
-      out.questSource = 'WikiSync';
+      out.quests = mergeQuests(v.quests, log);
+      out.questSource = log ? "WikiSync en Adventurer's Log" : 'WikiSync';
       out.syncedAt = v.timestamp || null;
       if (Array.isArray(v.ach)) { out.achievements = v.ach.length; out.achIds = v.ach.map(Number).filter(Number.isFinite); }
       if (typeof v.im === 'boolean') out.ironman = v.im;
       if (!out.skills.length && v.levels) {
         for (const [n, lvl] of Object.entries(v.levels)) out.skills.push({ name: n, level: lvl, xp: null, rank: null });
       }
-    } else if (rq.ok && rq.value?.quests && typeof rq.value.quests === 'object') {
-      out.quests = {};
-      for (const q of Object.values(rq.value.quests)) {
-        if (!q?.title) continue;
-        out.quests[RS3_QUEST_FIX[q.title] || q.title] = q.status === 'COMPLETED' ? 'done' : q.status === 'STARTED' ? 'started' : 'none';
-      }
+    } else if (log) {
+      out.quests = mergeQuests(null, log);
       out.questSource = "Adventurer's Log";
     }
     // Officiële quest points (in-game berekening) als de Adventurer's Log die geeft

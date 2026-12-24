@@ -241,8 +241,32 @@ export function parseQuestReqs(lua) {
   return out;
 }
 
+// Namen die in de game anders heten dan op de wiki
+const RS3_QUEST_FIX = {
+  'Finale': 'Once Upon a Time in Gielinor: Finale',
+  'Flashback': 'Once Upon a Time in Gielinor: Flashback',
+  'Foreshadowing': 'Once Upon a Time in Gielinor: Foreshadowing',
+  'Fortunes': 'Once Upon a Time in Gielinor: Fortunes',
+  'Father and Son': 'Father and Son (miniquest)',
+  'Helping Laniakea': 'Helping Laniakea (miniquest)',
+  'My One and Only Lute': 'That Old Black Magic: My One and Only Lute',
+  'Skelly By Everlight': 'That Old Black Magic: Skelly By Everlight',
+  'Flesh and Bone': 'That Old Black Magic: Flesh and Bone',
+  'Hermy and Bass': 'That Old Black Magic: Hermy and Bass',
+};
+
+// Eén lijst uit WikiSync ({ titel: 0|1|2 }) en de Adventurer's Log ({ id: { title, status } }): per quest telt de verste stand
+export function mergeQuests(sync, log) {
+  const out = {}, rank = { none: 0, started: 1, done: 2 };
+  const put = (t, st) => { const k = RS3_QUEST_FIX[t] || t; if (!(k in out) || rank[st] > rank[out[k]]) out[k] = st; };
+  for (const [t, st] of Object.entries(sync || {})) put(t, st === 2 ? 'done' : st === 1 ? 'started' : 'none');
+  for (const q of Object.values(log || {})) if (q?.title) put(q.title, q.status === 'COMPLETED' ? 'done' : q.status === 'STARTED' ? 'started' : 'none');
+  return out;
+}
+
 // Quest: { n, len, qp, xp: { skill: xp }, ch: [[soort, xp]] (keuze-lamp), lv: { skill: level }, rqp, q, m, im, se }
-export function compactQuests(rows, rewards, reqs, seasonal, images) {
+// gone: quests die Jagex uit de game heeft gehaald (de wiki houdt hun pagina's, dus de bucket ook)
+export function compactQuests(rows, rewards, reqs, seasonal, images, gone = new Set()) {
   const names = [...new Set(rows.map((r) => r.page_name))];
   const rw = new Map();
   for (const r of rewards) if (!rw.has(r.page_name)) rw.set(r.page_name, r);
@@ -251,7 +275,7 @@ export function compactQuests(rows, rewards, reqs, seasonal, images) {
   for (const r of rows) {
     const n = r.page_name;
     // Een quest die uit deelquests bestaat, telt niet nog eens als geheel mee
-    if (!n || seen.has(n) || names.some((x) => x.startsWith(n + ': '))) continue;
+    if (!n || seen.has(n) || gone.has(n) || names.some((x) => x.startsWith(n + ': '))) continue;
     seen.add(n);
     const xp = {}, ch = [], lv = {};
     let rqp = 0;
@@ -492,14 +516,12 @@ export function setupRs3Wiki({ app, wrap, UpstreamError, api, dataDir, root = nu
       if (!Object.keys(reqs).length) throw new UpstreamError(502, 'De vereiste quests konden niet worden gelezen');
       const seasonal = new Set((cat?.query?.categorymembers || []).map((x) => x.title));
       const names = [...new Set(rows.map((r) => r.page_name).filter(Boolean))];
-      const images = {};
+      const images = {}, gone = new Set();
       for (let i = 0; i < names.length; i += 50) {
-        try {
-          const j = await pages('prop=pageimages&piprop=name&pilimit=50&titles=' + encodeURIComponent(names.slice(i, i + 50).join('|')));
-          for (const p of j?.query?.pages || []) if (p.pageimage) images[p.title] = p.pageimage;
-        } catch { /* zonder plaatje werkt de route ook */ }
+        const j = await pages('prop=pageimages|categories&piprop=name&pilimit=50&cllimit=500&clcategories=' + encodeURIComponent('Category:Removed content') + '&titles=' + encodeURIComponent(names.slice(i, i + 50).join('|')));
+        for (const p of j?.query?.pages || []) { if (p.pageimage) images[p.title] = p.pageimage; if (p.categories?.length) gone.add(p.title); }
       }
-      return { quests: compactQuests(rows, rewards, reqs, seasonal, images) };
+      return { quests: compactQuests(rows, rewards, reqs, seasonal, images, gone), gone: [...gone] };
     },
     bosses: async () => {
       const out = {};
@@ -569,7 +591,7 @@ export function setupRs3Wiki({ app, wrap, UpstreamError, api, dataDir, root = nu
   };
 
   // Versie per dataset: verandert de vorm, dan begint de cache opnieuw (clues v2: paginanaam en kaartplaatje erbij)
-  const VERSION = { clues: 2, bosses: 2, prep: 2, gear: 2 };
+  const VERSION = { quests: 2, clues: 2, bosses: 2, prep: 2, gear: 2 };
   // Updates verouderen snel: na een uur eerst ophalen, en alleen bij een storing de oude tonen
   const FRESH = { updates: 3600e3 };
   const file = (name) => path.join(dir, `rs3-${name}${VERSION[name] ? `-v${VERSION[name]}` : ''}.json`);

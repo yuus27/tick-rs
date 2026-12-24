@@ -8,9 +8,10 @@ import { questStatus } from './wiki.js';
 import { mergeLog } from './advlog.js';
 import { RS3_BOSSES } from './bosses.js';
 import * as P from './bossprep.js';
+import { collFacts } from './bossproof.js';
 
 const EMPTY = [];
-export function usePrep({ plan, data, book, value }, { gear = true } = {}) {
+export function usePrep({ plan, data, book, value, ach = null }, { gear = true } = {}) {
   const { game, rsn, levels, questMap, player, settings, advlog, rs3log, gear: gearCfg, update } = useApp();
   const on = game === 'rs3' && !!plan;
   const key = acctKey('rs3', rsn);
@@ -22,7 +23,7 @@ export function usePrep({ plan, data, book, value }, { gear = true } = {}) {
   const owned = useMemo(() => new Set([...own, ...crafted]), [own, crafted]);
   const manual = useMemo(() => new Set(coll), [coll]);
   const stored = advlog?.[key];
-  const auto = useMemo(() => (prep.data ? P.collFromLog(mergeLog(stored || [], player.data?.activities) || stored || [], RS3_BOSSES, prep.data.bosses) : new Set()), [prep.data, stored, player.data]);
+  const auto = useMemo(() => (prep.data ? new Set([...P.collFromLog(mergeLog(stored || [], player.data?.activities) || stored || [], RS3_BOSSES, prep.data.bosses), ...collFacts(ach, player.data?.achIds, prep.data.bosses)]) : new Set()), [prep.data, stored, player.data, ach]);
 
   const price = (n) => gePrice(book.data, n);
   // Per stijl de gear die je kunt krijgen; pas uitrekenen als een boss die stijl nodig heeft
@@ -52,7 +53,7 @@ export function usePrep({ plan, data, book, value }, { gear = true } = {}) {
   const collection = (x) => {
     const same = plan.list.filter((y) => y !== x && P.logKey(y.b.key) === P.logKey(x.b.key));
     const drops = (b) => data.data?.bosses?.[b.key];
-    return P.collectionOf({ b: x.b, prep: prep.data?.bosses?.[x.b.key], drops: drops(x.b), manual, auto, kills: x.kills, others: same.map((y) => ({ b: y.b, drops: drops(y.b), kills: y.kills })) });
+    return P.collectionOf({ b: x.b, prep: prep.data?.bosses?.[x.b.key], drops: drops(x.b), manual, auto, kills: x.logged, others: same.map((y) => ({ b: y.b, drops: drops(y.b), kills: y.logged })) });
   };
   const loot = (x, r) => (r?.items && data.data ? P.lootUpgrades({ items: r.items, drops: data.data.bosses?.[x.b.key], log: r.p?.log, doll: r.doll, rec: r.rec, ev: value(x.b).ev, price, row: (n) => book.data?.byName?.[n.toLowerCase()] }) : null);
 
@@ -62,5 +63,5 @@ export function usePrep({ plan, data, book, value }, { gear = true } = {}) {
     return { ...(all || {}), [key]: { ...((all || {})[key] || {}), [field]: [...cur] } };
   });
   const setStyle = (s) => update('gear', (g) => ({ ...(g || {}), rs3: { ...((g || {}).rs3 || {}), bossStyle: s } }));
-  return { ready: !!prep.data, error: prep.error, retry: prep.reload, gearLoading: gear && !styleGear && !items.error, gearError: items.error, judge, collection, loot, owned, crafted: new Set(crafted), iron, prefer, setStyle, price, toggleOwn: (names, force) => flip('own', names, force), toggleColl: (id) => flip('coll', [id]) };
+  return { ready: !!prep.data, error: prep.error, retry: prep.reload, gearLoading: gear && !styleGear && !items.error, gearError: items.error, judge, collection, loot, owned, crafted: new Set(crafted), iron, prefer, setStyle, price, toggleOwn: (names, force) => flip('own', names, force), toggleColl: (id) => flip('coll', [id]), setColl: (ids, on) => flip('coll', ids, on) };
 }

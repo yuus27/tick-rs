@@ -8,7 +8,7 @@ export function hallOf(plan, max = 6) {
   const top = Math.max(1, done[0]?.kills || 1);
   const stand = done.slice(0, max).map((x) => ({ ...x, size: Math.round(46 + 54 * Math.sqrt((x.kills || 0) / top)) }));
   const next = plan.next || [...plan.list].filter((x) => x.status === 'locked' && !x.immune && onRoute(x.b)).sort((a, b) => a.miss.length - b.miss.length)[0] || null;
-  return { stand, more: done.length - stand.length, kills: done.reduce((a, x) => a + x.kills, 0), next };
+  return { stand, more: done.length - stand.length, kills: Math.max(plan.total || 0, done.reduce((a, x) => a + x.kills, 0)), least: !!plan.total || done.some((x) => x.least), next };
 }
 export function missingLine(x) {
   const l = x.skills.filter((s) => !s.ok).map((s) => `${s.s} ${s.l}, je hebt ${s.have}`), q = x.quests.filter((r) => r.ok === false).map((r) => r.q);

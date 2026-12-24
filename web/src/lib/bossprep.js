@@ -186,7 +186,7 @@ function verdictOf({ c, x, b, prep, levels, rec, own }) {
   const no = c.filter((r) => r.st === 'no'), soft = c.filter((r) => r.st === 'soft'), hard = no.filter((r) => r.hard);
   const ask = c.filter((r) => r.st === 'ask' && !r.optional);
   // Al verslagen telt zwaarder dan het advies, maar niet zwaarder dan een echte eis
-  const verdict = hard.length ? 'no' : x.kills > 0 ? 'ready' : no.length ? 'no' : soft.length ? 'almost' : ask.length ? 'check' : 'ready';
+  const verdict = hard.length ? 'no' : x.kills > 0 || x.feat ? 'ready' : no.length ? 'no' : soft.length ? 'almost' : ask.length ? 'check' : 'ready';
   return { checks: c, verdict, no, soft, ask, rec, hit: hitOf(b, prep, levels), tip: own.tip || null };
 }
 const STYLE_TRAIN = { Melee: 'Attack', Ranged: 'Ranged', Magic: 'Magic', Necromancy: 'Necromancy' };
@@ -216,7 +216,7 @@ export function whyText(a, x) {
   const hit = a.hit?.big && a.hit.big.v > a.hit.lp * 0.6 ? ` Pas wel op: de zwaarste klap raakt tot ${n0(a.hit.big.v)}.` : '';
   const hard = a.no.filter((r) => r.hard);
   if (hard.length) return `Je mist ${andList(hard.map(missName))}, en zonder kom je niet binnen.`;
-  if (x.kills > 0) return `Je hebt ${n} al ${x.kills === 1 ? 'één keer' : `${n0(x.kills)} keer`} verslagen.${a.no.length || a.soft.length ? ` Met ${andList([...a.no, ...a.soft].slice(0, 2).map(missName))} gaat het makkelijker.` : hit}`;
+  if (x.kills > 0 || x.feat) return `Je hebt ${n} al ${!x.kills ? 'eens' : x.least ? `minstens ${n0(x.kills)} keer` : x.kills === 1 ? 'één keer' : `${n0(x.kills)} keer`} verslagen.${a.no.length || a.soft.length ? ` Met ${andList([...a.no, ...a.soft].slice(0, 2).map(missName))} gaat het makkelijker.` : hit}`;
   if (a.no.length) return `Je komt wel binnen, maar je mist nog ${andList(a.no.slice(0, 3).map(missName))}.`;
   if (a.soft.length) return `Het kan, maar het wordt krap. Met ${andList(a.soft.slice(0, 3).map(missName))} sta je er beter voor.${hit}`;
   if (a.verdict === 'check') return `${a.ask.some((r) => r.gear) ? 'Vink hieronder je gear af, dan weet tick. of die sterk genoeg is.' : 'Kijk hieronder nog even wat tick. niet zelf kan zien.'}${hit}`;

@@ -9,6 +9,7 @@ import { href } from '../../lib/router.js';
 import { nl } from '../../lib/format.js';
 import { toDoc, questStatus } from '../../lib/wiki.js';
 import { levelFor } from '../../lib/xp.js';
+import { skillMax } from '../../lib/games.js';
 import { mapHref } from '../../lib/map.js';
 import { wayTo } from '../../lib/mapplaces.js';
 import { useTravel } from '../../lib/useTravel.js';
@@ -107,11 +108,11 @@ export default function QuestHelper({ q, title }) {
 
 // ---------- voorbereiden ----------
 function Start({ q, name, gd, meta, info, steps, total, done, at, begin, again, prog, player, questMap, guide, setMode }) {
-  const { view, row, skills, prereqs, prereqMet, knownQuest, needQp, myQp, qpOk, hasLevels, myStatus, inGoals, addGoal, ask, manualQuests, setQuest, toast } = q;
+  const { view, row, gone, skills, prereqs, prereqMet, knownQuest, needQp, myQp, qpOk, hasLevels, myStatus, inGoals, addGoal, ask, manualQuests, setQuest, toast } = q;
   const fights = new Set(steps.filter((s) => s.fight && s.foe).map((s) => s.foe.n)).size, isDone = myStatus === 'done';
   const d = meta?.details || { items: [], recommended: [], enemies: [] };
   const xpOf = Object.fromEntries((player.data?.skills || []).map((x) => [x.name, x]));
-  const gains = Object.entries(row?.xp || {}).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([sk, xp]) => { const c = xpOf[sk], from = c?.level; return { sk, xp, from, to: c ? Math.max(from, levelFor((c.xp || 0) + xp, sk, 120)) : null }; });
+  const gains = Object.entries(row?.xp || {}).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([sk, xp]) => { const c = xpOf[sk], from = c?.level; return { sk, xp, from, to: c ? Math.max(from, levelFor((c.xp || 0) + xp, sk, skillMax('rs3', sk))) : null }; });
   const other = (meta?.rewards || []).filter((r) => { const t = stepText(r.tok); return !/experience|quest points?\b|\bxp\b|kudos|treasure hunter|\bmusic\b/i.test(t) && t.length > 6; }).slice(0, 6);
   const part = gd?.g.parts.filter((p) => p.startsWith(`${name}: `)) || [], loose = part.length > 0 && total < 4;
   const enemies = d.enemies.map((e) => ({ e, x: e.tok.filter((t) => typeof t !== 'string').map((t) => info[t.to.charAt(0).toUpperCase() + t.to.slice(1)]).find((x) => x?.im) || null })).slice(0, 8);
@@ -121,17 +122,17 @@ function Start({ q, name, gd, meta, info, steps, total, done, at, begin, again, 
   return (
     <>
       <div className="qh-hero"><h1>{view.display}</h1>
-        <p>{[isDone && 'Deze quest heb je gedaan.', loose ? 'Deze quest bestaat uit losse delen, elk met eigen stappen.' : total ? `${total} ${total === 1 ? 'stap' : 'stappen'}${fights ? `, met ${fights === 1 ? 'één gevecht' : `${fights} gevechten`}` : ', zonder gevecht'}.` : guide.loading ? 'De stappen worden opgehaald.' : 'Voor deze quest heeft de wiki geen losse stappen. De volledige guide staat hieronder klaar.', row?.len && questTime(row.len) && `${questTime(row.len)}.`].filter(Boolean).join(' ')}</p>
+        <p>{gone ? 'Deze quest is uit de game gehaald. Je kunt hem niet meer doen, en hij telt nergens voor mee.' : [isDone && 'Deze quest heb je gedaan.', loose ? 'Deze quest bestaat uit losse delen, elk met eigen stappen.' : total ? `${total} ${total === 1 ? 'stap' : 'stappen'}${fights ? `, met ${fights === 1 ? 'één gevecht' : `${fights} gevechten`}` : ', zonder gevecht'}.` : guide.loading ? 'De stappen worden opgehaald.' : 'Voor deze quest heeft de wiki geen losse stappen. De volledige guide staat hieronder klaar.', row?.len && questTime(row.len) && `${questTime(row.len)}.`].filter(Boolean).join(' ')}</p>
         <div className="row wrap" style={{ gap: 10 }}>
           {loose ? null : total > 0 ? <button type="button" className="btn primary" onClick={() => (isDone && !busyNow ? again() : begin())}>{busyNow ? `Verder met stap ${at + 1} van ${total}` : isDone ? 'Speel hem nog eens' : 'Begin met stap 1'}</button> : !guide.loading && <button type="button" className="btn primary" onClick={() => setMode('guide')}>Open de volledige guide</button>}
-          {!isDone && <button type="button" className="btn" onClick={addGoal} disabled={inGoals}>{inGoals ? 'Staat bij je goals' : 'Zet bij mijn goals'}</button>}
-          {manualQuests && <button type="button" className="btn" onClick={() => { setQuest(name, isDone ? null : 'done'); toast(isDone ? 'Weer op open gezet' : `${name} staat op gedaan`, 'ok'); }}>{isDone ? 'Zet weer op open' : 'Deze heb ik al gedaan'}</button>}
+          {!isDone && !gone && <button type="button" className="btn" onClick={addGoal} disabled={inGoals}>{inGoals ? 'Staat bij je goals' : 'Zet bij mijn goals'}</button>}
+          {manualQuests && !gone && <button type="button" className="btn" onClick={() => { setQuest(name, isDone ? null : 'done'); toast(isDone ? 'Weer op open gezet' : `${name} staat op gedaan`, 'ok'); }}>{isDone ? 'Zet weer op open' : 'Deze heb ik al gedaan'}</button>}
           <AskButton ask={ask} label="Vraag AI" />
         </div>
       </div>
       {guide.error && <div className="card"><ErrorBox error={guide.error} onRetry={guide.reload} /></div>}
       {part.length > 0 && <section className="qh-parts"><h2>De delen</h2><ul>{part.map((p) => { const st = questStatus(questMap, p); return <li key={p}><a href={href('quests', p)}><b>{p.replace(`${name}: `, '')}</b><span>{st === 'done' ? 'Gedaan' : st === 'started' ? 'Bezig' : 'Nog open'}</span></a></li>; })}</ul></section>}
-      <div className="qh-cols">
+      {!gone && <div className="qh-cols">
         <section><h2>{bad ? `Je mist nog ${bad === 1 ? 'iets' : `${bad} dingen`}` : hasLevels ? 'Je kunt beginnen' : 'Wat je nodig hebt'}</h2><ul>
           {skills.map((s) => <li key={s.skill} className={s.ok === false ? 'no' : s.ok ? 'ok' : ''}><SkillIcon skill={s.skill} size={24} /><span><a href={href('skills', s.skill)}>{s.skill} {s.level}</a>{s.mine != null && <small>{s.ok ? `Jij hebt ${s.mine}` : `Jij hebt ${s.mine}, nog ${s.level - s.mine} level${s.level - s.mine === 1 ? '' : 's'}${s.boostable ? '. Boosten mag' : ''}`}</small>}</span></li>)}
           {prereqs.map((t) => { const k = knownQuest(t), ok = prereqMet(t); return <li key={t} className={k ? (ok ? 'ok' : 'no') : ''}><i aria-hidden="true">{k ? (ok ? '✓' : '✕') : '?'}</i><span><a href={href('quests', t)}>{t}</a><small>{ok ? 'Gedaan' : k === 'started' ? 'Mee bezig' : k ? 'Nog te doen' : 'Controleer zelf'}</small></span></li>; })}
@@ -150,9 +151,9 @@ function Start({ q, name, gd, meta, info, steps, total, done, at, begin, again, 
           {row?.qp > 0 && <li><i aria-hidden="true">!</i><span>{row.qp} quest point{row.qp === 1 ? '' : 's'}</span></li>}
           {other.map((r, i) => <li key={i}><span><Tok t={r.tok} /></span></li>)}
         </ul></section>
-      </div>
-      {enemies.length > 0 && <section className="qh-foes"><h2>{enemies.length === 1 ? 'Dit gevecht komt eraan' : 'Deze vijanden kom je tegen'}</h2><ul className={enemies.length === 1 ? 'one' : ''}>{enemies.map(({ e, x }, i) => <li key={i}><Pic x={x} /><b><Tok t={e.tok} plain /></b>{foeText(x?.m) && <span>{foeText(x.m)}</span>}</li>)}</ul></section>}
-      {gd?.g.opens?.length > 0 && <Opens gd={gd} questMap={questMap} />}
+      </div>}
+      {!gone && enemies.length > 0 && <section className="qh-foes"><h2>{enemies.length === 1 ? 'Dit gevecht komt eraan' : 'Deze vijanden kom je tegen'}</h2><ul className={enemies.length === 1 ? 'one' : ''}>{enemies.map(({ e, x }, i) => <li key={i}><Pic x={x} /><b><Tok t={e.tok} plain /></b>{foeText(x?.m) && <span>{foeText(x.m)}</span>}</li>)}</ul></section>}
+      {!gone && gd?.g.opens?.length > 0 && <Opens gd={gd} questMap={questMap} />}
     </>
   );
 }

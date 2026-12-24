@@ -37,19 +37,23 @@ export function bossValue(b, data, price) {
 }
 
 // status: done (verslagen), open (alles wat tick. kan controleren is in orde), locked (level of quest mist)
-export function ladder({ levels, questDone = () => null, tally, manual = [], proof = new Set(), bosses = RS3_BOSSES }) {
+export function ladder({ levels, questDone = () => null, tally, manual = [], proof = new Set(), facts = null, bosses = RS3_BOSSES }) {
   const [style, lvl] = bestStyle(levels);
   const list = bosses.map((b) => {
     const skills = Object.entries(b.req || {}).map(([s, l]) => ({ s, l, have: levels?.[s] ?? 1, ok: (levels?.[s] ?? 1) >= l }));
     const quests = (b.quests || []).map((q) => ({ q, ok: questDone(q) }));
-    const kills = killsOf(b, tally);
+    // Je log kent alleen je laatste kills; je achievements weten hoeveel het er minstens zijn
+    const logged = killsOf(b, tally), min = facts?.min[b.key] || 0, kills = Math.max(logged, min), least = min > logged, feat = !!facts?.proof.has(b.key);
     const miss = [...skills.filter((x) => !x.ok).map((x) => `${x.s} ${x.l}`), ...quests.filter((x) => x.ok === false).map((x) => x.q)];
     const immune = (b.imm || []).includes(style) || (!!b.only && b.only !== style);
-    return { b, skills, quests, kills, miss, immune, proof: proof.has(b.key), status: kills || proof.has(b.key) || manual.includes(b.key) ? 'done' : miss.length ? 'locked' : 'open' };
+    return { b, skills, quests, kills, logged, least, feat, miss, immune, proof: proof.has(b.key), status: kills || feat || proof.has(b.key) || manual.includes(b.key) ? 'done' : miss.length ? 'locked' : 'open' };
   });
   // Je volgende: de eerste op de ladder die je nog niet hebt verslagen. Is er in de buurt een boss die juist zwak is voor
   // jouw stijl (Hermod voor Necromancy vanaf 60), dan die. Groepsbosses, skilling bosses en uitstapjes slaat hij over.
   const open = list.filter((x) => x.status === 'open' && !x.immune && onRoute(x.b));
   const next = (lvl >= 60 && open.find((x) => x.b.only === style && (x.b.t ?? 0) <= (open[0].b.t ?? 0) + 1)) || open[0] || null;
-  return { list, next, style, styleLevel: lvl, done: list.filter((x) => x.status === 'done').length };
+  return { list, next, style, styleLevel: lvl, done: list.filter((x) => x.status === 'done').length, total: facts?.total || 0 };
 }
+
+// "12 kills" of, als alleen je achievements het weten, "100+ kills"
+export const killText = (x) => (x.kills ? `${x.kills.toLocaleString('nl-NL')}${x.least ? '+' : ''} ${x.kills === 1 && !x.least ? 'kill' : 'kills'}` : 'Verslagen');

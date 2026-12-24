@@ -171,7 +171,9 @@ export function computeIntel({ list, reqs, route, titles, questMap, levels, judg
       const k = normTitle(t);
       if (seen.has(k)) continue;
       seen.add(k);
-      if (questStatus(questMap, t) === 'done') continue;
+      const st = questStatus(questMap, t);
+      // RS3 (meer dan 250 bekende quests): kent geen enkele bron deze quest, dan is hij niet meer (of nog niet) in de game. Een handmatige lijst is altijd korter.
+      if (st === 'done' || (st == null && Object.keys(questMap || {}).length > 250)) continue;
       const r = reqs.idx.get(k);
       const known = !!r || !!reqs.source || reqs.fetched.has(k);
       const req = r?.skills || {};

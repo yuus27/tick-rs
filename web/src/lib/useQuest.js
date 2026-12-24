@@ -16,6 +16,7 @@ export function useQuest(title) {
   const pq = questMap;
   const shots = useAsync(() => rs3Data('quests'), [game], { enabled: v3 && game === 'rs3' });
   const row = (shots.data?.quests || []).find((q) => q.n.toLowerCase() === String(title).toLowerCase()) || null;
+  const gone = (shots.data?.gone || []).some((n) => n.toLowerCase() === String(title).toLowerCase());
 
   const page = useAsync(async () => {
     const p = await parsePage(game, title);
@@ -98,5 +99,5 @@ export function useQuest(title) {
   useAskClaude(ask);
 
 
-  return { v3, game, cfg, levels, player, toast, pq, manualQuests, setQuest, row, quests: shots.data?.quests || [], page, tab, setTab, quickPage, quickHtml, view, start, activeTab, hasLevels, skills, missing, isQuest, prereqs, knownQuest, prereqMet, prereqOpen, myStatus, needQp, myQp, qpKnown, qpOk, total, readiness, ridx, prev, next, inGoals, addGoal, ask };
+  return { v3, game, cfg, levels, player, toast, pq, manualQuests, setQuest, row, gone, quests: shots.data?.quests || [], page, tab, setTab, quickPage, quickHtml, view, start, activeTab, hasLevels, skills, missing, isQuest, prereqs, knownQuest, prereqMet, prereqOpen, myStatus, needQp, myQp, qpKnown, qpOk, total, readiness, ridx, prev, next, inGoals, addGoal, ask };
 }

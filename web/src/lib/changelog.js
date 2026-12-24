@@ -3,6 +3,12 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.37.1', title: 'tick. kent nu je hele account', items: [
+    { icon: 'sword', text: 'De Boss ladder leest nu ook je achievements. Zo weet tick. welke bosses je ooit hebt verslagen en hoe vaak minstens, ook als dat jaren geleden was.', to: '#/bosses' },
+    { icon: 'quest', text: 'Quests komen nu uit WikiSync en de Adventurer\'s Log samen. Een nieuwe quest die WikiSync nog niet kent, staat dus niet meer ten onrechte open.', to: '#/quests' },
+    { icon: 'check', text: 'Quests die Jagex uit de game heeft gehaald, zoals Doric\'s Quest, tellen niet meer mee. Heb je alles gedaan, dan zegt tick. dat ook.', to: '#/quests' },
+    { icon: 'star', text: 'Boss pets, volle collection logs en een aantal titles vinkt tick. zelf af op basis van je achievements. Had je een log al vol, dan vink je dat met "Ik heb alles" in één keer af.', to: '#/bosses/collection' },
+  ] },
   { v: '0.37.0', title: 'Quest helper voor alle quests', items: [
     { icon: 'quest', text: 'Elke RS3-quest met een quick guide heeft nu een quest helper. Je ziet één stap tegelijk, met wie je zoekt, waar dat is en welke chatkeuzes je maakt.', to: '#/quests' },
     { icon: 'book', text: 'Liever alles op één pagina? "Hele quest" toont alle stappen onder elkaar. Je vinkt ze daar af en opent elke stap met één klik.', to: '#/quests' },

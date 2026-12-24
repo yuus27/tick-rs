@@ -1,6 +1,7 @@
 // Quest-route: welke quests je nu kunt doen en in welke volgorde, op basis van je levels, quests en quest points.
 // De route wordt gesimuleerd: XP en quest points van een quest tellen mee voor de volgende, dus er spelen quests vrij.
 import { levelFor, xpFor } from './xp.js';
+import { skillMax } from './games.js';
 
 const HOURS = [[/very, very/i, 6], [/long to very long/i, 2.5], [/very long/i, 3.5], [/medium to long/i, 1.25], [/long/i, 1.75], [/short to medium/i, 0.6], [/medium/i, 0.9], [/very short/i, 0.2], [/short/i, 0.35]];
 export const questHours = (len) => HOURS.find(([re]) => re.test(len || ''))?.[1] ?? 1;
@@ -9,7 +10,6 @@ export const lengthNl = (len) => LEN_NL.find(([re]) => re.test(len || ''))?.[1] 
 
 // XP in een lage skill is meer waard: daar train je langzaam en spelen levels het meeste vrij
 const weight = (lv) => (lv < 30 ? 3 : lv < 50 ? 0.8 : 0.1);
-const CAP = 120;
 
 export function startState({ skills = [], qp = 0 }) {
   const xp = {}, lv = {};
@@ -38,7 +38,7 @@ function apply(q, st) {
   for (const [s, x] of Object.entries(q.xp || {})) {
     const from = st.lv[s] ?? 1;
     st.xp[s] = (st.xp[s] || 0) + x;
-    st.lv[s] = Math.max(from, levelFor(st.xp[s], s, CAP));
+    st.lv[s] = Math.max(from, levelFor(st.xp[s], s, skillMax('rs3', s)));
     jumps.push({ skill: s, xp: x, from, to: st.lv[s] });
   }
   st.qp += q.qp || 0;

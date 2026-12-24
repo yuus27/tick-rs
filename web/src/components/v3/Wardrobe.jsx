@@ -4,6 +4,7 @@ import { useApp, acctKey } from '../../lib/store.jsx';
 import { useAsync } from '../../lib/api.js';
 import { rs3Data } from '../../lib/rs3cost.js';
 import { questStatus } from '../../lib/wiki.js';
+import { titleFacts } from '../../lib/bossproof.js';
 import { useQuestPlan } from '../../lib/useQuestPlan.js';
 import { useScene } from '../../lib/scene.js';
 import { placeScene, questScene, skillScene } from '../../lib/world.js';
@@ -19,12 +20,14 @@ const GROUP_SCENE = { Quests: () => placeScene('rs3', 'avontuur'), 'Bosses en sk
 const fallback = (e) => { const im = e.currentTarget; if (im.dataset.f) im.style.visibility = 'hidden'; else { im.dataset.f = '1'; im.src = '/api/art/rs3-avontuur'; } };
 
 export default function Wardrobe() {
-  const { rsn, questMap, rs3log, update } = useApp();
+  const { rsn, questMap, rs3log, update, player } = useApp();
   const key = acctKey('rs3', rsn);
   const data = useAsync(() => rs3Data('titles'), []);
   const { plan, data: quests } = useQuestPlan('zwak', !!rsn);
+  const synced = !!player.data?.achIds?.length;
+  const ach = useAsync(() => rs3Data('ach'), [synced], { enabled: synced });
   const manual = rs3log?.[key]?.titles;
-  const s = useMemo(() => (data.data ? sortTitles(data.data.titles, { questStatus: (n) => questStatus(questMap, n), manual: manual || [], missing: plan?.missing }) : null), [data.data, questMap, manual, plan]);
+  const s = useMemo(() => (data.data ? sortTitles(data.data.titles, { questStatus: (n) => questStatus(questMap, n), manual: manual || [], proven: titleFacts(data.data.titles, ach.data?.achievements, player.data?.achIds), missing: plan?.missing }) : null), [ach.data, player.data, data.data, questMap, manual, plan]);
   const groups = useMemo(() => (s ? titleGroups(s.list) : []), [s]);
   const [sel, setSel] = useState(null), [group, setGroup] = useState(null), [q, setQ] = useState(''), [max, setMax] = useState(48);
   const name = rsn || 'Speler', byKey = useMemo(() => new Map((s?.list || []).map((t) => [t.key, t])), [s]);

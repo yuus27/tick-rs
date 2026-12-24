@@ -4,6 +4,7 @@ import { questStatus } from './wiki.js';
 import { planRoute } from './questroute.js';
 import { mergeLog, killTally } from './advlog.js';
 import { ladder, provenBy } from './bosses.js';
+import { bossFacts } from './bossproof.js';
 
 export function questPlanFor({ player, questMap, quests, mode = 'zwak', count = 10 }) {
   if (!quests || !player) return null;
@@ -14,12 +15,13 @@ export function questPlanFor({ player, questMap, quests, mode = 'zwak', count = 
   return planRoute(quests, { skills: player.skills || [], qp, statusOf, mode, count });
 }
 
+// ach: alle achievements van de wiki (samen met player.achIds weet tick. wat je ooit versloeg)
 // stored: het door tick. bewaarde Adventurer's Log, manual: bosses die je zelf afvinkte
-export function bossPlanFor({ player, levels, questMap, stored = [], manual = [] }) {
+export function bossPlanFor({ player, levels, questMap, stored = [], manual = [], ach = null }) {
   if (!player?.skills?.length) return null;
   const log = mergeLog(stored, player.activities) || stored;
   return ladder({
-    levels, tally: killTally(log), proof: provenBy(log), manual: manual || [],
+    levels, tally: killTally(log), proof: provenBy(log), facts: bossFacts(ach, player.achIds), manual: manual || [],
     questDone: (q) => { const s = questStatus(questMap, q); return s == null ? null : s === 'done'; },
   });
 }

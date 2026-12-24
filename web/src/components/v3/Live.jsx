@@ -40,13 +40,13 @@ function Strip({ s }) {
 export function LiveHero({ act, gain, views, playing, bosses, focus }) {
   const strip = stripOf(act, gain, views), n = act.n || 0, was = useRef(n), [hit, setHit] = useState(false);
   const prep = usePrep(bosses, { gear: false }), x = act.key ? bosses.plan?.list.find((y) => y.b.key === act.key) : null;
-  const luck = useMemo(() => (act.kind === 'boss' && x && prep.ready ? luckOf(prep.collection(x)?.items, x.kills) : null), [act.kind, x, prep.ready]); // eslint-disable-line react-hooks/exhaustive-deps
+  const luck = useMemo(() => (act.kind === 'boss' && x && prep.ready ? luckOf(prep.collection(x)?.items, x.logged) : null), [act.kind, x, prep.ready]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (n > was.current) { setHit(true); const t = setTimeout(() => setHit(false), 600); was.current = n; return () => clearTimeout(t); } was.current = n; return undefined; }, [n]);
   const row = act.kind === 'skill' ? gain?.skills?.find((r) => r.skill === act.name) : null, v = views[act.name];
   let title, text;
   if (act.kind === 'boss') {
     title = <><span className={`lv-n ${hit ? 'pop' : ''}`}>{nl(n)}×</span> {act.name}</>;
-    text = `${x?.kills > n ? `${nl(x.kills)} in totaal. ` : ''}${luck ? (luck.chance > 0.05 ? `Na zoveel kills heeft ${Math.round(luck.chance * 100)} van de 100 spelers ${luck.name}. Jij nog niet.` : `De kans op ${luck.name} is 1 op ${nl(luck.one)} per kill.`) : 'Elke kill uit je log telt tick. hier bij op.'}`;
+    text = `${x?.kills > n ? `${x.least ? 'Minstens ' : ''}${nl(x.kills)} in totaal. ` : ''}${luck ? (luck.chance > 0.05 ? `Na zoveel kills heeft ${Math.round(luck.chance * 100)} van de 100 spelers ${luck.name}. Jij nog niet.` : `De kans op ${luck.name} is 1 op ${nl(luck.one)} per kill.`) : 'Elke kill uit je log telt tick. hier bij op.'}`;
   } else if (act.kind === 'drop') { title = `Een drop van ${act.name}`; text = 'tick. heeft hem in je boss collection gezet.'; }
   else if (act.kind === 'quest') { title = `${act.name} uitgespeeld`; text = 'Quest gehaald. Je quest route is al bijgewerkt.'; }
   else if (act.kind === 'skill') { title = row?.to > row?.from ? `${act.name} van ${row.from} naar ${row.to}` : `Je traint ${act.name}`; text = `${row?.xp > 0 ? `+${nl(row.xp)} XP deze sessie. ` : ''}${v?.toNext && !strip ? `Nog ${nl(v.toNext)} XP tot ${v.shown + 1}.` : ''}`; }

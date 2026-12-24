@@ -33,9 +33,9 @@ export default function Hall({ children }) {
   const mx = run ? Math.max(...run.bars.map((b) => b.n)) : 1;
   return (
     <div className="page hl">
-      <header className="nx-hd"><h1>{h.kills ? `${nl(h.kills)} keer gewonnen van een boss` : h.stand.length ? `${h.stand.length} ${h.stand.length === 1 ? 'boss' : 'bosses'} verslagen` : 'Je zaal is nog leeg'}</h1><p>{h.stand.length ? 'Hoe groter hij staat, hoe vaker je hem versloeg.' : 'Versla je eerste boss, dan komt hij hier te staan.'}</p></header>
+      <header className="nx-hd"><h1>{h.kills ? `${h.least ? 'Minstens ' : ''}${nl(h.kills)} keer gewonnen van een boss` : h.stand.length ? `${h.stand.length} ${h.stand.length === 1 ? 'boss' : 'bosses'} verslagen` : 'Je zaal is nog leeg'}</h1><p>{h.stand.length ? 'Hoe groter hij staat, hoe vaker je hem versloeg.' : 'Versla je eerste boss, dan komt hij hier te staan.'}</p></header>
       <div className="hl-hall">
-        {h.stand.map((x) => <a key={x.b.key} href={href('bosses', x.b.key)} style={{ '--s': `${x.size}%`, '--g': x.size }}><span className="fig"><img src={`/api/art/rs3-boss-${x.b.key}`} alt="" onError={hideImg} /></span><span className="pl"><b>{x.kills ? `${nl(x.kills)}×` : '✓'}</b>{bossName(x.b)}</span></a>)}
+        {h.stand.map((x) => <a key={x.b.key} href={href('bosses', x.b.key)} style={{ '--s': `${x.size}%`, '--g': x.size }}><span className="fig"><img src={`/api/art/rs3-boss-${x.b.key}`} alt="" onError={hideImg} /></span><span className="pl"><b>{x.kills ? `${nl(x.kills)}${x.least ? '+' : ''}×` : '✓'}</b>{bossName(x.b)}</span></a>)}
         {h.next && <a className="no" href={href('bosses', h.next.b.key)} style={{ '--s': '76%', '--g': 90 }}><span className="fig"><img src={`/api/art/rs3-boss-${h.next.b.key}`} alt="" onError={hideImg} /></span><span className="pl"><b>Hierna</b>{bossName(h.next.b)}. {missingLine(h.next)}</span></a>}
       </div>
       {h.more > 0 && <p className="wst-small">En nog {h.more} {h.more === 1 ? 'andere boss' : 'andere bosses'}. <a href="#/bosses">Alle bosses</a></p>}

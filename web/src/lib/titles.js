@@ -2,10 +2,10 @@
 // Varianten van dezelfde title (man, vrouw, neutraal) tellen één keer.
 const VARIANT = { Duchess: 'Duke', Dux: 'Duke' };
 
-export function sortTitles(titles, { questStatus = () => null, manual = [], missing = null }) {
+export function sortTitles(titles, { questStatus = () => null, manual = [], proven = null, missing = null }) {
   const has = new Set(manual);
   const key = (t) => `${t.n}|${t.how}`;
-  const list = (titles || []).map((t) => ({ ...t, key: key(t), own: has.has(key(t)) || (!!t.q && questStatus(t.q) === 'done') }));
+  const list = (titles || []).map((t) => ({ ...t, key: key(t), own: has.has(key(t)) || !!proven?.has(key(t)) || (!!t.q && questStatus(t.q) === 'done') }));
   const own = list.filter((t) => t.own);
   // Per open quest de titles die je ermee haalt. Eerst wat je nu kunt doen, dan waar het minst voor mist.
   const by = new Map();

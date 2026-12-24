@@ -77,9 +77,10 @@ export default function Unlocks() {
   const addGoal = () => { update('goals', (g) => [...(g || []), { id: Date.now().toString(36), type: 'skill', game: 'rs3', skill: t.skill, level, startXp: xp[t.skill] ?? 0, createdAt: Date.now() }]); toast(`Goal: ${t.skill} ${level}`, 'ok'); };
   const wait = player.loading || data.loading || (!plan && !!player.data && !data.error && data.data == null);
   const open = (plan?.route || []).filter((q) => q.now).slice(0, 8);
+  const full = !!plan && plan.open === 0 && !data.error;
   const shown = more ? tracks : tracks.slice(0, 9).concat(tracks.slice(9).filter((x) => x === t));
   const main = !rsn ? <header className="nx-hd"><h1>Wat wil je vrijspelen?</h1><p>Vul eerst je RSN in, dan ziet tick. wat er bij jouw levels vrijkomt.</p><a className="btn primary" href="#/settings">Naar Instellingen</a></header>
-    : !t ? (wait || J.loading ? <Skel h={460} /> : <section className="un-main"><header className="nx-hd"><h1>Geen level houdt je nog tegen</h1><p>{data.error ? 'De questlijst laadde niet. Probeer het straks opnieuw.' : 'Wat nu nog dicht zit, wacht op een andere quest of op meer dan één skill.'}</p></header>{open.length > 0 && <div className="un-row">{open.map((q) => <a key={q.n} href={href('quests', q.n)} className="ok"><img src={q.im ? wikiFile('rs3', q.im) : '/api/art/rs3-avontuur'} alt="" loading="lazy" referrerPolicy="no-referrer" onError={fallImg} /><b>{q.n}</b></a>)}</div>}<div><a className="btn primary" href="#/quests">{plan?.ready > 0 ? `Alle ${plan.ready} quests die je nu kunt spelen` : 'Naar je quests'}</a></div></section>)
+    : !t ? (wait || J.loading ? <Skel h={460} /> : <section className="un-main"><header className="nx-hd"><h1>{full ? 'Je hebt alles vrijgespeeld' : 'Geen level houdt je nog tegen'}</h1><p>{full ? 'Alle quests gedaan, en geen enkele skill houdt nog iets dicht. Komt er een update met iets nieuws, dan zie je het hier.' : data.error ? 'De questlijst laadde niet. Probeer het straks opnieuw.' : 'Wat nu nog dicht zit, wacht op een andere quest of op meer dan één skill.'}</p></header>{open.length > 0 && <div className="un-row">{open.map((q) => <a key={q.n} href={href('quests', q.n)} className="ok"><img src={q.im ? wikiFile('rs3', q.im) : '/api/art/rs3-avontuur'} alt="" loading="lazy" referrerPolicy="no-referrer" onError={fallImg} /><b>{q.n}</b></a>)}</div>}<div>{full ? <a className="btn primary" href="#/diaries">Wat er nog kan: achievements</a> : <a className="btn primary" href="#/quests">{plan?.ready > 0 ? `Alle ${plan.ready} quests die je nu kunt spelen` : 'Naar je quests'}</a>}</div></section>)
       : <section className="un-main">
         <header className="nx-hd"><h1>{unlockTitle(t, level)}</h1><p>{level <= t.cur ? 'Schuif naar rechts en zie wat er vrijkomt.' : <>Nog {nl(Math.max(0, xpFor(level, t.skill) - t.have))} XP.{nx ? ` De volgende komt bij level ${nx.level}: ${nx.title}.` : ''}</>}</p></header>
         <Track key={t.skill} track={t} level={level} setLevel={setLv} />
@@ -88,5 +89,5 @@ export default function Unlocks() {
         <p className="wst-small">Alleen wat op deze ene skill wacht: quests waarvoor je de rest al hebt, bosses en money-methodes.</p>
       </section>;
   const route = <Pathway render={(p) => <Route p={p} skill={t?.skill} level={level} />} />;
-  return <div className="page un">{iron ? <>{route}{main}</> : <>{main}{route}</>}</div>;
+  return <div className="page un">{iron ? <>{route}{main}</> : <>{main}{!full && route}</>}</div>;
 }

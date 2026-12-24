@@ -47,7 +47,7 @@ export default function QuestRoute() {
     );
   }
   const [first, ...rest] = plan.route;
-  if (!first) return <div className="page"><PageHead title="Quest-route" /><div className="card"><Empty icon="route" title="Geen quest die nu kan">Je mist voor alle open quests nog levels, quest points of een eerdere quest.</Empty></div></div>;
+  if (!first) return <div className="page"><PageHead title="Quest-route" /><div className="card">{plan.open === 0 ? <Empty icon="check" title="Alle quests gedaan">Er is geen route meer nodig. Komt er een nieuwe quest bij, dan zie je hem hier.</Empty> : <Empty icon="route" title="Geen quest die nu kan">Je mist voor alle open quests nog levels, quest points of een eerdere quest.</Empty>}</div></div>;
   const j = first.jumps[0];
   return (
     <div className="page">

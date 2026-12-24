@@ -61,7 +61,7 @@ function QuestList({ back }) {
   const toggle = (t) => { const done = st(t) === 'done'; setQuest(t, done ? null : 'done'); };
 
   // Deelquests (Recipe for Disaster/…) tellen niet als losse quest mee, net als in de game
-  const countable = (list.data || []).filter((x) => !x.title.includes('/'));
+  const countable = (list.data || []).filter((x) => !x.title.includes('/') && (game !== 'rs3' || manualQuests || st(x.title)));
   const total = countable.length || Object.keys(pq || {}).length;
   const done = list.data ? countable.filter((x) => st(x.title) === 'done').length : Object.values(pq || {}).filter((v) => v === 'done').length;
   const qp = playerQuestPoints(player, list.data, pq);
@@ -69,7 +69,8 @@ function QuestList({ back }) {
   const hasProgress = !manualQuests || Object.keys(pq).length > 0;
 
   const routeItems = useMemo(() => (route.data || []).map((t, i) => ({ t, i: i + 1, s: st(t), meta: byTitle[normTitle(t)] })), [route.data, pq, byTitle]);
-  const nextIdx = routeItems.findIndex((r) => r.s !== 'done');
+  // Een quest die geen enkele bron kent, noemen we niet "nog te doen"
+  const nextIdx = routeItems.findIndex((r) => r.s !== 'done' && (manualQuests || r.s));
   const visibleRoute = showDone || !hasProgress ? routeItems : routeItems.filter((r, idx) => r.s !== 'done' || idx === nextIdx - 1);
   const markUpTo = (idx) => {
     const titles = routeItems.slice(0, idx + 1).map((r) => r.t);

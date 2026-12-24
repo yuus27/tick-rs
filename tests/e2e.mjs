@@ -406,6 +406,10 @@ try {
     await bp.goto(`${BASE}/#/bosses/hermod`); await bp.waitForSelector('.bp-verdict');
     if (await bp.locator('.bp-styles button[disabled]').count() !== 3) fail('boss prep', 'Hermod moet drie stijlen doorstrepen');
     await bp.goto(`${BASE}/#/bosses/collection`); await need('.bp-wall button', 'de collection-wand is leeg');
+    await bp.click('#bp-cur button:text-is("Ik heb alles")').catch(() => fail('boss prep', 'knop voor een heel log ontbreekt'));
+    if (await bp.waitForSelector('#bp-cur button:text-is("Toch niet alles")', { timeout: 5000 }).catch(() => null) == null) fail('boss prep', 'heel log afvinken werkt niet');
+    await bp.click('#bp-cur button:text-is("Toch niet alles")').catch(() => {});
+    await bp.waitForTimeout(400); await bp.click('#bp-cur .bp-coll:not([disabled])').catch(() => {});
     for (const t of ['Bijna compleet', 'Pets']) { await bp.click(`.bp-styles button:text-is("${t}")`); await need('.bp-coll', `filter ${t} is leeg`); }
     await bp.close();
   }

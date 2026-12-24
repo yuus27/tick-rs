@@ -33,6 +33,7 @@ import { bossName, bossValue, RS3_BOSSES, BOSS_TIERS } from '../../web/src/lib/b
 import * as Prep from '../../web/src/lib/bossprep.js';
 import { questHours } from '../../web/src/lib/questroute.js';
 import { sortTitles, titleParts } from '../../web/src/lib/titles.js';
+import { titleFacts, collFacts } from '../../web/src/lib/bossproof.js';
 import { mentioned, ownItems, otherItems, priceMoves } from '../../web/src/lib/patch.js';
 import { timeseries } from '../../web/src/lib/market.js';
 import { SKILL_SPOTS, spotLabel, wayTo, spotsNear, bestResource, placeName } from '../../web/src/lib/mapplaces.js';
@@ -598,8 +599,8 @@ const missList = (m) => (!m ? null : [...m.levels.map(([s, l, h]) => `${s} ${l} 
 
 // ---------- bosses ----------
 async function bossPlan(ctx, player) {
-  const [advlog, log] = await Promise.all([storeGet('advlog'), storeGet('rs3log')]);
-  return bossPlanFor({ player, levels: ctx.levels, questMap: ctx.questMap, stored: (advlog || {})[ctx.akey] || [], manual: (log || {})[ctx.akey]?.bosses || [] });
+  const [advlog, log, ach] = await Promise.all([storeGet('advlog'), storeGet('rs3log'), player?.achIds?.length ? rs3Data('ach').catch(() => null) : null]);
+  return bossPlanFor({ player, ach: ach?.achievements || null, levels: ctx.levels, questMap: ctx.questMap, stored: (advlog || {})[ctx.akey] || [], manual: (log || {})[ctx.akey]?.bosses || [] });
 }
 export function matchBoss(q) {
   const t = norm(q);
@@ -610,7 +611,7 @@ export function matchBoss(q) {
 }
 // Boss prep: dezelfde beoordeling als op de bosspagina in tick.
 async function bossPrep(ctx, player, plan, x, drops, book, ev) {
-  const [prep, gear, logs, adv, gearCfg] = await Promise.all([rs3Data('prep'), rs3Data('gear').catch(() => null), storeGet('rs3log'), storeGet('advlog'), storeGet('gear')]);
+  const [prep, gear, logs, adv, gearCfg, ach] = await Promise.all([rs3Data('prep'), rs3Data('gear').catch(() => null), storeGet('rs3log'), storeGet('advlog'), storeGet('gear'), player?.achIds?.length ? rs3Data('ach').catch(() => null) : null]);
   const p = prep?.bosses?.[x.b.key];
   if (!p) return { note: 'No preparation data from the wiki right now.' };
   const mine = (logs || {})[ctx.akey] || {};
@@ -626,7 +627,7 @@ async function bossPrep(ctx, player, plan, x, drops, book, ev) {
   const u = items ? Prep.lootUpgrades({ items, drops: drops?.[x.b.key], log: p.log, doll, rec, ev, price }) : null;
   const stored = (adv || {})[ctx.akey] || [];
   const same = plan.list.filter((y) => y !== x && Prep.logKey(y.b.key) === Prep.logKey(x.b.key));
-  const c = Prep.collectionOf({ b: x.b, prep: p, drops: drops?.[x.b.key], manual: new Set(mine.coll || []), auto: Prep.collFromLog(mergeLog(stored, player?.activities) || stored, RS3_BOSSES, prep.bosses), kills: x.kills, others: same.map((y) => ({ b: y.b, drops: drops?.[y.b.key], kills: y.kills })) });
+  const c = Prep.collectionOf({ b: x.b, prep: p, drops: drops?.[x.b.key], manual: new Set(mine.coll || []), auto: new Set([...Prep.collFromLog(mergeLog(stored, player?.activities) || stored, RS3_BOSSES, prep.bosses), ...collFacts(ach?.achievements, player?.achIds, prep.bosses)]), kills: x.logged, others: same.map((y) => ({ b: y.b, drops: drops?.[y.b.key], kills: y.logged })) });
   return {
     style, immuneStyles: options.filter((o) => o.off).map((o) => o.s), verdict: { ready: 'ready', almost: 'possible but tight', check: 'levels fine, gear or access not confirmed by the user', no: 'not ready yet' }[a.verdict],
     checks: a.checks.map((r) => ({ [r.title]: { ok: 'ok', soft: 'tight', no: 'missing', ask: 'unknown', info: 'reminder' }[r.st], info: r.text })),
@@ -641,7 +642,7 @@ export async function rs3Bosses(player, { boss = null, status = null, limit = 10
   const [plan, data, book, tr] = await Promise.all([bossPlan(ctx, player), rs3Data('bosses').catch(() => null), loadPriceBook('rs3').catch(() => null), travelCtx(ctx)]);
   if (!plan) throw new Error('Geen levels bekend voor dit account.');
   const value = (b) => bossValue(b, data?.bosses?.[b.key], (n) => gePrice(book, n));
-  const why = (r) => (r.status === 'done' ? (r.kills ? `${r.kills} kills in the Adventurer's Log` : r.proof ? "a drop from this boss is in the Adventurer's Log" : 'ticked off in tick.') : undefined);
+  const why = (r) => (r.status === 'done' ? (r.least ? `at least ${r.kills} kills according to achievements` : r.kills ? `${r.kills} kills in the Adventurer's Log` : r.feat ? 'proven by achievements' : r.proof ? "a drop from this boss is in the Adventurer's Log" : 'ticked off in tick.') : undefined);
   const fmt = (r) => ({
     boss: bossName(r.b), status: { open: 'ready', locked: 'locked', done: 'done' }[r.status], doneBecause: why(r),
     tier: BOSS_TIERS[r.b.t], skillingBoss: r.b.skill ? true : undefined, groupBoss: r.b.team ? true : undefined, combatLevel: r.b.lv ?? undefined, lifePoints: r.b.lp ?? undefined,
@@ -780,8 +781,8 @@ export async function rs3PatchImpact({ update = null } = {}) {
 const TITLE_SHAPE = (t) => { const p = titleParts(t); return `${p.before}${p.before ? p.gap : ''}[name]${p.after ? p.gap : ''}${p.after}`; };
 export async function rs3Titles(player, { query = null, limit = 10 } = {}) {
   const ctx = await ctxOf('rs3', player);
-  const [d, plan, log] = await Promise.all([rs3Data('titles'), questPlan(ctx, player), storeGet('rs3log')]);
-  const s = sortTitles(d.titles, { questStatus: (n) => questStatus(ctx.questMap, n), manual: (log || {})[ctx.akey]?.titles || [], missing: plan?.missing });
+  const [d, plan, log, ach] = await Promise.all([rs3Data('titles'), questPlan(ctx, player), storeGet('rs3log'), player?.achIds?.length ? rs3Data('ach').catch(() => null) : null]);
+  const s = sortTitles(d.titles, { questStatus: (n) => questStatus(ctx.questMap, n), manual: (log || {})[ctx.akey]?.titles || [], proven: titleFacts(d.titles, ach?.achievements, player?.achIds), missing: plan?.missing });
   const n = clip(limit, 1, 50, 10);
   const src = 'RuneScape Wiki';
   if (query) {

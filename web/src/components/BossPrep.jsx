@@ -178,7 +178,7 @@ export function CollItem({ i, toggle }) {
   return (
     <button type="button" className={`bp-coll ${i.found ? 'found' : ''}`} aria-pressed={i.found} disabled={i.auto} onClick={() => toggle(i.id)} title={i.auto ? "Staat in je Adventurer's Log" : i.found ? 'Klik om dit weer uit te zetten' : 'Klik als je dit hebt'}>
       <span className="p"><ItemPic name={i.n} /></span><b className="bp-h">{collName(i.n)}</b>
-      <small>{i.found ? (i.auto ? "Gevonden, uit je Adventurer's Log" : 'Gevonden') : i.p ? `${i.via ? `Via ${i.via}, ` : 'Kans '}${odds(i.p)}${i.from ? ` bij ${i.from.replace('Dagannoth ', '')}` : ''}` : i.via ? `Via ${i.via}` : 'Kans staat niet op de wiki'}</small>
+      <small>{i.found ? (i.auto ? 'Gevonden, gezien door tick.' : 'Gevonden') : i.p ? `${i.via ? `Via ${i.via}, ` : 'Kans '}${odds(i.p)}${i.from ? ` bij ${i.from.replace('Dagannoth ', '')}` : ''}` : i.via ? `Via ${i.via}` : 'Kans staat niet op de wiki'}</small>
       {!i.found && i.k95 != null && <><span className="bp-prog"><i style={{ width: `${i.prog * 100}%` }} /></span><small className="muted">95% kans na {nl(i.k95)} kills</small></>}
     </button>
   );

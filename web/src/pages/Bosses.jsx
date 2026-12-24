@@ -5,7 +5,7 @@ import { useApp } from '../lib/store.jsx';
 import { useBosses } from '../lib/useBosses.js';
 import { usePrep } from '../lib/usePrep.js';
 import { useSession } from '../lib/useSession.js';
-import { bossName, BOSS_TIERS } from '../lib/bosses.js';
+import { bossName, killText, BOSS_TIERS } from '../lib/bosses.js';
 import { alternative, logKey, LOG_NAMES, uniqueLogs, VERDICT, whyText } from '../lib/bossprep.js';
 import { wikiFile } from '../lib/theme.js';
 import { href, wikiHref } from '../lib/router.js';
@@ -24,7 +24,7 @@ const qty = (d) => (d.lo === d.hi ? nl(d.lo) : `${nl(d.lo)} tot ${nl(d.hi)}`);
 // Eén zin over waarom deze boss nu wel of niet past
 function why(x, plan) {
   const n = bossName(x.b);
-  if (x.status === 'done') return x.kills ? `${nl(x.kills)} ${x.kills === 1 ? 'kill' : 'kills'} in je Adventurer's Log.` : x.proof ? `${n} schrijft geen kills in je log, maar er staat wel een drop van hem in.` : 'Je hebt deze boss afgevinkt.';
+  if (x.status === 'done') return x.least ? `Minstens ${nl(x.kills)} kills, volgens je achievements.` : x.kills ? `${nl(x.kills)} ${x.kills === 1 ? 'kill' : 'kills'} in je Adventurer's Log.` : x.feat ? 'Verslagen, volgens je achievements.' : x.proof ? `${n} schrijft geen kills in je log, maar er staat wel een drop van hem in.` : 'Je hebt deze boss afgevinkt.';
   if (x.miss.length) return `Je mist nog ${x.miss.join(', ')}.`;
   if (x.immune) return `${n} is immuun voor ${plan.style}, jouw sterkste stijl. Neem een andere stijl mee.`;
   if (x.b.only === plan.style) return `Je kunt ${n} alleen met ${plan.style} aanvallen, en dat is met level ${plan.styleLevel} jouw sterkste stijl.`;
@@ -47,7 +47,8 @@ export default function Bosses({ boss }) {
   if (boss === 'collection') return <CollectionPage bosses={bosses} />;
   const open = boss ? plan.list.find((x) => x.b.key === boss) : null;
   if (open) return <BossPage key={open.b.key} x={open} bosses={bosses} addGoal={addGoal} v3={isV3(settings)} />;
-  const x = plan.next || plan.list[0];
+  // Niets meer te gaan? Dan de boss die je per kill het meest oplevert
+  const x = plan.next || [...plan.list].filter((r) => r.status === 'done').map((r) => [value(r.b).ev || 0, r]).sort((a, b) => b[0] - a[0])[0]?.[1] || plan.list[0];
   const v = value(x.b);
   const ready = !!data.data && !!book.data;
   const best = [...v.rows].filter((r) => r.price && r.p < 1).sort((a, b) => b.price - a.price)[0];
@@ -56,7 +57,7 @@ export default function Bosses({ boss }) {
       <section className="bl-hero">
         <img key={x.b.key} className="bl-fig" src={bossArt(x.b)} alt={bossName(x.b)} onError={hide} />
         <div className="bl-lead">
-          <p className="bl-kick">{plan.next ? 'Je volgende boss' : 'Je hebt alles gehad wat nu kan'}</p>
+          <p className="bl-kick">{plan.next ? 'Je volgende boss' : plan.list.some((r) => r.status === 'locked') ? 'Je hebt alles gehad wat nu kan. Dit levert je per kill het meest op' : 'Je hebt ze allemaal gehad. Dit levert je per kill het meest op'}</p>
           <h1>{bossName(x.b)}</h1>
           <p>{why(x, plan)}</p>
           <dl className="bl-facts">
@@ -83,7 +84,7 @@ export default function Bosses({ boss }) {
                   <a href={href('bosses', r.b.key)}>
                     <span className="bl-pic"><img src={bossArt(r.b)} alt="" loading="lazy" onError={hide} /></span>
                     <b>{bossName(r.b)}</b>
-                    <span className={r.status === 'done' ? 'up' : r.status === 'locked' ? 'bl-miss' : 'muted'}>{r.status === 'done' ? (r.kills ? `${nl(r.kills)} ${r.kills === 1 ? 'kill' : 'kills'}` : 'Verslagen') : r.miss.length ? `${r.miss[0]}${r.miss.length > 1 ? ` en ${r.miss.length - 1} meer` : ''}` : r.immune ? 'Andere stijl nodig' : e != null ? `${short(e)} per kill` : ready ? 'Wisselt per kill' : ''}</span>
+                    <span className={r.status === 'done' ? 'up' : r.status === 'locked' ? 'bl-miss' : 'muted'}>{r.status === 'done' ? killText(r) : r.miss.length ? `${r.miss[0]}${r.miss.length > 1 ? ` en ${r.miss.length - 1} meer` : ''}` : r.immune ? 'Andere stijl nodig' : e != null ? `${short(e)} per kill` : ready ? 'Wisselt per kill' : ''}</span>
                   </a>
                 </li>
               );
@@ -123,7 +124,7 @@ function BossPage({ x, bosses, addGoal, v3 }) {
           <h1>{n}</h1>
           {r ? <><p className={`bp-verdict ${vd}`}>{VERDICT[vd]}</p><p>{whyText(r.a, x)}</p></> : <p>{prep.error ? why(x, plan) : 'Je voorbereiding laden van de wiki. De eerste keer duurt dat even.'}</p>}
           <dl className="bl-facts">
-            <div><dt>Jouw kills</dt><dd>{x.kills ? nl(x.kills) : x.status === 'done' ? 'Verslagen' : '0'}</dd></div>
+            <div><dt>Jouw kills</dt><dd>{x.kills ? `${nl(x.kills)}${x.least ? '+' : ''}` : x.status === 'done' ? 'Verslagen' : '0'}</dd></div>
             {x.b.lv && !x.b.skill && <div><dt>Combat level</dt><dd>{nl(x.b.lv)}</dd></div>}
             {x.b.lp && <div><dt>Life points</dt><dd>{nl(x.b.lp)}</dd></div>}
             {c?.total > 0 && <div><dt>Collection</dt><dd>{c.found} van {c.total}</dd></div>}
@@ -133,7 +134,7 @@ function BossPage({ x, bosses, addGoal, v3 }) {
             {vd === 'no' ? <button type="button" className="btn primary" onClick={() => addGoal(x, r?.a)}>Maak hier een goal van</button>
               : <>{session.active ? <a className="btn primary" href={href('sessions')}>Je trip loopt</a> : <button type="button" className="btn primary" onClick={() => session.start()}>Start een trip</button>}<button type="button" className="btn" onClick={() => addGoal(x, r?.a)}>Zet als goal</button></>}
             {place && v3 && <button type="button" className="btn" onClick={() => document.getElementById('bp-weg')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}>Zo kom je er</button>}
-            {!x.kills && !x.proof && <button type="button" className="btn" aria-pressed={manual.includes(x.b.key)} onClick={() => toggle(x.b.key)}>{manual.includes(x.b.key) ? 'Toch nog niet verslagen' : 'Al verslagen'}</button>}
+            {!x.kills && !x.proof && !x.feat && <button type="button" className="btn" aria-pressed={manual.includes(x.b.key)} onClick={() => toggle(x.b.key)}>{manual.includes(x.b.key) ? 'Toch nog niet verslagen' : 'Al verslagen'}</button>}
           </div>
         </div>
       </section>
@@ -162,7 +163,7 @@ function CollectionPage({ bosses }) {
   const [sel, setSel] = useState(null);
   const rows = prep.ready ? uniqueLogs(plan.list).map((x) => {
     const same = plan.list.filter((y) => logKey(y.b.key) === logKey(x.b.key));
-    return { x, name: same.length > 1 ? LOG_NAMES[logKey(x.b.key)] || bossName(x.b) : bossName(x.b), kills: same.reduce((a, y) => a + y.kills, 0), locked: same.every((y) => y.status === 'locked'), c: prep.collection(x) };
+    return { x, name: same.length > 1 ? LOG_NAMES[logKey(x.b.key)] || bossName(x.b) : bossName(x.b), kills: same.reduce((a, y) => a + y.kills, 0), least: same.some((y) => y.least), feat: same.some((y) => y.status === 'done'), locked: same.every((y) => y.status === 'locked'), c: prep.collection(x) };
   }).filter((r) => r.c.total) : [];
   const found = rows.reduce((a, r) => a + r.c.found, 0), total = rows.reduce((a, r) => a + r.c.total, 0);
   const near = rows.filter((r) => r.c.found > 0 && r.c.found < r.c.total).sort((a, b) => b.c.found / b.c.total - a.c.found / a.c.total);
@@ -180,17 +181,17 @@ function CollectionPage({ bosses }) {
       ) : !list.length ? <Empty icon="star" title="Nog geen log waar je aan begonnen bent">Open een boss en klik op de items die je al hebt. Drops uit je Adventurer's Log vinkt tick. zelf af.</Empty> : (
         <>
           {cur && <section id="bp-cur" className="col" style={{ gap: 14 }}>
-            <div className="row between wrap" style={{ gap: 8 }}><h2 className="h bp-h2">{cur.name}</h2><span className="row wrap" style={{ gap: 14 }}><span className="muted">{cur.c.found} van {cur.c.total} gevonden</span><a className="btn sm" href={href('bosses', cur.x.b.key)}>Naar deze boss</a></span></div>
+            <div className="row between wrap" style={{ gap: 8 }}><h2 className="h bp-h2">{cur.name}</h2><span className="row wrap" style={{ gap: 14 }}><span className="muted">{cur.c.found} van {cur.c.total} gevonden</span>{(() => { const mine = cur.c.items.filter((i) => !i.auto).map((i) => i.id), left = cur.c.items.some((i) => !i.found); return mine.length > 0 && <button type="button" className="btn sm" onClick={() => prep.setColl(mine, left)}>{left ? 'Ik heb alles' : 'Toch niet alles'}</button>; })()}<a className="btn sm" href={href('bosses', cur.x.b.key)}>Naar deze boss</a></span></div>
             <div className="bp-colls">{cur.c.items.map((i) => <CollItem key={i.id} i={i} toggle={prep.toggleColl} />)}</div>
           </section>}
           <div className="bp-wall">{list.map((r) => (
             <button key={r.x.b.key} type="button" className={`${cur === r ? 'on' : ''} ${r.locked ? 'locked' : ''} ${r.c.found === r.c.total ? 'full' : ''}`} aria-pressed={cur === r} onClick={() => { setSel(r.x.b.key); requestAnimationFrame(() => document.getElementById('bp-cur')?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })); }}>
               <span className="p"><img src={bossArt(r.x.b)} alt="" loading="lazy" onError={hide} /></span><b className="bp-h">{r.name}</b>
-              <span className="row between"><small>{r.kills ? `${nl(r.kills)} ${r.kills === 1 ? 'kill' : 'kills'}` : r.locked ? `Je mist ${r.x.miss[0]}` : 'Nog geen kills'}</small><small>{r.c.found} van {r.c.total}</small></span>
+              <span className="row between"><small>{r.kills || r.feat ? killText(r) : r.locked ? `Je mist ${r.x.miss[0]}` : 'Nog geen kills'}</small><small>{r.c.found} van {r.c.total}</small></span>
               <span className="bp-prog"><i style={{ width: `${(r.c.found / r.c.total) * 100}%` }} /></span>
             </button>
           ))}</div>
-          <p className="small muted" style={{ margin: 0 }}>Drops uit je Adventurer's Log vinkt tick. zelf af, zolang je profiel openbaar is. Wat je eerder al had, klik je aan.</p>
+          <p className="small muted" style={{ margin: 0 }}>Drops uit je Adventurer's Log vinkt tick. zelf af, zolang je profiel openbaar is. Pets en volle logs leest hij uit je achievements. Wat je eerder al had, klik je aan.</p>
         </>
       )}
     </div>

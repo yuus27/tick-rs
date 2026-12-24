@@ -39,7 +39,7 @@ Elk deel van tick. is een plek in Gielinor, met een eigen beeld en kleur. Alles 
 - **Overview**: de titel vertelt wat nu het belangrijkste is, met de reden erbij: verder waar je bleef, een level dat dichtbij is, je volgende quest of boss, of een update die jouw goals raakt. Geen zin? Klik op "Niet vandaag".
 - **Sinds je vorige bezoek**: je XP, wealth, prijzen en behaalde goals sinds de laatste keer dat je keek.
 - **Een eigen plek voor alles**: skills, bosses en quests nemen hun eigen achtergrond en kleur mee.
-- **Dag, nacht en seizoenen**: het licht volgt je klok en het jaar kleurt mee, van kerst en oud en nieuw tot zomer en Halloween. Uitzetten kan bij **Instellingen → Sfeer**.
+- **Dag, nacht en seizoenen**: het licht volgt je klok en het jaar kleurt mee, van kerst en oud en nieuw tot zomer en Halloween. Uitzetten kan bij **Instellingen → Uiterlijk**.
 
 ### Bosses, quests en titles
 
@@ -53,7 +53,8 @@ Elk deel van tick. is een plek in Gielinor, met een eigen beeld en kleur. Alles 
 - **Titles** (RS3): een kleedkamer. Klik op een title en zie hem groot op je naam, in de echte kleur, met de quests die je volgende titles geven.
 - **PvM**: je kills en drops. In RS3 als zaal met de bosses die je versloeg, met je volgende boss als silhouet.
 - **Gear**: welke upgrade nu de beste is. In RS3 zie je een personage met je set aan, en wat de volgende tier kost.
-- **Achievements en diaries**: wat je nu kunt halen en wat er bijna is.
+- **Unlocks** (RS3): schuif een level omhoog en zie welke quests, bosses en money-methodes er vrijkomen. Eronder je stappenplan.
+- **Achievements en diaries**: in RS3 een rondje per plek met wat je nu al kunt halen, en wat er na een paar levels bij komt.
 
 <table><tr>
 <td width="50%"><img src="docs/screenshots/quest-route.jpg" alt="Quest route: de volgende quest met de levels die hij oplevert" width="100%"></td>
@@ -106,12 +107,12 @@ Elk deel van tick. is een plek in Gielinor, met een eigen beeld en kleur. Alles 
 
 - **Map**: kies wat je wilt zien: je quest route, bosses, plekken om te skillen of alles tegelijk. tick. wijst je de dichtstbijzijnde lodestone of teleport, en rekent voor OSRS de hele route uit.
 - **Wiki**: de hele RS3- en OSRS-wiki in de app, met **Ctrl+K**.
-- **Clue helper, Archaeology en Invention** (RS3): los een clue op, zie de beste hotspots en vind het goedkoopste item om te ontmantelen.
+- **Clue helper, Archaeology en Invention** (RS3): plak de tekst van je scroll en zie de plek op de kaart, zie de beste hotspots en vind het goedkoopste item om te ontmantelen.
 - **Calculators**: XP-tempo, kosten per XP, kopen of zelf grinden en drop-kansen.
 
 ### Met je eigen AI
 
-Koppel Claude of ChatGPT (Codex) aan tick. Je AI leest dan je echte levels, quests en prijzen in plaats van te gokken. Je zet dit aan bij **Instellingen → AI-koppeling**. Vraag bijvoorbeeld "wat zal ik doen?", "welke boss kan ik aan?" of "waar mine ik runite?". Standaard kan de AI alleen lezen; per onderwerp bepaal je of hij ook iets mag wijzigen, en elke wijziging kun je terugdraaien.
+Koppel Claude of ChatGPT (Codex) aan tick. Je AI leest dan je echte levels, quests en prijzen in plaats van te gokken. Je zet dit aan bij **Instellingen → AI**. Vraag bijvoorbeeld "wat zal ik doen?", "welke boss kan ik aan?" of "waar mine ik runite?". Standaard kan de AI alleen lezen; per onderwerp bepaal je of hij ook iets mag wijzigen, en elke wijziging kun je terugdraaien.
 
 Zonder koppeling werkt de knop **Vraag AI** (**Ctrl+J**) ook: die maakt een vraag met de gegevens van de pagina waar je bent, en je ziet altijd eerst wat er verstuurd wordt.
 
@@ -127,7 +128,7 @@ Zet *Op je telefoon* aan in Instellingen en scan de QR-code. Je telefoon moet op
 - Elke dag een back-up van je data, met terugzetten in één klik.
 - Meldingen voor levels, doelen, drops en prijsalerts.
 - Muziek uit de game, als je die aanzet.
-- Oude ontwerp fijner? Dat zet je aan bij **Instellingen → Legacy layout**.
+- Oude ontwerp fijner? Dat zet je aan bij **Instellingen → Uiterlijk → Legacy layout**.
 
 <br clear="right">
 
@@ -174,7 +175,7 @@ Alles blijft op je eigen pc, in één database (`%APPDATA%\tick\data\tick.db`), 
 De kant-en-klare app is er (nog) alleen voor Windows. Vanaf de broncode draait tick. overal waar Node.js draait (zie hieronder).
 
 **Iets werkt niet goed?**
-Ga naar **Instellingen → Diagnose**, klik op *Kopieer rapport* en open een [issue](https://github.com/yuus27/tick-rs/issues) of stuur het rapport door.
+Ga naar **Instellingen → Back-ups en updates**, klik op *Kopieer rapport* en open een [issue](https://github.com/yuus27/tick-rs/issues) of stuur het rapport door.
 
 ---
 

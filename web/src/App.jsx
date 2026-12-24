@@ -61,9 +61,11 @@ const PAGES = {
   Bosses: () => import('./pages/Bosses.jsx').catch(reloadOnce),
   Patch: () => import('./pages/Patch.jsx').catch(reloadOnce),
   Titles: () => import('./pages/Titles.jsx').catch(reloadOnce),
+  Unlocks: () => import('./components/v3/Unlocks.jsx').catch(reloadOnce),
   Wrapped: () => import('./pages/Wrapped.jsx').catch(reloadOnce),
 };
 const GE = lazy(PAGES.GE);
+const Unlocks = lazy(PAGES.Unlocks);
 const Quests = lazy(PAGES.Quests);
 const QuestDetail = lazy(PAGES.QuestDetail);
 const Skills = lazy(PAGES.Skills);
@@ -113,10 +115,12 @@ class Boundary extends Component {
 
 function View({ route }) {
   const [a, b] = route.parts;
+  const { game, settings } = useApp();
+  const un = game === 'rs3' && isV3(settings); // Unlock radar en Pathway zijn daar één pagina
   switch (a) {
     case undefined: return <Dashboard />;
     case 'play': return <Play />;
-    case 'radar': return <Radar />;
+    case 'radar': return un ? <Unlocks /> : <Radar />;
     case 'market': return <Market />;
     case 'ge': return <GE query={route.query} />;
     case 'quests': return b ? <QuestDetail title={b} /> : <Quests />;
@@ -129,12 +133,12 @@ function View({ route }) {
     case 'progress': return <Progress />;
     case 'goals': return <Goals />;
     case 'tools': return <Tools />;
-    case 'settings': return <Settings />;
+    case 'settings': return <Settings query={route.query} />;
     case 'diag': return <Diag />;
     case 'sessions': return <Sessions />;
     case 'diaries': return <Diaries />;
     case 'map': return <MapView query={route.query} />;
-    case 'path': return <Pathway />;
+    case 'path': return un ? <Unlocks /> : <Pathway />;
     case 'invention': return <Invention />;
     case 'archaeology': return <Archaeology />;
     case 'clues': return <Clues />;
@@ -147,7 +151,7 @@ function View({ route }) {
   }
 }
 
-const WIDE = ['wrapped', 'sessions', 'titles', 'goals', 'play', 'progress', 'gear', 'pvm', 'quests', 'money', 'wealth'];
+const WIDE = ['wrapped', 'sessions', 'titles', 'goals', 'play', 'progress', 'gear', 'pvm', 'quests', 'money', 'wealth', 'radar', 'path', 'clues', 'diaries'];
 
 export default function App() {
   const { ready, cfg, game, toasts, settings, dismissToast } = useApp();

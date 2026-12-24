@@ -3,6 +3,12 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.35.0', title: 'Unlocks, Clues, Achievements en Instellingen opnieuw gemaakt', items: [
+    { icon: 'spark', text: 'Unlock radar en Pathway zijn nu één pagina: Unlocks. Schuif een level omhoog en zie welke quests, bosses en money-methodes er vrijkomen. Je stappenplan staat eronder, en voor ironmen bovenaan.', to: '#/radar' },
+    { icon: 'map', text: 'Clues begint nu met één vraag: wat staat er op je scroll? Plak de tekst en je ziet de plek op de kaart. Voor een kaart, kompas of scan zit er een knop onder.', to: '#/clues' },
+    { icon: 'check', text: 'Achievements geeft je een rondje per plek, met alleen wat je nu al kunt halen. Daaronder zie je wat er na een paar levels bij komt. De volledige lijst staat achter een knop.', to: '#/diaries' },
+    { icon: 'calc', text: 'Instellingen heeft nu zeven groepen in plaats van één lange pagina. Onder elke groep staat wat er aan staat, en je kunt zoeken.', to: '#/settings' },
+  ] },
   { v: '0.34.0', title: 'Money making, Wealth en skill guides opnieuw gemaakt', items: [
     { icon: 'coins', text: 'Money making laat groot zien wat een methode per uur oplevert, en hoe lang het duurt tot je volgende GP-goal. Kies hoeveel aandacht je hebt, van een film erbij tot vol erin.', to: '#/money' },
     { icon: 'bank', text: 'Wealth is nu één bedrag, met wat er de laatste week bijkwam en je weg naar het volgende doel. Je items staan eronder met plaatjes.', to: '#/wealth' },

@@ -13,7 +13,7 @@ const STATUS = {
   open: { label: 'Nog niet', cls: '', why: 'Ligt na je huidige plek in de route.' },
 };
 
-function Chips({ s, compact }) {
+export function Chips({ s, compact }) {
   const { cfg } = useApp();
   const qs = s.qs || [];
   if (!qs.length && !s.levels.length) return null;
@@ -36,11 +36,11 @@ function Chips({ s, compact }) {
   );
 }
 
-function StepHtml({ html, small }) {
+export function StepHtml({ html, small }) {
   return <div className={`wiki path-html ${small ? 'small' : ''}`} dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
-function StepRow({ s, onMark, current }) {
+export function StepRow({ s, onMark, current }) {
   const [open, setOpen] = useState(false);
   const st = STATUS[s.status] || STATUS.open;
   return (
@@ -63,7 +63,7 @@ function StepRow({ s, onMark, current }) {
   );
 }
 
-export default function Pathway() {
+export default function Pathway({ render }) {
   const { game, cfg, rsn, levels, questMap, settings, update, pathway, setPathway, player } = useApp();
   const guides = GUIDES[game] || [];
   const gid = settings.pathGuide?.[game] && guides.some((g) => g.id === settings.pathGuide[game]) ? settings.pathGuide[game] : guides[0]?.id;
@@ -108,7 +108,51 @@ export default function Pathway() {
   const setHideGE = (v) => update('settings', (s) => ({ ...s, pathHideGE: v }));
   const manualCount = Object.keys(manual).length;
 
-  if (!guide) return <div className="page"><Empty icon="route" title="Nog geen stappenplan voor dit spel" /></div>;
+  if (!guide && !render) return <div className="page"><Empty icon="route" title="Nog geen stappenplan voor dit spel" /></div>;
+
+  const whole = j && (
+    <>
+          <section className="col" style={{ gap: 10 }}>
+            <div className="row between wrap">
+              <h3 className="h">De hele route</h3>
+              <div className="seg">
+                <button className={filter === 'todo' ? 'on' : ''} onClick={() => setFilter('todo')}>Nog te doen</button>
+                <button className={filter === 'all' ? 'on' : ''} onClick={() => setFilter('all')}>Alles</button>
+              </div>
+            </div>
+            {sections.map((sec) => {
+              const done = sec.steps.filter((s) => DONE.has(s.status)).length;
+              const list = sec.steps.filter((s) => visible(s) && (filter === 'all' || !DONE.has(s.status)));
+              const isOpen = openSec === sec.key;
+              return (
+                <div key={sec.key} className={`card path-sec ${isOpen ? 'open' : ''}`}>
+                  <button className="path-sec-head" onClick={() => setOpenSec(isOpen ? '' : sec.key)} aria-expanded={isOpen}>
+                    <span className="col grow" style={{ gap: 6, minWidth: 0, textAlign: 'left' }}>
+                      <b className="ellipsis">{sec.name}</b>
+                      <Bar value={sec.steps.length ? done / sec.steps.length : 0} color={done === sec.steps.length ? 'var(--up)' : undefined} />
+                    </span>
+                    <span className="mono small dim">{done}/{sec.steps.length}</span>
+                    <Icon name={isOpen ? 'minus' : 'plus'} size={15} />
+                  </button>
+                  {isOpen && (
+                    <div className="col" style={{ gap: 2, marginTop: 8 }}>
+                      {list.map((s) => <StepRow key={s.id} s={s} onMark={mark} current={next?.id === s.id} />)}
+                      {!list.length && <span className="small dim" style={{ padding: 8 }}>Alles in dit deel is gedaan.</span>}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </section>
+
+          <span className="small dim">
+            Gids: {guide.title} door {guide.by}, van de {cfg.label}-wiki (
+            {guide.pages.map((p, i) => <span key={p}>{i > 0 && ', '}<a href={`${cfg.wikiBase}/w/${encodeURIComponent(p.replace(/ /g, '_'))}`} target="_blank" rel="noopener noreferrer">{p.split('/').pop()}</a></span>)}
+            ). Automatisch afvinken gebeurt op basis van je quests en levels; stappen zonder quest of level kan tick. niet controleren.
+          </span>
+    </>
+  );
+  if (render) return render({ j, next, after, missed, guide, guides, iron, hideGE, setHideGE, mark, whole, error: data.error, manualCount });
 
   return (
     <div className="page">
@@ -196,44 +240,7 @@ export default function Pathway() {
             </section>
           )}
 
-          <section className="col" style={{ gap: 10 }}>
-            <div className="row between wrap">
-              <h3 className="h">De hele route</h3>
-              <div className="seg">
-                <button className={filter === 'todo' ? 'on' : ''} onClick={() => setFilter('todo')}>Nog te doen</button>
-                <button className={filter === 'all' ? 'on' : ''} onClick={() => setFilter('all')}>Alles</button>
-              </div>
-            </div>
-            {sections.map((sec) => {
-              const done = sec.steps.filter((s) => DONE.has(s.status)).length;
-              const list = sec.steps.filter((s) => visible(s) && (filter === 'all' || !DONE.has(s.status)));
-              const isOpen = openSec === sec.key;
-              return (
-                <div key={sec.key} className={`card path-sec ${isOpen ? 'open' : ''}`}>
-                  <button className="path-sec-head" onClick={() => setOpenSec(isOpen ? '' : sec.key)} aria-expanded={isOpen}>
-                    <span className="col grow" style={{ gap: 6, minWidth: 0, textAlign: 'left' }}>
-                      <b className="ellipsis">{sec.name}</b>
-                      <Bar value={sec.steps.length ? done / sec.steps.length : 0} color={done === sec.steps.length ? 'var(--up)' : undefined} />
-                    </span>
-                    <span className="mono small dim">{done}/{sec.steps.length}</span>
-                    <Icon name={isOpen ? 'minus' : 'plus'} size={15} />
-                  </button>
-                  {isOpen && (
-                    <div className="col" style={{ gap: 2, marginTop: 8 }}>
-                      {list.map((s) => <StepRow key={s.id} s={s} onMark={mark} current={next?.id === s.id} />)}
-                      {!list.length && <span className="small dim" style={{ padding: 8 }}>Alles in dit deel is gedaan.</span>}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </section>
-
-          <span className="small dim">
-            Gids: {guide.title} door {guide.by}, van de {cfg.label}-wiki (
-            {guide.pages.map((p, i) => <span key={p}>{i > 0 && ', '}<a href={`${cfg.wikiBase}/w/${encodeURIComponent(p.replace(/ /g, '_'))}`} target="_blank" rel="noopener noreferrer">{p.split('/').pop()}</a></span>)}
-            ). Automatisch afvinken gebeurt op basis van je quests en levels; stappen zonder quest of level kan tick. niet controleren.
-          </span>
+          {whole}
         </>
       )}
     </div>

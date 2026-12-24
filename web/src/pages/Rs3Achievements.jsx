@@ -2,6 +2,8 @@
 // Jagex geeft je voortgang niet door (alleen WikiSync, als je die gebruikt), dus je vinkt ze zelf af.
 import { useMemo, useState } from 'react';
 import { useApp, acctKey } from '../lib/store.jsx';
+import AchRound from '../components/v3/AchRound.jsx';
+import { isV3 } from '../lib/places.js';
 import { useAsync } from '../lib/api.js';
 import { href } from '../lib/router.js';
 import { nl } from '../lib/format.js';
@@ -13,7 +15,7 @@ import { PageHead, SkelRows, ErrorBox, Bar, Icon, SkillIcon, Toggle } from '../c
 const STATUS = { done: ['check', 'var(--up)'], ready: ['spark', 'var(--acc)'], locked: ['lock', 'var(--dim)'] };
 
 export default function Rs3Achievements() {
-  const { cfg, levels, questMap, rsn, rs3log, update, player } = useApp();
+  const { cfg, levels, questMap, rsn, rs3log, update, player, settings } = useApp();
   const data = useAsync(() => rs3Data('ach'), []);
   const key = acctKey('rs3', rsn);
   const mine = rs3log?.[key]?.ach || null;
@@ -50,18 +52,8 @@ export default function Rs3Achievements() {
       .slice(0, 120);
   }, [judged, cat, q, view, hideDone]);
 
-  return (
-    <div className="page col" style={{ gap: 18 }}>
-      <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">{synced ? 'voortgang via WikiSync + jouw vinkjes' : 'vink af wat je hebt'}</span></>} title="Achievements"
-        sub="Per categorie wat je al hebt, wat je nu kunt halen en wat je nog mist" />
-      {data.error ? <ErrorBox error={data.error} onRetry={data.reload} /> : !judged ? <SkelRows n={6} h={48} /> : (
-        <>
-          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12 }}>
-            <div className="card stat col"><span className="lbl">Completed</span><span className="val num">{nl(totals.done)}</span><span className="small dim">van {nl(totals.total)}</span></div>
-            <div className="card stat col"><span className="lbl">RuneScore</span><span className="val num">{nl(totals.rsDone)}</span><span className="small dim">van {nl(totals.rs)}</span></div>
-            <div className="card stat col"><span className="lbl">Available now</span><span className="val num acc">{nl(totals.ready)}</span><span className="small dim">je voldoet aan alle eisen</span></div>
-          </div>
-          {!synced && !mine && doneSet.size === 0 && <span className="small dim">Jagex geeft je achievements niet door aan andere apps. Vink af wat je al hebt; tick. onthoudt het per account. Gebruik je WikiSync in de RS3-client, dan komt het vanzelf.</span>}
+  const full = judged && (
+    <>
           <section className="card col" style={{ gap: 10 }}>
             <div className="row wrap" style={{ gap: 6 }}>
               <button className={`chip ${!cat ? 'on' : ''}`} onClick={() => setCat(null)}>Alles</button>
@@ -105,6 +97,23 @@ export default function Rs3Achievements() {
             </div>
           </section>
           <span className="small dim">{nl(totals.total)} achievements met hun eisen van de RuneScape Wiki. "Available now" = je hebt de skills en quests die de wiki noemt; sommige achievements hebben ook iets nodig wat niet in de eisen staat.</span>
+    </>
+  );
+  if (isV3(settings) && judged) return <AchRound judged={judged} totals={totals} toggle={toggle} synced={!!synced}>{full}</AchRound>;
+
+  return (
+    <div className="page col" style={{ gap: 18 }}>
+      <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">{synced ? 'voortgang via WikiSync + jouw vinkjes' : 'vink af wat je hebt'}</span></>} title="Achievements"
+        sub="Per categorie wat je al hebt, wat je nu kunt halen en wat je nog mist" />
+      {data.error ? <ErrorBox error={data.error} onRetry={data.reload} /> : !judged ? <SkelRows n={6} h={48} /> : (
+        <>
+          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12 }}>
+            <div className="card stat col"><span className="lbl">Completed</span><span className="val num">{nl(totals.done)}</span><span className="small dim">van {nl(totals.total)}</span></div>
+            <div className="card stat col"><span className="lbl">RuneScore</span><span className="val num">{nl(totals.rsDone)}</span><span className="small dim">van {nl(totals.rs)}</span></div>
+            <div className="card stat col"><span className="lbl">Available now</span><span className="val num acc">{nl(totals.ready)}</span><span className="small dim">je voldoet aan alle eisen</span></div>
+          </div>
+          {!synced && !mine && doneSet.size === 0 && <span className="small dim">Jagex geeft je achievements niet door aan andere apps. Vink af wat je al hebt; tick. onthoudt het per account. Gebruik je WikiSync in de RS3-client, dan komt het vanzelf.</span>}
+          {full}
         </>
       )}
     </div>

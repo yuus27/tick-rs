@@ -60,7 +60,7 @@ export default function BackupCard() {
       <div className="row wrap between" style={{ gap: 10 }}>
         <div className="col" style={{ gap: 2 }}>
           <h2 className="h">Back-up en herstel</h2>
-          <span className="small muted">{sqlite
+          <span className="small muted pf-long">{sqlite
             ? 'Al je doelen, metingen, flips en vermogen staan in één bestand op deze PC. tick. maakt er elke dag automatisch een back-up van en bewaart de laatste ' + info.config.keep + '.'
             : 'Back-ups werken zodra tick. je data in de database (tick.db) bewaart. Dat gebeurt vanzelf in de desktop-app.'}</span>
         </div>
@@ -78,7 +78,7 @@ export default function BackupCard() {
 
           {can && (
             <div className="col" style={{ gap: 8 }}>
-              <span className="small muted">Zet je back-ups ook in een map die je zelf kiest, bijvoorbeeld in <b style={{ color: 'var(--tx)' }}>OneDrive</b>. Dan heb je ze ook als deze PC stukgaat.</span>
+              <span className="small muted pf-long">Zet je back-ups ook in een map die je zelf kiest, bijvoorbeeld in <b style={{ color: 'var(--tx)' }}>OneDrive</b>. Dan heb je ze ook als deze PC stukgaat.</span>
               <div className="row wrap" style={{ gap: 8 }}>
                 {!window.tick?.pickFolder && <input className="input grow" style={{ minWidth: 220 }} placeholder={`${info.home}\\OneDrive\\tick`} value={dirInput} onChange={(e) => setDirInput(e.target.value)} aria-label="Map voor back-ups" />}
                 <button type="button" className="btn sm" disabled={busy} onClick={pick}><Icon name="folder" size={14} /> {info.config.dir ? 'Andere map kiezen' : 'Map kiezen'}</button>
@@ -114,7 +114,7 @@ export default function BackupCard() {
 
           {can && (
             <div className="row wrap between" style={{ gap: 10, paddingTop: 4, borderTop: '1px solid var(--line)' }}>
-              <span className="small muted" style={{ paddingTop: 10 }}>Naar een nieuwe PC? Exporteer hier en importeer het bestand daar. Importeren werkt ook met een oude <span className="mono">.json</span>-export; tick. maakt eerst een kopie van nu.</span>
+              <span className="small muted pf-long" style={{ paddingTop: 10 }}>Naar een nieuwe PC? Exporteer hier en importeer het bestand daar. Importeren werkt ook met een oude <span className="mono">.json</span>-export; tick. maakt eerst een kopie van nu.</span>
               <div className="row" style={{ gap: 8, paddingTop: 10 }}>
                 <a className="btn sm" href="/api/backup/export" download><Icon name="arrow" size={14} /> Exporteren</a>
                 <button type="button" className="btn sm ghost" disabled={busy} onClick={() => fileRef.current?.click()}>Importeren</button>

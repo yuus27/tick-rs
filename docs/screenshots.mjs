@@ -25,6 +25,7 @@ const SHOTS = [
   { game: 'rs3', path: '#/pvm', file: 'pvm', h: 1000, slow: true },
   { game: 'rs3', path: '#/goals', file: 'goals', h: 1000, slow: true },
   { game: 'rs3', path: '#/gear', file: 'gear', h: 1000, slow: true },
+  { game: 'rs3', path: '#/radar', file: 'unlocks', h: 1000, slow: true },
   { game: 'rs3', path: '#/', file: 'telefoon', h: 844, w: 390, slow: true },
   { game: 'osrs', path: '#/', file: 'overzicht-osrs', h: 900, slow: true },
   { game: 'rs3', path: '#/play', file: 'play-now', h: 1000, slow: true },

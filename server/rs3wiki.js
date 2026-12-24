@@ -27,7 +27,8 @@ const num = (v) => { const n = Number(String(v ?? '').replace(/,/g, '')); return
 const has = (v) => v !== undefined && v !== null; // bucket-boolean: aanwezig = waar
 const parse = (s) => { try { return typeof s === 'string' ? JSON.parse(s) : s || null; } catch { return null; } };
 const arr = (v) => (Array.isArray(v) ? v : v == null || v === '' ? [] : [v]);
-const linkText = (s) => String(s || '').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/<[^>]+>/g, ' ').replace(/'''?/g, '').replace(/\s+/g, ' ').trim();
+// Een bronnoot van de wiki ([<span class="fact-text"…) hoort niet in de tekst, en kan halverwege zijn afgekapt
+const linkText = (s) => String(s || '').replace(/(&#91;|\[)<span[^>]*fact-text[\s\S]*$/, '').replace(/<[^>]*$/, '').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/<[^>]+>/g, ' ').replace(/'''?/g, '').replace(/\s+/g, ' ').trim();
 
 // ---------- compacte vormen (los te testen) ----------
 

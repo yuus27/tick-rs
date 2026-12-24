@@ -2,6 +2,8 @@
 // Tekst (anagram, cryptic, emote), coördinaten, kaarten (plaatjes), kompas (triangulatie met lodestones) en scans (afstand van de orb).
 import { useMemo, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
+import ClueDesk from '../components/v3/ClueDesk.jsx';
+import { isV3 } from '../lib/places.js';
 import { useAsync } from '../lib/api.js';
 import { navigate } from '../lib/router.js';
 import { mapHref, teleportsOf } from '../lib/map.js';
@@ -354,7 +356,7 @@ function TextTab({ clues }) {
 }
 
 export default function Clues() {
-  const { game, cfg } = useApp();
+  const { game, cfg, settings } = useApp();
   const on = game === 'rs3';
   const data = useAsync(() => (on ? rs3Data('clues') : Promise.resolve(null)), [on]);
   const [tab, setTabState] = useState(loadTab);
@@ -362,6 +364,7 @@ export default function Clues() {
 
   if (!on) return <div className="page"><PageHead eyebrow={<span>{cfg.label}</span>} title="Clue helper" /><Empty icon="info" title="Nu alleen voor RS3">De clue-hulp gebruikt de clue-data van de RS3-wiki. Schakel bovenaan naar RS3.</Empty></div>;
   const clues = data.data?.clues || [];
+  if (isV3(settings)) return data.error ? <div className="page"><ErrorBox error={data.error} onRetry={data.reload} /></div> : !data.data ? <div className="page"><SkelRows n={4} h={90} /></div> : <ClueDesk clues={clues} />;
   return (
     <div className="page col" style={{ gap: 18 }}>
       <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">{data.data ? `${clues.length} clue-stappen` : 'treasure trails'}</span></>} title="Clue helper" sub="Kies wat voor clue je hebt" />

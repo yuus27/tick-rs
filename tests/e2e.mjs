@@ -212,7 +212,7 @@ try {
     if (await hp.locator('.v3-place canvas').count() !== 1) fail('overzicht', 'geen deeltjes bij Beweging aan');
     await hp.goto(`${BASE}/#/bosses/kril`); await need('.v3-place[data-scene="boss:kril"]', 'een boss krijgt niet zijn eigen plek');
     await hp.goto(`${BASE}/#/skills/Magic`); await need('.v3-place[data-scene="skill:Magic"]', 'een skill krijgt niet zijn eigen plek');
-    await hp.goto(`${BASE}/#/settings`); await need('[aria-label="Beweging"]', 'geen schakelaar voor beweging');
+    await hp.goto(`${BASE}/#/settings?deel=look`); await need('[aria-label="Beweging"]', 'geen schakelaar voor beweging');
     for (const l of ['Beweging', 'Seizoenen']) await hp.click(`[aria-label="${l}"]`);
     await hp.goto(`${BASE}/#/`); await need('.v3-place[data-season="uit"]', 'seizoenen gaan niet uit');
     if (await hp.locator('.v3-place canvas').count()) fail('overzicht', 'deeltjes blijven bij Beweging uit');
@@ -309,6 +309,28 @@ try {
     if (errs.length) fail('money v3', errs[0]);
     await mp.close(); for (const k of Object.keys(keep)) await put(k, keep[k] ?? (k === 'goals' ? [] : {}));
   }
+  // Settings, Unlocks, Clues en Achievements in het nieuwe ontwerp
+  {
+    await seed('rs3');
+    const keep = {}; for (const k of ['goals', 'settings', 'pathway']) keep[k] = (await api(`/api/store/${k}`)).body;
+    await put('settings', { ...keep.settings, game: 'rs3', ui: 'v3' }); await put('goals', []); await put('pathway', {});
+    const up = await browser.newPage({ viewport: { width: 1440, height: 900 } }); const errs = []; up.on('pageerror', (e) => errs.push(e.message)); up.on('console', (m) => { if (/same key/.test(m.text())) errs.push(m.text()); });
+    await up.goto(`${BASE}/#/settings`); await up.locator('.pf-hd h1').waitFor({ timeout: 20000 });
+    for (const g of ['Uiterlijk', 'Geluid en meldingen', 'Levels en GE-tax', 'AI', 'Telefoon', 'Back-ups en updates', 'Account']) { await up.locator('.pf-grid nav button', { has: up.locator(`b:text-is("${g}")`) }).click(); if (!(await up.locator('.pf-pane h2').first().textContent()).includes(g)) fail('settings v3', `groep ${g} opent niet`); }
+    await up.locator('.pf-hd input').fill('seizoen'); await up.locator('.pf-pane [aria-label="Seizoenen"]').click(); await up.waitForTimeout(1200);
+    const st = (await api('/api/store/settings')).body; if (JSON.stringify(st) === JSON.stringify({ ...keep.settings, game: 'rs3', ui: 'v3' })) fail('settings v3', 'een gevonden instelling wordt niet bewaard');
+    await up.goto(`${BASE}/#/radar`); await up.locator('.un-range').waitFor({ timeout: 30000 }); await up.locator('.un-route h2').first().waitFor({ timeout: 20000 });
+    const t0 = await up.locator('.un-main h1').textContent(); await up.locator('.un-range').press('Home'); if (await up.locator('.un-main h1').textContent() === t0) fail('unlocks', 'de schuif doet niets');
+    await up.locator('.un-range').press('End'); await up.locator('.un-main button', { hasText: 'als goal' }).click(); await up.waitForTimeout(1200); if (!(await api('/api/store/goals')).body?.length) fail('unlocks', 'goal niet opgeslagen');
+    const step = await up.locator('.un-two h2').first().textContent(); await up.locator('.un-route button', { hasText: 'Gedaan' }).click(); await up.waitForTimeout(1200); if (await up.locator('.un-two h2').first().textContent() === step) fail('unlocks', '"Gedaan" gaat niet naar de volgende stap');
+    await up.goto(`${BASE}/#/path`); await up.locator('.un-range').waitFor({ timeout: 20000 });
+    await up.goto(`${BASE}/#/clues`); await up.locator('.cd textarea').fill('AN EARL'); await up.locator('.cd-ans').waitFor({ timeout: 20000 }).catch(() => fail('clues v3', 'anagram niet gevonden'));
+    for (const [n, sel] of [['Een kaart', '.cd-maps'], ['Een kompas', '.cd-needle'], ['Een scan', '.cd-side select']]) { await up.click(`.cd .wst-pick button:text-is("${n}")`); if (await up.locator(sel).first().waitFor({ timeout: 5000 }).catch(() => 1) === 1) fail('clues v3', `${n} opent niet`); }
+    await up.goto(`${BASE}/#/diaries`); await up.locator('.ar h1').waitFor({ timeout: 20000 });
+    if (await up.locator('.ar-list input').count()) { const h = await up.locator('.ar h1').textContent(); await up.locator('.ar-list input').first().click(); await up.waitForTimeout(600); if (await up.locator('.ar h1').textContent() === h) fail('achievements v3', 'afvinken verandert niets'); await up.locator('.ar-list input').first().click(); await up.waitForTimeout(900); } else fail('achievements v3', 'geen rondje');
+    if (errs.length) fail('settings en co v3', errs[0]);
+    await up.close(); for (const k of Object.keys(keep)) await put(k, keep[k] ?? (k === 'goals' ? [] : {}));
+  }
   // Boss prep: stijl kiezen, gear afvinken en een drop in je collection zetten blijft bewaard
   {
     await seed('rs3'); await put('rs3log', {}); await put('gear', {});
@@ -336,7 +358,7 @@ try {
   await pg.goto(`${BASE}/#/`);
   // Standaard het nieuwe ontwerp; de schakelaar in Instellingen zet het oude aan, en de zijbalk brengt je terug
   if (await pg.waitForSelector('.v3-nav', { timeout: 8000 }).catch(() => null) == null) fail('ontwerp', 'het nieuwe ontwerp is niet de standaard');
-  await pg.goto(`${BASE}/#/settings`);
+  await pg.goto(`${BASE}/#/settings?deel=look`);
   await pg.click('[aria-label="Legacy layout"]');
   if (await pg.waitForSelector('aside.side', { timeout: 8000 }).catch(() => null) == null) fail('ontwerp', 'Legacy layout schakelt niet in');
   await pg.click('text=Naar het nieuwe ontwerp');

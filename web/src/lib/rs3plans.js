@@ -3,7 +3,7 @@
 import { questStatus } from './wiki.js';
 import { planRoute } from './questroute.js';
 import { mergeLog, killTally } from './advlog.js';
-import { ladder } from './bosses.js';
+import { ladder, provenBy } from './bosses.js';
 
 export function questPlanFor({ player, questMap, quests, mode = 'zwak', count = 10 }) {
   if (!quests || !player) return null;
@@ -17,8 +17,9 @@ export function questPlanFor({ player, questMap, quests, mode = 'zwak', count = 
 // stored: het door tick. bewaarde Adventurer's Log, manual: bosses die je zelf afvinkte
 export function bossPlanFor({ player, levels, questMap, stored = [], manual = [] }) {
   if (!player?.skills?.length) return null;
+  const log = mergeLog(stored, player.activities) || stored;
   return ladder({
-    levels, tally: killTally(mergeLog(stored, player.activities) || stored), manual: manual || [],
+    levels, tally: killTally(log), proof: provenBy(log), manual: manual || [],
     questDone: (q) => { const s = questStatus(questMap, q); return s == null ? null : s === 'done'; },
   });
 }

@@ -5,7 +5,7 @@ import { wikiFile } from '../lib/theme.js';
 import { href, wikiHref } from '../lib/router.js';
 import { nl, short } from '../lib/format.js';
 import { bossName } from '../lib/bosses.js';
-import { STYLES, SLOT_LABEL, SALVE, bagFor, collName } from '../lib/bossprep.js';
+import { STYLES, SLOT_LABEL, SALVE, bagFor, collName, guidePage } from '../lib/bossprep.js';
 import { Icon, SkelRows } from './ui.jsx';
 
 // Grote itemplaatjes heten op de wiki "<item> detail.png"; pets en een paar losse items heten anders
@@ -86,15 +86,16 @@ export function Ready({ x, r, prep }) {
     : cur.weak.length ? `${n} is zwak voor ${andList(cur.weak)}, dus ${cur.s} werkt hier goed.`
       : cur.split ? `Met alleen ${cur.s} red je het niet: een van de twee vormen is er immuun voor. Neem een tweede stijl mee, of gebruik Necromancy.`
         : offs.length ? `${andList(offs.map((o) => o.s))} ${offs.length > 1 ? 'doen' : 'doet'} hem ${x.b.almost ? 'bijna ' : ''}niets.` : null;
+  const skill = !!x.b.skill;
   return (
-    <section className="bp-ready">
-      {r.doll ? <Doll r={r} prep={prep} undead={undead} /> : prep.gearError ? <div className="bp-dollwrap"><p className="muted">De gear van de wiki laadt nu niet, dus dit deel rekent alleen met je levels.</p></div> : <div className="bp-dollwrap"><SkelRows n={5} h={70} /></div>}
+    <section className={`bp-ready ${skill ? 'solo' : ''}`}>
+      {skill ? null : r.doll ? <Doll r={r} prep={prep} undead={undead} /> : prep.gearError ? <div className="bp-dollwrap"><p className="muted">De gear van de wiki laadt nu niet, dus dit deel rekent alleen met je levels.</p></div> : <div className="bp-dollwrap"><SkelRows n={5} h={70} /></div>}
       <div className="col" style={{ gap: 0, minWidth: 0 }}>
         <h2 className="h bp-h2">Ben je er klaar voor?</h2>
-        <div className="bp-styles" role="group" aria-label="Vechtstijl">
+        {!skill && <div className="bp-styles" role="group" aria-label="Vechtstijl">
           {STYLES.map((s) => { const o = r.options.find((y) => y.s === s); return <button key={s} type="button" className={s === r.style ? 'on' : ''} disabled={o.off} aria-pressed={s === r.style} title={o.off ? `${n} is hier ${x.b.almost ? 'bijna ' : ''}immuun voor` : `Level ${o.level}`} onClick={() => prep.setStyle(s)}>{s}</button>; })}
-        </div>
-        {note && <p className="muted" style={{ margin: '0 0 6px' }}>{note}</p>}
+        </div>}
+        {!skill && note && <p className="muted" style={{ margin: '0 0 6px' }}>{note}</p>}
         <ul className="bp-chk">{r.a.checks.map((c) => (
           <li key={c.id} className={c.st}><i aria-label={SAY[c.st]}>{MARK[c.st]}</i><p><b className="bp-h">{c.title}</b><span>{c.text}</span></p>
             {c.toggle ? <button type="button" className="btn sm" aria-pressed={c.st === 'ok'} onClick={() => prep.toggleOwn([c.toggle])}>{c.st === 'ok' ? 'Toch niet' : 'Heb ik'}</button>
@@ -102,7 +103,7 @@ export function Ready({ x, r, prep }) {
                 : c.st === 'ask' && c.quest ? <a className="btn sm" href={href('quests', c.quest)}>Bekijk quest</a> : null}
           </li>
         ))}</ul>
-        <p className="small muted" style={{ margin: '12px 0 0' }}>Dit gaat over je levels, prayer, quests en gear. De mechanics leer je op <a href={wikiHref(`${x.b.n}/Strategies`)}>de wiki</a>.</p>
+        <p className="small muted" style={{ margin: '12px 0 0' }}>{skill ? 'Dit gaat over je levels en quests.' : 'Dit gaat over je levels, prayer, quests en gear.'} De mechanics leer je op <a href={wikiHref(guidePage(x.b))}>de wiki</a>.</p>
       </div>
     </section>
   );
@@ -127,6 +128,7 @@ const STYLE_NAME = { melee: 'melee', ranged: 'ranged', magic: 'magic', necromanc
 export function Fight({ x, r, levels, prep, book }) {
   const { hit, tip } = r.a;
   const bag = bagFor({ rec: r.rec, prep: r.p, levels, style: r.style });
+  if (x.b.skill) return tip ? <section className="col" style={{ gap: 12 }}><h2 className="h bp-h2">Zo werkt het</h2><p style={{ margin: 0 }}>{tip}</p><p className="small muted" style={{ margin: 0 }}><a href={wikiHref(guidePage(x.b))}>Alle mechanics op de wiki</a></p></section> : null;
   const how = hit.styles.map((s) => STYLE_NAME[s]).filter(Boolean);
   return (
     <section className="bp-fight">
@@ -135,7 +137,7 @@ export function Fight({ x, r, levels, prep, book }) {
         {hit.normal && <HitBar h={hit.normal} lp={hit.lp} />}{hit.special && <HitBar h={hit.special} lp={hit.lp} />}
         {hit.kill && <p>Eén van de speciale aanvallen is altijd dodelijk, hoeveel life points je ook hebt.</p>}
         {tip && <p>{tip}</p>}
-        <p className="small muted" style={{ margin: 0 }}>Dit is de hoogste schade zonder prayer. Je life points zijn {hit.lp / 100} Constitution × 100, je armour kan er nog wat bij doen. <a href={wikiHref(`${x.b.n}/Strategies`)}>Alle mechanics op de wiki</a></p>
+        <p className="small muted" style={{ margin: 0 }}>Dit is de hoogste schade zonder prayer. Je life points zijn {hit.lp / 100} Constitution × 100, je armour kan er nog wat bij doen. <a href={wikiHref(guidePage(x.b))}>Alle mechanics op de wiki</a></p>
       </div>
       <div className="col" style={{ gap: 14, minWidth: 0 }}><h2 className="h bp-h2">Neem mee</h2>
         <ul className="bp-bag">{bag.map((b) => { const row = book?.byName?.[b.n.toLowerCase()]; const p = row?.price; return (

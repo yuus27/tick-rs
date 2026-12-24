@@ -9,6 +9,7 @@ import { wikiFile, skillCapeFile, questIconFile, themeOf, npcFile } from '../lib
 import { questList, playerQuestPoints } from '../lib/wiki.js';
 import { goalTargetXp, goalLabel } from '../lib/xptrack.js';
 import { href, wikiHref } from '../lib/router.js';
+import { stepDone } from '../lib/goals.js';
 import { nl, short, ago, greeting } from '../lib/format.js';
 import { osrsCombat, rs3Combat, xpFor } from '../lib/xp.js';
 import { SKILL_COLORS, skillMax } from '../lib/games.js';
@@ -124,6 +125,11 @@ export default function Dashboard() {
       prog = target && have != null ? Math.max(0, Math.min(1, have / target)) : 0;
       label = g.type === 'gp' ? `${short(g.amount)} wealth` : `Buy ${g.name}`;
       if (target && have != null && target > have) sub = `Nog ${short(target - have)} GP`;
+    } else if (g.type === 'plan') {
+      const steps = g.steps || [], n = steps.filter((s) => stepDone(s, levels)).length;
+      prog = steps.length ? n / steps.length : 0;
+      label = g.title;
+      if (n < steps.length) sub = `${n} van ${steps.length} stappen klaar`;
     } else {
       const reqs = g.skills || [];
       const ok = reqs.filter((r) => (levels[r.skill] ?? 1) >= r.level).length;
@@ -132,7 +138,7 @@ export default function Dashboard() {
       label = g.title;
       if (reqs.length && ok < reqs.length) sub = `${reqs.length - ok} ${reqs.length - ok === 1 ? 'eis' : 'eisen'} te gaan`;
     }
-    const to = g.type === 'skill' ? href('skills', g.skill) : g.type === 'gp' || g.type === 'item' ? href('wealth') : href('quests', g.title);
+    const to = g.type === 'skill' ? href('skills', g.skill) : g.type === 'gp' || g.type === 'item' ? href('wealth') : g.type === 'plan' ? href('goals') : href('quests', g.title);
     return { g, prog, label, sub, to };
   });
   const goalRows = allRows.slice(0, 4);

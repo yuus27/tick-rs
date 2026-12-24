@@ -24,7 +24,7 @@ test('log lezen: levels, quests, kills, drops en total level', () => {
     { type: 'rs_plog_item_drop', date: '2026-12-20T06:00:00Z', text: "I found Guthan's platebody.", details: '' },
     { type: 'rs_plog_item_drop', date: '2026-12-20T05:00:00Z', text: 'I found a Noxious scythe.', details: '' },
     { date: 'kapot', text: 'x' }, null]);
-  assert.deepEqual(l.map((e) => e.text), ['Noxious scythe', 'Lost City', '5× Kalphite Queen', '1× Hermod', 'Prayer 73', 'Total level 1000']);
+  assert.deepEqual(l.map((e) => e.text), ['Noxious scythe', "Guthan's platebody", 'Lost City', '5× Kalphite Queen', '1× Hermod', 'Prayer 73', 'Total level 1000']);
   assert.deepEqual(l.filter((e) => e.boss).map((e) => e.boss), ['kq', 'hermod']);
   assert.deepEqual(readLog(null), []);
 });

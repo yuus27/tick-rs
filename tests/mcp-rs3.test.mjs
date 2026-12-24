@@ -71,7 +71,7 @@ test('bosses, quest route en titles zeggen hetzelfde als de pagina', async () =>
   const page = bossPlanFor({ player: PLAYER, levels: LV, questMap: PLAYER.quests });
   assert.equal(b.next.boss, bossName(page.next.b));
   assert.equal(b.next.boss, 'Hermod');
-  assert.equal(b.defeated, `${page.done}/31`);
+  assert.equal(b.defeated, `${page.done}/62`);
   const q = await call('rs3_quest_route');
   const plan = questPlanFor({ player: PLAYER, questMap: PLAYER.quests, quests: QUESTS });
   assert.deepEqual(q.route.map((x) => x.quest), plan.route.map((x) => x.n));

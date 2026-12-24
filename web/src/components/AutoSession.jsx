@@ -2,10 +2,11 @@
 // Na het sluiten wachten we een paar minuten: RS3-hiscores werken pas bij uitloggen bij en tick. heeft
 // een korte cache, anders zou je laatste XP ontbreken.
 import { useEffect, useRef, useState } from 'react';
-import { useApp } from '../lib/store.jsx';
+import { useApp, acctKey } from '../lib/store.jsx';
 import { useSession } from '../lib/useSession.js';
 import { href } from '../lib/router.js';
 import { forgetCache } from '../lib/api.js';
+import { pulseOf } from '../lib/live.js';
 
 const WAIT_AFTER_CLOSE = (typeof window !== 'undefined' && window.__tickAutoWait) || 4 * 60_000; // eerst wachten tot de hiscores en caches bij zijn (tests mogen korter)
 const GIVE_UP = WAIT_AFTER_CLOSE;        // daarna hooguit zo lang op verse stats wachten
@@ -19,6 +20,13 @@ export default function AutoSession() {
   const closedAt = useRef(null);
   const asked = useRef(0);
   const desktop = typeof window !== 'undefined' && window.tick?.games;
+
+  // Bij elke verversing onthouden welke skill XP kreeg: zo weet je startscherm waar je nu mee bezig bent (ook bij een sessie die je zelf startte)
+  useEffect(() => {
+    if (game !== 'rs3' || !active || !player.data?.skills || acctKey('rs3', active.rsn) !== acctKey('rs3', settings.rs3Name)) return;
+    if (pulseOf(active, player.data.skills)) update('sessions', (s) => { const next = s?.active?.game === 'rs3' ? pulseOf(s.active, player.data.skills) : null; return next ? { ...s, active: next } : s; });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [game, player.data, active?.startedAt]);
 
   // Luisteren naar de Electron-kant
   useEffect(() => {
@@ -61,7 +69,7 @@ export default function AutoSession() {
     const since = Date.now() - closedAt.current;
     const finish = () => {
       const r = stop({ end: closedAt.current, quiet: true });
-      if (r) notify({ kind: 'info', game: 'rs3', title: 'Sessie opgeslagen', text: r.txt, href: href('sessions') });
+      if (r) notify({ kind: 'info', game: 'rs3', title: 'Je verslag staat klaar', text: r.txt, href: '#/' });
       closedAt.current = null;
       asked.current = 0;
     };

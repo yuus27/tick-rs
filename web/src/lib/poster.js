@@ -7,7 +7,7 @@ export const xpText = (n) => (n >= 1e6 ? bigXp(n).replace(' miljoen XP', 'M XP')
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(',');
 const load = (src) => new Promise((res) => { if (!src) { res(null); return; } const i = new Image(), t = setTimeout(() => res(null), 12000); i.onload = () => { clearTimeout(t); res(i); }; i.onerror = () => { clearTimeout(t); res(null); }; i.src = src; });
 
-export async function drawPoster({ year, xp, type, facts, name = null }, scene, format) {
+export async function drawPoster({ year, xp, type, facts, name = null, head = null }, scene, format) {
   const [, W, h0] = FORMATS[format] || FORMATS.staand, H = h0, wide = W > H, M = 70;
   const HEAD = "'Grenze', Georgia, serif", TEXT = "'Alegreya Sans', system-ui, sans-serif", G = rgb(scene.ground);
   const [bg, fig] = await Promise.all([load(scene.img), load(scene.fig), document.fonts?.load(`700 60px ${HEAD}`), document.fonts?.load(`500 30px ${TEXT}`)]);
@@ -26,7 +26,7 @@ export async function drawPoster({ year, xp, type, facts, name = null }, scene, 
   }
   const fit = (t, max, size, font) => { let z = size; do { x.font = `700 ${z}px ${font}`; z -= 4; } while (x.measureText(t).width > max && z > 30); };
   x.textBaseline = 'alphabetic'; x.fillStyle = '#f7f5f0';
-  x.font = `700 58px ${HEAD}`; x.fillText(name ? `${name} in ${year}` : `Mijn ${year} in Gielinor`, M, M + 48);
+  x.font = `700 58px ${HEAD}`; x.fillText(head || (name ? `${name} in ${year}` : `Mijn ${year} in Gielinor`), M, M + 48);
   const max = wide && fig ? W * 0.56 : W - 2 * M;
   fit(xpText(xp), max, 190, HEAD); x.fillText(xpText(xp), M - 4, H - 286);
   x.fillStyle = scene.accent; fit(type, max, 72, HEAD); x.fillText(type, M, H - 200);

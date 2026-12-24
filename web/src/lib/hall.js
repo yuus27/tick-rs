@@ -1,12 +1,13 @@
 // PvM en Quests in het nieuwe ontwerp (RS3). Puur rekenwerk.
 import { questHours } from './questroute.js';
+import { onRoute } from './bosses.js';
 
 // Wie staat er in de zaal, hoe groot, en wie is de volgende?
 export function hallOf(plan, max = 6) {
   const done = plan.list.filter((x) => x.status === 'done').sort((a, b) => b.kills - a.kills);
   const top = Math.max(1, done[0]?.kills || 1);
   const stand = done.slice(0, max).map((x) => ({ ...x, size: Math.round(46 + 54 * Math.sqrt((x.kills || 0) / top)) }));
-  const next = plan.next || [...plan.list].filter((x) => x.status === 'locked' && !x.immune).sort((a, b) => a.miss.length - b.miss.length)[0] || null;
+  const next = plan.next || [...plan.list].filter((x) => x.status === 'locked' && !x.immune && onRoute(x.b)).sort((a, b) => a.miss.length - b.miss.length)[0] || null;
   return { stand, more: done.length - stand.length, kills: done.reduce((a, x) => a + x.kills, 0), next };
 }
 export function missingLine(x) {

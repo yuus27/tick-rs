@@ -60,9 +60,9 @@ export const GAMES = {
       main: 'RuneScape Wiki',
     },
     skillIcon: (s) => (s === 'Combat' ? 'https://runescape.wiki/images/Combat_swords.png' : s === 'Melee' ? 'https://runescape.wiki/images/Attack-icon.png' : `https://runescape.wiki/images/${encodeURIComponent(s.replace(/ /g, '_'))}-icon.png`),
-    // RS3-regels wijken af; het percentage stel je in bij Instellingen.
+    // Sinds 9 januari 2023 ook in RS3 2%, naar beneden afgerond. Aan te passen bij Instellingen.
     tax: (sell, settings) => {
-      const pct = Number(settings?.rs3TaxPct ?? 0);
+      const pct = Number(settings?.rs3TaxPct ?? 2);
       return pct > 0 ? Math.floor(sell * pct / 100) : 0;
     },
     taxLabel: 'instelbaar (Instellingen)',

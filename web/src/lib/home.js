@@ -1,7 +1,7 @@
 // Het Overzicht: wat is nu het belangrijkst voor deze speler, en wat is er veranderd sinds het vorige bezoek.
 // Elk idee heeft een reden die erbij staat; er wisselt nooit iets willekeurig. Puur rekenwerk (geen React).
 import { nl, short } from './format.js';
-import { bossName } from './bosses.js';
+import { bossName, onRoute } from './bosses.js';
 import { mentioned } from './patch.js';
 import { wealthBetween, gainBetween } from './progress.js';
 
@@ -15,7 +15,7 @@ const xpTxt = (n) => (n >= 1e6 ? short(n, 1) : nl(Math.ceil(n)));
 export function nextBoss(list, judge = null) {
   if (!list?.length) return null;
   const top = list.reduce((a, x, i) => (x.status === 'done' ? i : a), -1);
-  const rest = list.slice(top + 1).filter((x) => x.status !== 'done' && !(x.b.only && x.immune));
+  const rest = list.slice(top + 1).filter((x) => x.status !== 'done' && !(x.b.only && x.immune) && onRoute(x.b));
   const look = rest.slice(0, 8).map((x) => ({ x, a: judge?.(x) || null }));
   const ok = ({ x, a }) => x.status === 'open' && (!a || a.verdict !== 'no');
   // Wat er nog mist, in levels; een quest telt als vijftien levels
@@ -24,7 +24,7 @@ export function nextBoss(list, judge = null) {
   const near = look.slice(0, 4);
   const hit = look[0] && (ok(look[0]) || gap(look[0]) <= 45) ? look[0] : near.find(ok) || near.sort((p, q) => gap(p) - gap(q))[0];
   if (hit) return hit;
-  const x = list.find((y) => y.status === 'open' && !y.immune);
+  const x = list.find((y) => y.status === 'open' && !y.immune && onRoute(y.b));
   return x ? { x, a: judge?.(x) || null } : null;
 }
 

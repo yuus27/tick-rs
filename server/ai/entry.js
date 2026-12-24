@@ -29,7 +29,7 @@ import { xpFor, levelFor } from '../../web/src/lib/xp.js';
 import { skillMax } from '../../web/src/lib/games.js';
 
 import { questPlanFor, bossPlanFor } from '../../web/src/lib/rs3plans.js';
-import { bossName, bossValue, RS3_BOSSES } from '../../web/src/lib/bosses.js';
+import { bossName, bossValue, RS3_BOSSES, BOSS_TIERS } from '../../web/src/lib/bosses.js';
 import * as Prep from '../../web/src/lib/bossprep.js';
 import { questHours } from '../../web/src/lib/questroute.js';
 import { sortTitles, titleParts } from '../../web/src/lib/titles.js';
@@ -603,7 +603,7 @@ async function bossPlan(ctx, player) {
 export function matchBoss(q) {
   const t = norm(q);
   if (!t) return [];
-  const names = (b) => [b.key, b.n, b.s, b.page].filter(Boolean).map(norm);
+  const names = (b) => [b.key, b.n, b.s, b.page, ...(b.al || [])].filter(Boolean).map(norm);
   const exact = RS3_BOSSES.filter((b) => names(b).some((n) => n === t));
   return exact.length ? exact.slice(0, 1) : t.length < 3 ? [] : RS3_BOSSES.filter((b) => names(b).some((n) => n.includes(t)));
 }
@@ -640,10 +640,10 @@ export async function rs3Bosses(player, { boss = null, status = null, limit = 10
   const [plan, data, book, tr] = await Promise.all([bossPlan(ctx, player), rs3Data('bosses').catch(() => null), loadPriceBook('rs3').catch(() => null), travelCtx(ctx)]);
   if (!plan) throw new Error('Geen levels bekend voor dit account.');
   const value = (b) => bossValue(b, data?.bosses?.[b.key], (n) => gePrice(book, n));
-  const why = (r) => (r.status === 'done' ? (r.kills ? `${r.kills} kills in the Adventurer's Log` : 'ticked off in tick.') : undefined);
+  const why = (r) => (r.status === 'done' ? (r.kills ? `${r.kills} kills in the Adventurer's Log` : r.proof ? "a drop from this boss is in the Adventurer's Log" : 'ticked off in tick.') : undefined);
   const fmt = (r) => ({
     boss: bossName(r.b), status: { open: 'ready', locked: 'locked', done: 'done' }[r.status], doneBecause: why(r),
-    combatLevel: r.b.lv ?? undefined, lifePoints: r.b.lp ?? undefined,
+    tier: BOSS_TIERS[r.b.t], skillingBoss: r.b.skill ? true : undefined, groupBoss: r.b.team ? true : undefined, combatLevel: r.b.lv ?? undefined, lifePoints: r.b.lp ?? undefined,
     missing: r.miss.length ? r.miss : undefined, alsoNeeds: r.b.need || undefined,
     immuneToYourStyle: r.immune || undefined, onlyStyle: r.b.only || undefined,
     gpPerKill: r0(value(r.b).ev) ?? 'not fixed (enrage, mechanics or unknown drop rates)',
@@ -655,11 +655,11 @@ export async function rs3Bosses(player, { boss = null, status = null, limit = 10
       ...fmt(r), howToGetThere: r.b.way || undefined, nearestTeleport: fmtWay(wayTo(r.b.loc, tr.teleports, tr.req)),
       exactLocationKnown: r.b.loc ? undefined : false, killCountNeeded: r.b.kc || undefined, solo: r.b.solo ? true : undefined,
       topDrops: v.rows.filter((x) => x.gp > 0).sort((a, b) => b.gp - a.gp).slice(0, 6).map((x) => ({ item: x.n, chancePct: Math.round(Math.min(1, x.p) * 1e5) / 1e3, price: r0(x.price), gpPerKill: r0(x.gp) })),
-      wikiPage: r.b.n,
+      wikiPage: Prep.guidePage(r.b),
     };
   };
   const head = { bestStyle: `${plan.style} ${plan.styleLevel}`, defeated: `${plan.done}/${plan.list.length}` };
-  const note = `Order = roughly easy to hard, tick.'s estimate. "ready" means no known level or quest is missing; it does not say the user's gear and skill are enough. gpPerKill = average from drop rates × GE prices.${tr.lodestonesKnown ? '' : ` ${LODE_NOTE}`}`;
+  const note = `Tiers are from the RuneScape Wiki; the order inside a tier is tick.'s estimate. "ready" means no known level or quest is missing; it does not say the user's gear and skill are enough. gpPerKill = average from drop rates × GE prices.${tr.lodestonesKnown ? '' : ` ${LODE_NOTE}`}`;
   if (boss) {
     const hit = matchBoss(boss);
     if (!hit.length) throw new Error(`Onbekende boss "${boss}". Kies uit: ${RS3_BOSSES.map(bossName).join(', ')}.`);

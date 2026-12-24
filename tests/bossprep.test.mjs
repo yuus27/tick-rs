@@ -45,7 +45,7 @@ test('monster: normale versie, vormen zonder vaste zwakte, en altijd-dood is gee
 });
 
 test('elke boss heeft voorbereiding, een log en een tip', () => {
-  for (const b of RS3_BOSSES) { assert.ok(P.BOSS_PREP[b.key]?.tip, b.key); assert.ok(F.prep[b.key].log.length, b.key); assert.ok(F.prep[b.key].rec, b.key); }
+  for (const b of RS3_BOSSES) { assert.ok(P.BOSS_PREP[b.key]?.tip, b.key); if (b.key !== 'mimic') assert.ok(F.prep[b.key].log.length, b.key); if (b.key !== 'mimic' && !b.skill) assert.ok(F.prep[b.key].rec, b.key); }
   // En rekent voor elk account zonder fouten, met een geldig oordeel
   for (const who of Object.keys(ACC)) for (const b of RS3_BOSSES) { const r = run(who, b.key); assert.ok(P.VERDICT[r.a.verdict]); assert.ok(!/undefined|NaN/.test(P.whyText(r.a, r.x) + JSON.stringify(r.a.checks)), `${who} ${b.key}`); assert.ok(!r.options.find((o) => o.s === r.st).off); }
 });

@@ -3,6 +3,15 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.36.0', title: 'tick. beweegt met je mee, en alle bosses staan erin', items: [
+    { icon: 'spark', text: 'In RS3 volgt je startscherm wat je doet. Versla je een boss, dan telt hij je kills. Train je een skill, dan zie je je levels oplopen. Je hoeft niets in te vullen.', to: '#/' },
+    { icon: 'star', text: 'Een nieuw level laat meteen zien wat je ermee kunt: een quest, een boss, een Slayer task of een nieuwe tier. Komt er niets vrij, dan zegt tick. dat ook, met het level waarop het wel zover is.', to: '#/' },
+    { icon: 'clock', text: 'Sluit je de game, dan staat je verslag klaar. Speelde je vaker op een avond, dan krijg je ook je hele avond. Je kunt het bewaren als plaatje.', to: '#/' },
+    { icon: 'target', text: 'Je goals ordenen zichzelf: waar je mee bezig bent staat bovenaan, de rest ligt even stil. Ga je hard in een skill zonder goal, dan stelt tick. er een voor.', to: '#/' },
+    { icon: 'sword', text: 'De Boss ladder heeft nu 62 bosses in plaats van 31, met Ivar, de Giant Mimic, de Barrows, alle elite dungeons en de raids. Ze staan in de tiers van de wiki.', to: '#/bosses' },
+    { icon: 'check', text: "Sommige bosses, zoals Ivar en de Barrows, schrijven geen kills in je Adventurer's Log. Een drop telt nu ook als bewijs dat je ze hebt verslagen.", to: '#/pvm' },
+    { icon: 'calc', text: 'De GE-tax in RS3 staat voor nieuwe gebruikers standaard op 2%. Heb je zelf iets ingesteld, dan blijft dat zo.', to: '#/settings' },
+  ] },
   { v: '0.35.0', title: 'Unlocks, Clues, Achievements en Instellingen opnieuw gemaakt', items: [
     { icon: 'spark', text: 'Unlock radar en Pathway zijn nu één pagina: Unlocks. Schuif een level omhoog en zie welke quests, bosses en money-methodes er vrijkomen. Je stappenplan staat eronder, en voor ironmen bovenaan.', to: '#/radar' },
     { icon: 'map', text: 'Clues begint nu met één vraag: wat staat er op je scroll? Plak de tekst en je ziet de plek op de kaart. Voor een kaart, kompas of scan zit er een knop onder.', to: '#/clues' },

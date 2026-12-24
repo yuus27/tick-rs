@@ -28,10 +28,13 @@ export function kindOf(e) {
   return 'other';
 }
 
+// Het log noemt een paar items anders dan de wiki en de GE
+const ITEM_NAME = { "ivar's magic skull mask": 'Magic skull mask' };
 // "I found a Seren godbow." -> "Seren godbow"
 export function dropItem(e) {
-  const m = String(e.text || '').match(/^I found (?:an?|some|the|\d+)\s+(.+?)\.?$/i);
-  return m ? m[1].trim() : null;
+  const m = String(e.text || '').match(/^I (?:found|looted) (?:(?:an?|some|the|\d+)\s+)?(.+?)\.?$/i);
+  const n = m ? m[1].trim() : null;
+  return n ? ITEM_NAME[n.toLowerCase()] || n : null;
 }
 
 // Kills per boss uit je log ("I killed 5 Vorago." / "I defeated Nex.")
@@ -49,4 +52,11 @@ export function killTally(list) {
     out.set(name, cur);
   }
   return [...out.values()].sort((a, b) => b.n - a.n);
+}
+
+// Bij wie viel deze drop? "After defeating Ivar, King of Bones, I found ..." -> "Ivar, King of Bones"
+export function dropFrom(e) {
+  if (kindOf(e) !== 'drop') return null;
+  const m = String(e.details || '').match(/(?:defeating|killing|slaying|fighting|plundering)\s+(?:the\s+|an?\s+)?(.+?),\s+I\s/i);
+  return m ? m[1].trim() : null;
 }

@@ -38,6 +38,7 @@ Elk deel van tick. is een plek in Gielinor, met een eigen beeld en kleur. Alles 
 
 - **Overview**: de titel vertelt wat nu het belangrijkste is, met de reden erbij: verder waar je bleef, een level dat dichtbij is, je volgende quest of boss, of een update die jouw goals raakt. Geen zin? Klik op "Niet vandaag".
 - **Sinds je vorige bezoek**: je XP, wealth, prijzen en behaalde goals sinds de laatste keer dat je keek.
+- **Beweegt met je mee** (RS3): speel je, dan toont het startscherm je kills, je levels en wat een nieuw level opent. Na afloop staat je verslag klaar, en je goals zetten zichzelf op volgorde.
 - **Een eigen plek voor alles**: skills, bosses en quests nemen hun eigen achtergrond en kleur mee.
 - **Dag, nacht en seizoenen**: het licht volgt je klok en het jaar kleurt mee, van kerst en oud en nieuw tot zomer en Halloween. Uitzetten kan bij **Instellingen → Uiterlijk**.
 
@@ -45,7 +46,7 @@ Elk deel van tick. is een plek in Gielinor, met een eigen beeld en kleur. Alles 
 
 <img src="docs/screenshots/boss-ladder.jpg" alt="Boss ladder: alle bosses op een rij, met een silhouet voor wat je nog mist" width="100%">
 
-- **Boss ladder** (RS3): 31 bosses van makkelijk naar zwaar. Mis je nog een level of quest, dan zie je een silhouet met wat er ontbreekt. Elke boss heeft een eigen pagina met drops en kansen.
+- **Boss ladder** (RS3): 62 bosses in de tiers van de wiki, van Giant mole tot Amascut. Mis je nog een level of quest, dan zie je een silhouet met wat er ontbreekt. Elke boss heeft een eigen pagina met drops en kansen.
 - **Boss prep** (RS3): ben je er klaar voor? tick. vergelijkt je levels, prayer, quests en gear met het advies van de wiki, voor alle vier de vechtstijlen. Je ziet hoe hard hij raakt, wat je meeneemt, welke drops voor jou een upgrade zijn en welke boss je tot die tijd wel aankunt.
 - **Boss collection** (RS3): alle drops en pets van de bosses op één plek. Vink af wat je hebt en zie hoe groot de kans op de rest is.
 - **Quest route** (RS3): de volgorde die jouw account het meest oplevert, berekend uit je levels, quest points en alle eisen.

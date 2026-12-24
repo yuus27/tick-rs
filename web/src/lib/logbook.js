@@ -1,11 +1,11 @@
 // Logboek (RS3): je sessies en je Adventurer's Log samen. Wat gebeurde er wanneer? Puur rekenwerk.
-import { RS3_BOSSES, bossName, killsOf } from './bosses.js';
+import { bossName, bossOf } from './bosses.js';
 import { skillScene, bossScene, placeScene } from './world.js';
-import { kindOf, dropItem } from './advlog.js';
+import { kindOf, dropItem, dropFrom } from './advlog.js';
 
 const H = 36e5, MARGIN = 2 * 60e3;
 export const levelsOf = (s) => (s.skills || []).reduce((a, x) => a + Math.max(0, (x.to || 0) - (x.from || 0)), 0);
-export const bossOf = (name) => RS3_BOSSES.find((b) => killsOf(b, [{ name, n: 1 }]) > 0) || null;
+export { bossOf };
 
 // Log-regel → { t, k, name, n, text }. k: level, quest, kill, drop of total (total level gehaald)
 export function readLog(list) {
@@ -18,7 +18,7 @@ export function readLog(list) {
     else if ((m = txt.match(/^Levelled up (?:all skills over )?([A-Z][a-z]+)\b/)) || (m = txt.match(/^I levelled (?:up )?(?:my )?([A-Z][a-z]+)/))) { const n = more.match(/now level (\d+)/i); if (n) out.push({ t, k: 'level', name: m[1], n: Number(n[1]) }); }
     else if ((m = txt.match(/^Quest complete:\s*(.+?)\s*$/i))) out.push({ t, k: 'quest', name: m[1] });
     else if (kindOf(e) === 'kill' && !/dungeons_boss/.test(e.type || '') && (m = txt.match(/^I (?:killed|defeated)\s+(?:(\d+)\s+)?(?:the\s+)?(.+?)\.?$/i))) { const b = bossOf(m[2]); out.push({ t, k: 'kill', name: b ? bossName(b) : m[2], n: Number(m[1]) || 1, ...(b ? { boss: b.key } : {}) }); }
-    else if (kindOf(e) === 'drop' && dropItem(e)) out.push({ t, k: 'drop', name: dropItem(e) });
+    else if (kindOf(e) === 'drop' && dropItem(e)) { const b = bossOf(dropFrom(e) || ''); out.push({ t, k: 'drop', name: dropItem(e), ...(b ? { from: b.key } : {}) }); }
   }
   return out.map((e) => ({ ...e, text: e.k === 'kill' ? `${e.n}× ${e.name}` : e.n ? `${e.name} ${e.n}` : e.name })).sort((a, b) => a.t - b.t);
 }

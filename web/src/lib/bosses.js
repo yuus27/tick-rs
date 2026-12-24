@@ -1,8 +1,11 @@
 // Boss-ladder (RS3): wat kun je nu, wat mist er nog, en wat levert een kill gemiddeld op. Puur rekenwerk, zodat het te testen is.
-import { RS3_BOSSES } from '../../../server/shared/rs3bosses.js';
+import { RS3_BOSSES, BOSS_TIERS } from '../../../server/shared/rs3bosses.js';
+import { dropFrom } from './advlog.js';
 
-export { RS3_BOSSES };
+export { RS3_BOSSES, BOSS_TIERS };
 export const bossName = (b) => b.s || b.n;
+// Hoort hij op je route? Groepsbosses, skilling bosses en uitstapjes stelt tick. niet zelf voor als volgende.
+export const onRoute = (b) => !b.side && !b.team && !b.skill;
 const norm = (s) => String(s || '').toLowerCase().replace(/[’`]/g, "'").replace(/^the /, '').trim();
 
 // Je sterkste vechtstijl; voor melee telt de hoogste van Attack en Strength
@@ -13,8 +16,16 @@ export function bestStyle(levels) {
 
 // Kills uit je Adventurer's Log ("Kree'arra", "Twin Furies", "Giant moles") bij de juiste boss
 export function killsOf(b, tally) {
-  const names = [b.n, b.s, b.page].filter(Boolean).map(norm);
+  const names = [b.n, b.s, b.page, ...(b.al || [])].filter(Boolean).map(norm);
   return (tally || []).reduce((a, k) => { const t = norm(k.name); return names.some((n) => t === n || t === `${n}s`) ? a + k.n : a; }, 0);
+}
+
+export const bossOf = (name) => RS3_BOSSES.find((b) => killsOf(b, [{ name, n: 1 }]) > 0) || null;
+// Niet elke boss schrijft kills in je log (Ivar, de Barrows). Een drop is dan het bewijs dat je hem hebt verslagen.
+export function provenBy(list) {
+  const out = new Set();
+  for (const e of list || []) { const n = dropFrom(e), b = n && bossOf(n); if (b) out.add(b.key); }
+  return out;
 }
 
 // Gemiddelde GP per kill: Σ kans × hoeveelheid × prijs. null = niet eerlijk uit te rekenen (enrage, onbekende kansen).
@@ -26,7 +37,7 @@ export function bossValue(b, data, price) {
 }
 
 // status: done (verslagen), open (alles wat tick. kan controleren is in orde), locked (level of quest mist)
-export function ladder({ levels, questDone = () => null, tally, manual = [], bosses = RS3_BOSSES }) {
+export function ladder({ levels, questDone = () => null, tally, manual = [], proof = new Set(), bosses = RS3_BOSSES }) {
   const [style, lvl] = bestStyle(levels);
   const list = bosses.map((b) => {
     const skills = Object.entries(b.req || {}).map(([s, l]) => ({ s, l, have: levels?.[s] ?? 1, ok: (levels?.[s] ?? 1) >= l }));
@@ -34,11 +45,11 @@ export function ladder({ levels, questDone = () => null, tally, manual = [], bos
     const kills = killsOf(b, tally);
     const miss = [...skills.filter((x) => !x.ok).map((x) => `${x.s} ${x.l}`), ...quests.filter((x) => x.ok === false).map((x) => x.q)];
     const immune = (b.imm || []).includes(style) || (!!b.only && b.only !== style);
-    return { b, skills, quests, kills, miss, immune, status: kills || manual.includes(b.key) ? 'done' : miss.length ? 'locked' : 'open' };
+    return { b, skills, quests, kills, miss, immune, proof: proof.has(b.key), status: kills || proof.has(b.key) || manual.includes(b.key) ? 'done' : miss.length ? 'locked' : 'open' };
   });
   // Je volgende: de eerste op de ladder die je nog niet hebt verslagen. Is er in de buurt een boss die juist zwak is voor
-  // jouw stijl (Hermod voor Necromancy vanaf 60), dan die.
-  const open = list.filter((x) => x.status === 'open' && !x.immune);
-  const next = (lvl >= 60 && open.slice(0, 5).find((x) => x.b.only === style)) || open[0] || null;
+  // jouw stijl (Hermod voor Necromancy vanaf 60), dan die. Groepsbosses, skilling bosses en uitstapjes slaat hij over.
+  const open = list.filter((x) => x.status === 'open' && !x.immune && onRoute(x.b));
+  const next = (lvl >= 60 && open.find((x) => x.b.only === style && (x.b.t ?? 0) <= (open[0].b.t ?? 0) + 1)) || open[0] || null;
   return { list, next, style, styleLevel: lvl, done: list.filter((x) => x.status === 'done').length };
 }

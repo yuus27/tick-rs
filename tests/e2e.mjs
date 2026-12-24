@@ -331,6 +331,34 @@ try {
     if (errs.length) fail('settings en co v3', errs[0]);
     await up.close(); for (const k of Object.keys(keep)) await put(k, keep[k] ?? (k === 'goals' ? [] : {}));
   }
+  // tick. beweegt mee: startscherm volgt je sessie, band na een level, verslag, voorgesteld goal, alle bosses op de ladder
+  {
+    const keep = {}; for (const k of ['goals', 'advlog', 'sessions', 'settings']) keep[k] = (await api(`/api/store/${k}`)).body;
+    await seed('rs3'); const st = (await api('/api/store/settings')).body; await put('settings', { ...st, game: 'rs3', ui: 'v3' }); await put('goals', []);
+    const lp = await browser.newPage({ viewport: { width: 1440, height: 900 } }); const errs = []; lp.on('pageerror', (e) => errs.push(e.message));
+    const need = async (sel, what) => { if (await lp.waitForSelector(sel, { timeout: 20000 }).catch(() => null) == null) fail('beweegt mee', what); };
+    await lp.goto(`${BASE}/#/`); await lp.reload(); await need('.v3-hero h1', 'geen startscherm');
+    const pl = await lp.evaluate(() => fetch('/api/rs3/player/Speler', { headers: { 'x-tick': '1' } }).then((r) => r.json()));
+    const now = Date.now(), iso = (m) => new Date(now - m * 60e3).toISOString(), me = Object.fromEntries((pl.skills || []).map((x) => [x.name, { level: x.level, xp: x.xp }]));
+    const sk = 'Hunter', lv = me[sk].level, was = { ...me, [sk]: { level: lv - 3, xp: me[sk].xp - 9000 } };
+    const kill = { type: 'rs_plog_npc_defeat', date: iso(4), text: 'I killed 7 Kalphite Queens.', details: '' }, up = { type: 'rs_plog_levelup_count', date: iso(3), text: `Levelled up ${sk}.`, details: `I levelled my ${sk} skill, I am now level ${lv}.` };
+    const go = async (sessions, log) => { await put('sessions', sessions); await put('advlog', { 'rs3:speler': log }); await lp.goto(`${BASE}/#/`); await lp.reload(); };
+    const active = { game: 'rs3', rsn: 'Speler', startedAt: now - 40 * 60e3, snap: { skills: was, done: [], journalIds: [] } };
+    await go({ active, history: [] }, [up]); await need('[data-act="skill"]', 'een skill trainen verandert het startscherm niet'); await need('.lv-strip .ok', 'geen strook met levels'); await need('.lv-band strong', 'geen band na een level');
+    if (!(await lp.locator('.lv-band b').textContent())?.trim()) fail('beweegt mee', 'de band zegt niets');
+    await go({ active: { ...active, snap: { ...active.snap, skills: me } }, history: [] }, [{ ...kill, date: iso(1) }]); await need('[data-act="boss"]', 'een boss verandert het startscherm niet'); await need('.v3-place[data-scene="boss:kq"]', 'de boss krijgt niet zijn eigen plek');
+    if ((await lp.locator('.lv-n').textContent()) !== '7×') fail('beweegt mee', 'de teller klopt niet');
+    const ses = { id: 'e2e', game: 'rs3', start: now - 60 * 60e3, end: now - 2 * 60e3, xp: 9000, levels: 3, quests: [], skills: [{ skill: sk, xp: 9000, from: lv - 3, to: lv }] };
+    await go({ active: null, history: [ses] }, [kill, up]); await need('.lv-rep h1', 'geen verslag na afloop'); if ((await lp.locator('.lv-film li').count()) < 2) fail('beweegt mee', 'het verslag is leeg');
+    const dl = lp.waitForEvent('download', { timeout: 30000 }).catch(() => null); await lp.getByRole('button', { name: 'Bewaar als plaatje' }).click(); if (!(await dl)) fail('beweegt mee', 'het plaatje wordt niet bewaard');
+    await need('.lv-goals .nw', 'geen voorgesteld goal'); await lp.locator('.lv-goals .nw .primary').click(); await lp.waitForTimeout(1500);
+    if (!((await api('/api/store/goals')).body || []).some((g) => g.type === 'skill' && g.skill === sk && g.level > lv)) fail('beweegt mee', 'het voorgestelde goal is niet opgeslagen');
+    await lp.getByRole('button', { name: 'Wat nu?' }).click(); await need('.v3-ideas button.on', 'na het verslag komen de ideeën niet terug'); await lp.reload(); await need('.v3-ideas button.on', 'het verslag komt terug na sluiten');
+    await lp.goto(`${BASE}/#/bosses`); await need('.bl-tier', 'geen tiers op de ladder'); if ((await lp.locator('.bl-line > li').count()) !== 62) fail('bosses', 'niet alle bosses staan op de ladder');
+    for (const b of ['ivar', 'croesus', 'mimic', 'gate', 'amascut']) { await lp.goto(`${BASE}/#/bosses/${b}`); await need('.bl-hero h1', `${b} opent niet`); await lp.waitForTimeout(500); }
+    if (errs.length) fail('beweegt mee', errs[0]);
+    await lp.close(); for (const k of Object.keys(keep)) await put(k, keep[k] ?? (k === 'goals' ? [] : {}));
+  }
   // Boss prep: stijl kiezen, gear afvinken en een drop in je collection zetten blijft bewaard
   {
     await seed('rs3'); await put('rs3log', {}); await put('gear', {});

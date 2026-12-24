@@ -324,7 +324,9 @@ export function parsePvm(wikitext) {
 // Monsterdata: de gewone versie van de boss, met per stijl de hardste klap. INSTANT en hoger is geen echte schade maar "altijd dood".
 export const INSTANT = 20000;
 const NORMAL_VER = ['Normal', 'Normal mode', 'Normal Mode', 'Boss', 'Standard', 'During fight', 'Solak', 'Second form', ''];
-export function compactMonster(rows) {
+export function compactMonster(all, ver = null) {
+  const own = ver ? all.filter((r) => new RegExp(ver, 'i').test(r.version_anchor || '')) : [];
+  const rows = own.length ? own : all;
   const rank = (x) => { const n = NORMAL_VER.indexOf(x.version_anchor || ''); return n < 0 ? 99 : n; };
   const r = [...rows].sort((a, b) => rank(a) - rank(b))[0];
   if (!r) return null;
@@ -503,7 +505,7 @@ export function setupRs3Wiki({ app, wrap, UpstreamError, api, dataDir, root = nu
       const mons = {};
       const todo = [...new Set(Object.values(BOSS_PREP).flatMap((x) => x.mon))];
       await Promise.all(Array.from({ length: 5 }, async () => {
-        for (let m = todo.shift(); m; m = todo.shift()) mons[m] = compactMonster(await all(`bucket('infobox_monster').select(${F}).where('page_name','${esc(m)}')`));
+        for (let m = todo.shift(); m; m = todo.shift()) mons[m] = await all(`bucket('infobox_monster').select(${F}).where('page_name','${esc(m)}')`);
       }));
       const logs = new Map((await all("bucket('boss_collection_log').select('id','json')")).map((r) => [r.id, compactLog(r.json)]));
       const strat = [...new Set(Object.values(BOSS_PREP).map((x) => x.strat))];
@@ -517,7 +519,7 @@ export function setupRs3Wiki({ app, wrap, UpstreamError, api, dataDir, root = nu
         } catch { /* volgende ronde beter */ }
       }
       const out = {};
-      for (const [key, b] of Object.entries(BOSS_PREP)) out[key] = { mon: mergeMonsters(b.mon.map((m) => mons[m])), rec: parsePvm(text.get(b.strat)), log: logs.get(b.log) || [] };
+      for (const [key, b] of Object.entries(BOSS_PREP)) out[key] = { mon: mergeMonsters(b.mon.map((m) => compactMonster(mons[m] || [], b.ver))), rec: parsePvm(text.get(b.strat)), log: logs.get(b.log) || [] };
       if (!Object.values(out).some((x) => x.log.length)) throw new UpstreamError(502, 'De collection logs konden niet worden gelezen');
       return { bosses: out };
     },
@@ -556,7 +558,7 @@ export function setupRs3Wiki({ app, wrap, UpstreamError, api, dataDir, root = nu
   };
 
   // Versie per dataset: verandert de vorm, dan begint de cache opnieuw (clues v2: paginanaam en kaartplaatje erbij)
-  const VERSION = { clues: 2 };
+  const VERSION = { clues: 2, bosses: 2, prep: 2 };
   // Updates verouderen snel: na een uur eerst ophalen, en alleen bij een storing de oude tonen
   const FRESH = { updates: 3600e3 };
   const file = (name) => path.join(dir, `rs3-${name}${VERSION[name] ? `-v${VERSION[name]}` : ''}.json`);

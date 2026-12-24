@@ -1,13 +1,14 @@
 // Boss prep (RS3): ben je klaar voor deze boss, wat trek je aan, wat neem je mee en wat levert hij jou op.
 // Werkt voor alle vier de stijlen en elk account. Puur rekenwerk (geen React), gedeeld door de app en de AI-koppeling.
-import { BOSS_PREP, logKey } from '../../../server/shared/bossprep.js';
-import { bossName } from './bosses.js';
+import { BOSS_PREP, logKey, LOG_NAMES } from '../../../server/shared/bossprep.js';
+import { bossName, onRoute } from './bosses.js';
 import { enrichGear, WEAPON } from './rs3gear.js';
 import { necroPiece, unlockOf } from './rs3necro.js';
 import { rs3Combat } from './xp.js';
 import { kindOf, dropItem } from './advlog.js';
 
-export { BOSS_PREP, logKey };
+export { BOSS_PREP, logKey, LOG_NAMES };
+export const guidePage = (b) => (BOSS_PREP[b.key]?.log ? BOSS_PREP[b.key].strat : b.n);
 export const STYLES = ['Melee', 'Ranged', 'Magic', 'Necromancy'];
 const norm = (s) => String(s || '').toLowerCase().replace(/[’`]/g, "'").trim();
 export const styleLevel = (levels, s) => (s === 'Melee' ? Math.max(levels?.Attack ?? 1, levels?.Strength ?? 1) : levels?.[s] ?? 1);
@@ -147,6 +148,13 @@ export function assess({ x, prep, levels, style, doll = null, owned = new Set() 
   }
   if (b.need) { const ok = owned.has(needKey(b.key)); add('need', ok ? 'ok' : 'ask', b.need, ok ? 'Door jou afgevinkt' : 'Dit kan tick. niet zien. Heb je dit?', { toggle: needKey(b.key) }); }
 
+  // Skilling boss: geen gevecht, dus alleen de skills die je er gebruikt
+  if (b.skill) {
+    for (const [s, l] of Object.entries(own.want || {})) add(`rec:${s}`, have(s) >= l ? 'ok' : have(s) >= l - 10 ? 'soft' : 'no', `${s} ${have(s)}`, `De wiki raadt ${l} aan`, { skill: s, need: l, have: have(s) });
+    return verdictOf({ c, x, b, prep, levels, rec, own });
+  }
+  if (b.team) add('team', 'info', 'Ga met een team', 'Alleen red je deze boss niet, of hij is er niet voor gemaakt');
+
   // Het advies van de wiki: geen harde eis, wel een goede maatstaf
   if (rec.combat) {
     const cb = rs3Combat(levels);
@@ -174,7 +182,9 @@ export function assess({ x, prep, levels, style, doll = null, owned = new Set() 
   }
   if ((prep?.mon?.sus || []).includes('undead slayer')) { const ok = owned.has(SALVE); add('salve', ok ? 'ok' : 'ask', 'Salve amulet (e)', `20% meer schade en accuracy tegen undead${ok ? '' : ', maar het kan ook zonder'}`, { toggle: SALVE, optional: true }); }
   if (b.kc) add('kc', 'info', `${b.kc} killcount`, 'Versla eerst zoveel monsters van zijn leger, dan gaat de deur open');
-
+  return verdictOf({ c, x, b, prep, levels, rec, own });
+}
+function verdictOf({ c, x, b, prep, levels, rec, own }) {
   const no = c.filter((r) => r.st === 'no'), soft = c.filter((r) => r.st === 'soft'), hard = no.filter((r) => r.hard);
   const ask = c.filter((r) => r.st === 'ask' && !r.optional);
   // Al verslagen telt zwaarder dan het advies, maar niet zwaarder dan een echte eis
@@ -212,6 +222,7 @@ export function whyText(a, x) {
   if (a.no.length) return `Je komt wel binnen, maar je mist nog ${andList(a.no.slice(0, 3).map(missName))}.`;
   if (a.soft.length) return `Het kan, maar het wordt krap. Met ${andList(a.soft.slice(0, 3).map(missName))} sta je er beter voor.${hit}`;
   if (a.verdict === 'check') return `${a.ask.some((r) => r.gear) ? 'Vink hieronder je gear af, dan weet tick. of die sterk genoeg is.' : 'Kijk hieronder nog even wat tick. niet zelf kan zien.'}${hit}`;
+  if (x.b.skill) return 'Je voldoet aan de eisen. Je vecht hier met je skills, niet met je gear.';
   return `Je levels, prayer en gear kloppen.${hit}`;
 }
 
@@ -228,7 +239,7 @@ export function hitOf(b, prep, levels) {
 // De zwaarste boss lager op de ladder waar je wel klaar voor bent. judge(x) → verdict
 export function alternative(list, key, judge) {
   const i = list.findIndex((x) => x.b.key === key);
-  for (const x of list.slice(0, Math.max(0, i)).reverse()) { if (x.miss.length) continue; const v = judge(x); if (v === 'ready' || v === 'check') return x; }
+  for (const x of list.slice(0, Math.max(0, i)).reverse()) { if (x.miss.length || !onRoute(x.b)) continue; const v = judge(x); if (v === 'ready' || v === 'check') return x; }
   return null;
 }
 
@@ -342,7 +353,7 @@ export function collFromLog(stored, bosses, prep) {
     const hits = it ? by.get(bare(it)) : null;
     if (!hits) continue;
     const t = norm(`${e.details}`);
-    const named = hits.filter(({ b }) => [b.n, b.s, b.page, ...(BOSS_PREP[b.key]?.mon || [])].filter(Boolean).some((n) => t.includes(norm(n))));
+    const named = hits.filter(({ b }) => [b.n, b.s, b.page, ...(b.al || []), ...(BOSS_PREP[b.key]?.mon || [])].filter(Boolean).some((n) => t.includes(norm(n))));
     const logs = new Set(hits.map(({ b }) => logKey(b.key)));
     for (const h of named.length ? named : logs.size === 1 ? hits : []) found.add(collId(h.b.key, h.n));
   }

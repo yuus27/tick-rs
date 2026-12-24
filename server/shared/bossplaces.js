@@ -1,6 +1,7 @@
 // RS3: de plek waar je elke boss vindt, als achtergrond voor zijn pagina en het Overzicht.
-// [plaatje op de wiki, accent, ondergrond, sfeer]. Osseous en Arch-Glacor hebben op de wiki geen bruikbaar beeld: die krijgen War's Retreat.
+// [plaatje op de wiki, accent, ondergrond, sfeer]. Osseous, Arch-Glacor en de Giant Mimic hebben op de wiki geen bruikbaar beeld: die krijgen War's Retreat.
 const HEART = 'Heart_of_Gielinor_Encampment.png', KINGS = 'Dagannoth_Kings_lair.png';
+const AMINISHI = 'Temple_of_Aminishi_(Elite_Dungeon).png', DRAGONKIN = 'Dragonkin_Laboratory.png', REBIRTH = 'Sanctum_of_Rebirth.png';
 export const BOSS_PLACES = {
   mole: ['Falador_Mole_Lair.png', '#e6bd86', '#140e08', 'dust'],
   kbd: ['KBD_lair.png', '#ffb25c', '#180a06', 'ember'],
@@ -27,4 +28,24 @@ export const BOSS_PLACES = {
   solak: ['The_Lost_Grove.png', '#a8cdff', '#0a1626', 'spark'],
   zamorak: ['The_Zamorakian_Undercity.png', '#ff9a94', '#170809', 'ember'],
   zuk: ['TzKal-Zuk_arena.png', '#ffb266', '#1b0a05', 'ember'],
+  ivar: ['Hollow_Hill.png', '#f0d9a0', '#14100a', 'dust'],
+  chaos: ['Chaos_Elemental_Steam_trading_card_wallpaper.jpg', '#ff9fae', '#0c1218', 'spark'],
+  barrows: ['Barrows_Scenery.png', '#a9d6b4', '#08100c', 'mist'],
+  silver: ['Blighted_Cave.png', '#ff9fa8', '#0e0a18', 'mist'],
+  flesh: ['Flesh-hatcher_Mhekarnahz_in_resource_dungeon.png', '#ff9a90', '#1a0707', 'ember'],
+  jad: ['Elder_Kiln.png', '#ffb25c', '#150a04', 'ember'], haraken: ['Elder_Kiln.png', '#ffb25c', '#150a04', 'ember'],
+  rexm: ['Rex_Matriarch_lair.png', '#a6e3a0', '#08120c', 'mist'],
+  legio: ['Monastery_of_Ascension_building_interior.png', '#e8cf8f', '#14100a', 'dust'],
+  gate: ['The_Gate_of_Elidinis_arena.png', '#8feaf0', '#041418', 'spark'],
+  guardian: [AMINISHI, '#ffd08a', '#151009', 'torch'], masuta: [AMINISHI, '#ffd08a', '#151009', 'torch'], seiryu: [AMINISHI, '#ffd08a', '#151009', 'torch'],
+  astellarn: [DRAGONKIN, '#ff9f90', '#160909', 'ember'], verak: [DRAGONKIN, '#ff9f90', '#160909', 'ember'], bsd: [DRAGONKIN, '#ff9f90', '#160909', 'ember'],
+  crassian: ['Crassian_Leviathan_arena.png', '#9adfe6', '#07141a', 'mist'], taraket: ['The_Shadow_Reef.png', '#9adfe6', '#07141a', 'mist'], ambassador: ['The_Shadow_Reef.png', '#9adfe6', '#07141a', 'mist'],
+  vermyx: [REBIRTH, '#83ecc0', '#041310', 'mist'], kezalam: [REBIRTH, '#83ecc0', '#041310', 'mist'], nakatra: [REBIRTH, '#83ecc0', '#041310', 'mist'],
+  rots: ['Barrows_-_Rise_of_the_Six_well.png', '#d3a6ff', '#100a16', 'mist'],
+  zemou: ['Place_of_power_(North).png', '#90f0a0', '#0a0d18', 'mist'],
+  durzag: ['Liberation_of_Mazcab_Entrance.png', '#ffc89a', '#170e08', 'dust'], yaka: ['Yakamaru_arena.png', '#ffc89a', '#170e08', 'dust'],
+  aod: ["Nex's_chamber.png", '#8fe8d4', '#05120f', 'mist'],
+  croesus: ['Croesus_Front.png', '#d3e27c', '#0d1206', 'mist'],
+  ghrazi: ['Shuruk-Ba.png', '#ff9fb4', '#180a10', 'mist'],
+  amascut: ['Sanctum_of_Rebirth_exterior.png', '#83ecc0', '#04111a', 'mist'],
 };

@@ -49,7 +49,7 @@ function migrateAccounts(next) {
 }
 
 const DEFAULTS = {
-  settings: { game: 'osrs', osrsName: '', rs3Name: '', rs3TaxPct: 0, notify: true, lastVisit: null },
+  settings: { game: 'osrs', osrsName: '', rs3Name: '', rs3TaxPct: 2, notify: true, lastVisit: null },
   watchlist: { osrs: [], rs3: [] },
   journal: [],
   goals: [],

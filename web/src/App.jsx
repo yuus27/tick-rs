@@ -24,6 +24,7 @@ import Moments from './components/v3/Moments.jsx';
 import { MusicEngine } from './components/Music.jsx';
 import Watcher from './components/Watcher.jsx';
 import AskClaudeDialog from './components/AskClaude.jsx';
+import WrongDialog, { WrongButton } from './components/Wrong.jsx';
 
 // Pagina's laden pas als je ze opent (Dashboard direct, de rest los). Na het opstarten laden we ze stil vooruit.
 const reloadOnce = (e) => {
@@ -236,6 +237,7 @@ export default function App() {
               <Suspense fallback={<PageLoading />}>
                 <View route={route} />
               </Suspense>
+              {v3 && <div className="wr-foot"><WrongButton /></div>}
             </div>
           </Boundary>
         </div>
@@ -244,6 +246,7 @@ export default function App() {
       <WhatsNew />
       <AiSync />
       <AskClaudeDialog />
+      <WrongDialog />
       <WealthWatcher />
       {v3 && <Moments />}
       <div className="toasts" aria-live="polite">

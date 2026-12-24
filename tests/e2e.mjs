@@ -4,6 +4,7 @@
 //   TICK_URL=http://localhost:5177 node tests/e2e.mjs
 import { chromium } from 'playwright';
 import fs from 'node:fs/promises';
+import { ACCOUNTS, DATA } from './fixtures/accounts.mjs';
 
 const BASE = process.env.TICK_URL || 'http://localhost:5177';
 const ROUTES = ['', 'bosses', 'bosses/hermod', 'bosses/kq', 'bosses/collection', 'patch', 'titles', 'map?x=3228&y=3148&t=Mijn', 'progress', 'play', 'path', 'radar', 'ge', 'market', 'wealth', 'quests', "quests/Cook's Assistant", 'skills', 'skills/Mining', 'skills/Attack', 'wiki', 'wiki/Abyssal whip', 'map', 'money', 'pvm', 'gear', 'diaries', 'goals', 'sessions', 'tools', 'settings', 'diag', 'invention', 'archaeology', 'clues', 'questroute', 'wrapped'];
@@ -19,6 +20,44 @@ const put = (key, value) => api(`/api/store/${key}`, { method: 'PUT', body: JSON
 
 async function seed(game, look = {}) {
   await put('settings', { ...look, game, osrsName: 'Speler', rs3Name: 'Speler', accounts: { osrs: [{ name: 'Speler' }], rs3: [{ name: 'Speler' }] }, seenVersion: '99.0.0', onboarded: true, notify: false });
+}
+
+// Dezelfde pagina's voor elk soort account: van een nieuwe speler tot maxed. Vindt onzin die je alleen bij zo'n account ziet.
+const ACC_ROUTES = ['', 'quests', 'questroute', 'path', 'bosses', 'bosses/zuk', 'pvm', 'titles', 'play', 'goals', 'gear', 'skills', 'skills/Mining', 'progress', 'diaries'];
+async function accountPages(browser) {
+  for (const [name, make] of Object.entries(ACCOUNTS)) {
+    console.log(`Account: ${name}`);
+    await seed('rs3'); await put('rs3log', {}); await put('quests', {});
+    const player = make(), ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    await ctx.route(/\/api\/rs3\/player\//, (r) => r.fulfill({ json: player }));
+    await ctx.route(/\/api\/rs3\/data\/quests/, (r) => r.fulfill({ json: { quests: DATA.quests, gone: [] } }));
+    await ctx.route(/\/api\/rs3\/data\/ach/, (r) => r.fulfill({ json: { achievements: DATA.ach } }));
+    const p = await ctx.newPage(), T = `account ${name}`;
+    let at = '';
+    p.on('pageerror', (e) => fail(T, `#/${at} JS-fout: ${String(e.message || e).slice(0, 160)}`));
+    for (at of ACC_ROUTES) {
+      await p.goto(`${BASE}/#/${at}`); await p.waitForSelector('.content .page', { timeout: 15000 }).catch(() => fail(T, `#/${at} laadt niet`));
+      await p.waitForFunction(() => !document.querySelector('.content [aria-busy=true], .content .skel'), null, { timeout: 8000 }).catch(() => {});
+      await p.waitForTimeout(250);
+      const txt = await p.evaluate(() => document.querySelector('.content .page')?.innerText || '');
+      const bad = txt.match(/.{0,40}\b(?:NaN|undefined|Infinity|null|\[object)\b.{0,40}/);
+      if (bad) fail(T, `#/${at} toont "${bad[0].trim()}"`);
+      for (const m of txt.matchAll(/(?<!points gaan )van (\d{2,3}) naar (\d{2,3})/g)) if (Number(m[2]) > 120 || Number(m[2]) < Number(m[1])) fail(T, `#/${at} toont "${m[0]}"`);
+      if (name === 'maxed' && ['', 'quests', 'questroute', 'path', 'bosses', 'pvm'].includes(at)) { const x = txt.match(/.{0,30}(?:Je mist (?:nog|voor)|Nog \d+ quests te gaan).{0,40}/); if (x) fail(T, `#/${at} toont "${x[0].trim()}"`); }
+    }
+    if (name === 'maxed') {
+      await p.goto(`${BASE}/#/quests`); if (await p.waitForFunction(() => /Alle quests gedaan/.test(document.querySelector('.content .page')?.innerText || ''), null, { timeout: 8000 }).catch(() => null) == null) fail(T, 'zegt niet dat alle quests gedaan zijn');
+      // Klopt dit niet?: bericht zonder RSN, tenzij je dat aanzet
+      await p.click('.wr-foot button'); await p.waitForSelector('.wr pre', { state: 'attached', timeout: 5000 }).catch(() => fail(T, 'het venster "Klopt dit niet?" opent niet'));
+      await p.waitForFunction(() => /bosses verslagen/.test(document.querySelector('.wr pre')?.textContent || ''), null, { timeout: 8000 }).catch(() => fail(T, 'het bericht mist wat tick. dacht'));
+      const rep = await p.textContent('.wr pre');
+      if (/Speler/.test(rep)) fail(T, 'RSN staat in het bericht zonder toestemming');
+      if (/viel tick/.test(rep)) fail(T, `onterechte melding: ${rep.split('zelf op')[1].slice(0, 160)}`);
+      await p.click('.wr .toggle'); if (!/RSN: Speler/.test(await p.textContent('.wr pre'))) fail(T, 'RSN meesturen werkt niet');
+      await p.keyboard.press('Escape'); if (await p.locator('.wr').count()) fail(T, 'Escape sluit het venster niet');
+    }
+    await ctx.close();
+  }
 }
 
 async function apiChecks() {
@@ -172,6 +211,7 @@ try {
     await pages(browser, game, true);
   }
   // Legacy layout, ook met een licht en een minimaal thema
+  await accountPages(browser);
   await pages(browser, 'osrs', false, { ui: 'v2', theme: 'ingame', base: 'dag' });
   await pages(browser, 'rs3', false, { ui: 'v2', theme: 'ingame', base: 'nacht' });
   await pages(browser, 'osrs', true, { ui: 'v2', theme: 'ingame', base: 'nacht' });

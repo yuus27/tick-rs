@@ -15,6 +15,9 @@ contextBridge.exposeInMainWorld('tick', {
   questBig: (hash) => ipcRenderer.invoke('tick:quest:big', String(hash || '')),
   questSize: (h) => ipcRenderer.invoke('tick:quest:size', Number(h) || 0),
   questClose: () => ipcRenderer.invoke('tick:quest:close'),
+  // Klopt dit niet?: foto van het venster (een kleine versie voor in beeld), en de grote naar het klembord
+  shot: () => ipcRenderer.invoke('tick:shot'),
+  shotCopy: () => ipcRenderer.invoke('tick:shot:copy'),
   update: {
     get: () => ipcRenderer.invoke('tick:update:get'),
     check: () => ipcRenderer.invoke('tick:update:check'),

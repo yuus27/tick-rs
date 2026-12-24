@@ -1,5 +1,5 @@
 // tick. desktop-app (Electron): start de lokale server in-process en toont hem in een eigen venster.
-import { app, BrowserWindow, Tray, Menu, screen, shell, nativeImage, ipcMain, dialog } from 'electron';
+import { app, BrowserWindow, Tray, Menu, screen, shell, nativeImage, ipcMain, dialog, clipboard, ClipboardItem } from 'electron';
 import updaterPkg from 'electron-updater';
 import fs from 'node:fs/promises';
 import { execFile } from 'node:child_process';
@@ -265,6 +265,17 @@ ipcMain.handle('tick:openBackups', async (_e, which) => {
 // Nieuw ontwerp: de vensterknoppen doorzichtig over het beeld in plaats van op een donker vlak (alleen Windows)
 ipcMain.handle('tick:overlay', (_e, clear) => {
   try { win?.setTitleBarOverlay?.(clear === true ? { color: '#00000000', symbolColor: '#FFFFFF', height: 44 } : { color: '#08090C', symbolColor: '#C4C9D1', height: 44 }); } catch { /* geen overlay op dit systeem */ }
+});
+let shot = null;
+ipcMain.handle('tick:shot', async () => {
+  shot = win ? await win.webContents.capturePage() : null;
+  if (!shot || shot.isEmpty()) { shot = null; return null; }
+  return `data:image/jpeg;base64,${shot.resize({ width: 760 }).toJPEG(72).toString('base64')}`;
+});
+ipcMain.handle('tick:shot:copy', async () => {
+  if (!shot) return false;
+  await clipboard.write([new ClipboardItem({ 'image/png': new Blob([shot.toPNG()], { type: 'image/png' }) })]);
+  return true;
 });
 ipcMain.handle('tick:quest', (_e, title) => openMini(title));
 ipcMain.handle('tick:quest:close', () => { mini?.close(); });

@@ -221,6 +221,10 @@ tests/              unit-tests, paginatest (Playwright) en de testserver met vas
 ### Tests
 `npm test` draait de unit-tests (opslag, overzetten naar SQLite, back-ups). `npm run test:e2e` loopt elke pagina langs voor OSRS en RS3, op desktop en mobiel, tegen een testserver met vaste data (`node --import ./tests/mock.mjs server/index.js`, zie `tests/`). Beide draaien bij elke push in de workflow **Check**.
 
+### Klopt hier iets niet?
+
+Onderaan elke pagina (in de Legacy layout: op de pagina Diagnose) staat een knop die een bericht klaarzet met wat tick. dacht, uit welke bronnen dat komt en wat er tegenstrijdig is. Je kopieert het of opent er een GitHub-issue mee. Er wordt niets vanzelf verstuurd, en je RSN gaat alleen mee als je dat aanzet.
+
 ### Diagnose
 `#/diag` test alle wiki-uitlezing, prijzen en je account en maakt een rapport om te kopiëren.
 

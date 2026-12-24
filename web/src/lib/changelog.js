@@ -3,6 +3,11 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.37.2', title: 'Klopt hier iets niet?', items: [
+    { icon: 'chat', text: 'Onderaan elke pagina staat nu "Klopt hier iets niet?". Je krijgt een kant-en-klaar bericht met wat tick. dacht en waar dat vandaan komt. In de desktop-app kun je ook een screenshot kopiëren.' },
+    { icon: 'shield', text: 'Er wordt niets vanzelf verstuurd. Je RSN gaat alleen mee in het bericht als je dat aanzet, en op pagina\'s met je vermogen blijft de inhoud eruit.' },
+    { icon: 'check', text: 'Elke update wordt nu getest met zeven soorten accounts, van een nieuwe speler tot maxed. Zo vallen fouten op voordat jij ze ziet.' },
+  ] },
   { v: '0.37.1', title: 'tick. kent nu je hele account', items: [
     { icon: 'sword', text: 'De Boss ladder leest nu ook je achievements. Zo weet tick. welke bosses je ooit hebt verslagen en hoe vaak minstens, ook als dat jaren geleden was.', to: '#/bosses' },
     { icon: 'quest', text: 'Quests komen nu uit WikiSync en de Adventurer\'s Log samen. Een nieuwe quest die WikiSync nog niet kent, staat dus niet meer ten onrechte open.', to: '#/quests' },

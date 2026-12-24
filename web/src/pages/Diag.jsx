@@ -8,6 +8,7 @@ import { methodDetails } from '../lib/mmg.js';
 import { guideCandidates } from '../lib/games.js';
 import { parseRange } from './SkillGuide.jsx';
 import { Icon, PageHead, delay } from '../components/ui.jsx';
+import { WrongButton } from '../components/Wrong.jsx';
 import { VERSION } from '../lib/changelog.js';
 
 const unwrap = (r) => (r && typeof r === 'object' && 'data' in r ? r.data : r);
@@ -180,7 +181,7 @@ export default function Diag() {
         sub="Test of tick. de echte wiki, prijzen en je account goed uitleest. Kopieer het rapport en plak het in de chat."
         right={<>
           <button className="btn primary" onClick={run} disabled={running}><Icon name={running ? 'refresh' : 'spark'} size={16} style={running ? { animation: 'spin 1s linear infinite' } : undefined} /> {running ? 'Bezig…' : rows.length ? 'Opnieuw testen' : 'Start test'}</button>
-          {rows.length > 0 && !running && <><button className="btn" onClick={copy}><Icon name="book" size={15} /> Kopieer rapport</button><button className="btn ghost" onClick={download}>Download</button></>}
+          <WrongButton className="btn ghost" />{rows.length > 0 && !running && <><button className="btn" onClick={copy}><Icon name="book" size={15} /> Kopieer rapport</button><button className="btn ghost" onClick={download}>Download</button></>}
         </>}
       />
       {rows.length > 0 && (

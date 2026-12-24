@@ -3,6 +3,12 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.37.0', title: 'Quest helper voor alle quests', items: [
+    { icon: 'quest', text: 'Elke RS3-quest met een quick guide heeft nu een quest helper. Je ziet één stap tegelijk, met wie je zoekt, waar dat is en welke chatkeuzes je maakt.', to: '#/quests' },
+    { icon: 'book', text: 'Liever alles op één pagina? "Hele quest" toont alle stappen onder elkaar. Je vinkt ze daar af en opent elke stap met één klik.', to: '#/quests' },
+    { icon: 'spark', text: 'Met "Klein venster" blijft je stap boven je game staan. Vink je daar iets af, dan loopt het grote scherm mee.', to: '#/quests' },
+    { icon: 'check', text: 'Voor je begint zie je of je alles hebt: levels, quests, items en de vijanden die je tegenkomt. Stop je halverwege, dan ga je later verder waar je was.', to: '#/quests' },
+  ] },
   { v: '0.36.1', title: 'Gear heeft nu alle slots', items: [
     { icon: 'shield', text: 'Gear in RS3 toont nu ook je necklace, ring, pocket, sigil en ammo. Klik op een leeg slot en kies wat je draagt, dan rekent tick. je volgende stap vanaf dat item.', to: '#/gear' },
     { icon: 'check', text: 'Ook je wapen en armour kun je nu zelf kiezen, met "Ik draag iets anders".', to: '#/gear' },

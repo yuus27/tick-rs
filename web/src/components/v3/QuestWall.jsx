@@ -13,10 +13,14 @@ import { questScene, placeScene } from '../../lib/world.js';
 import { wikiFile } from '../../lib/theme.js';
 import { href } from '../../lib/router.js';
 import { nl } from '../../lib/format.js';
+import { questStatus } from '../../lib/wiki.js';
+import { acctOf, busy, useProgress } from '../../lib/questprog.js';
 import { fallImg } from './GoalWall.jsx';
 
 export default function QuestWall({ plan, quests, done, total, list }) {
-  const { player } = useApp();
+  const { player, rsn, questMap } = useApp();
+  const { map } = useProgress(acctOf(rsn));
+  const run = useMemo(() => busy(map, (t) => questStatus(questMap, t) === 'done')[0] || null, [map, questMap]);
   const { plan: short } = useQuestPlan('kort'), { plan: ladder } = useBosses();
   const [f, setF] = useState('route');
   const boss = useMemo(() => (ladder ? [ladder.next && ladder.next.miss.length ? ladder.next : null, ...ladder.list.filter((x) => x.status === 'locked' && !x.immune), hallOf(ladder).next].filter(Boolean) : []), [ladder]);
@@ -31,6 +35,7 @@ export default function QuestWall({ plan, quests, done, total, list }) {
   return (
     <div className="page qw">
       <header className="nx-hd"><h1>{done >= total ? 'Alle quests gedaan' : plan.ready ? `${nl(done)} gedaan, ${nl(plan.ready)} kun je nu spelen` : `${nl(done)} van de ${nl(total)} gedaan`}</h1></header>
+      {run && <a className="qw-go" href={href('quests', run.t)}><img src={(() => { const im = quests.find((x) => x.n === run.t)?.im; return im ? wikiFile('rs3', im) : '/api/art/rs3-avontuur'; })()} alt="" referrerPolicy="no-referrer" onError={fallImg} /><div><b>{run.t}</b><span>Verder waar je was, bij stap {Math.min(run.n, run.d.length + 1)} van {run.n}</span></div><i style={{ width: `${(run.d.length / run.n) * 100}%` }} /></a>}
       <div className="row wrap between" style={{ gap: 12 }}>
         <div className="wst-pick" role="group" aria-label="Welke quests">{[['route', 'Beste volgorde'], ['kort', 'Binnen een half uur'], ...(target ? [['boss', `Voor ${bossName(target.x.b)}`]] : [])].map(([k, l]) => <button key={k} type="button" aria-pressed={k === f} onClick={() => setF(k)}>{l}</button>)}</div>
         <button type="button" className="btn" onClick={list}>Alle quests als lijst</button>

@@ -10,6 +10,11 @@ contextBridge.exposeInMainWorld('tick', {
   openBackups: (dir) => ipcRenderer.invoke('tick:openBackups', dir),
   // Opent een nieuwe chat in Claude (web of desktopapp); de hoofdkant controleert de link
   openClaude: (url) => ipcRenderer.invoke('tick:openClaude', url),
+  // Quest helper: klein venster dat boven je game blijft
+  questMini: (title) => ipcRenderer.invoke('tick:quest', String(title || '')),
+  questBig: (hash) => ipcRenderer.invoke('tick:quest:big', String(hash || '')),
+  questSize: (h) => ipcRenderer.invoke('tick:quest:size', Number(h) || 0),
+  questClose: () => ipcRenderer.invoke('tick:quest:close'),
   update: {
     get: () => ipcRenderer.invoke('tick:update:get'),
     check: () => ipcRenderer.invoke('tick:update:check'),

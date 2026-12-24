@@ -50,7 +50,8 @@ Elk deel van tick. is een plek in Gielinor, met een eigen beeld en kleur. Alles 
 - **Boss prep** (RS3): ben je er klaar voor? tick. vergelijkt je levels, prayer, quests en gear met het advies van de wiki, voor alle vier de vechtstijlen. Je ziet hoe hard hij raakt, wat je meeneemt, welke drops voor jou een upgrade zijn en welke boss je tot die tijd wel aankunt.
 - **Boss collection** (RS3): alle drops en pets van de bosses op één plek. Vink af wat je hebt en zie hoe groot de kans op de rest is.
 - **Quest route** (RS3): de volgorde die jouw account het meest oplevert, berekend uit je levels, quest points en alle eisen.
-- **Quests**: de optimale volgorde van de wiki met jouw voortgang, en per quest de quick guide met jouw levels naast de eisen.
+- **Quest helper** (RS3): elke quest met een quick guide stap voor stap, met wie je zoekt, waar dat is, je chatkeuzes en waarschuwingen. Of bekijk de hele quest op één pagina. Het kleine venster blijft boven je game staan.
+- **Quests**: de optimale volgorde van de wiki met jouw voortgang, en per quest jouw levels naast de eisen.
 - **Titles** (RS3): een kleedkamer. Klik op een title en zie hem groot op je naam, in de echte kleur, met de quests die je volgende titles geven.
 - **PvM**: je kills en drops. In RS3 als zaal met de bosses die je versloeg, met je volgende boss als silhouet.
 - **Gear**: welke upgrade nu de beste is. In RS3 zie je een personage met je set aan, en wat de volgende tier kost.

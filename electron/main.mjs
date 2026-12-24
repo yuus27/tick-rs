@@ -1,5 +1,5 @@
 // tick. desktop-app (Electron): start de lokale server in-process en toont hem in een eigen venster.
-import { app, BrowserWindow, Tray, Menu, shell, nativeImage, ipcMain, dialog } from 'electron';
+import { app, BrowserWindow, Tray, Menu, screen, shell, nativeImage, ipcMain, dialog } from 'electron';
 import updaterPkg from 'electron-updater';
 import fs from 'node:fs/promises';
 import { execFile } from 'node:child_process';
@@ -31,6 +31,7 @@ process.env.TICK_DESKTOP = '1';
 const START_HIDDEN = process.argv.includes('--hidden');
 
 let win = null;
+let mini = null; // klein venster van de quest helper
 let tray = null;
 let port = null;
 let upd = { status: 'idle', version: null, progress: 0, error: null };
@@ -114,7 +115,34 @@ async function createWindow() {
     await fs.writeFile(boundsFile, JSON.stringify({ ...b, maximized: win.isMaximized(), onTop: win.isAlwaysOnTop() })).catch(() => {});
   };
   win.on('close', save);
-  win.on('closed', () => { win = null; });
+  win.on('closed', () => { win = null; mini?.close(); });
+}
+
+// Klein venster van de quest helper: altijd bovenop, ook boven een game in een randloos venster
+async function openMini(title) {
+  const t = String(title || '').slice(0, 200);
+  if (!t || !port) return false;
+  const base = `http://localhost:${port}`, url = `${base}/#/questmini/${encodeURIComponent(t)}`;
+  if (mini) mini.destroy();
+  const file = path.join(USER, 'quest-window.json'), saved = await readJson(file, {});
+  // Staat de bewaarde plek nog op een scherm? (een losgekoppelde monitor mag het venster niet verstoppen)
+  const seen = Number.isFinite(saved.x) && Number.isFinite(saved.y) && screen.getAllDisplays().some(({ workArea: a }) => saved.x + 80 > a.x && saved.x < a.x + a.width - 80 && saved.y >= a.y - 10 && saved.y < a.y + a.height - 60);
+  const a = screen.getPrimaryDisplay().workArea, width = Math.min(720, Math.max(320, saved.width || 400));
+  const w = new BrowserWindow({
+    width, height: 360, x: seen ? saved.x : a.x + a.width - width - 24, y: seen ? saved.y : a.y + 24,
+    minWidth: 320, minHeight: 160, frame: false, show: false, maximizable: false, minimizable: false, fullscreenable: false, skipTaskbar: true,
+    title: `tick. ${t}`, icon: ICON, backgroundColor: '#0c1409',
+    webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false },
+  });
+  mini = w;
+  w.setAlwaysOnTop(true, 'screen-saver');
+  w.once('ready-to-show', () => w.showInactive());
+  w.webContents.setWindowOpenHandler(({ url: u }) => { if (/^https?:\/\//.test(u) && !isAppUrl(u, base)) shell.openExternal(u); return { action: 'deny' }; });
+  w.webContents.on('will-navigate', (e, u) => { if (!isAppUrl(u, base)) e.preventDefault(); });
+  w.on('close', () => { const b = w.getBounds(); fs.writeFile(file, JSON.stringify({ x: b.x, y: b.y, width: b.width })).catch(() => {}); });
+  w.on('closed', () => { if (mini === w) mini = null; });
+  w.loadURL(url);
+  return true;
 }
 
 function toggleOnTop() {
@@ -237,6 +265,18 @@ ipcMain.handle('tick:openBackups', async (_e, which) => {
 // Nieuw ontwerp: de vensterknoppen doorzichtig over het beeld in plaats van op een donker vlak (alleen Windows)
 ipcMain.handle('tick:overlay', (_e, clear) => {
   try { win?.setTitleBarOverlay?.(clear === true ? { color: '#00000000', symbolColor: '#FFFFFF', height: 44 } : { color: '#08090C', symbolColor: '#C4C9D1', height: 44 }); } catch { /* geen overlay op dit systeem */ }
+});
+ipcMain.handle('tick:quest', (_e, title) => openMini(title));
+ipcMain.handle('tick:quest:close', () => { mini?.close(); });
+ipcMain.handle('tick:quest:big', (_e, hash) => {
+  if (win && /^#\/quests\/[^/?#]+$/.test(String(hash))) win.webContents.executeJavaScript(`location.hash = ${JSON.stringify(String(hash))}`).catch(() => {});
+  show();
+  mini?.close();
+});
+ipcMain.handle('tick:quest:size', (_e, h) => {
+  if (!mini || !Number.isFinite(h)) return;
+  const b = mini.getBounds(), a = screen.getDisplayMatching(b).workArea, height = Math.round(Math.min(Math.max(h, 160), a.height - 20));
+  if (Math.abs(b.height - height) > 1) mini.setBounds({ ...b, y: Math.max(a.y, Math.min(b.y, a.y + a.height - height)), height });
 });
 ipcMain.handle('tick:ontop:get', () => !!win?.isAlwaysOnTop());
 // "Vraag AI": alleen een nieuwe chat in Claude of ChatGPT (zie isAiUrl), nooit een willekeurige URL van de pagina

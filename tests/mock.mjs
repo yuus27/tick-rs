@@ -82,7 +82,10 @@ const rs3Money = `<div class="mw-parser-output"><table class="mmg-table wikitabl
 <tr><td><a href="/w/Money_making_guide/Oak" title="Money making guide/Oak">Cutting oak logs</a></td><td>1,261,000</td><td>${mk('woodcutting',15)}</td><td></td><td></td><td>Gathering</td><td>Low</td><td>✓</td></tr>
 </table></div>`;
 
+import { QUICK as __QUICK } from './fixtures/quickguide.mjs';
 const pages = {
+  'The Old Mill': { html: __QUICK, sections: [] },
+  'The Old Mill/Quick guide': { html: __QUICK, sections: [] },
   'Money making guide/Killing Vorkath': { html: `<div class="mw-parser-output"><p>may refer to:</p><ul><li><a href="/w/Money_making_guide/Killing_Vorkath_(Toxic_blowpipe)" title="Money making guide/Killing Vorkath (Toxic blowpipe)">TBP</a></li><li><a href="/w/Money_making_guide/Killing_Vorkath_(Dragon_hunter_lance)" title="Money making guide/Killing Vorkath (Dragon hunter lance)">DHL</a></li></ul></div>`, sections: [] },
   'Money making guide/Killing Vorkath (Toxic blowpipe)': { html: `<div class="mw-parser-output"><table class="wikitable"><tr><th colspan="2">Requirements</th></tr><tr><th>Skills</th><td><ul><li>${sc('Ranged','90+')} , ${sc('Hitpoints','90+')} recommended</li><li>${sc('Defence','80+')} recommended</li></ul></td></tr><tr><th>Items</th><td>Toxic blowpipe</td></tr><tr><th>Quest</th><td><a href="/w/Dragon_Slayer_II" title="Dragon Slayer II">Dragon Slayer II</a></td></tr><tr><th>Other</th><td><ul><li>${sc('Construction','82+')} for an Ornate rejuvenation pool</li></ul></td></tr></table></div>`, sections: [] },
   'Money making guide/Killing Vorkath (Dragon hunter lance)': { html: `<div class="mw-parser-output"><table class="wikitable"><tr><th colspan="2">Requirements</th></tr><tr><th>Skills</th><td><ul><li>${sc('Attack','90+')} , ${sc('Strength','')} , ${sc('Hitpoints','')} recommended</li><li>${sc('Defence','85+')} recommended</li></ul></td></tr><tr><th>Quest</th><td><a href="/w/Dragon_Slayer_II" title="Dragon Slayer II">Dragon Slayer II</a></td></tr></table></div>`, sections: [] },

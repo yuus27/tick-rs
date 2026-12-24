@@ -364,6 +364,29 @@ try {
     if (errs.length) fail('beweegt mee', errs[0]);
     await lp.close(); for (const k of Object.keys(keep)) await put(k, keep[k] ?? (k === 'goals' ? [] : {}));
   }
+  // Quest helper: stappen afvinken, de hele quest, het kleine venster en de voortgang die bewaard blijft
+  {
+    await seed('rs3'); await put('questprog', {});
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const q = await ctx.newPage(), T = 'quest helper';
+    q.on('pageerror', (e) => fail(T, `JS-fout: ${String(e.message || e).slice(0, 200)}`));
+    const url = `${BASE}/#/quests/${encodeURIComponent('The Old Mill')}`;
+    const at = async (pg, sel, re, what) => { const ok = await pg.waitForFunction(([s, r]) => new RegExp(r).test(document.querySelector(s)?.textContent || ''), [sel, re], { timeout: 12000 }).catch(() => null); if (!ok) fail(T, what); };
+    await q.goto(url); await at(q, '.qh-hero p', '5 stappen', 'geen stappen gevonden');
+    await q.click('.qh-pack button').catch(() => fail(T, 'geen spullen om af te vinken'));
+    await q.click('.qh-hero .primary'); await at(q, '.qh-tx h1', 'Old Bramble', 'stap 1 opent niet');
+    if (await q.locator('.qh-tx .qh-chat li').count() !== 2) fail(T, 'chatkeuzes kloppen niet');
+    await q.keyboard.press('Enter'); await at(q, '.qh-k', 'Stap 2 van 5', 'Enter gaat niet naar de volgende stap');
+    const m = await ctx.newPage(); m.on('pageerror', (e) => fail(T, `JS-fout klein venster: ${String(e.message || e).slice(0, 200)}`));
+    await m.goto(`${BASE}/#/questmini/${encodeURIComponent('The Old Mill')}`); await at(m, '.qm header', 'Stap 2 van 5', 'klein venster begint niet op dezelfde stap');
+    await m.click('.qm .primary'); await at(q, '.qh-k', 'Stap 3 van 5', 'het grote venster loopt niet mee met het kleine');
+    await q.click('.qh-top button:text-is("Hele quest")'); await q.waitForSelector('.qh-all .ck');
+    if (await q.locator('.qh-all .ck').count() !== 5 || await q.locator('.qh-all .ck[aria-pressed=true]').count() !== 2) fail(T, 'de hele quest klopt niet');
+    await q.click('.qh-all .ck >> nth=4'); await q.click('.qh-gap .btn').catch(() => fail(T, 'geen vraag over de stappen ervoor'));
+    await q.waitForTimeout(700);
+    if (Object.values((await api('/api/store/questprog')).body || {})[0]?.['the old mill']?.d?.length !== 5) fail(T, 'de voortgang wordt niet bewaard');
+    await ctx.close(); await put('questprog', {});
+  }
   // Boss prep: stijl kiezen, gear afvinken en een drop in je collection zetten blijft bewaard
   {
     await seed('rs3'); await put('rs3log', {}); await put('gear', {});

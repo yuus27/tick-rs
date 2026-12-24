@@ -23,13 +23,16 @@ import './theme-v2.css';
 import './theme-v3.css';
 import App from './App.jsx';
 import { AppProvider } from './lib/store.jsx';
+import QuestMini from './components/v3/QuestMini.jsx';
 
 if (window.tick?.desktop) document.documentElement.classList.add('desktop');
 
+// Het kleine venster van de quest helper draait los: geen tweede store, geen dubbele meldingen
+const mini = window.location.hash.match(/^#\/questmini\/([^?]+)/);
+if (mini) document.documentElement.classList.add('mini');
+
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <AppProvider>
-      <App />
-    </AppProvider>
+    {mini ? <QuestMini title={decodeURIComponent(mini[1])} /> : <AppProvider><App /></AppProvider>}
   </React.StrictMode>,
 );

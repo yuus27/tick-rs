@@ -2,24 +2,29 @@
 import { fits, scoreOf } from './rs3gear.js';
 
 export const CORE = ['head', 'torso', 'legs', 'hands', 'feet'];
-export const DOLL = ['head', 'torso', 'legs', 'hands', 'feet', 'back', 'ring', 'ammo'];
+export const DOLL = ['head', 'torso', 'legs', 'hands', 'feet', 'back', 'neck', 'ring', 'pocket', 'sigil', 'ammo'];
 const plus = (n) => / \+ ?\d/.test(n);
 const family = (n) => String(n || '').toLowerCase().replace(/ \(.*\)$/, '').split(' ').slice(0, 2).join(' ');
 const first = (n) => String(n || '').toLowerCase().split(/[ ']/)[0];
 
 // Het beste per slot uit wat je hebt afgevinkt (en kunt dragen)
-export function ownedBest(items, style, owned, can) {
+export function ownedBest(items, style, owned, can, wear = {}) {
   const out = {};
   if (!owned?.size) return out;
   for (const it of items) {
     if (!owned.has(it.n) || !['power', 'tank', 'hybrid'].some((a) => fits(it, style, a)) || !can(it)) continue;
+    // Koos je zelf wat je draagt, dan gaat dat voor
+    if (wear[it.s] === it.n) { out[it.s] = it; continue; }
+    if (out[it.s] && wear[it.s] === out[it.s].n) continue;
     if (!out[it.s] || scoreOf(it, style) > scoreOf(out[it.s], style)) out[it.s] = it;
   }
   return out;
 }
 
 // Welk wapen laat je zien: tweehandig, of main hand met off-hand. have = zelf afgevinkt
-export function weaponSlots(at) {
+export function weaponSlots(at, hand = null) {
+  if (hand === '2h' && at['2h']) return ['2h'];
+  if (hand === 'dual' && at.mh) return ['mh', at.ohw ? 'ohw' : 'oh'].filter((k) => at[k]);
   const two = at['2h']?.d ?? 0, dual = (at.mh?.d ?? 0) + (at.ohw?.d ?? 0);
   if (at['2h'] && two >= dual) return ['2h'];
   return at.mh ? ['mh', at.ohw ? 'ohw' : 'oh'].filter((k) => at[k]) : [];

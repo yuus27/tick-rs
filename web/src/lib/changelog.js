@@ -3,6 +3,11 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.36.1', title: 'Gear heeft nu alle slots', items: [
+    { icon: 'shield', text: 'Gear in RS3 toont nu ook je necklace, ring, pocket, sigil en ammo. Klik op een leeg slot en kies wat je draagt, dan rekent tick. je volgende stap vanaf dat item.', to: '#/gear' },
+    { icon: 'check', text: 'Ook je wapen en armour kun je nu zelf kiezen, met "Ik draag iets anders".', to: '#/gear' },
+    { icon: 'star', text: 'Gear liet soms een skill cape zien die je nog niet kunt dragen. tick. leest de eisen van capes nu goed. Wapens die alleen in Daemonheim werken, raadt Gear niet meer aan.', to: '#/gear' },
+  ] },
   { v: '0.36.0', title: 'tick. beweegt met je mee, en alle bosses staan erin', items: [
     { icon: 'spark', text: 'In RS3 volgt je startscherm wat je doet. Versla je een boss, dan telt hij je kills. Train je een skill, dan zie je je levels oplopen. Je hoeft niets in te vullen.', to: '#/' },
     { icon: 'star', text: 'Een nieuw level laat meteen zien wat je ermee kunt: een quest, een boss, een Slayer task of een nieuwe tier. Komt er niets vrij, dan zegt tick. dat ook, met het level waarop het wel zover is.', to: '#/' },

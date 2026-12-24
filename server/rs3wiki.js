@@ -52,7 +52,9 @@ export function compactRecipe(row) {
 }
 const cap = (s) => { const t = String(s || '').trim(); return t ? t[0].toUpperCase() + t.slice(1) : ''; };
 
-const SLOT = { head: 'head', torso: 'torso', legs: 'legs', hands: 'hands', feet: 'feet', back: 'back', ring: 'ring', ammo: 'ammo', 'main hand weapon': 'mh', 'off-hand weapon': 'ohw', '2h weapon': '2h', 'off-hand': 'oh' };
+const SLOT = { head: 'head', torso: 'torso', legs: 'legs', hands: 'hands', feet: 'feet', back: 'back', ring: 'ring', ammo: 'ammo', neck: 'neck', pocket: 'pocket', sigil: 'sigil', 'main hand weapon': 'mh', 'off-hand weapon': 'ohw', '2h weapon': '2h', 'off-hand': 'oh' };
+// Sieraden, boeken en sigils hebben op de wiki geen tier: daar tellen de bonussen
+const NO_TIER = new Set(['neck', 'ring', 'pocket', 'sigil']);
 const BAD_VERSION = /broken|degraded|inactive|uncharged|damaged|0%|\(deg\)|historical|beta/i;
 
 // Draag-eisen uit de infobox: <span class="skillreq" data-skill="Ranged" data-level="70">, plus links naar quests
@@ -61,9 +63,15 @@ export function reqsOf(json) {
   const t = String(j?.requirements || '');
   if (!t) return {};
   const r = [...t.matchAll(/data-skill="([^"]+)"\s+data-level="(\d+)"/g)].map((m) => [m[1], Number(m[2])]);
-  const rest = t.replace(/<span class="skillreq"[\s\S]*?<\/span>/g, '');
-  const q = [...rest.matchAll(/\[\[([^\]|#]+)/g)].map((m) => m[1].trim()).filter((x) => !/^(File|Category):/i.test(x) && !/cape/i.test(x));
-  return { ...(r.length ? { r } : {}), ...(q.length ? { q } : {}) };
+  const all = r.find(([s]) => s === 'skills');
+  let rest = t.replace(/<span class="skillreq"[\s\S]*?<\/span>/g, '');
+  // Capes schrijven hun eis als "99" met een plaatje van de skill erachter (soms meer skills bij één getal)
+  rest = rest.replace(/(\d+)((?:\s*,?\s*\[\[File:[^\]]*?-icon\.png[^\]]*\]\])+)/g, (m, l, icons) => { for (const i of icons.matchAll(/File:([^\]|]+?)-icon\.png/g)) r.push([i[1].trim(), Number(l)]); return ''; });
+  // Wat tick. niet kan nagaan, hoort er eerlijk bij te staan
+  const x = all ? `alle skills op ${all[1]}` : /all quests/i.test(rest) ? 'alle quests' : /click for details|see below|respective skill/i.test(rest) ? 'een lijst met eisen op de wiki' : null;
+  const q = [...rest.matchAll(/\[\[([^\]|#]+)/g)].map((m) => m[1].trim()).filter((x) => !/^(File|Category):/i.test(x) && !/cape/i.test(x) && !x.startsWith('#'));
+  const own = r.filter(([s]) => s !== 'skills');
+  return { ...(own.length ? { r: own } : {}), ...(q.length ? { q } : {}), ...(x ? { x } : {}) };
 }
 
 // Uitrusting: één rij per item (de bruikbare versie), met stats
@@ -72,18 +80,20 @@ export function compactGear(rows) {
   for (const r of rows) {
     const slot = SLOT[r.equipment_slot];
     const tier = num(r.equipment_tier);
-    if (!slot || !tier || r.is_cosmetic_recolour != null) continue;
+    if (!slot || (!tier && !NO_TIER.has(slot)) || r.is_cosmetic_recolour != null) continue;
     const cls = r.combat_class || 'none';
     const sub = String(r.page_name_sub || '');
     const bad = BAD_VERSION.test(sub.split('#')[1] || '');
     const cur = byName.get(r.page_name);
+    // Dezelfde pagina komt vaker terug; is één versie te verhandelen, dan geldt dat voor het item
+    if (cur && has(r['infobox_item.tradeable'])) cur.it.tr = 1;
     if (cur && (!cur.bad || bad)) continue;
     let type = r.equipment_type;
     if (type && typeof type === 'object') type = Object.values(type)[0];
     byName.set(r.page_name, {
       bad,
       it: {
-        n: r.page_name, s: slot, c: cls, t: tier, ty: type || '',
+        n: r.page_name, s: slot, c: cls, t: tier || 0, ty: type || '',
         d: num(r.weapon_damage) || 0, a: num(r.weapon_accuracy) || 0, ar: num(r.equipment_armour) || 0, lp: num(r.equipment_life_points) || 0,
         b: [num(r.strength_bonus) || 0, num(r.ranged_bonus) || 0, num(r.magic_bonus) || 0, num(r.necromancy_bonus) || 0, num(r.prayer_bonus) || 0],
         sp: num(r.weapon_attack_speed) || 0,
@@ -422,9 +432,10 @@ export function setupRs3Wiki({ app, wrap, UpstreamError, api, dataDir, root = nu
       return { recipes: rows.map(compactRecipe).filter(Boolean) };
     },
     gear: async () => {
-      const tierOk = "where({'infobox_bonuses.equipment_tier','>=',1})";
+      const wear = (p) => `where(bucket.Or({'${p}equipment_tier','>=',1},${[...NO_TIER].map((s) => `{'${p}equipment_slot','${s}'}`).join(',')}))`;
+      const tierOk = wear('infobox_bonuses.');
       const [bon, drops, shops, quests, usage, rec] = await Promise.all([
-        all("bucket('infobox_bonuses').join('infobox_item','page_name','infobox_item.page_name').select('page_name','page_name_sub','equipment_slot','equipment_type','combat_class','equipment_tier','weapon_damage','weapon_accuracy','equipment_armour','equipment_life_points','weapon_attack_speed','strength_bonus','ranged_bonus','magic_bonus','necromancy_bonus','prayer_bonus','degradation_charges','is_cosmetic_recolour','json','infobox_item.tradeable').where({'equipment_tier','>=',1})"),
+        all(`bucket('infobox_bonuses').join('infobox_item','page_name','infobox_item.page_name').select('page_name','page_name_sub','equipment_slot','equipment_type','combat_class','equipment_tier','weapon_damage','weapon_accuracy','equipment_armour','equipment_life_points','weapon_attack_speed','strength_bonus','ranged_bonus','magic_bonus','necromancy_bonus','prayer_bonus','degradation_charges','is_cosmetic_recolour','json','infobox_item.tradeable').${wear('')}`),
         all(`bucket('dropsline').join('infobox_bonuses','item_name','infobox_bonuses.page_name').select('page_name','item_name','drop_json').${tierOk}`),
         all(`bucket('storeline').join('infobox_bonuses','sold_item','infobox_bonuses.page_name').select('page_name','sold_item','store_buy_price','store_currency','is_historical').${tierOk}`),
         all("bucket('quest_rewards').select('page_name','rewards')"),
@@ -558,7 +569,7 @@ export function setupRs3Wiki({ app, wrap, UpstreamError, api, dataDir, root = nu
   };
 
   // Versie per dataset: verandert de vorm, dan begint de cache opnieuw (clues v2: paginanaam en kaartplaatje erbij)
-  const VERSION = { clues: 2, bosses: 2, prep: 2 };
+  const VERSION = { clues: 2, bosses: 2, prep: 2, gear: 2 };
   // Updates verouderen snel: na een uur eerst ophalen, en alleen bij een storing de oude tonen
   const FRESH = { updates: 3600e3 };
   const file = (name) => path.join(dir, `rs3-${name}${VERSION[name] ? `-v${VERSION[name]}` : ''}.json`);

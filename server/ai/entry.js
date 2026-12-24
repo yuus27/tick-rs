@@ -236,7 +236,7 @@ async function ctxOf(game, player) {
 }
 
 // ---------- gear-advies ----------
-const SLOT_NAMES = { '2h': 'two-handed', mh: 'main-hand', ohw: 'off-hand weapon', oh: 'shield/defender', head: 'head', torso: 'body', legs: 'legs', hands: 'hands', feet: 'feet', back: 'cape', ring: 'ring', ammo: 'ammo' };
+const SLOT_NAMES = { '2h': 'two-handed', mh: 'main-hand', ohw: 'off-hand weapon', oh: 'shield/defender', head: 'head', torso: 'body', legs: 'legs', hands: 'hands', feet: 'feet', back: 'cape', neck: 'necklace', ring: 'ring', pocket: 'pocket', sigil: 'sigil', ammo: 'ammo' };
 export async function rs3GearAdvice(player, { style = null, armour = null, sources = null, canOnly = null, slots = null } = {}) {
   const ctx = await ctxOf('rs3', player);
   const saved = ((await storeGet('gear')) || {}).rs3 || {};
@@ -252,12 +252,13 @@ export async function rs3GearAdvice(player, { style = null, armour = null, sourc
     questDone: (q) => questStatus(ctx.questMap, q) === 'done',
     price: (n) => gePrice(book, n), cost: (r) => recipeCost(r, book), upkeep: (u) => usagePerHour(u, book, { inv }),
   });
-  const plan = gearPlan(enriched);
+  const plan = gearPlan(enriched, ctx.levels);
   const up = gearUpkeep(plan);
   const fmt = (x) => (!x ? null : {
     item: x.n, tier: x.t, damage: x.d > 0 ? r0(x.d) : undefined, bonus: x.bonus || undefined,
     requirements: x.req.map((r) => `${r.level} ${r.skill} (you: ${ctx.levels[r.skill] || 1})`),
     questsNeeded: x.questsNeeded.length ? x.questsNeeded.map((q) => `${q.q}${q.done ? ' (done)' : ' (not done)'}`) : undefined,
+    otherRequirement: x.x || undefined,
     canWearNow: !x.missing.length,
     sources: Object.keys(x.src).filter((k) => x.src[k]),
     cheapest: x.cost != null ? { gp: r0(x.cost), how: x.costHow || 'GE' } : undefined,

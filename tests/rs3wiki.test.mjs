@@ -141,3 +141,28 @@ test('progressie: GP, doelen en drops per periode', async () => {
   const t = threeWay({ cur: 200, prev: 100 }, 250, (a, b) => b - a);
   assert.deepEqual(t, { cur: 51, soFar: 50, prev: 100 });
 });
+
+test('gear: eisen van capes, sieraden zonder tier en wat je echt kunt krijgen', async () => {
+  const { reqsOf, compactGear } = await import('../server/rs3wiki.js');
+  const { extraPlan, gearPlan } = await import('../web/src/lib/rs3gear.js');
+  const { ownedBest, weaponSlots } = await import('../web/src/lib/gearset.js');
+  const ic = (s) => `[[File:${s}-icon.png|21x21px|link=${s}|alt=${s}]]`;
+  assert.deepEqual(reqsOf({ requirements: `99 ${ic('Attack')}` }), { r: [['Attack', 99]] });
+  assert.deepEqual(reqsOf({ requirements: `99 ${ic('Invention')}, 80 ${ic('Crafting')}, 80 ${ic('Smithing')}` }).r, [['Invention', 99], ['Crafting', 80], ['Smithing', 80]]);
+  assert.deepEqual(reqsOf({ requirements: `99 ${ic('Attack')} ${ic('Defence')}` }).r, [['Attack', 99], ['Defence', 99]]);
+  assert.equal(reqsOf({ requirements: 'All <span class="skillreq" data-skill="skills" data-level="99">99</span>' }).x, 'alle skills op 99');
+  assert.equal(reqsOf({ requirements: '[[#Requirements|Click for details]]' }).x, 'een lijst met eisen op de wiki');
+  assert.deepEqual(reqsOf({ requirements: 'None' }), {});
+  const row = (n, slot, b, x = {}) => ({ page_name: n, page_name_sub: n, equipment_slot: slot, combat_class: 'none', strength_bonus: b, necromancy_bonus: b, ...x });
+  const l = compactGear([row('Amulet of fury (t)', 'neck', 39.1), row('Amulet of fury (t)', 'neck', 39.1, { 'infobox_item.tradeable': '' }), row('Gele muts', 'head', 0)]);
+  assert.deepEqual([l.length, l[0].s, l[0].t, l[0].tr], [1, 'neck', 0, 1]);
+  const it = (n, bonus, price, x = {}) => ({ n, s: 'neck', c: 'none', t: 0, bonus, b: [bonus, 0, 0, bonus, 0], ar: 0, price, cost: price, missing: [], make: [], shops: [], drops: [], quests: [], ...x });
+  const L = [it('Fury', 37, 2e6), it('Souls', 48, 36e6), it('Duur', 47, 90e6), it('Blood', 46, null, { drops: [{ m: 'Edimmu' }] }), it('Cape van 99', 60, 1, { missing: [{ skill: 'Attack', level: 99 }] })];
+  assert.equal(extraPlan(L, {}).fit.n, 'Fury'); // zonder cash: iets betaalbaars, nooit iets wat je nog niet mag dragen
+  assert.equal(extraPlan(L, {}, { cash: 40e6 }).fit.n, 'Souls');
+  assert.deepEqual(extraPlan(L, {}, { have: L[0] }).ups.map((x) => x.n), ['Souls', 'Blood']);
+  assert.equal(gearPlan(L.map((x) => ({ ...x, score: x.bonus })), {}).neck.now.n, 'Fury');
+  // Wat je zelf koos gaat voor het item met meer bonus
+  const own = new Set(['Fury', 'Souls']); assert.equal(ownedBest(L, 'melee', own, () => true).neck.n, 'Souls'); assert.equal(ownedBest(L, 'melee', own, () => true, { neck: 'Fury' }).neck.n, 'Fury');
+  assert.deepEqual(weaponSlots({ '2h': { d: 9 }, mh: { d: 1 } }, 'dual'), ['mh']);
+});

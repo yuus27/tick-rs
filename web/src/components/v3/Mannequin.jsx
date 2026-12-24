@@ -4,7 +4,7 @@ import { useApp, acctKey } from '../../lib/store.jsx';
 import { useAsync } from '../../lib/api.js';
 import { usePriceBook } from '../../lib/pricebook.js';
 import { rs3Data, gePrice, recipeCost } from '../../lib/rs3cost.js';
-import { enrichGear, gearPlan, reqOf } from '../../lib/rs3gear.js';
+import { enrichGear, gearPlan, extraPlan, reqOf, fits, scoreOf, EXTRA, WEAPON, BONUS_IDX, usableHere } from '../../lib/rs3gear.js';
 import { ownedBest, weaponSlots, nextSet, setCost, setImage, CORE, DOLL } from '../../lib/gearset.js';
 import { bestStyle } from '../../lib/bosses.js';
 import { questStatus } from '../../lib/wiki.js';
@@ -17,10 +17,11 @@ import { ErrorBox, Skel } from '../ui.jsx';
 import { hideImg } from './TopNav.jsx';
 
 const STYLES = [['melee', 'Melee'], ['ranged', 'Ranged'], ['magic', 'Magic'], ['necromancy', 'Necromancy']];
-const LABEL = { '2h': 'wapen', mh: 'main hand', ohw: 'off-hand', oh: 'shield', head: 'helm', torso: 'body', legs: 'legs', hands: 'gloves', feet: 'boots', back: 'cape', ring: 'ring', ammo: 'ammo' };
-const POS = { head: [84, 9], torso: [88, 30], legs: [88, 53], feet: [84, 76], back: [15, 9], mh: [11, 31], '2h': [11, 31], ohw: [11, 54], oh: [11, 54], hands: [15, 77], ring: [28, 94], ammo: [70, 95] };
+const LABEL = { '2h': 'wapen', mh: 'main hand', ohw: 'off-hand', oh: 'shield', head: 'helm', torso: 'body', legs: 'legs', hands: 'gloves', feet: 'boots', back: 'cape', neck: 'necklace', ring: 'ring', pocket: 'pocket item', sigil: 'sigil', ammo: 'ammo' };
+const HET = new Set(['2h', 'oh', 'pocket']);
+const POS = { back: [10, 8], mh: [10, 29], '2h': [10, 29], ohw: [10, 50], oh: [10, 50], hands: [10, 71], ring: [10, 92], head: [90, 8], neck: [90, 29], torso: [90, 50], legs: [90, 71], feet: [90, 92], pocket: [30, 95], sigil: [50, 95], ammo: [70, 95] };
 const ALL = { ge: true, make: true, drop: true, shop: true, quest: true };
-const req = (l) => l.map((r) => (r.quest ? r.quest : `${r.skill} ${r.level}`));
+const req = (l) => l.map((r) => (r.other ? r.other : r.quest ? r.quest : `${r.skill} ${r.level}`));
 const and = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} en ${l[l.length - 1]}` : l[0] || '');
 
 export function ItemImg({ name }) {
@@ -39,9 +40,25 @@ function how(x) {
   if (x.drops[0]) return `Drop van ${x.drops[0].m}.`;
   return '';
 }
+const one = (v) => v.toLocaleString('nl-NL', { maximumFractionDigits: 1 });
+// Wat doet hij? Sieraden en capes hebben geen tier die iets zegt, dus daar noemen we de bonussen.
+const stats = (x, style) => [x.b?.[BONUS_IDX[style]] > 0 && `+${one(x.b[BONUS_IDX[style]])} damage bonus`, x.b?.[4] > 0 && `+${one(x.b[4])} prayer`, x.ar > 0 && `${one(x.ar)} armour`].filter(Boolean);
+
+// Kies wat je echt draagt: alles voor dit slot dat bij je stijl en levels past
+function Choose({ slot, style, items, owned, levels, onPick, onClear, cur }) {
+  const [q, setQ] = useState('');
+  const t = q.trim().toLowerCase(), slots = slot === '2h' || slot === 'mh' ? ['2h', 'mh'] : slot === 'ohw' || slot === 'oh' ? ['ohw', 'oh'] : [slot];
+  const list = useMemo(() => items.filter((x) => slots.includes(x.s) && ['power', 'tank', 'hybrid'].some((a) => fits(x, style, a)) && reqOf(x, style).every((r) => (levels[r.skill] || 1) >= r.level) && usableHere(x) && (t || !/\((?:red|blue|yellow|green|purple|pink|black|white|or)\)/.test(x.n)) && (t ? x.n.toLowerCase().includes(t) : !EXTRA.has(x.s) || slot === 'ammo' || slot === 'sigil' || x.b?.[BONUS_IDX[style]] > 0))
+    .sort((a, b) => owned.has(b.n) - owned.has(a.n) || scoreOf(b, style) - scoreOf(a, style)), [items, slot, style, levels, owned, t]); // eslint-disable-line react-hooks/exhaustive-deps
+  return (
+    <div className="mq-choose"><input className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Zoek je ${LABEL[slot]}`} aria-label={`Zoek je ${LABEL[slot]}`} />
+      <ul>{list.slice(0, 40).map((x) => <li key={x.n}><button type="button" aria-pressed={cur === x.n} onClick={() => onPick(x)}><ItemImg name={x.n} /><b>{x.n}</b><small>{EXTRA.has(x.s) && slot !== 'ammo' ? stats(x, style)[0] || 'Geen damage bonus' : `Tier ${x.t}`}</small></button></li>)}</ul>
+      {!list.length && <p>Niets gevonden dat je met jouw levels kunt dragen.</p>}{onClear && <button type="button" className="btn sm" onClick={onClear}>Ik draag hier niets</button>}</div>
+  );
+}
 
 export default function Mannequin({ children }) {
-  const { gear, update, levels: lv, questMap, rsn, rs3log, goals, toast } = useApp();
+  const { gear, update, levels: lv, questMap, rsn, rs3log, goals, wealth, toast } = useApp();
   const levels = lv || {}, cfg = gear?.rs3 || {}, key = acctKey('rs3', rsn);
   const best = bestStyle(levels)[0].toLowerCase();
   const [pick, setPick] = useState(null);
@@ -52,18 +69,24 @@ export default function Mannequin({ children }) {
   const own = rs3log?.[key]?.own, crafted = rs3log?.[key]?.necroCrafted;
   const owned = useMemo(() => new Set([...(own || []), ...(crafted || [])]), [own, crafted]);
   const [view, setView] = useState('nu'), [sel, setSel] = useState(null);
+  const [choose, setChoose] = useState(false);
+  const wear = cfg.wear?.[style], cash = wealth?.[key]?.cash ?? null;
   const m = useMemo(() => {
     if (!data.data || !book.data) return null;
     const done = (q) => questStatus(questMap, q) === 'done';
     const e = enrichGear(data.data, { style, armour, srcOn: ALL, levels, questDone: done, price: (n) => gePrice(book.data, n), cost: (r) => recipeCost(r, book.data), upkeep: () => null });
-    const plan = gearPlan(e), mine = ownedBest(data.data.items, style, owned, (it) => reqOf(it, style).every((r) => (levels[r.skill] || 1) >= r.level));
-    const at = {};
-    for (const k of Object.keys(LABEL)) at[k] = mine[k] || plan[k]?.now || null;
+    const plan = gearPlan(e, levels), mine = ownedBest(data.data.items, style, owned, (it) => reqOf(it, style).every((r) => (levels[r.skill] || 1) >= r.level), wear);
+    const at = {}, by = new Map(e.map((x) => [x.n, x]));
+    // Bij capes en sieraden gokt tick. niet wat je draagt: dat kies je zelf. De stappen rekenen vanaf jouw keuze.
+    for (const k of Object.keys(LABEL)) {
+      at[k] = mine[k] || (EXTRA.has(k) ? null : plan[k]?.now) || null;
+      if (EXTRA.has(k) && k !== 'ammo') { const l = e.filter((x) => x.s === k), have = mine[k] ? by.get(mine[k].n) || { ...mine[k], bonus: mine[k].b?.[BONUS_IDX[style]] || 0, missing: [] } : null; plan[k] = extraPlan(l, levels, { have, cash }); }
+    }
     return { plan, mine, at, next: nextSet(e, at, style) };
-  }, [data.data, book.data, style, armour, levels, questMap, owned]);
+  }, [data.data, book.data, style, armour, levels, questMap, owned, wear, cash]);
   useScene(skillScene(style === 'melee' ? 'Attack' : STYLES.find(([k]) => k === style)[1]) || placeScene('rs3', 'avontuur'));
   const empty = m && !CORE.some((k) => m.at[k]);
-  useEffect(() => { setSel(null); setView(empty ? 'volgende' : 'nu'); }, [style, armour, empty]);
+  useEffect(() => { setSel(null); setChoose(false); setView(empty ? 'volgende' : 'nu'); }, [style, armour, empty]);
 
   const pickers = (
     <div className="row wrap" style={{ gap: '10px 34px' }}>
@@ -75,16 +98,25 @@ export default function Mannequin({ children }) {
 
   const show = {};
   for (const k of Object.keys(LABEL)) show[k] = (view === 'volgende' && m.next?.items[k]) || m.at[k];
-  const slots = [...weaponSlots(show), ...DOLL].filter((k) => show[k]);
-  const cur = slots.includes(sel) ? sel : slots[0], x = show[cur], p = m.plan[cur];
+  const hasAmmo = data.data.items.some((i) => i.s === 'ammo' && fits(i, style, armour));
+  const slots = [...weaponSlots(show, view === 'nu' ? wear?.hand : null), ...DOLL.filter((k) => show[k] || (EXTRA.has(k) && (k !== 'ammo' || hasAmmo)))];
+  const cur = slots.includes(sel) ? sel : slots[0], x = show[cur], p = m.plan[cur], extra = EXTRA.has(cur), now = extra || view === 'nu';
   // Heb je zelf iets afgevinkt terwijl je al beter kunt dragen, dan is dat de volgende stap
   const mine = x && m.mine[cur]?.n === x.n, better = mine && p?.now && p.now.t > x.t ? p.now : null;
-  const up = view === 'nu' && x ? better || m.next?.items[cur] || p?.ups.find((u) => u.t > x.t && !/ \+ ?\d/.test(u.n)) || null : null;
-  const full = view === 'volgende' ? m.next?.items[cur] : null;
+  const up = view === 'nu' && x && !extra ? better || m.next?.items[cur] || p?.ups.find((u) => u.t > x.t && !/ \+ ?\d/.test(u.n)) || null : null;
+  const ups = extra ? [...(!x && p?.fit ? [p.fit] : []), ...(p?.ups || [])].slice(0, 3) : up ? [up] : [];
+  const full = view === 'volgende' && !extra ? m.next?.items[cur] : null;
   const list = m.next ? Object.entries(m.next.items).filter(([k]) => CORE.includes(k) || weaponSlots({ ...m.at, ...m.next.items }).includes(k)).map(([, v]) => v) : [];
   const cost = setCost(list, levels), low = cost.need.filter((r) => r.have < r.level), craft = cost.craft.filter((r) => r.have < r.level);
   const img = setImage(show.torso?.n);
   const toggleOwn = (n) => update('rs3log', (all) => { const c = (all || {})[key] || {}, l = c.own || []; return { ...(all || {}), [key]: { ...c, own: l.includes(n) ? l.filter((y) => y !== n) : [...l, n] } }; });
+  const pickWear = (it) => {
+    set({ style, tab: 'advisor', wear: { ...(cfg.wear || {}), [style]: { ...(wear || {}), [it.s]: it.n, ...(WEAPON.has(it.s) || it.s === 'oh' ? { hand: it.s === '2h' ? '2h' : 'dual' } : {}) } } });
+    if (!owned.has(it.n)) toggleOwn(it.n);
+    setChoose(false); setSel(it.s);
+  };
+  // Leeg maken: alles wat je voor dit slot in deze stijl had aangevinkt gaat eraf
+  const clearSlot = () => { const names = new Set(data.data.items.filter((i) => i.s === cur && owned.has(i.n) && ['power', 'tank', 'hybrid'].some((a) => fits(i, style, a))).map((i) => i.n)); update('rs3log', (all) => { const c = (all || {})[key] || {}; return { ...(all || {}), [key]: { ...c, own: (c.own || []).filter((n) => !names.has(n)) } }; }); setChoose(false); };
   const setGoal = () => {
     const title = `Tier ${m.next.tier} gear voor ${STYLES.find(([k]) => k === style)[1]}`;
     if ((goals || []).some((g) => g.game === 'rs3' && g.type === 'plan' && g.title === title && !g.doneAt)) { toast('Dit doel staat al bij je Goals', 'info'); return; }
@@ -98,16 +130,19 @@ export default function Mannequin({ children }) {
       <div className="mq-grid">
         <div className="mq-doll">
           {img && <img key={img} className="who" src={wikiFile('rs3', img)} alt={`Personage met ${show.torso.n} aan`} referrerPolicy="no-referrer" onError={hideImg} />}
-          {slots.map((k) => <button key={k} type="button" aria-pressed={k === cur} aria-label={`${LABEL[k]}: ${show[k].n}`} title={show[k].n} style={{ left: `${POS[k][0]}%`, top: `${POS[k][1]}%` }} onClick={() => setSel(k)}><ItemImg name={show[k].n} />{owned.has(show[k].n) && <i aria-hidden="true">✓</i>}</button>)}
+          {slots.map((k) => <button key={k} type="button" aria-pressed={k === cur} aria-label={show[k] ? `${LABEL[k]}: ${show[k].n}` : `${LABEL[k]}: kies wat je draagt`} title={show[k]?.n || `Kies je ${LABEL[k]}`} className={show[k] ? '' : 'leeg'} style={{ left: `${POS[k][0]}%`, top: `${POS[k][1]}%` }} onClick={() => { setSel(k); setChoose(false); }}>{show[k] ? <ItemImg name={show[k].n} /> : <span>{LABEL[k].replace(' item', '')}</span>}{show[k] && owned.has(show[k].n) && <i aria-hidden="true">✓</i>}</button>)}
         </div>
         <div className="mq-info">
           {m.next && <div className="wst-pick" role="group" aria-label="Welke set">{!empty && <button type="button" aria-pressed={view === 'nu'} onClick={() => setView('nu')}>{Object.keys(m.mine).length ? 'Wat je nu draagt' : 'Wat je nu kunt dragen'}</button>}<button type="button" aria-pressed={view === 'volgende'} onClick={() => setView('volgende')}>Tier {m.next.tier}</button></div>}
           {x ? <><h1>{x.n}</h1>
-            {view === 'nu' && <p>{mine ? `Dit heb je, tier ${x.t}.` : up ? `Tier ${x.t}, het beste wat je nu kunt dragen.` : `Tier ${x.t}. Beter bestaat er niet in deze stijl.`}</p>}
+            {extra && cur !== 'ammo' ? <p>Dit heb je. {stats(x, style).join(', ') || 'Geen damage bonus'}.</p> : now && <p>{mine ? `Dit heb je, tier ${x.t}.` : up ? `Tier ${x.t}, het beste wat je nu kunt dragen.` : `Tier ${x.t}. Beter bestaat er niet in deze stijl.`}</p>}
             {full && <p>{full.missing.length ? `Je mist nog ${and(req(full.missing))}.` : 'Je kunt hem nu al dragen.'} {how(full)}</p>}
-            {up && <div className="mq-up"><ItemImg name={up.n} /><div><span>{better ? 'Dit kun je nu al dragen' : 'Hierna'}</span><b>{up.n}</b><p>{up.missing.length ? `Je mist nog ${and(req(up.missing))}. ` : ''}{how(up)}</p></div></div>}
-            <div className="row wrap" style={{ gap: 10 }}><button type="button" className="btn" aria-pressed={owned.has(x.n)} onClick={() => toggleOwn(x.n)}>{owned.has(x.n) ? '✓ Heb ik' : 'Dit heb ik'}</button><a className="btn" href={href('wiki', x.n)}>Open op de wiki</a></div></>
-            : <h1>Nog geen gear gevonden</h1>}
+            <div className="row wrap" style={{ gap: 10 }}><button type="button" className="btn" aria-pressed={owned.has(x.n)} onClick={() => toggleOwn(x.n)}>{owned.has(x.n) ? '✓ Heb ik' : 'Dit heb ik'}</button>{now && <button type="button" className="btn" aria-expanded={choose} onClick={() => setChoose(!choose)}>Ik draag iets anders</button>}<a className="btn" href={href('wiki', x.n)}>Open op de wiki</a></div></>
+            : extra ? <><h1>Welk{HET.has(cur) ? '' : 'e'} {LABEL[cur]} draag je?</h1><p>tick. kan niet zien wat je aan hebt. Kies hem één keer, dan rekent Gear daarmee.</p></> : <h1>Nog geen gear gevonden</h1>}
+          {now && cur && (choose || !x) && <Choose key={`${style}${cur}`} slot={cur} style={style} items={data.data.items} owned={owned} levels={levels} onPick={pickWear} onClear={mine && extra ? clearSlot : null} cur={x?.n} />}
+          {!choose && ups.map((u, i) => <div key={u.n} className={`mq-up ${i ? 'sm' : ''}`}><ItemImg name={u.n} /><div>{!i && <span>{better ? 'Dit kun je nu al dragen' : !x ? 'Een goede om mee te beginnen' : extra && cash != null && u.price != null && u.price <= cash ? 'Hierna, dit past bij je cash' : 'Hierna'}</span>}<b>{u.n}</b><p>{extra && cur !== 'ammo' ? `${stats(u, style)[0]}. ` : ''}{u.missing.length ? `Je mist nog ${and(req(u.missing))}. ` : ''}{how(u)}</p></div></div>)}
+          {!choose && extra && x && !ups.length && cur !== 'ammo' && cur !== 'sigil' && <p>Beter dan deze vindt tick. niet op damage bonus.</p>}
+          {extra && !choose && ['neck', 'ring', 'pocket', 'back'].includes(cur) && ups.length > 0 && <p className="wst-small">tick. vergelijkt op damage bonus. Speciale effecten tellen hierin niet mee.</p>}
           {m.next && list.length > 0 && <div className="mq-set"><h2>De hele tier {m.next.tier} set</h2>
             <p>{cost.buy != null ? <><strong>Kopen kost {short(cost.buy)} GP.</strong> </> : cost.make == null ? 'Niet van elk stuk is een prijs bekend. Een deel is een drop of beloning. ' : ''}{cost.make != null && <>Zelf maken kost {short(cost.make)} GP aan materialen{craft.length ? `, met ${and(craft.map((r) => `${r.skill} ${r.level}`))}` : ', en je hebt de levels'}. </>}{low.length || cost.quests.length ? `Om hem te dragen mis je ${and([...low.map((r) => `${r.skill} ${r.level} (nu ${r.have})`), ...cost.quests])}.` : 'Je kunt hem al dragen.'}</p>
             <button type="button" className="btn primary" onClick={setGoal}>Zet tier {m.next.tier} als goal</button></div>}

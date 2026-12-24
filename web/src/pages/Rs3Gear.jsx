@@ -26,7 +26,7 @@ export const SOURCES = {
 };
 const SLOTS = [
   ['2h', 'Tweehandig'], ['mh', 'Main-hand'], ['ohw', 'Off-hand wapen'], ['oh', 'Schild / defender'],
-  ['head', 'Hoofd'], ['torso', 'Body'], ['legs', 'Legs'], ['hands', 'Handen'], ['feet', 'Voeten'], ['back', 'Cape'], ['ring', 'Ring'], ['ammo', 'Munitie'],
+  ['head', 'Hoofd'], ['torso', 'Body'], ['legs', 'Legs'], ['hands', 'Handen'], ['feet', 'Voeten'], ['back', 'Cape'], ['neck', 'Necklace'], ['ring', 'Ring'], ['pocket', 'Pocket'], ['sigil', 'Sigil'], ['ammo', 'Munitie'],
 ];
 
 function Thumb({ name, size = 28 }) {
@@ -103,7 +103,7 @@ function ItemRow({ x, levels, label, open, onToggle }) {
         <span className="col" style={{ gap: 2, flex: 1, minWidth: 0 }}>
           <span className="row" style={{ gap: 8, minWidth: 0 }}>{label && <span className="tag acc">{label}</span>}<b className="ellipsis">{x.n}</b></span>
           <span className="small dim row wrap" style={{ gap: 8 }}>
-            <span>tier {x.t}</span>
+            {x.t > 0 && <span>tier {x.t}</span>}
             {x.d > 0 && <span>{nl(Math.round(x.d))} schade</span>}
             {x.bonus > 0 && <span>+{x.bonus} bonus</span>}
             {x.req.map((r) => <span key={r.skill} className={(levels[r.skill] || 1) < r.level ? 'down' : 'up'}>{r.level} {r.skill}</span>)}
@@ -149,7 +149,7 @@ export default function Rs3Gear() {
       upkeep: (u) => usagePerHour(u, book.data, { inv }),
     });
   }, [data.data, book.data, style, armour, JSON.stringify(srcOn), canOnly, levels, questMap]); // eslint-disable-line react-hooks/exhaustive-deps
-  const plan = useMemo(() => (enriched ? gearPlan(enriched) : null), [enriched]);
+  const plan = useMemo(() => (enriched ? gearPlan(enriched, levels) : null), [enriched, levels]);
   const { dual, two, upkeep } = useMemo(() => gearUpkeep(plan), [plan]);
 
   const toggleSrc = (k) => set({ src: { ...srcOn, [k]: !srcOn[k] } });

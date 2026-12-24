@@ -283,9 +283,14 @@ try {
     const ap = await browser.newPage({ viewport: { width: 1440, height: 900 } }); const errs = []; ap.on('pageerror', (e) => errs.push(e.message));
     await ap.goto(`${BASE}/#/gear`); await ap.locator('.mq-info h1').waitFor({ timeout: 30000 });
     for (const t of ['Melee', 'Ranged', 'Magic', 'Hybrid', 'Power', 'Necromancy']) { await ap.locator('.mq .wst-pick button', { hasText: t }).first().click(); await ap.waitForTimeout(250); if (!(await ap.locator('.mq-info h1').textContent())) fail('gear v3', `leeg bij ${t}`); }
-    if (!(await ap.locator('.mq-doll button').count())) fail('gear v3', 'geen slots'); await ap.locator('.mq-doll button').last().click();
+    if (!(await ap.locator('.mq-doll button').count())) fail('gear v3', 'geen slots'); await ap.locator('.mq-doll button:not(.leeg)').last().click();
     const own = await ap.locator('.mq-info h1').textContent(); await ap.locator('.mq-info button', { hasText: 'Dit heb ik' }).click(); await ap.waitForTimeout(1500);
     if (!(await api('/api/store/rs3log')).body?.['rs3:speler']?.own?.includes(own)) fail('gear v3', 'heb ik wordt niet bewaard');
+    for (const [slot, item] of [['necklace', 'Amulet of fury (t)'], ['cape', 'Obsidian cape']]) {
+      await ap.locator(`.mq-doll button[aria-label^="${slot}: kies"]`).click(); await ap.locator('.mq-choose input').fill(item.slice(0, 9)); await ap.locator('.mq-choose li button', { hasText: item }).click(); await ap.waitForTimeout(400);
+      if ((await ap.locator('.mq-info h1').textContent()) !== item) fail('gear v3', `${item} kiezen werkt niet`);
+    }
+    await ap.waitForTimeout(1200); await ap.reload(); await ap.locator('.mq-doll button[aria-label="cape: Obsidian cape"]').waitFor({ timeout: 20000 }).catch(() => fail('gear v3', 'je cape is na herladen weg'));
     await ap.goto(`${BASE}/#/pvm`); await ap.locator('.hl-hall a').first().waitFor({ timeout: 20000 }); if (!(await ap.locator('.hl-run > div').count())) fail('pvm v3', 'geen laatste kills'); if (!(await ap.locator('.nx-more').count())) fail('pvm v3', 'log ontbreekt');
     await ap.goto(`${BASE}/#/quests`); await ap.locator('.qw-wall a').first().waitFor({ timeout: 20000 });
     for (const t of ['Binnen een half uur', 'Beste volgorde']) { await ap.locator('.qw .wst-pick button', { hasText: t }).click(); await ap.waitForTimeout(250); }

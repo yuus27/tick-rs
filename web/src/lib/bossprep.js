@@ -2,7 +2,7 @@
 // Werkt voor alle vier de stijlen en elk account. Puur rekenwerk (geen React), gedeeld door de app en de AI-koppeling.
 import { BOSS_PREP, logKey, LOG_NAMES } from '../../../server/shared/bossprep.js';
 import { bossName, onRoute } from './bosses.js';
-import { enrichGear, WEAPON } from './rs3gear.js';
+import { enrichGear, WEAPON, EXTRA, NOT_HERE } from './rs3gear.js';
 import { necroPiece, unlockOf } from './rs3necro.js';
 import { rs3Combat } from './xp.js';
 import { kindOf, dropItem } from './advlog.js';
@@ -35,8 +35,6 @@ export function pickStyle(opts, prefer = null) {
 
 // ---------- gear ----------
 export const ALL_SOURCES = { ge: true, make: true, drop: true, shop: true, quest: true };
-// Alleen binnen Daemonheim te gebruiken, of zo tijdelijk (Corrupt) dat je er geen boss mee plant
-const NOT_HERE = /^(?:off-hand |superior )?(?:novite|bathus|marmaros|kratonite|fractite|zephyrium|argonite|katagon|gorgonite|promethium|primal|sagittarian|celestial|spiritbloom|runic staff|ecto(?:hood|robe|gloves|shoes)|nectro|entropic|(?:proto|sub|para|arch|dromo|spino|galli|stego|mega|tyranno)leather|bovistrangler|thigat|corpsethorn|entgallow|grave creeper|spinebeam|utuku|corrupt)\b|dungeoneering/i;
 // Wel te dragen, maar geen wapen om iemand aan te raden: gereedschap en dingen die je opgebruikt
 const ODD = /hatchet|pickaxe|mattock|machete|harpoon|chinchompa|holy water|\bdarts?\b|\bknife\b|javelin|throwing axe|salamander|\bcane\b/i;
 // Alles wat bij een stijl past: power, tank en hybrid door elkaar, zonder dubbele
@@ -295,7 +293,7 @@ export function lootUpgrades({ items, drops, log = [], doll, rec = {}, ev = null
   }, 0);
   const out = [];
   for (const x of items) {
-    if (x.s === 'ammo' || x.s === 'ring' || x.s === 'back' || ODD.test(x.n) || (x.s === 'oh' && !(doll?.left?.owned && doll.left.slot === 'oh'))) continue;
+    if (EXTRA.has(x.s) || ODD.test(x.n) || (x.s === 'oh' && !(doll?.left?.owned && doll.left.slot === 'oh'))) continue;
     const now = cur(x);
     if (now ? x.score <= now.score : x.t < floor(x)) continue;
     const c = ch.get(norm(x.n));

@@ -189,6 +189,7 @@ const __rs3data = (q) => {
   if (q.startsWith("bucket('infobox_bonuses')")) {
     const row = (n, t, slot, cls, ty, d, extra = {}) => ({ page_name: n, page_name_sub: n, equipment_tier: t, equipment_slot: slot, combat_class: cls, ...(ty ? { equipment_type: ty } : {}), weapon_damage: String(d), weapon_accuracy: '0', equipment_armour: String(extra.ar || 0), equipment_life_points: 0, strength_bonus: extra.b || 0, ranged_bonus: 0, magic_bonus: 0, necromancy_bonus: extra.nb || 0, prayer_bonus: 0, ...(extra.tr === false ? {} : { 'infobox_item.tradeable': '' }) });
     return { bucket: [
+      row('Amulet of fury (t)', 0, 'neck', 'none', '', 0, { b: 39.1, nb: 39.1 }), row('Obsidian cape', 55, 'back', 'hybrid', 'Power Hybrid armour', 0, { b: 15, nb: 15 }),
       row('Noxious scythe', 90, '2h weapon', 'melee', 'Halberd', 2011.5, { tr: false }), row('Zaros godsword', 92, '2h weapon', 'melee', '', 2120), row('Dragon 2h sword', 60, '2h weapon', 'melee', '', 1100),
       row('Abyssal vine whip', 82, 'main hand weapon', 'melee', '', 1100), row('Drygore longsword', 90, 'main hand weapon', 'melee', '', 1250), row('Drygore longsword (off-hand)', 90, 'off-hand weapon', 'melee', '', 625),
       row('Torva helm', 80, 'head', 'melee', 'Power armour', 0, { b: 20, ar: 400 }), row('Bandos helmet', 70, 'head', 'melee', 'Power armour', 0, { b: 15, ar: 300 }),

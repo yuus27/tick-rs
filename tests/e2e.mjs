@@ -293,6 +293,22 @@ try {
     if (errs.length) fail('adventure v3', errs[0]);
     await ap.close(); for (const k of Object.keys(keep)) await put(k, keep[k] ?? (k === 'goals' ? [] : {}));
   }
+  // Money making, Wealth en skill guide in het nieuwe ontwerp
+  {
+    const keep = {}; for (const k of ['goals', 'settings', 'wealth']) keep[k] = (await api(`/api/store/${k}`)).body;
+    await put('settings', { ...keep.settings, game: 'rs3', ui: 'v3' }); await put('goals', []);
+    await put('wealth', { 'rs3:speler': { cash: 50e6, cashAt: Date.now() - 864e5, holdings: [], hist: [{ d: '2026-01-01', t: Date.now() - 7 * 864e5, total: 40e6, cash: 40e6, items: 0 }] } });
+    const mp = await browser.newPage({ viewport: { width: 1440, height: 900 } }); const errs = []; mp.on('pageerror', (e) => errs.push(e.message));
+    await mp.goto(`${BASE}/#/money`); await mp.locator('.pu h1').first().waitFor({ timeout: 30000 }); for (const t of ['Film erbij', 'Half opletten', 'Vol erin', 'Alles']) { await mp.locator('.pu > .wst-pick button', { hasText: t }).click(); await mp.waitForTimeout(250); }
+    await mp.locator('.nx-more summary').last().click(); if (!(await mp.locator('.nx-more input[aria-label="Zoek methode"]').isVisible())) fail('money v3', 'lijst met eisen ontbreekt');
+    await mp.goto(`${BASE}/#/wealth`); await mp.locator('.va-hd h1').waitFor({ timeout: 20000 }); await mp.waitForTimeout(1500); if (!/50M/.test(await mp.locator('.va-hd h1').textContent())) fail('wealth v3', 'verkeerd bedrag');
+    await mp.getByRole('button', { name: 'Cash of items bijwerken' }).click(); await mp.locator('#va-more input[aria-label="Je cash nu"]').fill('60m'); await mp.locator('#va-more button', { hasText: 'Opslaan' }).click(); await mp.waitForTimeout(1500);
+    if ((await api('/api/store/wealth')).body?.['rs3:speler']?.cash !== 60e6) fail('wealth v3', 'cash wordt niet bewaard');
+    await mp.goto(`${BASE}/#/skills/Necromancy`); await mp.locator('.sp-hero h1').waitFor({ timeout: 20000 }); if (!(await mp.locator('.sp-road .nu').count())) fail('skill v3', 'je plek op de weg ontbreekt');
+    await mp.locator('.sp-hero button', { hasText: 'als goal' }).click(); await mp.waitForTimeout(1500); if (!(await api('/api/store/goals')).body?.some((g) => g.skill === 'Necromancy')) fail('skill v3', 'goal niet opgeslagen');
+    if (errs.length) fail('money v3', errs[0]);
+    await mp.close(); for (const k of Object.keys(keep)) await put(k, keep[k] ?? (k === 'goals' ? [] : {}));
+  }
   // Boss prep: stijl kiezen, gear afvinken en een drop in je collection zetten blijft bewaard
   {
     await seed('rs3'); await put('rs3log', {}); await put('gear', {});

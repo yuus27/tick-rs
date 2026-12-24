@@ -7,6 +7,8 @@ import { Icon, PageHead, SkelRows, ErrorBox, Empty, Bar, SkillIcon, Gp, delay } 
 import { wikiFile } from '../lib/theme.js';
 import { wikiHref, href } from '../lib/router.js';
 import { short } from '../lib/format.js';
+import Purse from '../components/v3/Purse.jsx';
+import { isV3 } from '../lib/places.js';
 import InkCalc from '../components/InkCalc.jsx';
 
 const MODES = [
@@ -36,7 +38,8 @@ const STATUS = {
 };
 
 export default function Money() {
-  const { game, cfg, levels, questMap, rsn } = useApp();
+  const { game, cfg, levels, questMap, rsn, settings } = useApp();
+  const v3 = game === 'rs3' && isV3(settings);
   const d = useAsync(() => loadMethods(game, cfg), [game]);
   const J = useJudgedMethods(game, d.data?.methods, levels, questMap, { limit: 60 });
   const [mode, setMode] = useState('comfort');
@@ -54,33 +57,9 @@ export default function Money() {
   const max = Math.max(1, ...list.map((m) => m.profit));
   const best = J.judged.filter((m) => m.status === 'ok').sort((a, b) => b.profit - a.profit)[0] || J.judged.filter((m) => m.status === 'stretch').sort((a, b) => a.recGap - b.recGap || b.profit - a.profit)[0];
 
-  return (
-    <div className="page">
-      <PageHead
-        eyebrow={<><span className="dot live" /><span>{cfg.label}</span><span className="dim">money making guide · {J.loading ? `requirements per methode checken…` : `${J.checked} methodes gecontroleerd op vereist + aanbevolen + quests`}</span></>}
-        title="Money making"
-        sub="Wat levert het meest op met jóuw stats en quests?"
-        right={<div className="seg">{MODES.map(([k, l, t]) => <button key={k} title={t} className={mode === k ? 'on' : ''} onClick={() => setMode(k)}>{l}</button>)}</div>}
-      />
-
-      {!rsn && <div className="card accent row wrap between"><span>Stel je RSN in, dan filtert tick. op jouw levels en quests.</span><a className="btn primary sm" href="#/settings">Instellingen</a></div>}
-
-      {best && hasLv && (
-        <a href={best.title ? wikiHref(best.title) : '#'} className="card accent glow rise row wrap between" style={{ color: 'var(--tx)', padding: 26, gap: 20 }}>
-          <div className="row" style={{ gap: 18 }}>
-            <span style={{ width: 64, height: 64, borderRadius: '50%', background: 'radial-gradient(circle, var(--acc-soft), transparent 70%)', display: 'grid', placeItems: 'center', animation: 'coin 3.2s ease-in-out infinite' }}><img src={wikiFile(game, 'Coins_10000.png')} alt="" referrerPolicy="no-referrer" style={{ height: 44, imageRendering: 'pixelated' }} /></span>
-            <div className="col" style={{ gap: 4 }}>
-              <span className="eyebrow acc">Beste voor jou nu{best.status === 'stretch' ? ' · iets onder aanbevolen' : ''}</span>
-              <span className="hname" style={{ fontSize: 23 }}>{best.name}</span>
-              <span className="small muted">{best.category}{best.intensity ? ` · ${best.intensity}` : ''}{best.status === 'stretch' ? ` · aanbevolen: ${best.missRec.map((s) => `${s.skill} ${s.level}`).join(', ')}${best.missRecQuests?.length ? ` · quest: ${best.missRecQuests.join(', ')}` : ''}` : ' · voldoet aan vereist én aanbevolen'}</span>
-            </div>
-          </div>
-          <span className="num acc" style={{ fontSize: 40 }}><Gp value={best.profit} size={30} /><span className="muted" style={{ fontSize: 15 }}> /u</span></span>
-        </a>
-      )}
-
-      {game === 'rs3' && <InkCalc />}
-
+  const modes = <div className="seg">{MODES.map(([k, l, t]) => <button key={k} title={t} className={mode === k ? 'on' : ''} onClick={() => setMode(k)}>{l}</button>)}</div>;
+  const methods = (
+    <>
       <div className="row wrap between rise" style={{ animationDelay: '.1s' }}>
         <div className="row wrap" style={{ gap: 6 }}>{cats.map((c) => <button key={c} className={`chip ${cat === c ? 'on' : ''}`} onClick={() => setCat(c)}>{c}</button>)}</div>
         <input className="input" style={{ width: 240, height: 38 }} placeholder="Zoek methode…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Zoek methode" />
@@ -142,6 +121,42 @@ export default function Money() {
         })}
       </section>
       {d.data?.title && <p className="small dim">Bron: <a href={wikiHref(d.data.title)}>{d.data.title}</a> + de subpagina per methode. De top {J.total} methodes worden volledig gecontroleerd; de rest alleen op de hoofdtabel (“Niet gecontroleerd”).</p>}
+    </>
+  );
+  if (v3) return (
+    <Purse judged={J.judged} loading={d.loading || J.loading} error={d.error} retry={d.reload}>
+      <details className="nx-more"><summary>Ghostly ink maken: reken het uit</summary><div style={{ paddingTop: 14 }}><InkCalc /></div></details>
+      <details className="nx-more"><summary>Alle methodes met hun eisen</summary><div className="col" style={{ gap: 16, paddingTop: 14 }}>{modes}{methods}</div></details>
+    </Purse>
+  );
+  return (
+    <div className="page">
+      <PageHead
+        eyebrow={<><span className="dot live" /><span>{cfg.label}</span><span className="dim">money making guide · {J.loading ? `requirements per methode checken…` : `${J.checked} methodes gecontroleerd op vereist + aanbevolen + quests`}</span></>}
+        title="Money making"
+        sub="Wat levert het meest op met jóuw stats en quests?"
+        right={<div className="seg">{MODES.map(([k, l, t]) => <button key={k} title={t} className={mode === k ? 'on' : ''} onClick={() => setMode(k)}>{l}</button>)}</div>}
+      />
+
+      {!rsn && <div className="card accent row wrap between"><span>Stel je RSN in, dan filtert tick. op jouw levels en quests.</span><a className="btn primary sm" href="#/settings">Instellingen</a></div>}
+
+      {best && hasLv && (
+        <a href={best.title ? wikiHref(best.title) : '#'} className="card accent glow rise row wrap between" style={{ color: 'var(--tx)', padding: 26, gap: 20 }}>
+          <div className="row" style={{ gap: 18 }}>
+            <span style={{ width: 64, height: 64, borderRadius: '50%', background: 'radial-gradient(circle, var(--acc-soft), transparent 70%)', display: 'grid', placeItems: 'center', animation: 'coin 3.2s ease-in-out infinite' }}><img src={wikiFile(game, 'Coins_10000.png')} alt="" referrerPolicy="no-referrer" style={{ height: 44, imageRendering: 'pixelated' }} /></span>
+            <div className="col" style={{ gap: 4 }}>
+              <span className="eyebrow acc">Beste voor jou nu{best.status === 'stretch' ? ' · iets onder aanbevolen' : ''}</span>
+              <span className="hname" style={{ fontSize: 23 }}>{best.name}</span>
+              <span className="small muted">{best.category}{best.intensity ? ` · ${best.intensity}` : ''}{best.status === 'stretch' ? ` · aanbevolen: ${best.missRec.map((s) => `${s.skill} ${s.level}`).join(', ')}${best.missRecQuests?.length ? ` · quest: ${best.missRecQuests.join(', ')}` : ''}` : ' · voldoet aan vereist én aanbevolen'}</span>
+            </div>
+          </div>
+          <span className="num acc" style={{ fontSize: 40 }}><Gp value={best.profit} size={30} /><span className="muted" style={{ fontSize: 15 }}> /u</span></span>
+        </a>
+      )}
+
+      {game === 'rs3' && <InkCalc />}
+
+      {methods}
     </div>
   );
 }

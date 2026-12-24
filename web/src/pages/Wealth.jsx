@@ -24,6 +24,7 @@ function QtyInput({ value, onCommit, label }) {
   );
 }
 import { Icon, PageHead, Empty, Gp, ItemIcon, Skel, CountUp, Toggle, delay } from '../components/ui.jsx';
+import Vault from '../components/v3/Vault.jsx';
 import { useAskClaude, roughGp } from '../lib/askClaude.js';
 
 const signed = (v) => `${v >= 0 ? '+' : '−'}${short(Math.abs(v))}`;
@@ -299,7 +300,7 @@ function GeSyncCard({ w, rsn, save }) {
 }
 
 export default function Wealth() {
-  const { game, cfg, rsn, wealth, journal, settings, update, toast } = useApp();
+  const { game, cfg, rsn, wealth, journal, settings, update, toast, goals } = useApp();
   const v3 = isV3(settings);
   const key = rsn ? acctKey(game, rsn) : null;
   const w = key ? wealth?.[key] : null;
@@ -355,28 +356,8 @@ export default function Wealth() {
     return h;
   }, [w, now]);
 
-  return (
-    <div className="page col" style={{ gap: 18 }}>
-      <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">{rsn ? `wealth van ${rsn}` : 'wealth'}</span></>} title={v3 && now ? `${short(now.total)} gp` : 'Wealth'} sub={v3 && now ? `${short(now.cashNow)} in cash en ${short(now.items)} in items.${g7 ? ` ${signed(g7.delta)} in de laatste 7 dagen.` : ''}` : 'Je cash, je bezittingen en je flips: waar je GP vandaan komt en waar het heen gaat'} />
-      {!rsn ? <Empty icon="info" title="Stel eerst je RSN in">Je vermogen hoort bij een account.</Empty> : !w || w.cash == null ? (
-        <section className="card accent col" style={{ gap: 14, maxWidth: 720 }}>
-          <span className="icon-tile" style={{ width: 52, height: 52 }}><Icon name="coins" size={24} /></span>
-          <h2 className="title" style={{ fontSize: 28, margin: 0 }}>Hoeveel GP heb je nu?</h2>
-          <span className="muted">Jagex geeft je bank niet vrij, dus vul je cash één keer in (bijv. wat je bank-waarde of je stack nu is). Daarna telt tick. elke flip uit je journaal er vanzelf bij, en bewaart elke dag een stand. Werk het bij wanneer je wilt.</span>
-          <form onSubmit={setCash} className="row wrap" style={{ gap: 10 }}>
-            <input className="input mono" style={{ width: 220, fontSize: 18 }} autoFocus value={val} onChange={(e) => setVal(e.target.value)} placeholder="bv. 412m of 1,2b" aria-label="Je cash" />
-            <button className="btn primary" type="submit">Start met bijhouden</button>
-          </form>
-        </section>
-      ) : !now ? <Skel h={240} /> : (
+  const manage = now && (
         <>
-          <div className="grid v3-hide" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 12 }}>
-            <div className="card stat col rise accent"><span className="lbl">Wealth</span><span className="val num"><Gp value={now.total} size={26} /></span><span className="small dim">cash + items</span></div>
-            <div className="card stat col rise" style={{ animationDelay: '.04s' }}><span className="lbl">Cash</span><span className="val num"><CountUp value={now.cashNow} format={short} /></span><span className="small dim">{now.flipCount || now.adjCount ? `${signed(now.flipsSince + now.adjTotal)} uit ${[now.flipCount && `${now.flipCount} flip${now.flipCount === 1 ? '' : 's'}`, now.adjCount && `${now.adjCount} wijziging${now.adjCount === 1 ? '' : 'en'}`].filter(Boolean).join(' en ')} sinds je invoer` : `ingevuld ${ago(w.cashAt)} geleden`}</span></div>
-            <div className="card stat col rise" style={{ animationDelay: '.08s' }}><span className="lbl">Items</span><span className="val num"><CountUp value={now.items} format={short} /></span><span className="small dim">{(w.holdings || []).length ? `${w.holdings.length} item${w.holdings.length === 1 ? '' : 's'}, ${book.data?.daily ? 'tegen de dagprijs' : 'tegen verkoopwaarde nu'}` : 'nog niets toegevoegd'}</span></div>
-            <div className="card stat col rise" style={{ animationDelay: '.12s' }}><span className="lbl">Last 7 days</span><span className={`val num ${g7 ? (g7.delta >= 0 ? 'up' : 'down') : ''}`}>{g7 ? signed(g7.delta) : '–'}</span><span className="small dim">{g7 ? `≈ ${signed(g7.perDay)} per dag` : 'tick. meet vanaf vandaag'}</span></div>
-          </div>
-
           <div className="grid wealth-main" style={{ gridTemplateColumns: 'minmax(0, 2fr) minmax(260px, 1fr)', gap: 16 }}>
             <section className="card col" style={{ gap: 10 }}>
               <div className="row between wrap" style={{ gap: 8 }}>
@@ -436,6 +417,33 @@ export default function Wealth() {
           </div>
 
           <Holdings w={w} book={book.data} save={save} />
+        </>
+  );
+  if (v3 && game === 'rs3' && now && w.cash != null) return <Vault w={w} now={now} g7={g7} goals={goals || []} book={book.data} settings={settings}>{manage}<FlipDashboard /></Vault>;
+
+  return (
+    <div className="page col" style={{ gap: 18 }}>
+      <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">{rsn ? `wealth van ${rsn}` : 'wealth'}</span></>} title={v3 && now ? `${short(now.total)} gp` : 'Wealth'} sub={v3 && now ? `${short(now.cashNow)} in cash en ${short(now.items)} in items.${g7 ? ` ${signed(g7.delta)} in de laatste 7 dagen.` : ''}` : 'Je cash, je bezittingen en je flips: waar je GP vandaan komt en waar het heen gaat'} />
+      {!rsn ? <Empty icon="info" title="Stel eerst je RSN in">Je vermogen hoort bij een account.</Empty> : !w || w.cash == null ? (
+        <section className="card accent col" style={{ gap: 14, maxWidth: 720 }}>
+          <span className="icon-tile" style={{ width: 52, height: 52 }}><Icon name="coins" size={24} /></span>
+          <h2 className="title" style={{ fontSize: 28, margin: 0 }}>Hoeveel GP heb je nu?</h2>
+          <span className="muted">Jagex geeft je bank niet vrij, dus vul je cash één keer in (bijv. wat je bank-waarde of je stack nu is). Daarna telt tick. elke flip uit je journaal er vanzelf bij, en bewaart elke dag een stand. Werk het bij wanneer je wilt.</span>
+          <form onSubmit={setCash} className="row wrap" style={{ gap: 10 }}>
+            <input className="input mono" style={{ width: 220, fontSize: 18 }} autoFocus value={val} onChange={(e) => setVal(e.target.value)} placeholder="bv. 412m of 1,2b" aria-label="Je cash" />
+            <button className="btn primary" type="submit">Start met bijhouden</button>
+          </form>
+        </section>
+      ) : !now ? <Skel h={240} /> : (
+        <>
+          <div className="grid v3-hide" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 12 }}>
+            <div className="card stat col rise accent"><span className="lbl">Wealth</span><span className="val num"><Gp value={now.total} size={26} /></span><span className="small dim">cash + items</span></div>
+            <div className="card stat col rise" style={{ animationDelay: '.04s' }}><span className="lbl">Cash</span><span className="val num"><CountUp value={now.cashNow} format={short} /></span><span className="small dim">{now.flipCount || now.adjCount ? `${signed(now.flipsSince + now.adjTotal)} uit ${[now.flipCount && `${now.flipCount} flip${now.flipCount === 1 ? '' : 's'}`, now.adjCount && `${now.adjCount} wijziging${now.adjCount === 1 ? '' : 'en'}`].filter(Boolean).join(' en ')} sinds je invoer` : `ingevuld ${ago(w.cashAt)} geleden`}</span></div>
+            <div className="card stat col rise" style={{ animationDelay: '.08s' }}><span className="lbl">Items</span><span className="val num"><CountUp value={now.items} format={short} /></span><span className="small dim">{(w.holdings || []).length ? `${w.holdings.length} item${w.holdings.length === 1 ? '' : 's'}, ${book.data?.daily ? 'tegen de dagprijs' : 'tegen verkoopwaarde nu'}` : 'nog niets toegevoegd'}</span></div>
+            <div className="card stat col rise" style={{ animationDelay: '.12s' }}><span className="lbl">Last 7 days</span><span className={`val num ${g7 ? (g7.delta >= 0 ? 'up' : 'down') : ''}`}>{g7 ? signed(g7.delta) : '–'}</span><span className="small dim">{g7 ? `≈ ${signed(g7.perDay)} per dag` : 'tick. meet vanaf vandaag'}</span></div>
+          </div>
+
+          {manage}
         </>
       )}
       <FlipDashboard />

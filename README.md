@@ -72,7 +72,7 @@ Elk deel van tick. is een plek in Gielinor, met een eigen beeld en kleur. Alles 
 - **GE-terminal**: flips met marge na tax, buy limits en winst per vier uur. Onbetrouwbare prijzen krijgen een waarschuwing.
 - **Market radar**: ongewone prijssprongen en volumepieken.
 - **Wealth**: je cash en items per dag, en waar je groei vandaan komt.
-- **Money making**: alle methodes van de wiki, gefilterd op jouw levels en quests.
+- **Money making**: alle methodes van de wiki, gefilterd op jouw levels en quests. In RS3 zie je ook hoe lang het duurt tot je GP-goal.
 
 <table><tr>
 <td width="50%"><img src="docs/screenshots/ge-terminal.jpg" alt="GE-terminal met flips" width="100%"></td>

@@ -12,6 +12,7 @@ import { nl, short } from '../lib/format.js';
 import { xpFor, levelFor } from '../lib/xp.js';
 import TrainingAdvice from '../components/TrainingAdvice.jsx';
 import { isV3 } from '../lib/places.js';
+import SkillPath from '../components/v3/SkillPath.jsx';
 import SkillSpot from '../components/SkillSpot.jsx';
 import { parseRange, routeGroups, currentStep, stepDone } from '../lib/guideRoute.js';
 
@@ -211,12 +212,31 @@ export default function SkillGuide({ skill, query }) {
   });
   useAskClaude(ask);
 
-  const addGoal = () => {
-    update('goals', (g) => [...(g || []), { id: Date.now().toString(36), type: 'skill', game, skill: known, level: target, startXp: xp, createdAt: Date.now() }]);
-    toast(`Goal: ${known} ${target}`, 'ok');
+  // In het nieuwe ontwerp stel je je volgende tiental als goal
+  const near = Math.min(goalMax(game, known), Math.max(Math.ceil(((lvl || 1) + 1) / 10) * 10, (lvl || 1) + 1));
+  const nearIn = (goals || []).some((g) => g.type === 'skill' && g.game === game && g.skill === known && g.level === near && !g.doneAt);
+  const addGoal = (level = target) => {
+    update('goals', (g) => [...(g || []), { id: Date.now().toString(36), type: 'skill', game, skill: known, level, startXp: xp, createdAt: Date.now() }]);
+    toast(`Goal: ${known} ${level}`, 'ok');
   };
 
-  return (
+  const guide = (
+    <>
+      {isV3(settings) && game === 'rs3' && <SkillSpot skill={known} />}
+
+      <section className="card rise" style={{ padding: 0, animationDelay: '.08s' }}>
+        <div className="tabs" style={{ padding: '0 14px' }} role="tablist">
+          {modes.map(([k, l]) => <button key={k} role="tab" aria-selected={mode === k} className={mode === k ? 'on' : ''} onClick={() => setMode(k)}>{l}</button>)}
+        </div>
+        <div style={{ padding: '8px clamp(18px, 2.4vw, 30px) 6px' }} className="small muted">{modes.find(([k]) => k === mode)?.[2]}</div>
+        <div key={mode + known} className="fade" style={{ padding: 'clamp(14px, 2vw, 26px) clamp(18px, 2.4vw, 30px) 30px' }}>
+          {mode === 'advies' ? <TrainingAdvice skill={known} level={lvl} xp={xp} onFallback={() => setMode('p2p')} />
+            : mode === 'quest' ? <QuestTab skill={known} xp={xp} /> : <GuideTab skill={known} mode={mode} mine={lvl} />}
+        </div>
+      </section>
+    </>
+  );
+  const classic = (
     <div className="page">
       <header className="row wrap between rise" style={{ alignItems: 'center', gap: 20 }}>
         <div className="row" style={{ gap: 18, minWidth: 0 }}>
@@ -238,23 +258,20 @@ export default function SkillGuide({ skill, query }) {
             </div>
             <span className="mono small acc">{toTarget != null ? `${nl(toTarget)} XP` : `${nl(xpFor(target, known))} XP totaal`}</span>
           </div>
-          <button className={`btn ${inGoals ? '' : 'primary'}`} onClick={addGoal} disabled={inGoals}><Icon name={inGoals ? 'check' : 'target'} size={16} /> {inGoals ? 'Staat in doelen' : `Goal: ${target}`}</button>
+          <button className={`btn ${inGoals ? '' : 'primary'}`} onClick={() => addGoal()} disabled={inGoals}><Icon name={inGoals ? 'check' : 'target'} size={16} /> {inGoals ? 'Staat in doelen' : `Goal: ${target}`}</button>
           <AskButton ask={() => ({ ...ask(), vraag: TEMPLATES.skill_plan.vraag({ skill: known, level: target }) })} label={`Plan naar ${target}`} title={`Vraag AI: plan naar level ${target}`} />
         </div>
       </header>
 
-      {isV3(settings) && game === 'rs3' && <SkillSpot skill={known} />}
-
-      <section className="card rise" style={{ padding: 0, animationDelay: '.08s' }}>
-        <div className="tabs" style={{ padding: '0 14px' }} role="tablist">
-          {modes.map(([k, l]) => <button key={k} role="tab" aria-selected={mode === k} className={mode === k ? 'on' : ''} onClick={() => setMode(k)}>{l}</button>)}
-        </div>
-        <div style={{ padding: '8px clamp(18px, 2.4vw, 30px) 6px' }} className="small muted">{modes.find(([k]) => k === mode)?.[2]}</div>
-        <div key={mode + known} className="fade" style={{ padding: 'clamp(14px, 2vw, 26px) clamp(18px, 2.4vw, 30px) 30px' }}>
-          {mode === 'advies' ? <TrainingAdvice skill={known} level={lvl} xp={xp} onFallback={() => setMode('p2p')} />
-            : mode === 'quest' ? <QuestTab skill={known} xp={xp} /> : <GuideTab skill={known} mode={mode} mine={lvl} />}
-        </div>
-      </section>
+      {guide}
     </div>
   );
+  // RS3, nieuw ontwerp: eerst de keuze van nu, de volledige gids zit eronder
+  if (game === 'rs3' && isV3(settings)) return (
+    <SkillPath skill={known} level={lvl} xp={xp} target={near} fallback={classic}
+      actions={<><button type="button" className="btn" onClick={() => addGoal(near)} disabled={nearIn || lvl >= near}>{nearIn ? 'Staat bij je Goals' : lvl >= near ? 'Je bent er al' : `Zet level ${near} als goal`}</button><AskButton ask={() => ({ ...ask(), vraag: TEMPLATES.skill_plan.vraag({ skill: known, level: near }) })} label="Vraag AI" /></>}>
+      <details className="nx-more" open={!!query.mode}><summary>Volledige gids, quests en details</summary><div className="col" style={{ gap: 18, paddingTop: 14 }}>{guide}</div></details>
+    </SkillPath>
+  );
+  return classic;
 }

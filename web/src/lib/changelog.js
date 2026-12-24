@@ -3,6 +3,11 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.34.0', title: 'Money making, Wealth en skill guides opnieuw gemaakt', items: [
+    { icon: 'coins', text: 'Money making laat groot zien wat een methode per uur oplevert, en hoe lang het duurt tot je volgende GP-goal. Kies hoeveel aandacht je hebt, van een film erbij tot vol erin.', to: '#/money' },
+    { icon: 'bank', text: 'Wealth is nu één bedrag, met wat er de laatste week bijkwam en je weg naar het volgende doel. Je items staan eronder met plaatjes.', to: '#/wealth' },
+    { icon: 'route', text: 'Een skill guide begint nu met één keuze voor jouw level: waar je heen moet, hoeveel XP per uur en wat je mist. Daaronder zie je je weg naar boven. De volledige gids van de wiki staat er nog.', to: '#/skills/Necromancy' },
+  ] },
   { v: '0.33.0', title: 'Gear, PvM en Quests opnieuw gemaakt', items: [
     { icon: 'shield', text: 'Gear laat nu een personage zien met je set aan. Klik op een stuk en je ziet de volgende stap, wat die kost en wat je mist. De hele volgende tier zet je met één klik als goal.', to: '#/gear' },
     { icon: 'check', text: 'Heb je een stuk al? Klik op "Dit heb ik", dan rekent Gear daarmee. Boss prep gebruikt dezelfde lijst.', to: '#/gear' },

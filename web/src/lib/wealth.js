@@ -45,7 +45,9 @@ export function wealthNow(w, journal, game, owner, settings, book) {
     items += p * h.qty;
   }
   const cashNow = cash + flipsSince + adjTotal;
-  return { cash, flipsSince, flipCount: flips.length, adjTotal, adjCount: adj.length, cashNow, items, total: cashNow + items, px, q, unpriced };
+  // De rest van je bank uit de laatste telling (count.js), ook min de GE-tax
+  const other = w.other > 0 ? w.other - Math.floor(w.other * (game === 'rs3' ? Number(settings?.rs3TaxPct ?? 2) / 100 : 0.02)) : 0;
+  return { cash, flipsSince, flipCount: flips.length, adjTotal, adjCount: adj.length, cashNow, items, other, total: cashNow + items + other, px, q, unpriced };
 }
 
 // Stand van vandaag bijwerken (één per dag); geeft null als er niets verandert

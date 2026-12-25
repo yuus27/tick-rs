@@ -3,6 +3,16 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.38.5', title: 'Je bank, je training en je goals', items: [
+    { icon: 'bank', text: 'Je hele bank staat nu in Wealth. Plak een screenshot van de wealth evaluator uit RS3, en tick. leest de bedragen. Dat gebeurt op je eigen pc.', to: '#/wealth' },
+    { icon: 'chart', text: 'Zet je duurste items apart. tick. legt ze steeds naast de GE en laat zien wat er veranderde. Jij kiest hoe vaak, van elk uur tot één keer per dag.', to: '#/wealth' },
+    { icon: 'calc', text: 'Calculators werkt nu voor alle 29 skills. Vul in "Ik wil naar 99 Prayer" en je ziet wat het kost, hoelang het duurt en of je het kunt betalen.', to: '#/tools' },
+    { icon: 'bolt', text: 'Elke skillpagina laat zien waar je nu moet zijn, wat je meeneemt en wanneer er iets beters komt. Dat past ook in een klein venster boven je game.', to: '#/skills' },
+    { icon: 'target', text: 'Nog geen goals? tick. stelt er drie voor die bij je account passen: voor vandaag, voor binnenkort en voor de lange adem.', to: '#/goals' },
+    { icon: 'star', text: 'Het kleine venster van de quest helper laat nu ook achievements zien die je onderweg kunt meepakken.', to: '#/quests' },
+    { icon: 'clock', text: 'Progress begint niet meer leeg. Zonder metingen zie je wat je op je laatste speeldag deed en hoe ver je in totaal bent.', to: '#/progress' },
+    { icon: 'book', text: 'De wiki opent met de pagina\'s die je nu nodig hebt: je volgende quest, je volgende boss en wat je traint.', to: '#/wiki' },
+  ] },
   { v: '0.38.0', title: 'Op weg naar je comp cape', items: [
     { icon: 'star', text: 'Comp cape is een nieuwe pagina. Je ziet precies wat je nog mist, bij welke bosses je bijna een achievement hebt en welke boss pets nog ontbreken.', to: '#/cape' },
     { icon: 'check', text: 'Nog lang niet zover? Dan staat er een doel dat dichterbij ligt en meetelt voor de cape, zoals de beginner taken van Lumbridge.', to: '#/cape' },

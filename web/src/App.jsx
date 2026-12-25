@@ -10,6 +10,7 @@ import FirstRun from './components/FirstRun.jsx';
 import WhatsNew from './components/WhatsNew.jsx';
 import AiSync from './components/AiSync.jsx';
 import WealthWatcher from './components/WealthWatcher.jsx';
+import { useAchFromMini } from './lib/miniach.js';
 import { themeColors } from './lib/theme.js';
 import AutoSession from './components/AutoSession.jsx';
 import LevelWatcher from './components/LevelWatcher.jsx';
@@ -136,7 +137,7 @@ function View({ route }) {
     case 'wealth': return <Wealth />;
     case 'progress': return <Progress />;
     case 'goals': return <Goals />;
-    case 'tools': return <Tools />;
+    case 'tools': return <Tools query={route.query} />;
     case 'settings': return <Settings query={route.query} />;
     case 'diag': return <Diag />;
     case 'sessions': return <Sessions />;
@@ -159,7 +160,8 @@ function View({ route }) {
 const WIDE = ['wrapped', 'sessions', 'titles', 'goals', 'play', 'progress', 'gear', 'pvm', 'quests', 'money', 'wealth', 'radar', 'path', 'clues', 'diaries', 'cape', 'questroute', 'archaeology', 'invention'];
 
 export default function App() {
-  const { ready, cfg, game, toasts, settings, dismissToast } = useApp();
+  const { ready, cfg, game, toasts, settings, dismissToast, update } = useApp();
+  useAchFromMini(update);
   const route = useRoute();
   const v3 = isV3(settings);
   const { skill: focusSkill } = useFocus();

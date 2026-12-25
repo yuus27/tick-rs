@@ -24,7 +24,8 @@ function QtyInput({ value, onCommit, label }) {
   );
 }
 import { Icon, PageHead, Empty, Gp, ItemIcon, Skel, CountUp, Toggle, delay } from '../components/ui.jsx';
-import Vault from '../components/v3/Vault.jsx';
+import Bank, { BankStart } from '../components/v3/Bank.jsx';
+import { moveItem } from '../lib/count.js';
 import { useAskClaude, roughGp } from '../lib/askClaude.js';
 
 const signed = (v) => `${v >= 0 ? '+' : '−'}${short(Math.abs(v))}`;
@@ -161,22 +162,17 @@ function Holdings({ w, book, save }) {
     const it = book?.byName?.[name.trim().toLowerCase()];
     const n = parseGp(qty);
     if (!it || !n) return;
-    save((cur) => {
-      const h = [...(cur.holdings || [])];
-      const i = h.findIndex((x) => x.id === it.id);
-      if (i >= 0) h[i] = { ...h[i], qty: h[i].qty + n }; else h.push({ id: it.id, name: it.name, qty: n });
-      return { ...cur, holdings: h };
-    });
+    save((cur) => moveItem(cur, it, ((cur.holdings || []).find((x) => x.id === it.id)?.qty || 0) + n, book));
     setName(''); setQty('1');
   };
-  const setQ = (id, n) => save((cur) => ({ ...cur, holdings: (cur.holdings || []).map((x) => (x.id === id ? { ...x, qty: n } : x)).filter((x) => x.qty > 0) }));
+  const setQ = (id, n) => save((cur) => { const it = (cur.holdings || []).find((x) => x.id === id); return it ? moveItem(cur, it, n, book) : cur; });
   const guide = useGuide(game, list.map((h) => h.id));
   return (
     <section className="card col" style={{ gap: 12 }}>
       <div className="col" style={{ gap: 2 }}>
         <h2 className="h">Items</h2>
         <span className="small muted">{book?.daily
-          ? 'Items die je bewaart (bijv. gear of een investering). Voor RS3 bestaan geen live prijzen: tick. gebruikt de dagprijs van Jagex.'
+          ? 'Items die je bewaart (bijv. gear of een investering). tick. telt ze tegen wat je krijgt als je ze nu verkoopt, na GE tax.'
           : 'Items die je bewaart (bijv. gear of een investering). tick. telt ze tegen wat je krijgt als je ze nu verkoopt: de laatste instant sell, min 2% tax.'}</span>
       </div>
       <form onSubmit={add} className="row wrap" style={{ gap: 8 }}>
@@ -197,7 +193,7 @@ function Holdings({ w, book, save }) {
                 <div className="col grow" style={{ gap: 0, minWidth: 0 }}>
                   <span className="trunc" style={{ fontWeight: 600 }}>{h.name}</span>
                   <span className="small dim wrap-txt">
-                    {p == null ? 'geen GE-prijs' : book?.daily ? `${short(p)} per stuk (dagprijs)` : <>{short(p)} per stuk na tax · <span className={old ? 'warn-txt' : ''} title={old ? 'Lang niet verhandeld: de echte prijs kan anders zijn' : undefined}>{old && <Icon name="info" size={12} style={{ verticalAlign: '-2px' }} />} verkocht {ago(row.sellT)} geleden</span>{row.buy != null && <> · kopen {short(row.buy)}</>}</>}
+                    {p == null ? 'geen GE-prijs' : book?.daily ? `${short(p)} per stuk na tax` : <>{short(p)} per stuk na tax · <span className={old ? 'warn-txt' : ''} title={old ? 'Lang niet verhandeld: de echte prijs kan anders zijn' : undefined}>{old && <Icon name="info" size={12} style={{ verticalAlign: '-2px' }} />} verkocht {ago(row.sellT)} geleden</span>{row.buy != null && <> · kopen {short(row.buy)}</>}</>}
                     {!book?.daily && guide[h.id] != null && <> · gids in-game {short(guide[h.id])}</>}
                   </span>
                 </div>
@@ -300,7 +296,7 @@ function GeSyncCard({ w, rsn, save }) {
 }
 
 export default function Wealth() {
-  const { game, cfg, rsn, wealth, journal, settings, update, toast, goals } = useApp();
+  const { game, cfg, rsn, wealth, journal, settings, update, toast, goals, player } = useApp();
   const v3 = isV3(settings);
   const key = rsn ? acctKey(game, rsn) : null;
   const w = key ? wealth?.[key] : null;
@@ -341,7 +337,7 @@ export default function Wealth() {
     vragen: ['Hoe laat ik mijn vermogen het snelst groeien met mijn account?', 'Welke van mijn bezittingen kan ik beter verkopen of houden?'],
     context: { Cash: now?.cashNow, Bezittingen: now?.items, Vermogen: now?.total },
     data: now ? [
-      `Vermogen ${roughGp(now.total)} (cash ${roughGp(now.cashNow)}, bezittingen ${roughGp(now.items)})`,
+      `Vermogen ${roughGp(now.total)} (cash ${roughGp(now.cashNow)}, bezittingen ${roughGp(now.items + now.other)}${w?.count ? `, bank geteld op ${new Date(w.count.t).toLocaleDateString('nl-NL')}` : ''})`,
       (w?.holdings || []).length ? `Bezittingen: ${(w.holdings || []).slice(0, 15).map((h) => `${h.qty}x ${h.name}`).join(', ')}` : null,
       g ? `Groei laatste ${per} dagen: ${roughGp(g.delta)}` : null,
     ].filter(Boolean) : [],
@@ -419,7 +415,8 @@ export default function Wealth() {
           <Holdings w={w} book={book.data} save={save} />
         </>
   );
-  if (v3 && game === 'rs3' && now && w.cash != null) return <Vault w={w} now={now} g7={g7} goals={goals || []} book={book.data} settings={settings}>{manage}<FlipDashboard /></Vault>;
+  if (v3 && game === 'rs3' && rsn && (!w || w.cash == null) && book.data) return <BankStart book={book.data} save={save} toast={toast} />;
+  if (v3 && game === 'rs3' && now && w.cash != null) return <Bank w={w} now={now} g7={g7} goals={goals || []} book={book.data} settings={settings} save={save} iron={settings.acct?.rs3?.iron ?? player.data?.ironman ?? false}>{manage}<FlipDashboard /></Bank>;
 
   return (
     <div className="page col" style={{ gap: 18 }}>
@@ -439,7 +436,7 @@ export default function Wealth() {
           <div className="grid v3-hide" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 12 }}>
             <div className="card stat col rise accent"><span className="lbl">Wealth</span><span className="val num"><Gp value={now.total} size={26} /></span><span className="small dim">cash + items</span></div>
             <div className="card stat col rise" style={{ animationDelay: '.04s' }}><span className="lbl">Cash</span><span className="val num"><CountUp value={now.cashNow} format={short} /></span><span className="small dim">{now.flipCount || now.adjCount ? `${signed(now.flipsSince + now.adjTotal)} uit ${[now.flipCount && `${now.flipCount} flip${now.flipCount === 1 ? '' : 's'}`, now.adjCount && `${now.adjCount} wijziging${now.adjCount === 1 ? '' : 'en'}`].filter(Boolean).join(' en ')} sinds je invoer` : `ingevuld ${ago(w.cashAt)} geleden`}</span></div>
-            <div className="card stat col rise" style={{ animationDelay: '.08s' }}><span className="lbl">Items</span><span className="val num"><CountUp value={now.items} format={short} /></span><span className="small dim">{(w.holdings || []).length ? `${w.holdings.length} item${w.holdings.length === 1 ? '' : 's'}, ${book.data?.daily ? 'tegen de dagprijs' : 'tegen verkoopwaarde nu'}` : 'nog niets toegevoegd'}</span></div>
+            <div className="card stat col rise" style={{ animationDelay: '.08s' }}><span className="lbl">Items</span><span className="val num"><CountUp value={now.items} format={short} /></span><span className="small dim">{(w.holdings || []).length ? `${w.holdings.length} item${w.holdings.length === 1 ? '' : 's'}, ${'tegen verkoopwaarde nu'}` : 'nog niets toegevoegd'}</span></div>
             <div className="card stat col rise" style={{ animationDelay: '.12s' }}><span className="lbl">Last 7 days</span><span className={`val num ${g7 ? (g7.delta >= 0 ? 'up' : 'down') : ''}`}>{g7 ? signed(g7.delta) : '–'}</span><span className="small dim">{g7 ? `≈ ${signed(g7.perDay)} per dag` : 'tick. meet vanaf vandaag'}</span></div>
           </div>
 

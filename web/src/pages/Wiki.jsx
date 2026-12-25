@@ -5,6 +5,8 @@ import { fullSearch } from '../lib/wiki.js';
 import { Icon, PageHead, SkelRows, Empty, ErrorBox, delay } from '../components/ui.jsx';
 import { href, navigate, wikiHref } from '../lib/router.js';
 import { ago } from '../lib/format.js';
+import { isV3 } from '../lib/places.js';
+import WikiDesk from '../components/v3/WikiDesk.jsx';
 
 const QUICK = {
   osrs: [
@@ -18,7 +20,7 @@ const QUICK = {
 };
 
 export default function Wiki({ query }) {
-  const { game, cfg, history } = useApp();
+  const { game, cfg, history, settings } = useApp();
   const [q, setQ] = useState(query.q || '');
   const term = query.q || '';
   // Zoek je via de topbar terwijl je hier al bent, dan verandert ?q= zonder dat de pagina opnieuw opent
@@ -26,8 +28,10 @@ export default function Wiki({ query }) {
   const { data, error, loading, reload } = useAsync(() => fullSearch(game, term, 25), [game, term], { enabled: !!term });
   const recent = (history || []).filter((h) => h.game === game).slice(0, 12);
 
+  const v3 = game === 'rs3' && isV3(settings);
   const submit = (e) => { e.preventDefault(); if (q.trim()) navigate(href('wiki') + `?q=${encodeURIComponent(q.trim())}`); };
 
+  if (v3 && !term) return <WikiDesk quick={QUICK.rs3} />;
   return (
     <div className="page">
       <PageHead eyebrow={<><span className="dot live" /><span>{cfg.label}</span><span className="dim">{cfg.pages.main} · live</span></>} title="Wiki" sub="De complete wiki, in jouw cockpit. Elke link opent hier, niet in je browser." />

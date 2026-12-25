@@ -75,7 +75,7 @@ Elk deel van tick. is een plek in Gielinor, met een eigen beeld en kleur. Alles 
 - **Patch impact** (RS3): per game-update wat er met de prijs van jouw items gebeurde, en welke items de update zelf noemt.
 - **GE-terminal**: flips met marge na tax, buy limits en winst per vier uur. Onbetrouwbare prijzen krijgen een waarschuwing.
 - **Market radar**: ongewone prijssprongen en volumepieken.
-- **Wealth**: je cash en items per dag, en waar je groei vandaan komt.
+- **Wealth**: je cash en items per dag, en waar je groei vandaan komt. In RS3 plak je een screenshot van de wealth evaluator om je hele bank mee te tellen, en legt tick. je duurste items zo vaak als jij wilt naast de GE.
 - **Money making**: alle methodes van de wiki, gefilterd op jouw levels en quests. In RS3 zie je ook hoe lang het duurt tot je GP-goal.
 
 <table><tr>
@@ -111,7 +111,7 @@ Elk deel van tick. is een plek in Gielinor, met een eigen beeld en kleur. Alles 
 - **Map**: kies wat je wilt zien: je quest route, bosses, plekken om te skillen of alles tegelijk. tick. wijst je de dichtstbijzijnde lodestone of teleport, en rekent voor OSRS de hele route uit.
 - **Wiki**: de hele RS3- en OSRS-wiki in de app, met **Ctrl+K**.
 - **Clue helper, Archaeology en Invention** (RS3): plak de tekst van je scroll en zie de plek op de kaart, zie de beste hotspots en vind het goedkoopste item om te ontmantelen. Archaeology werkt per dig site en houdt je collecties bij. Invention maakt een boodschappenlijst binnen de GE-limiet.
-- **Calculators**: XP-tempo, kosten per XP, kopen of zelf grinden en drop-kansen.
+- **Calculators**: XP-tempo, kosten per XP, kopen of zelf grinden en drop-kansen. In RS3 vul je bij alle 29 skills in welk level je wilt, en zie je de manieren, de tijd en de kosten.
 
 ### Met je eigen AI
 

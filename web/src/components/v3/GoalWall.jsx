@@ -19,6 +19,7 @@ import { nl, short } from '../../lib/format.js';
 import { skillMax } from '../../lib/games.js';
 import { reducedMotion } from '../../lib/motion.js';
 import { hideImg } from './TopNav.jsx';
+import Proposals from './Proposals.jsx';
 
 const FALL = '/api/art/rs3-avontuur';
 export const fallImg = (e) => { const im = e.currentTarget; if (im.dataset.f) im.style.visibility = 'hidden'; else { im.dataset.f = '1'; im.src = FALL; } };
@@ -89,7 +90,8 @@ export default function GoalWall({ active, achieved, goalName, levels, wnow, gpR
   const label = (r) => (r.ready ? 'Nu' : `${Math.floor(r.prog * 100)}%`);
   return (
     <div className="page gw">
-      <header className="nx-hd"><h1>{wallTitle(rows, goalName)}</h1><p>{rows.length ? 'Hoe dichter je bij een goal komt, hoe meer kleur het beeld krijgt.' : 'Kies een skill, boss, quest of bedrag. tick. houdt bij hoe ver je bent.'}</p></header>
+      <header className="nx-hd"><h1>{rows.length || !player.data ? wallTitle(rows, goalName) : 'Drie dingen die nu bij je passen'}</h1><p>{rows.length ? 'Hoe dichter je bij een goal komt, hoe meer kleur het beeld krijgt.' : player.data ? 'Kies er een, of bedenk zelf iets. tick. houdt bij hoe ver je bent.' : 'Kies een skill, boss, quest of bedrag. tick. houdt bij hoe ver je bent.'}</p></header>
+      {!rows.length && <Proposals {...{ plan, addSkill, addQuest }} quests={data.data?.quests} training={training.data} fall={fallImg} />}
       {rows.length > 0 && <div className="gw-wall" role="group" aria-label="Je goals">{rows.map((r) => { const s = scenes.get(r.id), x = info(r), n = goalName(r); return (
         <button key={r.id} type="button" aria-pressed={r === cur} aria-label={`${n}, ${label(r)}`} style={{ '--p': `${on ? Math.max(r.prog * 100, 0) : 0}%`, '--c': s.accent }} onClick={(e) => { setSel(r.id); e.currentTarget.scrollIntoView?.({ inline: 'nearest', block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' }); }}>
           <img src={s.img} alt="" referrerPolicy="no-referrer" onError={fallImg} /><span className="col" aria-hidden="true"><img src={s.img} alt="" referrerPolicy="no-referrer" onError={fallImg} /></span>{s.fig && r.type === 'plan' && <img className="fg" src={s.fig} alt="" onError={hideImg} />}
@@ -97,7 +99,7 @@ export default function GoalWall({ active, achieved, goalName, levels, wnow, gpR
         </button>); })}</div>}
       <div className="row wrap gw-act">
         {cur && i.to && <a className="btn primary" href={i.to}>{i.cta}</a>}
-        <button type="button" className={`btn ${cur ? '' : 'primary'}`} onClick={() => setAdd(true)}>Nieuw goal</button>
+        <button type="button" className={`btn ${cur || player.data ? '' : 'primary'}`} onClick={() => setAdd(true)}>{cur || !player.data ? 'Nieuw goal' : 'Zelf iets kiezen'}</button>
         {cur && <><button type="button" className="btn" onClick={() => onDone(cur.id)}>Vink af</button><button type="button" className="btn" onClick={() => onDelete(cur.id)}>Verwijder</button>{askButton(cur)}</>}
       </div>
       {cur && renderMore(cur)}

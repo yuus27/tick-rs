@@ -151,12 +151,14 @@ export function cheapestPath(methods, opts) {
   return { ...r, excluded, devalued: [...dev] };
 }
 
-function pathOnce(methods, { fromXp, fromLevel, toLevel, xpFor }) {
+function pathOnce(methods, { fromXp, fromLevel, toLevel, xpFor, window = null }) {
   const steps = [];
   let total = 0;
   const memo = new Map();
+  // window: alleen methodes van de laatste zoveel levels, zodat je op 99 geen willow bows blijft maken
+  const fits = (l) => { const all = methods.filter((x) => x.level <= l), near = window ? all.filter((x) => x.level > l - window) : all; return near.length ? near : all; };
   const bestAt = (l) => {
-    if (!memo.has(l)) memo.set(l, usable(methods.filter((x) => x.level <= l)).sort((a, b) => a.perXp - b.perXp)[0] || null);
+    if (!memo.has(l)) memo.set(l, usable(fits(l)).sort((a, b) => a.perXp - b.perXp)[0] || null);
     return memo.get(l);
   };
   // XP die je boven een level uitkomt, telt mee voor het volgende: we houden je echte XP bij (cur) en rekenen

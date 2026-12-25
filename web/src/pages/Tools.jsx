@@ -8,6 +8,8 @@ import { xpFor, levelFor, osrsCombat, MAX_XP } from '../lib/xp.js';
 import BuyVsGrind from '../components/BuyVsGrind.jsx';
 import XpCost from '../components/XpCost.jsx';
 import { goalMax, skillMax } from '../lib/games.js';
+import { isV3 } from '../lib/places.js';
+import CalcDesk from '../components/v3/CalcDesk.jsx';
 
 function Stepper({ label, value, set, min = 1, max = 99 }) {
   return (
@@ -304,8 +306,9 @@ function CombatCalc() {
   );
 }
 
-export default function Tools() {
-  const { cfg, game } = useApp();
+export default function Tools({ query }) {
+  const { cfg, game, settings } = useApp();
+  if (game === 'rs3' && isV3(settings)) return <CalcDesk query={query}><XpCost /><XpCalc /><XpOverview /><BuyVsGrind /></CalcDesk>;
   return (
     <div className="page">
       <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">officiële XP-tabel</span></>} title="Calculators" sub="Je XP-tempo en hoe lang je nog nodig hebt (tot 200M), kopen of grinden, hoe dry je bent en wat je overhoudt na tax" />

@@ -1,6 +1,6 @@
 {
  "skill": "Invention",
- "checked": "2026-12-04",
+ "checked": "2026-12-25",
  "status": "geverifieerd",
  "methods": [
   {
@@ -85,6 +85,9 @@
     {
      "wiki": "Invention training"
     }
+   ],
+   "xph": [
+    21500000
    ]
   },
   {

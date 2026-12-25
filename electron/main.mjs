@@ -131,7 +131,7 @@ async function openMini(title) {
   const w = new BrowserWindow({
     width, height: 360, x: seen ? saved.x : a.x + a.width - width - 24, y: seen ? saved.y : a.y + 24,
     minWidth: 320, minHeight: 160, frame: false, show: false, maximizable: false, minimizable: false, fullscreenable: false, skipTaskbar: true,
-    title: `tick. ${t}`, icon: ICON, backgroundColor: '#0c1409',
+    title: `tick. ${t.replace(/^train:/, '')}`, icon: ICON, backgroundColor: '#0c1409',
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false },
   });
   mini = w;
@@ -280,7 +280,7 @@ ipcMain.handle('tick:shot:copy', async () => {
 ipcMain.handle('tick:quest', (_e, title) => openMini(title));
 ipcMain.handle('tick:quest:close', () => { mini?.close(); });
 ipcMain.handle('tick:quest:big', (_e, hash) => {
-  if (win && /^#\/quests\/[^/?#]+$/.test(String(hash))) win.webContents.executeJavaScript(`location.hash = ${JSON.stringify(String(hash))}`).catch(() => {});
+  if (win && /^#\/(?:quests|skills)\/[^/?#]+$/.test(String(hash))) win.webContents.executeJavaScript(`location.hash = ${JSON.stringify(String(hash))}`).catch(() => {});
   show();
   mini?.close();
 });

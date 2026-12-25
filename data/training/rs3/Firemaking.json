@@ -1,6 +1,6 @@
 {
  "skill": "Firemaking",
- "checked": "2026-12-04",
+ "checked": "2026-12-25",
  "status": "geverifieerd",
  "methods": [
   {
@@ -20,6 +20,10 @@
     {
      "wiki": "Pay-to-play Firemaking training"
     }
+   ],
+   "xph": [
+    49600,
+    304000
    ]
   },
   {

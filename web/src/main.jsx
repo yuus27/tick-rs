@@ -24,15 +24,16 @@ import './theme-v3.css';
 import App from './App.jsx';
 import { AppProvider } from './lib/store.jsx';
 import QuestMini from './components/v3/QuestMini.jsx';
+import TrainMini from './components/v3/TrainMini.jsx';
 
 if (window.tick?.desktop) document.documentElement.classList.add('desktop');
 
-// Het kleine venster van de quest helper draait los: geen tweede store, geen dubbele meldingen
+// Het kleine venster (quest helper of trainen) draait los: geen tweede store, geen dubbele meldingen
 const mini = window.location.hash.match(/^#\/questmini\/([^?]+)/);
 if (mini) document.documentElement.classList.add('mini');
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    {mini ? <QuestMini title={decodeURIComponent(mini[1])} /> : <AppProvider><App /></AppProvider>}
+    {mini && /^train:/.test(decodeURIComponent(mini[1])) ? <TrainMini skill={decodeURIComponent(mini[1]).slice(6)} /> : mini ? <QuestMini title={decodeURIComponent(mini[1])} /> : <AppProvider><App /></AppProvider>}
   </React.StrictMode>,
 );

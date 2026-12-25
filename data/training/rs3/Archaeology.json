@@ -1,6 +1,6 @@
 {
  "skill": "Archaeology",
- "checked": "2026-12-10",
+ "checked": "2026-12-25",
  "status": "geverifieerd",
  "methods": [
   {
@@ -104,6 +104,10 @@
     {
      "wiki": "Archaeology training"
     }
+   ],
+   "xph": [
+    117000,
+    210000
    ]
   }
  ],

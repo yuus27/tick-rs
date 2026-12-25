@@ -301,7 +301,7 @@ try {
     await put('settings', { ...keep.settings, game: 'rs3', ui: 'v3' }); await put('sessions', { active: null, history: F.history }); await put('advlog', { 'rs3:speler': F.log }); await put('goals', []);
     const gp = await browser.newPage({ viewport: { width: 1440, height: 900 } }); const errs = []; gp.on('pageerror', (e) => errs.push(e.message));
     const goals = async () => { await gp.waitForTimeout(1500); return (await api('/api/store/goals')).body || []; };
-    await gp.goto(`${BASE}/#/goals`); await gp.getByRole('button', { name: 'Nieuw goal' }).click(); await gp.locator('.gw-new button', { hasText: 'Magic' }).click(); await gp.locator('.gw-lvl input').fill('99'); await gp.getByRole('button', { name: 'Zet dit goal' }).click();
+    await gp.goto(`${BASE}/#/goals`); await gp.getByRole('button', { name: 'Zelf iets kiezen' }).click(); await gp.locator('.gw-new button', { hasText: 'Magic' }).click(); await gp.locator('.gw-lvl input').fill('99'); await gp.getByRole('button', { name: 'Zet dit goal' }).click();
     if (!(await goals()).some((g) => g.type === 'skill' && g.skill === 'Magic' && g.level === 99)) fail('goals v3', 'skillgoal niet opgeslagen');
     await gp.getByRole('button', { name: 'Nieuw goal' }).click(); await gp.locator('.gw-dlg .wst-pick button', { hasText: 'Boss' }).click(); await gp.locator('.gw-new button').first().click();
     if (!(await goals()).some((g) => g.type === 'plan' && /^Versla /.test(g.title))) fail('goals v3', 'bossgoal niet opgeslagen');
@@ -311,6 +311,10 @@ try {
     await gp.goto(`${BASE}/#/play`); await gp.locator('.fm-strip > div').first().waitFor({ timeout: 30000 }); const n = await gp.locator('.fm-strip > div').count();
     await gp.locator('.fm-strip .tp button', { hasText: 'Weg' }).first().click(); await gp.waitForTimeout(400); await gp.locator('.fm-strip input').first().check(); if (!n || !(await gp.locator('.fm-strip .done').count())) fail('play v3', 'weg of gedaan werkt niet');
     for (const t of ['Questen', 'Bossen', 'Rustig', 'GP verdienen']) { await gp.locator('.fm .wst-pick button', { hasText: t }).first().click(); await gp.waitForTimeout(300); if (!(await gp.locator('.fm-strip > div').count()) && !(await gp.locator('.fm-none').count())) fail('play v3', `leeg bij ${t}`); }
+    // Zonder metingen: je laatste speeldag. Met metingen: hoe je dag, week of maand ging.
+    const xh = (await api('/api/store/xphist')).body || {}; await gp.goto('about:blank'); await put('xphist', {});
+    await gp.goto(`${BASE}/#/progress`); await gp.locator('.dw h1').waitFor({ timeout: 20000 }).catch(() => fail('progress v3', 'leeg zonder metingen')); if (!(await gp.locator('.dw-staat div').count())) fail('progress v3', 'je stand ontbreekt');
+    { const sk = (await api('/api/rs3/player/Speler')).body?.skills || [], xp = Object.fromEntries(sk.filter((x) => x.name !== 'Overall').map((x) => [x.name, Math.round((x.xp || 0) * 0.97)])); await gp.goto('about:blank'); await put('xphist', { ...xh, 'rs3:speler': { hourly: [], daily: [{ d: new Date(Date.now() - 864e5).toISOString().slice(0, 10), t: Date.now() - 3 * 36e5, xp }] } }); }
     await gp.goto(`${BASE}/#/progress`); await gp.locator('.pd h1').waitFor({ timeout: 20000 });
     for (const t of ['Dag', 'Maand', 'Week']) { await gp.locator('.pd .wst-pick button', { hasText: t }).click(); await gp.waitForTimeout(200); if (!(await gp.locator('.pd h1').textContent())?.trim()) fail('progress v3', `geen conclusie bij ${t}`); }
     await gp.locator('.nx-more summary').click(); if (!(await gp.locator('.nx-more .rsp > *').count())) fail('progress v3', 'meer cijfers is leeg');
@@ -348,9 +352,41 @@ try {
     const mp = await browser.newPage({ viewport: { width: 1440, height: 900 } }); const errs = []; mp.on('pageerror', (e) => errs.push(e.message));
     await mp.goto(`${BASE}/#/money`); await mp.locator('.pu h1').first().waitFor({ timeout: 30000 }); for (const t of ['Film erbij', 'Half opletten', 'Vol erin', 'Alles']) { await mp.locator('.pu > .wst-pick button', { hasText: t }).click(); await mp.waitForTimeout(250); }
     await mp.locator('.nx-more summary').last().click(); if (!(await mp.locator('.nx-more input[aria-label="Zoek methode"]').isVisible())) fail('money v3', 'lijst met eisen ontbreekt');
-    await mp.goto(`${BASE}/#/wealth`); await mp.locator('.va-hd h1').waitFor({ timeout: 20000 }); await mp.waitForTimeout(1500); if (!/50M/.test(await mp.locator('.va-hd h1').textContent())) fail('wealth v3', 'verkeerd bedrag');
-    await mp.getByRole('button', { name: 'Cash of items bijwerken' }).click(); await mp.locator('#va-more input[aria-label="Je cash nu"]').fill('60m'); await mp.locator('#va-more button', { hasText: 'Opslaan' }).click(); await mp.waitForTimeout(1500);
-    if ((await api('/api/store/wealth')).body?.['rs3:speler']?.cash !== 60e6) fail('wealth v3', 'cash wordt niet bewaard');
+    await mp.goto(`${BASE}/#/wealth`); await mp.locator('.bk-top h1').waitFor({ timeout: 20000 }); await mp.waitForTimeout(1500); if (!/50M/.test(await mp.locator('.bk-top h1').textContent())) fail('wealth v3', 'verkeerd bedrag');
+    await mp.locator('#va-more summary').click(); await mp.locator('#va-more input[aria-label="Je cash nu"]').fill('60m'); await mp.locator('#va-more button', { hasText: 'Opslaan' }).first().click(); await mp.waitForTimeout(1500);
+    const bank = async () => (await api('/api/store/wealth')).body?.['rs3:speler'] || {};
+    if ((await bank()).cash !== 60e6) fail('wealth v3', 'cash wordt niet bewaard');
+    // Bank tellen met een screenshot van de wealth evaluator (hier nagetekend), dan een duur item apart en de prijscontrole
+    {
+      const rows = [['Backpack', 1284500], ['Worn equipment', 14310200], ['Bank', 46918740], ['Grand exchange offers', 2400000], ['Money pouch', 38204116]], sum = rows.reduce((t, r) => t + r[1], 0), en = (n) => n.toLocaleString('en-US');
+      const ep = await browser.newPage({ viewport: { width: 420, height: 330 } });
+      await ep.setContent(`<body style="margin:0;background:#0b1218;color:#e8dcc0;font:16px Arial;padding:14px"><b>Wealth Evaluator</b>${[...rows, ['Total', sum]].map(([n, x]) => `<div style="display:flex;justify-content:space-between;padding:6px 0"><span>${n}:</span><span>${en(x)}</span></div>`).join('')}</body>`);
+      const png = await ep.screenshot(); await ep.close();
+      await mp.locator('.bk-brief button').first().click(); await mp.locator('.bk-tel input[type=file]').setInputFiles({ name: 'bank.png', mimeType: 'image/png', buffer: png });
+      await mp.locator('.bk-rows').waitFor({ timeout: 45000 }).catch(() => fail('bank v3', 'de screenshot wordt niet gelezen'));
+      if (!/Klopt dit/.test(await mp.locator('.bk-tel h2').textContent())) fail('bank v3', 'de bedragen op de screenshot kloppen niet met het totaal');
+      await mp.getByRole('button', { name: 'Klopt, opslaan' }).click(); await mp.waitForTimeout(1500); let bw = await bank();
+      if (bw.cash !== 38204116 || bw.other !== sum - 38204116) fail('bank v3', `verkeerd geteld: ${bw.cash} en ${bw.other}`);
+      const item = (await mp.evaluate(async () => { const m = await fetch('/api/rs3/prices/mapping', { headers: { 'x-tick': '1' } }).then((r) => r.json()); const a = m.data || m; return a.map((x) => x.name); }).catch(() => [])).find((n) => /^Abyssal whip$/.test(n)) || 'Abyssal whip';
+      await mp.locator('.bk-form input[aria-label="Item"]').fill(item); await mp.locator('.bk-form button').click(); await mp.waitForTimeout(1500); bw = await bank();
+      if (!bw.holdings?.length || !(bw.other < sum - 38204116)) fail('bank v3', 'een duur item gaat niet van de rest af');
+      if (!bw.checks?.length) fail('bank v3', 'de prijs wordt niet naast de GE gelegd');
+      await mp.locator('.bk-ge button', { hasText: 'Elk uur' }).click(); await mp.waitForTimeout(1200); if ((await api('/api/store/settings')).body?.priceHours !== 1) fail('bank v3', 'hoe vaak controleren wordt niet bewaard');
+      await mp.locator('.bk-items li button').first().click(); await mp.waitForTimeout(1500); bw = await bank(); if (bw.holdings?.length || bw.other !== sum - 38204116) fail('bank v3', 'weghalen telt niet terug bij de rest');
+    }
+    // Calculators voor elke skill
+    await mp.goto(`${BASE}/#/tools`); await mp.locator('.cq-zin select').waitFor({ timeout: 20000 });
+    const all = await mp.locator('.cq-zin select option').allTextContents(); if (all.length !== 29) fail('tools v3', `${all.length} skills`);
+    for (const k of all) { await mp.locator('.cq-zin select').selectOption(k); await mp.waitForTimeout(220); if (!(await mp.locator('.cq-keus button').count()) && !(await mp.locator('.cq .bk-tip').count()) && !/hebt het hoogste|Dat heb je al/.test(await mp.locator('.cq-nu').textContent())) fail('tools v3', `niks te zien bij ${k}`); }
+    await mp.goto(`${BASE}/#/tools?skill=Mining`); await mp.waitForTimeout(500); if ((await mp.locator('.cq-zin select').inputValue()) !== 'Mining') fail('tools v3', 'de link vanaf een skill werkt niet');
+    // Klein venster tijdens het trainen
+    { const tp = await browser.newPage({ viewport: { width: 380, height: 420 } }); tp.on('pageerror', (e) => errs.push(e.message)); await tp.goto(`${BASE}/#/questmini/train%3AMining`); await tp.locator('.tm main h1').waitFor({ timeout: 20000 }).catch(() => fail('train mini', 'blijft leeg')); await tp.close(); }
+    // Wiki zonder zoekterm, Goals en Progress zonder gegevens
+    await mp.goto(`${BASE}/#/wiki`); await mp.locator('.wd-zoek input').waitFor({ timeout: 20000 }); if (!(await mp.locator('.wd-rij a, .wd-muur a').count())) fail('wiki v3', 'startpagina is leeg');
+    await mp.locator('.wd-zoek input').fill('Abyssal whip'); await mp.locator('.wd-zoek button').click(); await mp.waitForTimeout(800); if (!/wiki\/|q=/.test(mp.url())) fail('wiki v3', 'zoeken doet niks');
+    await mp.goto(`${BASE}/#/goals`); await mp.locator('.page h1').first().waitFor({ timeout: 20000 }); await mp.getByRole('button', { name: 'Doe ik' }).first().click({ timeout: 20000 }).catch(() => fail('goals v3', 'geen voorstellen zonder goals')); await mp.waitForTimeout(1500);
+    if (!(await api('/api/store/goals')).body?.length) fail('goals v3', 'een voorstel wordt geen goal');
+    await put('goals', []);
     await mp.goto(`${BASE}/#/skills/Necromancy`); await mp.locator('.sp-hero h1').waitFor({ timeout: 20000 }); if (!(await mp.locator('.sp-road .nu').count())) fail('skill v3', 'je plek op de weg ontbreekt');
     await mp.locator('.sp-hero button', { hasText: 'als goal' }).click(); await mp.waitForTimeout(1500); if (!(await api('/api/store/goals')).body?.some((g) => g.skill === 'Necromancy')) fail('skill v3', 'goal niet opgeslagen');
     if (errs.length) fail('money v3', errs[0]);

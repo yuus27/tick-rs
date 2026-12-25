@@ -1,6 +1,6 @@
 {
  "skill": "Herblore",
- "checked": "2026-12-04",
+ "checked": "2026-12-25",
  "status": "geverifieerd",
  "methods": [
   {
@@ -128,6 +128,50 @@
    "why": "Poison (99), sticky (101), vulnerability (107) en tenslotte powerbursts of feats (118).",
    "effort": "actief",
    "iron": true,
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Herblore training"
+    }
+   ]
+  },
+  {
+   "id": "tar_h",
+   "from": 44,
+   "to": 120,
+   "kind": "afk",
+   "title": "Harralander tar",
+   "where": "Bij een bank",
+   "why": "Swamp tar stapelt, dus je maakt 27 porties per inventory en hoeft weinig te klikken. Rond 140K XP per uur. Swamp tar heeft een GE-limiet van 20.000 per 4 uur, dus sla vooraf in.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    140000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Herblore training"
+    }
+   ]
+  },
+  {
+   "id": "primal_h",
+   "from": 90,
+   "to": 120,
+   "kind": "alt",
+   "title": "Primal extract",
+   "where": "Bij een bank",
+   "why": "Primal fruit pulp in lege vials. Je maakt er rond de 2.000 per uur, goed voor 260 tot 355K XP. Vanaf 102 krijg je er twee per keer en vanaf 112 drie.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    297000
+   ],
    "gp": {
     "type": "cost"
    },

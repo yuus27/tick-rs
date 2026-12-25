@@ -6,6 +6,7 @@ import { usePriceBook, priceOf } from '../lib/pricebook.js';
 import { kindOf, dropItem } from '../lib/advlog.js';
 import { PageHead, Empty, Skel, SkillIcon, Icon, delay } from '../components/ui.jsx';
 import Period from '../components/v3/Period.jsx';
+import DayWall from '../components/v3/DayWall.jsx';
 import { isV3 } from '../lib/places.js';
 import { AskButton } from '../components/AskClaude.jsx';
 import { useAskClaude, TEMPLATES } from '../lib/askClaude.js';
@@ -258,6 +259,8 @@ export default function Progress() {
             <span className="small dim">tick. meet je XP elke keer dat het je stats ophaalt. Dagen waarop tick. dicht was, tellen mee bij de eerstvolgende meting.</span>
           </>
   );
+  // Nog geen XP gemeten in deze of een eerdere periode? Dan laat tick. zien wat er al in je log staat
+  if (game === 'rs3' && isV3(settings) && rsn && player.data && (!c || (!c.cur && !c.prev && !past))) return <DayWall />;
   if (game === 'rs3' && isV3(settings) && rsn && c) return (
     <Period c={c} rec={rec} kind={kind} setKind={(k) => { setKind(k); setEmpty(false); }} hist={hist} log={log} note={c.past ? `${quiet}. Dit is ${c.P.curName.toLowerCase()}, ${c.P.range}.` : null}
       actions={<div className="row wrap" style={{ gap: 10, marginTop: 14 }}>{past && <button type="button" className="btn" onClick={() => setEmpty(!empty)}>{empty ? `Toon ${past.P.curName.toLowerCase()}` : `Toon toch ${periodName}`}</button>}<AskButton ask={() => ({ ...ask(), vraag: `Wat ging goed en wat minder ${periodName}?` })} label="Vraag AI wat goed ging" /></div>}>{numbers}</Period>

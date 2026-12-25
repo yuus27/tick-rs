@@ -3,6 +3,10 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.39.1', title: 'Zo kom je bij elke boss', items: [
+    { icon: 'route', text: 'Bij elke boss staat nu stap voor stap hoe je er komt, met snellere teleports en wat je daarvoor nodig hebt. Bij Jad, de God Wars Dungeon en veel andere bosses ontbrak dat.', to: '#/bosses/jad' },
+    { icon: 'map', text: "Hermod staat nu op de goede plek: Rasial's Citadel, via de City of Um." },
+  ] },
   { v: '0.39.0', title: 'tick. spreekt nu Engels', items: [
     { icon: 'chat', text: 'De hele app is er nu ook in het Engels. Wisselen kan wanneer je wilt, bij Settings onder Uiterlijk. Voor jou verandert er niets zolang je Nederlands laat staan.', to: '#/settings' },
     { icon: 'spark', text: 'Wie tick. voor het eerst opent, vult alleen een naam in en ziet daarna meteen een quest, een boss en een skill die bij het account passen.' },

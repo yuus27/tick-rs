@@ -1,3 +1,4 @@
+import { bossRoute } from '../../../server/shared/bossroutes.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import L from '../lib/leafletGlobal.js';
 import 'leaflet/dist/leaflet.css';
@@ -559,7 +560,7 @@ export default function MapView({ query }) {
   }, [wantQ, rs3, plan, osrsRoute.data, starts.data, teleList, reqCtx, questMap]);
   const bossList = useMemo(() => (wantB && bossPlan ? bossPlan.list.map((r) => {
     const img = `/api/art/rs3-boss-${r.b.key}`;
-    return { key: r.b.key, title: bossName(r.b), img, locked: r.status === 'locked', done: r.status === 'done', next: bossPlan.next === r, sub: r.miss.length ? `Je mist ${r.miss[0]}` : `Bij ${r.b.where || 'onbekende plek'}`, p: r.b.loc ? { ...r.b.loc, label: bossName(r.b), card: { img, boss: true, sub: `Je vindt hem bij ${r.b.where}`, way: r.b.way, to: href('bosses', r.b.key), btn: 'Open de boss' } } : null };
+    return { key: r.b.key, title: bossName(r.b), img, locked: r.status === 'locked', done: r.status === 'done', next: bossPlan.next === r, sub: r.miss.length ? `Je mist ${r.miss[0]}` : `Bij ${r.b.where || 'onbekende plek'}`, p: r.b.loc ? { ...r.b.loc, label: bossName(r.b), card: { img, boss: true, sub: `Je vindt hem bij ${r.b.where}`, way: bossRoute(r.b).steps.join('. '), to: href('bosses', r.b.key), btn: 'Open de boss' } } : null };
   }) : []), [wantB, bossPlan]);
   const youList = useMemo(() => {
     if (lens !== 'you') return [];

@@ -12,7 +12,8 @@ import { href, wikiHref } from '../lib/router.js';
 import { useBossGoal } from '../lib/useBossGoal.js';
 import { nl, short } from '../lib/format.js';
 import { isV3 } from '../lib/places.js';
-import PlaceMap from '../components/PlaceMap.jsx';
+import PlaceMap, { PlaceSteps } from '../components/PlaceMap.jsx';
+import { bossRoute } from '../../../server/shared/bossroutes.js';
 import { Ready, Alternative, Fight, Loot, Collection, CollItem } from '../components/BossPrep.jsx';
 import { PageHead, Empty, ErrorBox, Icon, SkillIcon, Skel, SkelRows } from '../components/ui.jsx';
 
@@ -113,7 +114,8 @@ function BossPage({ x, bosses, addGoal, v3 }) {
   const c = prep.ready ? prep.collection(x) : null;
   const loot = r ? prep.loot(x, r) : null;
   const n = bossName(x.b);
-  const place = x.b.loc ? <PlaceMap p={x.b.loc} name={n} way={x.b.way} /> : x.b.where ? <section className="col" style={{ gap: 6 }}><h2 className="h">Zo kom je er</h2><p style={{ margin: 0 }}>{x.b.way ? `${x.b.way}.` : `Hier vind je hem: ${x.b.where}.`}</p></section> : null;
+  const route = bossRoute(x.b, x.status === 'done');
+  const place = route.pin ? <PlaceMap p={route.pin} name={n} route={route} /> : route.steps.length || x.b.where ? <PlaceSteps route={route} where={x.b.where} /> : null;
   const vd = r?.a.verdict;
   return (
     <div className="page bl bp">

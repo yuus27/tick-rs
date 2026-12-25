@@ -1,5 +1,6 @@
 // Rekenfuncties van tick. voor de AI-koppeling (MCP). Dezelfde code als in de app zelf,
 // gebundeld voor Node met een virtuele DOM (happy-dom) in plaats van de browser.
+import { bossRoute } from '../shared/bossroutes.js';
 import { Window } from 'happy-dom';
 import { GAMES } from '../../web/src/lib/games.js';
 import { questList, myQuestPoints, playerQuestPoints, questStatus } from '../../web/src/lib/wiki.js';
@@ -589,6 +590,16 @@ const fmtWay = (w) => (!w ? undefined : w.island
   ? { island: w.island.name, note: w.island.text }
   : { teleport: w.t.name, distanceTiles: w.dist, direction: DIR[w.dir] || undefined });
 
+// Route naar een boss: dezelfde stappen als op zijn pagina
+const bossWay = (r, tr) => {
+  const x = bossRoute(r.b, r.status === 'done');
+  return {
+    startAt: x.from ? x.from.name : undefined, howToGetThere: x.steps.length ? x.steps.join('. ') : undefined,
+    fasterWays: x.fast.length ? x.fast.map(([n, t]) => `${n}: ${t}`) : undefined, goodToKnow: x.info || undefined,
+    nearestTeleport: x.from == null ? fmtWay(wayTo(x.pin, tr.teleports, tr.req)) : undefined,
+  };
+};
+
 async function questPlan(ctx, player, { mode = 'zwak', count = 10 } = {}) {
   if (!player?.quests && !Object.keys(ctx.questMap || {}).length) return null;
   const d = await rs3Data('quests');
@@ -654,7 +665,7 @@ export async function rs3Bosses(player, { boss = null, status = null, limit = 10
   const full = (r) => {
     const v = value(r.b);
     return {
-      ...fmt(r), howToGetThere: r.b.way || undefined, nearestTeleport: fmtWay(wayTo(r.b.loc, tr.teleports, tr.req)),
+      ...fmt(r), ...bossWay(r, tr),
       exactLocationKnown: r.b.loc ? undefined : false, killCountNeeded: r.b.kc || undefined, solo: r.b.solo ? true : undefined,
       topDrops: v.rows.filter((x) => x.gp > 0).sort((a, b) => b.gp - a.gp).slice(0, 6).map((x) => ({ item: x.n, chancePct: Math.round(Math.min(1, x.p) * 1e5) / 1e3, price: r0(x.price), gpPerKill: r0(x.gp) })),
       wikiPage: Prep.guidePage(r.b),
@@ -845,7 +856,7 @@ export async function rs3Today(player, { minutes = null, focus = 'any' } = {}) {
     },
     bosses: async () => {
       const r = (await rs3Bosses(player, { limit: 1 })).next;
-      return r ? { boss: r.boss, gpPerKill: r.gpPerKill, alsoNeeds: r.alsoNeeds, where: r.where, howToGetThere: r.howToGetThere, nearestTeleport: r.nearestTeleport, why: 'first boss on the ladder the user has not defeated and has the known requirements for; tick. does not check gear or skill' } : { note: 'No boss left that the user has the known requirements for.' };
+      return r ? { boss: r.boss, gpPerKill: r.gpPerKill, alsoNeeds: r.alsoNeeds, where: r.where, startAt: r.startAt, howToGetThere: r.howToGetThere, nearestTeleport: r.nearestTeleport, why: 'first boss on the ladder the user has not defeated and has the known requirements for; tick. does not check gear or skill' } : { note: 'No boss left that the user has the known requirements for.' };
     },
     goal: async () => {
       const g = closestGoal(await goalsP, { akey: ctx.akey, player, questMap: ctx.questMap, levels: ctx.levels, missing: (await plan.catch(() => null))?.missing });

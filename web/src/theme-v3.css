@@ -266,6 +266,8 @@ html[data-ui='v3'] .leaflet-container .leaflet-control-attribution { background:
 .pm-side h2 { margin: 0; } .pm-side ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
 .pm-side li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; } .pm-side li i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--acc); color: var(--acc-ink, #14100a); font: 700 16px var(--f-head); }
 .pm-side li span { padding-top: 3px; }
+.pm-fast h3 { margin: 0 0 8px; font: 700 18px/1.1 var(--f-head); } .pm-fast dl { margin: 0; display: grid; gap: 8px; } .pm-fast dt { font-weight: 700; color: var(--acc); } .pm-fast dd { margin: 0; line-height: 1.35; }
+.pm-info { margin: 0; line-height: 1.4; } .pm.bare { min-height: 0; } .pm.bare .pm-side { width: min(620px, 100%); margin: 0; box-shadow: none; }
 .tk-mini .leaflet-tooltip.tk-name { background: none; border: 0; box-shadow: none; padding: 2px 4px; color: #fff; font: 700 17px/1.1 var(--f-head); text-shadow: 0 0 4px #000, 0 0 7px #000, 0 1px 2px #000; } .tk-mini .leaflet-tooltip.tk-name::before { display: none; }
 @media (max-width: 900px) {
   .tk-mapwrap.tk-v3 { height: max(560px, calc(100dvh - var(--navh, 118px))); }

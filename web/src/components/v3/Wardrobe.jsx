@@ -1,5 +1,6 @@
 // Titles (RS3, nieuw ontwerp): een kleedkamer. Eén keer je naam, groot; de rest pas je met een klik.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useBack } from '../../lib/scroll.js';
+import { useEffect, useMemo, useRef } from 'react';
 import { useApp, acctKey } from '../../lib/store.jsx';
 import { useAsync } from '../../lib/api.js';
 import { rs3Data } from '../../lib/rs3cost.js';
@@ -29,7 +30,7 @@ export default function Wardrobe() {
   const manual = rs3log?.[key]?.titles;
   const s = useMemo(() => (data.data ? sortTitles(data.data.titles, { questStatus: (n) => questStatus(questMap, n), manual: manual || [], proven: titleFacts(data.data.titles, ach.data?.achievements, player.data?.achIds), missing: plan?.missing }) : null), [ach.data, player.data, data.data, questMap, manual, plan]);
   const groups = useMemo(() => (s ? titleGroups(s.list) : []), [s]);
-  const [sel, setSel] = useState(null), [group, setGroup] = useState(null), [q, setQ] = useState(''), [max, setMax] = useState(48);
+  const [sel, setSel] = useBack('Wardrobe.sel', null), [group, setGroup] = useBack('Wardrobe.group', null), [q, setQ] = useBack('Wardrobe.q', ''), [max, setMax] = useBack('Wardrobe.max', 48);
   const name = rsn || 'Speler', byKey = useMemo(() => new Map((s?.list || []).map((t) => [t.key, t])), [s]);
   const cur = byKey.get(sel) || s?.wall[0] || s?.quests[0]?.ts[0] || s?.list[0] || null;
   const imgOf = (n) => { const im = quests.data?.quests?.find((x) => x.n === n)?.im; return im ? wikiFile('rs3', im) : null; };

@@ -1,4 +1,5 @@
 // Patch impact (RS3): de laatste game-updates en wat ze met de prijs van jouw items deden.
+import { useBack } from '../lib/scroll.js';
 import { useMemo, useState } from 'react';
 import { useApp, acctKey } from '../lib/store.jsx';
 import { useAsync } from '../lib/api.js';
@@ -29,7 +30,7 @@ export default function Patch() {
   const on = game === 'rs3';
   const data = useAsync(() => rs3Data('updates'), [on], { enabled: on });
   const book = usePriceBook(on ? 'rs3' : null);
-  const [i, setI] = useState(0);
+  const [i, setI] = useBack('Patch.i', 0);
   const u = data.data?.updates?.[i] || null;
   const holdings = (rsn && wealth?.[acctKey('rs3', rsn)]?.holdings) || [];
   const watch = watchlist?.rs3 || [];

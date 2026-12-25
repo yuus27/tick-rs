@@ -1,5 +1,6 @@
 // Skill guide (RS3, nieuw ontwerp): één keuze tegelijk, met de plek erbij, en daaronder je weg naar boven.
-import { useEffect, useMemo, useState } from 'react';
+import { useBack } from '../../lib/scroll.js';
+import { useEffect, useMemo } from 'react';
 import { useApp } from '../../lib/store.jsx';
 import { useTraining, advise, fmtXph, fmtHours, hoursTo, EFFORT } from '../../lib/training.js';
 import { skillPath } from '../../lib/methodart.js';
@@ -26,7 +27,7 @@ export default function SkillPath({ skill, level, xp, target, actions, children,
   const iron = settings.acct?.rs3?.iron ?? player.data?.ironman ?? false;
   const a = useMemo(() => (t.data ? advise({ ...t.data, skills: { ...t.data.skills, [skill]: t.data.skills?.[skill] && { ...t.data.skills[skill], methods: fine(skill, t.data.skills[skill].methods) } } }, { game: 'rs3', skill, level, xp, levels, quests: questMap, iron }) : null), [t.data, skill, level, xp, levels, questMap, iron]);
   const opts = useMemo(() => (a ? [...(a.main ? [['best', NAME.best, a.main]] : []), ...a.picks.filter((p) => p.kind !== 'best').map((p) => [p.kind, NAME[p.kind], p.m]), ...(a.blocked ? [['goal', 'Speel dit vrij', a.blocked]] : [])] : []), [a]);
-  const [k, setK] = useState('best');
+  const [k, setK] = useBack('SkillPath.k', 'best');
   useEffect(() => setK('best'), [skill]);
   const m = (opts.find((o) => o[0] === k) || opts[0])?.[2], art = artOf(skill, m), base = skillScene(skill);
   useScene(art.bg && base ? { ...base, key: `plek:${art.bg}`, img: wikiFile('rs3', art.bg), remote: true } : base);

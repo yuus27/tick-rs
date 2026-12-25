@@ -465,6 +465,17 @@ try {
     if (Object.values((await api('/api/store/questprog')).body || {})[0]?.['the old mill']?.d?.length !== 5) fail(T, 'de voortgang wordt niet bewaard');
     await ctx.close(); await put('questprog', {});
   }
+  // Kleine kaart op de pagina zelf, en terug naar waar je was
+  {
+    const T = 'kaart en terug', w = await browser.newPage({ viewport: { width: 1280, height: 850 }, locale: 'nl-NL' }); w.on('pageerror', (e) => fail(T, String(e.message).slice(0, 160)));
+    await w.goto(`${BASE}/#/bosses/jad`); await w.click('text=Kaart van binnen', { timeout: 15000 }).catch(() => fail(T, 'geen kaart van binnen bij Jad')); await w.waitForSelector('.mp', { timeout: 5000 }).catch(() => fail(T, 'de kleine kaart gaat niet open'));
+    if (!/#\/bosses\/jad$/.test(w.url())) fail(T, 'je wordt van de pagina gestuurd');
+    await w.keyboard.press('Escape'); if (await w.locator('.mp').count()) fail(T, 'Escape sluit de kaart niet');
+    await w.goto(`${BASE}/#/titles`); await w.waitForTimeout(1500); await w.evaluate(() => window.scrollTo(0, 300)); await w.waitForTimeout(400); const was = await w.evaluate(() => window.scrollY);
+    await w.evaluate(() => { window.location.hash = '/gear'; }); await w.waitForTimeout(1200); if (await w.evaluate(() => window.scrollY) > 2) fail(T, 'een nieuwe pagina begint niet bovenaan');
+    await w.goBack(); await w.waitForTimeout(2200); const nu = await w.evaluate(() => window.scrollY); if (was < 50 || Math.abs(nu - was) > 4) fail(T, `terug op ${nu} in plaats van ${was}`);
+    await w.close();
+  }
   // Eerste start: naam zoeken, kiezen waar je zin in hebt en meteen op de goede pagina uitkomen; ook zonder account en in het Engels
   {
     const T = 'eerste start', blank = () => put('settings', { ui: 'v3', seenVersion: '99.0.0' }), saved = async () => (await api('/api/store/settings')).body || {};

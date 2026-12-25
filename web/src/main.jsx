@@ -23,6 +23,7 @@ import './theme-v2.css';
 import './theme-v3.css';
 import App from './App.jsx';
 import { AppProvider } from './lib/store.jsx';
+import { initScroll } from './lib/scroll.js';
 import QuestMini from './components/v3/QuestMini.jsx';
 import TrainMini from './components/v3/TrainMini.jsx';
 
@@ -30,7 +31,7 @@ if (window.tick?.desktop) document.documentElement.classList.add('desktop');
 
 // Het kleine venster (quest helper of trainen) draait los: geen tweede store, geen dubbele meldingen
 const mini = window.location.hash.match(/^#\/questmini\/([^?]+)/);
-if (mini) document.documentElement.classList.add('mini');
+if (mini) document.documentElement.classList.add('mini'); else initScroll();
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>

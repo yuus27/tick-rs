@@ -1,5 +1,6 @@
 // Gear-advisor voor RS3: per slot het beste wat je nu kunt dragen en de volgende stappen,
 // met waar je het vandaan haalt (GE, zelf maken, drop, winkel, quest), wat het kost en wat het per uur kost.
+import { useBack } from '../lib/scroll.js';
 import { useMemo, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { useAsync } from '../lib/api.js';
@@ -135,7 +136,7 @@ export default function Rs3Gear() {
   const set = (patch) => update('gear', (g) => ({ ...(g || {}), rs3: { ...((g || {}).rs3 || {}), ...patch } }));
   const data = useAsync(() => rs3Data('gear'), []);
   const book = usePriceBook('rs3');
-  const [open, setOpen] = useState(null);
+  const [open, setOpen] = useBack('Rs3Gear.open', null);
 
   // Alle items verrijken met herkomst, kosten en eisen; per slot het beste nu en de volgende stappen
   const enriched = useMemo(() => {

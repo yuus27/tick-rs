@@ -1,4 +1,5 @@
 // Achievements (RS3, nieuw ontwerp): kies een plek en doe een rondje. Eronder wat je na een paar levels kunt.
+import { useBack } from '../../lib/scroll.js';
 import { useMemo, useState } from 'react';
 import { useApp } from '../../lib/store.jsx';
 import { areaRounds, almostAch } from '../../lib/unlocks.js';
@@ -20,7 +21,7 @@ export default function AchRound({ judged, totals, toggle, synced, children }) {
   const rounds = useMemo(() => areaRounds(judged), [judged]), near = useMemo(() => almostAch(judged), [judged]);
   // Train je al ergens waar taken liggen, dan begint de pagina daar
   const busy = (sessions?.history || []).filter((h) => h.game === 'rs3').slice().sort((a, b) => b.end - a.end)[0]?.skills?.slice().sort((a, b) => b.xp - a.xp)[0]?.skill;
-  const [sel, setSel] = useState(null), [more, setMore] = useState(false), [every, setEvery] = useState(false), [won, setWon] = useState({});
+  const [sel, setSel] = useBack('AchRound.sel', null), [more, setMore] = useBack('AchRound.more', false), [every, setEvery] = useBack('AchRound.every', false), [won, setWon] = useState({});
   const order = useMemo(() => { const h = rounds.find((r) => r.area === HOME[busy]); return h ? [h, ...rounds.filter((r) => r !== h)] : rounds; }, [rounds, busy]);
   const area = sel || order[0]?.area, r = rounds.find((x) => x.area === area), A = AREA[area] || [area, null, null];
   const colors = SKILL_PLACES[A[2]], src = A[1] ? wikiFile('rs3', A[1]) : null;

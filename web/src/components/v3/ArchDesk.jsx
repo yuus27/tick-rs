@@ -1,5 +1,6 @@
 // Archaeology (RS3, nieuw ontwerp): kies een dig site, zie wat je daar opgraaft en restaureert, en maak je collecties af.
-import { useMemo, useState } from 'react';
+import { useBack } from '../../lib/scroll.js';
+import { useMemo } from 'react';
 import { useApp, acctKey } from '../../lib/store.jsx';
 import { useAsync } from '../../lib/api.js';
 import { usePriceBook } from '../../lib/pricebook.js';
@@ -31,7 +32,7 @@ export default function ArchDesk() {
   const restore = useMemo(() => (rec.data ? restoreMap(rec.data.recipes, (r) => (book.data ? recipeCost(r, book.data) : { cost: 0, missing: [] })) : null), [rec.data, book.data]);
   const sites = useMemo(() => (arch.data ? digSites(arch.data, restore) : []), [arch.data, restore]);
   const colls = useMemo(() => (arch.data ? collectionsFor(arch.data.collections, have, restore, lvl) : []), [arch.data, have, restore, lvl]);
-  const [pick, setPick] = useState(null), [sel, setSel] = useState(null), [every, setEvery] = useState(false);
+  const [pick, setPick] = useBack('ArchDesk.pick', null), [sel, setSel] = useBack('ArchDesk.sel', null), [every, setEvery] = useBack('ArchDesk.every', false);
   const site = sites.find((s) => s.n === pick) || sites.filter((s) => s.l <= lvl).at(-1) || sites[0] || null;
   useScene({ ...skillScene('Archaeology'), key: `dig:${site?.n || ''}`, ...(site ? { img: pic(site.n), remote: true } : {}), name: null, fig: null });
 

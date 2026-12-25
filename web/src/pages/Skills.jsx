@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useBack } from '../lib/scroll.js';
+import { useMemo } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { Icon, PageHead, SkillIcon, Bar, CountUp, delay, Empty, Toggle } from '../components/ui.jsx';
 import { href } from '../lib/router.js';
@@ -14,7 +15,7 @@ import { useTraining, advise } from '../lib/training.js';
 export default function Skills() {
   const { cfg, player, rsn, game, settings, update, questMap } = useApp();
   const training = useTraining(game === 'rs3' ? game : null);
-  const [sort, setSort] = useState('game');
+  const [sort, setSort] = useBack('Skills.sort', 'game');
   const by = useMemo(() => Object.fromEntries((player.data?.skills || []).map((s) => [s.name, s])), [player.data]);
 
   const virtual = virtualOn(settings, game);

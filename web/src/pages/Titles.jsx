@@ -1,5 +1,6 @@
 // Titles (RS3): je naam met de titles die je al hebt, en welke quest de volgende oplevert.
-import { useMemo, useState } from 'react';
+import { useBack } from '../lib/scroll.js';
+import { useMemo } from 'react';
 import { useApp, acctKey } from '../lib/store.jsx';
 import { useAsync } from '../lib/api.js';
 import { rs3Data } from '../lib/rs3cost.js';
@@ -35,8 +36,8 @@ function Classic() {
   const synced = !!player.data?.achIds?.length;
   const ach = useAsync(() => rs3Data('ach'), [synced], { enabled: synced });
   const manual = rs3log?.[key]?.titles;
-  const [q, setQ] = useState('');
-  const [src, setSrc] = useState('Quest');
+  const [q, setQ] = useBack('Titles.q', '');
+  const [src, setSrc] = useBack('Titles.src', 'Quest');
   const s = useMemo(() => (data.data ? sortTitles(data.data.titles, { questStatus: (n) => questStatus(questMap, n), manual: manual || [], proven: titleFacts(data.data.titles, ach.data?.achievements, player.data?.achIds), missing: plan?.missing }) : null), [ach.data, player.data, data.data, questMap, manual, plan]);
   const toggle = (k) => update('rs3log', (all) => { const cur = new Set(all?.[key]?.titles || []); if (cur.has(k)) cur.delete(k); else cur.add(k); return { ...(all || {}), [key]: { ...((all || {})[key] || {}), titles: [...cur] } }; });
   const name = rsn || 'Speler';

@@ -1,3 +1,4 @@
+import { useBack } from '../lib/scroll.js';
 import { useEffect, useMemo, useState } from 'react';
 import { useApp, acctKey } from '../lib/store.jsx';
 import { isV3 } from '../lib/places.js';
@@ -304,8 +305,8 @@ export default function Wealth() {
   const [val, setVal] = useState('');
   const [delta, setDelta] = useState('');
   const [note, setNote] = useState('');
-  const [range, setRange] = useState(30);
-  const [per, setPer] = useState(7);
+  const [range, setRange] = useBack('Wealth.range', 30);
+  const [per, setPer] = useBack('Wealth.per', 7);
 
   const save = (fn) => update('wealth', (all) => ({ ...(all || {}), [key]: fn({ hist: [], holdings: [], ...((all || {})[key] || {}) }) }));
   const setCash = (e) => {

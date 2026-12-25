@@ -1,4 +1,5 @@
 // Gear (RS3, nieuw ontwerp): je personage met je set aan. Klik op een stuk en zie de volgende stap.
+import { useBack } from '../../lib/scroll.js';
 import { useEffect, useMemo, useState } from 'react';
 import { useApp, acctKey } from '../../lib/store.jsx';
 import { useAsync } from '../../lib/api.js';
@@ -68,7 +69,7 @@ export default function Mannequin({ children }) {
   const data = useAsync(() => rs3Data('gear'), []), book = usePriceBook('rs3');
   const own = rs3log?.[key]?.own, crafted = rs3log?.[key]?.necroCrafted;
   const owned = useMemo(() => new Set([...(own || []), ...(crafted || [])]), [own, crafted]);
-  const [view, setView] = useState('nu'), [sel, setSel] = useState(null);
+  const [view, setView] = useBack('Mannequin.view', 'nu'), [sel, setSel] = useBack('Mannequin.sel', null);
   const [choose, setChoose] = useState(false);
   const wear = cfg.wear?.[style], cash = wealth?.[key]?.cash ?? null;
   const m = useMemo(() => {

@@ -1,3 +1,4 @@
+import { useBack } from '../lib/scroll.js';
 import { DEC } from '../lib/lang.js';
 import { useMemo, useState } from 'react';
 import { useApp, acctKey } from '../lib/store.jsx';
@@ -159,7 +160,7 @@ function CatchUpNote({ c }) {
 export default function Progress() {
   const { game, cfg, player, rsn, xphist, sessions, advlog, wealth, goals, settings } = useApp();
   const book = usePriceBook(game);
-  const [kind, setKind] = useState('week');
+  const [kind, setKind] = useBack('Progress.kind', 'week');
   const skills = player.data?.skills;
   // Na het wisselen van account of spel heel even niet rekenen met de stats van de vorige
   const fresh = !!skills?.length && skills.every((s) => s.name === 'Overall' || cfg.skills.includes(s.name));

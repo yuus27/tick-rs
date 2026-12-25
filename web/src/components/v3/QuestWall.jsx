@@ -1,5 +1,6 @@
 // Quests (RS3, nieuw ontwerp): je volgende quests als beelden, in de volgorde die jou het meest oplevert.
-import { useMemo, useState } from 'react';
+import { useBack } from '../../lib/scroll.js';
+import { useMemo } from 'react';
 import { useQuestPlan } from '../../lib/useQuestPlan.js';
 import { useBosses } from '../../lib/useBosses.js';
 import { hallOf, questTime, questGain, questsForBoss, tileOf } from '../../lib/hall.js';
@@ -23,7 +24,7 @@ export default function QuestWall({ plan, quests, done, total, list }) {
   const { map } = useProgress(acctOf(rsn));
   const run = useMemo(() => busy(map, (t) => questStatus(questMap, t) === 'done')[0] || null, [map, questMap]);
   const { plan: short } = useQuestPlan('kort'), { plan: ladder } = useBosses();
-  const [f, setF] = useState('route');
+  const [f, setF] = useBack('QuestWall.f', 'route');
   const boss = useMemo(() => (ladder ? [ladder.next && ladder.next.miss.length ? ladder.next : null, ...ladder.list.filter((x) => x.status === 'locked' && !x.immune), hallOf(ladder).next].filter(Boolean) : []), [ladder]);
   const st = useMemo(() => startState({ skills: player.data?.skills || [], qp: 0 }), [player.data]);
   // Sprong vanaf je levels van nu (de route rekent met quests die je ervoor doet)

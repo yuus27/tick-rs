@@ -1,3 +1,4 @@
+import { isRestoring } from '../lib/scroll.js';
 import { useEffect, useRef } from 'react';
 
 export function scrollToAnchor(container, anchor) {
@@ -64,7 +65,7 @@ export default function WikiContent({ html, anchor, className = 'wiki' }) {
   // Infobox-versies (bv. Beginner/Medium/Hard/Elite)
   useEffect(() => wireInfoboxSwitches(ref.current), [html]);
   useEffect(() => {
-    if (anchor) setTimeout(() => scrollToAnchor(ref.current, anchor), 120);
+    if (anchor && !isRestoring()) setTimeout(() => scrollToAnchor(ref.current, anchor), 120);
   }, [html, anchor]);
   return <div ref={ref} className={className} dangerouslySetInnerHTML={{ __html: html }} />;
 }

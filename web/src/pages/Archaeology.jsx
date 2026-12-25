@@ -1,5 +1,6 @@
 // RS3 Archaeology: de beste hotspots voor jouw level, wat restaureren kost en hoe ver je met je collecties bent.
-import { useMemo, useState } from 'react';
+import { useBack } from '../lib/scroll.js';
+import { useMemo } from 'react';
 import { useApp, acctKey } from '../lib/store.jsx';
 import { useAsync } from '../lib/api.js';
 import { href } from '../lib/router.js';
@@ -31,8 +32,8 @@ function ArchaeologyOld() {
     if (cur.has(a)) cur.delete(a); else cur.add(a);
     return { ...(all || {}), [key]: { ...((all || {})[key] || {}), arch: [...cur] } };
   });
-  const [onlyMine, setOnlyMine] = useState(true);
-  const [openCol, setOpenCol] = useState(null);
+  const [onlyMine, setOnlyMine] = useBack('Archaeology.onlyMine', true);
+  const [openCol, setOpenCol] = useBack('Archaeology.openCol', null);
 
   const restore = useMemo(() => (rec.data && book.data ? restoreMap(rec.data.recipes, (r) => recipeCost(r, book.data)) : null), [rec.data, book.data]);
   const hotspots = useMemo(() => (arch.data ? bestHotspots(arch.data.hotspots, lvl, onlyMine) : null), [arch.data, lvl, onlyMine]);

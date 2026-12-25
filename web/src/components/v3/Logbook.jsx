@@ -1,4 +1,5 @@
 // Sessions (RS3, nieuw ontwerp): elke sessie een naam, een plek en een tijdlijn, en daaronder wanneer je speelde.
+import { useBack } from '../../lib/scroll.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp, acctKey } from '../../lib/store.jsx';
 import { useSession } from '../../lib/useSession.js';
@@ -44,7 +45,7 @@ export default function Logbook() {
   const events = useMemo(() => readLog(mergeLog(stored, player.data?.activities) || stored), [stored, player.data]);
   const list = useMemo(() => (sessions?.history || []).filter((h) => h.game === 'rs3' && (!h.rsn || !rsn || h.rsn.toLowerCase() === rsn.toLowerCase())).sort((a, b) => b.start - a.start).map((s) => { const ev = eventsIn(s, events); return { s, ev, title: sessionTitle(s, ev), scene: sessionScene(s, ev) }; }), [sessions, events, rsn]);
   const byId = useMemo(() => new Map(list.map((x) => [x.s.id, x])), [list]);
-  const [pick, setPick] = useState(null), [filter, setFilter] = useState('alles'), [days, setDays] = useState(12), [sure, setSure] = useState(null);
+  const [pick, setPick] = useBack('Logbook.pick', null), [filter, setFilter] = useBack('Logbook.filter', 'alles'), [days, setDays] = useBack('Logbook.days', 12), [sure, setSure] = useState(null);
   const [now, setNow] = useState(Date.now());
   useEffect(() => { if (!active) return undefined; setNow(Date.now()); const t = setInterval(() => { if (!document.hidden) setNow(Date.now()); }, 1000); return () => clearInterval(t); }, [!!active]); // eslint-disable-line react-hooks/exhaustive-deps
   // Loopt er een sessie, dan staat die bovenaan tot je zelf een oude kiest

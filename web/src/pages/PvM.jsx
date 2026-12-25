@@ -1,3 +1,4 @@
+import { useBack } from '../lib/scroll.js';
 import { useMemo, useState } from 'react';
 import ShowOnMap from '../components/ShowOnMap.jsx';
 import { getJSON, useAsync } from '../lib/api.js';
@@ -118,7 +119,7 @@ const when = (d) => { const t = Date.parse(d); return Number.isFinite(t) ? new D
 function Rs3Log() {
   const { player, rsn, advlog, game } = useApp();
   const book = usePriceBook('rs3');
-  const [kind, setKind] = useState('drop');
+  const [kind, setKind] = useBack('PvM.kind', 'drop');
   const stored = advlog?.[acctKey(game, rsn)] || [];
   const log = useMemo(() => mergeLog(stored, player.data?.activities) || stored, [stored, player.data]);
   const counts = useMemo(() => { const c = { all: log.length }; for (const e of log) { const k = kindOf(e); c[k] = (c[k] || 0) + 1; } return c; }, [log]);

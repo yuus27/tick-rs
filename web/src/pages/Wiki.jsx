@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useBack } from '../lib/scroll.js';
+import { useEffect } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { useAsync } from '../lib/api.js';
 import { fullSearch } from '../lib/wiki.js';
@@ -21,7 +22,7 @@ const QUICK = {
 
 export default function Wiki({ query }) {
   const { game, cfg, history, settings } = useApp();
-  const [q, setQ] = useState(query.q || '');
+  const [q, setQ] = useBack('Wiki.q', query.q || '');
   const term = query.q || '';
   // Zoek je via de topbar terwijl je hier al bent, dan verandert ?q= zonder dat de pagina opnieuw opent
   useEffect(() => { setQ(term); }, [term]);

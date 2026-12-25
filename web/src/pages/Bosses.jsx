@@ -1,6 +1,7 @@
 // Boss-ladder (RS3): alle bosses op een rij, welke je aankunt en wat een kill oplevert. #/bosses/<sleutel> opent er één
 // met de volledige voorbereiding (Boss prep), #/bosses/collection toont je collection logs.
-import { useMemo, useState } from 'react';
+import { useBack } from '../lib/scroll.js';
+import { useMemo } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { useBosses } from '../lib/useBosses.js';
 import { usePrep } from '../lib/usePrep.js';
@@ -161,8 +162,8 @@ const FILTERS = [['all', 'Alle bosses'], ['near', 'Bijna compleet'], ['pets', 'P
 function CollectionPage({ bosses }) {
   const { plan } = bosses;
   const prep = usePrep(bosses, { gear: false });
-  const [f, setF] = useState('all');
-  const [sel, setSel] = useState(null);
+  const [f, setF] = useBack('Bosses.f', 'all');
+  const [sel, setSel] = useBack('Bosses.sel', null);
   const rows = prep.ready ? uniqueLogs(plan.list).map((x) => {
     const same = plan.list.filter((y) => logKey(y.b.key) === logKey(x.b.key));
     return { x, name: same.length > 1 ? LOG_NAMES[logKey(x.b.key)] || bossName(x.b) : bossName(x.b), kills: same.reduce((a, y) => a + y.kills, 0), least: same.some((y) => y.least), feat: same.some((y) => y.status === 'done'), locked: same.every((y) => y.status === 'locked'), c: prep.collection(x) };

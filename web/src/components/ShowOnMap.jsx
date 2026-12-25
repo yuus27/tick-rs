@@ -1,8 +1,8 @@
-// "Toon op kaart": zoekt de plek van een wiki-pagina op en opent de wereldkaart daar, met "Hoe kom ik hier?".
+// "Toon op kaart": zoekt de plek van een wiki-pagina op en opent een kleine kaart op de pagina waar je bent.
 import { useState } from 'react';
 import { useApp } from '../lib/store.jsx';
-import { locatePage, mapHref } from '../lib/map.js';
-import { navigate } from '../lib/router.js';
+import { locatePage } from '../lib/map.js';
+import { showMap } from '../lib/minimap.js';
 import { Icon } from './ui.jsx';
 
 export default function ShowOnMap({ page, label, className = 'btn sm', children, title = 'Toon op kaart' }) {
@@ -15,7 +15,7 @@ export default function ShowOnMap({ page, label, className = 'btn sm', children,
     setBusy(true);
     try {
       const p = await locatePage(game, page);
-      if (p) navigate(mapHref({ ...p, zoom: 2, label: label || p.page }));
+      if (p) showMap({ ...p, zoom: 2, label: label || p.page });
       else toast(`De wiki heeft geen plek op de kaart voor “${label || page}”.`, 'warn');
     } catch {
       toast('De wiki is even niet bereikbaar.', 'warn');

@@ -1,12 +1,13 @@
 // RS3 clue-hulp: per soort clue de invoer die past.
 // Tekst (anagram, cryptic, emote), coördinaten, kaarten (plaatjes), kompas (triangulatie met lodestones) en scans (afstand van de orb).
+import { useBack } from '../lib/scroll.js';
 import { useMemo, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
 import ClueDesk from '../components/v3/ClueDesk.jsx';
 import { isV3 } from '../lib/places.js';
 import { useAsync } from '../lib/api.js';
-import { navigate } from '../lib/router.js';
-import { mapHref, teleportsOf } from '../lib/map.js';
+import { showMap } from '../lib/minimap.js';
+import { teleportsOf } from '../lib/map.js';
 import { rs3Data } from '../lib/rs3cost.js';
 import {
   searchClues, parseCoords, coordToTile, fmtCoords, mapImage, compassSpots, rankCompass, decideCompass, nextLodestone, COMPASS_TOL, COMPASS_SETS, dirName,
@@ -35,7 +36,7 @@ function ClueCard({ c, extra, best, title }) {
           {best && <span className="tag acc">Hier graven</span>}
           <span className="tag">{TYPES[c.ty] || c.ty}</span>{c.d && <span className="tag">{c.d}</span>}{extra}
         </span>
-        {c.x != null && <button className="btn sm" onClick={() => navigate(mapHref({ x: c.x, y: c.y, plane: c.p || 0, mapId: c.m ?? -1, zoom: 3, label: c.lt || c.ti || 'Clue' }))}><Icon name="pin" size={13} /> Op de grote kaart</button>}
+        {c.x != null && <button className="btn sm" onClick={() => showMap({ x: c.x, y: c.y, plane: c.p || 0, mapId: c.m ?? -1, zoom: 3, label: c.lt || c.ti || 'Clue' })}><Icon name="pin" size={13} /> Op de grote kaart</button>}
       </div>
       <b>{title || c.lo || c.c}</b>
       {c.so && c.so !== c.lo && <span><span className="dim">Oplossing: </span>{c.so}</span>}
@@ -92,7 +93,7 @@ function CoordTab({ clues }) {
               <span className="row" style={{ gap: 6 }}><span className="tag acc">Hier graven</span><span className="tag mono">{fmtCoords(c)}</span></span>
               <b>Tegel x {tile.x}, y {tile.y}</b>
               <span className="small dim">Deze coördinaat staat niet in de clue-lijst van de wiki. De plek is uitgerekend met de sextant-formule (die klopt voor alle 71 bekende coördinaat-clues). Kijk goed of je de cijfers juist hebt overgenomen.</span>
-              <button className="btn sm" style={{ alignSelf: 'flex-start' }} onClick={() => navigate(mapHref({ x: tile.x, y: tile.y, plane: 0, mapId: 28, zoom: 3, label: fmtCoords(c) }))}><Icon name="pin" size={13} /> Op de grote kaart</button>
+              <button className="btn sm" style={{ alignSelf: 'flex-start' }} onClick={() => showMap({ x: tile.x, y: tile.y, plane: 0, mapId: 28, zoom: 3, label: fmtCoords(c) })}><Icon name="pin" size={13} /> Op de grote kaart</button>
             </div>
           )}
           <ClueMap points={[{ x: tile.x, y: tile.y, color: '#E9B85A', strong: true, label: hit?.lo || fmtCoords(c) }]} fitKey={`${tile.x},${tile.y}`} focus={{ ...tile, zoom: 2 }} height={320} />
@@ -106,8 +107,8 @@ function CoordTab({ clues }) {
 function MapTab({ clues }) {
   const maps = useMemo(() => clues.filter((c) => c.ty === 'map').sort((a, b) => DIFF_ORDER.indexOf(a.d) - DIFF_ORDER.indexOf(b.d) || a.ti.localeCompare(b.ti)), [clues]);
   const diffs = [...new Set(maps.map((c) => c.d))].sort((a, b) => DIFF_ORDER.indexOf(a) - DIFF_ORDER.indexOf(b));
-  const [diff, setDiff] = useState('');
-  const [pick, setPick] = useState(null);
+  const [diff, setDiff] = useBack('Clues.diff', '');
+  const [pick, setPick] = useBack('Clues.pick', null);
   const shown = maps.filter((c) => !diff || c.d === diff);
   const sel = pick != null ? maps[pick] : null;
   return (
@@ -336,8 +337,8 @@ function ScanTab({ clues }) {
 
 // ---------- tekst ----------
 function TextTab({ clues }) {
-  const [q, setQ] = useState('');
-  const [type, setType] = useState('');
+  const [q, setQ] = useBack('Clues.q', '');
+  const [type, setType] = useBack('Clues.type', '');
   const hits = useMemo(() => searchClues(clues, q, { type }), [clues, q, type]);
   return (
     <div className="col" style={{ gap: 14 }}>

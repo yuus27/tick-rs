@@ -1,5 +1,6 @@
 // RS3 Invention: welk item je het goedkoopst ontmantelt voor een onderdeel, met jouw junk-kans.
-import { useMemo, useState } from 'react';
+import { useBack } from '../lib/scroll.js';
+import { useMemo } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { useAsync } from '../lib/api.js';
 import { href } from '../lib/router.js';
@@ -19,9 +20,9 @@ function InventionOld() {
   const data = useAsync(() => (game === 'rs3' ? rs3Data('disassembly') : Promise.resolve(null)), [game]);
   const book = usePriceBook('rs3');
   const inv = levels?.Invention || 1;
-  const [mat, setMat] = useState('Precise components');
-  const [q, setQ] = useState('');
-  const [n, setN] = useState(25);
+  const [mat, setMat] = useBack('Invention.mat', 'Precise components');
+  const [q, setQ] = useBack('Invention.q', '');
+  const [n, setN] = useBack('Invention.n', 25);
 
   const mats = useMemo(() => {
     const c = {};

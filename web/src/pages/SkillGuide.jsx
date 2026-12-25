@@ -1,3 +1,4 @@
+import { isRestoring } from '../lib/scroll.js';
 import { useMemo, useRef, useState, useEffect } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { useAsync } from '../lib/api.js';
@@ -46,7 +47,7 @@ function GuideTab({ skill, mode, mine }) {
   }, [g.data, game]);
 
   useEffect(() => {
-    if (g.data?.hit?.fragment) setTimeout(() => scrollToAnchor(ref.current, g.data.hit.fragment), 300);
+    if (g.data?.hit?.fragment && !isRestoring()) setTimeout(() => scrollToAnchor(ref.current, g.data.hit.fragment), 300);
   }, [g.data]);
 
   if (g.loading) return <div className="col" style={{ gap: 12 }}><Skel h={18} w="30%" /><Skel h={14} /><Skel h={14} w="90%" /><Skel h={240} /></div>;

@@ -1,5 +1,6 @@
 // Clues (RS3, nieuw ontwerp): zeg wat er op je scroll staat, rechts zie je de plek. Rekent met dezelfde regels als de oude pagina.
-import { useEffect, useMemo, useState } from 'react';
+import { useBack } from '../../lib/scroll.js';
+import { useEffect, useMemo } from 'react';
 import { useAsync } from '../../lib/api.js';
 import { navigate } from '../../lib/router.js';
 import { mapHref, teleportsOf } from '../../lib/map.js';
@@ -30,7 +31,7 @@ const spot = (c) => ({ x: c.x, y: c.y, color: GOLD, strong: true, size: 22, labe
 const at = (c, zoom = 2) => ({ points: [spot(c)], focus: { x: c.x, y: c.y, zoom }, fitKey: `a${c.x},${c.y}`, mapId: c.m ?? -1, plane: c.p || 0 });
 
 function useText(clues, text, setText) {
-  const [pick, setPick] = useState(null);
+  const [pick, setPick] = useBack('ClueDesk.pick', null);
   useEffect(() => setPick(null), [text]);
   const co = parseCoords(text), hits = useMemo(() => searchClues(clues, text).filter((c) => ['anagram', 'cryptic', 'emote', 'simple', 'coordinate'].includes(c.ty)), [clues, text]);
   const own = co && !hits.length ? { ty: 'coordinate', d: '', lo: 'Graaf op deze plek', so: `${fmtCoords(co)} staat niet in de clue-lijst van de wiki. Kijk goed of je de cijfers en richtingen hebt overgenomen.`, ...coordToTile(co) } : null;
@@ -43,7 +44,7 @@ function useText(clues, text, setText) {
 }
 function useMaps(clues) {
   const maps = useMemo(() => clues.filter((c) => c.ty === 'map').sort((a, b) => DIFF.indexOf(a.d) - DIFF.indexOf(b.d) || a.ti.localeCompare(b.ti)), [clues]);
-  const [pick, setPick] = useState(null);
+  const [pick, setPick] = useBack('ClueDesk.pick2', null);
   return { side: <>{pick ? <Answer c={{ ...pick, lo: pick.lo || pick.ti }} /> : <p>Klik op de kaart die op die van jou lijkt. Het kruisje is waar je graaft.</p>}
     <div className="cd-maps">{maps.map((c, i) => <button key={i} type="button" aria-pressed={pick === c} title={c.d} onClick={() => setPick(c)}><img src={mapImage(c)} alt={`Kaart: ${c.ti}`} loading="lazy" referrerPolicy="no-referrer" onError={hideImg} /></button>)}</div></>, map: pick?.x != null ? at(pick) : {} };
 }
@@ -60,7 +61,7 @@ function Needle({ angle, onChange }) {
 function useCompass(clues, on) {
   const tp = useAsync(() => teleportsOf('rs3'), [on], { enabled: on });
   const lodes = useMemo(() => (tp.data?.teleports || []).filter((t) => t.kind === 'lodestone' && t.x != null).sort((a, b) => a.name.localeCompare(b.name)), [tp.data]);
-  const [set, setSet] = useState('elite'), [reads, setReads] = useState([{ from: null, angle: null }]);
+  const [set, setSet] = useBack('ClueDesk.set', 'elite'), [reads, setReads] = useBack('ClueDesk.reads', [{ from: null, angle: null }]);
   const cur = reads[reads.length - 1], spots = useMemo(() => compassSpots(clues, set), [clues, set]);
   const upd = (p) => setReads((r) => r.map((x, i) => (i === r.length - 1 ? { ...x, ...p } : x)));
   const done = reads.filter((r) => r.from && r.angle != null).map((r) => ({ ...r.from, angle: r.angle }));
@@ -84,7 +85,7 @@ function useCompass(clues, on) {
 }
 function useScan(clues) {
   const areas = useMemo(() => scanAreas(clues), [clues]);
-  const [area, setArea] = useState(''), [reads, setReads] = useState([]), [pos, setPos] = useState(null), [paces, setPaces] = useState('');
+  const [area, setArea] = useBack('ClueDesk.area', ''), [reads, setReads] = useBack('ClueDesk.reads2', []), [pos, setPos] = useBack('ClueDesk.pos', null), [paces, setPaces] = useBack('ClueDesk.paces', '');
   const a = areas.find((x) => x.area === area), left = useMemo(() => (a ? filterScan(a.spots, reads) : NONE), [a, reads]);
   const one = reads.length && left.length === 1 ? left[0] : null, n = Number(paces);
   const add = (r) => { setReads([...reads, { ...pos, ...r }]); setPos(null); setPaces(''); };
@@ -101,7 +102,7 @@ function useScan(clues) {
 }
 
 export default function ClueDesk({ clues }) {
-  const [mode, setMode] = useState('text'), [text, setText] = useState('');
+  const [mode, setMode] = useBack('ClueDesk.mode', 'text'), [text, setText] = useBack('ClueDesk.text', '');
   useScene(placeScene('rs3', 'avontuur'));
   const T = useText(clues, text, setText), M = useMaps(clues), C = useCompass(clues, mode === 'compass'), S = useScan(clues);
   const v = { text: T, map: M, compass: C, scan: S }[mode], empty = !v.map.points;

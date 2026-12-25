@@ -1,5 +1,6 @@
 // Invention (RS3, nieuw ontwerp): zeg welk component je nodig hebt en hoeveel, en je ziet wat je moet kopen.
-import { useMemo, useState } from 'react';
+import { useBack } from '../../lib/scroll.js';
+import { useMemo } from 'react';
 import { useApp } from '../../lib/store.jsx';
 import { useAsync } from '../../lib/api.js';
 import { usePriceBook } from '../../lib/pricebook.js';
@@ -18,7 +19,7 @@ const pc = (v) => v.toLocaleString('nl-NL', { maximumFractionDigits: v < 1 ? 2 :
 export default function InvDesk() {
   const { levels, settings, update } = useApp();
   const data = useAsync(() => rs3Data('disassembly'), []), book = usePriceBook('rs3');
-  const inv = levels?.Invention || 1, [q, setQ] = useState(''), [all, setAll] = useState(false), [sel, setSel] = useState(null);
+  const inv = levels?.Invention || 1, [q, setQ] = useBack('InvDesk.q', ''), [all, setAll] = useBack('InvDesk.all', false), [sel, setSel] = useBack('InvDesk.sel', null);
   const saved = settings.invNeed || {}, set = (o) => update('settings', (s) => ({ ...s, invNeed: { ...(s.invNeed || {}), ...o } }));
   useScene({ ...skillScene('Invention'), fig: null, name: null });
   const mats = useMemo(() => [...new Set((data.data?.items || []).flatMap((d) => Object.keys(d.w || {})))].sort((a, b) => a.localeCompare(b)), [data.data]);

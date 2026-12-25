@@ -32,7 +32,7 @@ export default function PlaceMap({ p, name, way: text, title = 'Zo kom je er', r
         <h2 className="h">{title}</h2>
         <ol>{steps.map((s, i) => <li key={s}><i>{i + 1}</i><span>{s}</span></li>)}</ol>
         <Faster route={route} />
-        <div className="row wrap" style={{ gap: 10 }}><a className="btn primary" href={mapHref({ ...p, mapId: p.mapId ?? -1, zoom: 2, label })}>Open op de kaart</a>{route?.inside && <a className="btn" href={mapHref({ ...route.inside, zoom: 2, label: name })}>Kaart van binnen</a>}</div>
+        <div className="row wrap" style={{ gap: 10 }}><a className="btn primary" href={mapHref({ ...p, mapId: p.mapId ?? -1, zoom: 2, label })} data-big="">Open de grote kaart</a>{route?.inside && <a className="btn" href={mapHref({ ...route.inside, zoom: 2, label: name })}>Kaart van binnen</a>}</div>
       </div>
     </section>
   );

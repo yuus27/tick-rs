@@ -1,3 +1,4 @@
+import { useBack } from '../lib/scroll.js';
 import { useEffect, useMemo, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { useAsync } from '../lib/api.js';
@@ -75,8 +76,8 @@ export default function Pathway({ render }) {
   const data = useAsync(() => (guide ? loadGuide(game, guide) : Promise.resolve([])), [game, gid]);
   const j = useMemo(() => data.data && judgeSteps(data.data, { levels, questMap, manual }), [data.data, levels, questMap, manual]);
 
-  const [filter, setFilter] = useState('todo');
-  const [openSec, setOpenSec] = useState(null);
+  const [filter, setFilter] = useBack('Pathway.filter', 'todo');
+  const [openSec, setOpenSec] = useBack('Pathway.openSec', null);
 
   const visible = (s) => !(hideGE && s.gather && !DONE.has(s.status));
   const next = j ? j.steps.find((s, i) => i > j.front && !DONE.has(s.status) && visible(s)) : null;

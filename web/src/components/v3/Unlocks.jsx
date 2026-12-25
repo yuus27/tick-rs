@@ -1,5 +1,6 @@
 // Unlocks (RS3, nieuw ontwerp): schuif een level omhoog en zie wat er vrijkomt. Eronder je stappenplan (de vroegere Pathway).
-import { useEffect, useMemo, useState } from 'react';
+import { useBack } from '../../lib/scroll.js';
+import { useEffect, useMemo } from 'react';
 import { useApp } from '../../lib/store.jsx';
 import { useAsync } from '../../lib/api.js';
 import { useQuestPlan } from '../../lib/useQuestPlan.js';
@@ -36,7 +37,7 @@ function Track({ track, level, setLevel }) {
 }
 
 function Route({ p, skill, level }) {
-  const [all, setAll] = useState(false);
+  const [all, setAll] = useBack('Unlocks.all', false);
   if (p.error) return <section className="un-route"><ErrorBox error={p.error} /></section>;
   if (!p.j) return <section className="un-route"><Skel h={220} /></section>;
   if (!p.j.total) return null;
@@ -67,7 +68,7 @@ export default function Unlocks() {
   const J = useJudgedMethods(game, money.data?.methods, levels, questMap, { limit: 30 });
   const xp = useMemo(() => Object.fromEntries((player.data?.skills || []).map((s) => [s.name, s.xp])), [player.data]);
   const tracks = useMemo(() => (player.data ? unlockTracks({ quests: data.data?.quests || [], missing: plan?.missing || {}, bosses: ladder?.list || [], methods: J.judged, levels, xp }) : []), [player.data, data.data, plan, ladder, J.judged, levels, xp]);
-  const [sel, setSel] = useState(null), [lv, setLv] = useState(null), [more, setMore] = useState(false);
+  const [sel, setSel] = useBack('Unlocks.sel', null), [lv, setLv] = useBack('Unlocks.lv', null), [more, setMore] = useBack('Unlocks.more', false);
   const t = tracks.find((x) => x.skill === sel) || tracks[0] || null;
   // Tot je zelf kiest, houden we de eerste keuze vast: anders springt hij als de money-methodes binnenkomen
   useEffect(() => { if (!sel && tracks.length && plan) setSel(tracks[0].skill); }, [tracks, plan, sel]);

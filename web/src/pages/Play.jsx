@@ -1,3 +1,4 @@
+import { useBack } from '../lib/scroll.js';
 import { useMemo, useState } from 'react';
 import { routeHref } from '../lib/map.js';
 import ShowOnMap from '../components/ShowOnMap.jsx';
@@ -67,14 +68,14 @@ export default function Play() {
   }, [settings.acct, game, player.data]);
   const setAcct = (patch) => update('settings', (s) => ({ ...s, acct: { ...(s.acct || {}), [game]: { ...acct, ...patch } } }));
 
-  const [time, setTime] = useState(game === 'rs3' && isV3(settings) ? 120 : 90);
-  const [mood, setMood] = useState('mix');
-  const [seed, setSeed] = useState(0);
-  const [alt, setAlt] = useState({});
-  const [removed, setRemoved] = useState([]);
-  const [extras, setExtras] = useState([]);
+  const [time, setTime] = useBack('Play.time', game === 'rs3' && isV3(settings) ? 120 : 90);
+  const [mood, setMood] = useBack('Play.mood', 'mix');
+  const [seed, setSeed] = useBack('Play.seed', 0);
+  const [alt, setAlt] = useBack('Play.alt', {});
+  const [removed, setRemoved] = useBack('Play.removed', []);
+  const [extras, setExtras] = useBack('Play.extras', []);
   const [done, setDone] = useState({});
-  const [tab, setTab] = useState('quests');
+  const [tab, setTab] = useBack('Play.tab', 'quests');
   const reset = () => { setAlt({}); setRemoved([]); setExtras([]); setDone({}); };
 
   const flips = useMemo(() => buildItems(game, m.mapping, m.latest, m.hour, settings).filter((i) => i.margin > 0 && i.vol >= 50 && i.age < 1800 * (game === 'osrs' ? 1 : 6) && i.roi < 40).sort((a, b) => b.profit - a.profit).slice(0, 8), [game, m.mapping, m.latest, m.hour, settings]);

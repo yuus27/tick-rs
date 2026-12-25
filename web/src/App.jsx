@@ -1,4 +1,6 @@
 import { Component, Suspense, lazy, useEffect, useLayoutEffect } from 'react';
+import MapPop from './components/MapPop.jsx';
+import { topOrBack } from './lib/scroll.js';
 import { useApp } from './lib/store.jsx';
 import { useRoute } from './lib/router.js';
 import Sidebar from './components/Sidebar.jsx';
@@ -190,7 +192,7 @@ export default function App() {
   }, [ready, cfg, game, colors.theme, colors.base, colors.accent, colors.soft, colors.ink, colors.ground, v3]);
 
   useEffect(() => { if (ready) window.tick?.overlay?.(v3)?.catch?.(() => {}); }, [v3, ready]);
-  useEffect(() => { window.scrollTo({ top: 0 }); }, [route.path]);
+  useEffect(() => { topOrBack(); }, [route.path]);
   useEffect(() => { if (ready) prefetchPages(); }, [ready]);
 
   // Spotlight: een zachte gloed volgt de muis over kaarten. Eén luisteraar voor de hele app, hooguit één keer per frame.
@@ -254,6 +256,7 @@ export default function App() {
       <AskClaudeDialog />
       <WrongDialog />
       <WealthWatcher />
+      <MapPop path={route.path} />
       {v3 && <Moments />}
       <div className="toasts" aria-live="polite">
         {toasts.filter((t) => !(v3 && t.kind === 'milestone')).map((t) => t.kind === 'milestone' ? (

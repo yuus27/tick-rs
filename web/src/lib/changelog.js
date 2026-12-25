@@ -3,6 +3,10 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.40.0', title: 'Blijf waar je bent', items: [
+    { icon: 'map', text: '"Toon op kaart" opent nu een kleine kaart op de pagina waar je bent, met de dichtstbijzijnde lodestone erbij. Dat werkt ook bij "Show on map" op wiki-pagina\'s.' },
+    { icon: 'check', text: 'Ga je een pagina terug, dan kom je weer uit waar je was. Je filter, tab en zoekopdracht staan er op de meeste pagina\'s ook nog.' },
+  ] },
   { v: '0.39.1', title: 'Zo kom je bij elke boss', items: [
     { icon: 'route', text: 'Bij elke boss staat nu stap voor stap hoe je er komt, met snellere teleports en wat je daarvoor nodig hebt. Bij Jad, de God Wars Dungeon en veel andere bosses ontbrak dat.', to: '#/bosses/jad' },
     { icon: 'map', text: "Hermod staat nu op de goede plek: Rasial's Citadel, via de City of Um." },

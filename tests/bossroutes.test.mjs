@@ -20,3 +20,8 @@ test('Jad: lodestone, vulkaan, dan de Fight Cave; na een kill staat de portal vo
   assert.equal(w.t.name, 'Karamja lodestone'); assert.equal(w.dir, 'oosten'); assert.equal(r.inside.mapId, 12); assert.ok(r.fast.some(([n]) => n === 'Fairy ring BLP'));
   assert.equal(bossRoute(jad, true).fast[0][0], "War's Retreat"); assert.equal(hasPortal('aod'), false);
 });
+test('een kaartlink wordt weer een plek voor de kleine kaart; links naar de kaart in het algemeen niet', async () => {
+  const { placeOf } = await import('../web/src/lib/minimap.js'), { mapHref } = await import('../web/src/lib/map.js');
+  assert.deepEqual(placeOf(mapHref({ x: 4607, y: 5130, plane: 1, mapId: 12, zoom: 3, label: 'Jad & co' })), { x: 4607, y: 5130, plane: 1, mapId: 12, zoom: 3, label: 'Jad & co' });
+  assert.equal(placeOf('#/map?lens=quests'), null); assert.equal(placeOf('#/map'), null); assert.equal(placeOf('#/quests'), null);
+});

@@ -1,3 +1,4 @@
+import { useBack } from '../lib/scroll.js';
 import { DEC } from '../lib/lang.js';
 import { useEffect, useMemo, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
@@ -34,9 +35,9 @@ const hrs = (h) => (h < 1 ? `${Math.max(1, Math.round(h * 60))} min` : `${h.toLo
 
 function XpCalc() {
   const { cfg, player, game, rsn, sessions, xphist, update, toast, settings } = useApp();
-  const [skill, setSkill] = useState(cfg.skills.includes('Prayer') ? 'Prayer' : cfg.skills[0]);
+  const [skill, setSkill] = useBack('Tools.skill', cfg.skills.includes('Prayer') ? 'Prayer' : cfg.skills[0]);
   const s = (player.data?.skills || []).find((x) => x.name === skill);
-  const [tgtTxt, setTgtTxt] = useState('');
+  const [tgtTxt, setTgtTxt] = useBack('Tools.tgtTxt', '');
   const [per, setPer] = useState('');
   const [cost, setCost] = useState('');
   const [rate, setRate] = useState('');

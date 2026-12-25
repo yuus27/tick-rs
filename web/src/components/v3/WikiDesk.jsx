@@ -1,5 +1,6 @@
 // Wiki (RS3, nieuw ontwerp): de pagina's die je nu nodig hebt liggen al klaar. Eén zoekveld voor al het andere.
-import { useMemo, useState } from 'react';
+import { useBack } from '../../lib/scroll.js';
+import { useMemo } from 'react';
 import { useApp } from '../../lib/store.jsx';
 import { useAsync } from '../../lib/api.js';
 import { useBosses } from '../../lib/useBosses.js';
@@ -47,7 +48,7 @@ function Tiles({ big, list, wait }) {
 export default function WikiDesk({ quick }) {
   const { player, questMap, history, rsn } = useApp();
   const { plan, data } = useQuestPlan('zwak'), { plan: ladder } = useBosses(), { skill } = useFocus(), { map } = useProgress(acctOf(rsn));
-  const [q, setQ] = useState(''), [tab, setTab] = useState(null);
+  const [q, setQ] = useBack('WikiDesk.q', ''), [tab, setTab] = useBack('WikiDesk.tab', null);
   const im = (n) => data.data?.quests?.find((x) => x.n === n)?.im || null;
   const going = busy(map, (t) => questStatus(questMap, t) === 'done')[0]?.t, quest = going || plan?.route[0]?.n || null;
   const boss = ladder?.next || ladder?.list.filter((x) => x.status === 'locked' && !x.immune && onRoute(x.b)).sort((a, b) => a.miss.length - b.miss.length)[0] || null;

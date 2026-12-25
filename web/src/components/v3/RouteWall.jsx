@@ -1,6 +1,7 @@
 // Quest route (RS3, nieuw ontwerp): zeg hoeveel tijd je hebt, en je ziet welke quests erin passen en wat dat oplevert.
+import { useBack } from '../../lib/scroll.js';
 import { DEC } from '../../lib/lang.js';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useApp } from '../../lib/store.jsx';
 import { useQuestPlan } from '../../lib/useQuestPlan.js';
 import { questHours } from '../../lib/questroute.js';
@@ -21,7 +22,7 @@ export default function RouteWall() {
   const { rsn, player, settings, update } = useApp();
   const time = TIME.find(([k]) => k === settings.questTime) || TIME[2], mode = settings.questRoute || 'zwak';
   const set = (o) => { update('settings', (s) => ({ ...s, ...o })); setSel(null); };
-  const [sel, setSel] = useState(null);
+  const [sel, setSel] = useBack('RouteWall.sel', null);
   const { plan, data } = useQuestPlan(mode, true, { hours: time[2], count: 14 }), { plan: whole } = useQuestPlan(mode, true, { count: 12 });
   const film = useMemo(() => (plan && whole ? [...plan.route.map((q) => ({ ...q, in: true })), ...whole.route.filter((q) => !plan.route.some((x) => x.n === q.n)).map((q) => ({ ...q, in: false }))].slice(0, Math.max(9, plan.route.length)) : []), [plan, whole]);
   const q = film.find((x) => x.n === sel) || film[0] || null;

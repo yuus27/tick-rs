@@ -1,4 +1,5 @@
 // Calculators (RS3, nieuw ontwerp): één vraag. "Ik wil naar 99 Prayer." Daaronder de manieren, met tijd, kosten en boodschappen.
+import { useBack } from '../../lib/scroll.js';
 import { useEffect, useMemo, useState } from 'react';
 import { useApp, acctKey } from '../../lib/store.jsx';
 import { useAsync } from '../../lib/api.js';
@@ -55,14 +56,14 @@ export default function CalcDesk({ query = {}, children }) {
   const { cfg, player, rsn, questMap, settings, wealth, journal, update, toast, goals } = useApp();
   const training = useTraining('rs3'), recipes = useAsync(() => rs3Data('recipes'), []), book = usePriceBook('rs3');
   const levels = useMemo(() => Object.fromEntries((player.data?.skills || []).map((s) => [s.name, s.level])), [player.data]);
-  const [own, setSkill] = useState(cfg.skills.includes(query.skill) ? query.skill : null);
+  const [own, setSkill] = useBack('CalcDesk.own', cfg.skills.includes(query.skill) ? query.skill : null);
   // Eerst de skill die je zelf koos, anders Prayer, en als die klaar is de eerste die nog verder kan
   const free = (s, max) => (levels[s] ?? 1) < max(s);
   const skill = own || (free('Prayer', () => 99) ? 'Prayer' : [...cfg.skills].sort((a, b) => (levels[b] || 0) - (levels[a] || 0)).find((s) => free(s, () => 99)) || cfg.skills.find((s) => free(s, (x) => skillMax('rs3', x))) || 'Prayer');
   useEffect(() => { if (cfg.skills.includes(query.skill)) setSkill(query.skill); }, [query.skill, cfg.skills]);
   const me = (player.data?.skills || []).find((x) => x.name === skill), lvl = me?.level ?? 1, xp = me?.xp ?? xpFor(lvl, skill), cap = skillMax('rs3', skill), top = virtualMax('rs3', skill);
   const first = lvl < 99 ? 99 : lvl < cap ? cap : null;
-  const [to, setTo] = useState(null), [con, setCon] = useState(null), [pick, setPick] = useState(0);
+  const [to, setTo] = useBack('CalcDesk.to', null), [con, setCon] = useBack('CalcDesk.con', null), [pick, setPick] = useBack('CalcDesk.pick', 0);
   useEffect(() => { setTo(null); setPick(0); }, [skill, rsn]);
   const goal = Math.min(cap, Math.max(2, to === '' || to == null ? first || cap : Number(to)));
   const iron = settings.acct?.rs3?.iron ?? player.data?.ironman ?? false, need = xpFor(goal, skill) - xp;

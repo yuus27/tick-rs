@@ -16,7 +16,7 @@ const dot = (color, size, ring) => L.divIcon({ className: '', iconSize: [size, s
 
 // points: [{ x, y, label, color, size, strong }] · rays: [{ x, y, angle, spread, color }] · rings: [{ x, y, r, color }]
 // me: [{ x, y, label }] (waar je stond) · onPick(x, y): klik op de kaart · fitKey: verandert → opnieuw inzoomen op de punten
-export default function ClueMap({ points = [], rays = [], rings = [], me = [], onPick, mapId = -1, plane = 0, height = 360, fitKey, focus, onPoint, game = 'rs3', links = [], bare = false }) {
+export default function ClueMap({ points = [], rays = [], rings = [], me = [], onPick, mapId = -1, plane = 0, height = 360, fitKey, focus, onPoint, game = 'rs3', links = [], bare = false, pad = 0.15 }) {
   const el = useRef(null);
   const mapRef = useRef(null);
   const layer = useRef(null);
@@ -87,7 +87,7 @@ export default function ClueMap({ points = [], rays = [], rings = [], me = [], o
     const pts = [...points, ...me];
     if (!pts.length) return;
     if (pts.length === 1) m.setView(ll(pts[0]), 2, { animate: false });
-    else m.fitBounds(L.latLngBounds(pts.map(ll)).pad(0.15), { animate: false, maxZoom: 2 });
+    else m.fitBounds(L.latLngBounds(pts.map(ll)).pad(pad), { animate: false, maxZoom: 2 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fitKey, ready, focus?.x, focus?.y]);
 

@@ -1,3 +1,4 @@
+import { useBack } from '../lib/scroll.js';
 import { useMemo, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { useAsync } from '../lib/api.js';
@@ -37,7 +38,7 @@ export default function Quests() {
   const { game, settings, questMap } = useApp();
   const on = game === 'rs3' && isV3(settings);
   const { plan, data } = useQuestPlan('zwak', on);
-  const [asList, setAsList] = useState(false);
+  const [asList, setAsList] = useBack('Quests.asList', false);
   if (on && plan && !asList) {
     const all = data.data.quests.filter((q) => !q.se && !q.n.includes('/'));
     return <QuestWall plan={plan} quests={data.data.quests} done={all.filter((q) => questStatus(questMap, q.n) === 'done').length} total={all.length} list={() => setAsList(true)} />;
@@ -52,11 +53,11 @@ function QuestList({ back }) {
   const pq = questMap;
   const known = useMemo(() => [...(list.data || []).map((q) => q.title), ...(manualQuests ? [] : Object.keys(pq || {}))], [list.data, pq, manualQuests]);
   const route = useAsync(() => optimalRoute(game, known), [game, known.length], { enabled: known.length > 0 });
-  const [view, setView] = useState('route');
-  const [status, setStatus] = useState('all');
-  const [mem, setMem] = useState('all');
-  const [q, setQ] = useState('');
-  const [showDone, setShowDone] = useState(false);
+  const [view, setView] = useBack('Quests.view', 'route');
+  const [status, setStatus] = useBack('Quests.status', 'all');
+  const [mem, setMem] = useBack('Quests.mem', 'all');
+  const [q, setQ] = useBack('Quests.q', '');
+  const [showDone, setShowDone] = useBack('Quests.showDone', false);
   const [bulk, setBulk] = useState(false);
 
   const byTitle = useMemo(() => Object.fromEntries((list.data || []).map((x) => [normTitle(x.title), x])), [list.data]);

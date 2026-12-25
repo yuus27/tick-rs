@@ -1,3 +1,4 @@
+import { useBack } from '../lib/scroll.js';
 import { useEffect, useMemo, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { prices, useAsync } from '../lib/api.js';
@@ -102,11 +103,11 @@ export default function Market() {
   const [tick, setTick] = useState(0);
   const hist = useAsync(() => loadHistory(game), [game, tick]);
   const upd = useAsync(() => recentUpdates(game, 3), [game]);
-  const [minGp, setMinGp] = useState(5_000_000);
-  const [sev, setSev] = useState('alle');
-  const [rule, setRule] = useState('alle');
+  const [minGp, setMinGp] = useBack('Market.minGp', 5_000_000);
+  const [sev, setSev] = useBack('Market.sev', 'alle');
+  const [rule, setRule] = useBack('Market.rule', 'alle');
   const [acked, setAcked] = useState({});
-  const [sel, setSel] = useState(null);
+  const [sel, setSel] = useBack('Market.sel', null);
 
   useEffect(() => { const t = setInterval(() => setTick((x) => x + 1), 5 * 60_000); return () => clearInterval(t); }, []);
 

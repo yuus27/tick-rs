@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useBack } from '../lib/scroll.js';
+import { useMemo } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { useAsync } from '../lib/api.js';
 import { loadMethods } from '../lib/intel.js';
@@ -42,9 +43,9 @@ export default function Money() {
   const v3 = game === 'rs3' && isV3(settings);
   const d = useAsync(() => loadMethods(game, cfg), [game]);
   const J = useJudgedMethods(game, d.data?.methods, levels, questMap, { limit: 60 });
-  const [mode, setMode] = useState('comfort');
-  const [cat, setCat] = useState('Alle');
-  const [q, setQ] = useState('');
+  const [mode, setMode] = useBack('Money.mode', 'comfort');
+  const [cat, setCat] = useBack('Money.cat', 'Alle');
+  const [q, setQ] = useBack('Money.q', '');
   const hasLv = Object.keys(levels).length > 0;
 
   const cats = useMemo(() => ['Alle', ...Array.from(new Set(J.judged.map((m) => m.category).filter(Boolean))).slice(0, 12)], [J.judged]);

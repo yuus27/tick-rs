@@ -108,7 +108,7 @@ export function necroOverview(d, { levels = {}, questDone = () => null, taskDone
 
 // Een korte uitleg van wat er nog moet, voor de "Volgende stap"-kaart en de AI
 export function missingText(m) {
-  if (m.kind === 'level') return `${m.level} ${m.skill} om te ${m.why} (jij ${m.have})`;
+  if (m.kind === 'level') return `${m.level} ${m.skill} om ${m.why === 'maken' ? 'het te maken' : 'het te dragen'} (jij ${m.have})`;
   if (m.kind === 'quest') return `quest ${m.n}${m.unknown ? ' (status onbekend)' : ''}`;
   if (m.kind === 'task') return `${m.alts.join(' of ')}${m.unknown ? ' (vink af als je hem hebt)' : ''} bij Kili`;
   return '';

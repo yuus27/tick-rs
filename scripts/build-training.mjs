@@ -117,7 +117,15 @@ for (const game of Object.keys(SKILLS)) {
   }
   for (const sk of SKILLS[game]) if (!skills[sk]) err(game, `skill ${sk} ontbreekt`);
   const dates = Object.values(skills).map((s) => s.checked).sort();
-  const out = { version: 1, game, updated: dates[dates.length - 1] || null, skills: Object.fromEntries(SKILLS[game].filter((k) => skills[k]).map((k) => [k, skills[k]])) };
+  // Engels: data/training/en.json, Nederlandse tekst → Engelse tekst. Wat nog geen vertaling heeft, blijft Nederlands en krijgt een waarschuwing.
+  const texts = new Set();
+  const pick = (s) => { for (const m of s.methods || []) for (const v of [m.title, m.where, m.why, m.how, m.gp?.note]) if (typeof v === 'string') texts.add(v); for (const v of [s.notes, ...(s.temp || []).flatMap((t) => [t.title, t.where, t.note]), ...(s.log || []).map((l) => l.text)]) if (typeof v === 'string') texts.add(v); };
+  Object.values(skills).forEach(pick);
+  const all = fs.existsSync(path.join(DIR, 'en.json')) ? JSON.parse(fs.readFileSync(path.join(DIR, 'en.json'), 'utf8')) : {};
+  const en = Object.fromEntries(Object.entries(all).filter(([k]) => texts.has(k)));
+  const NL = /\b(de|het(?!')|een|je|voor|met|niet|vanaf|bij|naar|dan|maar|wordt|geeft|meer|rond|tussen|overal|ook)\b/i;
+  for (const t of texts) if (!en[t] && NL.test(t)) warnings.push({ skill: '-', type: 'engels', msg: `zet de Engelse versie ("Nederlands": "Engels") in data/training/en.json: "${t.slice(0, 70)}"` });
+  const out = { version: 1, game, updated: dates[dates.length - 1] || null, en, skills: Object.fromEntries(SKILLS[game].filter((k) => skills[k]).map((k) => [k, skills[k]])) };
   const text = JSON.stringify(out) + '\n';
   const target = path.join(DIR, `${game}.json`);
   if (CHECK) {

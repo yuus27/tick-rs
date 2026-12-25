@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { navigate } from '../lib/router.js';
+import { lang } from '../lib/lang.js';
 import { CHANGELOG, VERSION, changesSince, cmpVersion } from '../lib/changelog.js';
 import { Icon, delay, BrandRune } from './ui.jsx';
 
@@ -8,6 +9,8 @@ import { Icon, delay, BrandRune } from './ui.jsx';
 export const openWhatsNew = () => window.dispatchEvent(new Event('tick:whatsnew'));
 
 // Na een update: laat zien wat er sinds je vorige versie bij is gekomen
+// De Engelse teksten beginnen bij 0.38.5; oudere versies tonen we dan niet
+const MAX = lang === 'en' ? Math.min(4, CHANGELOG.findIndex((c) => c.v === '0.38.5') + 1) : 4;
 export default function WhatsNew() {
   const { ready, settings, update, prevVisit, notify } = useApp();
   const [open, setOpen] = useState(null); // null = dicht, anders de lijst met versies
@@ -19,13 +22,13 @@ export default function WhatsNew() {
     // Nieuwe gebruiker: niets te melden, alleen onthouden welke versie je hebt
     if (!seen && !prevVisit) { update('settings', (s) => ({ ...s, seenVersion: VERSION })); return; }
     const list = seen ? changesSince(seen) : CHANGELOG.filter((c) => c.v === VERSION);
-    if (list.length) { setOpen(list.slice(0, 4)); notify({ key: `upd:${VERSION}`, kind: 'update', title: `tick. ${VERSION}: ${list[0].title || 'nieuwe versie'}`, text: 'Bekijk wat er nieuw is', href: '#/settings' }); }
+    if (list.length) { setOpen(list.slice(0, MAX)); notify({ key: `upd:${VERSION}`, kind: 'update', title: `tick. ${VERSION}: ${list[0].title || 'nieuwe versie'}`, text: 'Bekijk wat er nieuw is', href: '#/settings' }); }
     else update('settings', (s) => ({ ...s, seenVersion: VERSION }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready]);
 
   useEffect(() => {
-    const show = () => setOpen(CHANGELOG.filter((c) => cmpVersion(c.v, VERSION) <= 0).slice(0, 4));
+    const show = () => setOpen(CHANGELOG.filter((c) => cmpVersion(c.v, VERSION) <= 0).slice(0, MAX));
     window.addEventListener('tick:whatsnew', show);
     return () => window.removeEventListener('tick:whatsnew', show);
   }, []);

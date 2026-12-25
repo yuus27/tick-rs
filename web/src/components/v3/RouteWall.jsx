@@ -1,4 +1,5 @@
 // Quest route (RS3, nieuw ontwerp): zeg hoeveel tijd je hebt, en je ziet welke quests erin passen en wat dat oplevert.
+import { DEC } from '../../lib/lang.js';
 import { useMemo, useState } from 'react';
 import { useApp } from '../../lib/store.jsx';
 import { useQuestPlan } from '../../lib/useQuestPlan.js';
@@ -13,7 +14,7 @@ import { fallImg } from './GoalWall.jsx';
 
 const TIME = [['half', 'Half uur', 0.5], ['uur', 'Uurtje', 1.15], ['avond', 'Avond', 3.1], ['dag', 'Hele dag', 8]];
 const MODES = [['zwak', 'Zwakste skills'], ['kort', 'Korte quests'], ['qp', 'Quest points']];
-const span = (h) => (h < 0.95 ? `${Math.max(5, Math.round(h * 12) * 5)} minuten` : h < 1.25 ? 'een uur' : `${String(Math.round(h * 2) / 2).replace('.', ',')} uur`);
+const span = (h) => (h < 0.95 ? `${Math.max(5, Math.round(h * 12) * 5)} minuten` : h < 1.25 ? 'een uur' : `${String(Math.round(h * 2) / 2).replace('.', DEC)} uur`);
 const im = (q) => (q?.im ? wikiFile('rs3', q.im) : '/api/art/rs3-avontuur');
 
 export default function RouteWall() {

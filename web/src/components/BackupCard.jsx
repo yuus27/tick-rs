@@ -1,3 +1,4 @@
+import { DEC } from '../lib/lang.js';
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { Icon } from './ui.jsx';
@@ -15,7 +16,7 @@ const when = (t) => {
   const d = new Date(t);
   return `${d.getDate()} ${MONTHS[d.getMonth()]} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 };
-const mb = (b) => (b >= 1e6 ? `${(b / 1e6).toFixed(1).replace('.', ',')} MB` : `${Math.max(1, Math.round(b / 1e3))} KB`);
+const mb = (b) => (b >= 1e6 ? `${(b / 1e6).toFixed(1).replace('.', DEC)} MB` : `${Math.max(1, Math.round(b / 1e3))} KB`);
 const label = (name) => (name.includes('-voor-herstel') ? 'vóór terugzetten' : name.includes('-voor-import') ? 'vóór import' : name.includes('-handmatig') ? 'handmatig' : 'automatisch');
 
 // Back-up en herstel: elke dag automatisch, desgewenst ook naar een eigen map, en terugzetten of verhuizen

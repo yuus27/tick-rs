@@ -1,5 +1,6 @@
 // Het Overzicht: wat is nu het belangrijkst voor deze speler, en wat is er veranderd sinds het vorige bezoek.
 // Elk idee heeft een reden die erbij staat; er wisselt nooit iets willekeurig. Puur rekenwerk (geen React).
+import { DEC } from './lang.js';
 import { nl, short } from './format.js';
 import { bossName, onRoute } from './bosses.js';
 import { mentioned } from './patch.js';
@@ -153,7 +154,7 @@ export function sinceVisit({ since, now = Date.now(), wealthHist = null, wnow = 
   if (up) out.push({ id: 'updates', v: up, fmt: 'n', text: up === 1 ? 'nieuwe game-update' : 'nieuwe game-updates', to: 'patch' });
   return out.slice(0, 4);
 }
-export const sinceFmt = { xp: (v) => `+${v >= 1e5 ? short(v) : nl(Math.round(v))} XP`, gp: (v) => `${v < 0 ? '−' : '+'}${short(Math.abs(v))} gp`, pct: (v) => `${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(Math.abs(v) < 10 ? 1 : 0).replace('.', ',')}%`, n: (v) => nl(Math.round(v)) };
+export const sinceFmt = { xp: (v) => `+${v >= 1e5 ? short(v) : nl(Math.round(v))} XP`, gp: (v) => `${v < 0 ? '−' : '+'}${short(Math.abs(v))} gp`, pct: (v) => `${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(Math.abs(v) < 10 ? 1 : 0).replace('.', DEC)}%`, n: (v) => nl(Math.round(v)) };
 // "gisteren", "zondag", "14 december"
 export function sinceLabel(since, now = Date.now()) {
   const a = new Date(since), d = Math.round((new Date(now).setHours(0, 0, 0, 0) - new Date(since).setHours(0, 0, 0, 0)) / DAY);

@@ -1,3 +1,4 @@
+import { DEC } from '../lib/lang.js';
 import { useMemo, useState } from 'react';
 import { useApp, acctKey } from '../lib/store.jsx';
 import { short, nl } from '../lib/format.js';
@@ -289,7 +290,7 @@ export default function Progress() {
               </div>
               {ratio != null && c.cur > 0 && (
                 <div className="rsp-mult">
-                  <span className="rsp-multv" style={{ color: ratio >= 1 ? 'var(--rsp-good, #1F6A1F)' : 'var(--rsp-bad, #8A2A12)' }}>{ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1).replace('.', ',')}×</span>
+                  <span className="rsp-multv" style={{ color: ratio >= 1 ? 'var(--rsp-good, #1F6A1F)' : 'var(--rsp-bad, #8A2A12)' }}>{ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1).replace('.', DEC)}×</span>
                   <span>zoveel XP als {beat ? `heel ${c.P.vsShort}` : `${c.P.vsShort} op dit moment`}</span>
                 </div>
               )}

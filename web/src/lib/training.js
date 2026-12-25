@@ -1,4 +1,5 @@
 // Trainingsadvies: kies uit tick.'s eigen methodes (data/training/<game>.json) wat nu bij jou past.
+import { DEC } from './lang.js';
 import { getJSON, useAsync } from './api.js';
 import { questStatus } from './wiki.js';
 import { xpFor, levelFor } from './xp.js';
@@ -123,7 +124,7 @@ export function fmtXph(xph, short) {
 export function fmtHours(h) {
   if (h == null) return null;
   if (h < 1) return `${Math.max(1, Math.round(h * 60))} min`;
-  if (h < 10) return `${h.toFixed(1).replace('.', ',')} uur`;
+  if (h < 10) return `${h.toFixed(1).replace('.', DEC)} uur`;
   return `${Math.round(h)} uur`;
 }
 

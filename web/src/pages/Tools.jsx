@@ -1,3 +1,4 @@
+import { DEC } from '../lib/lang.js';
 import { useEffect, useMemo, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { Icon, PageHead, CountUp, delay, SkillIcon, Bar, Gp } from '../components/ui.jsx';
@@ -246,7 +247,7 @@ function DryCalc() {
         <div style={{ height: '100%', borderRadius: 999, width: `${prob * 100}%`, background: color, transition: 'width .7s var(--ease), background .4s' }} />
         <span style={{ position: 'absolute', top: -5, width: 4, height: 24, borderRadius: 2, background: 'var(--tx)', left: `calc(${prob * 100}% - 2px)`, transition: 'left .7s var(--ease)' }} />
       </div>
-      <span className="small muted">{prob < 0.5 ? 'Onder de gemiddelde drop-tijd: nog niks aan de hand.' : prob < 0.8 ? 'Over de rate heen. Volhouden.' : `Officieel dry: ${(prob * 100).toFixed(1).replace('.', ',')}% van de spelers had hem al.`} Gemiddeld na {nl(rate * n)} kills.</span>
+      <span className="small muted">{prob < 0.5 ? 'Onder de gemiddelde drop-tijd: nog niks aan de hand.' : prob < 0.8 ? 'Over de rate heen. Volhouden.' : `Officieel dry: ${(prob * 100).toFixed(1).replace('.', DEC)}% van de spelers had hem al.`} Gemiddeld na {nl(rate * n)} kills.</span>
     </section>
   );
 }

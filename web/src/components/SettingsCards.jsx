@@ -127,7 +127,7 @@ export function UpdateCard() {
 // Een instelling die alleen op de pc zelf kan: een duidelijke melding in plaats van een lege plek of een stille fout
 const LOCAL_ONLY = 'Dit kan alleen op de computer waar tick. draait';
 export function LocalOnly({ title, err }) {
-  const local = /alleen op de computer|telefoon|forbidden|403/i.test(String(err || ''));
+  const local = /alleen op de computer|only works on the computer|telefoon|phone|forbidden|403/i.test(String(err || ''));
   return (
     <section className="card col" style={{ gap: 6 }}>
       <h3 className="h">{title}</h3>

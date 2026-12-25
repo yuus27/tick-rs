@@ -21,7 +21,7 @@ const clock = (t) => new Date(t).toLocaleTimeString('nl-NL', { hour: '2-digit', 
 const every = (h) => (h === 1 ? 'Elk uur' : h === 24 ? '1x per dag' : `Elke ${h} uur`);
 
 // ---------- tellen ----------
-function Count({ book, save, close, toast, first }) {
+export function Count({ book, save, close, toast, first }) {
   const [st, setSt] = useState('start'), [v, setV] = useState(() => ROWS.map(() => '')), [res, setRes] = useState(null);
   const pick = useRef(null), alive = useRef(true);
   const read = async (blob) => {

@@ -164,7 +164,7 @@ export function Loot({ u, r, prep, x }) {
   else line = <><b>Dit moet je zelf farmen.</b> {u.list.length > 1 ? `Gemiddeld krijg je om de ${kills(u.first)} een van deze stukken` : `Gemiddeld duurt het ${kills(u.first)}`}{u.all && u.list.length > 1 ? `, en na ${kills(u.all)} heb je alles` : ''}.</>;
   return (
     <section className="bp-loot">
-      <div className="row between wrap" style={{ gap: 8 }}><h2 className="h bp-h2">Dit levert {bossName(x.b)} jou op</h2><span className="muted">{u.set ? `Tier ${u.tier}, ` : ''}voor {r.style}</span></div>
+      <div className="row between wrap" style={{ gap: 8 }}><h2 className="h bp-h2">{`Dit levert ${bossName(x.b)} jou op`}</h2><span className="muted">{u.set ? `Tier ${u.tier}, ` : ''}voor {r.style}</span></div>
       <ul className="bp-meet">{u.list.map((l) => <li key={l.it.n}><span className="p"><ItemPic name={l.it.n} /></span><b className="bp-h">{l.it.n.replace(/ \(tier \d+\)$/, '')}</b><small>{l.via ? `${l.need}× ${l.via}` : l.it.price != null && !prep.iron ? `${short(l.it.price)}, kans ${odds(l.p)}` : `Kans ${odds(l.p)}`}{l.now && l.now.t !== l.it.t ? `. Nu tier ${l.now.t}` : ''}</small></li>)}</ul>
       <p>{u.list.every((l) => l.now && l.now.t === l.it.t) && 'Zelfde tier als wat je draagt, maar met meer schade. '}{line}{need.length ? ` Je hebt er ${andList(need)} voor nodig.` : ''}{lock ? ` Je moet bij Kili ook ${lock} hebben gehaald.` : ''}</p>
       {u.thin && !prep.iron && u.total != null && <p className="small muted" style={{ margin: 0 }}>Richtprijs: van deze stukken worden er weinig verhandeld, dus de echte prijs kan afwijken.</p>}

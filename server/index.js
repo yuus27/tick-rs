@@ -11,6 +11,7 @@ import os from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import fss from 'node:fs';
 import { setupMcp } from './mcp.js';
+import { setupLang } from './lang.js';
 import { setupLan } from './lan.js';
 import { setupGear } from './gear.js';
 import { setupGeSync } from './gesync.js';
@@ -98,6 +99,7 @@ app.use('/api', (req, res, next) => {
 });
 
 const lan = setupLan(app, { dataDir: DATA_DIR });
+const sendPage = setupLang({ app, getSettings: () => storeRead('settings'), distDir: DIST_DIR });
 
 const wrap = (fn) => (req, res) => fn(req, res).catch((e) => {
   res.status(e.status && e.status >= 400 ? e.status : 500).json({ error: e.message || 'Onbekende fout' });
@@ -591,7 +593,7 @@ async function mountFrontend() {
       throw new Error('Geen build gevonden. Draai eerst: npm run build');
     }
     app.use(express.static(DIST_DIR, { index: false, maxAge: '1h' }));
-    app.get('*', (req, res) => res.sendFile(path.join(DIST_DIR, 'index.html')));
+    app.get('*', wrap(sendPage));
   }
 }
 

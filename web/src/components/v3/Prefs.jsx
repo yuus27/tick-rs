@@ -14,6 +14,8 @@ import BackupCard from '../BackupCard.jsx';
 import { AccountsCard, UpdateCard, LanCard, LocalOnly, AiLog, McpOther, mcpApi } from '../SettingsCards.jsx';
 import { Toggle } from '../ui.jsx';
 import { fallImg } from './GoalWall.jsx';
+import { lang } from '../../lib/lang.js';
+import { setLang } from '../../lib/setlang.js';
 
 const Pick = ({ label, value, options, onChange }) => <div className="wst-pick" role="group" aria-label={label}>{options.map(([v, l]) => <button key={v} type="button" aria-pressed={value === v} onClick={() => onChange(v)}>{l}</button>)}</div>;
 function Hit({ text, q }) {
@@ -93,6 +95,7 @@ export default function Prefs({ part, askNotify, exportAll }) {
       ...(name ? [{ l: 'Lidmaatschap', t: `Voor ${name} in ${G}.`, c: <Pick label="Members of F2P" value={acct.members === false ? 'f2p' : 'mem'} options={[['mem', 'Members'], ['f2p', 'F2P']]} onChange={(x) => flag({ members: x === 'mem' })} /> }, tg('Ironman', 'Geen GE-flips of koopmethodes in je advies.', !!acct.iron, (on) => flag({ iron: on }))] : [])],
     top: <div className="pf-accts"><AccountsCard g={game} lean /><AccountsCard g={game === 'rs3' ? 'osrs' : 'rs3'} lean /></div>, find: [go('Account toevoegen of wisselen', 'RSN van RS3 of OSRS.', 'account')] },
     look: { n: 'Uiterlijk', st: game === 'rs3' ? (place ? SKILL_PLACES[place].place : 'Beeld volgt wat je doet') : settings.motion === 'rust' ? 'Rustig' : 'Met beweging', top: game === 'rs3' ? <Places /> : null, rows: [
+      { l: 'Taal', t: 'De app opent even opnieuw.', c: <Pick label="Taal" value={lang} options={[['nl', 'Nederlands'], ['en', 'English']]} onChange={(l) => l !== lang && setLang(l)} /> },
       tg('Beweging', 'Sneeuw, vonken en een groot moment bij een level-up.', settings.motion !== 'rust', (on) => set({ motion: on ? 'dyn' : 'rust' })),
       tg('Dag en nacht', 'Het licht volgt je eigen klok.', settings.daylight !== false, (on) => set({ daylight: on })),
       tg('Seizoenen', 'Van kerst tot zomer, op de datum.', settings.seasons !== false, (on) => set({ seasons: on })),

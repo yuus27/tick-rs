@@ -1,3 +1,5 @@
+import { lang } from '../lib/lang.js';
+import { setLang } from '../lib/setlang.js';
 import ThemeCard from '../components/ThemeCard.jsx';
 import BackupCard from '../components/BackupCard.jsx';
 import Prefs from '../components/v3/Prefs.jsx';
@@ -42,6 +44,10 @@ export default function Settings({ query }) {
       <section className="grid g2">
         <AccountsCard g="osrs" />
         <AccountsCard g="rs3" />
+      </section>
+      <section className="card row wrap between" style={{ gap: 16 }}>
+        <div className="col" style={{ gap: 4 }}><h3 className="h">Taal</h3><span className="small muted">De app opent even opnieuw.</span></div>
+        <div className="seg" role="group" aria-label="Taal">{[['nl', 'Nederlands'], ['en', 'English']].map(([l, t]) => <button key={l} className={lang === l ? 'on' : ''} onClick={() => l !== lang && setLang(l)}>{t}</button>)}</div>
       </section>
       <section className="card row wrap between" style={{ gap: 16 }}>
         <div className="col" style={{ gap: 4, maxWidth: 640 }}><h3 className="h">Legacy layout</h3><span className="small muted">Zet dit aan als je liever het oude ontwerp gebruikt, met het menu links en je eigen thema en kleuren. Je data blijft hetzelfde en je kunt altijd wisselen.</span></div>

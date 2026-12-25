@@ -1,6 +1,7 @@
 // Progressie: hoeveel je nu doet tegenover de dag, week of maand ervoor.
 // Alles komt uit de XP-momentopnames die tick. al bijhoudt (xptrack.js: per uur de laatste 2 dagen, per dag ruim een jaar),
 // je sessies (speeltijd, quests) en voor RS3 het Adventurer's Log (quests).
+import { DEC } from './lang.js';
 import { levelFor, xpFor } from './xp.js';
 import { skillMax } from './games.js';
 import { xpMap } from './xptrack.js';
@@ -301,7 +302,7 @@ export function story(c, rec) {
 }
 function storyOf(c, rec) {
   const { P } = c;
-  const K = (v) => (v >= 1e6 ? `${(v / 1e6).toFixed(1).replace('.', ',')}M` : v >= 1e3 ? `${(v / 1e3).toFixed(1).replace('.', ',')}K` : String(Math.round(v)));
+  const K = (v) => (v >= 1e6 ? `${(v / 1e6).toFixed(1).replace('.', DEC)}M` : v >= 1e3 ? `${(v / 1e3).toFixed(1).replace('.', DEC)}K` : String(Math.round(v)));
   const top = c.perSkill[0];
   const topTxt = top && top.cur > 0 ? ` De meeste XP ging naar ${top.skill} (${K(top.cur)}).` : '';
   const isBest = rec?.[P.kind] && c.cur > 0 && rec[P.kind].start === P.cur && !c.catchUp?.cur;

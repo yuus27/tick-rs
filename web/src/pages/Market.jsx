@@ -30,6 +30,7 @@ export const RULES = {
   'GE-302': { name: 'Dump', desc: 'Prijs omlaag + volumepiek: iemand dumpt voorraad' },
   'GE-401': { name: 'Spread-afwijking', desc: 'Verschil koop/verkoop uitzonderlijk groot: flipkans of manipulatie' },
 };
+const SEV_NAME = { alle: 'Alle', hoog: 'Hoog', middel: 'Middel', laag: 'Laag' };
 const SEV = { hoog: { c: 'var(--down)', bg: 'rgba(255,138,101,.12)', o: 0 }, middel: { c: 'var(--acc)', bg: 'var(--acc-soft)', o: 1 }, laag: { c: 'var(--blue)', bg: 'rgba(108,180,255,.12)', o: 2 } };
 
 async function loadHistory(game) {
@@ -151,7 +152,7 @@ export default function Market() {
       <section className="card rise" style={{ padding: 0, animationDelay: '.15s' }}>
         <div className="row wrap between" style={{ padding: 16, gap: 12 }}>
           <div className="row wrap" style={{ gap: 6 }}>
-            {['alle', 'hoog', 'middel', 'laag'].map((s) => <button key={s} className={`chip ${sev === s ? 'on' : ''}`} onClick={() => setSev(s)} style={{ textTransform: 'capitalize' }}>{s}</button>)}
+            {['alle', 'hoog', 'middel', 'laag'].map((s) => <button key={s} className={`chip ${sev === s ? 'on' : ''}`} onClick={() => setSev(s)} style={{ textTransform: 'capitalize' }}>{SEV_NAME[s]}</button>)}
             <select className="input" style={{ width: 220, height: 34 }} value={rule} onChange={(e) => setRule(e.target.value)} aria-label="Detectieregel">
               <option value="alle">Alle regels</option>
               {Object.entries(RULES).map(([k, r]) => <option key={k} value={k}>{k} · {r.name}</option>)}
@@ -173,7 +174,7 @@ export default function Market() {
               <tbody>
                 {visible.slice(0, 150).map((a, i) => (
                   <tr key={a.key} className="rise" style={{ ...delay(Math.min(i, 20), 0, 0.02), cursor: 'pointer' }} onClick={() => setSel(a.item.id)}>
-                    <td><span className="tag" style={{ background: SEV[a.sev].bg, color: SEV[a.sev].c, textTransform: 'uppercase', letterSpacing: '.06em', fontSize: 10.5 }}>{a.sev}</span></td>
+                    <td><span className="tag" style={{ background: SEV[a.sev].bg, color: SEV[a.sev].c, textTransform: 'uppercase', letterSpacing: '.06em', fontSize: 10.5 }}>{SEV_NAME[a.sev]}</span></td>
                     <td><div className="row" style={{ gap: 12 }}><ItemIcon item={a.item} /><div className="col" style={{ gap: 1, minWidth: 0 }}><span className="trunc" style={{ fontWeight: 600 }}>{a.item.name}</span><span className="small dim mono">{short(a.med)} → {short(a.cur)}</span></div></div></td>
                     <td><div className="col" style={{ gap: 1 }}><span className="mono small" style={{ color: SEV[a.sev].c }}>{a.rule}</span><span className="small" style={{ whiteSpace: 'normal', maxWidth: 260 }}>{RULES[a.rule].name}{a.rules.length > 1 && <span className="dim"> + {a.rules.slice(1).map((r) => RULES[r].name.toLowerCase()).join(', ')}</span>}</span></div></td>
                     <td className={`r ${a.dP >= 0 ? 'up' : 'down'}`} style={{ fontWeight: 600 }}>{a.dP >= 0 ? '+' : ''}{pct(a.dP * 100, 1)}</td>

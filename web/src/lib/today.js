@@ -21,7 +21,7 @@ export function goalScene(g, questImg = null) {
 export const wallOrder = (rows) => [...rows].sort((a, b) => (b.ready ? 1 : 0) - (a.ready ? 1 : 0) || b.prog - a.prog || (a.createdAt || 0) - (b.createdAt || 0));
 
 export function wallTitle(rows, goalName) {
-  const name = (r) => goalName(r).replace(/^Versla /, '');
+  const name = (r) => goalName(r).replace(/^(Versla|Defeat) /, '');
   if (!rows.length) return 'Waar wil je naartoe?';
   const top = [...rows].filter((r) => !r.ready && (r.type !== 'quest' || r.known)).sort((a, b) => b.prog - a.prog)[0], ready = rows.find((r) => r.ready);
   if (top?.prog >= 0.75) return `${name(top)} is bijna binnen`;

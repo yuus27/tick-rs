@@ -3,6 +3,12 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.39.0', title: 'tick. spreekt nu Engels', items: [
+    { icon: 'chat', text: 'De hele app is er nu ook in het Engels. Wisselen kan wanneer je wilt, bij Settings onder Uiterlijk. Voor jou verandert er niets zolang je Nederlands laat staan.', to: '#/settings' },
+    { icon: 'spark', text: 'Wie tick. voor het eerst opent, vult alleen een naam in en ziet daarna meteen een quest, een boss en een skill die bij het account passen.' },
+    { icon: 'star', text: 'Net begonnen met RuneScape en nog niet in de hiscores? Dan begin je gewoon zonder account, met dingen die iedereen vanaf level 1 kan.' },
+    { icon: 'bank', text: 'Je bank tellen kan nu ook al tijdens de eerste start, met een screenshot van je wealth evaluator.', to: '#/wealth' },
+  ] },
   { v: '0.38.5', title: 'Je bank, je training en je goals', items: [
     { icon: 'bank', text: 'Je hele bank staat nu in Wealth. Plak een screenshot van de wealth evaluator uit RS3, en tick. leest de bedragen. Dat gebeurt op je eigen pc.', to: '#/wealth' },
     { icon: 'chart', text: 'Zet je duurste items apart. tick. legt ze steeds naast de GE en laat zien wat er veranderde. Jij kiest hoe vaak, van elk uur tot één keer per dag.', to: '#/wealth' },

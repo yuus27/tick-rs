@@ -8,6 +8,8 @@
 
 De wiki weet alles over RuneScape. tick. weet ook wat jij al hebt, en laat zien wat je nu kunt doen.
 
+*English: tick. is a free desktop companion for RuneScape 3 and Old School RuneScape. Fill in your name and it shows the quest, boss or skill that suits your account right now. The whole app is available in English.*
+
 [![Nieuwste versie](https://img.shields.io/github/v/release/yuus27/tick-rs?label=versie&color=c9a2ff)](https://github.com/yuus27/tick-rs/releases/latest) [![Check](https://github.com/yuus27/tick-rs/actions/workflows/check.yml/badge.svg)](https://github.com/yuus27/tick-rs/actions/workflows/check.yml)
 
 [**Download voor Windows**](https://github.com/yuus27/tick-rs/releases/latest) &nbsp;|&nbsp; [Wat kan het?](#wat-kan-tick) &nbsp;|&nbsp; [Installeren](#installeren) &nbsp;|&nbsp; [Vragen](#veelgestelde-vragen)
@@ -220,6 +222,8 @@ tests/              unit-tests, paginatest (Playwright) en de testserver met vas
 ```
 
 ### Tests
+De teksten in de code zijn Nederlands. De Engelse versie staat in `web/src/i18n/en.json` (de app), `server/en.json` (meldingen van de server) en `data/training/en.json` (het trainingsadvies). `node scripts/i18n-check.mjs` laat zien welke teksten nog geen Engelse versie hebben, en `npm test` keurt een ontbrekende vertaling af.
+
 `npm test` draait de unit-tests (opslag, overzetten naar SQLite, back-ups). `npm run test:e2e` loopt elke pagina langs voor OSRS en RS3, op desktop en mobiel, tegen een testserver met vaste data (`node --import ./tests/mock.mjs server/index.js`, zie `tests/`). Beide draaien bij elke push in de workflow **Check**.
 
 ### Klopt hier iets niet?

@@ -6,6 +6,11 @@ import { execFile } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { isAppUrl, backupDirFor, isClaudeUrl } from './urls.mjs';
+import { toEnglish } from '../server/lang.js';
+
+// Taal van het traymenu en de meldingen: volgt de app zelf, en tot die geladen is de taal van Windows
+let uiLang = null;
+const T = (s) => ((uiLang || (/^nl/i.test(app.getLocale()) ? 'nl' : 'en')) === 'en' ? toEnglish(s) : s);
 
 const { autoUpdater } = updaterPkg;
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -88,6 +93,7 @@ async function createWindow() {
       autoplayPolicy: 'no-user-gesture-required',
     },
   });
+  win.webContents.on('did-finish-load', async () => { try { uiLang = await win.webContents.executeJavaScript('document.documentElement.lang'); refreshTray(); } catch { /* venster is al dicht */ } });
   if (saved.maximized) win.maximize();
   if (saved.onTop) win.setAlwaysOnTop(true, 'floating');
   win.once('ready-to-show', () => { if (!START_HIDDEN) win.show(); });
@@ -166,7 +172,7 @@ const TRANSIENT = /\b5\d\d\b|timed? ?out|ETIMEDOUT|ECONNRESET|ECONNREFUSED|ENOTF
 let updRetrying = false;
 const updError = (e) => {
   const msg = String(e?.message || e);
-  if (TRANSIENT.test(msg)) return `GitHub reageert even niet (${(msg.match(/\b5\d\d\b/) || ['geen verbinding'])[0]}). Probeer het over een paar minuten opnieuw; tick. zoekt ook zelf elke 4 uur.`;
+  if (TRANSIENT.test(msg)) return T(`GitHub reageert even niet (${(msg.match(/\b5\d\d\b/) || [T('geen verbinding')])[0]}). Probeer het over een paar minuten opnieuw; tick. zoekt ook zelf elke 4 uur.`);
   return msg.split('\n')[0].slice(0, 200);
 };
 async function checkUpdates(manual = false) {
@@ -209,9 +215,9 @@ function setupUpdater() {
   autoUpdater.on('update-downloaded', async (i) => {
     setUpd({ status: 'ready', version: i.version, progress: 100 });
     const r = await dialog.showMessageBox(win ?? undefined, {
-      type: 'info', buttons: ['Nu herstarten', 'Later'], defaultId: 0, cancelId: 1,
-      title: 'tick. update', message: `tick. ${i.version} staat klaar`,
-      detail: 'Herstart nu: tick. werkt zichzelf op de achtergrond bij en opent daarna vanzelf weer. Of later: dan gebeurt het zodra je tick. afsluit. Je data blijft bewaard.',
+      type: 'info', buttons: [T('Nu herstarten'), T('Later')], defaultId: 0, cancelId: 1,
+      title: 'tick. update', message: T(`tick. ${i.version} staat klaar`),
+      detail: T('Herstart nu: tick. werkt zichzelf op de achtergrond bij en opent daarna vanzelf weer. Of later: dan gebeurt het zodra je tick. afsluit. Je data blijft bewaard.'),
     });
     if (r.response === 0) installNow();
   });
@@ -219,25 +225,25 @@ function setupUpdater() {
   setInterval(() => checkUpdates(), 4 * 3600e3);
 }
 const updLabel = () => ({
-  idle: 'Zoek naar updates', none: 'Je hebt de nieuwste versie', checking: 'Updates zoeken…',
-  downloading: `Update ${upd.version || ''} downloaden… ${upd.progress || 0}%`, ready: `Herstart voor ${upd.version}`, error: 'Update mislukt, opnieuw proberen',
-}[upd.status] || 'Zoek naar updates');
+  idle: T('Zoek naar updates'), none: T('Je hebt de nieuwste versie'), checking: T('Updates zoeken…'),
+  downloading: T(`Update ${upd.version || ''} downloaden… ${upd.progress || 0}%`), ready: T(`Herstart voor ${upd.version}`), error: T('Update mislukt, opnieuw proberen'),
+}[upd.status] || T('Zoek naar updates'));
 
 function trayMenu() {
   return Menu.buildFromTemplate([
-    { label: 'tick. openen', click: show },
+    { label: T('tick. openen'), click: show },
     { type: 'separator' },
-    { label: 'Altijd bovenop (Ctrl+Shift+T)', type: 'checkbox', checked: !!win?.isAlwaysOnTop(), click: toggleOnTop },
-    { label: 'Start met Windows', type: 'checkbox', checked: app.getLoginItemSettings().openAtLogin, click: (i) => app.setLoginItemSettings({ openAtLogin: i.checked }) },
+    { label: T('Altijd bovenop (Ctrl+Shift+T)'), type: 'checkbox', checked: !!win?.isAlwaysOnTop(), click: toggleOnTop },
+    { label: T('Start met Windows'), type: 'checkbox', checked: app.getLoginItemSettings().openAtLogin, click: (i) => app.setLoginItemSettings({ openAtLogin: i.checked }) },
     { label: 'Open in browser', click: () => shell.openExternal(`http://localhost:${port}`) },
-    { label: 'Datamap openen', click: () => shell.openPath(process.env.TICK_DATA_DIR) },
+    { label: T('Datamap openen'), click: () => shell.openPath(process.env.TICK_DATA_DIR) },
     { type: 'separator' },
-    { label: `Versie ${app.getVersion()}`, enabled: false },
+    { label: T(`Versie ${app.getVersion()}`), enabled: false },
     CAN_UPDATE()
       ? { label: updLabel(), enabled: upd.status !== 'checking' && upd.status !== 'downloading', click: () => (upd.status === 'ready' ? installNow() : checkUpdates(true)) }
-      : { label: 'Nieuwste versie op GitHub', click: () => shell.openExternal(RELEASES) },
+      : { label: T('Nieuwste versie op GitHub'), click: () => shell.openExternal(RELEASES) },
     { type: 'separator' },
-    { label: 'Afsluiten', click: () => app.quit() },
+    { label: T('Afsluiten'), click: () => app.quit() },
   ]);
 }
 function refreshTray() { if (tray) tray.setContextMenu(trayMenu()); }
@@ -252,7 +258,7 @@ function createTray() {
 ipcMain.handle('tick:ontop', () => toggleOnTop());
 // Back-ups: een map kiezen (bijvoorbeeld in OneDrive) en de back-upmap openen
 ipcMain.handle('tick:pickFolder', async () => {
-  const r = await dialog.showOpenDialog(win, { title: 'Kies een map voor je back-ups', properties: ['openDirectory', 'createDirectory'] });
+  const r = await dialog.showOpenDialog(win, { title: T('Kies een map voor je back-ups'), properties: ['openDirectory', 'createDirectory'] });
   return r.canceled ? null : r.filePaths[0] || null;
 });
 ipcMain.handle('tick:openBackups', async (_e, which) => {
@@ -331,7 +337,7 @@ app.whenReady().then(async () => {
     pollGames();
     setInterval(pollGames, 30_000);
   } catch (e) {
-    dialog.showErrorBox('tick. kon niet starten', String(e?.message || e));
+    dialog.showErrorBox(T('tick. kon niet starten'), String(e?.message || e));
     app.quit();
   }
 });

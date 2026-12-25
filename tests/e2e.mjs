@@ -465,17 +465,27 @@ try {
     if (Object.values((await api('/api/store/questprog')).body || {})[0]?.['the old mill']?.d?.length !== 5) fail(T, 'de voortgang wordt niet bewaard');
     await ctx.close(); await put('questprog', {});
   }
-  // Eerste start: game kiezen, naam zoeken, en meteen een voorstel; daarna staat je naam goed
+  // Eerste start: naam zoeken, kiezen waar je zin in hebt en meteen op de goede pagina uitkomen; ook zonder account en in het Engels
   {
-    await put('settings', { ui: 'v3', seenVersion: '99.0.0' });
-    const w = await browser.newPage({ viewport: { width: 1280, height: 850 } }), need = (x, m) => w.waitForSelector(x, { timeout: 9000 }).catch(() => fail('eerste start', m));
-    w.on('pageerror', (e) => fail('eerste start', String(e.message).slice(0, 160)));
-    await w.goto(`${BASE}/`); await need('.wl-pick button', 'het scherm verschijnt niet');
-    await w.click('.wl-pick button'); await w.fill('.wl form input', 'Speler'); await w.click('.wl form .btn');
-    await need('.wl-got li', 'je account komt niet in beeld'); await need('.wl-next .btn', 'er is geen voorstel');
-    await w.click('.wl-next .btn'); await w.waitForTimeout(1500);
-    if (await w.locator('.wl').count()) fail('eerste start', 'het scherm gaat niet dicht');
-    if ((await api('/api/store/settings')).body?.rs3Name !== 'Speler') fail('eerste start', 'je naam is niet bewaard');
+    const T = 'eerste start', blank = () => put('settings', { ui: 'v3', seenVersion: '99.0.0' }), saved = async () => (await api('/api/store/settings')).body || {};
+    const open = async (locale) => { const x = await browser.newPage({ viewport: { width: 1280, height: 850 }, locale }); x.on('pageerror', (e) => fail(T, String(e.message).slice(0, 160))); await x.goto(`${BASE}/`); await x.waitForSelector('.wl form input', { timeout: 9000 }).catch(() => fail(T, `het scherm verschijnt niet (${locale})`)); return x; };
+    await blank(); await put('wealth', {});
+    const e = await open('en-GB');
+    if (!/RuneScape name/.test(await e.textContent('.wl h1'))) fail(T, 'een Engelse browser krijgt geen Engels');
+    await e.click('.wl-lang button[lang=nl]'); await e.waitForSelector('.wl h1:has-text("Hoe heet je")', { timeout: 9000 }).catch(() => fail(T, 'wisselen naar Nederlands werkt niet'));
+    await e.click('.wl-lang button[lang=en]'); await e.waitForSelector('.wl h1:has-text("RuneScape name")', { timeout: 9000 }).catch(() => fail(T, 'wisselen naar Engels werkt niet'));
+    await e.click('.wl-skip:has-text("just started")'); await e.click('.wl .btn.primary'); await e.waitForSelector('.wl-kol button', { timeout: 15000 }).catch(() => fail(T, 'zonder account zijn er geen voorstellen'));
+    await e.click('.wl-kol button >> nth=-1'); await e.click('.wl .btn.primary'); await e.waitForTimeout(1200);
+    if (await e.locator('.wl').count()) fail(T, 'het scherm gaat niet dicht zonder account');
+    { const s = await saved(); if (s.lang !== 'en' || !s.welcomed || s.rs3Name) fail(T, `zonder account klopt niet wat er bewaard is: ${JSON.stringify(s).slice(0, 160)}`); }
+    for (const [r, re] of [['', /Good (morning|afternoon|evening|night)|Overview/], ['quests', /Quest route/], ['settings', /Appearance/], ['tools', /Calculators/]]) { await e.goto(`${BASE}/#/${r}`); await e.waitForTimeout(900); const t = await e.innerText('body'); if (!re.test(t) || /\b(je hebt|niet|Bekijk|Verder)\b/.test(t)) fail('engels', `#/${r}: nog Nederlands of leeg: ${(/.{0,40}\b(je hebt|niet|Bekijk|Verder)\b.{0,40}/.exec(t) || [''])[0]}`); }
+    await e.close(); await blank();
+    const w = await open('nl-NL'), need = (x, m) => w.waitForSelector(x, { timeout: 9000 }).catch(() => fail(T, m));
+    await w.fill('.wl form input:not([type=radio])', 'Speler'); await w.click('.wl form .btn.primary');
+    await need('.wl-sk li', 'je account komt niet in beeld'); await w.click('.wl .btn.primary'); await need('.wl-kol button', 'er zijn geen voorstellen');
+    await w.click('.wl-kol button >> nth=-1'); await need('.wl-when', 'je keuze opent niet'); await w.click('.wl .btn.primary'); await w.waitForTimeout(1500);
+    if (await w.locator('.wl').count()) fail(T, 'het scherm gaat niet dicht');
+    { const s = await saved(); if (s.rs3Name !== 'Speler' || s.lang !== 'nl') fail(T, 'je naam of taal is niet bewaard'); }
     await w.goto(`${BASE}/#/questroute`); await need('.rw-film button', 'quest route toont geen quests'); await w.click('.rw .wst-pick button:text-is("Half uur")');
     await w.goto(`${BASE}/#/invention`); if (await w.locator('.iv-need input').count()) { await w.fill('.iv-need input', '40'); if (!/Koop/.test(await w.textContent('.iv-buy'))) fail('invention', 'geen boodschappenlijst'); }
     await w.close(); await seed('rs3');

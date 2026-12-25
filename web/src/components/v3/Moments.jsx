@@ -27,7 +27,7 @@ export default function Moments() {
     <div className={`v3-moment on ${move ? 'move' : ''}`} role="status" aria-live="polite" key={cur.id}>
       {move && <i className="sparks" aria-hidden="true">{SPARKS.map((p, i) => <i key={i} style={{ '--x': `${p.x}px`, '--y': `${p.y}px`, width: p.s, height: p.s, animationDelay: `${p.d}s` }} />)}</i>}
       {cur.img && <img src={cur.img} alt="" referrerPolicy="no-referrer" />}
-      <p>{cur.eyebrow || 'Level-up'}</p><strong>{cur.msg.replace(/^Doel behaald: /, '')}</strong>{cur.sub && <span>{cur.sub}</span>}
+      <p>{cur.eyebrow || 'Level-up'}</p><strong>{cur.msg.replace(/^(Doel behaald|Goal reached): /, '')}</strong>{cur.sub && <span>{cur.sub}</span>}
     </div>
   );
 }

@@ -126,7 +126,7 @@ function Start({ q, name, gd, meta, info, steps, total, done, at, begin, again, 
   return (
     <>
       <div className="qh-hero"><h1>{view.display}</h1>
-        <p>{gone ? 'Deze quest is uit de game gehaald. Je kunt hem niet meer doen, en hij telt nergens voor mee.' : [isDone && 'Deze quest heb je gedaan.', loose ? 'Deze quest bestaat uit losse delen, elk met eigen stappen.' : total ? `${total} ${total === 1 ? 'stap' : 'stappen'}${fights ? `, met ${fights === 1 ? 'één gevecht' : `${fights} gevechten`}` : ', zonder gevecht'}.` : guide.loading ? 'De stappen worden opgehaald.' : 'Voor deze quest heeft de wiki geen losse stappen. De volledige guide staat hieronder klaar.', row?.len && questTime(row.len) && `${questTime(row.len)}.`].filter(Boolean).join(' ')}</p>
+        <p>{gone ? 'Deze quest is uit de game gehaald. Je kunt hem niet meer doen, en hij telt nergens voor mee.' : [isDone && 'Deze quest heb je gedaan.', loose ? 'Deze quest bestaat uit losse delen, elk met eigen stappen.' : total ? `${total === 1 ? '1 stap' : `${total} stappen`}${fights ? `, met ${fights === 1 ? 'één gevecht' : `${fights} gevechten`}` : ', zonder gevecht'}.` : guide.loading ? 'De stappen worden opgehaald.' : 'Voor deze quest heeft de wiki geen losse stappen. De volledige guide staat hieronder klaar.', row?.len && questTime(row.len) && `${questTime(row.len)}.`].filter(Boolean).join(' ')}</p>
         <div className="row wrap" style={{ gap: 10 }}>
           {loose ? null : total > 0 ? <button type="button" className="btn primary" onClick={() => (isDone && !busyNow ? again() : begin())}>{busyNow ? `Verder met stap ${at + 1} van ${total}` : isDone ? 'Speel hem nog eens' : 'Begin met stap 1'}</button> : !guide.loading && <button type="button" className="btn primary" onClick={() => setMode('guide')}>Open de volledige guide</button>}
           {!isDone && !gone && <button type="button" className="btn" onClick={addGoal} disabled={inGoals}>{inGoals ? 'Staat bij je goals' : 'Zet bij mijn goals'}</button>}
@@ -197,7 +197,7 @@ function Step({ s, at, steps, total, done, gd, go, finish, upTo, seen, end }) {
       {seen && <div className="qh-warn ok"><span>tick. ziet dat je deze quest hebt gehaald.</span><button type="button" className="btn sm" onClick={end}>Rond af</button></div>}
       <main className={`qh-step ${fig || p ? '' : 'solo'}`} aria-live="polite">
         <div className="qh-l"><div className="qh-tx" key={s.id}>
-          <p className="qh-k">Stap {at + 1} van {total}{done.has(s.id) ? ', klaar' : ''}{open > 0 && !done.has(s.id) && <> <button type="button" onClick={() => upTo(at)}>Vink de {open === 1 ? 'stap' : `${open} stappen`} hiervoor af</button></>}</p>
+          <p className="qh-k">Stap {at + 1} van {total}{done.has(s.id) ? ', klaar' : ''}{open > 0 && !done.has(s.id) && <> <button type="button" onClick={() => upTo(at)}>Vink de {open === 1 ? '1 stap' : `${open} stappen`} hiervoor af</button></>}</p>
           <h1 className={size(s.t)}><Tok t={s.t} plain /></h1>
           {first && sec.need.map((n, i) => <p key={i} className="qh-need"><b>{n.rec ? 'Handig in dit deel' : 'Nodig in dit deel'}</b> <Tok t={n.tok} /></p>)}
           {first && sec.text.slice(0, 2).map((t, i) => <div key={i} className="qh-n"><Tok t={t} /></div>)}
@@ -209,7 +209,7 @@ function Step({ s, at, steps, total, done, gd, go, finish, upTo, seen, end }) {
         <div className="qh-rt" key={`r${fig?.im || ''}${p ? `${p.x},${p.y}` : ''}`}>
           {fig && (tall ? <Pic x={fig} className="fig" alt={fig.n} /> : !p || fig.k !== 'loc' ? <Pic x={fig} className="shot" alt={fig.n} /> : null)}
           {p && <div className="qh-map"><div><ClueMap bare game="rs3" points={pts} mapId={p.mapId ?? -1} plane={p.mapId > 0 ? p.plane || 0 : 0} fitKey={`${p.x},${p.y}`} /></div>
-            <p>{s.sure === 'op' ? s.place || 'Hier moet je zijn' : s.sure === 'bij' ? `In de buurt van ${s.place.replace(/^Bij /, '')}` : `Laatst bekende plek${s.place ? `: ${s.place}` : ''}`}{s.sure === 'op' && p.plane > 0 && [-1, 0, 28].includes(p.mapId ?? -1) ? `, verdieping ${p.plane}` : ''}{way && way.dist <= 400 && <small>{way.t.kind === 'lodestone' ? `${way.t.name.replace(/ lodestone$/i, '')} lodestone` : way.t.name}{way.dist > 5 ? `, dan ${way.dist} tegels naar het ${way.dir}` : ''}</small>} <a href={mapHref({ ...p, zoom: 2, label: s.place || undefined })}>Grote kaart</a></p></div>}
+            <p>{s.sure === 'op' ? s.place || 'Hier moet je zijn' : s.sure === 'bij' ? `In de buurt van ${s.place.replace(/^(Bij|At) /, '')}` : `Laatst bekende plek${s.place ? `: ${s.place}` : ''}`}{s.sure === 'op' && p.plane > 0 && [-1, 0, 28].includes(p.mapId ?? -1) ? `, verdieping ${p.plane}` : ''}{way && way.dist <= 400 && <small>{way.t.kind === 'lodestone' ? `${way.t.name.replace(/ lodestone$/i, '')} lodestone` : way.t.name}{way.dist > 5 ? `, dan ${way.dist} tegels naar het ${way.dir}` : ''}</small>} <a href={mapHref({ ...p, zoom: 2, label: s.place || undefined })}>Grote kaart</a></p></div>}
         </div>
       </main>
       <footer className="qh-ft"><div>
@@ -241,7 +241,7 @@ function All({ steps, gd, done, toggle, upTo, at, begin }) {
               <button type="button" className="ck" aria-pressed={done.has(s.id)} aria-label={`Stap ${s.i + 1} klaar`} onClick={() => tick(s)}>{done.has(s.id) ? '✓' : s.i + 1}</button>
               <div><button type="button" className="t" title="Open deze stap" onClick={() => begin(s.i)}><Tok t={s.t} plain /></button>
                 <Notes list={s.notes} /><Chat list={s.chat} compact />
-                {gap?.i === s.i && <p className="qh-gap">Heb je de {gap.n === 1 ? 'stap' : `${gap.n} stappen`} hiervoor ook gedaan? <button type="button" className="btn sm" onClick={() => { upTo(s.i + 1); setGap(null); }}>Ja, vink ze af</button></p>}</div>
+                {gap?.i === s.i && <p className="qh-gap">Heb je de {gap.n === 1 ? '1 stap' : `${gap.n} stappen`} hiervoor ook gedaan? <button type="button" className="btn sm" onClick={() => { upTo(s.i + 1); setGap(null); }}>Ja, vink ze af</button></p>}</div>
             </li>))}</ol>
         </section>))}</div>
     </div>

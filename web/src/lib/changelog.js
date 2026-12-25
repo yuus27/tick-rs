@@ -3,6 +3,16 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.38.0', title: 'Op weg naar je comp cape', items: [
+    { icon: 'star', text: 'Comp cape is een nieuwe pagina. Je ziet precies wat je nog mist, bij welke bosses je bijna een achievement hebt en welke boss pets nog ontbreken.', to: '#/cape' },
+    { icon: 'check', text: 'Nog lang niet zover? Dan staat er een doel dat dichterbij ligt en meetelt voor de cape, zoals de beginner taken van Lumbridge.', to: '#/cape' },
+    { icon: 'quest', text: 'De quest helper laat zien welke achievements je onderweg meteen kunt meepakken, en wat er na je quest is vrijgekomen.', to: '#/quests' },
+    { icon: 'clock', text: 'Zeg bij Quest route hoeveel tijd je hebt, van een half uur tot een hele dag. tick. zoekt de quests erbij en laat zien hoeveel levels dat oplevert.', to: '#/questroute' },
+    { icon: 'map', text: 'Archaeology is vernieuwd. Kies een dig site, zie wat je daar opgraaft en restaureert, en klik je collecties compleet.', to: '#/archaeology' },
+    { icon: 'calc', text: 'Vul bij Invention in hoeveel components je nodig hebt. Je krijgt een boodschappenlijst die rekening houdt met de GE-limiet.', to: '#/invention' },
+    { icon: 'chart', text: 'Op Overview zie je nu ook hoe dichtbij je cape is en welke boss achievement bijna binnen is.', to: '#/' },
+    { icon: 'shield', text: 'Staat je profiel op privé? Kies een zware quest die je hebt gedaan, en tick. vinkt alles wat je daarvoor nodig had mee af.', to: '#/quests' },
+  ] },
   { v: '0.37.2', title: 'Klopt hier iets niet?', items: [
     { icon: 'chat', text: 'Onderaan elke pagina staat nu "Klopt hier iets niet?". Je krijgt een kant-en-klaar bericht met wat tick. dacht en waar dat vandaan komt. In de desktop-app kun je ook een screenshot kopiëren.' },
     { icon: 'shield', text: 'Er wordt niets vanzelf verstuurd. Je RSN gaat alleen mee in het bericht als je dat aanzet, en op pagina\'s met je vermogen blijft de inhoud eruit.' },

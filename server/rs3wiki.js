@@ -206,9 +206,11 @@ export function compactAchievements(rows, reqRows) {
     if (!n || seen.has(n)) continue;
     seen.add(n);
     const j = parse(r.json) || {};
+    if (j.active === false) continue; // uit de game gehaald: niet meer te halen
     out.push({
       n, p: r.page_name, id: num(r.id) ?? num(j.id), c1: r.maincategory || j.maincategory || 'Overig', c2: r.subcategory || j.subcategory || '', c3: r.subsubcategory || '',
       rs: num(r.runescore) ?? num(j.score) ?? 0, d: linkText(j.description || ''), ...(has(r.is_members_only) ? { mem: 1 } : {}),
+      ...(j.comp ? { cc: 1 } : {}), ...(j.trimmed ? { ct: 1 } : {}), // telt mee voor de (trimmed) completionist cape
       ...(reqs[r.page_name]?.length ? { rq: reqs[r.page_name] } : {}),
     });
   }
@@ -591,7 +593,7 @@ export function setupRs3Wiki({ app, wrap, UpstreamError, api, dataDir, root = nu
   };
 
   // Versie per dataset: verandert de vorm, dan begint de cache opnieuw (clues v2: paginanaam en kaartplaatje erbij)
-  const VERSION = { quests: 2, clues: 2, bosses: 2, prep: 2, gear: 2 };
+  const VERSION = { ach: 2, quests: 2, clues: 2, bosses: 2, prep: 2, gear: 2 };
   // Updates verouderen snel: na een uur eerst ophalen, en alleen bij een storing de oude tonen
   const FRESH = { updates: 3600e3 };
   const file = (name) => path.join(dir, `rs3-${name}${VERSION[name] ? `-v${VERSION[name]}` : ''}.json`);

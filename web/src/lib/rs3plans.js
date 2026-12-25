@@ -6,13 +6,13 @@ import { mergeLog, killTally } from './advlog.js';
 import { ladder, provenBy } from './bosses.js';
 import { bossFacts } from './bossproof.js';
 
-export function questPlanFor({ player, questMap, quests, mode = 'zwak', count = 10 }) {
+export function questPlanFor({ player, questMap, quests, mode = 'zwak', count = 10, hours = Infinity }) {
   if (!quests || !player) return null;
   const cache = new Map();
   const statusOf = (n) => { if (!cache.has(n)) cache.set(n, questStatus(questMap, n)); return cache.get(n); };
   // Zonder officiële teller: quest points optellen uit je voltooide quests
   const qp = player.questPoints ?? quests.reduce((a, q) => a + (statusOf(q.n) === 'done' ? q.qp || 0 : 0), 0);
-  return planRoute(quests, { skills: player.skills || [], qp, statusOf, mode, count });
+  return planRoute(quests, { skills: player.skills || [], qp, statusOf, mode, count, hours });
 }
 
 // ach: alle achievements van de wiki (samen met player.achIds weet tick. wat je ooit versloeg)

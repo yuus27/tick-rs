@@ -5,6 +5,7 @@ import Sidebar from './components/Sidebar.jsx';
 import Topbar from './components/Topbar.jsx';
 import { Icon, ErrorBox, Skel, BrandRune } from './components/ui.jsx';
 import Dashboard from './pages/Dashboard.jsx';
+import Welcome from './components/v3/Welcome.jsx';
 import FirstRun from './components/FirstRun.jsx';
 import WhatsNew from './components/WhatsNew.jsx';
 import AiSync from './components/AiSync.jsx';
@@ -63,6 +64,7 @@ const PAGES = {
   Patch: () => import('./pages/Patch.jsx').catch(reloadOnce),
   Titles: () => import('./pages/Titles.jsx').catch(reloadOnce),
   Unlocks: () => import('./components/v3/Unlocks.jsx').catch(reloadOnce),
+  Cape: () => import('./components/v3/Cape.jsx').catch(reloadOnce),
   Wrapped: () => import('./pages/Wrapped.jsx').catch(reloadOnce),
 };
 const GE = lazy(PAGES.GE);
@@ -96,6 +98,7 @@ const QuestRoute = lazy(PAGES.QuestRoute);
 const Bosses = lazy(PAGES.Bosses);
 const Patch = lazy(PAGES.Patch);
 const Titles = lazy(PAGES.Titles);
+const Cape = lazy(PAGES.Cape);
 const Wrapped = lazy(PAGES.Wrapped);
 
 function prefetchPages() {
@@ -147,12 +150,13 @@ function View({ route }) {
     case 'bosses': return <Bosses boss={b} />;
     case 'patch': return <Patch />;
     case 'titles': return <Titles />;
+    case 'cape': return un ? <Cape /> : <Diaries />;
     case 'wrapped': return <Wrapped />;
     default: return <div className="page"><div className="card"><ErrorBox error={new Error('Pagina bestaat niet')} /></div></div>;
   }
 }
 
-const WIDE = ['wrapped', 'sessions', 'titles', 'goals', 'play', 'progress', 'gear', 'pvm', 'quests', 'money', 'wealth', 'radar', 'path', 'clues', 'diaries'];
+const WIDE = ['wrapped', 'sessions', 'titles', 'goals', 'play', 'progress', 'gear', 'pvm', 'quests', 'money', 'wealth', 'radar', 'path', 'clues', 'diaries', 'cape', 'questroute', 'archaeology', 'invention'];
 
 export default function App() {
   const { ready, cfg, game, toasts, settings, dismissToast } = useApp();
@@ -228,7 +232,7 @@ export default function App() {
       <MusicEngine section={route.parts[0] || ''} />
       {!v3 && <div className="ambient" aria-hidden="true"><div className="orb a" /><div className="orb b" /><div className="grain" /></div>}
       <div className="shell">
-        {v3 && !['questroute', 'map', 'patch', ...(game === 'rs3' ? [] : ['wrapped'])].includes(section) && <World scene={scene} tall={['', 'skills', 'bosses', ...WIDE].includes(section)} full={game === 'rs3' && (section === 'wrapped' || (section === 'quests' && !!route.parts[1]))} alive={section === '' || (game === 'rs3' && WIDE.includes(section)) || (!!route.parts[1] && ['skills', 'bosses', 'quests'].includes(section))} home={section === ''} />}
+        {v3 && !['map', 'patch', ...(game === 'rs3' ? [] : ['questroute']), ...(game === 'rs3' ? [] : ['wrapped'])].includes(section) && <World scene={scene} tall={['', 'skills', 'bosses', ...WIDE].includes(section)} full={game === 'rs3' && (section === 'wrapped' || (section === 'quests' && !!route.parts[1]))} alive={section === '' || (game === 'rs3' && WIDE.includes(section)) || (!!route.parts[1] && ['skills', 'bosses', 'quests'].includes(section))} home={section === ''} />}
         {!v3 && <Sidebar section={section} />}
         <div className="content">
           {v3 ? <TopNav section={section} /> : <Topbar />}
@@ -242,7 +246,7 @@ export default function App() {
           </Boundary>
         </div>
       </div>
-      <FirstRun />
+      {v3 ? <Welcome /> : <FirstRun />}
       <WhatsNew />
       <AiSync />
       <AskClaudeDialog />

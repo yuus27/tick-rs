@@ -52,3 +52,9 @@ export function questsForBoss(x, quests, missing) {
 }
 // Vorm van een tegel in het mozaïek: de eerste groot, daarna af en toe een brede
 export const tileOf = (i, n) => (i === 0 ? 'a' : n > 5 && (i === 3 || i === 6) ? 'w' : '');
+// Een quest die je hebt gedaan, met alles wat je daarvoor af moest hebben (quests waar je alleen aan begonnen hoefde te zijn niet)
+export function doneWith(title, quests) {
+  const by = new Map(quests.map((q) => [q.n, q])), out = new Set(), todo = [title];
+  while (todo.length) { const n = todo.pop(); if (out.has(n) || !by.has(n)) continue; out.add(n); for (const r of by.get(n).q || []) if (!r.part) todo.push(r.n); }
+  return [...out];
+}

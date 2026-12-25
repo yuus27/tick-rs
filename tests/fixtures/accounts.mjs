@@ -28,7 +28,7 @@ export function account({ base = 1, own = {}, quests = 0, ach = [], iron = false
     sources: { hiscores: 'ok', wikisync: ach.length ? 'ok' : 'geen WikiSync-data', adventurerslog: source ? 'ok' : 'niet gevonden' }, fetchedAt: 1798138000000,
   };
 }
-const kc = (n) => DATA.ach.filter((a) => new RegExp(`\\(X/${n}\\)$`).test(a.d)).map((a) => a.id);
+const kc = (n) => DATA.ach.filter((a) => a.c1 === 'Combat' && new RegExp(`\\(X/${n}\\)$`).test(a.d)).map((a) => a.id);
 export const ACCOUNTS = {
   nieuw: () => account({}),
   beginner: () => account({ base: 12, quests: 12 }),

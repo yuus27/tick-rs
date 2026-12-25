@@ -7,8 +7,8 @@ import fs from 'node:fs/promises';
 import { ACCOUNTS, DATA } from './fixtures/accounts.mjs';
 
 const BASE = process.env.TICK_URL || 'http://localhost:5177';
-const ROUTES = ['', 'bosses', 'bosses/hermod', 'bosses/kq', 'bosses/collection', 'patch', 'titles', 'map?x=3228&y=3148&t=Mijn', 'progress', 'play', 'path', 'radar', 'ge', 'market', 'wealth', 'quests', "quests/Cook's Assistant", 'skills', 'skills/Mining', 'skills/Attack', 'wiki', 'wiki/Abyssal whip', 'map', 'money', 'pvm', 'gear', 'diaries', 'goals', 'sessions', 'tools', 'settings', 'diag', 'invention', 'archaeology', 'clues', 'questroute', 'wrapped'];
-const SKIP = { rs3: ['diaries'], osrs: ['questroute', 'bosses', 'bosses/hermod', 'bosses/kq', 'bosses/collection', 'patch', 'titles'] };
+const ROUTES = ['', 'cape', 'bosses', 'bosses/hermod', 'bosses/kq', 'bosses/collection', 'patch', 'titles', 'map?x=3228&y=3148&t=Mijn', 'progress', 'play', 'path', 'radar', 'ge', 'market', 'wealth', 'quests', "quests/Cook's Assistant", 'skills', 'skills/Mining', 'skills/Attack', 'wiki', 'wiki/Abyssal whip', 'map', 'money', 'pvm', 'gear', 'diaries', 'goals', 'sessions', 'tools', 'settings', 'diag', 'invention', 'archaeology', 'clues', 'questroute', 'wrapped'];
+const SKIP = { rs3: ['diaries'], osrs: ['cape', 'questroute', 'bosses', 'bosses/hermod', 'bosses/kq', 'bosses/collection', 'patch', 'titles'] };
 const failures = [];
 const fail = (where, msg) => { failures.push(`${where}: ${msg}`); console.log(`  ✗ ${where}: ${msg}`); };
 
@@ -23,7 +23,7 @@ async function seed(game, look = {}) {
 }
 
 // Dezelfde pagina's voor elk soort account: van een nieuwe speler tot maxed. Vindt onzin die je alleen bij zo'n account ziet.
-const ACC_ROUTES = ['', 'quests', 'questroute', 'path', 'bosses', 'bosses/zuk', 'pvm', 'titles', 'play', 'goals', 'gear', 'skills', 'skills/Mining', 'progress', 'diaries'];
+const ACC_ROUTES = ['', 'quests', 'questroute', 'path', 'bosses', 'bosses/zuk', 'pvm', 'titles', 'play', 'goals', 'gear', 'skills', 'skills/Mining', 'progress', 'diaries', 'cape', 'archaeology', 'invention'];
 async function accountPages(browser) {
   for (const [name, make] of Object.entries(ACCOUNTS)) {
     console.log(`Account: ${name}`);
@@ -47,6 +47,8 @@ async function accountPages(browser) {
     }
     if (name === 'maxed') {
       await p.goto(`${BASE}/#/quests`); if (await p.waitForFunction(() => /Alle quests gedaan/.test(document.querySelector('.content .page')?.innerText || ''), null, { timeout: 8000 }).catch(() => null) == null) fail(T, 'zegt niet dat alle quests gedaan zijn');
+      await p.goto(`${BASE}/#/cape`); if (await p.waitForFunction(() => /Je hebt alles/.test(document.querySelector('.content .page')?.innerText || ''), null, { timeout: 8000 }).catch(() => null) == null) fail(T, 'Comp cape zegt niet dat alles gehaald is');
+      await p.goto(`${BASE}/#/quests`); await p.waitForSelector('.wr-foot button');
       // Klopt dit niet?: bericht zonder RSN, tenzij je dat aanzet
       await p.click('.wr-foot button'); await p.waitForSelector('.wr pre', { state: 'attached', timeout: 5000 }).catch(() => fail(T, 'het venster "Klopt dit niet?" opent niet'));
       await p.waitForFunction(() => /bosses verslagen/.test(document.querySelector('.wr pre')?.textContent || ''), null, { timeout: 8000 }).catch(() => fail(T, 'het bericht mist wat tick. dacht'));
@@ -426,6 +428,21 @@ try {
     await q.waitForTimeout(700);
     if (Object.values((await api('/api/store/questprog')).body || {})[0]?.['the old mill']?.d?.length !== 5) fail(T, 'de voortgang wordt niet bewaard');
     await ctx.close(); await put('questprog', {});
+  }
+  // Eerste start: game kiezen, naam zoeken, en meteen een voorstel; daarna staat je naam goed
+  {
+    await put('settings', { ui: 'v3', seenVersion: '99.0.0' });
+    const w = await browser.newPage({ viewport: { width: 1280, height: 850 } }), need = (x, m) => w.waitForSelector(x, { timeout: 9000 }).catch(() => fail('eerste start', m));
+    w.on('pageerror', (e) => fail('eerste start', String(e.message).slice(0, 160)));
+    await w.goto(`${BASE}/`); await need('.wl-pick button', 'het scherm verschijnt niet');
+    await w.click('.wl-pick button'); await w.fill('.wl form input', 'Speler'); await w.click('.wl form .btn');
+    await need('.wl-got li', 'je account komt niet in beeld'); await need('.wl-next .btn', 'er is geen voorstel');
+    await w.click('.wl-next .btn'); await w.waitForTimeout(1500);
+    if (await w.locator('.wl').count()) fail('eerste start', 'het scherm gaat niet dicht');
+    if ((await api('/api/store/settings')).body?.rs3Name !== 'Speler') fail('eerste start', 'je naam is niet bewaard');
+    await w.goto(`${BASE}/#/questroute`); await need('.rw-film button', 'quest route toont geen quests'); await w.click('.rw .wst-pick button:text-is("Half uur")');
+    await w.goto(`${BASE}/#/invention`); if (await w.locator('.iv-need input').count()) { await w.fill('.iv-need input', '40'); if (!/Koop/.test(await w.textContent('.iv-buy'))) fail('invention', 'geen boodschappenlijst'); }
+    await w.close(); await seed('rs3');
   }
   // Boss prep: stijl kiezen, gear afvinken en een drop in je collection zetten blijft bewaard
   {

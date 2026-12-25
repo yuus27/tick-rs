@@ -3,6 +3,8 @@ import { useApp } from '../lib/store.jsx';
 import { useQuestPlan } from '../lib/useQuestPlan.js';
 import { lengthNl } from '../lib/questroute.js';
 import { SkillIcon, Skel, ErrorBox, Empty, PageHead } from '../components/ui.jsx';
+import RouteWall from '../components/v3/RouteWall.jsx';
+import { isV3 } from '../lib/places.js';
 import { wikiFile } from '../lib/theme.js';
 import { href } from '../lib/router.js';
 import { nl, short } from '../lib/format.js';
@@ -29,6 +31,10 @@ function extra(q) {
 }
 
 export default function QuestRoute() {
+  const { settings, game } = useApp();
+  return isV3(settings) && game === 'rs3' ? <RouteWall /> : <QuestRouteOld />;
+}
+function QuestRouteOld() {
   const { game, player, rsn, settings, update } = useApp();
   const [mode, setModeS] = useState(settings.questRoute || 'zwak');
   const setMode = (m) => { setModeS(m); update('settings', (s) => ({ ...s, questRoute: m })); };

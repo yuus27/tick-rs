@@ -41,7 +41,7 @@ const kindBoss = ({ x, a }) => {
 };
 
 // Alle ideeën, het belangrijkste eerst. Wat ontbreekt (geen account, nog niet geladen) doet gewoon niet mee.
-export function ideas({ game, now = Date.now(), views = {}, day = null, goalRows = [], bosses = null, judge = null, quest = null, wealth = null, flip = null, update = null, history = {}, skip = [] }) {
+export function ideas({ game, now = Date.now(), views = {}, day = null, goalRows = [], bosses = null, judge = null, quest = null, wealth = null, flip = null, update = null, history = {}, cape = null, near = [], skip = [] }) {
   const out = [];
   const add = (x) => { if (x) out.push(x); };
   const skillIdea = (v, o) => ({ id: `skill:${v.name}`, kind: 'skill', scene: { skill: v.name }, name: `${v.name} ${v.shown + 1}`, to: ['skills', v.name], btn: 'Bekijk training', prog: v.prog, a: `${v.name} ${v.shown}`, b: String(v.shown + 1), ...o });
@@ -74,6 +74,10 @@ export function ideas({ game, now = Date.now(), views = {}, day = null, goalRows
   }
   const boss = nextBoss(bosses, judge);
   if (boss) add(kindBoss(boss));
+  // De comp cape komt in zicht, of een boss achievement is dichtbij
+  if (cape?.left > 0) add({ id: `cape:${cape.id}`, kind: 'cape', scene: { quest: 'cape', im: 'Max Guild.png' }, name: cape.id === 'trim' ? 'Trimmed cape' : 'Comp cape', to: ['cape'], btn: 'Bekijk wat je mist', score: cape.left <= 25 ? 66 : 56, kick: 'Je volgende grote doel', title: `Nog ${plural(cape.left, 'achievement', 'achievements')} tot je ${cape.id === 'trim' ? 'trimmed cape' : 'comp cape'}`,
+    sub: `Je hebt er ${cape.done} van de ${cape.total}`, why: `Je hebt er ${cape.done} van de ${cape.total}.${cape.next ? ` ${cape.next} kun je nu doen.` : ''}`, prog: cape.done / cape.total, a: `${cape.done} gehaald`, b: String(cape.total) });
+  for (const x of near.slice(0, 2)) add({ id: `kills:${x.key}`, kind: 'kills', scene: { boss: x.key }, name: x.name, to: ['bosses', x.key], btn: 'Open Boss prep', score: 54 - Math.min(12, x.left / 2), kick: 'Een boss waar je bijna bent', title: `Nog ${plural(x.left, 'kill', 'kills')} tot ${x.to} keer ${x.name}`, sub: `Goed voor ${x.ach}`, why: `Dan haal je de achievement ${x.ach}. Je hebt er zeker ${x.have}.`, prog: x.have / x.to, a: `${x.have}`, b: String(x.to) });
   if (update) {
     const hit = [...update.skills, ...update.items];
     add({ id: `update:${update.n}`, kind: 'update', scene: { place: game === 'rs3' ? 'avontuur' : 'vandaag' }, name: 'Game-update', path: update.path, btn: 'Bekijk de update', score: update.fresh ? (hit.length ? 92 : 78) : 40, kick: update.fresh ? 'Nieuw sinds je vorige bezoek' : 'Laatste game-update', title: update.n, sub: update.n,

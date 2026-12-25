@@ -6,9 +6,15 @@ import { href } from '../lib/router.js';
 import { nl } from '../lib/format.js';
 import { usePriceBook } from '../lib/pricebook.js';
 import { rs3Data, gePrice, perItem, researchFactor } from '../lib/rs3cost.js';
+import InvDesk from '../components/v3/InvDesk.jsx';
+import { isV3 } from '../lib/places.js';
 import { PageHead, Gp, SkelRows, ErrorBox, Empty } from '../components/ui.jsx';
 
 export default function Invention() {
+  const { settings, game } = useApp();
+  return isV3(settings) && game === 'rs3' ? <InvDesk /> : <InventionOld />;
+}
+function InventionOld() {
   const { game, cfg, levels } = useApp();
   const data = useAsync(() => (game === 'rs3' ? rs3Data('disassembly') : Promise.resolve(null)), [game]);
   const book = usePriceBook('rs3');

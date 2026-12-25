@@ -17,6 +17,10 @@ import { questTime } from '../../lib/hall.js';
 import { readSteps, stepText } from '../../lib/queststeps.js';
 import { loadGuide, pagesOf, loadInfo, enrich, isPortrait } from '../../lib/questguide.js';
 import { acctOf, useQuestProg } from '../../lib/questprog.js';
+import { useAch } from '../../lib/useAch.js';
+import { nearbyAch, openedBy } from '../../lib/cape.js';
+import { townAt } from '../../lib/areas.js';
+import AchSlip from './AchSlip.jsx';
 import { openMini } from '../../lib/questmini.js';
 import { AskButton } from '../AskClaude.jsx';
 import WikiContent from '../WikiContent.jsx';
@@ -171,6 +175,12 @@ function Parts({ gd, steps, done, at, go }) {
 }
 
 // ---------- één stap ----------
+function Near({ p }) {
+  const { judged, toggle } = useAch(), [hide, setHide] = useState([]);
+  const town = useMemo(() => townAt(p), [p]), list = useMemo(() => nearbyAch(judged, town), [judged, town]);
+  if (!town || !judged || hide.includes(town)) return null;
+  return <AchSlip key={town} title={`Je bent nu vlak bij ${town}`} sub="Deze achievements kun je meteen meepakken." list={list} toggle={toggle} onHide={() => setHide((h) => [...h, town])} />;
+}
 function Step({ s, at, steps, total, done, gd, go, finish, upTo, seen, end }) {
   const { teleports, ctx } = useTravel();
   const sec = gd.g.sections[s.sec], prev = steps[at - 1], next = steps[at + 1];
@@ -186,7 +196,7 @@ function Step({ s, at, steps, total, done, gd, go, finish, upTo, seen, end }) {
       <Parts {...{ gd, steps, done, at, go }} />
       {seen && <div className="qh-warn ok"><span>tick. ziet dat je deze quest hebt gehaald.</span><button type="button" className="btn sm" onClick={end}>Rond af</button></div>}
       <main className={`qh-step ${fig || p ? '' : 'solo'}`} aria-live="polite">
-        <div className="qh-tx" key={s.id}>
+        <div className="qh-l"><div className="qh-tx" key={s.id}>
           <p className="qh-k">Stap {at + 1} van {total}{done.has(s.id) ? ', klaar' : ''}{open > 0 && !done.has(s.id) && <> <button type="button" onClick={() => upTo(at)}>Vink de {open === 1 ? 'stap' : `${open} stappen`} hiervoor af</button></>}</p>
           <h1 className={size(s.t)}><Tok t={s.t} plain /></h1>
           {first && sec.need.map((n, i) => <p key={i} className="qh-need"><b>{n.rec ? 'Handig in dit deel' : 'Nodig in dit deel'}</b> <Tok t={n.tok} /></p>)}
@@ -195,7 +205,7 @@ function Step({ s, at, steps, total, done, gd, go, finish, upTo, seen, end }) {
           <Chat list={s.chat} />
           {s.foe && <div className="qh-foe"><b>{s.foe.n.replace(/ \(.*\)$/, '')}{lv(s.foe.m) ? `, ${lv(s.foe.m)}` : ''}</b>{foeText(s.foe.m) && <span>{foeText(s.foe.m)}</span>}</div>}
           {s.items.length > 0 && <div className="qh-it">{s.items.map((x) => <a key={x.n} href={href('wiki', x.n)}><Pic x={x} />{x.n}</a>)}</div>}
-        </div>
+        </div>{p && s.sure !== 'laatst' && !seen && <Near p={p} />}</div>
         <div className="qh-rt" key={`r${fig?.im || ''}${p ? `${p.x},${p.y}` : ''}`}>
           {fig && (tall ? <Pic x={fig} className="fig" alt={fig.n} /> : !p || fig.k !== 'loc' ? <Pic x={fig} className="shot" alt={fig.n} /> : null)}
           {p && <div className="qh-map"><div><ClueMap bare game="rs3" points={pts} mapId={p.mapId ?? -1} plane={p.mapId > 0 ? p.plane || 0 : 0} fitKey={`${p.x},${p.y}`} /></div>
@@ -242,12 +252,14 @@ function All({ steps, gd, done, toggle, upTo, at, begin }) {
 function End({ q, name, gd, again, setMode }) {
   const { questMap } = useApp();
   const { myStatus, row, manualQuests, setQuest, next } = q;
+  const { judged, toggle } = useAch(true, name), fresh = useMemo(() => openedBy(judged, name), [judged, name]);
   return (
     <div className="qh-end"><h1>Quest complete!</h1>
       <p>{name}{row?.qp ? ` leverde je ${row.qp} quest point${row.qp === 1 ? '' : 's'} op` : ' zit erop'}. {myStatus === 'done' ? 'Hij staat op gedaan.' : manualQuests ? 'Zet hem hier op gedaan, dan rekent tick. ermee verder.' : 'tick. ziet binnen een paar minuten vanzelf dat hij klaar is.'}</p>
       <div className="row wrap" style={{ gap: 10 }}>{manualQuests && myStatus !== 'done' && <button type="button" className="btn primary" onClick={() => setQuest(name, 'done')}>Zet op gedaan</button>}
         <a className={`btn ${manualQuests && myStatus !== 'done' ? '' : 'primary'}`} href={href('quests')}>Kies je volgende quest</a>{next && <a className="btn" href={href('quests', next)}>Volgende in de route: {next}</a>}
         <button type="button" className="btn" onClick={() => setMode('alles')}>Bekijk de stappen</button><button type="button" className="btn" onClick={again}>Begin opnieuw</button></div>
+      {fresh.length > 0 && <AchSlip key={name} title="Hierdoor vrijgekomen" sub="Voor deze achievements had je deze quest nodig." list={fresh} toggle={toggle} />}
       <Opens gd={gd} questMap={questMap} big />
     </div>
   );

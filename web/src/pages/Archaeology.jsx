@@ -10,9 +10,14 @@ import { restoreMap, bestHotspots, restoreList, collectionsFor } from '../lib/rs
 import { PageHead, Gp, SkelRows, ErrorBox, Empty, Bar, Toggle, Icon } from '../components/ui.jsx';
 import SkillSpot from '../components/SkillSpot.jsx';
 import { isV3 } from '../lib/places.js';
+import ArchDesk from '../components/v3/ArchDesk.jsx';
 import ShowOnMap from '../components/ShowOnMap.jsx';
 
 export default function Archaeology() {
+  const { settings, game } = useApp();
+  return isV3(settings) && game === 'rs3' ? <ArchDesk /> : <ArchaeologyOld />;
+}
+function ArchaeologyOld() {
   const { game, cfg, levels, rsn, rs3log, update, settings } = useApp();
   const on = game === 'rs3';
   const arch = useAsync(() => (on ? rs3Data('arch') : Promise.resolve(null)), [on]);

@@ -45,7 +45,9 @@ function apply(q, st) {
   return jumps.sort((a, b) => (b.to - b.from) - (a.to - a.from) || b.xp - a.xp);
 }
 
-export function planRoute(quests, { skills, qp, statusOf, mode = 'zwak', count = 10 }) {
+// hours: hoeveel tijd je hebt. Alleen quests die daar nog in passen doen dan mee (de tijden zijn een schatting).
+export function planRoute(quests, { skills, qp, statusOf, mode = 'zwak', count = 10, hours = Infinity }) {
+  let left = hours;
   const st = startState({ skills, qp });
   const begin = { ...st.lv }, qp0 = st.qp;
   const open = quests.filter((q) => !q.se && statusOf(q.n) !== 'done');
@@ -58,16 +60,17 @@ export function planRoute(quests, { skills, qp, statusOf, mode = 'zwak', count =
   while (route.length < count) {
     let best = null, top = 0;
     for (const q of open) {
-      if (done.has(q.n) || q.nr || (!Object.keys(q.xp || {}).length && !q.ch && mode === 'zwak')) continue;
+      if (done.has(q.n) || q.nr || (!Object.keys(q.xp || {}).length && !q.ch && mode === 'zwak') || questHours(q.len) > left) continue;
       if (!isReady(missingFor(q, st, status))) continue;
       const v = SCORE[mode](q, st);
       if (v > top) { top = v; best = q; }
     }
     if (!best) break;
+    left -= questHours(best.len);
     const now = readyNow.includes(best);
     route.push({ ...best, jumps: apply(best, st), now });
     done.add(best.n);
   }
   const gains = Object.entries(st.lv).map(([skill, to]) => ({ skill, from: begin[skill] ?? 1, to })).filter((g) => g.to > g.from).sort((a, b) => (b.to - b.from) - (a.to - a.from));
-  return { route, missing, gains, levels: gains.reduce((a, g) => a + g.to - g.from, 0), xp: route.reduce((a, q) => a + Object.values(q.xp).reduce((x, y) => x + y, 0), 0), qp: [qp0, st.qp], ready: readyNow.length, open: open.length };
+  return { route, missing, gains, hours: route.reduce((a, q) => a + questHours(q.len), 0), levels: gains.reduce((a, g) => a + g.to - g.from, 0), xp: route.reduce((a, q) => a + Object.values(q.xp).reduce((x, y) => x + y, 0), 0), qp: [qp0, st.qp], ready: readyNow.length, open: open.length };
 }

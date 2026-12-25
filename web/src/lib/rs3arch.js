@@ -26,3 +26,17 @@ export function collectionsFor(collections, have, restore, lvl) {
     return { ...c, missing, cost, done: !missing.length, reach: c.l <= lvl };
   }).sort((a, b) => Number(a.done) - Number(b.done) || Number(b.reach) - Number(a.reach) || a.missing.length - b.missing.length || a.l - b.l);
 }
+
+// Eén site gaat pas later open dan zijn laagste plek
+const OPENS = { 'Orthen Dig Site': 90 };
+// Dig sites op volgorde van level, met hun plekken en artefacten (zwaarste eerst)
+export function digSites(arch, restore) {
+  const m = new Map();
+  for (const h of arch.hotspots || []) if (h.d) { const s = m.get(h.d) || { page: h.d, n: h.d.replace(/ Dig Site$/, ''), l: 999, spots: [], art: [] }; s.spots.push(h); if (!/^Material cache/.test(h.n)) s.l = Math.min(s.l, h.l); m.set(h.d, s); }
+  for (const a of arch.artefacts || []) { const s = m.get(a.d), l = restore?.[a.n]?.l; if (s && l) s.art.push({ ...a, l }); }
+  for (const s of m.values()) if (OPENS[s.page] && s.l < 999) s.l = Math.max(s.l, OPENS[s.page]);
+  for (const s of m.values()) s.art.sort((a, b) => b.l - a.l || a.n.localeCompare(b.n));
+  return [...m.values()].filter((s) => s.l < 999).sort((a, b) => a.l - b.l);
+}
+// De zwaarste plek die je aankunt en waar artefacten liggen
+export const digAt = (site, lvl) => site.spots.filter((h) => h.l <= lvl && h.art.length).sort((a, b) => b.l - a.l || b.x - a.x)[0] || null;

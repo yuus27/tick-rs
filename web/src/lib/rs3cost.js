@@ -88,6 +88,18 @@ export function perItem(d, mat, inv) {
   return ((d.q || 1) * (1 - junk) * (w / 100)) / (d.iq || 1);
 }
 
+// Boodschappenlijst: het goedkoopste item eerst, tot de GE-limiet, en dan het volgende. rows op volgorde van prijs per onderdeel.
+export function buyList(rows, need, max = 5) {
+  const list = []; let left = need, cost = 0;
+  for (const r of rows) {
+    if (left <= 1e-9 || list.length >= max) break;
+    const q = Math.min(Math.ceil(left / r.each - 1e-9), r.lim || Infinity);
+    if (q < 1) continue;
+    list.push({ n: r.n, q, price: r.price }); left -= q * r.each; cost += q * r.price;
+  }
+  return { list, cost, got: need - Math.max(0, left), short: left > 1e-9 };
+}
+
 // Alle methodes voor een skill met hun kosten per XP (negatief = je verdient eraan).
 // Alleen recepten waarvan alle grondstoffen op de GE staan; dubbele producten: de goedkoopste variant.
 export function methodsFor(recipes, skill, book) {

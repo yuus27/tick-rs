@@ -10,7 +10,7 @@ import { DEFAULT_PROFILE, buildPrompt, aiLink, currentAsk, openAi, askClaude, TA
 const PAGE_TITLES = {
   '': 'Dashboard', progress: 'Progress', play: 'Play now', path: 'Pathway', map: 'Map', diaries: 'Achievements', sessions: 'Sessions', radar: 'Unlock radar',
   ge: 'GE-terminal', market: 'Market radar', wealth: 'Wealth', quests: 'Quests', skills: 'Skill guides', wiki: 'Wiki', money: 'Money making', pvm: 'PvM',
-  gear: 'Gear-advisor', goals: 'Goals', tools: 'Calculators', invention: 'Invention', archaeology: 'Archaeology', clues: 'Clue helper', settings: 'Instellingen', diag: 'Diagnose',
+  gear: 'Gear-advisor', goals: 'Goals', tools: 'Calculators', invention: 'Invention', archaeology: 'Archaeology', clues: 'Clue helper', cape: 'Comp cape', settings: 'Instellingen', diag: 'Diagnose',
 };
 
 // Is de AI-koppeling aan? (Alleen op de pc zelf te zien; op de telefoon antwoordt de server met 403.)

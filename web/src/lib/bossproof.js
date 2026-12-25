@@ -33,6 +33,9 @@ export function readFeat(a) {
   return { keys: hit[1], ...(n ? { min: n } : {}) };
 }
 
+// Welke boss hoort bij een zin als "Unlock the Tess pet from Telos in the Heart of Gielinor"?
+export const bossOf = (text) => { const t = ` ${low(text).replace(/'s\b/g, '').replace(/[^a-z0-9' ]+/g, ' ')} `; return NAMES.find(([n]) => n.length > 2 && t.includes(` ${n.replace(/[^a-z0-9' ]+/g, ' ').replace(/ +/g, ' ').trim()} `))?.[1][0] || null; };
+
 const memo = new WeakMap();
 const feats = (list) => { if (!memo.has(list)) memo.set(list, list.map((a) => [a, a.id != null ? readFeat(a) : null]).filter(([, f]) => f)); return memo.get(list); };
 // "Obtain a collection of unique drops from X": je collection log van X is vol

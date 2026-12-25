@@ -3,6 +3,8 @@ import { useApp } from '../lib/store.jsx';
 import { useAsync } from '../lib/api.js';
 import { playerQuestPoints, questList, optimalRoute, questStatus } from '../lib/wiki.js';
 import { Icon, PageHead, Skel, SkelRows, Empty, ErrorBox, Ring, Bar, delay, CountUp } from '../components/ui.jsx';
+import { rs3Data } from '../lib/rs3cost.js';
+import QuickDone from '../components/v3/QuickDone.jsx';
 import QuestWall from '../components/v3/QuestWall.jsx';
 import { useQuestPlan } from '../lib/useQuestPlan.js';
 import { isV3 } from '../lib/places.js';
@@ -45,6 +47,7 @@ export default function Quests() {
 
 function QuestList({ back }) {
   const { game, cfg, player, rsn, questMap, questSource, manualQuests, setQuest, setQuestsBulk, toast, settings } = useApp();
+  const rs3Quests = useAsync(() => rs3Data('quests'), [game], { enabled: game === 'rs3' && isV3(settings) && manualQuests });
   const list = useAsync(() => questList(game), [game]);
   const pq = questMap;
   const known = useMemo(() => [...(list.data || []).map((q) => q.title), ...(manualQuests ? [] : Object.keys(pq || {}))], [list.data, pq, manualQuests]);
@@ -118,6 +121,7 @@ function QuestList({ back }) {
         <section className="card accent rise col" style={{ gap: 12 }}>
           <div className="col" style={{ gap: 2 }}>
             <h2 className="h">Questvoortgang invullen</h2>
+            {rs3Quests.data && <div style={{ marginTop: 8 }}><QuickDone quests={rs3Quests.data.quests} questMap={questMap || {}} onDone={(l) => { setQuestsBulk(l, 'done'); toast(`${l.length} ${l.length === 1 ? 'quest' : 'quests'} op gedaan gezet`, 'ok'); }} /></div>}
             <span className="small muted">{game === 'rs3' ? "tick. kon je quests niet uit de Adventurer's Log halen (klopt je RSN?), dus tick. houdt je RS3-quests lokaal bij." : 'Geen WikiSync-data, dus tick. houdt je quests lokaal bij.'} Drie manieren: plak een lijst hieronder, klik “✓ t/m hier” in de optimale route, of vink losse quests af in “Alle quests”.</span>
           </div>
           <BulkPaste list={list.data} onDone={() => setBulk(false)} />

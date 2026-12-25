@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'react';
 import { useApp } from '../../lib/store.jsx';
 import { areaRounds, almostAch } from '../../lib/unlocks.js';
+import { AREA } from '../../lib/areas.js';
 import { useScene } from '../../lib/scene.js';
 import { skillScene, placeScene } from '../../lib/world.js';
 import { SKILL_PLACES } from '../../lib/places.js';
@@ -11,11 +12,6 @@ import { nl } from '../../lib/format.js';
 import ShowOnMap from '../ShowOnMap.jsx';
 import { fallImg } from './GoalWall.jsx';
 
-// [naam op de pagina, foto van de wiki, skill waarvan de kleuren passen, pagina voor de kaart]
-const AREA = {
-  Lumbridge: ['Lumbridge', 'Lumbridge.png', 'Woodcutting'], Falador: ['Falador', 'Falador.png', 'Construction'], Varrock: ['Varrock', 'Varrock.png', 'Crafting'], Underworld: ['de City of Um', 'City of Um.png', 'Necromancy', 'City of Um'], Karamja: ['Karamja', 'Karamja.png', 'Farming'], Morytania: ['Morytania', 'Port Phasmatys.png', 'Slayer', 'Canifis'],
-  Ardougne: ['Ardougne', 'East Ardougne.png', 'Thieving', 'East Ardougne'], "Seers' Village": ["Seers' Village", "Seers' Village.png", 'Fletching'], Fremennik: ['het Fremennik-gebied', 'Fremennik Province.png', 'Fishing', 'Rellekka'], Desert: ['de woestijn', 'Kharidian Desert.png', 'Archaeology', 'Al Kharid'], Daemonheim: ['Daemonheim', 'Daemonheim entrance.png', 'Dungeoneering'], Wilderness: ['de Wilderness', 'Wilderness.png', 'Attack'], Tirannwn: ['Tirannwn', 'Prifddinas.png', 'Magic', 'Prifddinas'], Havenhythe: ['Havenhythe', 'Havenhythe.png', 'Hunter'],
-};
 const HOME = { Necromancy: 'Underworld', Dungeoneering: 'Daemonheim' };
 const cap = (s) => s.replace(/^(de|het) /, '').replace(/^./, (c) => c.toUpperCase());
 

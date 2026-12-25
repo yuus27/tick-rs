@@ -4,6 +4,9 @@ import { useQuestPlan } from '../../lib/useQuestPlan.js';
 import { useSession } from '../../lib/useSession.js';
 import { lastDay } from '../../lib/focus.js';
 import { useBosses } from '../../lib/useBosses.js';
+import { useAch } from '../../lib/useAch.js';
+import { capeGoals, mainGoal, nearKills } from '../../lib/cape.js';
+import { bossName } from '../../lib/bosses.js';
 import { useFocus } from '../../lib/useFocus.js';
 import { useAsync } from '../../lib/api.js';
 import { rs3Data } from '../../lib/rs3cost.js';
@@ -47,6 +50,13 @@ export default function Home({ goalRows, allRows, skills, views, wnow, flips, up
   const { plan, data: questData } = useQuestPlan('zwak', !!rsn);
   const bosses = useBosses(!!rsn), ladder = bosses.plan;
   const { skill: focus } = useFocus();
+  const { judged } = useAch(!!player.data?.achIds?.length);
+  const far = useMemo(() => {
+    if (!judged || !ladder) return {};
+    const st = Object.values(questMap || {}), g = mainGoal(capeGoals(judged, { allQuests: st.length > 250 && st.every((s) => s === 'done') }));
+    const kills = Object.fromEntries(ladder.list.map((x) => [x.b.key, x.kills || 0])), names = Object.fromEntries(ladder.list.map((x) => [x.b.key, bossName(x.b)]));
+    return { cape: g?.kind === 'cape' ? { id: g.id, done: g.done, total: g.total, left: g.left.length, next: g.left.find((a) => a.status === 'ready')?.n || null } : null, near: nearKills(judged, kills).filter((x) => !x.hard && !x.solo).map((x) => ({ ...x, name: names[x.key] || x.key })) };
+  }, [judged, ladder, questMap]);
   const rs3 = game === 'rs3', owner = acctKey(game, rsn), key = `tick.home.${owner}`;
   const now = useMemo(() => Date.now(), [player.data, sessions]); // eslint-disable-line react-hooks/exhaustive-deps
   const hist = useMemo(() => (sessions?.history || []).filter((h) => h.game === game), [sessions, game]);
@@ -63,8 +73,8 @@ export default function Home({ goalRows, allRows, skills, views, wnow, flips, up
   const all = useMemo(() => {
     if (!rsn || !skills.length) return [];
     const up = updateFor({ updates: list, since: sinceAt, goals: goals.filter((g) => g.game === game && !g.doneAt), items: wealth?.[owner]?.holdings || [], now });
-    return ideas({ game, now, views, day, goalRows: allRows, bosses: ladder?.list, judge, quest: rs3 ? plan?.route[0] : null, wealth: wnow, flip: flips[0], update: up ? { ...up, path: rs3 ? href('patch') : wikiHref(up.n.startsWith('Update:') ? up.n : `Update:${up.n}`) } : null, history: mem.top, skip });
-  }, [rsn, skills, list, sinceAt, goals, game, wealth, owner, now, views, day, allRows, ladder, judge, rs3, plan, wnow, flips, mem, skip]);
+    return ideas({ game, now, views, day, goalRows: allRows, bosses: ladder?.list, judge, quest: rs3 ? plan?.route[0] : null, wealth: wnow, flip: flips[0], update: up ? { ...up, path: rs3 ? href('patch') : wikiHref(up.n.startsWith('Update:') ? up.n : `Update:${up.n}`) } : null, history: mem.top, cape: far.cape, near: far.near, skip });
+  }, [rsn, skills, list, sinceAt, goals, game, wealth, owner, now, views, day, allRows, ladder, judge, rs3, plan, wnow, flips, mem, skip, far]);
   const four = useMemo(() => tiles(all), [all]);
 
   // Wat er bovenaan staat: je gekozen tegel, een lopende of net afgelopen sessie, of het belangrijkste idee

@@ -324,6 +324,21 @@ function pollGames() {
 }
 ipcMain.handle('tick:games:get', () => games);
 
+// Start tick. niet, dan kan hij zich ook niet via het gewone scherm bijwerken. Daarom hier: is er een nieuwere versie, zet die er dan meteen op.
+async function rescue() {
+  if (!app.isPackaged) return;
+  try {
+    autoUpdater.setFeedURL({ provider: 'generic', url: 'https://github.com/yuus27/tick-rs/releases/latest/download', useMultipleRangeRequest: false });
+    autoUpdater.on('error', () => {});
+    autoUpdater.autoDownload = false;
+    const found = await autoUpdater.checkForUpdates();
+    if (!found?.isUpdateAvailable) return;
+    await Promise.race([autoUpdater.downloadUpdate(), new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 10 * 60_000))]);
+    autoUpdater.quitAndInstall(true, true);
+    await new Promise((r) => setTimeout(r, 15_000));
+  } catch { /* dan blijft het bij de melding */ }
+}
+
 app.whenReady().then(async () => {
   if (!FIRST) return;
   try {
@@ -338,6 +353,7 @@ app.whenReady().then(async () => {
     setInterval(pollGames, 30_000);
   } catch (e) {
     dialog.showErrorBox(T('tick. kon niet starten'), String(e?.message || e));
+    await rescue();
     app.quit();
   }
 });

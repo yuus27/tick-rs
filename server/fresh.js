@@ -1,6 +1,6 @@
 // RS3: je levels van nu. De hiscores werken pas bij als je uitlogt, je Adventurer's Log loopt eerder mee.
 // De hoogste stand telt: je XP kan nooit omlaag. `live` = deze skill loopt voor op de hiscores.
-import { xpFor } from '../web/src/lib/xp.js';
+import { xpFor } from './shared/xp.js';
 
 const LEVEL = /I levell?ed (?:my )?([A-Za-z]+)(?: skill)?,? (?:and )?I am now level (\d+)/i;
 export function freshSkills(skills, log = null, events = []) {

@@ -3,6 +3,9 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.41.1', title: 'tick. start weer', items: [
+    { icon: 'shield', text: 'Versie 0.41.0 kon op je pc niet starten. Dat is opgelost. Gaat er ooit weer iets mis bij het starten, dan haalt tick. zelf een nieuwere versie op.' },
+  ] },
   { v: '0.41.0', title: 'tick. weet wat jij kunt', items: [
     { icon: 'sword', text: 'De bossladder laat alleen vooraan zien wat jij echt aankunt. tick. vergelijkt je levels, gear, Prayer, quests en life points met het advies van de wiki, en zegt welke training je volgende boss opent.', to: '#/bosses' },
     { icon: 'spark', text: 'Op je Overview staat een plan voor vandaag: een lodestone, een quest, geld verdienen en je volgende boss, met bij elke stap waarom hij bij jou past.', to: '#/' },

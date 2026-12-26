@@ -8,6 +8,7 @@ import { freshSkills } from './fresh.js';
 import express from 'express';
 import { shrinkAnswers, readyMade } from './compress.js';
 import fs from 'node:fs/promises';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -520,6 +521,19 @@ let writeChain = Promise.resolve();
 let STORE = null;
 const storeReady = openStore({ dir: DATA_DIR, keys: [...STORE_KEYS] }).then((st) => (STORE = st));
 const store = async () => STORE || storeReady;
+// Versie van een sleutel: een vingerafdruk van de inhoud. Zo ziet een apparaat of een ander hem intussen heeft aangepast.
+const revs = new Map();
+const print = (v) => crypto.createHash('sha1').update(JSON.stringify(v ?? null)).digest('base64url').slice(0, 16);
+async function revOf(key) {
+  if (!revs.has(key)) revs.set(key, print(await (await store()).read(key)));
+  return revs.get(key);
+}
+async function storeWrite(key, value) {
+  revs.delete(key); // gaat het schrijven mis, dan rekenen we hem opnieuw uit
+  await (await store()).write(key, value);
+  revs.set(key, print(value));
+  return revs.get(key);
+}
 
 // Opslag lezen en aanpassen vanaf de server (de AI-koppeling, GE-sync). Alles gaat via dezelfde rij als de app,
 // zodat twee schrijvers elkaar niet halverwege in de wielen rijden.
@@ -532,7 +546,7 @@ function storeMutate(key, fn) {
     const st = await store();
     const next = await fn(await st.read(key));
     if (next === undefined) return undefined;
-    await st.write(key, next);
+    await storeWrite(key, next);
     return next;
   });
   writeChain = job.catch(() => {});
@@ -555,24 +569,44 @@ app.get('/api/events', (req, res) => {
   req.on('close', () => { clearInterval(ping); listeners.delete(res); });
 });
 
+// Alles in één keer: ?keys=a,b geeft de inhoud met versie, ?revs=1 alleen de versies
+app.get('/api/store', wrap(async (req, res) => {
+  await writeChain; // eerst lopende schrijfacties afmaken
+  const out = {};
+  if (req.query.revs) for (const k of STORE_KEYS) out[k] = await revOf(k);
+  else for (const k of String(req.query.keys || '').split(',').filter(Boolean)) {
+    if (!STORE_KEYS.has(k)) throw new UpstreamError(400, 'Onbekende sleutel');
+    out[k] = { rev: await revOf(k), value: await (await store()).read(k) };
+  }
+  res.set('Cache-Control', 'no-store').json(out);
+}));
+
 app.get('/api/store/:key', wrap(async (req, res) => {
   const key = req.params.key;
   if (!STORE_KEYS.has(key)) throw new UpstreamError(400, 'Onbekende sleutel');
-  await writeChain; // eerst lopende schrijfacties afmaken
-  res.json(await (await store()).read(key));
+  await writeChain;
+  res.set('X-Tick-Rev', await revOf(key)).json(await (await store()).read(key));
 }));
 
+// X-Tick-Base = de versie waar de app van uitging. Klopt die niet meer, dan niets overschrijven maar de nieuwe stand teruggeven.
 app.put('/api/store/:key', wrap(async (req, res) => {
-  const key = req.params.key;
+  const key = req.params.key, base = req.get('X-Tick-Base'), by = String(req.get('X-Tick-Client') || '').slice(0, 40);
   if (!STORE_KEYS.has(key)) throw new UpstreamError(400, 'Onbekende sleutel');
   const value = req.body ?? null;
-  const job = writeChain.then(async () => (await store()).write(key, value));
+  const job = writeChain.then(async () => {
+    const now = await revOf(key);
+    if (base && base !== now) return { stale: true, rev: now, value: await (await store()).read(key) };
+    const rev = await storeWrite(key, value);
+    return { rev, changed: rev !== now };
+  });
   writeChain = job.catch(() => {});
-  await job;
-  res.json({ ok: true });
+  const r = await job;
+  if (r.stale) return res.status(409).json({ rev: r.rev, value: r.value });
+  if (r.changed) emit({ type: 'store', key, rev: r.rev, by });
+  res.json({ ok: true, rev: r.rev });
 }));
 
-setupBackup({ app, wrap, UpstreamError, dataDir: DATA_DIR, store, getStore: () => STORE, setStore: (s) => { STORE = s; }, keys: [...STORE_KEYS], queue: (fn) => { const j = writeChain.then(fn); writeChain = j.catch(() => {}); return j; } });
+setupBackup({ app, wrap, UpstreamError, dataDir: DATA_DIR, store, getStore: () => STORE, setStore: (s) => { STORE = s; revs.clear(); emit({ type: 'store', key: '*' }); }, keys: [...STORE_KEYS], queue: (fn) => { const j = writeChain.then(fn); writeChain = j.catch(() => {}); return j; } });
 
 // ---------- Flipping Utilities (RuneLite) ----------
 // Leest alleen de vaste map ~/.runelite/flipping; geen andere paden.

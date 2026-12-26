@@ -1,7 +1,8 @@
 import { sinceAtOf } from './visit.js';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { withTransition } from './motion.js';
-import { storeLoad, storePut, playerApi } from './api.js';
+import { storeLoad, playerApi } from './api.js';
+import { makeSync, storeRevs } from './sync.js';
 import { GAMES, skillMax } from './games.js';
 import { levelFor } from './xp.js';
 
@@ -69,56 +70,76 @@ const DEFAULTS = {
   paper: { osrs: { cash: 10000000, positions: [], trades: [] }, rs3: { cash: 100000000, positions: [], trades: [] } },
 };
 
+// Ontbrekende velden krijgen hun standaardwaarde
+const full = (k, v) => (v == null ? DEFAULTS[k] : Array.isArray(DEFAULTS[k]) ? v : { ...DEFAULTS[k], ...v });
+
 export function AppProvider({ children }) {
   const [ready, setReady] = useState(false);
   const [data, setData] = useState(DEFAULTS);
   const [prevVisit, setPrevVisit] = useState(null);
-  const timers = useRef({});
-  const unread = useRef(new Set()); // niet kunnen lezen: niet overschrijven, anders ben je je gegevens kwijt
+  // De stand van nu, buiten React om: zo ziet opslaan en samenvoegen altijd het laatste
+  const cur = useRef(DEFAULTS);
+  const say = useRef(() => {});
+  const replace = useRef((key, value) => { cur.current = { ...cur.current, [key]: value }; setData(cur.current); }).current;
+  const sync = useRef(null);
+  sync.current ||= makeSync({
+    read: (k) => cur.current[k],
+    write: replace,
+    shape: full,
+    trouble: (bad) => say.current(bad ? 'Opslaan lukt nu niet. tick. blijft het proberen, laat dit venster even open.' : 'Alles is weer opgeslagen', bad ? 'warn' : 'ok'),
+  });
   const [toasts, setToasts] = useState([]);
 
   useEffect(() => {
     (async () => {
       const keys = Object.keys(DEFAULTS);
-      const read = await Promise.all(keys.map((k) => storeLoad(k)));
-      const vals = read.map((r) => r.value);
-      keys.forEach((k, i) => { if (!read[i].ok) unread.current.add(k); });
-      const save = (k, v) => { if (!unread.current.has(k)) storePut(k, v).catch(() => {}); };
+      const read = await storeLoad(keys);
       const next = { ...DEFAULTS };
-      keys.forEach((k, i) => {
-        if (vals[i] == null) return;
-        next[k] = Array.isArray(DEFAULTS[k]) ? vals[i] : { ...DEFAULTS[k], ...vals[i] };
-      });
+      for (const k of keys) {
+        sync.current.loaded(k, read[k]);
+        next[k] = full(k, read[k].value);
+      }
       const mig = migrateAccounts(next);
       Object.assign(next, mig.next);
-      for (const k of mig.changed) save(k, next[k]);
       setPrevVisit(next.settings.lastVisit);
       const sinceAt = sinceAtOf(next.settings); // vergelijkpunt voor "Sinds je vorige bezoek"
       const today = new Date().toISOString().slice(0, 10);
       const days = Array.from(new Set([...(next.settings.days || []), today])).sort().slice(-180);
       next.settings = { ...next.settings, lastVisit: Date.now(), sinceAt, days };
+      cur.current = next;
       setData(next);
       setReady(true);
-      save('settings', next.settings);
+      for (const k of [...mig.changed, 'settings']) sync.current.save(k, 0);
     })();
   }, []);
 
+  // Gelijk blijven met andere apparaten: seintjes van de server, en na slaapstand kijken wat er gemist is
+  useEffect(() => {
+    if (!ready) return undefined;
+    const s = sync.current, all = () => s.catchUp(storeRevs);
+    const heard = (e) => { const { key, rev, by } = e.detail || {}; if (key === '*') all(); else s.heard(key, rev, by); };
+    const seen = () => { if (document.visibilityState === 'visible') all(); };
+    const leave = () => s.leave();
+    window.addEventListener('tick:store', heard); window.addEventListener('tick:online', all);
+    document.addEventListener('visibilitychange', seen); window.addEventListener('pagehide', leave);
+    return () => { window.removeEventListener('tick:store', heard); window.removeEventListener('tick:online', all); document.removeEventListener('visibilitychange', seen); window.removeEventListener('pagehide', leave); };
+  }, [ready]);
+
   const update = useCallback((key, fn) => {
-    setData((d) => {
-      let value = typeof fn === 'function' ? fn(d[key]) : fn;
-      // Nieuwe doelen horen bij het account dat op dat moment actief is
-      // Flips horen bij het account dat ze logt (voor je vermogen); het journaal zelf blijft gedeeld
-      if (key === 'journal' && Array.isArray(value)) {
-        value = value.map((x) => (x.owner || !x.game || !nameOf(d.settings, x.game) ? x : { ...x, owner: acctKey(x.game, nameOf(d.settings, x.game)) }));
-      }
-      if (key === 'goals' && Array.isArray(value)) {
-        value = value.map((x) => (x.owner || !nameOf(d.settings, x.game) ? x : { ...x, owner: acctKey(x.game, nameOf(d.settings, x.game)) }));
-      }
-      clearTimeout(timers.current[key]);
-      if (!unread.current.has(key)) timers.current[key] = setTimeout(() => storePut(key, value).catch(() => {}), 350);
-      return { ...d, [key]: value };
-    });
-  }, []);
+    const d = cur.current;
+    let value = typeof fn === 'function' ? fn(d[key]) : fn;
+    // Nieuwe doelen horen bij het account dat op dat moment actief is
+    // Flips horen bij het account dat ze logt (voor je vermogen); het journaal zelf blijft gedeeld
+    if (key === 'journal' && Array.isArray(value)) {
+      value = value.map((x) => (x.owner || !x.game || !nameOf(d.settings, x.game) ? x : { ...x, owner: acctKey(x.game, nameOf(d.settings, x.game)) }));
+    }
+    if (key === 'goals' && Array.isArray(value)) {
+      value = value.map((x) => (x.owner || !nameOf(d.settings, x.game) ? x : { ...x, owner: acctKey(x.game, nameOf(d.settings, x.game)) }));
+    }
+    if (value === d[key]) return;
+    replace(key, value);
+    sync.current.save(key);
+  }, [replace]);
 
   // toast(msg, kind) of toast(msg, { kind: 'milestone', img, eyebrow, sub, ms })
   const toast = useCallback((msg, kind = 'info') => {
@@ -127,6 +148,7 @@ export function AppProvider({ children }) {
     setToasts((t) => [...t, { id, msg, ...opts, kind: opts.kind || 'info' }]);
     setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), opts.ms || (opts.kind === 'milestone' ? 7000 : 4200));
   }, []);
+  say.current = toast;
   // Meldingencentrum: alles wat tick. opmerkt (levels, doelen, drops, prijsalerts, updates), bewaard tot 200 stuks.
   // key voorkomt dubbele meldingen voor hetzelfde moment.
   const notify = useCallback((n) => {

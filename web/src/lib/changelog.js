@@ -3,6 +3,11 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.44.0', title: 'Pc en telefoon werken samen', items: [
+    { icon: 'shield', text: 'Heb je tick. op je pc en je telefoon tegelijk open? Dan raakt er niets meer kwijt. Wat je op allebei verandert, wordt samengevoegd.' },
+    { icon: 'bolt', text: 'Een goal, vinkje of sessie van het ene apparaat staat meteen op het andere, zonder herladen.' },
+    { icon: 'bank', text: 'Lukt opslaan even niet, dan zie je dat. tick. blijft het proberen tot alles bewaard is.' },
+  ] },
   { v: '0.43.0', title: 'tick. start veel sneller', items: [
     { icon: 'bolt', text: 'tick. haalt bij het starten veel minder data op. Vooral op je telefoon staat alles eerder op je scherm.' },
     { icon: 'star', text: 'Plaatjes zijn een stuk kleiner en blijven scherp. De eerste keer maakt tick. ze even klaar, daarna staan ze er meteen.' },

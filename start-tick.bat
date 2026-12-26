@@ -18,7 +18,7 @@ if not exist node_modules (
   if errorlevel 1 ( pause & exit /b 1 )
 )
 
-if not exist node_modules\happy-dom (
+if not exist node_modules\compression (
   echo   Nieuwe pakketten installeren...
   call npm install --no-audit --no-fund
   if errorlevel 1 ( pause & exit /b 1 )

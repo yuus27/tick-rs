@@ -3,14 +3,12 @@ import { useApp } from '../lib/store.jsx';
 import { applyAdj, removeAdj } from '../lib/wealth.js';
 import { short } from '../lib/format.js';
 import { aiOps } from '../lib/aiops.js';
-import { storeGet, storePut } from '../lib/api.js';
+import { storeChange } from '../lib/sync.js';
 
 // In het AI-logboek onthouden dat deze wijziging is teruggedraaid
 export async function markUndone(id) {
   if (!id) return;
-  const log = await storeGet('ailog').catch(() => null);
-  if (!Array.isArray(log)) return;
-  await storePut('ailog', log.map((e) => (e.id === id ? { ...e, undoneAt: Date.now() } : e))).catch(() => {});
+  await storeChange('ailog', (log) => (Array.isArray(log) ? log.map((e) => (e.id === id ? { ...e, undoneAt: Date.now() } : e)) : undefined)).catch(() => {});
   window.dispatchEvent(new Event('tick:ailog'));
 }
 
@@ -32,9 +30,13 @@ export default function AiSync() {
   useEffect(() => {
     if (typeof EventSource === 'undefined') return undefined;
     const es = new EventSource('/api/events');
+    // Na de eerste keer betekent 'open': de verbinding was weg, dus er kan iets gemist zijn
+    let first = true;
+    es.onopen = () => { if (!first) window.dispatchEvent(new Event('tick:online')); first = false; };
     es.onmessage = (m) => {
       let ev;
       try { ev = JSON.parse(m.data); } catch { return; }
+      if (ev?.type === 'store') { window.dispatchEvent(new CustomEvent('tick:store', { detail: ev })); return; }
       const { update: up, toast: tt } = api.current;
       // GE-sync (Flipping Utilities): nieuwe aan- en verkopen
       if (ev?.type === 'ge' && ev.key && Array.isArray(ev.adj) && ev.adj.length) {

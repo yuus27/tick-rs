@@ -1,6 +1,7 @@
 // Voortgang per quest, per account. Los van de grote store: het kleine venster (een eigen venster) leest en schrijft hetzelfde.
 import { useMemo, useSyncExternalStore } from 'react';
-import { storeGet, storePut } from './api.js';
+import { storeGet } from './api.js';
+import { storeChange } from './sync.js';
 import { normTitle } from './format.js';
 
 const KEY = 'questprog', KEEP = 60;
@@ -23,6 +24,8 @@ if (chan) chan.onmessage = (e) => {
   emit();
 };
 const load = () => { loading ||= storeGet(KEY).catch(() => null).then((v) => { data = merge(v, data); emit(); chan?.postMessage({ hello: 1 }); }); return loading; };
+// Een ander apparaat heeft een stap afgevinkt
+if (typeof window !== 'undefined') window.addEventListener?.('tick:store', (e) => { if (data && ['*', KEY].includes(e.detail?.key)) storeGet(KEY).then((v) => { data = merge(data, v); emit(); }, () => {}); });
 const sub = (f) => { subs.add(f); load(); return () => subs.delete(f); };
 
 export const acctOf = (rsn) => `rs3:${String(rsn || '').trim().toLowerCase()}`;
@@ -35,7 +38,7 @@ export function setProg(acct, title, patch) {
   data = { ...(data || {}), [acct]: mine };
   chan?.postMessage({ all: { [acct]: { [q]: v } } });
   clearTimeout(timer);
-  timer = setTimeout(() => storePut(KEY, data).catch(() => {}), 250);
+  timer = setTimeout(() => storeChange(KEY, (saved) => merge(saved, data)).catch(() => {}), 250);
   emit();
 }
 const snap = () => data;

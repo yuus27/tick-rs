@@ -36,20 +36,17 @@ export async function storeGet(key) {
   const r = await fetch(`/api/store/${key}`);
   return r.ok ? r.json() : null;
 }
-// Leest een sleutel bij het opstarten. Mislukt dat (herladen tijdens het laden, server nog niet klaar), dan opnieuw proberen.
+// Leest alle sleutels bij het opstarten, in één verzoek. Mislukt dat (herladen tijdens het laden, server nog niet klaar), dan opnieuw proberen.
 // ok: false betekent "niet kunnen lezen". Dat is iets anders dan leeg: zo'n sleutel mag je nooit overschrijven.
-export async function storeLoad(key, { tries = 8, wait = 300 } = {}) {
+export async function storeLoad(keys, { tries = 8, wait = 300 } = {}) {
   for (let i = 0; i < tries; i++) {
     try {
-      const r = await fetch(`/api/store/${key}`);
-      if (r.ok) return { ok: true, value: await r.json() };
+      const r = await fetch(`/api/store?keys=${keys.join(',')}`, { cache: 'no-store' });
+      if (r.ok) { const d = await r.json(); return Object.fromEntries(keys.map((k) => [k, { ok: true, ...d[k] }])); }
     } catch { /* zo opnieuw */ }
     if (i < tries - 1) await new Promise((res) => setTimeout(res, wait * (i + 1)));
   }
-  return { ok: false, value: null };
-}
-export async function storePut(key, value) {
-  await fetch(`/api/store/${key}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(value) });
+  return Object.fromEntries(keys.map((k) => [k, { ok: false, value: null }]));
 }
 
 // Generieke async-hook: (re)laadt wanneer deps veranderen, negeert verouderde antwoorden.

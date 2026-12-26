@@ -1,7 +1,8 @@
 // Achievements in het kleine venster. Dat venster heeft geen eigen opslag: een vinkje gaat naar het grote venster, dat het bewaart.
 // Staat er geen groot venster open, dan schrijft het kleine venster het zelf weg.
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { storeGet, storePut, playerApi, useAsync } from './api.js';
+import { storeGet, playerApi, useAsync } from './api.js';
+import { storeChange } from './sync.js';
 import { normalizeLevels, acctKey } from './store.jsx';
 import { rs3Data } from './rs3cost.js';
 import { questStatus } from './wiki.js';
@@ -25,7 +26,7 @@ export function useMiniAch(rsn, asDone = null) {
     setMine((m) => (want ? [...(m || []), n] : (m || []).filter((x) => x !== n)));
     let heard = false, ch = null;
     try { ch = new BroadcastChannel(NAME); ch.onmessage = (e) => { if (e.data?.ok) heard = true; }; ch.postMessage({ key, n, on: want }); } catch { /* geen kanaal */ }
-    setTimeout(() => { ch?.close(); if (!heard) storeGet('rs3log').then((all) => storePut('rs3log', flip(all, key, n, want))).catch(() => {}); }, 500);
+    setTimeout(() => { ch?.close(); if (!heard) storeChange('rs3log', (all) => flip(all, key, n, want)).catch(() => {}); }, 500);
   }, [key, mine]);
   return { judged, toggle };
 }

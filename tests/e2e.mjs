@@ -234,6 +234,18 @@ try {
     if (await mp.waitForSelector('.pm-side li', { timeout: 15000 }).catch(() => null) == null) fail('kaart', 'boss heeft geen "Zo kom je er"');
     await mp.close();
   }
+  // Twee apparaten tegelijk open: allebei een goal erbij, en allebei zien ze ze alle twee
+  {
+    await seed('rs3'); await put('goals', []);
+    const open = async (width) => { const c = await browser.newContext({ viewport: { width, height: 900 } }), p = await c.newPage(); p.on('pageerror', (e) => fail('twee apparaten', `JS-fout: ${String(e.message || e).slice(0, 200)}`)); await p.goto(`${BASE}/#/skills/${width > 800 ? 'Mining' : 'Fishing'}`); await p.getByRole('button', { name: /goal/i }).first().waitFor({ timeout: 20000 }); return p; };
+    const pc = await open(1440), tel = await open(390);
+    await Promise.all([pc, tel].map((p) => p.getByRole('button', { name: /goal/i }).first().click()));
+    await pc.waitForTimeout(2500);
+    const got = ((await (await fetch(`${BASE}/api/store/goals`)).json()) || []).map((g) => g.skill).sort().join();
+    if (got !== 'Fishing,Mining') fail('twee apparaten', `opgeslagen goals: ${got || 'geen'}`);
+    for (const p of [pc, tel]) { await p.evaluate(() => { location.hash = '#/goals'; }); await p.waitForTimeout(1500); const t = await p.locator('body').innerText(); if (!t.includes('Mining') || !t.includes('Fishing')) fail('twee apparaten', 'een goal van het andere apparaat ontbreekt op het scherm'); await p.context().close(); }
+    await put('goals', []);
+  }
   // Dynamisch Overzicht: tegels, "niet vandaag", eigen plek per pagina, en de sfeer aan en uit
   {
     await seed('rs3'); await put('rs3log', {});

@@ -12,7 +12,7 @@ import { useAsync } from '../../lib/api.js';
 import { rs3Data } from '../../lib/rs3cost.js';
 import { artUrl, fixedPlace } from '../../lib/places.js';
 import { skillScene, bossScene, questScene, placeScene } from '../../lib/world.js';
-import { quickJudge } from '../../lib/bossprep.js';
+import { useBossBoard } from '../../lib/usePrep.js';
 import { useScene } from '../../lib/scene.js';
 import { timeline } from '../../lib/progress.js';
 import { diff, snapshot } from '../../lib/session.js';
@@ -21,6 +21,7 @@ import { wikiFile } from '../../lib/theme.js';
 import { SkillIcon, Bar, Skel, CountUp } from '../ui.jsx';
 import { href, wikiHref } from '../../lib/router.js';
 import { nl, short, greeting } from '../../lib/format.js';
+import DayPlan from './DayPlan.jsx';
 import { hideImg } from './TopNav.jsx';
 import { readLog } from '../../lib/logbook.js';
 import { mergeLog, kindOf } from '../../lib/advlog.js';
@@ -63,9 +64,8 @@ export default function Home({ goalRows, allRows, skills, views, wnow, flips, up
   const day = useMemo(() => lastDay(hist, now), [hist, now]);
   const news = useAsync(() => (rs3 ? rs3Data('updates') : Promise.resolve(null)), [rs3]);
   const list = useMemo(() => (rs3 ? news.data?.updates || [] : (updates.data || []).map((u) => ({ n: u.title.replace(/^Update:/, ''), t: Date.parse(u.date), text: '' }))), [rs3, news.data, updates.data]);
-  // Zelfde oordeel als Boss prep, op levels, prayer en quests (je gear staat op de pagina van de boss)
-  const prep = useAsync(() => rs3Data('prep'), [rs3], { enabled: rs3 && !!rsn });
-  const judge = useMemo(() => (prep.data ? (x) => quickJudge(x, prep.data.bosses?.[x.b.key] || null, levels, gear?.rs3?.bossStyle) : null), [prep.data, levels, gear]);
+  // Zelfde oordeel als de bossladder: levels, gear, prayer en quests
+  const { prep, board, next: nextB } = useBossBoard(bosses, rs3 && !!rsn), judge = useMemo(() => (prep.full ? (x) => prep.full(x).a : null), [prep.full]);
   const mem = useMemo(() => load(key), [key]);
   const [skip, setSkip] = useState([]);
   useEffect(() => { setSkip(mem.skip?.d === dayKey() ? mem.skip.ids : []); }, [mem]);
@@ -76,6 +76,8 @@ export default function Home({ goalRows, allRows, skills, views, wnow, flips, up
     return ideas({ game, now, views, day, goalRows: allRows, bosses: ladder?.list, judge, quest: rs3 ? plan?.route[0] : null, wealth: wnow, flip: flips[0], update: up ? { ...up, path: rs3 ? href('patch') : wikiHref(up.n.startsWith('Update:') ? up.n : `Update:${up.n}`) } : null, history: mem.top, cape: far.cape, near: far.near, skip });
   }, [rsn, skills, list, sinceAt, goals, game, wealth, owner, now, views, day, allRows, ladder, judge, rs3, plan, wnow, flips, mem, skip, far]);
   const four = useMemo(() => tiles(all), [all]);
+  // Je quest en je boss staan al in het plan voor vandaag, dus hieronder iets anders
+  const more = useMemo(() => (rs3 && board ? tiles(all.filter((x) => x.kind !== 'quest' && x.kind !== 'boss')) : four), [all, four, rs3, board]);
 
   // Wat er bovenaan staat: je gekozen tegel, een lopende of net afgelopen sessie, of het belangrijkste idee
   const [pick, setPick] = useState(null);
@@ -94,8 +96,8 @@ export default function Home({ goalRows, allRows, skills, views, wnow, flips, up
   const questIm = (q) => questData.data?.quests?.find((x) => x.n === q)?.im || null;
   const done = !rs3 && !active && !pick ? justDone(hist, now) : null;
   const live = !!active && !pick;
-  const lead = four.find((x) => x.id === pick) || four[0] || null;
-  const settled = !rs3 || (!!(news.data || news.error) && !!(prep.data || prep.error));
+  const lead = all.find((x) => x.id === pick) || four[0] || null;
+  const settled = !rs3 || (!!(news.data || news.error) && !!(prep.full || prep.error));
   // Onthouden wat vandaag bovenaan stond, zodat er na een paar dagen iets anders komt
   useEffect(() => { if (lead && !pick && settled) { const m = load(key); save(key, { ...m, top: rememberTop(m.top, lead.id) }); } }, [lead?.id, settled]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -128,7 +130,7 @@ export default function Home({ goalRows, allRows, skills, views, wnow, flips, up
     if (!rsn || !sinceAt) return [];
     const h = wealth?.[owner];
     const tl = skills.length && skills.every((s) => s.name === 'Overall' || cfg.skills.includes(s.name)) ? timeline(xphist, game, rsn, skills, now) : null;
-    return sinceVisit({ since: sinceAt, now, wealthHist: h?.hist, wnow, tl, goals: goals.filter((g) => g.game === game), updates: list, drops: rs3 ? (advlog?.[owner] || []).filter((e) => kindOf(e) === 'drop').map((e) => Date.parse(e.date)) : [], names: Object.fromEntries((h?.holdings || []).map((x) => [x.id, x.name])) });
+    return sinceVisit({ since: sinceAt, now, wealthHist: h?.hist, counts: h?.counts, wnow, tl, goals: goals.filter((g) => g.game === game), updates: list, drops: rs3 ? (advlog?.[owner] || []).filter((e) => kindOf(e) === 'drop').map((e) => Date.parse(e.date)) : [], names: Object.fromEntries((h?.holdings || []).map((x) => [x.id, x.name])) });
   }, [rsn, sinceAt, wealth, owner, skills, xphist, game, now, wnow, goals, list, rs3, advlog, cfg]);
 
   // Goals ordenen zichzelf op waar je mee bezig bent; ging je hard in een skill zonder goal, dan stelt tick. er een voor
@@ -174,9 +176,10 @@ export default function Home({ goalRows, allRows, skills, views, wnow, flips, up
       </section>}
       {bar && <div className="v3-line" key={`${view}:bar`}><div role="progressbar" aria-label={`Van ${bar.a} naar ${bar.b}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(bar.prog * 100)}><i style={{ width: `${Math.max(0.5, bar.prog * 100)}%` }} /></div><span>{bar.a}</span><span>{bar.b}</span></div>}
       {notice}
-      {four.length > 1 && <section className="col" style={{ gap: 14, position: 'relative', zIndex: 1 }}>
+      {rs3 && rsn && !live && !report && <DayPlan bosses={bosses} board={board} next={nextB} quest={plan?.route?.find((q) => q.now) || null} />}
+      {more.length > 1 && <section className="col" style={{ gap: 14, position: 'relative', zIndex: 1 }}>
         <div className="row between wrap" style={{ gap: 10 }}><h2 className="h">Ook interessant nu</h2><a className="btn sm" href={href('play')}>Wat zal ik doen?</a></div>
-        <div className="v3-ideas">{four.map((x) => <button key={x.id} type="button" className={lead === x && !live && !done && !report ? 'on' : ''} aria-pressed={lead === x && !live && !done && !report} onClick={() => setPick(x.id)}><img className={!rs3 && x.scene.skill ? 'ico' : ''} src={imgOf(x)} alt="" loading="lazy" referrerPolicy="no-referrer" onError={rs3 ? fallback : hideImg} /><span><b>{x.name}</b><small>{x.sub}</small></span></button>)}</div>
+        <div className="v3-ideas">{more.map((x) => <button key={x.id} type="button" className={lead === x && !live && !done && !report ? 'on' : ''} aria-pressed={lead === x && !live && !done && !report} onClick={() => setPick(x.id)}><img className={!rs3 && x.scene.skill ? 'ico' : ''} src={imgOf(x)} alt="" loading="lazy" referrerPolicy="no-referrer" onError={rs3 ? fallback : hideImg} /><span><b>{x.name}</b><small>{x.sub}</small></span></button>)}</div>
       </section>}
       {changes.length > 0 && <section className="col" style={{ gap: 12 }}>
         <h2 className="h">Sinds je vorige bezoek, {sinceLabel(sinceAt, now)}</h2>

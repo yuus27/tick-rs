@@ -4,6 +4,7 @@
 // - Zet een nette User-Agent zoals de RuneScape Wiki vraagt
 // - Cachet antwoorden in het geheugen en bewaart jouw data in ./data/*.json
 
+import { freshSkills } from './fresh.js';
 import express from 'express';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -452,6 +453,12 @@ app.get('/api/:game/player/:name', wrap(async (req, res) => {
     }
     if (rm.ok && Array.isArray(rm.value?.events)) {
       out.activities = rm.value.events.map((a) => ({ type: a.type || '', date: a.date, text: a.text, details: a.details }));
+    }
+    // Tijdens het spelen lopen de hiscores achter: neem de hoogste stand uit je log
+    if (out.skills.length) {
+      const now = freshSkills(out.skills, rq.ok ? rq.value?.skills : null, out.activities), dl = now.reduce((a, s, i) => a + s.level - out.skills[i].level, 0), dx = now.reduce((a, s, i) => a + s.xp - out.skills[i].xp, 0);
+      out.skills = now;
+      if (out.total && dx > 0) out.total = { ...out.total, level: out.total.level + dl, xp: out.total.xp + dx };
     }
     // Hiscores plat? Dan de skills uit de Adventurer's Log (fine_xp = XP × 10)
     if (!out.skills.length && rq.ok && rq.value?.skills && typeof rq.value.skills === 'object') {

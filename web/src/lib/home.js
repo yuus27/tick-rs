@@ -2,40 +2,27 @@
 // Elk idee heeft een reden die erbij staat; er wisselt nooit iets willekeurig. Puur rekenwerk (geen React).
 import { DEC } from './lang.js';
 import { nl, short } from './format.js';
-import { bossName, onRoute } from './bosses.js';
+import { bossName } from './bosses.js';
+import { bossBoard, nextOf } from './bossboard.js';
+import { whyText } from './bossprep.js';
 import { mentioned } from './patch.js';
-import { wealthBetween, gainBetween } from './progress.js';
+import { wealthBetween, countedBetween, gainBetween } from './progress.js';
 
 const DAY = 864e5;
 const plural = (n, one, many) => `${nl(n)} ${n === 1 ? one : many}`;
 const andList = (l) => (l.length < 2 ? l[0] || '' : `${l.slice(0, -1).join(', ')} en ${l[l.length - 1]}`);
 const xpTxt = (n) => (n >= 1e6 ? short(n, 1) : nl(Math.ceil(n)));
 
-// De boss na de zwaarste die je al versloeg. Zo krijg je geen Giant mole te zien als je Hermod al aankunt.
-// judge(x) = het oordeel van Boss prep; zonder dat telt alleen of je naar binnen mag.
-export function nextBoss(list, judge = null) {
-  if (!list?.length) return null;
-  const top = list.reduce((a, x, i) => (x.status === 'done' ? i : a), -1);
-  const rest = list.slice(top + 1).filter((x) => x.status !== 'done' && !(x.b.only && x.immune) && onRoute(x.b));
-  const look = rest.slice(0, 8).map((x) => ({ x, a: judge?.(x) || null }));
-  const ok = ({ x, a }) => x.status === 'open' && (!a || a.verdict !== 'no');
-  // Wat er nog mist, in levels; een quest telt als vijftien levels
-  const gap = ({ x, a }) => (a ? a.no.reduce((n, r) => n + (r.quest || !r.need ? 15 : Math.max(1, r.need - (r.have ?? 0))), 0) : x.skills.reduce((n, s) => n + Math.max(0, s.l - s.have), 0) + x.quests.filter((q) => q.ok === false).length * 15);
-  // Meestal gewoon de volgende op de ladder. Mist daar nog heel veel voor, dan een in de buurt die wel kan.
-  const near = look.slice(0, 4);
-  const hit = look[0] && (ok(look[0]) || gap(look[0]) <= 45) ? look[0] : near.find(ok) || near.sort((p, q) => gap(p) - gap(q))[0];
-  if (hit) return hit;
-  const x = list.find((y) => y.status === 'open' && !y.immune && onRoute(y.b));
-  return x ? { x, a: judge?.(x) || null } : null;
-}
+// Je volgende boss, met hetzelfde oordeel als de bossladder (bossboard.js). judge(x) = Boss prep; zonder dat telt alleen of je naar binnen mag.
+export const nextBoss = (list, judge = null) => (list?.length ? nextOf(list, bossBoard(list, (x) => judge?.(x) || null)) : null);
 
 const kindBoss = ({ x, a }) => {
   const n = bossName(x.b);
   const base = { id: `boss:${x.b.key}`, kind: 'boss', scene: { boss: x.b.key }, name: n, to: ['bosses', x.b.key], btn: 'Open Boss prep' };
-  const miss = a ? a.no.map((r) => (r.quest ? { t: r.quest } : r.id === 'combat' ? { t: `combat level ${r.need}` } : r.skill ? { t: `${r.skill} ${r.need}`, s: r.skill, l: r.need, have: r.have } : { t: 'betere gear' }))
+  const miss = a ? a.no.map((r) => (r.quest ? { t: r.quest } : r.skill ? { t: `${r.skill} ${r.need}`, s: r.skill, l: r.need, have: r.have } : { t: 'betere gear' }))
     : [...x.skills.filter((s) => !s.ok).map((s) => ({ t: `${s.s} ${s.l}`, s: s.s, l: s.l, have: s.have })), ...x.quests.filter((q) => q.ok === false).map((q) => ({ t: q.q }))];
-  if (!miss.length && a?.verdict === 'almost') return { ...base, score: 62, kick: 'Je volgende boss', title: `Bijna klaar voor ${n}`, sub: 'Je mag al naar binnen', why: 'Je zit net onder wat de wiki aanraadt. Boss prep laat zien wat er nog mist.' };
-  if (!miss.length) return { ...base, score: 68, kick: 'Je volgende boss', title: `Ben je klaar voor ${n}?`, sub: 'Je levels zijn hoog genoeg', why: 'Je levels en quests kloppen. Boss prep laat zien of je gear ook sterk genoeg is.' };
+  if (!miss.length && a?.verdict === 'almost') return { ...base, score: 62, kick: 'Je volgende boss', title: `Bijna klaar voor ${n}`, sub: 'Je mag al naar binnen', why: whyText(a, x) };
+  if (!miss.length) return { ...base, score: 68, kick: 'Je volgende boss', title: a?.verdict === 'ready' ? `Je bent klaar voor ${n}` : `Ben je klaar voor ${n}?`, sub: a?.verdict === 'ready' ? 'Je levels en gear kloppen' : 'Je levels zijn hoog genoeg', why: a?.verdict === 'ready' ? 'tick. heeft je levels, gear, Prayer en quests vergeleken met wat de wiki aanraadt.' : 'Je levels en quests kloppen. Boss prep laat zien of je gear ook sterk genoeg is.' };
   const need = [...new Set(miss.map((m) => m.t))], s = miss.filter((m) => m.s && m.have != null).sort((p, q) => (q.l - q.have) - (p.l - p.have))[0];
   return { ...base, score: 60, kick: 'Je volgende boss', title: `Op weg naar ${n}`, sub: need.length === 1 ? `Je mist alleen ${need[0]}` : `Je mist nog ${need.length} dingen`, why: `Je hebt nog ${andList(need.slice(0, 3))} nodig.`,
     ...(s ? { prog: s.have / s.l, a: `${s.s} ${s.have}`, b: String(s.l) } : {}) };
@@ -132,7 +119,7 @@ export function updateFor({ updates = [], since = null, goals = [], items = [], 
 
 // ---------- sinds je vorige bezoek ----------
 // Alleen wat echt veranderd is: [{ id, v, unit, text, to }]. v telt op in beeld.
-export function sinceVisit({ since, now = Date.now(), wealthHist = null, wnow = null, tl = null, goals = [], updates = [], drops = [], names = {} }) {
+export function sinceVisit({ since, now = Date.now(), wealthHist = null, counts = null, wnow = null, tl = null, goals = [], updates = [], drops = [], names = {} }) {
   if (!since || now - since < 60e3) return [];
   const out = [];
   const xp = tl?.length ? gainBetween(tl, since, now) : null;
@@ -140,7 +127,7 @@ export function sinceVisit({ since, now = Date.now(), wealthHist = null, wnow = 
   if (wnow) {
     const base = wealthBetween(wealthHist, since, since) == null ? null : [...wealthHist].filter((h) => h.t <= since).pop();
     if (base) {
-      const d = wnow.total - base.total;
+      const all = [...wealthHist, { t: now, total: wnow.total, px: wnow.px, q: wnow.q }], d = wnow.total - base.total - countedBetween({ hist: all, counts }, since, now);
       if (Math.abs(d) >= Math.max(1000, base.total * 0.0005)) out.push({ id: 'wealth', v: d, fmt: 'gp', text: d > 0 ? 'meer wealth' : 'minder wealth', to: 'wealth' });
       const moves = Object.entries(wnow.px || {}).map(([id, p]) => ({ id, pct: base.px?.[id] ? p / base.px[id] - 1 : 0 })).filter((m) => Math.abs(m.pct) >= 0.05).sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct));
       if (moves.length) out.push({ id: 'price', v: moves[0].pct * 100, fmt: 'pct', text: `${names[moves[0].id] || 'een van je items'}${moves.length > 1 ? `, en nog ${moves.length - 1} van je items` : ''}`, to: 'wealth' });

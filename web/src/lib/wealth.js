@@ -1,5 +1,6 @@
 // Vermogen per account: cash (zelf ingevuld; flips, GE-sync en losse cash-wijzigingen daarna tellen mee) +
 // bezittingen tegen wat ze nu opleveren op de GE. Elke dag één stand, zodat we groei kunnen laten zien en uitsplitsen.
+import { countedBetween } from './progress.js';
 import { flipProfit } from './session.js';
 import { sellValue } from './pricebook.js';
 
@@ -85,7 +86,9 @@ export function growth(w, now, journal, game, owner, settings, days, t = Date.no
     if (p0 != null && p1 != null) prices += Math.min(qty, now.q?.[id] ?? 0) * (p1 - p0);
   }
   const delta = now.total - then.total;
-  return { since: then.t, span, delta, flips, ge, prices, rest: delta - flips - ge - prices, perDay: delta / span, perDayPlayed: (delta - prices) / span };
+  // Je bank voor het eerst invullen is geen groei: dat telt apart
+  const live = { ...w, hist: [...(w.hist || []).filter((h) => h.d !== dayKey(t)), { d: dayKey(t), t, total: now.total, px: now.px, q: now.q }] }, counted = countedBetween(live, then.t, t), earned = delta - counted;
+  return { since: then.t, span, delta, counted, earned, flips, ge, prices, rest: earned - flips - ge - prices, perDay: earned / span, perDayPlayed: (earned - prices) / span };
 }
 
 // Groeitempo per dag voor verwachte datums: liefst over de laatste 30 dagen, minstens 2 dagen geschiedenis

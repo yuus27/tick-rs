@@ -329,9 +329,23 @@ export function compactBossDrops(rows, groups) {
   return { drops: [...by.values()], unknown };
 }
 
+// Sommige pagina's hebben meer adviesblokken in tabbladen (Story mode, Duo, Solo, Hard mode). tick. gaat uit van jou alleen in de gewone modus.
+const TAB_BAD = /story|hard|challenge|trash|enrage|entry|free|f2p|afk/i;
+export function pickPvm(wikitext) {
+  const t = String(wikitext || '').replace(/<!--[\s\S]*?-->/g, ''), all = [];
+  for (const m of t.matchAll(/\{\{\s*PvM recommendations/gi)) {
+    const tab = /(?:^|\n)\s*([^\n={}|]{1,60}?)\s*=\s*$/.exec(t.slice(Math.max(0, m.index - 160), m.index));
+    all.push({ at: m.index, tab: tab ? tab[1].trim() : '' });
+  }
+  if (all.length < 2 || !all[0].tab) return t.slice(all[0]?.at ?? t.length);
+  const ok = all.filter((x) => !TAB_BAD.test(x.tab)), l = ok.length ? ok : all;
+  return t.slice((l.find((x) => /solo/i.test(x.tab)) || l.find((x) => /normal|regular|standard/i.test(x.tab)) || l[0]).at);
+}
+
 // Het adviesblok {{PvM recommendations}} van een strategy-pagina → { combat, weapon, armour, prayer, protect, ... }
+// combat is het level van je aanvalsstijl (tot 99), dus niet je combat level.
 export function parsePvm(wikitext) {
-  const t = String(wikitext || '').replace(/<!--[\s\S]*?-->/g, '');
+  const t = pickPvm(wikitext);
   const start = t.search(/\{\{\s*PvM recommendations/i);
   if (start < 0) return null;
   const parts = [];
@@ -593,7 +607,7 @@ export function setupRs3Wiki({ app, wrap, UpstreamError, api, dataDir, root = nu
   };
 
   // Versie per dataset: verandert de vorm, dan begint de cache opnieuw (clues v2: paginanaam en kaartplaatje erbij)
-  const VERSION = { ach: 2, quests: 2, clues: 2, bosses: 2, prep: 2, gear: 2 };
+  const VERSION = { ach: 2, quests: 2, clues: 2, bosses: 2, prep: 3, gear: 2 };
   // Updates verouderen snel: na een uur eerst ophalen, en alleen bij een storing de oude tonen
   const FRESH = { updates: 3600e3 };
   const file = (name) => path.join(dir, `rs3-${name}${VERSION[name] ? `-v${VERSION[name]}` : ''}.json`);

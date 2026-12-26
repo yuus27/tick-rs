@@ -45,10 +45,10 @@ test('volgende boss: na je zwaarste kill, met het oordeel van Boss prep', () => 
   const pick = (levels, tally) => { const l = ladder({ levels, questDone: () => true, tally }); return nextBoss(l.list, (x) => P.quickJudge(x, F.prep[x.b.key], levels)); };
   const me = { ...base, Attack: 40, Strength: 31, Defence: 70, Constitution: 64, Ranged: 57, Necromancy: 74, Prayer: 73 };
   const h = pick(me, [{ name: 'Hermod', n: 1 }]);
-  assert.equal(h.x.b.key, 'graardor'); assert.ok(h.a.no.some((r) => r.skill === 'Strength' && r.need === 70 && r.have === 31));
+  assert.equal(h.x.b.key, 'jad'); assert.equal(h.ok, true); assert.equal(h.a.verdict, 'almost'); assert.ok(h.a.soft.some((r) => r.id === 'lp')); // één klap is genoeg, dus krap
   const i = ideas({ game: 'rs3', now: NOW, bosses: ladder({ levels: me, questDone: () => true, tally: [{ name: 'Hermod', n: 1 }] }).list }).find((x) => x.kind === 'boss');
   assert.ok(i.title && i.why);
-  assert.equal(pick(base, []).x.b.key, 'mole'); // beginner
+  const beg = pick(base, []); assert.equal(beg.ok, false); assert.ok((beg.x.b.t ?? 0) <= 1); // beginner: nog trainen, voor een lichte boss
   assert.notEqual(pick(Object.fromEntries(Object.keys(base).map((s) => [s, 99])), []).a.verdict, 'no');
   assert.equal(nextBoss([]), null);
 });

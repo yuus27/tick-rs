@@ -340,7 +340,7 @@ export default function Wealth() {
     data: now ? [
       `Vermogen ${roughGp(now.total)} (cash ${roughGp(now.cashNow)}, bezittingen ${roughGp(now.items + now.other)}${w?.count ? `, bank geteld op ${new Date(w.count.t).toLocaleDateString('nl-NL')}` : ''})`,
       (w?.holdings || []).length ? `Bezittingen: ${(w.holdings || []).slice(0, 15).map((h) => `${h.qty}x ${h.name}`).join(', ')}` : null,
-      g ? `Groei laatste ${per} dagen: ${roughGp(g.delta)}` : null,
+      g ? `Verdiend laatste ${per} dagen: ${roughGp(g.earned)}${g.counted ? ` (daarnaast ${roughGp(g.counted)} zelf ingevuld)` : ''}` : null,
     ].filter(Boolean) : [],
     tools: ['get_tick_data', 'get_ge_prices', 'money_making_for_me'],
   }));
@@ -396,7 +396,7 @@ export default function Wealth() {
             </div>
             {!g ? <span className="small dim">Kom morgen terug: dan kan tick. je eerste dag vergelijken.</span> : (
               <div className="col" style={{ gap: 8 }}>
-                {[['book', 'Flips', g.flips, 'winst uit je flip-journaal'], ...(w.ge?.on || g.ge ? [['coins', 'GE-handel', g.ge, 'aan- en verkopen via GE-sync (netto)']] : []), ['chart', 'Prijzen van je items', g.prices, 'je items werden meer of minder waard'], ['sword', 'Spelen', g.rest, 'bossen, skillen, drops, uitgaven en wat je zelf bijtelde']].map(([ic, l, v, sub]) => (
+                {[['book', 'Flips', g.flips, 'winst uit je flip-journaal'], ...(w.ge?.on || g.ge ? [['coins', 'GE-handel', g.ge, 'aan- en verkopen via GE-sync (netto)']] : []), ['chart', 'Prijzen van je items', g.prices, 'je items werden meer of minder waard'], ...(g.counted ? [['bank', 'Zelf ingevuld', g.counted, 'je bank of items voor het eerst toegevoegd, dus geen winst']] : []), ['sword', 'Spelen', g.rest, 'bossen, skillen, drops, uitgaven en wat je zelf bijtelde']].map(([ic, l, v, sub]) => (
                   <div key={l} className="list-row" style={{ gap: 12 }}>
                     <span className="icon-tile" style={{ width: 36, height: 36 }}><Icon name={ic} size={16} /></span>
                     <div className="col grow" style={{ gap: 0 }}><span style={{ fontWeight: 600 }}>{l}</span><span className="small dim">{sub}</span></div>
@@ -421,7 +421,7 @@ export default function Wealth() {
 
   return (
     <div className="page col" style={{ gap: 18 }}>
-      <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">{rsn ? `wealth van ${rsn}` : 'wealth'}</span></>} title={v3 && now ? `${short(now.total)} gp` : 'Wealth'} sub={v3 && now ? `${short(now.cashNow)} in cash en ${short(now.items)} in items.${g7 ? ` ${signed(g7.delta)} in de laatste 7 dagen.` : ''}` : 'Je cash, je bezittingen en je flips: waar je GP vandaan komt en waar het heen gaat'} />
+      <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">{rsn ? `wealth van ${rsn}` : 'wealth'}</span></>} title={v3 && now ? `${short(now.total)} gp` : 'Wealth'} sub={v3 && now ? `${short(now.cashNow)} in cash en ${short(now.items)} in items.${g7 ? ` ${signed(g7.earned)} in de laatste 7 dagen.` : ''}` : 'Je cash, je bezittingen en je flips: waar je GP vandaan komt en waar het heen gaat'} />
       {!rsn ? <Empty icon="info" title="Stel eerst je RSN in">Je vermogen hoort bij een account.</Empty> : !w || w.cash == null ? (
         <section className="card accent col" style={{ gap: 14, maxWidth: 720 }}>
           <span className="icon-tile" style={{ width: 52, height: 52 }}><Icon name="coins" size={24} /></span>
@@ -438,7 +438,7 @@ export default function Wealth() {
             <div className="card stat col rise accent"><span className="lbl">Wealth</span><span className="val num"><Gp value={now.total} size={26} /></span><span className="small dim">cash + items</span></div>
             <div className="card stat col rise" style={{ animationDelay: '.04s' }}><span className="lbl">Cash</span><span className="val num"><CountUp value={now.cashNow} format={short} /></span><span className="small dim">{now.flipCount || now.adjCount ? `${signed(now.flipsSince + now.adjTotal)} uit ${[now.flipCount && `${now.flipCount} flip${now.flipCount === 1 ? '' : 's'}`, now.adjCount && `${now.adjCount} wijziging${now.adjCount === 1 ? '' : 'en'}`].filter(Boolean).join(' en ')} sinds je invoer` : `ingevuld ${ago(w.cashAt)} geleden`}</span></div>
             <div className="card stat col rise" style={{ animationDelay: '.08s' }}><span className="lbl">Items</span><span className="val num"><CountUp value={now.items} format={short} /></span><span className="small dim">{(w.holdings || []).length ? `${w.holdings.length} item${w.holdings.length === 1 ? '' : 's'}, ${'tegen verkoopwaarde nu'}` : 'nog niets toegevoegd'}</span></div>
-            <div className="card stat col rise" style={{ animationDelay: '.12s' }}><span className="lbl">Last 7 days</span><span className={`val num ${g7 ? (g7.delta >= 0 ? 'up' : 'down') : ''}`}>{g7 ? signed(g7.delta) : '–'}</span><span className="small dim">{g7 ? `≈ ${signed(g7.perDay)} per dag` : 'tick. meet vanaf vandaag'}</span></div>
+            <div className="card stat col rise" style={{ animationDelay: '.12s' }}><span className="lbl">Last 7 days</span><span className={`val num ${g7 ? (g7.earned >= 0 ? 'up' : 'down') : ''}`}>{g7 ? signed(g7.earned) : '–'}</span><span className="small dim">{g7 ? `≈ ${signed(g7.perDay)} per dag` : 'tick. meet vanaf vandaag'}</span></div>
           </div>
 
           {manage}

@@ -36,15 +36,20 @@ export function bossValue(b, data, price) {
   return { ev: b.ev === false || !known.length || data.unknown > 5 ? null : known.reduce((a, r) => a + r.gp, 0), rows };
 }
 
+export const skillText = (x) => (x.or?.length ? `${[x.s, ...x.or].join(' of ')} ${x.l}` : `${x.s} ${x.l}`);
+
 // status: done (verslagen), open (alles wat tick. kan controleren is in orde), locked (level of quest mist)
 export function ladder({ levels, questDone = () => null, tally, manual = [], proof = new Set(), facts = null, bosses = RS3_BOSSES }) {
   const [style, lvl] = bestStyle(levels);
   const list = bosses.map((b) => {
     const skills = Object.entries(b.req || {}).map(([s, l]) => ({ s, l, have: levels?.[s] ?? 1, ok: (levels?.[s] ?? 1) >= l }));
-    const quests = (b.quests || []).map((q) => ({ q, ok: questDone(q) }));
+    // Eén van deze levels is genoeg (Strength of Agility 60 voor de boulder bij de God Wars Dungeon): tick. noemt de skill die het verst is
+    if (b.any) { const l = Object.entries(b.any).map(([s, n]) => ({ s, l: n, have: levels?.[s] ?? 1, ok: (levels?.[s] ?? 1) >= n })).sort((p, q) => (q.have - q.l) - (p.have - p.l)); skills.push({ ...l[0], or: l.slice(1).map((r) => r.s) }); }
+    // Een quest waar je een deel van gedaan moet hebben: klaar is goed, begonnen kan tick. niet verder zien
+    const quests = [...(b.quests || []).map((q) => ({ q, ok: questDone(q) })), ...(b.part || []).map((q) => ({ q, part: true, ok: questDone(q, true) }))];
     // Je log kent alleen je laatste kills; je achievements weten hoeveel het er minstens zijn
     const logged = killsOf(b, tally), min = facts?.min[b.key] || 0, kills = Math.max(logged, min), least = min > logged, feat = !!facts?.proof.has(b.key);
-    const miss = [...skills.filter((x) => !x.ok).map((x) => `${x.s} ${x.l}`), ...quests.filter((x) => x.ok === false).map((x) => x.q)];
+    const miss = [...skills.filter((x) => !x.ok).map(skillText), ...quests.filter((x) => x.ok === false).map((x) => x.q)];
     const immune = (b.imm || []).includes(style) || (!!b.only && b.only !== style);
     return { b, skills, quests, kills, logged, least, feat, miss, immune, proof: proof.has(b.key), status: kills || feat || proof.has(b.key) || manual.includes(b.key) ? 'done' : miss.length ? 'locked' : 'open' };
   });

@@ -44,3 +44,5 @@ export function diff(game, start, now, questMap, journal, settings) {
   kills.sort((a, b) => b.n - a.n);
   return { skills, xp, levels, quests, flips: flips.length, gp, kills };
 }
+// Niets gebeurd: geen XP, levels, quests, flips of kills
+export const emptyRun = (d) => !d.xp && !d.levels && !d.quests?.length && !d.flips && !d.kills?.length;

@@ -4,20 +4,20 @@ import { trainNow } from './trainnow.js';
 import { skillMax } from './games.js';
 import { xpFor } from './xp.js';
 import { bossName } from './bosses.js';
+import { whyText } from './bossprep.js';
 import { questTime } from './hall.js';
 import { mainGoal, nearKills } from './cape.js';
 
 const COMBAT = new Set(['Attack', 'Strength', 'Defence', 'Constitution', 'Ranged', 'Magic', 'Necromancy']);
-const FIT = [45, 60, 75, 85]; // zo sterk moet je minstens zijn voor een boss van deze tier
 const span = (h) => (h <= 1.5 ? 'Een uurtje' : h <= 4 ? 'Een avondje' : h <= 12 ? 'Deze week' : 'Een paar weken');
 
-export function propose({ skills = [], training, ladder, route = [], quests = [], questDone = () => null, questMap, iron = false, cape = null, kills = {}, judged = null }) {
+export function propose({ next = null, skills = [], training, ladder, route = [], quests = [], questDone = () => null, questMap, iron = false, cape = null, kills = {}, judged = null }) {
   const by = Object.fromEntries(skills.map((s) => [s.name, s])), levels = Object.fromEntries(skills.map((s) => [s.name, s.level])), im = (n) => quests.find((q) => q.n === n)?.im || null;
   const now = [], soon = [], far = [];
   // --- vandaag ---
   if (questDone('Necromancy!') === false && (levels.Necromancy || 1) < 20) now.push({ key: 'q:Necromancy!', type: 'quest', title: 'Necromancy!', name: 'Doe de quest Necromancy!', when: 'Vandaag', img: im('Necromancy!'), why: 'Je hebt er niks voor nodig. De ingang staat ten noorden van de Draynor lodestone.', prog: 0 });
-  const boss = ladder?.next;
-  if (boss?.status === 'open' && (ladder.styleLevel || 1) >= (FIT[boss.b.t] ?? 85)) now.push({ key: `b:${boss.b.key}`, type: 'boss', x: boss, boss: boss.b.key, name: `Versla ${bossName(boss.b)}`, when: 'Vandaag', why: 'Je voldoet aan de eisen, en dit is de volgende op je ladder.', prog: 0 });
+  const boss = next?.ok ? next.x : null;
+  if (boss) now.push({ key: `b:${boss.b.key}`, type: 'boss', x: boss, boss: boss.b.key, name: `Versla ${bossName(boss.b)}`, when: 'Vandaag', why: next.a?.verdict === 'almost' ? whyText(next.a, boss) : 'Je levels, gear en quests passen erbij, en dit is de volgende op je ladder.', prog: 0 });
   for (const q of route.filter((x) => x.now).slice(0, 4)) { const j = q.jumps?.[0]; now.push({ key: `q:${q.n}`, type: 'quest', title: q.n, name: q.n, when: q.len ? questTime(q.len) : 'Vandaag', img: q.im || im(q.n), why: j?.to > j?.from ? `Je kunt meteen beginnen, en je gaat van ${j.from} naar ${j.to} ${j.skill}.` : 'Je kunt meteen beginnen.', prog: 0 }); }
   for (const k of judged ? nearKills(judged, kills, 3) : []) { const l = ladder?.list.find((x) => x.b.key === k.key); if (l) now.push({ key: `k:${k.ach}`, type: 'plan', title: `${bossName(l.b)}, ${k.to} kills`, name: `${bossName(l.b)}, ${k.to} kills`, boss: k.key, when: 'Vandaag', why: `Je hebt er al ${k.have}. Nog ${k.left} en je hebt ${k.ach}.`, prog: k.have / k.to, steps: [`Achievement: ${k.ach}`] }); }
   // --- binnenkort: het level waarop je training beter wordt ---

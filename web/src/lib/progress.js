@@ -332,6 +332,24 @@ export function wealthBetween(hist, a, b) {
   for (const h of hist) { if (h.t <= a) start = h; if (h.t <= b) end = h; }
   return start && end ? end.total - start.total : null;
 }
+// Welk deel daarvan is alleen "geteld": je vulde je bank voor het eerst in, of zette een item erbij dat tick. nog niet kende.
+// Dat is geen winst. Kocht je het item, dan ging er cash af en telt het niet mee.
+export function countedBetween(w, a, b) {
+  const hist = w?.hist, first = w?.counts?.[0]?.t ?? w?.count?.t ?? null;
+  if (!Array.isArray(hist) || hist.length < 2) return 0;
+  const seen = new Set(Object.keys(hist[0].q || {})); let sum = 0;
+  for (let i = 1; i < hist.length; i++) {
+    const p = hist[i - 1], c = hist[i], jump = Math.max(0, c.total - p.total), fresh = Object.keys(c.q || {}).filter((id) => !seen.has(id));
+    for (const id of fresh) seen.add(id);
+    if (p.t < a && c.t <= a) continue;
+    if (c.t > b) break;
+    if (first != null && first > p.t && first <= c.t) sum += jump;
+    else if (fresh.length && jump) sum += Math.min(jump, fresh.reduce((x, id) => x + (c.px?.[id] || 0) * (c.q[id] || 0), 0));
+  }
+  return sum;
+}
+// Wat je echt verdiende: het verschil zonder wat je alleen invulde
+export function earnedBetween(w, a, b) { const d = wealthBetween(w?.hist, a, b); return d == null ? null : d - countedBetween(w, a, b); }
 export const goalsBetween = (goals, a, b) => (goals || []).filter((g) => g.doneAt && g.doneAt >= a && g.doneAt < b).length;
 // Drops uit je Adventurer's Log: aantal en waarde (priceOfItem(naam) → prijs of null)
 export function dropsBetween(log, a, b, kindOf, dropItem, priceOfItem) {

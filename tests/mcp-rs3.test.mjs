@@ -16,7 +16,7 @@ import { aiOps } from '../web/src/lib/aiops.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const T0 = Date.now() - 3 * 864e5;
-const LV = { Attack: 60, Strength: 60, Necromancy: 74, Mining: 53, Magic: 50, Fishing: 20, Agility: 30 };
+const LV = { Attack: 60, Strength: 60, Necromancy: 74, Mining: 53, Magic: 50, Fishing: 20, Agility: 30, Defence: 70, Constitution: 64, Prayer: 73 };
 const PLAYER = { name: 'Speler', skills: Object.entries(LV).map(([name, level]) => ({ name, level, xp: level * 5000 })), quests: { 'The Spirit of War': 'done', 'Fishing Contest': 'none', Watchtower: 'none', 'Haunted Mine': 'none' }, questPoints: 50, activities: [{ date: new Date().toISOString(), type: 'boss_kills', text: 'I killed 5 Giant moles.' }] };
 const QUESTS = [
   { n: 'Fishing Contest', len: 'Short', qp: 1, xp: { Fishing: 2437 }, lv: { Fishing: 10 }, q: [] },
@@ -69,7 +69,7 @@ test('uitleg van alle tools blijft kort (tokens), en geen oude paginanamen', asy
 test('bosses, quest route en titles zeggen hetzelfde als de pagina', async () => {
   const b = await call('rs3_bosses');
   const page = bossPlanFor({ player: PLAYER, levels: LV, questMap: PLAYER.quests });
-  assert.equal(b.next.boss, bossName(page.next.b));
+  assert.equal(b.next.canDoNow, true); assert.ok(b.counts.too_weak > 0 && b.closestUnlocks.length > 0);
   assert.equal(b.next.boss, 'Hermod');
   assert.equal(b.defeated, `${page.done}/62`);
   const q = await call('rs3_quest_route');

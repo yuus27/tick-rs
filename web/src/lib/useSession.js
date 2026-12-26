@@ -1,6 +1,6 @@
 // Sessies starten en stoppen: vanuit de topbar, de Sessies-pagina én automatisch (AutoSession).
 import { useApp } from './store.jsx';
-import { snapshot, diff } from './session.js';
+import { snapshot, diff, emptyRun } from './session.js';
 import { short } from './format.js';
 
 export function useSession() {
@@ -17,15 +17,27 @@ export function useSession() {
     return true;
   };
   // end: wanneer je echt stopte (bij automatisch: toen de client dichtging)
-  const stop = ({ end = Date.now(), quiet = false } = {}) => {
+  // late: tot wanneer je XP nog mag binnenkomen; dan blijft je beginstand bewaard. skipEmpty: niets gebeurd = niet bewaren
+  const stop = ({ end = Date.now(), quiet = false, late = 0, skipEmpty = false } = {}) => {
     if (!active) return null;
     const now = snapshot(game, player.data, questMap, journal);
     const d = diff(game, active.snap, now, questMap, journal, settings);
-    const entry = { id: Date.now().toString(36), game, rsn: active.rsn, start: active.startedAt, end: Math.max(active.startedAt, end), ...(active.auto ? { auto: true } : {}), ...d };
+    const entry = { id: Date.now().toString(36), game, rsn: active.rsn, start: active.startedAt, end: Math.max(active.startedAt, end), ...(active.auto ? { auto: true } : {}), ...(late ? { late, snap: active.snap } : {}), ...d };
+    if (skipEmpty && emptyRun(d)) { update('sessions', (s) => ({ ...(s || {}), active: null })); return { entry: null, txt: '' }; }
     update('sessions', (s) => ({ active: null, history: [entry, ...((s?.history) || [])].slice(0, 1500) }));
     const txt = `${d.levels} level${d.levels === 1 ? '' : 's'}, ${d.quests.length} quest${d.quests.length === 1 ? '' : 's'}${d.xp ? `, +${short(d.xp)} XP` : ''}`;
     if (!quiet) toast(`Sessie opgeslagen: ${txt}`, 'ok');
     return { entry, txt };
   };
-  return { active, start, stop, refresh: loadPlayer, rsn };
+  // Kwam er na het opslaan nog XP binnen? Dan krijgt je laatste sessie die alsnog.
+  const topUp = (now = Date.now()) => update('sessions', (s) => {
+    const last = s?.history?.[0];
+    if (!last?.late || !last.snap) return s;
+    const strip = ({ late, snap, ...e }) => e; // eslint-disable-line no-unused-vars
+    if (now > last.late || s.active) return { ...s, history: [strip(last), ...s.history.slice(1)] };
+    if (last.game !== game || !player.data || String(last.rsn).toLowerCase() !== String(rsn).toLowerCase()) return s;
+    const d = diff(game, last.snap, snapshot(game, player.data, questMap, journal), questMap, journal, settings);
+    return d.xp > (last.xp || 0) || d.quests.length > (last.quests?.length || 0) ? { ...s, history: [{ ...last, ...d }, ...s.history.slice(1)] } : s;
+  });
+  return { active, start, stop, topUp, refresh: loadPlayer, rsn };
 }

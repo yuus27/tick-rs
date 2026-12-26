@@ -8,9 +8,22 @@ import { questStatus } from './wiki.js';
 import { mergeLog } from './advlog.js';
 import { RS3_BOSSES } from './bosses.js';
 import * as P from './bossprep.js';
+import { bossBoard, nextOf } from './bossboard.js';
 import { collFacts } from './bossproof.js';
 
 const EMPTY = [];
+// Het hele bord: wat kun je nu, wat is krap, waar ben je te zwak voor en waar mag je niet in, plus je volgende boss.
+// null tot levels, wiki-advies en gear er zijn, zodat er nooit even een verkeerd oordeel staat.
+export function useBossBoard(bosses, on = true) {
+  const { player } = useApp();
+  const prep = usePrep(on ? bosses : { ...bosses, plan: null });
+  const list = bosses.plan?.list, judge = prep.full;
+  const board = useMemo(() => (on && list && judge ? bossBoard(list, (x) => judge(x)) : null), [on, list, judge]);
+  const xp = useMemo(() => Object.fromEntries((player.data?.skills || []).map((s) => [s.name, s.xp])), [player.data]);
+  const next = useMemo(() => (board ? nextOf(list, board, (s) => xp[s]) : null), [board, list, xp]);
+  return { prep, board, next, xp, error: prep.error };
+}
+
 export function usePrep({ plan, data, book, value, ach = null }, { gear = true } = {}) {
   const { game, rsn, levels, questMap, player, settings, advlog, rs3log, gear: gearCfg, update } = useApp();
   const on = game === 'rs3' && !!plan;
@@ -46,9 +59,11 @@ export function usePrep({ plan, data, book, value, ach = null }, { gear = true }
       const rec = P.recOf(x.b, p);
       const list = styleGear ? styleGear(style) : null;
       const doll = list ? P.gearDoll({ items: list, owned, rec, iron, level: P.styleLevel(levels, style), style }) : null;
-      return { p, options, style, rec, items: list, doll, a: P.assess({ x, prep: p, levels, style, doll, owned }) };
+      // Zonder gear-data: alleen wat je met je levels zou kunnen dragen
+      const d = doll || (items.error ? { weaponTier: null, armourTier: null, canWeapon: P.styleLevel(levels, style), canArmour: levels?.Defence ?? 1 } : null);
+      return { p, options, style, rec, items: list, doll, a: P.assess({ x, prep: p, levels, style, doll: d, owned }) };
     };
-  }, [on, prep.data, levels, styleGear, owned, iron]);
+  }, [on, prep.data, levels, styleGear, owned, iron, items.error]);
 
   const collection = (x) => {
     const same = plan.list.filter((y) => y !== x && P.logKey(y.b.key) === P.logKey(x.b.key));
@@ -63,5 +78,6 @@ export function usePrep({ plan, data, book, value, ach = null }, { gear = true }
     return { ...(all || {}), [key]: { ...((all || {})[key] || {}), [field]: [...cur] } };
   });
   const setStyle = (s) => update('gear', (g) => ({ ...(g || {}), rs3: { ...((g || {}).rs3 || {}), bossStyle: s } }));
-  return { ready: !!prep.data, error: prep.error, retry: prep.reload, gearLoading: gear && !styleGear && !items.error, gearError: items.error, judge, collection, loot, owned, crafted: new Set(crafted), iron, prefer, setStyle, price, toggleOwn: (names, force) => flip('own', names, force), toggleColl: (id) => flip('coll', [id]), setColl: (ids, on) => flip('coll', ids, on) };
+  const full = styleGear || items.error ? judge : null;
+  return { full, ready: !!prep.data, error: prep.error, retry: prep.reload, gearLoading: gear && !styleGear && !items.error, gearError: items.error, judge, collection, loot, owned, crafted: new Set(crafted), iron, prefer, setStyle, price, toggleOwn: (names, force) => flip('own', names, force), toggleColl: (id) => flip('coll', [id]), setColl: (ids, on) => flip('coll', ids, on) };
 }

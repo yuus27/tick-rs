@@ -3,7 +3,7 @@ import { DEC } from '../lib/lang.js';
 import { useMemo, useState } from 'react';
 import { useApp, acctKey } from '../lib/store.jsx';
 import { short, nl } from '../lib/format.js';
-import { timeline, compare, lastActive, records, story, wealthBetween, goalsBetween, dropsBetween, threeWay } from '../lib/progress.js';
+import { timeline, compare, lastActive, records, story, earnedBetween, countedBetween, goalsBetween, dropsBetween, threeWay } from '../lib/progress.js';
 import { usePriceBook, priceOf } from '../lib/pricebook.js';
 import { kindOf, dropItem } from '../lib/advlog.js';
 import { PageHead, Empty, Skel, SkillIcon, Icon, delay } from '../components/ui.jsx';
@@ -188,10 +188,10 @@ export default function Progress() {
     const owner = acctKey(game, rsn);
     const w = rsn ? wealth?.[owner] : null;
     const mine = (goals || []).filter((g) => g.game === game && (!g.owner || g.owner === owner));
-    const gp = threeWay(c.P, now, (a, b) => wealthBetween(w?.hist, a, b));
+    const gp = threeWay(c.P, now, (a, b) => earnedBetween(w, a, b)), counted = c.P ? threeWay(c.P, now, (a, b) => countedBetween(w, a, b)).cur || 0 : 0;
     const done = threeWay(c.P, now, (a, b) => goalsBetween(mine, a, b));
     const drops = game === 'rs3' && Array.isArray(log) ? threeWay(c.P, now, (a, b) => dropsBetween(log, a, b, kindOf, dropItem, (n) => priceOf(book.data, n)?.price ?? null)) : null;
-    return { gp, done, drops, hasW: !!w?.hist?.length };
+    return { gp, counted, done, drops, hasW: !!w?.hist?.length };
   }, [c, game, rsn, wealth, goals, log, book.data]);
 
   const periodName = { day: 'vandaag', week: 'deze week', month: 'deze maand' }[kind];

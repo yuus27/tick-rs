@@ -7,8 +7,8 @@ import fs from 'node:fs/promises';
 import { ACCOUNTS, DATA } from './fixtures/accounts.mjs';
 
 const BASE = process.env.TICK_URL || 'http://localhost:5177';
-const ROUTES = ['', 'cape', 'bosses', 'bosses/hermod', 'bosses/kq', 'bosses/collection', 'patch', 'titles', 'map?x=3228&y=3148&t=Mijn', 'progress', 'play', 'path', 'radar', 'ge', 'market', 'wealth', 'quests', "quests/Cook's Assistant", 'skills', 'skills/Mining', 'skills/Attack', 'wiki', 'wiki/Abyssal whip', 'map', 'money', 'pvm', 'gear', 'diaries', 'goals', 'sessions', 'tools', 'settings', 'diag', 'invention', 'archaeology', 'clues', 'questroute', 'wrapped'];
-const SKIP = { rs3: ['diaries'], osrs: ['cape', 'questroute', 'bosses', 'bosses/hermod', 'bosses/kq', 'bosses/collection', 'patch', 'titles'] };
+const ROUTES = ['', 'cape', 'lodestones', 'bosses', 'bosses/hermod', 'bosses/kq', 'bosses/collection', 'patch', 'titles', 'map?x=3228&y=3148&t=Mijn', 'progress', 'play', 'path', 'radar', 'ge', 'market', 'wealth', 'quests', "quests/Cook's Assistant", 'skills', 'skills/Mining', 'skills/Attack', 'wiki', 'wiki/Abyssal whip', 'map', 'money', 'pvm', 'gear', 'diaries', 'goals', 'sessions', 'tools', 'settings', 'diag', 'invention', 'archaeology', 'clues', 'questroute', 'wrapped'];
+const SKIP = { rs3: ['diaries'], osrs: ['cape', 'lodestones', 'questroute', 'bosses', 'bosses/hermod', 'bosses/kq', 'bosses/collection', 'patch', 'titles'] };
 const failures = [];
 const fail = (where, msg) => { failures.push(`${where}: ${msg}`); console.log(`  ✗ ${where}: ${msg}`); };
 
@@ -243,7 +243,7 @@ try {
     const scene = () => hp.locator('.v3-place').getAttribute('data-scene');
     const saved = await api('/api/store/sessions'); await put('sessions', { active: null, history: [] });
     await hp.goto(`${BASE}/#/`); await hp.reload();
-    await need('.v3-ideas button.on', 'geen tegels'); await hp.waitForTimeout(2500);
+    await need('.v3-ideas button', 'geen tegels'); await need('.dp-row button', 'geen plan voor vandaag'); await hp.locator('.dp-row button').last().click(); if (!(await hp.locator('.dp-why dd').count())) fail('overzicht', 'een stap heeft geen reden'); await hp.waitForTimeout(2500);
     if (await hp.locator('.v3-ideas button').count() !== 4) fail('overzicht', 'er horen vier tegels te staan');
     const before = await scene(), title = await hp.textContent('.v3-lead h1');
     await hp.click('.v3-ideas button:not(.on)'); await hp.waitForTimeout(700);
@@ -436,8 +436,15 @@ try {
     const dl = lp.waitForEvent('download', { timeout: 30000 }).catch(() => null); await lp.getByRole('button', { name: 'Bewaar als plaatje' }).click(); if (!(await dl)) fail('beweegt mee', 'het plaatje wordt niet bewaard');
     await need('.lv-goals .nw', 'geen voorgesteld goal'); await lp.locator('.lv-goals .nw .primary').click(); await lp.waitForTimeout(1500);
     if (!((await api('/api/store/goals')).body || []).some((g) => g.type === 'skill' && g.skill === sk && g.level > lv)) fail('beweegt mee', 'het voorgestelde goal is niet opgeslagen');
-    await lp.getByRole('button', { name: 'Wat nu?' }).click(); await need('.v3-ideas button.on', 'na het verslag komen de ideeën niet terug'); await lp.reload(); await need('.v3-ideas button.on', 'het verslag komt terug na sluiten');
-    await lp.goto(`${BASE}/#/bosses`); await need('.bl-tier', 'geen tiers op de ladder'); if ((await lp.locator('.bl-line > li').count()) !== 62) fail('bosses', 'niet alle bosses staan op de ladder');
+    await lp.getByRole('button', { name: 'Wat nu?' }).click(); await need('.v3-ideas button', 'na het verslag komen de ideeën niet terug'); await lp.reload(); await need('.v3-ideas button', 'het verslag komt terug na sluiten');
+    await lp.goto(`${BASE}/#/bosses`); await need('.bb-det h2', 'geen oordeel op de ladder'); if ((await lp.locator('.bb-cards button, .bb-names button, .bl-line > li').count()) !== 62) fail('bosses', 'niet alle bosses staan op de ladder');
+    if (await lp.locator('.bb-names button').count()) { const t = lp.locator('.bb-names button').first(), n = (await t.evaluate((e) => e.firstChild.textContent)).trim(); await t.click(); if ((await lp.textContent('.bb-det h2')).trim() !== n) fail('bosses', 'een boss aanklikken opent hem niet'); }
+    // Lodestones: kiezen, opslaan, en daarna de kaart met wat je nog kunt halen
+    await put('lodestones', {}); await lp.goto(`${BASE}/#/lodestones`); await lp.reload(); await need('.lo-pick button', 'geen lodestones om te kiezen');
+    for (const n of ['Taverley', 'Lumbridge']) await lp.click(`.lo-pick button:text-is("${n}")`); await lp.click('text=Klaar, dit zijn ze'); await need('.lo-list li', 'geen lijst met wat je nu kunt halen'); await lp.waitForTimeout(700);
+    if ((await api('/api/store/lodestones')).body?.['rs3:speler']?.length !== 2) fail('lodestones', 'je keuze wordt niet bewaard');
+    await lp.locator('.lo-list li', { hasText: 'Burthorpe' }).getByRole('button', { name: 'Heb ik' }).click(); await lp.waitForTimeout(700);
+    if ((await api('/api/store/lodestones')).body?.['rs3:speler']?.length !== 3) fail('lodestones', '"Heb ik" wordt niet bewaard'); await put('lodestones', {});
     for (const b of ['ivar', 'croesus', 'mimic', 'gate', 'amascut']) { await lp.goto(`${BASE}/#/bosses/${b}`); await need('.bl-hero h1', `${b} opent niet`); await lp.waitForTimeout(500); }
     if (errs.length) fail('beweegt mee', errs[0]);
     await lp.close(); for (const k of Object.keys(keep)) await put(k, keep[k] ?? (k === 'goals' ? [] : {}));

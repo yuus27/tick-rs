@@ -6,7 +6,7 @@ import { RS3_BOSSES } from '../server/shared/rs3bosses.js';
 import { BOSS_ROUTES, bossRoute, hasPortal } from '../server/shared/bossroutes.js';
 import { wayTo } from '../web/src/lib/mapplaces.js';
 
-const teles = JSON.parse(fs.readFileSync(new URL('../data/teleports/rs3.json', import.meta.url), 'utf8')).teleports, ctx = { levels: {}, questOf: () => null, lodestones: null };
+const teles = JSON.parse(fs.readFileSync(new URL('../data/teleports/rs3.json', import.meta.url), 'utf8')).teleports, ctx = { levels: {}, questOf: () => 'done', lodestones: null };
 test('elke route hoort bij een boss die bestaat', () => { const keys = new Set(RS3_BOSSES.map((b) => b.key)); for (const k of Object.keys(BOSS_ROUTES)) assert.ok(keys.has(k), k); });
 test('bij elke boss staat waar je begint en wat je daarna doet', () => {
   for (const b of RS3_BOSSES) {

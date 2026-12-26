@@ -1,4 +1,6 @@
 // Eerste start (nieuw ontwerp): je naam, je account dat oplicht, waar je zin in hebt, en meteen een eerste stap die bij je past.
+import { nextBoss } from '../../lib/home.js';
+import { quickJudge } from '../../lib/bossprep.js';
 import { useEffect, useMemo, useState } from 'react';
 import { useApp, acctKey } from '../../lib/store.jsx';
 import { playerApi, useAsync } from '../../lib/api.js';
@@ -35,22 +37,22 @@ export default function Welcome() {
   const [pick, setPick] = useState(() => kept().pick || 'rs3'), [names, setNames] = useState(() => ({ rs3: '', osrs: '', ...(kept().names || {}) }));
   const [state, setState] = useState(null), [step, setStep] = useState('naam'), [marks, setMarks] = useState({}), [want, setWant] = useState(null), [bank, setBank] = useState(null);
   const games = pick === 'both' ? ['rs3', 'osrs'] : [pick], game = games[0], n = names[game]?.trim(), p = state?.data, need = !!p && game === 'rs3' && open && !closed;
-  const qs = useAsync(() => rs3Data('quests'), [need], { enabled: need }), train = useTraining(need ? 'rs3' : null), book = usePriceBook(step === 'bank' ? 'rs3' : null);
+  const qs = useAsync(() => rs3Data('quests'), [need], { enabled: need }), wikiPrep = useAsync(() => rs3Data('prep'), [need], { enabled: need }), train = useTraining(need ? 'rs3' : null), book = usePriceBook(step === 'bank' ? 'rs3' : null);
   const known = p?.quests || (Object.keys(marks).length ? marks : null);
   const lv = useMemo(() => Object.fromEntries((p?.skills || []).filter((s) => s.name !== 'Overall').map((s) => [s.name, s.level])), [p]);
   const plans = useMemo(() => {
     if (!need) return null;
     const out = {}, q = qs.data && known ? questPlanFor({ player: p, questMap: known, quests: qs.data.quests })?.route?.[0] : null;
     if (q) { const j = q.jumps.filter((x) => x.to > x.from); out.quest = { img: q.im ? wikiFile('rs3', q.im) : null, when: questTime(q.len), name: q.n, text: j.length > 1 ? `Je ${j[0].skill} gaat van ${j[0].from} naar ${j[0].to}, en je ${j[1].skill} van ${j[1].from} naar ${j[1].to}.` : j.length ? `Je ${j[0].skill} gaat van ${j[0].from} naar ${j[0].to}.` : 'Je kunt meteen beginnen.', b: 'Laat de stappen zien', to: `#/quests/${encodeURIComponent(q.n)}` }; }
-    const b = bossPlanFor({ player: p, levels: lv, questMap: known, stored: [], manual: null, ach: null })?.next;
-    if (b) { const s = bossScene(b.b.key), ok = b.status === 'open'; out.boss = { img: s.img, fig: s.fig, when: Math.max(lv.Attack || 1, lv.Ranged || 1, lv.Magic || 1, lv.Necromancy || 1) >= 70 ? 'Een boss voor jou' : 'Je eerste boss', name: bossName(b.b), text: ok ? 'Je levels zijn hoog genoeg om erheen te gaan.' : out.quest ? `Daar moet je sterker voor zijn. ${out.quest.name} is een goede eerste stap.` : 'Daar moet je eerst sterker voor worden.', b: ok ? 'Help me voorbereiden' : 'Zo word je sterk genoeg', to: `#/bosses/${b.b.key}` }; }
+    const nx = wikiPrep.data || wikiPrep.error ? nextBoss(bossPlanFor({ player: p, levels: lv, questMap: known, stored: [], manual: null, ach: null })?.list, wikiPrep.data ? (x) => quickJudge(x, wikiPrep.data.bosses?.[x.b.key] || null, lv) : null) : null, b = nx?.x;
+    if (b) { const s = bossScene(b.b.key), ok = nx.ok; out.boss = { img: s.img, fig: s.fig, when: Math.max(lv.Attack || 1, lv.Ranged || 1, lv.Magic || 1, lv.Necromancy || 1) >= 70 ? 'Een boss voor jou' : 'Je eerste boss', name: bossName(b.b), text: ok ? 'Je levels zijn hoog genoeg om erheen te gaan.' : out.quest ? `Daar moet je sterker voor zijn. ${out.quest.name} is een goede eerste stap.` : 'Daar moet je eerst sterker voor worden.', b: ok ? 'Help me voorbereiden' : 'Zo word je sterk genoeg', to: `#/bosses/${b.b.key}` }; }
     if (train.data) {
       const l = GAMES.rs3.skills.filter((s) => !COMBAT.has(s)).map((s) => { const x = p.skills.find((k) => k.name === s), t = x && trainNow(fine(s, train.data.skills?.[s]?.methods || []), { skill: s, level: x.level, xp: x.xp, levels: lv, quests: known || undefined }); return t?.m && t.hours >= 0.2 && t.to > x.level ? { s, t } : null; }).filter(Boolean).sort((a, z) => a.t.hours - z.t.hours);
       const x = l.find((y) => y.s === 'Mining' && y.t.hours < 12) || l[0];
       if (x) { const a = artOf(x.s, x.t.m), s = skillScene(x.s), w = x.t.m.where && x.t.m.where !== 'n.v.t.' ? `${x.t.m.where.charAt(0).toUpperCase()}${x.t.m.where.slice(1)}` : ''; out.skill = { img: a.bg ? wikiFile('rs3', a.bg) : s?.img, fig: a.fig ? wikiFile('rs3', a.fig) : null, when: `Ongeveer ${fmtHours(x.t.hours)}`, name: `${x.s} naar ${x.t.to}`, text: `${x.t.m.title}${w ? `. ${w}` : ''}.`, b: 'Breng me erheen', to: `#/skills/${x.s}` }; }
     }
     return out;
-  }, [need, qs.data, train.data, p, lv, known]);
+  }, [need, qs.data, train.data, p, lv, known, wikiPrep.data, wikiPrep.error]);
   useEffect(() => { if (!open || closed) return undefined; document.body.style.overflow = 'hidden'; return () => { document.body.style.overflow = ''; }; }, [open, closed]);
   useEffect(() => { try { sessionStorage.setItem('tick.wl', JSON.stringify({ pick, names })); } catch { /* geen opslag */ } }, [pick, names]);
   if (!open || closed) return null;

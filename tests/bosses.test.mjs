@@ -26,7 +26,7 @@ test('ladder: eisen, kills, immuniteit en de volgende boss', () => {
   const l = ladder({ levels, tally: [{ name: 'Giant moles', n: 3 }], questDone: (q) => (q === 'The Spirit of War' ? true : false) });
   assert.equal(by(l, 'mole').status, 'done');
   assert.equal(by(l, 'graardor').status, 'locked');
-  assert.deepEqual(by(l, 'graardor').miss, ['Strength 70']);
+  assert.deepEqual(by(l, 'graardor').miss, ['Strength 70', 'Troll Stronghold']);
   assert.equal(by(l, 'rex').immune, true);
   assert.equal(l.next.b.key, 'hermod');
   // Zonder de quest is Hermod dicht en is de eerstvolgende open boss aan de beurt

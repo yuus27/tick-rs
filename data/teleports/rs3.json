@@ -131,7 +131,11 @@
 "y": 3311,
 "plane": 0,
 "cast": 10,
-"req": {},
+"req": {
+"quests": [
+"Visions of Havenhythe"
+]
+},
 "note": "Werkt als je deze lodestone hebt geactiveerd"
 },
 {
@@ -156,6 +160,22 @@
 "x": 3213,
 "y": 2954,
 "plane": 0,
+"cast": 10,
+"req": {
+"quests": [
+"Desert Treasure"
+]
+},
+"note": "Werkt als je deze lodestone hebt geactiveerd"
+},
+{
+"id": "lode_city_of_um",
+"kind": "lodestone",
+"name": "City of Um lodestone",
+"x": 1083,
+"y": 1768,
+"plane": 0,
+"mapId": 742,
 "cast": 10,
 "req": {},
 "note": "Werkt als je deze lodestone hebt geactiveerd"

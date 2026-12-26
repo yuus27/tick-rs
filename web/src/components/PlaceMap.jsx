@@ -4,6 +4,9 @@ import { useApp } from '../lib/store.jsx';
 import { useTravel } from '../lib/useTravel.js';
 import { wayTo } from '../lib/mapplaces.js';
 import { mapHref } from '../lib/map.js';
+import { lodePlan } from '../../../server/shared/lodestones.js';
+import { direction } from '../lib/mapplaces.js';
+import { href } from '../lib/router.js';
 import ClueMap from './ClueMap.jsx';
 
 // route: vaste route van een boss (server/shared/bossroutes.js), met snellere manieren en de plek binnen
@@ -30,12 +33,22 @@ export default function PlaceMap({ p, name, way: text, title = 'Zo kom je er', r
       <ClueMap bare game={game} points={points} links={links} mapId={p.mapId ?? -1} plane={p.mapId > 0 ? p.plane || 0 : 0} fitKey={`${p.x},${p.y},${a?.label || ''}`} />
       <div className="pm-side">
         <h2 className="h">{title}</h2>
+        {own && <NoLode from={from} />}
         <ol>{steps.map((s, i) => <li key={s}><i>{i + 1}</i><span>{s}</span></li>)}</ol>
         <Faster route={route} />
         <div className="row wrap" style={{ gap: 10 }}><a className="btn primary" href={mapHref({ ...p, mapId: p.mapId ?? -1, zoom: 2, label })} data-big="">Open de grote kaart</a>{route?.inside && <a className="btn" href={mapHref({ ...route.inside, zoom: 2, label: name })}>Kaart van binnen</a>}</div>
       </div>
     </section>
   );
+}
+
+// Begint de route bij een lodestone die je nog niet hebt, dan zegt tick. hoe je eerst daar komt
+function NoLode({ from }) {
+  const { teleports, ctx } = useTravel();
+  const l = from && ctx.lodestones ? teleports.find((t) => t.name === from.name) : null;
+  if (!l || ctx.lodestones.has(l.id)) return null;
+  const r = lodePlan(teleports.filter((t) => t.kind === 'lodestone'), [...ctx.lodestones], ctx.questOf).find((x) => x.l.id === l.id);
+  return <p className="pm-info" role="note"><b>De {r.name} lodestone heb je nog niet.</b> {r.ok === false ? `Daar heb je ${r.quest} voor nodig.` : r.how ? `${r.how}.` : r.near ? `Loop ${r.near.dist} tegels naar het ${direction(r.near.l, r.l)} vanaf ${r.near.name}.` : ''} <a href={href('lodestones')}>Je lodestones</a></p>;
 }
 
 // Snellere manieren en wat je vooraf moet weten
@@ -56,6 +69,7 @@ export function PlaceSteps({ route, where, title = 'Zo kom je er' }) {
     <section className="pm bare" aria-label={title}>
       <div className="pm-side">
         <h2 className="h">{title}</h2>
+        {route.from && <NoLode from={route.from} />}
         {steps.length ? <ol>{steps.map((s, i) => <li key={s}><i>{i + 1}</i><span>{s}</span></li>)}</ol> : <p style={{ margin: 0 }}>{`Hier vind je hem: ${where}.`}</p>}
         <Faster route={route} />
       </div>

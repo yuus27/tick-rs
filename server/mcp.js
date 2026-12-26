@@ -5,6 +5,7 @@
 // Met een aparte schakelaar (standaard uit) mag de AI ook dingen TOEVOEGEN: een doel, een watchlist-item,
 // een flip, een afgevinkte stap, een pin, een sessie of RS3-vinkjes. Nooit verwijderen; de app toont elke
 // wijziging met "ongedaan maken" en houdt een logboek bij. Plus snelle vragen (prompts) voor Claude Desktop.
+import { lodesOf } from './shared/lodestones.js';
 import fs from 'node:fs/promises';
 import fss from 'node:fs';
 import path from 'node:path';
@@ -1108,7 +1109,7 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
         }
         if (a.kind === 'lodestones') {
           const { key } = acctOf(await settings(), 'rs3');
-          const ids = ((await storeRead('lodestones')) || {})[key];
+          const ids = lodesOf(((await storeRead('lodestones')) || {})[key], await playerOf('rs3').then((p) => p.player?.achIds).catch(() => null));
           const tp = await local('/api/rs3/teleports').catch(() => null);
           const lodes = (tp?.teleports || []).filter((t) => t.kind === 'lodestone');
           if (!Array.isArray(ids)) return { kind: 'lodestones', data: null, note: `The user has not filled in their lodestones; tick. assumes all ${lodes.length} are unlocked.` };
@@ -1120,7 +1121,7 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
           const w = (await storeRead('wealth'))?.[key];
           if (!w || w.cash == null) return { kind: 'wealth', data: null, note: 'The user has not entered their cash in tick. yet (Wealth page). set_cash can start it.' };
           const since = (w.adj || []).filter((x) => (x.t || 0) > (w.cashAt || 0));
-          return { kind: 'wealth', data: { cash: w.cash, cashEnteredAt: new Date(w.cashAt || 0).toISOString(), changesSince: since.slice(-40).map((x) => ({ amount: x.amt, note: x.note || (x.src === 'ge' ? `GE ${x.side} ${x.qty}x ${x.name}` : null), source: x.src, at: new Date(x.t).toISOString() })), changesTotal: since.reduce((s2, x) => s2 + (x.amt || 0), 0), geSync: !!w.ge?.on, holdings: w.holdings || [] }, note: 'Flips from the journal after cashEnteredAt also add to cash (unless GE-sync is on). tick. values holdings at the instant-sell price after tax.' };
+          return { kind: 'wealth', data: { cash: w.cash, cashEnteredAt: new Date(w.cashAt || 0).toISOString(), changesSince: since.slice(-40).map((x) => ({ amount: x.amt, note: x.note || (x.src === 'ge' ? `GE ${x.side} ${x.qty}x ${x.name}` : null), source: x.src, at: new Date(x.t).toISOString() })), changesTotal: since.reduce((s2, x) => s2 + (x.amt || 0), 0), geSync: !!w.ge?.on, restOfBank: w.other > 0 ? w.other : undefined, bankCountedAt: w.count?.t ? new Date(w.count.t).toISOString() : undefined, holdings: w.holdings || [] }, note: 'Flips from the journal after cashEnteredAt also add to cash (unless GE-sync is on). tick. values holdings at the instant-sell price after tax. restOfBank = GE value of everything else in the bank from the last bank count; total wealth = cash + changes + holdings + restOfBank.' };
         }
         const key = { goals: 'goals', watchlist: 'watchlist', flips: 'journal', sessions: 'sessions' }[a.kind];
         if (!key) throw new Error('Onbekend soort data');
@@ -1164,7 +1165,7 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
       name: 'rs3_bosses',
       title: 'RS3 boss ladder',
       description: "RS3 bosses for this account: the next one to try, what is missing for others, average gp per kill. Pass boss for one boss: is the user ready, gear, drops, collection log, how to get there.",
-      inputSchema: { type: 'object', properties: { boss: { type: 'string', description: 'E.g. "Giant mole".' }, status: { type: 'string', enum: ['ready', 'locked', 'done', 'all'], description: 'Default: not defeated yet.' }, limit: { type: 'integer', minimum: 1, maximum: 40, default: 10 } } },
+      inputSchema: { type: 'object', properties: { boss: { type: 'string', description: 'E.g. "Giant mole".' }, status: { type: 'string', enum: ['ready', 'too_weak', 'locked', 'done', 'all'], description: 'Default: not defeated yet.' }, limit: { type: 'integer', minimum: 1, maximum: 40, default: 10 } } },
       async run(a) {
         const { player } = await playerOf('rs3');
         const A = await loadAi();
@@ -1351,7 +1352,7 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
         const [mp, tp] = await Promise.all([local(`/api/${game}/mappoints`), local(`/api/${game}/teleports`).catch(() => null)]);
         const s = await settings();
         const rsn = String(s[`${game}Name`] || '').trim().toLowerCase();
-        const lodes = game === 'rs3' ? (await storeRead('lodestones'))?.[`${game}:${rsn}`] : null;
+        const lodes = game === 'rs3' ? lodesOf((await storeRead('lodestones'))?.[`${game}:${rsn}`], await playerOf('rs3').then((p) => p.player?.achIds).catch(() => null)) : null;
         const out = [];
         for (const p of mp.points || []) {
           const ic = mp.icons?.[p[0]] || {};

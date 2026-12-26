@@ -1,5 +1,6 @@
 // Rekenfuncties van tick. voor de AI-koppeling (MCP). Dezelfde code als in de app zelf,
 // gebundeld voor Node met een virtuele DOM (happy-dom) in plaats van de browser.
+import { lodesOf, lodePlan } from '../shared/lodestones.js';
 import { bossRoute } from '../shared/bossroutes.js';
 import { Window } from 'happy-dom';
 import { GAMES } from '../../web/src/lib/games.js';
@@ -15,14 +16,15 @@ import { necroOverview, missingText, NECRO_LINE_KEYS } from '../../web/src/lib/r
 import { inkCalc, INKS_PER_HOUR, activeLimits } from '../../web/src/lib/rs3ink.js';
 import { slayerCompare, missingLabel, SLAYER_MASTERS, DEFAULT_MASTER, DEFAULT_SKIP_COST } from '../../web/src/lib/rs3slayer.js';
 import { rs3Data, gePrice, recipeCost, usagePerHour, methodsFor, cheapestPath, perItem, researchFactor, usable } from '../../web/src/lib/rs3cost.js';
-import { enrichGear, gearPlan, gearUpkeep, GEAR_SLOTS } from '../../web/src/lib/rs3gear.js';
+import { ownedBest, betterNow } from '../../web/src/lib/gearset.js';
+import { enrichGear, gearPlan, gearUpkeep, GEAR_SLOTS, scoreOf } from '../../web/src/lib/rs3gear.js';
 import { forgingPlan } from '../../web/src/lib/rs3smith.js';
 import { parseSteps, stepsFromPath, editSteps } from '../../web/src/lib/goals.js';
 export { parseSteps, editSteps };
 import { restoreMap, bestHotspots, restoreList, collectionsFor } from '../../web/src/lib/rs3arch.js';
 import { judgeAch } from '../../web/src/lib/rs3ach.js';
 import { searchClues, parseCoords, coordToTile, fmtCoords } from '../../web/src/lib/clues.js';
-import { timeline, compare, records, wealthBetween, goalsBetween, dropsBetween, threeWay } from '../../web/src/lib/progress.js';
+import { timeline, compare, records, earnedBetween, countedBetween, goalsBetween, dropsBetween, threeWay } from '../../web/src/lib/progress.js';
 import { kindOf, dropItem, killTally, mergeLog } from '../../web/src/lib/advlog.js';
 import { snapshot, diff as sessionDiff } from '../../web/src/lib/session.js';
 import { loadPriceBook, priceOf } from '../../web/src/lib/pricebook.js';
@@ -31,13 +33,16 @@ import { skillMax } from '../../web/src/lib/games.js';
 
 import { questPlanFor, bossPlanFor } from '../../web/src/lib/rs3plans.js';
 import { bossName, bossValue, RS3_BOSSES, BOSS_TIERS } from '../../web/src/lib/bosses.js';
+import { wealthNow } from '../../web/src/lib/wealth.js';
+import { addReal, loadTables, methodOk, worth, gpOf } from '../../web/src/lib/realprofit.js';
 import * as Prep from '../../web/src/lib/bossprep.js';
+import { bossBoard, nextOf, nextSteps } from '../../web/src/lib/bossboard.js';
 import { questHours } from '../../web/src/lib/questroute.js';
 import { sortTitles, titleParts } from '../../web/src/lib/titles.js';
 import { titleFacts, collFacts } from '../../web/src/lib/bossproof.js';
 import { mentioned, ownItems, otherItems, priceMoves } from '../../web/src/lib/patch.js';
 import { timeseries } from '../../web/src/lib/market.js';
-import { SKILL_SPOTS, spotLabel, wayTo, spotsNear, bestResource, placeName } from '../../web/src/lib/mapplaces.js';
+import { SKILL_SPOTS, spotLabel, wayTo, spotsNear, bestResource, placeName, direction } from '../../web/src/lib/mapplaces.js';
 import { focusSkill } from '../../web/src/lib/focus.js';
 import { skillView, virtualOn } from '../../web/src/lib/vlevels.js';
 import { stepDone } from '../../web/src/lib/goals.js';
@@ -62,6 +67,19 @@ export async function questPointsOf(game, player) {
 }
 
 // ---------- money-making ----------
+const REAL = { ok: 'reliable', limit: 'reliable, but the 4-hour buy limit runs out first', supply: 'too few inputs traded for a full hour', demand: 'sells slowly', cash: 'too expensive for the user\'s cash for a full hour', luck: 'gamble: profit comes from a rare drop', unsold: 'nobody bought this in the last hour', nosupply: 'inputs are not for sale right now', loss: 'loses money at current prices' };
+async function cashOf(ctx, book) {
+  const [w, journal] = await Promise.all([storeGet('wealth'), storeGet('journal')]), mine = (w || {})[ctx.akey];
+  return mine?.cash != null ? Math.max(0, wealthNow(mine, journal || [], 'rs3', ctx.akey, ctx.settings, book).cashNow) : null;
+}
+async function realMethods(judged, player) {
+  const ctx = await ctxOf('rs3', player), book = await loadPriceBook('rs3');
+  const plan = await bossPlan(ctx, player).catch(() => null), J = plan ? await bossJudge(ctx, player, plan, book).catch(() => null) : null;
+  const cash = await cashOf(ctx, book), titles = judged.filter((m) => methodOk(m) && m.title).sort((a, b) => b.profit - a.profit).slice(0, 80).map((m) => m.title);
+  const list = addReal(judged, { tables: await loadTables(titles), book, cash, taxPct: Number(ctx.settings?.rs3TaxPct ?? 2), weak: new Set(J ? [...J.board.later, ...J.board.locked].map((y) => y.x.b.key) : []) });
+  return { list, cash };
+}
+
 export async function moneyMaking(game, player, { members = null, limit = 10, includeStretch = true } = {}) {
   const cfg = GAMES[game];
   const levels = levelsOf(player);
@@ -77,11 +95,15 @@ export async function moneyMaking(game, player, { members = null, limit = 10, in
   const judged = methods.map((m) => judgeMethod(m, det[m.title], levels, questMap))
     .filter((m) => m.profit > 0)
     .filter((m) => members == null || m.members == null || m.members === members);
-  const pick = (st) => judged.filter((m) => st.includes(m.status)).sort((a, b) => b.profit - a.profit);
+  // RS3: wat houd je echt over, met je cash, de buy limit en de handel van het laatste uur? En kun je de boss eigenlijk aan?
+  const real = game === 'rs3' ? await realMethods(judged, player).catch(() => null) : null;
+  const all = real?.list || judged, gp = (m) => gpOf(m);
+  const pick = (st) => all.filter((m) => st.includes(m.status) && !m.hardBoss && worth(m.real)).sort((a, b) => gp(b) - gp(a));
   const fmt = (m) => ({
     method: m.name,
     wikiPage: m.title,
     profitPerHour: m.profit,
+    realistic: m.real ? { profit: m.real.gp, minutesOfWork: Math.max(1, Math.round(m.real.hours * 60)), upfrontCost: m.real.cost, shareOfCashPct: m.real.share != null ? Math.round(m.real.share * 100) : undefined, verdict: REAL[m.real.state], limitedBy: m.real.limit ? `${m.real.limit.n || 'cash'}: ${Math.round(m.real.limit.have)} available, ${Math.round(m.real.limit.need)} needed for a full hour` : undefined } : undefined,
     status: m.status,
     members: m.members,
     category: m.category,
@@ -90,10 +112,12 @@ export async function moneyMaking(game, player, { members = null, limit = 10, in
     missingRecommendedQuests: m.missRecQuests?.length ? m.missRecQuests : undefined,
   });
   return {
-    note: 'status "ok" = you meet the required and recommended levels/quests; "stretch" = requirements met but a few recommended levels short; "unverified" = requirements could not be read from the wiki.',
+    note: 'status "ok" = you meet the required and recommended levels/quests; "stretch" = requirements met but a few recommended levels short; "unverified" = requirements could not be read from the wiki.' + (game === 'rs3' ? ' profitPerHour is the wiki figure on paper. Use "realistic": what the user can really make in at most one hour of work, given their cash, buy limits and the GE trades of the last hour.' : ''),
     canDoNow: pick(['ok']).slice(0, limit).map(fmt),
     almost: includeStretch ? pick(['stretch']).slice(0, Math.ceil(limit / 2)).map(fmt) : undefined,
     unverified: pick(['unverified']).slice(0, 5).map(fmt),
+    cash: real ? real.cash ?? 'unknown: the user has not filled in cash' : undefined,
+    skipped: real ? all.filter((m) => methodOk(m) && (m.hardBoss || !worth(m.real))).sort((a, b) => b.profit - a.profit).slice(0, 6).map((m) => ({ method: m.name, profitOnPaper: m.profit, why: m.hardBoss ? `the user can not beat ${bossName(m.hardBoss)} yet` : REAL[m.real.state] })) : undefined,
     source: `${cfg.wikiBase}/w/Money_making_guide`,
   };
 }
@@ -234,7 +258,7 @@ async function ctxOf(game, player) {
   const akey = `${game}:${rsn.toLowerCase()}`;
   let questMap = player?.quests || null;
   if (!questMap) questMap = ((await storeGet('quests')) || {})[rsn ? akey : game] || {};
-  return { settings, rsn, akey, questMap, levels: levelsOf(player) };
+  return { settings, rsn, akey, questMap, levels: levelsOf(player), achIds: player?.achIds || null };
 }
 
 // ---------- gear-advies ----------
@@ -272,17 +296,24 @@ export async function rs3GearAdvice(player, { style = null, armour = null, sourc
     upkeepPerHour: x.upkeep ? { gp: r0(x.upkeep.gp), how: x.upkeep.how } : undefined,
     degrades: x.dg && !x.upkeep ? x.dg : undefined,
   });
+  // Wat de gebruiker zelf al heeft: dan nooit "koop dit" voor iets wat hij draagt
+  const logged = ((await storeGet('rs3log')) || {})[ctx.akey] || {}, owned = new Set([...(logged.own || []), ...(logged.necroCrafted || [])]), cash = await cashOf(ctx, book).catch(() => null);
+  const mine = ownedBest(d.items, st, owned, (it) => { const e = enriched.find((x) => x.n === it.n); return !e || !e.missing.some((m) => m.skill); }, saved.wear?.[st]);
+  const better = betterNow(plan, mine, st), scoreMine = (k) => (mine[k] ? scoreOf(mine[k], st) : null);
+  const buy = (x) => (x && x.cost != null && cash != null ? { shareOfCashPct: cash > 0 ? Math.round((x.cost / cash) * 100) : null, affordable: x.cost <= cash } : {});
   const want = Array.isArray(slots) && slots.length ? GEAR_SLOTS.filter((k) => slots.includes(k)) : GEAR_SLOTS;
-  const out = want.filter((k) => plan[k]).map((k) => ({ slot: SLOT_NAMES[k], slotId: k, bestNow: fmt(plan[k].now), ...(plan[k].budget ? { budgetPick: fmt(plan[k].budget) } : {}), nextUpgrades: plan[k].ups.map(fmt) }));
+  const out = want.filter((k) => plan[k]).map((k) => ({ slot: SLOT_NAMES[k], slotId: k, userHas: mine[k]?.n || (owned.size ? 'nothing ticked off for this slot' : 'unknown'), alreadyBest: mine[k] && plan[k].now ? scoreMine(k) >= plan[k].now.score : undefined, bestNow: plan[k].now && { ...fmt(plan[k].now), ...buy(plan[k].now), owned: owned.has(plan[k].now.n) || undefined }, ...(plan[k].budget && !(mine[k] && scoreMine(k) >= plan[k].budget.score) ? { budgetPick: fmt(plan[k].budget) } : {}), nextUpgrades: plan[k].ups.filter((x) => !owned.has(x.n) && !(mine[k] && x.score <= scoreMine(k))).map((x) => ({ ...fmt(x), ...buy(x) })) }));
   // Je PvM-set (zelf gekozen op de PvM-pagina) en wat die per uur kost
   const pvm = (saved.pvmSet || []).map((n) => { const c = usagePerHour(d.usage[n], book, { inv }); return { item: n, upkeepPerHour: c?.gp ? r0(c.gp) : 0, how: c?.how }; });
   return {
     style: st, armour: ar, sourcesOn: Object.keys(srcOn).filter((k) => srcOn[k]), onlyWhatICanMake: only,
     weapons: up.two != null || up.dual != null ? `best now: ${up.useTwo ? 'two-handed' : 'dual-wield'} (2h damage ${r0(up.two) ?? '–'}, dual ${r0(up.dual) ?? '–'})` : undefined,
     currentSetUpkeepPerHour: up.upkeep ? { gp: r0(up.upkeep.gp), items: up.upkeep.parts } : 0,
+    cash: cash ?? 'unknown: the user has not filled in cash',
+    buyNow: better == null ? 'unknown: the user has not ticked off enough gear in tick.' : better.length ? better.map((x) => ({ slot: SLOT_NAMES[x.slot], item: x.it.n, replaces: x.from?.n, cost: x.cost != null ? r0(x.cost) : undefined, ...(x.cost != null && cash > 0 ? { shareOfCashPct: Math.round((x.cost / cash) * 100), advice: x.cost > cash ? 'too expensive' : x.cost > cash / 2 ? 'better wait: more than half of the cash' : 'fits the budget' } : {}) })) : 'Nothing: the user already wears the best gear they can wear in this style.',
     slots: out,
     pvmSet: pvm.length ? { items: pvm, totalPerHour: pvm.reduce((a, x) => a + x.upkeepPerHour, 0) } : undefined,
-    note: '"bestNow" = the best item for this slot you can wear now (levels and quests). "budgetPick" = nearly as good (at most 10 tiers lower) for less than half the price, when bestNow is expensive. "nextUpgrades" = up to three tiers above it, the cheapest per tier. Costs: GE price, coin shop or materials at GE price, whichever is cheapest among the enabled sources. Upkeep per hour uses the wiki\'s Module:UsageCost (average fight, 1,800 charges/hour; divine charges with the research for the user\'s Invention level). Settings default to what the user picked on tick.\'s Gear page.',
+    note: '"buyNow" is the short answer; never tell the user to buy what "userHas" already covers. "bestNow" = the best item for this slot you can wear now (levels and quests). "budgetPick" = nearly as good (at most 10 tiers lower) for less than half the price, when bestNow is expensive. "nextUpgrades" = up to three tiers above it, the cheapest per tier. Costs: GE price, coin shop or materials at GE price, whichever is cheapest among the enabled sources. Upkeep per hour uses the wiki\'s Module:UsageCost (average fight, 1,800 charges/hour; divine charges with the research for the user\'s Invention level). Settings default to what the user picked on tick.\'s Gear page.',
     source: 'RuneScape Wiki (infobox_bonuses, recipe, dropsline, storeline, quest_rewards, usage_cost), GE prices',
   };
 }
@@ -479,7 +510,8 @@ export async function progressCompare(game, player, { period = 'week' } = {}) {
     levels: { now: c.levels.cur, prevSameMoment: c.levels.soFar, prevFull: c.levels.prev },
     quests: { now: c.quests.cur, prevSameMoment: c.quests.soFar, prevFull: c.quests.prev },
     playtimeMinutes: { now: Math.round((c.play.cur || 0) / 60e3), prevSameMoment: Math.round((c.play.soFar || 0) / 60e3), prevFull: Math.round((c.play.prev || 0) / 60e3) },
-    netWorthChange: w?.hist?.length ? (({ cur, soFar, prev }) => ({ now: cur, prevSameMoment: soFar, prevFull: prev }))(three((a, b) => wealthBetween(w.hist, a, b))) : undefined,
+    netWorthChange: w?.hist?.length ? (({ cur, soFar, prev }) => ({ now: cur, prevSameMoment: soFar, prevFull: prev }))(three((a, b) => earnedBetween(w, a, b))) : undefined,
+    onlyCountedNotEarned: w?.hist?.length ? r0(three((a, b) => countedBetween(w, a, b)).cur || 0) || undefined : undefined,
     goalsReached: (({ cur, soFar, prev }) => ({ now: cur, prevSameMoment: soFar, prevFull: prev }))(three((a, b) => goalsBetween(mine, a, b))),
     drops: log ? (({ cur, soFar, prev }) => ({ now: cur, prevSameMoment: soFar, prevFull: prev }))(three((a, b) => dropsBetween(log, a, b, kindOf, dropItem, (n) => priceOf(book, n)?.price ?? null))) : undefined,
     xpPerSkill: c.perSkill.filter((s2) => s2.cur || s2.prev).slice(0, 12).map((s2) => ({ skill: s2.skill, now: s2.cur, prevFull: s2.prev })),
@@ -578,7 +610,7 @@ const LODE_NOTE = 'The user has not filled in their lodestones, so every lodesto
 // Teleports en eisen van het account (node-versie van web/src/lib/useTravel.js)
 async function travelCtx(ctx) {
   const [tp, lodes] = await Promise.all([getJSON('/api/rs3/teleports', 24 * 3600e3).catch(() => null), storeGet('lodestones')]);
-  const mine = (lodes || {})[ctx.akey];
+  const mine = lodesOf((lodes || {})[ctx.akey], ctx.achIds);
   const known = Object.keys(ctx.questMap || {}).length > 0;
   return {
     teleports: tp?.teleports || [],
@@ -590,11 +622,12 @@ const fmtWay = (w) => (!w ? undefined : w.island
   ? { island: w.island.name, note: w.island.text }
   : { teleport: w.t.name, distanceTiles: w.dist, direction: DIR[w.dir] || undefined });
 
+const LODE_HOW = (r) => (r.quest && r.ok === false ? `Needs the quest ${r.quest}${r.part ? ' (started is enough)' : ''}.` : r.how ? `How: ${r.how}.` : r.near ? `Walk ${r.near.dist} tiles ${DIR[direction(r.near.l, r.l)]} from the ${r.near.name} lodestone.` : 'Walk there to activate it.');
 // Route naar een boss: dezelfde stappen als op zijn pagina
 const bossWay = (r, tr) => {
-  const x = bossRoute(r.b, r.status === 'done');
+  const x = bossRoute(r.b, r.status === 'done'), lode = x.from && tr.teleports.find((t) => t.name === x.from.name), locked = lode && tr.req.lodestones && !tr.req.lodestones.has(lode.id);
   return {
-    startAt: x.from ? x.from.name : undefined, howToGetThere: x.steps.length ? x.steps.join('. ') : undefined,
+    startAt: x.from ? x.from.name : undefined, startLodestoneLocked: locked ? `The user has not activated the ${x.from.name} yet. ${LODE_HOW(lodePlan(tr.teleports.filter((t) => t.kind === 'lodestone'), [...tr.req.lodestones], tr.req.questOf).find((r) => r.l.id === lode.id))}` : undefined, howToGetThere: x.steps.length ? x.steps.join('. ') : undefined,
     fasterWays: x.fast.length ? x.fast.map(([n, t]) => `${n}: ${t}`) : undefined, goodToKnow: x.info || undefined,
     nearestTeleport: x.from == null ? fmtWay(wayTo(x.pin, tr.teleports, tr.req)) : undefined,
   };
@@ -620,21 +653,27 @@ export function matchBoss(q) {
   const exact = RS3_BOSSES.filter((b) => names(b).some((n) => n === t));
   return exact.length ? exact.slice(0, 1) : t.length < 3 ? [] : RS3_BOSSES.filter((b) => names(b).some((n) => n.includes(t)));
 }
+// Eén oordeel voor alle bosses: levels, Prayer, quests, life points en de gear die de gebruiker heeft afgevinkt (zoals useBossBoard in de app)
+async function bossJudge(ctx, player, plan, book) {
+  const [prep, gear, logs, gearCfg] = await Promise.all([rs3Data('prep').catch(() => null), rs3Data('gear').catch(() => null), storeGet('rs3log'), storeGet('gear')]);
+  if (!prep) return null;
+  const mine = (logs || {})[ctx.akey] || {}, owned = new Set([...(mine.own || []), ...(mine.necroCrafted || [])]);
+  const iron = ctx.settings?.acct?.rs3?.iron ?? player?.ironman ?? false, price = (n) => gePrice(book, n), cache = {};
+  const gearOf = (s) => (cache[s] ||= Prep.styleGear(gear, s, { levels: ctx.levels, questDone: (q) => questStatus(ctx.questMap, q) === 'done', price, cost: (r) => (book ? recipeCost(r, book) : { cost: 0, missing: (r.m || []).map(([n]) => n) }), upkeep: () => null }));
+  const judge = (x, prefer = null) => {
+    const p = prep.bosses?.[x.b.key] || null, options = Prep.styleOptions(x.b, p, ctx.levels), style = Prep.pickStyle(options, prefer), rec = Prep.recOf(x.b, p);
+    const items = gear ? gearOf(style) : null, doll = items ? Prep.gearDoll({ items, owned, rec, iron, level: Prep.styleLevel(ctx.levels, style), style }) : null;
+    return { p, options, style, rec, items, doll, a: Prep.assess({ x, prep: p, levels: ctx.levels, style, doll: doll || { weaponTier: null, armourTier: null, canWeapon: Prep.styleLevel(ctx.levels, style), canArmour: ctx.levels.Defence ?? 1 }, owned }) };
+  };
+  const board = bossBoard(plan.list, (x) => judge(x)), xp = Object.fromEntries((player?.skills || []).map((s) => [s.name, s.xp]));
+  return { prep, mine, iron, price, prefer: gearCfg?.rs3?.bossStyle || null, judge, board, next: nextOf(plan.list, board, (s) => xp[s]), steps: nextSteps(board, (s) => xp[s], 4), of: (x) => Object.entries(board).flatMap(([g, l]) => l.map((y) => ({ g, ...y }))).find((y) => y.x === x) };
+}
 // Boss prep: dezelfde beoordeling als op de bosspagina in tick.
-async function bossPrep(ctx, player, plan, x, drops, book, ev) {
-  const [prep, gear, logs, adv, gearCfg, ach] = await Promise.all([rs3Data('prep'), rs3Data('gear').catch(() => null), storeGet('rs3log'), storeGet('advlog'), storeGet('gear'), player?.achIds?.length ? rs3Data('ach').catch(() => null) : null]);
-  const p = prep?.bosses?.[x.b.key];
+async function bossPrep(ctx, player, plan, x, drops, J, ev) {
+  const p = J?.prep?.bosses?.[x.b.key];
   if (!p) return { note: 'No preparation data from the wiki right now.' };
-  const mine = (logs || {})[ctx.akey] || {};
-  const owned = new Set([...(mine.own || []), ...(mine.necroCrafted || [])]);
-  const iron = ctx.settings?.acct?.rs3?.iron ?? player?.ironman ?? false;
-  const price = (n) => gePrice(book, n);
-  const options = Prep.styleOptions(x.b, p, ctx.levels);
-  const style = Prep.pickStyle(options, gearCfg?.rs3?.bossStyle || null);
-  const rec = Prep.recOf(x.b, p);
-  const items = gear ? Prep.styleGear(gear, style, { levels: ctx.levels, questDone: (q) => questStatus(ctx.questMap, q) === 'done', price, cost: (r) => (book ? recipeCost(r, book) : { cost: 0, missing: (r.m || []).map(([n]) => n) }), upkeep: () => null }) : null;
-  const doll = items ? Prep.gearDoll({ items, owned, rec, iron, level: Prep.styleLevel(ctx.levels, style), style }) : null;
-  const a = Prep.assess({ x, prep: p, levels: ctx.levels, style, doll, owned });
+  const [adv, ach] = await Promise.all([storeGet('advlog'), player?.achIds?.length ? rs3Data('ach').catch(() => null) : null]);
+  const { mine, prep, iron, price } = J, { options, style, rec, items, doll, a } = J.judge(x, J.prefer);
   const u = items ? Prep.lootUpgrades({ items, drops: drops?.[x.b.key], log: p.log, doll, rec, ev, price }) : null;
   const stored = (adv || {})[ctx.akey] || [];
   const same = plan.list.filter((y) => y !== x && Prep.logKey(y.b.key) === Prep.logKey(x.b.key));
@@ -652,10 +691,12 @@ export async function rs3Bosses(player, { boss = null, status = null, limit = 10
   const ctx = await ctxOf('rs3', player);
   const [plan, data, book, tr] = await Promise.all([bossPlan(ctx, player), rs3Data('bosses').catch(() => null), loadPriceBook('rs3').catch(() => null), travelCtx(ctx)]);
   if (!plan) throw new Error('Geen levels bekend voor dit account.');
+  const J = await bossJudge(ctx, player, plan, book).catch(() => null);
   const value = (b) => bossValue(b, data?.bosses?.[b.key], (n) => gePrice(book, n));
   const why = (r) => (r.status === 'done' ? (r.least ? `at least ${r.kills} kills according to achievements` : r.kills ? `${r.kills} kills in the Adventurer's Log` : r.feat ? 'proven by achievements' : r.proof ? "a drop from this boss is in the Adventurer's Log" : 'ticked off in tick.') : undefined);
+  const stat = (r) => { const y = J?.of(r); return y ? { now: y.a?.verdict === 'check' ? 'ready_if_gear_ok' : 'ready', tight: 'tight', later: 'too_weak', locked: 'locked', done: 'done' }[y.g] : { open: 'unknown', locked: 'locked', done: 'done' }[r.status]; };
   const fmt = (r) => ({
-    boss: bossName(r.b), status: { open: 'ready', locked: 'locked', done: 'done' }[r.status], doneBecause: why(r),
+    boss: bossName(r.b), status: stat(r), whyThisStatus: r.status !== 'done' && J ? (({ a }) => [...a.no, ...a.soft].slice(0, 5).map((c) => `${c.title}: ${c.need ? `needs ${c.need}` : c.id === 'lp' ? `hardest hit ${c.hit}` : 'missing'}`))(J.of(r)) : undefined, doneBecause: why(r),
     tier: BOSS_TIERS[r.b.t], skillingBoss: r.b.skill ? true : undefined, groupBoss: r.b.team ? true : undefined, combatLevel: r.b.lv ?? undefined, lifePoints: r.b.lp ?? undefined,
     missing: r.miss.length ? r.miss : undefined, alsoNeeds: r.b.need || undefined,
     immuneToYourStyle: r.immune || undefined, onlyStyle: r.b.only || undefined,
@@ -672,18 +713,24 @@ export async function rs3Bosses(player, { boss = null, status = null, limit = 10
     };
   };
   const head = { bestStyle: `${plan.style} ${plan.styleLevel}`, defeated: `${plan.done}/${plan.list.length}` };
-  const note = `Tiers are from the RuneScape Wiki; the order inside a tier is tick.'s estimate. "ready" means no known level or quest is missing; it does not say the user's gear and skill are enough. gpPerKill = average from drop rates × GE prices.${tr.lodestonesKnown ? '' : ` ${LODE_NOTE}`}`;
+  const note = `Tiers are from the RuneScape Wiki; the order inside a tier is tick.'s estimate. status compares levels, Prayer, quests, life points and the gear the user ticked off with the wiki advice: ready, ready_if_gear_ok (gear not ticked off yet), tight (possible but risky), too_weak (may enter, not strong enough), locked. tick. cannot see how well the user knows the fight. gpPerKill = average from drop rates × GE prices.${tr.lodestonesKnown ? '' : ` ${LODE_NOTE}`}`;
   if (boss) {
     const hit = matchBoss(boss);
     if (!hit.length) throw new Error(`Onbekende boss "${boss}". Kies uit: ${RS3_BOSSES.map(bossName).join(', ')}.`);
     if (hit.length > 1) return { ambiguous: hit.map(bossName), note: 'More bosses match. Ask again with one of these names.' };
     const x = plan.list.find((r) => r.b.key === hit[0].key);
-    const preparation = await bossPrep(ctx, player, plan, x, data?.bosses, book, value(x.b).ev).catch(() => ({ note: 'Preparation data could not be loaded from the wiki right now.' }));
+    const preparation = await bossPrep(ctx, player, plan, x, data?.bosses, J, value(x.b).ev).catch(() => ({ note: 'Preparation data could not be loaded from the wiki right now.' }));
     return { ...head, ...full(x), preparation, note, source: 'RuneScape Wiki, GE prices' };
   }
-  const st = { ready: 'open', locked: 'locked', done: 'done' }[status];
-  const list = plan.list.filter((r) => (st ? r.status === st : status === 'all' ? true : r.status !== 'done')).slice(0, clip(limit, 1, 40, 10));
-  return { ...head, next: plan.next ? full(plan.next) : null, list: list.filter((r) => r !== plan.next || status).map(fmt), note, source: 'RuneScape Wiki, GE prices' };
+  const want = { ready: ['ready', 'ready_if_gear_ok', 'tight'], too_weak: ['too_weak'], locked: ['locked'], done: ['done'] }[status];
+  const list = plan.list.filter((r) => (want ? want.includes(stat(r)) : status === 'all' ? true : r.status !== 'done')).slice(0, clip(limit, 1, 40, 10));
+  const nx = J ? J.next : plan.next && { x: plan.next, ok: false };
+  return {
+    ...head, counts: J ? Object.fromEntries(['now', 'tight', 'later', 'locked', 'done'].map((k) => [{ now: 'ready', tight: 'tight', later: 'too_weak', locked: 'locked', done: 'done' }[k], J.board[k].length])) : undefined,
+    next: nx ? { ...full(nx.x), canDoNow: J ? nx.ok : 'unknown' } : null,
+    closestUnlocks: J?.steps.map((s) => ({ bosses: s.list.slice(0, 6).map((y) => bossName(y.x.b)), needs: [...s.skills.map((k) => `${k.skill} ${k.level}`), ...s.quests, ...Object.entries(s.gear).map(([k, t]) => `tier ${t} ${k}`)], xpToGo: r0(s.xp) })),
+    list: list.filter((r) => r !== nx?.x || status).map(fmt), note, source: 'RuneScape Wiki, GE prices',
+  };
 }
 
 // ---------- quest route ----------
@@ -856,7 +903,13 @@ export async function rs3Today(player, { minutes = null, focus = 'any' } = {}) {
     },
     bosses: async () => {
       const r = (await rs3Bosses(player, { limit: 1 })).next;
-      return r ? { boss: r.boss, gpPerKill: r.gpPerKill, alsoNeeds: r.alsoNeeds, where: r.where, startAt: r.startAt, howToGetThere: r.howToGetThere, nearestTeleport: r.nearestTeleport, why: 'first boss on the ladder the user has not defeated and has the known requirements for; tick. does not check gear or skill' } : { note: 'No boss left that the user has the known requirements for.' };
+      return r ? { boss: r.boss, gpPerKill: r.gpPerKill, alsoNeeds: r.alsoNeeds, where: r.where, startAt: r.startAt, howToGetThere: r.howToGetThere, nearestTeleport: r.nearestTeleport, canDoNow: r.canDoNow, status: r.status, stillNeeds: r.canDoNow ? undefined : r.whyThisStatus, why: r.canDoNow ? 'next boss the user is strong enough for (levels, gear, Prayer, quests)' : 'closest boss to train for; the user can NOT do it yet' } : { note: 'No boss left that the user has the known requirements for.' };
+    },
+    lodestone: async () => {
+      const tr = await travelCtx(ctx);
+      if (!tr.lodestonesKnown) return { note: LODE_NOTE };
+      const r = lodePlan(tr.teleports.filter((t) => t.kind === 'lodestone'), [...tr.req.lodestones], tr.req.questOf).find((x) => !x.have && x.ok !== false);
+      return r ? { lodestone: r.name, how: LODE_HOW(r) } : { note: 'Nothing to activate without another quest first.' };
     },
     goal: async () => {
       const g = closestGoal(await goalsP, { akey: ctx.akey, player, questMap: ctx.questMap, levels: ctx.levels, missing: (await plan.catch(() => null))?.missing });
@@ -875,7 +928,7 @@ export async function rs3Today(player, { minutes = null, focus = 'any' } = {}) {
     },
     money: async () => {
       const m = await moneyMaking('rs3', player, { limit: 3, includeStretch: false });
-      return m.canDoNow.length ? { methods: m.canDoNow.map((x) => ({ method: x.method, profitPerHour: x.profitPerHour, intensity: x.intensity })) } : { note: 'No verified method found; see money_making_for_me.' };
+      return m.canDoNow.length ? { methods: m.canDoNow.map((x) => ({ method: x.method, profitPerHour: x.profitPerHour, realistic: x.realistic, intensity: x.intensity })) } : { note: 'No verified method found; see money_making_for_me.' };
     },
   };
   const keys = Object.keys(parts);

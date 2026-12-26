@@ -6,7 +6,7 @@ export { SKILL_PLACES };
 export const PLACES = [
   { key: 'vandaag', label: 'Today', pages: [['', 'Overview'], ['goals', 'Goals'], ['play', 'Play now'], ['path', 'Pathway', 'osrs'], ['radar', { rs3: 'Unlocks', osrs: 'Unlock radar' }], ['progress', 'Progress'], ['sessions', 'Sessions'], ['wrapped', 'Wrapped']] },
   { key: 'geld', label: 'Money', pages: [['ge', 'GE-terminal'], ['market', 'Market radar'], ['patch', 'Patch impact', 'rs3'], ['wealth', 'Wealth'], ['money', 'Money making']] },
-  { key: 'avontuur', label: 'Adventure', pages: [['quests', 'Quests'], ['questroute', 'Quest route', 'rs3'], ['bosses', 'Boss ladder', 'rs3'], ['pvm', 'PvM'], ['gear', 'Gear'], ['map', 'Map'], ['clues', 'Clues', 'rs3'], ['diaries', { rs3: 'Achievements', osrs: 'Diaries' }], ['cape', 'Comp cape', 'rs3'], ['titles', 'Titles', 'rs3'], ['wiki', 'Wiki']] },
+  { key: 'avontuur', label: 'Adventure', pages: [['quests', 'Quests'], ['questroute', 'Quest route', 'rs3'], ['bosses', 'Boss ladder', 'rs3'], ['pvm', 'PvM'], ['gear', 'Gear'], ['map', 'Map'], ['lodestones', 'Lodestones', 'rs3'], ['clues', 'Clues', 'rs3'], ['diaries', { rs3: 'Achievements', osrs: 'Diaries' }], ['cape', 'Comp cape', 'rs3'], ['titles', 'Titles', 'rs3'], ['wiki', 'Wiki']] },
   { key: 'skills', label: 'Skills', pages: [['skills', 'All skills'], ['archaeology', 'Archaeology', 'rs3'], ['invention', 'Invention', 'rs3'], ['tools', 'Calculators']] },
 ];
 const COLORS = {

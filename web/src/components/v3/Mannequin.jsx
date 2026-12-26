@@ -6,7 +6,7 @@ import { useAsync } from '../../lib/api.js';
 import { usePriceBook } from '../../lib/pricebook.js';
 import { rs3Data, gePrice, recipeCost } from '../../lib/rs3cost.js';
 import { enrichGear, gearPlan, extraPlan, reqOf, fits, scoreOf, EXTRA, WEAPON, BONUS_IDX, usableHere } from '../../lib/rs3gear.js';
-import { ownedBest, weaponSlots, nextSet, setCost, setImage, CORE, DOLL } from '../../lib/gearset.js';
+import { ownedBest, weaponSlots, nextSet, betterNow, setCost, setImage, CORE, DOLL } from '../../lib/gearset.js';
 import { bestStyle } from '../../lib/bosses.js';
 import { questStatus } from '../../lib/wiki.js';
 import { useScene } from '../../lib/scene.js';
@@ -83,7 +83,7 @@ export default function Mannequin({ children }) {
       at[k] = mine[k] || (EXTRA.has(k) ? null : plan[k]?.now) || null;
       if (EXTRA.has(k) && k !== 'ammo') { const l = e.filter((x) => x.s === k), have = mine[k] ? by.get(mine[k].n) || { ...mine[k], bonus: mine[k].b?.[BONUS_IDX[style]] || 0, missing: [] } : null; plan[k] = extraPlan(l, levels, { have, cash }); }
     }
-    return { plan, mine, at, next: nextSet(e, at, style) };
+    return { plan, mine, at, next: nextSet(e, at, style), better: betterNow(plan, mine, style) };
   }, [data.data, book.data, style, armour, levels, questMap, owned, wear, cash]);
   useScene(skillScene(style === 'melee' ? 'Attack' : STYLES.find(([k]) => k === style)[1]) || placeScene('rs3', 'avontuur'));
   const empty = m && !CORE.some((k) => m.at[k]);
@@ -128,6 +128,8 @@ export default function Mannequin({ children }) {
   return (
     <div className="page mq">
       {pickers}
+      {m.better && <section className="mq-now">{!m.better.length ? <><h2>Koop nu even niets</h2><p>Je draagt al het beste wat je met je levels en quests in deze stijl mag dragen.{m.next ? ` De volgende stap is tier ${m.next.tier}.` : ''}</p></>
+        : <><h2>{m.better.length === 1 ? 'Eén stuk kan nu al beter' : `${m.better.length} stukken kunnen nu al beter`}</h2><ul>{m.better.slice(0, 4).map(({ slot, it, cost: c }) => { const pc = c != null && cash > 0 ? Math.round((c / cash) * 100) : null; return <li key={slot}><button type="button" onClick={() => { setView('nu'); setSel(slot); setChoose(false); }}><ItemImg name={it.n} /><b>{it.n}</b><span className={pc != null && pc > 50 ? 'down' : ''}>{c == null ? how(it) : `${short(c)} gp${pc != null ? pc > 100 ? ', meer dan je cash' : `, ${pc}% van je cash` : ''}${pc != null && pc > 50 ? '. Wacht hiermee' : ''}`}</span></button></li>; })}</ul></>}</section>}
       <div className="mq-grid">
         <div className="mq-doll">
           {img && <img key={img} className="who" src={wikiFile('rs3', img)} alt={`Personage met ${show.torso.n} aan`} referrerPolicy="no-referrer" onError={hideImg} />}

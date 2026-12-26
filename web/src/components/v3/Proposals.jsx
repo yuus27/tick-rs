@@ -1,6 +1,7 @@
 // Goals zonder goals (RS3): drie voorstellen die bij je account passen. Eén klik en hij staat erbij.
 import { useMemo, useState } from 'react';
 import { useApp, acctKey } from '../../lib/store.jsx';
+import { useBossBoard } from '../../lib/usePrep.js';
 import { useBosses } from '../../lib/useBosses.js';
 import { useBossGoal } from '../../lib/useBossGoal.js';
 import { useAch } from '../../lib/useAch.js';
@@ -14,10 +15,10 @@ import { hideImg } from './TopNav.jsx';
 
 export default function Proposals({ plan, quests, training, addSkill, addQuest, fall }) {
   const { player, questMap, settings, update, toast, rsn, levels } = useApp();
-  const { plan: ladder } = useBosses(), bossGoal = useBossGoal(), { judged } = useAch();
+  const bosses = useBosses(), ladder = bosses.plan, { next } = useBossBoard(bosses), bossGoal = useBossGoal(), { judged } = useAch();
   const [at, setAt] = useState([0, 0, 0]);
   const iron = settings.acct?.rs3?.iron ?? player.data?.ironman ?? false;
-  const rows = useMemo(() => (player.data?.skills?.length && training ? propose({ skills: player.data.skills, training, ladder, route: plan?.route || [], quests: quests || [], questMap, iron, judged, cape: judged ? capeGoals(judged) : null, kills: Object.fromEntries((ladder?.list || []).map((x) => [x.b.key, x.kills || 0])), questDone: (n) => { const s = questStatus(questMap, n); return s == null ? null : s === 'done'; } }) : null), [player.data, training, ladder, plan, quests, questMap, iron, judged]);
+  const rows = useMemo(() => (player.data?.skills?.length && training ? propose({ next, skills: player.data.skills, training, ladder, route: plan?.route || [], quests: quests || [], questMap, iron, judged, cape: judged ? capeGoals(judged) : null, kills: Object.fromEntries((ladder?.list || []).map((x) => [x.b.key, x.kills || 0])), questDone: (n) => { const s = questStatus(questMap, n); return s == null ? null : s === 'done'; } }) : null), [player.data, training, ladder, next, plan, quests, questMap, iron, judged]);
   if (!rsn || (!player.data && player.error)) return null;
   if (!rows) return <Skel h={420} />;
   const take = (g) => {

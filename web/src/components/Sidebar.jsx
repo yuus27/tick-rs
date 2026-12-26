@@ -23,6 +23,7 @@ const GROUPS = [
   ] },
   { title: 'Game', items: [
     { key: 'quests', label: 'Quests', icon: 'quest' },
+    { key: 'lodestones', label: 'Lodestones', icon: 'map', only: 'rs3' },
     { key: 'questroute', label: 'Quest route', icon: 'route', only: 'rs3' },
     { key: 'skills', label: 'Skill guides', icon: 'skills' },
     { key: 'diaries', label: 'Diaries', rs3: 'Achievements', icon: 'star' },

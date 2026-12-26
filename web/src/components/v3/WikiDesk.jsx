@@ -3,6 +3,7 @@ import { useBack } from '../../lib/scroll.js';
 import { useMemo } from 'react';
 import { useApp } from '../../lib/store.jsx';
 import { useAsync } from '../../lib/api.js';
+import { useBossBoard } from '../../lib/usePrep.js';
 import { useBosses } from '../../lib/useBosses.js';
 import { useQuestPlan } from '../../lib/useQuestPlan.js';
 import { useProgress, acctOf, busy } from '../../lib/questprog.js';
@@ -47,11 +48,11 @@ function Tiles({ big, list, wait }) {
 
 export default function WikiDesk({ quick }) {
   const { player, questMap, history, rsn } = useApp();
-  const { plan, data } = useQuestPlan('zwak'), { plan: ladder } = useBosses(), { skill } = useFocus(), { map } = useProgress(acctOf(rsn));
+  const { plan, data } = useQuestPlan('zwak'), bosses = useBosses(), { next: nextB } = useBossBoard(bosses), { skill } = useFocus(), { map } = useProgress(acctOf(rsn));
   const [q, setQ] = useBack('WikiDesk.q', ''), [tab, setTab] = useBack('WikiDesk.tab', null);
   const im = (n) => data.data?.quests?.find((x) => x.n === n)?.im || null;
   const going = busy(map, (t) => questStatus(questMap, t) === 'done')[0]?.t, quest = going || plan?.route[0]?.n || null;
-  const boss = ladder?.next || ladder?.list.filter((x) => x.status === 'locked' && !x.immune && onRoute(x.b)).sort((a, b) => a.miss.length - b.miss.length)[0] || null;
+  const boss = nextB?.x || null;
   const sk = skill || [...(player.data?.skills || [])].filter((s) => s.name !== 'Overall').sort((a, b) => (b.xp || 0) - (a.xp || 0))[0]?.name, me = (player.data?.skills || []).find((s) => s.name === sk);
   const tabs = [...(quest ? [['quest', going ? 'Je quest' : 'Je volgende quest']] : []), ...(boss ? [['boss', 'Je volgende boss']] : []), ...(sk && me ? [['skill', 'Wat je nu traint']] : [])], cur = tabs.some(([k]) => k === tab) ? tab : tabs[0]?.[0];
   const qImg = quest && im(quest) ? wikiFile('rs3', im(quest)) : null;

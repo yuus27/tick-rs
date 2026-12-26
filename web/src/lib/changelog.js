@@ -3,6 +3,16 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.41.0', title: 'tick. weet wat jij kunt', items: [
+    { icon: 'sword', text: 'De bossladder laat alleen vooraan zien wat jij echt aankunt. tick. vergelijkt je levels, gear, Prayer, quests en life points met het advies van de wiki, en zegt welke training je volgende boss opent.', to: '#/bosses' },
+    { icon: 'spark', text: 'Op je Overview staat een plan voor vandaag: een lodestone, een quest, geld verdienen en je volgende boss, met bij elke stap waarom hij bij jou past.', to: '#/' },
+    { icon: 'coins', text: 'Money making rekent met wat je echt overhoudt: je cash, de buy limit en wat er het laatste uur op de GE is verkocht.', to: '#/money' },
+    { icon: 'map', text: 'Nieuwe pagina Lodestones: welke je nu kunt halen en hoe je er komt. Met WikiSync ziet tick. zelf welke je al hebt. City of Um staat er nu ook bij.', to: '#/lodestones' },
+    { icon: 'shield', text: 'Gear zegt het eerlijk als je niets hoeft te kopen, en hoeveel van je cash een upgrade kost.', to: '#/gear' },
+    { icon: 'chart', text: "Je levels lopen mee met je Adventurer's Log, dus vaak al voordat je uitlogt. Automatische sessies wachten tot een uur op je XP, en lege sessies bewaart tick. niet meer.", to: '#/sessions' },
+    { icon: 'bank', text: 'Je bank invullen telt niet meer als winst. Wealth laat apart zien wat je hebt verdiend.', to: '#/wealth' },
+    { icon: 'chat', text: 'Claude en ChatGPT gebruiken hetzelfde oordeel: ze stellen geen boss meer voor die je niet aankunt, en geen item dat je al hebt.', to: '#/tools' },
+  ] },
   { v: '0.40.0', title: 'Blijf waar je bent', items: [
     { icon: 'map', text: '"Toon op kaart" opent nu een kleine kaart op de pagina waar je bent, met de dichtstbijzijnde lodestone erbij. Dat werkt ook bij "Show on map" op wiki-pagina\'s.' },
     { icon: 'check', text: 'Ga je een pagina terug, dan kom je weer uit waar je was. Je filter, tab en zoekopdracht staan er op de meeste pagina\'s ook nog.' },

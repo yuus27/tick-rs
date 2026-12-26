@@ -22,6 +22,6 @@ export function bossPlanFor({ player, levels, questMap, stored = [], manual = []
   const log = mergeLog(stored, player.activities) || stored;
   return ladder({
     levels, tally: killTally(log), proof: provenBy(log), facts: bossFacts(ach, player.achIds), manual: manual || [],
-    questDone: (q) => { const s = questStatus(questMap, q); return s == null ? null : s === 'done'; },
+    questDone: (q, part) => { const s = questStatus(questMap, q); return s == null ? null : s === 'done' ? true : part && s === 'started' ? null : false; },
   });
 }

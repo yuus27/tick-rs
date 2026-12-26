@@ -4,13 +4,14 @@
 //   enrage of mechanics en is dus niet eerlijk uit te rekenen, imm: stijlen waar hij immuun voor is, only: enige stijl die werkt,
 //   al: andere namen in het Adventurer's Log, side: gevaarlijk of alleen met een token (dus nooit 'je volgende'), team: alleen met een groep,
 //   skill: skilling boss zonder gevecht,
+//   any: één van deze levels is genoeg, part: een quest waar je een deel van gedaan moet hebben,
 //   almost: de immuniteit is bijna volledig, split: met deze stijlen heb je een tweede stijl nodig
 // Waar je een boss vindt (Bucket:Coordinates en de kaart op de wiki): ingang of plek, en hoe je er komt
 const at = (x, y, where, way, extra = {}) => ({ loc: { x, y, plane: 0, mapId: -1, ...extra }, where, ...(way ? { way } : {}) });
-const GWD = at(2915, 3741, 'God Wars Dungeon');
+const GWD = { part: ['Troll Stronghold'], ...at(2915, 3741, 'God Wars Dungeon') }, BOULDER = { any: { Strength: 60, Agility: 60 } }; // Dad verslaan, en dan de boulder optillen of erlangs kruipen
 const HEART = at(3378, 2881, 'Heart of Gielinor');
 const EGWD = at(3332, 3452, 'Elder God Wars Dungeon');
-const WATERBIRTH = at(2522, 3740, 'Waterbirth Island', 'Neem vanuit Rellekka de boot naar Waterbirth Island en ga daar de dungeon in');
+const WATERBIRTH = { part: ['The Fremennik Trials'], ...at(2522, 3740, 'Waterbirth Island', 'Neem vanuit Rellekka de boot naar Waterbirth Island en ga daar de dungeon in') };
 const NORMAL = ['', 'Normal', 'Normal mode', 'Normal mode,Hard mode', 'Normal mode (Solo)'];
 const boss = (key, n, lv, lp, x = {}) => ({ key, n, page: n, img: `${n}.png`, lv, lp, grp: NORMAL, ...x });
 // Bosses die bij elkaar horen: elite dungeons en raids
@@ -28,7 +29,7 @@ export const RS3_BOSSES = [
   boss('kbd', 'King Black Dragon', 276, 45000, { t: 0, grp: ['', 'Members'], ...at(3017, 3849, 'de Wilderness', 'De ingang ligt diep in de Wilderness. Neem niets mee wat je niet kwijt wilt') }),
   boss('chaos', 'Chaos Elemental', 305, 17250, { t: 0, side: 1, grp: ['', 'Members'], ...at(3261, 3927, 'de Wilderness', 'Hij zweeft diep in de Wilderness, ten westen van Rogues\' Castle') }),
   // Low tier
-  boss('barrows', 'The Barrows Brothers', 150, 12000, { t: 1, s: 'Barrows Brothers', img: 'Dharok the Wretched.png', al: ['Barrows', 'Dharok the Wretched', 'Ahrim the Blighted', 'Karil the Tainted', 'Guthan the Infested', 'Torag the Corrupted', 'Verac the Defiled', 'Akrisae the Doomed', 'Linza the Disgraced'], ev: false, ...at(3560, 3295, 'de Barrows, Morytania', 'Graaf op elke heuvel om in de crypt te komen') }),
+  boss('barrows', 'The Barrows Brothers', 150, 12000, { t: 1, quests: ['Priest in Peril'], s: 'Barrows Brothers', img: 'Dharok the Wretched.png', al: ['Barrows', 'Dharok the Wretched', 'Ahrim the Blighted', 'Karil the Tainted', 'Guthan the Infested', 'Torag the Corrupted', 'Verac the Defiled', 'Akrisae the Doomed', 'Linza the Disgraced'], ev: false, ...at(3560, 3295, 'de Barrows, Morytania', 'Graaf op elke heuvel om in de crypt te komen') }),
   boss('kq', 'Kalphite Queen', 333, 40000, { t: 1, split: ['Melee', 'Ranged', 'Magic'], ...at(3226, 3109, 'de Kalphite Hive', 'Ga in de hive naar de onderste kamer') }),
   boss('silver', 'Silverquill, the Dreadhog', 222, 80000, { t: 1, s: 'Silverquill', quests: ['Hearts of Sanguine'], grp: ['', 'Members'], ...at(4354, 3283, 'de Blighted Cave, Havenhythe', 'Klik op de cave ventricle, ten noorden van de ingang van de Blighted Cave') }),
   boss('flesh', 'Flesh-hatcher Mhekarnahz', 368, 125000, { t: 1, s: 'Flesh-hatcher', req: { Dungeoneering: 40 }, ...at(3354, 3757, 'de Wilderness', 'Ga door de mysterious entrance in de Wilderness. Zorg dat PvP uit staat bij Vala in Edgeville') }),
@@ -38,8 +39,8 @@ export const RS3_BOSSES = [
   boss('hermod', 'Hermod, the Spirit of War', 732, 200000, { t: 1, s: 'Hermod', quests: ['The Spirit of War'], only: 'Necromancy', ...at(863, 1763, 'Rasial\'s Citadel, City of Um', '', { mapId: 742 }) }),
   boss('graardor', 'General Graardor', 624, 40000, { t: 1, req: { Strength: 70 }, kc: 40, imm: ['Ranged'], almost: 1, ...GWD }),
   boss('zilyana', 'Commander Zilyana', 596, 60000, { t: 1, req: { Agility: 70 }, kc: 40, noBoost: 1, ...GWD }),
-  boss('kree', "Kree'arra", 580, 75000, { t: 1, req: { Ranged: 70 }, kc: 40, imm: ['Melee'], ...GWD }),
-  boss('kril', "K'ril Tsutsaroth", 650, 55000, { t: 1, req: { Constitution: 70 }, kc: 40, ...GWD }),
+  boss('kree', "Kree'arra", 580, 75000, { t: 1, req: { Ranged: 70 }, kc: 40, imm: ['Melee'], ...GWD, ...BOULDER }),
+  boss('kril', "K'ril Tsutsaroth", 650, 55000, { t: 1, req: { Constitution: 70 }, kc: 40, ...GWD, ...BOULDER }),
   boss('glacor', 'Arch-Glacor', 7000, 65000, { t: 1, ev: false, ...EGWD }),
   // Mid tier
   boss('jad', 'TzTok-Jad', 702, 40000, { t: 2, s: 'Jad', solo: 1, ...at(4607, 5130, 'de TzHaar Fight Cave', '', { mapId: 12 }) }),
@@ -53,10 +54,10 @@ export const RS3_BOSSES = [
   boss('gregorovic', 'Gregorovic', 1000, 200000, { t: 2, req: { Prayer: 80 }, ...HEART }),
   boss('furies', 'The Twin Furies', null, null, { t: 2, s: 'Twin Furies', img: 'Nymora, the Vengeful.png', req: { Ranged: 80 }, ...HEART }),
   boss('kk', 'Kalphite King', 2500, 260000, { t: 2, img: 'Kalphite King (Melee).png', ...at(3235, 2858, 'de Exiled Kalphite Hive') }),
-  boss('nex', 'Nex', 1001, 200000, { t: 2, ...GWD, way: 'Nex zit in de Ancient Prison, achter in de God Wars Dungeon' }),
+  boss('nex', 'Nex', 1001, 200000, { t: 2, ...GWD, ...BOULDER, way: 'Nex zit in de Ancient Prison, achter in de God Wars Dungeon' }),
   boss('gate', 'The Gate of Elidinis', 650, null, { t: 2, skill: 1, quests: ['Ode of the Devourer'], where: 'de Underworld' }),
   // High tier
-  boss('magister', 'The Magister', 899, 200000, { t: 3, req: { Slayer: 95 }, need: 'Een key to the Crossing per poging', ...at(3291, 2709, 'de Sophanem Slayer Dungeon') }),
+  boss('magister', 'The Magister', 899, 200000, { t: 3, part: ["Icthlarin's Little Helper"], req: { Slayer: 95 }, need: 'Een key to the Crossing per poging', ...at(3291, 2709, 'de Sophanem Slayer Dungeon') }),
   boss('guardian', 'The Sanctum Guardian', 850, 450000, { t: 3, s: 'Sanctum Guardian', ...AMINISHI }),
   boss('masuta', 'Masuta the Ascended', 1000, 550000, { t: 3, s: 'Masuta', ...AMINISHI }),
   boss('seiryu', 'Seiryu the Azure Serpent', 10000, 7500000, { t: 3, s: 'Seiryu', ...AMINISHI }),
@@ -66,7 +67,7 @@ export const RS3_BOSSES = [
   boss('crassian', 'Crassian Leviathan', 1500, 380000, { t: 3, ...REEF }),
   boss('taraket', 'Taraket the Necromancer', 1200, 400000, { t: 3, s: 'Taraket', ...REEF }),
   boss('ambassador', 'The Ambassador', 5500, 1000000, { t: 3, ...REEF }),
-  boss('araxxor', 'Araxxor', 2500, 100000, { t: 3, page: 'Araxxi', ev: false, where: 'de Araxyte Hive', way: 'De hive ligt ten zuidoosten van Port Phasmatys. Ga door de westpoort van Port Phasmatys, of neem met 92 Agility de shortcut' }),
+  boss('araxxor', 'Araxxor', 2500, 100000, { t: 3, quests: ['Priest in Peril'], page: 'Araxxi', ev: false, where: 'de Araxyte Hive', way: 'De hive ligt ten zuidoosten van Port Phasmatys. Ga door de westpoort van Port Phasmatys, of neem met 92 Agility de shortcut' }),
   boss('kerapac', 'Kerapac, the bound', 3000, 200000, { t: 3, s: 'Kerapac', ...EGWD }),
   boss('raksha', 'Raksha, the Shadow Colossus', 6000, 800000, { t: 3, s: 'Raksha', need: 'Toegang tot Anachronia en een korte quest', where: 'Anachronia' }),
   boss('telos', 'Telos, the Warden', 2000, 400000, { t: 3, s: 'Telos', req: { Attack: 80, Prayer: 80, Magic: 80, Ranged: 80 }, need: 'Een ancient sigil om de eerste keer binnen te komen', ev: false, ...HEART }),
@@ -74,7 +75,7 @@ export const RS3_BOSSES = [
   boss('kezalam', 'Kezalam, the Wanderer', 1440, 600000, { t: 3, s: 'Kezalam', ...REBIRTH }),
   boss('nakatra', 'Nakatra, Devourer Eternal', 2160, 800000, { t: 3, s: 'Nakatra', ...REBIRTH }),
   boss('haraken', 'Har-Aken', 800, 150000, { t: 3, solo: 1, quests: ['The Elder Kiln'], need: 'Een Fire cape die je hebt ingeleverd', ...at(4743, 5173, 'de Fight Kiln', '', { mapId: 12 }) }),
-  boss('rots', 'The Barrows: Rise of the Six', 650, 50000, { t: 3, s: 'Rise of the Six', img: 'Ahrim the Blighted (Shadow).png', al: ['Barrows: Rise of the Six'], ev: false, need: 'Een Barrows totem per instance', ...at(3542, 3311, 'de Barrows, Morytania', 'De ingang is de put naast de Barrows') }),
+  boss('rots', 'The Barrows: Rise of the Six', 650, 50000, { t: 3, quests: ['Priest in Peril'], s: 'Rise of the Six', img: 'Ahrim the Blighted (Shadow).png', al: ['Barrows: Rise of the Six'], ev: false, need: 'Een Barrows totem per instance', ...at(3542, 3311, 'de Barrows, Morytania', 'De ingang is de put naast de Barrows') }),
   boss('zemou', 'Zemouregal & Vorkath', 789, 1000000, { t: 3, img: 'Vorkath.png', ev: false, al: ['Zemouregal and Vorkath', 'Vorkath', 'Zemouregal'], quests: ['Battle of Forinthry'], grp: ['', 'Normal mode', 'Normal mode,Hard mode'], ...at(3310, 3564, 'Fort Forinthry', 'Klik op het commemorative statue in de Town Hall') }),
   boss('vorago', 'Vorago', 10000, 250000, { t: 3, ...at(2973, 3434, 'de Borehole') }),
   boss('rasial', 'Rasial, the First Necromancer', 8462, 800000, { t: 3, s: 'Rasial', req: { Necromancy: 95, Archaeology: 86, Dungeoneering: 77, Magic: 66, Prayer: 40 }, quests: ['Alpha vs Omega'], only: 'Necromancy', solo: 1, ...at(863, 1763, "Rasial's Citadel, City of Um", "Ga naar de City of Um en vandaar naar Rasial's Citadel", { plane: 1, mapId: 742 }) }),

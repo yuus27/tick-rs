@@ -1,5 +1,5 @@
 // Gear (RS3, nieuw ontwerp): van losse slots naar één set. Wat heb je aan, wat is de volgende hele set, en wat kost die?
-import { fits, scoreOf } from './rs3gear.js';
+import { fits, scoreOf, BONUS_IDX } from './rs3gear.js';
 
 export const CORE = ['head', 'torso', 'legs', 'hands', 'feet'];
 export const DOLL = ['head', 'torso', 'legs', 'hands', 'feet', 'back', 'neck', 'ring', 'pocket', 'sigil', 'ammo'];
@@ -19,6 +19,19 @@ export function ownedBest(items, style, owned, can, wear = {}) {
     if (!out[it.s] || scoreOf(it, style) > scoreOf(out[it.s], style)) out[it.s] = it;
   }
   return out;
+}
+
+// Wat kun je nu meteen beter dragen dan wat je hebt? plan = gearPlan, mine = ownedBest. null = tick. weet nog te weinig van je gear.
+export function betterNow(plan, mine, style) {
+  if (CORE.filter((k) => mine[k]).length < 3) return null;
+  const dmg = (m) => Math.max(m['2h']?.d || 0, (m.mh?.d || 0) + (m.ohw?.d || 0)), out = [];
+  const add = (slot, it) => out.push({ slot, it, from: mine[slot] || null, cost: it.cost ?? it.price ?? null });
+  for (const k of CORE) { const n = plan[k]?.now; if (n && n.n !== mine[k]?.n && n.t > (mine[k]?.t || 0)) add(k, n); }
+  const have = dmg(mine), w = plan['2h']?.now, a = plan.mh?.now, b = plan.ohw?.now;
+  if ((w?.d || 0) > have * 1.03 && (w.d >= (a?.d || 0) + (b?.d || 0))) add('2h', w);
+  else if ((a?.d || 0) + (b?.d || 0) > have * 1.03) for (const [k, x] of [['mh', a], ['ohw', b]]) if (x && x.n !== mine[k]?.n && x.d > (mine[k]?.d || 0)) add(k, x);
+  for (const k of ['back', 'neck', 'ring', 'pocket']) { const cur = mine[k], u = cur && (plan[k]?.ups || []).find((x) => !x.missing.length && x.bonus > (cur.b?.[BONUS_IDX[style]] || 0) * 1.03); if (u) add(k, u); }
+  return out.sort((p, q) => (p.cost ?? 9e15) - (q.cost ?? 9e15));
 }
 
 // Welk wapen laat je zien: tweehandig, of main hand met off-hand. have = zelf afgevinkt

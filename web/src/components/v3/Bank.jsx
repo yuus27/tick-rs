@@ -89,6 +89,17 @@ function Growth({ w, total }) {
   );
 }
 
+// Verdiend of alleen ingevuld? Het verschil van de laatste week, eerlijk gesplitst
+function Earned({ g }) {
+  if (!g || (!g.counted && Math.abs(g.earned) < 1000)) return null;
+  const e = Math.max(0, g.earned), all = e + g.counted, days = Math.max(1, Math.round(g.span)), when = days === 1 ? 'sinds gisteren' : `in de laatste ${days} dagen`;
+  return (
+    <section className="cp-sec bk-earn"><h2 className={g.earned < 0 ? 'down' : ''}>{g.earned >= 0 ? '+' : '-'}{short(Math.abs(g.earned))} gp {g.earned >= 0 ? 'verdiend' : 'minder'} {when}</h2>
+      {g.counted > 0 ? <><div className="bk-split" aria-hidden="true"><i style={{ width: `${Math.max(1.5, (e / all) * 100)}%` }} /><u /></div><p>Je vermogen ging {short(g.delta)} omhoog, maar {short(g.counted)} daarvan is wat je zelf hebt ingevuld. Dat telt tick. niet als winst.</p></> : <p>Drops, flips, money making en prijzen van je items samen.</p>}
+    </section>
+  );
+}
+
 export function BankStart({ book, save, toast }) {
   useScene(placeScene('rs3', 'geld'));
   return <div className="page bk"><header className="nx-hd"><h1>Hoeveel zit er in je bank?</h1><p>RS3 telt het voor je op. Neem dat één keer over, dan houdt tick. het bij en weet je bij elke berekening of je het kunt betalen.</p></header><Count {...{ book, save, toast }} close={() => {}} first /></div>;
@@ -110,7 +121,7 @@ export default function Bank({ w, now, g7, goals, book, settings, save, iron, ch
   return (
     <div className="page bk">
       <div className="bk-top"><div><h1><CountUp value={now.total} format={short} /></h1><p className="bk-zin">{iron ? 'zit er in je bank' : 'als je alles nu verkoopt'}</p>
-        <ul className="bk-drie"><li><b>{short(now.cashNow)}</b><span>cash om uit te geven</span></li><li><b>{short(now.items + now.other)}</b><span>{iron ? 'aan spullen, volgens de GE' : 'aan spullen, na GE tax'}</span></li>{g7 && Math.abs(g7.delta) >= 1000 && <li><b>{sign(g7.delta)}</b><span>{g7.span >= 6 ? 'in de afgelopen week' : g7.span < 1.5 ? 'sinds gisteren' : `in ${Math.round(g7.span)} dagen`}</span></li>}</ul></div>
+        <ul className="bk-drie"><li><b>{short(now.cashNow)}</b><span>cash om uit te geven</span></li><li><b>{short(now.items + now.other)}</b><span>{iron ? 'aan spullen, volgens de GE' : 'aan spullen, na GE tax'}</span></li>{g7 && Math.abs(g7.earned) >= 1000 && <li><b>{sign(g7.earned)}</b><span>{g7.span >= 6 ? 'in de afgelopen week' : g7.span < 1.5 ? 'sinds gisteren' : `in ${Math.round(g7.span)} dagen`}</span></li>}</ul></div>
         <img src={wikiFile('rs3', CHEST)} alt="" referrerPolicy="no-referrer" onError={hideImg} /></div>
       {!tel && <div className={`bk-brief ${old ? '' : 'stil'}`}><div><b>{w.count ? `Geteld op ${day(w.count.t)}` : 'Je bank is nog niet geteld'}</b>{w.count ? (old ? 'Sindsdien telt tick. door met je flips en wat je bijboekt. Tijd voor een nieuwe? Dat is zo gebeurd.' : 'Vanaf hier telt tick. zelf door met je flips en wat je bijboekt.') : 'Nu telt alleen wat je zelf invulde. Met de wealth evaluator van RS3 klopt het tot op de gp.'}</div><button type="button" className="btn" onClick={start}>{w.count ? 'Opnieuw tellen' : 'Tel mijn bank'}</button></div>}
       {tel && <Count {...{ book, save, toast }} close={() => { setTel(false); window.scrollTo({ top: 0 }); }} />}
@@ -128,6 +139,7 @@ export default function Bank({ w, now, g7, goals, book, settings, save, iron, ch
       </section>
 
       {end && <section className="cp-sec"><h2>Je weg naar {short(marks[0].v)}</h2><div className="va-way" style={{ marginTop: 18 }} role="img" aria-label={`Nog ${short(marks[0].v - now.total)} tot ${short(marks[0].v)}`}><div><i style={{ width: `${Math.max(0.5, (Math.max(0, now.total) / end) * 100)}%` }} /></div>{marks.map((x) => <span key={x.v} style={{ left: `${(x.v / end) * 100}%` }}><b>{short(x.v)}</b>{x === marks[0] ? ` nog ${short(x.v - now.total)}` : ''}</span>)}</div></section>}
+      <Earned g={g7} />
       <Growth w={w} total={now.total} />
       <div className="row wrap" style={{ gap: 10, marginTop: 26 }}><a className="btn primary" href="#/tools">Wat kan ik hiermee trainen?</a><a className="btn" href="#/money">Money making</a>{!iron && <a className="btn" href="#/ge">Bekijk flips</a>}</div>
       <p className="wst-small">Niet meegeteld: spullen in je player-owned house, bij tool leprechauns, in je ore box en in boss chests. Zet die er zelf bij als ze veel waard zijn.</p>

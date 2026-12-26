@@ -18,6 +18,9 @@ import { navigate, href } from '../lib/router.js';
 import { isV3 } from '../lib/places.js';
 import { wikiFile } from '../lib/theme.js';
 import { useQuestPlan } from '../lib/useQuestPlan.js';
+import { useLodes } from '../lib/useLodes.js';
+import { autoLode } from '../../../server/shared/lodestones.js';
+import { useBossBoard } from '../lib/usePrep.js';
 import { useBosses } from '../lib/useBosses.js';
 import { bossName } from '../lib/bosses.js';
 import { useFocus } from '../lib/useFocus.js';
@@ -65,7 +68,7 @@ const loadPrefs = () => { try { return { ...DEFAULT_ON, ...JSON.parse(localStora
 const PIN_COLORS = ['#F07A68', '#5FD3A4', '#7FCBFF', '#E9B85A', '#B9A2FF'];
 
 export default function MapView({ query }) {
-  const { game, cfg, questMap, levels, player, pins: allPins, lodestones: allLodes, rsn, update, toast, settings } = useApp();
+  const { game, cfg, questMap, levels, player, pins: allPins, rsn, update, toast, settings } = useApp();
   const v3 = isV3(settings);
   const meta = useAsync(() => mapMeta(game), [game]);
   const starts = useAsync(() => questStarts(game), [game]);
@@ -120,10 +123,8 @@ export default function MapView({ query }) {
   // Eisen-check voor teleports: levels uit de hiscores, quests uit WikiSync (onbekend als die er niet zijn)
   const hasQuests = questMap && Object.keys(questMap).length > 0;
   // RS3: welke lodestones je hebt vrijgespeeld (per account; niet ingevuld = allemaal)
-  const lodeKey = `${game}:${(rsn || '').toLowerCase()}`;
-  const myLodes = game === 'rs3' && Array.isArray(allLodes?.[lodeKey]) ? allLodes[lodeKey] : null;
+  const { mine: myLodes, setMine: setLodes, ach: lodeAch } = useLodes();
   const lodeSet = useMemo(() => (myLodes ? new Set(myLodes) : null), [myLodes]);
-  const setLodes = (ids) => update('lodestones', (all) => ({ ...(all || {}), [lodeKey]: ids }));
   const reqCtx = useMemo(() => ({ levels: levels || {}, questOf: (q) => (hasQuests ? questStatus(questMap, q) || 'none' : null), lodestones: lodeSet }), [levels, questMap, hasQuests, lodeSet]);
   const teleList = teles.data?.teleports || [];
   const lodes = useMemo(() => teleList.filter((t) => t.kind === 'lodestone').sort((a, b) => a.name.localeCompare(b.name)), [teleList]);
@@ -532,7 +533,7 @@ export default function MapView({ query }) {
   const wantQ = v3 && (lens === 'you' || lens === 'quests');
   const { plan, data: qd } = useQuestPlan('zwak', wantQ && rs3 && !!rsn);
   const wantB = v3 && rs3 && (lens === 'you' || lens === 'bosses');
-  const { plan: bossPlan } = useBosses(wantB && !!rsn);
+  const mapBosses = useBosses(wantB && !!rsn), bossPlan = mapBosses.plan, { board: bossGroups, next: nextB } = useBossBoard(mapBosses, wantB);
   const { skill: focus } = useFocus();
   const wantS = v3 && rs3 && (lens === 'you' || lens === 'skilling');
   const spots = useAsync(() => rs3Data('spots'), [wantS], { enabled: wantS });
@@ -560,8 +561,9 @@ export default function MapView({ query }) {
   }, [wantQ, rs3, plan, osrsRoute.data, starts.data, teleList, reqCtx, questMap]);
   const bossList = useMemo(() => (wantB && bossPlan ? bossPlan.list.map((r) => {
     const img = `/api/art/rs3-boss-${r.b.key}`;
-    return { key: r.b.key, title: bossName(r.b), img, locked: r.status === 'locked', done: r.status === 'done', next: bossPlan.next === r, sub: r.miss.length ? `Je mist ${r.miss[0]}` : `Bij ${r.b.where || 'onbekende plek'}`, p: r.b.loc ? { ...r.b.loc, label: bossName(r.b), card: { img, boss: true, sub: `Je vindt hem bij ${r.b.where}`, way: bossRoute(r.b).steps.join('. '), to: href('bosses', r.b.key), btn: 'Open de boss' } } : null };
-  }) : []), [wantB, bossPlan]);
+    const weak = !!bossGroups?.later.some((y) => y.x === r);
+    return { key: r.b.key, title: bossName(r.b), img, locked: r.status === 'locked' || weak, done: r.status === 'done', next: nextB?.x === r, sub: r.miss.length ? `Je mist ${r.miss[0]}` : weak ? 'Nog te zwaar voor jou' : `Bij ${r.b.where || 'onbekende plek'}`, p: r.b.loc ? { ...r.b.loc, label: bossName(r.b), card: { img, boss: true, sub: `Je vindt hem bij ${r.b.where}`, way: bossRoute(r.b).steps.join('. '), to: href('bosses', r.b.key), btn: 'Open de boss' } } : null };
+  }) : []), [wantB, bossPlan, bossGroups, nextB]);
   const youList = useMemo(() => {
     if (lens !== 'you') return [];
     const out = [];
@@ -871,7 +873,7 @@ export default function MapView({ query }) {
                 <div className="tk-mapbox col" style={{ gap: 6 }}>
                   <div className="row between">
                     <span className="tk-boxhead" style={{ padding: 0 }}>Mijn lodestones</span>
-                    <button className="btn sm ghost" onClick={() => setLodeEdit((v) => !v)} aria-expanded={lodeEdit}>{lodeEdit ? 'Klaar' : 'Aanpassen'}</button>
+                    <a className="btn sm ghost" href={href('lodestones')}>Welke kan ik halen?</a><button className="btn sm ghost" onClick={() => setLodeEdit((v) => !v)} aria-expanded={lodeEdit}>{lodeEdit ? 'Klaar' : 'Aanpassen'}</button>
                   </div>
                   <span className="small dim">{myLodes ? `${lodes.filter((l) => lodeSet.has(l.id)).length} van ${lodes.length} vrijgespeeld. Advies gebruikt alleen deze.` : `tick. gaat nu uit van alle ${lodes.length}. Vink aan welke je hebt voor eerlijk advies.`}</span>
                   {lodeEdit && (
@@ -884,7 +886,7 @@ export default function MapView({ query }) {
                         {lodes.map((l) => {
                           const has = !myLodes || lodeSet.has(l.id);
                           return (
-                            <button key={l.id} className={`tk-lode ${has ? 'on' : ''}`} aria-pressed={has}
+                            <button key={l.id} className={`tk-lode ${has ? 'on' : ''}`} aria-pressed={has} disabled={autoLode(l.id, lodeAch)} title={autoLode(l.id, lodeAch) ? 'Uit je achievements' : undefined}
                               onClick={() => { const cur = myLodes || lodes.map((x) => x.id); setLodes(has ? cur.filter((id) => id !== l.id) : [...cur, l.id]); }}>
                               <i aria-hidden="true">{has ? '✓' : ''}</i>{l.name.replace(/ lodestone$/i, '')}
                             </button>

@@ -26,7 +26,7 @@ Een gratis desktop-app die je naast de game open hebt. Je vult je RuneScape-naam
 |---|---|
 | Wat zal ik vandaag doen? | Een plan voor de tijd die je hebt, met de reden erbij |
 | Welke quest nu? | De quest die jouw account het meest oplevert, en wat daarna komt |
-| Welke boss kan ik aan? | De volgende op de ladder, met wat een kill gemiddeld oplevert |
+| Welke boss kan ik aan? | Alleen de bosses waar jij sterk genoeg voor bent, en welke training de volgende opent |
 | Hoe verdien ik geld? | Alleen methodes die jij met je levels kunt |
 | Wat deed de update met mijn items? | Het verschil in prijs, per item |
 
@@ -39,6 +39,8 @@ Elk deel van tick. is een plek in Gielinor, met een eigen beeld en kleur. Alles 
 ### Een app die met je meebeweegt (RS3)
 
 - **Overview**: de titel vertelt wat nu het belangrijkste is, met de reden erbij: verder waar je bleef, een level dat dichtbij is, je volgende quest of boss, of een update die jouw goals raakt. Geen zin? Klik op "Niet vandaag".
+- **Je plan voor vandaag** (RS3): een lodestone, een quest, geld verdienen en je volgende boss. Bij elke stap staat waarom hij bij jouw levels, cash, gear en quests past.
+- **Lodestones** (RS3): welke je nu kunt halen, op de kaart, met de weg erheen.
 - **Sinds je vorige bezoek**: je XP, wealth, prijzen en behaalde goals sinds de laatste keer dat je keek.
 - **Beweegt met je mee** (RS3): speel je, dan toont het startscherm je kills, je levels en wat een nieuw level opent. Na afloop staat je verslag klaar, en je goals zetten zichzelf op volgorde.
 - **Een eigen plek voor alles**: skills, bosses en quests nemen hun eigen achtergrond en kleur mee.
@@ -46,9 +48,9 @@ Elk deel van tick. is een plek in Gielinor, met een eigen beeld en kleur. Alles 
 
 ### Bosses, quests en titles
 
-<img src="docs/screenshots/boss-ladder.jpg" alt="Boss ladder: alle bosses op een rij, met een silhouet voor wat je nog mist" width="100%">
+<img src="docs/screenshots/boss-ladder.jpg" alt="Boss ladder: de bosses die je nu aankunt, met je levels en gear naast het advies van de wiki" width="100%">
 
-- **Boss ladder** (RS3): 62 bosses in de tiers van de wiki, van Giant mole tot Amascut. Mis je nog een level of quest, dan zie je een silhouet met wat er ontbreekt. Elke boss heeft een eigen pagina met drops en kansen.
+- **Boss ladder** (RS3): 62 bosses in de tiers van de wiki, van Giant mole tot Amascut. Vooraan staan de bosses die jij echt aankunt, vergeleken op levels, gear, Prayer, quests en life points. Daaronder zie je welke training je volgende boss opent. Elke boss heeft een eigen pagina met drops en kansen.
 - **Boss prep** (RS3): ben je er klaar voor? tick. vergelijkt je levels, prayer, quests en gear met het advies van de wiki, voor alle vier de vechtstijlen. Je ziet hoe hard hij raakt, wat je meeneemt, welke drops voor jou een upgrade zijn en welke boss je tot die tijd wel aankunt.
 - **Boss collection** (RS3): alle drops en pets van de bosses op één plek. Vink af wat je hebt en zie hoe groot de kans op de rest is.
 - **Quest route** (RS3): de volgorde die jouw account het meest oplevert, berekend uit je levels, quest points en alle eisen. Zeg hoeveel tijd je hebt, en je ziet welke quests erin passen.

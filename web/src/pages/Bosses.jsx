@@ -6,7 +6,7 @@ import { useApp } from '../lib/store.jsx';
 import { useBosses } from '../lib/useBosses.js';
 import { usePrep } from '../lib/usePrep.js';
 import { useSession } from '../lib/useSession.js';
-import { bossName, killText, BOSS_TIERS } from '../lib/bosses.js';
+import { bossName, killText } from '../lib/bosses.js';
 import { alternative, logKey, LOG_NAMES, uniqueLogs, VERDICT, whyText } from '../lib/bossprep.js';
 import { wikiFile } from '../lib/theme.js';
 import { href, wikiHref } from '../lib/router.js';
@@ -15,6 +15,7 @@ import { nl, short } from '../lib/format.js';
 import { isV3 } from '../lib/places.js';
 import PlaceMap, { PlaceSteps } from '../components/PlaceMap.jsx';
 import { bossRoute } from '../../../server/shared/bossroutes.js';
+import BossBoard from '../components/BossBoard.jsx';
 import { Ready, Alternative, Fight, Loot, Collection, CollItem } from '../components/BossPrep.jsx';
 import { PageHead, Empty, ErrorBox, Icon, SkillIcon, Skel, SkelRows } from '../components/ui.jsx';
 
@@ -49,52 +50,7 @@ export default function Bosses({ boss }) {
   if (boss === 'collection') return <CollectionPage bosses={bosses} />;
   const open = boss ? plan.list.find((x) => x.b.key === boss) : null;
   if (open) return <BossPage key={open.b.key} x={open} bosses={bosses} addGoal={addGoal} v3={isV3(settings)} />;
-  // Niets meer te gaan? Dan de boss die je per kill het meest oplevert
-  const x = plan.next || [...plan.list].filter((r) => r.status === 'done').map((r) => [value(r.b).ev || 0, r]).sort((a, b) => b[0] - a[0])[0]?.[1] || plan.list[0];
-  const v = value(x.b);
-  const ready = !!data.data && !!book.data;
-  const best = [...v.rows].filter((r) => r.price && r.p < 1).sort((a, b) => b.price - a.price)[0];
-  return (
-    <div className="page bl">
-      <section className="bl-hero">
-        <img key={x.b.key} className="bl-fig" src={bossArt(x.b)} alt={bossName(x.b)} onError={hide} />
-        <div className="bl-lead">
-          <p className="bl-kick">{plan.next ? 'Je volgende boss' : plan.list.some((r) => r.status === 'locked') ? 'Je hebt alles gehad wat nu kan. Dit levert je per kill het meest op' : 'Je hebt ze allemaal gehad. Dit levert je per kill het meest op'}</p>
-          <h1>{bossName(x.b)}</h1>
-          <p>{why(x, plan)}</p>
-          <dl className="bl-facts">
-            <div><dt>Gemiddeld per kill</dt><dd>{v.ev != null ? `${short(v.ev)} gp` : ready ? 'Niet vast' : data.error ? 'Onbekend' : 'Laden'}</dd></div>
-            {x.b.lv && <div><dt>Combat level</dt><dd>{nl(x.b.lv)}</dd></div>}
-            {x.b.lp && <div><dt>Life points</dt><dd>{nl(x.b.lp)}</dd></div>}
-            {best && <div><dt>Duurste drop, {chance(best.p)}</dt><dd>{best.n}</dd></div>}
-          </dl>
-          <div className="row wrap" style={{ gap: 10 }}>
-            <a className="btn primary" href={href('bosses', x.b.key)}>Ben je er klaar voor?</a>
-            <button type="button" className="btn" onClick={() => addGoal(x)}>Zet als goal</button>
-            <a className="btn" href={href('bosses', 'collection')}>Je boss collection</a>
-          </div>
-        </div>
-      </section>
-
-          <div className="row between wrap" style={{ gap: 12 }}><h2 className="h">De ladder, van makkelijk naar zwaar</h2><span className="muted">{plan.done} van {plan.list.length} verslagen</span></div>
-          {BOSS_TIERS.map((name, t) => { const mine = plan.list.filter((r) => r.b.t === t); return <section key={name} className="col bl-tier" style={{ gap: 12 }}><div className="row between wrap" style={{ gap: 8 }}><h3 className="h">{name}</h3><span className="muted">{mine.filter((r) => r.status === 'done').length} van {mine.length}</span></div>
-          <ol className="bl-line">
-            {mine.map((r) => {
-              const e = value(r.b).ev;
-              return (
-                <li key={r.b.key} className={`${r.status} ${plan.next === r ? 'next' : ''}`}>
-                  <a href={href('bosses', r.b.key)}>
-                    <span className="bl-pic"><img src={bossArt(r.b)} alt="" loading="lazy" onError={hide} /></span>
-                    <b>{bossName(r.b)}</b>
-                    <span className={r.status === 'done' ? 'up' : r.status === 'locked' ? 'bl-miss' : 'muted'}>{r.status === 'done' ? killText(r) : r.miss.length ? `${r.miss[0]}${r.miss.length > 1 ? ` en ${r.miss.length - 1} meer` : ''}` : r.immune ? 'Andere stijl nodig' : e != null ? `${short(e)} per kill` : ready ? 'Wisselt per kill' : ''}</span>
-                  </a>
-                </li>
-              );
-            })}
-          </ol></section>; })}
-          <p className="small dim" style={{ margin: 0 }}>De tiers komen van de wiki, de volgorde binnen een tier is een inschatting. Een donkere boss mist nog een level of quest. Kills komen uit je Adventurer's Log; heb je een boss eerder verslagen, vink hem dan af op zijn eigen pagina.</p>
-    </div>
-  );
+  return <div className="page bl"><BossBoard bosses={bosses} addGoal={addGoal} /></div>;
 }
 
 // Eén boss: ben je er klaar voor, hoe vecht hij, wat neem je mee en wat haal je eruit

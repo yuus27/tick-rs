@@ -4,17 +4,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { useApp, acctKey } from '../lib/store.jsx';
 import { useSession } from '../lib/useSession.js';
+import { snapshot, diff, emptyRun } from '../lib/session.js';
 import { href } from '../lib/router.js';
 import { forgetCache } from '../lib/api.js';
 import { pulseOf } from '../lib/live.js';
 
 const WAIT_AFTER_CLOSE = (typeof window !== 'undefined' && window.__tickAutoWait) || 4 * 60_000; // eerst wachten tot de hiscores en caches bij zijn (tests mogen korter)
-const GIVE_UP = WAIT_AFTER_CLOSE;        // daarna hooguit zo lang op verse stats wachten
+const GIVE_UP = WAIT_AFTER_CLOSE * 14;   // komt er geen XP binnen, dan nog bijna een uur blijven kijken: de hiscores lopen soms ver achter
 const SEEN_EVERY = 5 * 60_000;         // af en toe onthouden dat het spel nog draaide (voor als tick. zelf dicht ging)
 
 export default function AutoSession() {
-  const { ready, game, settings, update, notify, player, loadPlayer, sessions, toast } = useApp();
-  const { active, start, stop } = useSession();
+  const { ready, game, settings, update, notify, player, loadPlayer, sessions, toast, questMap, journal } = useApp();
+  const { active, start, stop, topUp } = useSession();
   const [running, setRunning] = useState(null); // null = nog onbekend
   const [tick, setTick] = useState(0); // om de wachttijd na het sluiten opnieuw te bekijken
   const closedAt = useRef(null);
@@ -68,21 +69,30 @@ export default function AutoSession() {
     if (!closedAt.current) closedAt.current = Math.min(Date.now(), Math.max(active.seenAt || active.startedAt, active.startedAt));
     const since = Date.now() - closedAt.current;
     const finish = () => {
-      const r = stop({ end: closedAt.current, quiet: true });
-      if (r) notify({ kind: 'info', game: 'rs3', title: 'Je verslag staat klaar', text: r.txt, href: '#/' });
+      const r = stop({ end: closedAt.current, quiet: true, late: closedAt.current + WAIT_AFTER_CLOSE + GIVE_UP, skipEmpty: true });
+      if (r?.entry) notify({ kind: 'info', game: 'rs3', title: 'Je verslag staat klaar', text: r.txt, href: '#/' });
       closedAt.current = null;
       asked.current = 0;
     };
     // Al lang genoeg gewacht én verse stats binnen (opgehaald na het sluiten) → opslaan
-    if (since >= WAIT_AFTER_CLOSE && player.data?.fetchedAt && player.data.fetchedAt >= closedAt.current + WAIT_AFTER_CLOSE * 0.9) { finish(); return; }
+    if (since >= WAIT_AFTER_CLOSE && player.data?.fetchedAt && player.data.fetchedAt >= closedAt.current + WAIT_AFTER_CLOSE * 0.9 && !emptyRun(diff('rs3', active.snap, snapshot('rs3', player.data, questMap, journal), questMap, journal, settings))) { finish(); return; }
     if (since >= WAIT_AFTER_CLOSE + GIVE_UP) { finish(); return; }
     const t = setTimeout(() => {
-      if (Date.now() - closedAt.current >= WAIT_AFTER_CLOSE && Date.now() - asked.current > Math.min(60_000, WAIT_AFTER_CLOSE / 2)) { asked.current = Date.now(); forgetCache('/api/rs3/player/'); loadPlayer(); }
+      if (Date.now() - closedAt.current >= WAIT_AFTER_CLOSE && Date.now() - asked.current > Math.min(150_000, WAIT_AFTER_CLOSE / 2)) { asked.current = Date.now(); forgetCache('/api/rs3/player/'); loadPlayer(); }
       setTick((x) => x + 1);
     }, Math.max(2_000, Math.min(30_000, WAIT_AFTER_CLOSE - since, WAIT_AFTER_CLOSE / 2)));
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, running, active?.auto, player.data, tick]);
+
+  // Al opgeslagen, maar de hiscores waren nog niet helemaal bij: tot een uur na het sluiten vult tick. je laatste sessie aan
+  const late = !sessions?.active && sessions?.history?.[0]?.late;
+  useEffect(() => { if (ready && sessions?.history?.[0]?.late) topUp(); }, [ready, player.data, sessions?.active, sessions?.history?.[0]?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!late) return undefined;
+    const t = setInterval(() => { if (Date.now() > late) topUp(); else { forgetCache('/api/rs3/player/'); loadPlayer(); } }, Math.min(180_000, WAIT_AFTER_CLOSE));
+    return () => clearInterval(t);
+  }, [late]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return null;
 }

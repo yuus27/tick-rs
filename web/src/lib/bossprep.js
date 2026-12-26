@@ -1,10 +1,9 @@
 // Boss prep (RS3): ben je klaar voor deze boss, wat trek je aan, wat neem je mee en wat levert hij jou op.
 // Werkt voor alle vier de stijlen en elk account. Puur rekenwerk (geen React), gedeeld door de app en de AI-koppeling.
 import { BOSS_PREP, logKey, LOG_NAMES } from '../../../server/shared/bossprep.js';
-import { bossName, onRoute } from './bosses.js';
+import { bossName, onRoute, skillText } from './bosses.js';
 import { enrichGear, WEAPON, EXTRA, NOT_HERE } from './rs3gear.js';
 import { necroPiece, unlockOf } from './rs3necro.js';
-import { rs3Combat } from './xp.js';
 import { kindOf, dropItem } from './advlog.js';
 
 export { BOSS_PREP, logKey, LOG_NAMES };
@@ -138,11 +137,11 @@ export function assess({ x, prep, levels, style, doll = null, owned = new Set() 
   const c = [];
   const add = (id, st, title, text, extra = {}) => c.push({ id, st, title, text, ...extra });
 
-  for (const r of x.skills) add(`skill:${r.s}`, r.ok ? 'ok' : 'no', `${r.s} ${r.have}`, r.ok ? `Je hebt ${r.l} nodig om binnen te komen` : `Je hebt ${r.l} nodig${b.noBoost ? ', en boosten kan hier niet' : ' om binnen te komen'}`, { hard: true, skill: r.s, need: r.l, have: r.have });
+  for (const r of x.skills) add(`skill:${r.s}`, r.ok ? 'ok' : 'no', `${r.s} ${r.have}`, r.or && !r.ok ? `Je hebt ${skillText(r)} nodig om binnen te komen` : r.ok ? `Je hebt ${r.l} nodig om binnen te komen` : `Je hebt ${r.l} nodig${b.noBoost ? ', en boosten kan hier niet' : ' om binnen te komen'}`, { hard: true, skill: r.s, need: r.l, have: r.have });
   for (const q of x.quests) {
     // Is je profiel niet openbaar, dan vink je de quest zelf af
     const self = q.ok == null && owned.has(questKey(q.q));
-    add(`quest:${q.q}`, q.ok || self ? 'ok' : q.ok === false ? 'no' : 'ask', q.q, q.ok ? 'Quest gehaald' : self ? 'Door jou afgevinkt' : q.ok === false ? 'Deze quest heb je eerst nodig' : 'tick. kan je quests niet zien. Heb je deze gedaan?', { hard: true, quest: q.q, ...(q.ok == null ? { toggle: questKey(q.q) } : {}) });
+    add(`quest:${q.q}`, q.ok || self ? 'ok' : q.ok === false ? 'no' : 'ask', q.q, q.ok ? 'Quest gehaald' : q.part && q.ok == null && !self ? 'Je bent eraan begonnen. Ben je al ver genoeg?' : self ? 'Door jou afgevinkt' : q.ok === false ? 'Deze quest heb je eerst nodig' : 'tick. kan je quests niet zien. Heb je deze gedaan?', { hard: true, quest: q.q, ...(q.ok == null ? { toggle: questKey(q.q) } : {}) });
   }
   if (b.need) { const ok = owned.has(needKey(b.key)); add('need', ok ? 'ok' : 'ask', b.need, ok ? 'Door jou afgevinkt' : 'Dit kan tick. niet zien. Heb je dit?', { toggle: needKey(b.key) }); }
 
@@ -155,8 +154,9 @@ export function assess({ x, prep, levels, style, doll = null, owned = new Set() 
 
   // Het advies van de wiki: geen harde eis, wel een goede maatstaf
   if (rec.combat) {
-    const cb = rs3Combat(levels);
-    add('combat', cb >= rec.combat ? 'ok' : cb >= rec.combat - 10 ? 'soft' : 'no', `Combat level ${cb}`, cb >= rec.combat ? `De wiki raadt ${rec.combat} aan` : `De wiki raadt ${rec.combat} aan`, { need: rec.combat, skill: STYLE_TRAIN[style], have: cb });
+    // Op de wiki is dit het level van je aanvalsstijl, niet je combat level
+    const lv = styleLevel(levels, style);
+    add('combat', lv >= rec.combat ? 'ok' : lv >= rec.combat - 5 ? 'soft' : 'no', `${style === 'Melee' ? 'Attack of Strength' : style} ${lv}`, rec.guess ? `De wiki geeft geen advies. tick. schat dat je ${rec.combat} nodig hebt` : `De wiki raadt ${rec.combat} aan`, { need: rec.combat, skill: STYLE_TRAIN[style], have: lv });
   }
   for (const [s, l] of Object.entries(rec.levels || {})) {
     if (x.skills.some((r) => r.s === s) || have(s) >= l) continue;
@@ -171,13 +171,16 @@ export function assess({ x, prep, levels, style, doll = null, owned = new Set() 
   if (doll) {
     const row = (id, tier, can, want, label) => {
       const adv = rec.estOf?.includes(id) ? `Reken op tier ${want}` : `De wiki raadt tier ${want} aan`;
-      if (tier != null) add(id, !want || tier >= want ? 'ok' : tier >= want - 10 ? 'soft' : 'no', `${label} tier ${tier}`, !want ? 'De wiki noemt hier geen vaste tier' : `${adv}${tier < want && can >= want ? ', en die kun je al dragen' : ''}`, { gear: true, need: want });
-      else if (want && can < want) add(id, can >= want - 10 ? 'soft' : 'no', can ? `${label} tot tier ${can}` : label, can ? `Hoger kun je nog niet dragen. ${adv}` : adv, { skill: id === 'weapon' ? (style === 'Melee' ? 'Attack' : style) : 'Defence', need: want });
+      if (tier != null) add(id, !want || tier >= want ? 'ok' : tier >= want - 10 ? 'soft' : 'no', `${label} tier ${tier}`, !want ? 'De wiki noemt hier geen vaste tier' : `${adv}${tier < want && can >= want ? ', en die kun je al dragen' : ''}`, { gear: true, need: want, ...(can < want ? { skill: id === 'weapon' ? (style === 'Melee' ? 'Attack' : style) : 'Defence', have: can } : {}) });
+      else if (want && can < want) add(id, can >= want - 10 ? 'soft' : 'no', can ? `${label} tot tier ${can}` : label, can ? `Hoger kun je nog niet dragen. ${adv}` : adv, { skill: id === 'weapon' ? (style === 'Melee' ? 'Attack' : style) : 'Defence', need: want, have: can });
       else if (want) add(id, 'ask', `${label} tier ${want}`, 'Je levels zijn hoog genoeg. Heb je dit al?', { gear: true });
     };
     row('weapon', doll.weaponTier, doll.canWeapon, rec.weapon, `${style} weapon`);
     row('armour', doll.armourTier, doll.canArmour, rec.armour, 'Armour');
   }
+  // Kan één klap je doden, dan is het nooit "je bent er klaar voor"
+  const big = hitOf(b, prep, levels);
+  if (big.big && big.big.v >= big.lp) add('lp', 'soft', `${n0(big.lp)} life points`, `Zijn zwaarste klap raakt tot ${n0(big.big.v)}. Let je even niet op, dan ben je in één keer dood`, { hit: big.big.v });
   if ((prep?.mon?.sus || []).includes('undead slayer')) { const ok = owned.has(SALVE); add('salve', ok ? 'ok' : 'ask', 'Salve amulet (e)', `20% meer schade en accuracy tegen undead${ok ? '' : ', maar het kan ook zonder'}`, { toggle: SALVE, optional: true }); }
   if (b.kc) add('kc', 'info', `${b.kc} killcount`, 'Versla eerst zoveel monsters van zijn leger, dan gaat de deur open');
   return verdictOf({ c, x, b, prep, levels, rec, own });
@@ -190,12 +193,15 @@ function verdictOf({ c, x, b, prep, levels, rec, own }) {
   return { checks: c, verdict, no, soft, ask, rec, hit: hitOf(b, prep, levels), tip: own.tip || null };
 }
 const STYLE_TRAIN = { Melee: 'Attack', Ranged: 'Ranged', Magic: 'Magic', Necromancy: 'Necromancy' };
+const FIT = [50, 70, 85, 95];
 export function recOf(b, prep) {
   const own = BOSS_PREP[b.key] || {};
   const rec = { ...(prep?.rec || {}) };
   if (own.gear) { rec.weapon ??= own.gear; rec.armour ??= own.gear; }
+  // Geen enkel advies van de wiki? Dan schat tick. het level dat bij zijn plek op de ladder hoort, in plaats van te doen alsof het kan
+  if (!b.skill && !rec.combat && !rec.weapon && !rec.armour) { rec.combat = FIT[b.t] ?? 95; rec.guess = true; }
   // Noemt de wiki geen tier, dan rekent tick. met de tier die bij het aangeraden combat level past
-  if (rec.combat) for (const k of ['weapon', 'armour']) if (!rec[k]) { rec[k] = Math.min(90, Math.floor(rec.combat / 10) * 10); rec.est = 1; (rec.estOf ||= []).push(k); }
+  if (rec.combat && !rec.guess) for (const k of ['weapon', 'armour']) if (!rec[k]) { rec[k] = Math.min(90, Math.floor(rec.combat / 10) * 10); rec.est = 1; (rec.estOf ||= []).push(k); }
   if (own.protect) rec.protect = own.protect;
   for (const k of own.skip || []) delete rec[k];
   return rec;
@@ -209,16 +215,16 @@ export function quickJudge(x, prep, levels, prefer = null) {
 
 export const VERDICT = { ready: 'Je bent er klaar voor', almost: 'Bijna klaar', check: 'Je levels kloppen', no: 'Nog niet klaar' };
 const andList = (l) => (l.length < 2 ? l[0] || '' : `${l.slice(0, -1).join(', ')} en ${l[l.length - 1]}`);
-const missName = (r) => (r.quest ? `de quest ${r.quest}` : r.id === 'weapon' ? 'een sterker wapen' : r.id === 'armour' ? 'betere armour' : r.id === 'combat' ? `combat level ${r.need}` : r.skill ? `${r.skill} ${r.need}` : r.title);
+const missName = (r) => (r.quest ? `de quest ${r.quest}` : r.id === 'weapon' ? 'een sterker wapen' : r.id === 'armour' ? 'betere armour' : r.skill ? `${r.skill} ${r.need}` : r.title);
 // Eén of twee zinnen over waarom
 export function whyText(a, x) {
   const n = bossName(x.b);
   const hit = a.hit?.big && a.hit.big.v > a.hit.lp * 0.6 ? ` Pas wel op: de zwaarste klap raakt tot ${n0(a.hit.big.v)}.` : '';
   const hard = a.no.filter((r) => r.hard);
   if (hard.length) return `Je mist ${andList(hard.map(missName))}, en zonder kom je niet binnen.`;
-  if (x.kills > 0 || x.feat) return `Je hebt ${n} al ${!x.kills ? 'eens' : x.least ? `minstens ${n0(x.kills)} keer` : x.kills === 1 ? 'één keer' : `${n0(x.kills)} keer`} verslagen.${a.no.length || a.soft.length ? ` Met ${andList([...a.no, ...a.soft].slice(0, 2).map(missName))} gaat het makkelijker.` : hit}`;
+  if (x.kills > 0 || x.feat) return `Je hebt ${n} al ${!x.kills ? 'eens' : x.least ? `minstens ${n0(x.kills)} keer` : x.kills === 1 ? 'één keer' : `${n0(x.kills)} keer`} verslagen.${[...a.no, ...a.soft].some((r) => r.id !== 'lp') ? ` Met ${andList([...a.no, ...a.soft].filter((r) => r.id !== 'lp').slice(0, 2).map(missName))} gaat het makkelijker.` : hit}`;
   if (a.no.length) return `Je komt wel binnen, maar je mist nog ${andList(a.no.slice(0, 3).map(missName))}.`;
-  if (a.soft.length) return `Het kan, maar het wordt krap. Met ${andList(a.soft.slice(0, 3).map(missName))} sta je er beter voor.${hit}`;
+  if (a.soft.length) { const m = a.soft.filter((r) => r.id !== 'lp').slice(0, 3); return m.length ? `Het kan, maar het wordt krap. Met ${andList(m.map(missName))} sta je er beter voor.${hit}` : `Je levels en gear kloppen, maar let goed op.${hit}`; }
   if (a.verdict === 'check') return `${a.ask.some((r) => r.gear) ? 'Vink hieronder je gear af, dan weet tick. of die sterk genoeg is.' : 'Kijk hieronder nog even wat tick. niet zelf kan zien.'}${hit}`;
   if (x.b.skill) return 'Je voldoet aan de eisen. Je vecht hier met je skills, niet met je gear.';
   return `Je levels, prayer en gear kloppen.${hit}`;

@@ -437,7 +437,7 @@ try {
     const now = Date.now(), iso = (m) => new Date(now - m * 60e3).toISOString(), me = Object.fromEntries((pl.skills || []).map((x) => [x.name, { level: x.level, xp: x.xp }]));
     const sk = 'Hunter', lv = me[sk].level, was = { ...me, [sk]: { level: lv - 3, xp: me[sk].xp - 9000 } };
     const kill = { type: 'rs_plog_npc_defeat', date: iso(4), text: 'I killed 7 Kalphite Queens.', details: '' }, up = { type: 'rs_plog_levelup_count', date: iso(3), text: `Levelled up ${sk}.`, details: `I levelled my ${sk} skill, I am now level ${lv}.` };
-    const go = async (sessions, log) => { await put('sessions', sessions); await put('advlog', { 'rs3:speler': log }); await lp.goto(`${BASE}/#/`); await lp.reload(); };
+    const go = async (sessions, log) => { await lp.goto('about:blank'); await lp.waitForTimeout(300); /* een open venster doet mee met wat je opslaat */ await put('sessions', sessions); await put('advlog', { 'rs3:speler': log }); await lp.goto(`${BASE}/#/`); await lp.reload(); };
     const active = { game: 'rs3', rsn: 'Speler', startedAt: now - 40 * 60e3, snap: { skills: was, done: [], journalIds: [] } };
     await go({ active, history: [] }, [up]); await need('[data-act="skill"]', 'een skill trainen verandert het startscherm niet'); await need('.lv-strip .ok', 'geen strook met levels'); await need('.lv-band strong', 'geen band na een level');
     if (!(await lp.locator('.lv-band b').textContent())?.trim()) fail('beweegt mee', 'de band zegt niets');

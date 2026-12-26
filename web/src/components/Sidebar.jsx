@@ -31,6 +31,7 @@ const GROUPS = [
     { key: 'bosses', label: 'Boss ladder', icon: 'sword', only: 'rs3' },
     { key: 'pvm', label: 'PvM', icon: 'sword' },
     { key: 'gear', label: 'Gear-advisor', icon: 'shield' },
+    { key: 'bars', label: 'Action bars', icon: 'bolt', only: 'rs3' },
     { key: 'map', label: 'Map', icon: 'map' },
     { key: 'wiki', label: 'Wiki', icon: 'book' },
   ] },

@@ -58,6 +58,7 @@ Elk deel van tick. is een plek in Gielinor, met een eigen beeld en kleur. Alles 
 - **Quests**: de optimale volgorde van de wiki met jouw voortgang, en per quest jouw levels naast de eisen.
 - **Titles** (RS3): een kleedkamer. Klik op een title en zie hem groot op je naam, in de echte kleur, met de quests die je volgende titles geven.
 - **PvM**: je kills en drops. In RS3 als zaal met de bosses die je versloeg, met je volgende boss als silhouet.
+- **Action bars** (RS3): voor alle vier de combat styles zie je op jouw level wat Revolution doet en welke paar abilities je zelf drukt. Je oefent het in een nagespeeld gevecht, kiest je eigen toetsen naast WASD en houdt een spiekbriefje boven je game.
 - **Gear**: welke upgrade nu de beste is. In RS3 zie je een personage met je set aan, en wat de volgende tier kost.
 - **Unlocks** (RS3): schuif een level omhoog en zie welke quests, bosses en money-methodes er vrijkomen. Eronder je stappenplan.
 - **Achievements en diaries**: in RS3 een rondje per plek met wat je nu al kunt halen, en wat er na een paar levels bij komt.

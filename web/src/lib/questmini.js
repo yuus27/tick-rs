@@ -28,7 +28,7 @@ export async function openMini(title) {
       pip?.close();
       pip = await window.documentPictureInPicture.requestWindow({ width: 420, height: 440 });
       const d = pip.document, f = d.createElement('iframe');
-      d.title = `tick. ${title.replace(/^train:/, '')}`; d.body.style.cssText = 'margin:0;background:#0c1409;overflow:hidden';
+      d.title = `tick. ${title.replace(/^(train|bars):/, '')}`; d.body.style.cssText = 'margin:0;background:#0c1409;overflow:hidden';
       f.src = new URL(url(title), window.location.href).href; f.title = title; f.style.cssText = 'border:0;display:block;width:100vw;height:100vh';
       d.body.append(f);
       return true;

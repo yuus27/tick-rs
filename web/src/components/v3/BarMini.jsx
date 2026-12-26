@@ -1,0 +1,23 @@
+// Spiekbriefje boven je game: wanneer druk je wat. Leest je scherm niet mee en draait los van de rest van tick.
+import { useEffect } from 'react';
+import { useAsync, playerApi, storeGet } from '../../lib/api.js';
+import { normalizeLevels, acctKey } from '../../lib/store.jsx';
+import { barFor, cleanKeys, shown, styleSkill, STYLES } from '../../../../server/shared/actionbars.js';
+import { bigWindow, useMiniSize } from '../../lib/questmini.js';
+import { Icon } from './BarStage.jsx';
+import { whenShort } from '../../lib/barwords.js';
+
+export default function BarMini({ style: raw }) {
+  const style = STYLES.includes(raw) ? raw : 'Necromancy', box = useMiniSize();
+  const st = useAsync(() => Promise.all([storeGet('settings'), storeGet('bars'), storeGet('rs3log')]), []), rsn = st.data?.[0]?.rs3Name || '';
+  const p = useAsync(() => playerApi('rs3', rsn), [rsn], { enabled: !!rsn });
+  useEffect(() => { document.title = `tick. ${style}`; const f = () => st.reload?.(); window.addEventListener('focus', f); return () => window.removeEventListener('focus', f); }, [style]); // eslint-disable-line react-hooks/exhaustive-deps
+  const mine = st.data?.[1]?.[acctKey('rs3', rsn)] || {}, me = p.data ? normalizeLevels('rs3', p.data) : null, lv = (s) => me?.skills?.find((x) => x.name === s)?.level;
+  const log = st.data?.[2]?.[acctKey('rs3', rsn)]?.own || [], own = [...(mine.own || []), ...(log.some((n) => /^soulbound lantern/i.test(n)) && !mine.no?.includes('Soulbound lantern') ? ['Soulbound lantern'] : [])], keys = cleanKeys(mine.keys, mine.wasd !== false), bar = barFor(style, { level: mine.seen?.[style] || lv(styleSkill(style)) || 1, con: lv('Constitution') || 10, own, no: mine.no, group: mine.group, hands: mine.hands || mine.saw?.hands, questOf: (q) => (mine.saw?.lack?.includes(q) ? false : null) });
+  return (
+    <div className="qm abm" ref={box}>
+      <header><span>{style}</span><button type="button" onClick={() => bigWindow('bars', '')}>Groot</button>{window.tick?.questMini && <button type="button" onClick={() => window.tick.questClose()}>Sluit</button>}</header>
+      {st.loading || p.loading ? <p className="qh-n">Je bar wordt klaargezet.</p> : !bar.keys.length ? <p className="qh-n">Op dit level doet Revolution alles.</p> : <ul>{bar.keys.map((k) => <li key={k.role}><Icon n={k.name} own={own} /><kbd>{keys[k.role]}</kbd><span><b>{shown(k.name, own)}</b>{whenShort(k, bar, own.includes('Soulbound lantern') ? 5 : 3)}</span></li>)}</ul>}
+    </div>
+  );
+}

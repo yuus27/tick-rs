@@ -1,5 +1,6 @@
 // De onderdelen van Boss prep: de pop met je gear, de checklist, hoe hij vecht, wat je meeneemt, wat hij jou oplevert
 // en de collection log. Alles rekent met jouw account (lib/bossprep.js).
+import BarLink from './v3/BarLink.jsx';
 import { useEffect, useMemo, useState } from 'react';
 import { wikiFile } from '../lib/theme.js';
 import { href, wikiHref } from '../lib/router.js';
@@ -143,6 +144,7 @@ export function Fight({ x, r, levels, prep, book }) {
         <ul className="bp-bag">{bag.map((b) => { const row = book?.byName?.[b.n.toLowerCase()]; const p = row?.price; return (
           <li key={b.n}><ItemPic name={b.n} /><span><b>{b.q ? `${b.q}× ` : ''}{b.n}</b><small>{b.why}</small></span><em>{prep.iron ? b.self : p != null ? `${short(p * (b.q || 1))}${b.each ? ' per stuk' : ''}` : 'Niet op de GE'}</em></li>
         ); })}</ul>
+        <BarLink style={r.style} />
       </div>
     </section>
   );

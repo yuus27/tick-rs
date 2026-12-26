@@ -1,0 +1,19 @@
+// De korte uitleg bij abilities op Action bars. Eigen woorden; de cijfers komen van de RuneScape Wiki.
+export const WHAT = {
+  'Finger of Death': 'Je harde klap. Is je adrenaline helemaal vol, dan mag hij ook eerder.', 'Volley of Souls': 'Schiet al je souls tegelijk weg.', 'Death Skulls': 'Schedels die heen en weer stuiteren. Eén keer per minuut.', 'Living Death': 'Dertig seconden in je sterkste vorm. Death Skulls mag dan elke 10 seconden.',
+  Hurricane: 'Je draait rond en raakt alles naast je. Het sterkst met vier Bloodlust stacks.', Flurry: 'Acht snelle klappen met je twee wapens. Het sterkst met vier Bloodlust stacks.', Assault: 'Vier klappen achter elkaar. Het sterkst met vier Bloodlust stacks.', Overpower: 'Je zwaarste losse klap. Kan elke 30 seconden.', Berserk: 'Je melee slaat 75% harder. Pas op: jij krijgt ook 25% meer damage binnen.',
+  'Rapid Fire': 'Acht schoten achter elkaar. Je mag erbij lopen.', 'Snap Shot': 'Twee snelle pijlen.', Deadshot: 'Vier harde treffers in één schot. Kan elke 30 seconden.', "Death's Swiftness": 'Dertig seconden schiet je 50% harder.',
+  Asphyxiate: 'Vier hits achter elkaar, en je doel staat even stil.', 'Wild Magic': 'Twee harde hits.', Omnipower: 'Je zwaarste losse spreuk. Kan elke 30 seconden.', Sunshine: 'Dertig seconden raakt je magic 50% harder, zolang je in de zonnestraal staat.',
+  Bombardment: 'Eén schot raakt alles rond je doel. Dit is je knop voor groepen.', 'Magma Tempest': 'Een vuurkuil die tot 25 monsters blijft raken.', 'Meteor Strike': 'Raakt alles om je heen en vult dertig seconden lang je adrenaline.', 'Imbue: Shadows': 'Dertig seconden geeft elke treffer extra adrenaline.',
+  Sacrifice: 'Een klap die je healt', 'Conjure Putrid Zombie': 'Vergiftigt alles om zich heen', 'Soul Strike': 'Gebruikt een soul om een groep te raken', 'Spectral Scythe': 'Eén zwaai raakt een groep', 'Blood Siphon': 'Healt je op alles om je heen', 'Chaos Roar': 'Maakt je volgende klap veel harder',
+  'Conjure Vengeful Ghost': 'Vecht mee en healt je', 'Conjure Skeleton Warrior': 'Vecht met je mee', 'Conjure Undead Army': 'Roept al je helpers in één keer', 'Soul Sap': 'Bouwt een soul op', 'Touch of Death': 'Bouwt vier Necrosis op',
+};
+export const whenShort = (k, bar, cap = 3) => (k.name === 'Finger of Death' ? 'Bij 6 Necrosis' : k.name === 'Imbue: Shadows' ? 'Bij 40% adrenaline' : k.name === 'Meteor Strike' ? 'Bij 60% adrenaline' : k.name === 'Magma Tempest' ? 'Zodra hij klaar is' : k.role === 'e' ? `Bij ${cap} souls` : k.role === 'u100' ? 'Bij 100% adrenaline' : k.role === 'u60' ? 'Bij 60% adrenaline' : bar.keys.some((x) => x.role === 'u60') ? 'Als je ultimate op cooldown staat' : 'Vanaf 25% adrenaline');
+// Hoe lang de opname in het echt duurt (ms)
+export const CLIP_MS = { 'Death Skulls': 8360, 'Living Death': 4210 };
+// Wat verandert er als je het hebt? Eigen woorden, cijfers van de wiki
+export const GIVES = {
+  'Greater Fury': 'Je klap na Fury is altijd een critical hit.', 'Greater Flurry': 'Elke klap van Flurry houdt Berserk langer aan.', 'Chaos Roar': 'Je volgende melee-klap doet 75% meer damage.', 'Greater Ricochet': 'Zeven treffers in plaats van drie.', "Greater Death's Swiftness": 'Je ultimate duurt bijna 7 seconden langer.', 'Corruption Shot': 'Damage die doortikt en overspringt op monsters ernaast.',
+  'Greater Sonic Wave': 'Je volgende Magic ability kost 20% minder adrenaline.', 'Greater Concentrated Blast': 'Meer damage, en je volgende hit is vaker een critical.', 'Corruption Blast': 'Damage die doortikt en overspringt op monsters ernaast.', 'Greater Chain': 'Je volgende ability raakt de hele groep mee.', 'Greater Sunshine': 'Je ultimate duurt bijna 8 seconden langer.', 'Magma Tempest': 'Een vuurkuil die een hele groep blijft raken.',
+  'Conjure Undead Army': 'Al je helpers met één ability.', 'Soulbound lantern': 'Je kunt vijf souls opsparen in plaats van drie.',
+};

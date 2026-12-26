@@ -7,8 +7,8 @@ import fs from 'node:fs/promises';
 import { ACCOUNTS, DATA } from './fixtures/accounts.mjs';
 
 const BASE = process.env.TICK_URL || 'http://localhost:5177';
-const ROUTES = ['', 'cape', 'lodestones', 'bosses', 'bosses/hermod', 'bosses/kq', 'bosses/collection', 'patch', 'titles', 'map?x=3228&y=3148&t=Mijn', 'progress', 'play', 'path', 'radar', 'ge', 'market', 'wealth', 'quests', "quests/Cook's Assistant", 'skills', 'skills/Mining', 'skills/Attack', 'wiki', 'wiki/Abyssal whip', 'map', 'money', 'pvm', 'gear', 'diaries', 'goals', 'sessions', 'tools', 'settings', 'diag', 'invention', 'archaeology', 'clues', 'questroute', 'wrapped'];
-const SKIP = { rs3: ['diaries'], osrs: ['cape', 'lodestones', 'questroute', 'bosses', 'bosses/hermod', 'bosses/kq', 'bosses/collection', 'patch', 'titles'] };
+const ROUTES = ['', 'cape', 'lodestones', 'bosses', 'bosses/hermod', 'bosses/kq', 'bosses/collection', 'patch', 'titles', 'map?x=3228&y=3148&t=Mijn', 'progress', 'play', 'path', 'radar', 'ge', 'market', 'wealth', 'quests', "quests/Cook's Assistant", 'skills', 'skills/Mining', 'skills/Attack', 'wiki', 'wiki/Abyssal whip', 'map', 'money', 'pvm', 'gear', 'diaries', 'goals', 'sessions', 'tools', 'settings', 'diag', 'invention', 'archaeology', 'clues', 'questroute', 'wrapped', 'bars'];
+const SKIP = { rs3: ['diaries'], osrs: ['bars', 'cape', 'lodestones', 'questroute', 'bosses', 'bosses/hermod', 'bosses/kq', 'bosses/collection', 'patch', 'titles'] };
 const failures = [];
 const fail = (where, msg) => { failures.push(`${where}: ${msg}`); console.log(`  ✗ ${where}: ${msg}`); };
 
@@ -23,7 +23,7 @@ async function seed(game, look = {}) {
 }
 
 // Dezelfde pagina's voor elk soort account: van een nieuwe speler tot maxed. Vindt onzin die je alleen bij zo'n account ziet.
-const ACC_ROUTES = ['', 'quests', 'questroute', 'path', 'bosses', 'bosses/zuk', 'pvm', 'titles', 'play', 'goals', 'gear', 'skills', 'skills/Mining', 'progress', 'diaries', 'cape', 'archaeology', 'invention'];
+const ACC_ROUTES = ['', 'quests', 'questroute', 'path', 'bosses', 'bosses/zuk', 'pvm', 'titles', 'play', 'goals', 'gear', 'skills', 'skills/Mining', 'progress', 'diaries', 'cape', 'archaeology', 'invention', 'bars'];
 async function accountPages(browser) {
   for (const [name, make] of Object.entries(ACCOUNTS)) {
     console.log(`Account: ${name}`);
@@ -200,6 +200,21 @@ async function pages(browser, game, mobile, look) {
     try { await pg.waitForSelector('text=Deathwarden', { timeout: 15000 }); } catch { fail(`${where} #/gear`, 'Necromancy-tabblad laadt niet'); }
     if (mobile) { const sw = await pg.evaluate(() => document.documentElement.scrollWidth); if (sw > 392) fail(`${where} #/gear (necromancy)`, `horizontaal scrollen (${sw}px breed)`); }
     await api('/api/store/gear', { method: 'PUT', body: JSON.stringify({}) });
+    // Action bars: een toets kiezen wordt bewaard, en W blijft van de camera
+    current = 'bars';
+    await pg.goto(`${BASE}/#/bars?s=Magic`);
+    try {
+      await pg.waitForSelector('.ab-board', { timeout: 15000 });
+      await pg.locator('.ab-board').scrollIntoViewIfNeeded(); await pg.waitForTimeout(600);
+      await pg.keyboard.press('w'); await pg.keyboard.press('g'); await pg.waitForTimeout(1200);
+      const saved = JSON.stringify(await api('/api/store/bars'));
+      if (!/"style":"Magic"/.test(saved) || !/:"G"/.test(saved) || /:"W"/.test(saved)) fail(`${where} #/bars`, `toets of style niet goed bewaard: ${saved.slice(0, 160)}`);
+      // Aanklikken wat je hebt wordt bewaard
+      const tile = pg.locator('.ab-wall button.no').first();
+      if (await tile.count()) { await tile.click(); await pg.waitForTimeout(900); if (!/"own":\["/.test(JSON.stringify(await api('/api/store/bars')))) fail(`${where} #/bars`, 'unlock niet bewaard'); }
+      await pg.locator('.ab-go .primary').click(); await pg.waitForSelector('.ab-stage.play', { timeout: 4000 });
+    } catch (e) { fail(`${where} #/bars`, String(e.message).slice(0, 160)); }
+    await api('/api/store/bars', { method: 'PUT', body: JSON.stringify({}) });
   }
   await ctx.close();
 }

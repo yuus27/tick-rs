@@ -28,7 +28,9 @@ const has = (v) => v !== undefined && v !== null; // bucket-boolean: aanwezig = 
 const parse = (s) => { try { return typeof s === 'string' ? JSON.parse(s) : s || null; } catch { return null; } };
 const arr = (v) => (Array.isArray(v) ? v : v == null || v === '' ? [] : [v]);
 // Een bronnoot van de wiki ([<span class="fact-text"…) hoort niet in de tekst, en kan halverwege zijn afgekapt
-const linkText = (s) => String(s || '').replace(/(&#91;|\[)<span[^>]*fact-text[\s\S]*$/, '').replace(/<[^>]*$/, '').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/<[^>]+>/g, ' ').replace(/'''?/g, '').replace(/\s+/g, ' ').trim();
+const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+const entities = (s) => s.replace(/&(?:#(\d{2,6})|#x([0-9a-f]{2,5})|(amp|lt|gt|quot|apos|nbsp));/gi, (_, d, h, n) => n ? ENT[n.toLowerCase()] : String.fromCodePoint(Math.min(0x10ffff, d ? +d : parseInt(h, 16))));
+export const linkText = (s) => entities(String(s || '').replace(/(&#91;|\[)<span[^>]*fact-text[\s\S]*$/, '').replace(/<[^>]*$/, '').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/<[^>]+>/g, ' ').replace(/'''?/g, '')).replace(/\s*\[\s*sic\s*\]/gi, '').replace(/\s+/g, ' ').trim();
 
 // ---------- compacte vormen (los te testen) ----------
 

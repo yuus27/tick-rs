@@ -3,6 +3,15 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.45.0', title: 'Action bars die je snapt', items: [
+    { icon: 'bolt', text: 'Nieuwe pagina Action bars voor Necromancy, Melee, Ranged en Magic. tick. kijkt naar je level en laat zien wat Revolution voor je doet en welke paar abilities je zelf drukt.', to: '#/bars' },
+    { icon: 'sword', text: 'Kijk een gevecht af of speel het zelf: je bar licht op als het moment daar is. Zo oefen je het ritme voordat je een boss in gaat.', to: '#/bars' },
+    { icon: 'check', text: 'Kies je eigen toetsen op het toetsenbord. Beweeg je de camera met WASD, dan blijven die toetsen vrij.', to: '#/bars' },
+    { icon: 'star', text: 'Klik aan welke codexes en talents je hebt, en je bar past zich aan. Je levels, quests en wapens uit Gear vult tick. zelf in, en je ziet welke codex je hierna het best kunt halen.', to: '#/bars' },
+    { icon: 'target', text: 'Kies of je tegen één monster vecht of tegen een groep. Daar horen andere abilities bij.', to: '#/bars' },
+    { icon: 'spark', text: 'Een klein spiekbriefje boven je game zegt wanneer je welke toets drukt. Het leest je scherm niet mee.', to: '#/bars' },
+    { icon: 'star', text: 'Achievements tonen geen vreemde codes meer in hun beschrijving.' },
+  ] },
   { v: '0.44.0', title: 'Pc en telefoon werken samen', items: [
     { icon: 'shield', text: 'Heb je tick. op je pc en je telefoon tegelijk open? Dan raakt er niets meer kwijt. Wat je op allebei verandert, wordt samengevoegd.' },
     { icon: 'bolt', text: 'Een goal, vinkje of sessie van het ene apparaat staat meteen op het andere, zonder herladen.' },

@@ -1,3 +1,4 @@
+import BarLink from '../components/v3/BarLink.jsx';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { getJSON, useAsync } from '../lib/api.js';
@@ -332,6 +333,7 @@ export default function Gear() {
   const setTab = (t) => update('gear', (g) => ({ ...(g || {}), rs3: { ...((g || {}).rs3 || {}), tab: t } }));
   if (game === 'rs3' && isV3(settings)) return (
     <Mannequin>{(style) => <>
+      <BarLink style={style} />
       {style === 'necromancy' && <details className="nx-more" open={tab === 'necro'}><summary>Alle tiers bij Kili</summary><div style={{ paddingTop: 14 }}><NecroGear /></div></details>}
       <details className="nx-more"><summary>Alle opties per slot</summary><div style={{ paddingTop: 14 }}><Rs3Gear /></div></details>
     </>}</Mannequin>

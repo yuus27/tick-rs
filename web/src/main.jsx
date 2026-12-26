@@ -21,11 +21,13 @@ import './styles.css';
 import './theme-ingame.css';
 import './theme-v2.css';
 import './theme-v3.css';
+import './bars.css';
 import App from './App.jsx';
 import { AppProvider } from './lib/store.jsx';
 import { initScroll } from './lib/scroll.js';
 import QuestMini from './components/v3/QuestMini.jsx';
 import TrainMini from './components/v3/TrainMini.jsx';
+import BarMini from './components/v3/BarMini.jsx';
 
 if (window.tick?.desktop) document.documentElement.classList.add('desktop');
 
@@ -35,6 +37,6 @@ if (mini) document.documentElement.classList.add('mini'); else initScroll();
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    {mini && /^train:/.test(decodeURIComponent(mini[1])) ? <TrainMini skill={decodeURIComponent(mini[1]).slice(6)} /> : mini ? <QuestMini title={decodeURIComponent(mini[1])} /> : <AppProvider><App /></AppProvider>}
+    {mini && /^bars:/.test(decodeURIComponent(mini[1])) ? <BarMini style={decodeURIComponent(mini[1]).slice(5)} /> : mini && /^train:/.test(decodeURIComponent(mini[1])) ? <TrainMini skill={decodeURIComponent(mini[1]).slice(6)} /> : mini ? <QuestMini title={decodeURIComponent(mini[1])} /> : <AppProvider><App /></AppProvider>}
   </React.StrictMode>,
 );

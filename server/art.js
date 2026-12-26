@@ -5,6 +5,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import { Worker } from 'node:worker_threads';
+import { CLIPS } from './shared/actionbars.js';
 import { SKILL_PLACES } from './shared/skillplaces.js';
 import { RS3_BOSSES } from './shared/rs3bosses.js';
 import { BOSS_PLACES } from './shared/bossplaces.js';
@@ -30,7 +31,7 @@ const PATIENCE = 2500; // zo lang mag een plaatje op het verkleinen wachten; daa
 // Op een pc met genoeg kernen werken er een paar tegelijk; elk plaatje gaat naar wie het minst te doen heeft
 export function makeShrinker(size = Math.min(3, Math.max(1, Math.floor(os.cpus().length / 2))), file) {
   const pool = Array.from({ length: size }, () => ({ busy: 0, run: oneShrinker(file) }));
-  return (buf) => { const p = pool.reduce((a, b) => (b.busy < a.busy ? b : a)); p.busy++; return p.run(buf).finally(() => { p.busy--; }); };
+  return (buf, opt) => { const p = pool.reduce((a, b) => (b.busy < a.busy ? b : a)); p.busy++; return p.run(buf, opt).finally(() => { p.busy--; }); };
 }
 
 // Eén werker, om de beurt. Na een minuut niets te doen gaat hij weer uit het geheugen.
@@ -40,13 +41,12 @@ function oneShrinker(file = new URL('./artworker.js', import.meta.url)) {
   const fail = (e) => { for (const j of open.values()) j.no(e); open.clear(); worker = null; };
   const start = () => {
     const w = new Worker(file);
-    w.unref();
-    w.on('message', (m) => { const j = open.get(m.id); open.delete(m.id); if (m.error) j?.no(new Error(m.error)); else j?.ok(m.out); if (!open.size) { idle = setTimeout(() => { if (worker === w) { worker = null; w.terminate(); } }, 60e3); idle.unref(); } });
+    w.on('message', (m) => { const j = open.get(m.id); open.delete(m.id); if (m.error) j?.no(new Error(m.error)); else j?.ok(m.out); if (!open.size) { w.unref(); idle = setTimeout(() => { if (worker === w) { worker = null; w.terminate(); } }, 60e3); idle.unref(); } });
     w.on('error', (e) => { if (worker === w) fail(e); });
     w.on('exit', () => { if (worker === w) fail(new Error('omzetter gestopt')); });
     return w;
   };
-  return (buf) => new Promise((ok, no) => { clearTimeout(idle); worker ||= start(); const id = ++n; open.set(id, { ok, no }); worker.postMessage({ id, buf, widths: WIDTHS }); });
+  return (buf, opt = {}) => new Promise((ok, no) => { clearTimeout(idle); worker ||= start(); const id = ++n; open.set(id, { ok, no }); worker.ref(); worker.postMessage({ id, buf, widths: WIDTHS, ...opt }); });
 }
 
 export function setupArt({ app, wrap, UpstreamError, dataDir, userAgent, fetchImpl = fetch, shrink = makeShrinker(), patience = PATIENCE, warm = 20e3 }) {
@@ -87,6 +87,29 @@ export function setupArt({ app, wrap, UpstreamError, dataDir, userAgent, fetchIm
     }
   };
   if (warm) setTimeout(() => catchUp().catch(() => {}), warm).unref?.();
+
+  // Opnames van abilities voor de pagina Action bars: GET /api/clip/<naam>. Eén keer ophalen en klein maken, daarna van schijf.
+  const clips = new Map(), noClip = new Map();
+  const clipFile = (slug) => path.join(dir, `clip-${slug}.webp`);
+  const makeClip = async (slug) => {
+    let res;
+    try { res = await fetchImpl(`${RS3}${encodeURIComponent(CLIPS[slug].replace(/:/g, '-').replace(/ /g, '_'))}.gif`, { headers: { 'User-Agent': userAgent }, signal: AbortSignal.timeout(60000) }); } catch { throw new UpstreamError(502, 'De wiki is niet bereikbaar'); }
+    if (!res.ok) throw new UpstreamError(502, `Wiki gaf ${res.status}`);
+    const b = Buffer.from(await res.arrayBuffer());
+    if (b.length > 20 * 1024 * 1024 || b.subarray(0, 3).toString() !== 'GIF') throw new UpstreamError(502, 'Geen bruikbare opname');
+    let out;
+    try { out = Buffer.from((await shrink(b, { clip: true })).clip); } catch { throw new UpstreamError(502, 'Opname niet leesbaar'); }
+    try { await fs.mkdir(dir, { recursive: true }); await fs.writeFile(`${clipFile(slug)}.tmp`, out); await fs.rename(`${clipFile(slug)}.tmp`, clipFile(slug)); } catch { /* dan volgende keer opnieuw */ }
+    return out;
+  };
+  app.get('/api/clip/:slug', wrap(async (req, res) => {
+    const { slug } = req.params;
+    if (!Object.hasOwn(CLIPS, slug)) throw new UpstreamError(404, 'Onbekende opname');
+    const send = (b) => res.set({ 'Content-Type': 'image/webp', 'Cache-Control': 'private, max-age=604800', 'X-Content-Type-Options': 'nosniff' }).send(b);
+    try { return send(await fs.readFile(clipFile(slug))); } catch { /* nog niet gemaakt */ }
+    if (noClip.get(slug) > Date.now()) throw new UpstreamError(502, 'Opname is er even niet');
+    try { return send(await once(clips, slug, () => makeClip(slug))); } catch (e) { noClip.set(slug, Date.now() + 10 * 60e3); throw e; }
+  }));
 
   app.get('/api/art/:key', wrap(async (req, res) => {
     const key = req.params.key, w = req.query?.w === undefined ? WIDTHS.at(-1) : Number(req.query.w);

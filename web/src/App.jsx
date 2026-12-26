@@ -63,6 +63,7 @@ const PAGES = {
   Archaeology: () => import('./pages/Archaeology.jsx').catch(reloadOnce),
   Clues: () => import('./pages/Clues.jsx').catch(reloadOnce),
   Lodestones: () => import('./pages/Lodestones.jsx').catch(reloadOnce),
+  ActionBars: () => import('./pages/ActionBars.jsx').catch(reloadOnce),
   QuestRoute: () => import('./pages/QuestRoute.jsx').catch(reloadOnce),
   Bosses: () => import('./pages/Bosses.jsx').catch(reloadOnce),
   Patch: () => import('./pages/Patch.jsx').catch(reloadOnce),
@@ -99,6 +100,7 @@ const Invention = lazy(PAGES.Invention);
 const Archaeology = lazy(PAGES.Archaeology);
 const Clues = lazy(PAGES.Clues);
 const Lodestones = lazy(PAGES.Lodestones);
+const ActionBars = lazy(PAGES.ActionBars);
 const QuestRoute = lazy(PAGES.QuestRoute);
 const Bosses = lazy(PAGES.Bosses);
 const Patch = lazy(PAGES.Patch);
@@ -155,6 +157,7 @@ function View({ route }) {
     case 'lodestones': return <Lodestones />;
     case 'bosses': return <Bosses boss={b} />;
     case 'patch': return <Patch />;
+    case 'bars': return <ActionBars query={route.query} />;
     case 'titles': return <Titles />;
     case 'cape': return un ? <Cape /> : <Diaries />;
     case 'wrapped': return <Wrapped />;
@@ -162,7 +165,7 @@ function View({ route }) {
   }
 }
 
-const WIDE = ['wrapped', 'sessions', 'titles', 'goals', 'play', 'progress', 'gear', 'pvm', 'quests', 'money', 'wealth', 'radar', 'path', 'clues', 'diaries', 'cape', 'lodestones', 'questroute', 'archaeology', 'invention'];
+const WIDE = ['wrapped', 'sessions', 'titles', 'goals', 'play', 'progress', 'gear', 'pvm', 'quests', 'money', 'wealth', 'radar', 'path', 'clues', 'diaries', 'cape', 'lodestones', 'bars', 'questroute', 'archaeology', 'invention'];
 
 export default function App() {
   const { ready, cfg, game, toasts, settings, dismissToast, update } = useApp();

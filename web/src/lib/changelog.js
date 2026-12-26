@@ -3,6 +3,12 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.48.0', title: 'Je huis wordt compleet', items: [
+    { icon: 'map', text: 'House planner heeft een tweede indeling: een kamer per skill. Met je portal in het midden, een menagerie, een tuin en twaalf skilling rooms in het zuiden.', to: '#/house' },
+    { icon: 'star', text: 'Je jewellery box stap voor stap, met de materialen om af te vinken en de toetsen die je wilt kennen voor PvM, Skilling en Clue scrolls.', to: '#/house' },
+    { icon: 'calc', text: 'Zie hoeveel potions je nodig hebt om je cauldrons te vullen, en wat dat kost.', to: '#/house' },
+    { icon: 'check', text: 'Nieuwe checklist voor je portal nexus, je jewellery box en al je andere portals.', to: '#/house' },
+  ] },
   { v: '0.47.0', title: 'Je eigen huis, slim ingericht', items: [
     { icon: 'map', text: 'Nieuwe pagina House planner voor RS3. Je ziet op een plattegrond van 48 bij 48 tegels waar alles staat, met je teleports naast je portal en je refill één deur verder.', to: '#/house' },
     { icon: 'target', text: 'Kies PvM, Skilling of Clue scrolls. De meubels, teleports, potions en kosten passen zich aan.', to: '#/house' },

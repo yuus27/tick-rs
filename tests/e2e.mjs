@@ -220,10 +220,12 @@ async function pages(browser, game, mobile, look) {
     current = 'house';
     await pg.goto(`${BASE}/#/house`);
     try {
-      await pg.waitForSelector('.hp-lv input', { timeout: 20000 }); await pg.locator('.hp-lv input').fill('110');
+      await pg.waitForSelector('.hp-top .hp-lv input', { timeout: 20000 }); await pg.locator('.hp-top .hp-lv input').fill('110');
       await pg.waitForSelector('.hp-build input', { timeout: 8000 }); if (await pg.locator('.hp-map button').count() < 25) fail(`${where} #/house`, 'plattegrond mist meubels');
       await pg.locator('.hp-build input').first().click(); let ok = false; for (let k = 0; k < 40 && !ok; k++) { ok = /Grandmaster portal nexus/.test(JSON.stringify(await api('/api/store/house'))); if (!ok) await pg.waitForTimeout(150); }
       if (!ok) fail(`${where} #/house`, 'vinkje niet bewaard');
+      await pg.locator('#hp-plan .hp-seg .btn').nth(1).click(); await pg.waitForSelector('.hp-map.big .zone', { timeout: 5000 }); await pg.waitForSelector('.hp-rooms details', { timeout: 5000 }); await pg.locator('.hp-steps input').first().click(); await pg.waitForSelector('.hp-steps input:checked', { timeout: 5000 });
+      if (mobile) { const sw = await pg.evaluate(() => document.documentElement.scrollWidth); if (sw > 392) fail(`${where} #/house (per skill)`, `horizontaal scrollen (${sw}px breed)`); }
     } catch (e) { fail(`${where} #/house`, String(e.message).slice(0, 160)); }
     await api('/api/store/house', { method: 'PUT', body: JSON.stringify({}) });
   }

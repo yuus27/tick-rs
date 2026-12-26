@@ -3,6 +3,11 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.43.0', title: 'tick. start veel sneller', items: [
+    { icon: 'bolt', text: 'tick. haalt bij het starten veel minder data op. Vooral op je telefoon staat alles eerder op je scherm.' },
+    { icon: 'star', text: 'Plaatjes zijn een stuk kleiner en blijven scherp. De eerste keer maakt tick. ze even klaar, daarna staan ze er meteen.' },
+    { icon: 'shield', text: 'tick. gebruikt minder geheugen als hij lang openstaat, en de onderdelen die wiki-pagina\'s veilig tonen zijn bijgewerkt.' },
+  ] },
   { v: '0.42.0', title: 'Een nieuw logo', items: [
     { icon: 'star', text: 'tick. heeft een nieuw logo: een vinkje van geslepen goud, en blauw als je RS3 speelt. Je ziet het in de app, op je bureaublad en in je taakbalk.' },
     { icon: 'spark', text: 'De installer is helemaal nieuw. Eén klik op Installeer, de lichtjes op het pad laten zien hoe ver hij is, en je opent tick. meteen.' },

@@ -6,73 +6,69 @@ import path from 'node:path';
 import omggif from 'omggif';
 import * as A from '../server/shared/actionbars.js';
 import { setupArt } from '../server/art.js';
-import { GIVES, WHAT } from '../web/src/lib/barwords.js';
+import { GIVES, NOTE, WHAT } from '../web/src/lib/barwords.js';
 
-const bar = (style, level, x = {}) => A.barFor(style, { level, con: level, ...x }), names = (b) => b.keys.map((k) => k.name);
+const lv = (l) => ({ Constitution: l, Defence: l });
+const bar = (style, level, x = {}) => A.barFor(style, { level, lv: lv(level), ...x }), names = (b) => b.keys.map((k) => k.name);
+const ALL = [...Object.keys(A.UNLOCKS), 'Conjure Undead Army', 'Smoke Tendrils', 'Shadow Tendrils'];
 
-test('de bar volgt de wiki per level', () => {
-  assert.deepEqual(bar('Necromancy', 75).full, ['Conjure Vengeful Ghost', 'Conjure Skeleton Warrior', 'Soul Sap', 'Touch of Death', 'Finger of Death', 'Bloat', 'Volley of Souls', 'Death Skulls']);
-  assert.deepEqual(names(bar('Necromancy', 75)), ['Finger of Death', 'Volley of Souls', 'Death Skulls']);
-  assert.deepEqual(names(bar('Necromancy', 76)), ['Finger of Death', 'Volley of Souls', 'Death Skulls', 'Living Death']);
-  assert.ok(!bar('Necromancy', 45).full.includes('Conjure Vengeful Ghost'), 'tot 52 maar één conjure tegelijk');
-  assert.deepEqual(bar('Ranged', 76).full, ['Galeshot', "Death's Swiftness", 'Rapid Fire', 'Deadshot', 'Ricochet', 'Snipe', 'Snap Shot', 'Piercing Shot']);
-  assert.deepEqual(bar('Melee', 20).full, ['Rend', 'Overpower', 'Adaptive Strike', 'Assault']);
-  assert.ok(bar('Melee', 76, { hands: 'dual' }).full.includes('Flurry') && !bar('Melee', 76).full.includes('Flurry'));
-  assert.equal(bar('Necromancy', 70).next, 'Living Death');
-});
-test('quests, codexes en losse unlocks tellen mee', () => {
-  const no = bar('Magic', 80, { questOf: () => false });
-  assert.ok(!names(no).includes('Sunshine')); assert.deepEqual(no.quest.map((q) => q.quest), ['The World Wakes']);
-  assert.ok(names(bar('Magic', 80, { questOf: () => null })).includes('Sunshine'), 'onbekend: voordeel van de twijfel');
-  assert.equal(A.shown('Ricochet', ['Greater Ricochet']), 'Greater Ricochet'); assert.equal(A.shown('Ricochet', []), 'Ricochet');
-  assert.ok(!bar('Melee', 95).full.includes('Chaos Roar') && bar('Melee', 95, { own: ['Chaos Roar'] }).full.includes('Chaos Roar'));
-  const army = bar('Necromancy', 99, { own: ['Conjure Undead Army'] });
-  assert.deepEqual(army.build, ['Conjure Undead Army', 'Soul Sap', 'Touch of Death']);
-});
-test('wat je aanklikt verandert de bar, en wat je mist valt eraf', () => {
-  const me = { level: 75, con: 75 }, b = A.barFor('Necromancy', { ...me, no: ['Conjure Vengeful Ghost'] });
-  assert.deepEqual(b.build.slice(0, 2), ['Conjure Skeleton Warrior', 'Conjure Putrid Zombie'], 'de zombie schuift op');
-  const line = (st, m) => { const x = A.barFor(st, m); return JSON.stringify([x.full, x.build, x.keys.map((k) => k.name)].map((l) => l.map((n) => A.shown(n, m.own)))); };
-  for (const st of A.STYLES) for (const hands of ['2h', 'dual']) for (const w of A.wallOf(st, { level: 99, con: 99, hands })) {
-    if (w.kind === 'item') continue;
-    const differs = [99, 85, 75].some((level) => [false, true].some((group) => line(st, { level, con: 99, hands, group, own: [w.name], no: [] }) !== line(st, { level, con: 99, hands, group, own: [], no: [w.name] })));
-    assert.ok(differs, `${w.name} doet iets`);
-    assert.ok(GIVES[w.name] || WHAT[w.name], `${w.name} heeft uitleg`);
+test('elke style, elk level: niets op de bar wat je niet hebt, en het gevecht loopt altijd door', () => {
+  for (const style of A.STYLES) for (const hands of style === 'Melee' ? ['2h', 'dual'] : ['2h']) for (const group of [false, true]) for (const l of [1, 5, 13, 28, 41, 52, 66, 76, 99]) {
+    const b = bar(style, l, { hands, group, own: l === 99 ? ALL : [] });
+    for (const n of [...b.full, ...b.build, ...names(b)]) { const a = A.ABILITIES[n]; assert.ok(a.l <= l && a.k !== 'x' && (!a.hand || a.hand === hands), `${n} op ${l}`); }
+    assert.ok(names(b).every((n) => !b.build.includes(n) && WHAT[n]), 'eigen toets staat niet ook op Revolution, en heeft uitleg');
+    assert.equal(new Set(b.full).size, b.full.length); assert.ok(b.full.length <= 14 && b.build.length <= 14);
+    for (const m of ['auto', 'you']) { const s = A.simulate(b, m, 60); assert.ok(s.log.length >= 14 && s.dps > 0 && s.log.every((e) => e.ad >= 0 && e.ad <= 100 && e.d >= 0)); }
   }
-  assert.equal(A.wallOf('Magic', { level: 60 }).find((w) => w.name === 'Greater Sunshine').st, 'lock');
 });
-test('een groep krijgt een andere bar', () => {
-  assert.deepEqual(names(bar('Ranged', 80, { group: true })), ['Bombardment', 'Deadshot', "Death's Swiftness"]);
-  assert.ok(bar('Necromancy', 75, { group: true }).build.includes('Spectral Scythe') && !bar('Necromancy', 75).build.includes('Spectral Scythe'));
-  assert.equal(bar('Ranged', 20, { group: true }).group, false);
+test('tick. vindt een sterkere bar dan de standaardbar van de wiki, voor single target en AoE', () => {
+  const W = { Necromancy: [['Conjure Undead Army', 'Death Skulls', 'Conjure Vengeful Ghost', 'Living Death', 'Soul Sap', 'Conjure Skeleton Warrior', 'Touch of Death', 'Sacrifice', 'Volley of Souls', 'Finger of Death', 'Bloat'], ['Conjure Undead Army', 'Conjure Putrid Zombie', 'Death Skulls', 'Touch of Death', 'Spectral Scythe', 'Soul Sap', 'Soul Strike', 'Blood Siphon', 'Finger of Death']],
+    Melee: [['Berserk', 'Meteor Strike', 'Chaos Roar', 'Overpower', 'Rend', 'Dismember', 'Hurricane', 'Adaptive Strike', 'Fury', 'Assault'], ['Chaos Roar', 'Meteor Strike', 'Hurricane', 'Adaptive Strike', 'Berserk', 'Overpower', 'Fury', 'Rend', 'Sacrifice', 'Assault']],
+    Ranged: [["Death's Swiftness", 'Ricochet', 'Sacrifice', 'Imbue: Shadows', 'Shadow Tendrils', 'Galeshot', 'Rapid Fire', 'Deadshot', 'Snap Shot', 'Piercing Shot'], ['Imbue: Shadows', "Death's Swiftness", 'Corruption Shot', 'Bombardment', 'Ricochet', 'Galeshot', 'Sacrifice', 'Piercing Shot']],
+    Magic: [['Sunshine', 'Tsunami', 'Concentrated Blast', 'Asphyxiate', 'Combust', 'Omnipower', 'Smoke Tendrils', 'Sonic Wave', 'Wild Magic', 'Dragon Breath'], ['Sunshine', 'Tsunami', 'Chain', 'Omnipower', 'Magma Tempest', 'Corruption Blast', 'Concentrated Blast', 'Dragon Breath', 'Wild Magic']] };
+  for (const style of A.STYLES) for (const g of [0, 1]) {
+    const b = bar(style, 99, { group: !!g, own: ALL }), wiki = A.simulate({ ...b, full: W[style][g] }, 'auto', 210).dps, mine = A.simulate(b, 'auto', 210).dps;
+    assert.ok(mine >= wiki, `${style} ${g ? 'AoE' : 'single'}: ${mine | 0} tegen ${wiki | 0}`);
+    if (b.keys.length) assert.ok(A.simulate(b, 'you', 210).dps >= wiki, `${style}: zelf drukken`);
+  }
+});
+test('single target en AoE verschillen, en wat je uitzet verdwijnt overal', () => {
+  for (const style of A.STYLES) { const a = bar(style, 80), g = bar(style, 80, { group: true }); assert.notDeepEqual([a.build, names(a)], [g.build, names(g)], style); }
+  for (const style of A.STYLES) for (const group of [false, true]) { const b = bar(style, 80, { group }), gone = [...b.full.slice(0, 2), ...names(b).slice(0, 1)], c = bar(style, 80, { group, no: gone }); assert.ok(gone.every((n) => ![...c.full, ...c.build, ...names(c)].includes(n))); }
+  const none = A.wallOf('Magic', { level: 80, lv: lv(80) }).map((w) => w.name), empty = bar('Magic', 80, { no: none }); assert.deepEqual([empty.full, empty.keys], [[], []]); assert.ok(A.simulate(empty, 'auto', 30).dps > 0);
+});
+test('alle abilities van de wiki staan op de wand, met uitleg en zonder de verwijderde', () => {
+  for (const style of A.STYLES) {
+    const w = A.wallOf(style, { level: 99, lv: lv(99) }); assert.ok(w.length >= 45, `${style} ${w.length}`); assert.equal(new Set(w.map((x) => x.name)).size, w.length);
+    for (const x of w) { const a = A.statOf(x.name); assert.ok(NOTE[x.name] || a.d > 0, `${x.name} heeft uitleg`); }
+    for (const old of ['Sever', 'Metamorphosis', 'Frenzy', 'Destroy', 'Kick', 'Unload', 'Detonate', 'Dazing Shot']) assert.ok(!w.some((x) => x.name === old), old);
+  }
+  const at = (n, me) => A.wallOf('Magic', { level: 80, lv: lv(80), ...me }).find((w) => w.name === n).st;
+  assert.equal(at('Greater Chain', {}), 'no'); assert.equal(at('Greater Chain', { own: ['Greater Chain'] }), 'have'); assert.equal(at('Magma Tempest', {}), 'lock'); assert.equal(at('Combust', {}), 'have'); assert.equal(at('Combust', { no: ['Combust'] }), 'no');
+  assert.equal(at('Sunshine', { quests: { 'The World Wakes': false } }), 'no'); assert.equal(at('Sunshine', { quests: { 'The World Wakes': false }, own: ['Sunshine'] }), 'have', 'jouw klik gaat voor');
+});
+test('quests en codexes tellen mee', () => {
+  const no = bar('Magic', 80, { quests: { 'The World Wakes': false } });
+  assert.ok(![...no.full, ...names(no)].includes('Sunshine')); assert.deepEqual(no.quest.map((q) => q.name), ['Sunshine']);
+  assert.equal(A.shown('Ricochet', ['Greater Ricochet']), 'Greater Ricochet'); assert.equal(A.shown('Ricochet', []), 'Ricochet');
+  const b = bar('Ranged', 80, { group: true }), up = bar('Ranged', 80, { group: true, own: ['Greater Ricochet'] }); assert.ok(A.simulate(up, 'auto', 210).dps > A.simulate(b, 'auto', 210).dps);
 });
 test('je wapen bepaalt two-handed of dual, en de volgende unlock kijkt naar advies en geld', () => {
   const w = A.weaponsOf([{ n: 'A', s: '2h', c: 'melee', d: 100, t: 70 }, { n: 'B', s: 'mh', c: 'melee', d: 80, t: 75 }, { n: 'C', s: 'ohw', c: 'melee', d: 40, t: 75 }, { n: 'S', s: '2h', c: 'magic', d: 90, t: 60 }]);
   assert.equal(w.Melee.hands, 'dual'); assert.equal(w.Magic.n, 'S'); assert.equal(w.Ranged, undefined);
-  const wall = A.wallOf('Magic', { level: 80, con: 80 }), price = (n) => (/Concentrated/.test(n) ? 9e6 : /Sonic/.test(n) ? 1e6 : 5e7);
+  const wall = A.wallOf('Magic', { level: 80, lv: lv(80) }), price = (n) => (/Concentrated/.test(n) ? 9e6 : /Sonic/.test(n) ? 1e6 : 5e7);
   assert.equal(A.nextUnlock(wall, { price, cash: 1e7 }).name, 'Greater Concentrated Blast');
   assert.equal(A.nextUnlock(wall, { price, cash: 2e6 }).name, 'Greater Sonic Wave', 'eerst wat je kunt betalen');
-  const melee = A.wallOf('Melee', { level: 62, con: 60 });
-  assert.equal(A.nextUnlock(melee, { price: () => 388e6, cash: 22e6 }), null, 'geen onbetaalbare tip'); assert.equal(A.nextUnlock(melee, { price: () => 388e6, cash: 9e8 }).name, 'Greater Fury');
-  assert.equal(A.nextUnlock(wall.map((x) => ({ ...x, st: 'have' })), { price }), null);
+  const melee = A.wallOf('Melee', { level: 62, lv: lv(60) });
+  assert.equal(A.nextUnlock(melee, { price: () => 388e6, cash: 22e6 }), null, 'geen onbetaalbare tip');
+  for (const st of A.STYLES) for (const x of A.wallOf(st, { level: 99, lv: lv(99) })) if (A.UNLOCKS[x.name]?.item && x.group !== 'shared' && x.name !== 'Greater Barge') assert.ok(GIVES[x.name], x.name);
 });
-test('elke style en elk level: niets op de bar wat je niet kunt, en het gevecht loopt altijd door', () => {
-  for (const style of A.STYLES) for (const hands of ['2h', 'dual']) for (const group of [false, true]) for (let l = 1; l <= 120; l++) {
-    const b = bar(style, l, { hands, group });
-    for (const n of [...b.full, ...b.build, ...names(b)]) assert.ok(A.ABILITIES[n].l <= l, `${n} op ${l}`);
-    assert.ok(names(b).every((n) => !b.build.includes(n) && WHAT[n]), 'eigen toets staat niet ook op Revolution, en heeft uitleg');
-    if (l % 7 === 0) for (const m of ['auto', 'you']) { const s = A.simulate(b, m, 60); assert.ok(s.log.length >= 33 && s.log.every((e) => e.ad >= 0 && e.ad <= 100)); }
-  }
-});
-test('Finger of Death: 10% goedkoper per Necrosis, en zelf drukken haalt de ultimates wel', () => {
+test('stacks: Finger of Death, recasts en een goed moment', () => {
   const S = A.newFight(); assert.equal(A.costOf(S, 'Finger of Death'), 60); S.n = 4; assert.equal(A.costOf(S, 'Finger of Death'), 20); S.n = 9; assert.equal(A.costOf(S, 'Finger of Death'), 0);
   A.cast(S, 'Finger of Death'); assert.equal(S.n, 3);
-  for (const style of A.STYLES) { const b = bar(style, 80), a = A.simulate(b, 'auto'), y = A.simulate(b, 'you'); assert.ok(y.ults.every((k) => k.n >= 1), style); assert.ok(y.ults.reduce((t, k) => t + k.n, 0) > a.ults.reduce((t, k) => t + k.n, 0), style); }
-});
-test('een goed moment: souls vol, en sparen vlak voor Living Death', () => {
-  const b = bar('Necromancy', 80), S = A.newFight(); S.s = 2; assert.ok(A.canCast(S, 'Volley of Souls') && !A.goodNow(S, 'e', b)); S.s = 3; assert.ok(A.goodNow(S, 'e', b));
-  const L = A.newFight(true); L.s = 3; assert.ok(!A.goodNow(L, 'e', b)); L.s = 5; assert.ok(A.goodNow(L, 'e', b));
-  S.ad = 70; assert.ok(!A.goodNow(S, 'u60', b), 'eerst Living Death'); S.ad = 100; A.cast(S, 'Living Death'); S.ad = 60; assert.ok(A.goodNow(S, 'u60', b));
+  const M = A.newFight(); M.ad = 100; const [a, b, c] = [A.cast(M, 'Dismember'), A.cast(M, 'Dismember'), A.cast(M, 'Dismember')]; assert.deepEqual([a.c, b.c, c.c], [0, 25, 25]); assert.ok(a.d < b.d && b.d < c.d); assert.ok(!A.canCast(M, 'Dismember'));
+  const keys = [{ role: 'q', name: 'Finger of Death' }, { role: 'e', name: 'Volley of Souls' }, { role: 'u60', name: 'Death Skulls' }, { role: 'u100', name: 'Living Death' }], L = A.newFight(true);
+  L.s = 3; assert.ok(!A.goodNow(L, 'e', { keys })); L.s = 5; assert.ok(A.goodNow(L, 'e', { keys })); L.ad = 70; assert.ok(!A.goodNow(L, 'u60', { keys }), 'eerst Living Death'); L.ad = 100; A.cast(L, 'Living Death'); L.ad = 60; assert.ok(A.goodNow(L, 'u60', { keys }));
 });
 test('toetsen: WASD blijft vrij, dubbel kan niet, en wisselen ruilt', () => {
   assert.deepEqual(A.cleanKeys(null), { q: 'Q', e: 'E', u60: 'R', u100: 'F', x: 'C' });

@@ -1,6 +1,6 @@
 // Het gevecht bovenaan Action bars: kijk hoe de bar loopt, of druk zelf. Rekent met kosten, stacks en cooldowns; de effecten zijn eigen tekenwerk.
 import { useEffect, useReducer, useRef, useState } from 'react';
-import { ABILITIES, GCD, LOOK, byRevolution, byYou, canCast, cast, costOf, figureOf, goodNow, iconFile, newFight, shown } from '../../../../server/shared/actionbars.js';
+import { ABILITIES, GCD, LOOK, byRevolution, byYou, canCast, cast, costOf, figureOf, goodNow, iconFile, fightOf, shown } from '../../../../server/shared/actionbars.js';
 import { wikiFile } from '../../lib/theme.js';
 import { reducedMotion } from '../../lib/motion.js';
 
@@ -33,11 +33,11 @@ function useFx(cv, me, boss) {
 const Pips = ({ n, of, file, label }) => <div className="ab-pips" role="img" aria-label={label}>{Array.from({ length: of }, (_, i) => <img key={i} className={i < n ? 'y' : ''} src={wikiFile('rs3', file)} alt="" referrerPolicy="no-referrer" />)}</div>;
 
 export default function BarStage({ bar, style, level, mode, keys, own, lantern, controls, children }) {
-  const S = useRef(newFight(lantern)), want = useRef(null), score = useRef(null), [, paint] = useReducer((x) => x + 1, 0);
+  const S = useRef(fightOf(bar)), want = useRef(null), score = useRef(null), [, paint] = useReducer((x) => x + 1, 0);
   const [play, setPlay] = useState(false), [still, setStill] = useState(reducedMotion), [seen, setSeen] = useState(true), [say, setSay] = useState(['', '']), [flash, setFlash] = useState(null);
   const root = useRef(null), cv = useRef(null), me = useRef(null), boss = useRef(null), fx = useFx(cv, me, boss);
-  const sig = `${style}|${level}|${mode}|${lantern}|${bar.full}|${bar.build}`, has = Object.fromEntries(bar.keys.map((k) => [k.role, k.name])), name = (n) => shown(n, own);
-  useEffect(() => { S.current = newFight(lantern); want.current = null; setPlay(false); setSay(['', '']); paint(); }, [sig]); // eslint-disable-line react-hooks/exhaustive-deps
+  const sig = `${style}|${level}|${mode}|${lantern}|${bar.group}|${bar.full}|${bar.build}|${bar.keys.map((k) => k.name)}`, has = Object.fromEntries(bar.keys.map((k) => [k.role, k.name])), name = (n) => shown(n, own);
+  useEffect(() => { S.current = fightOf(bar); want.current = null; setPlay(false); setSay(['', '']); paint(); }, [sig]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const o = new IntersectionObserver((e) => setSeen(e[0].isIntersecting), { threshold: 0.12 }); o.observe(root.current); return () => o.disconnect(); }, []);
   const press = (role) => {
     const s = S.current, n = has[role];
@@ -53,17 +53,17 @@ export default function BarStage({ bar, style, level, mode, keys, own, lantern, 
     if (!play) {
       const e = go(mode === 'auto' ? byRevolution(s, bar.full, bar) : byYou(s, bar)), role = bar.keys.find((k) => k.name === e.n)?.role, good = mode !== 'auto';
       if (role) setSay(e.n === 'Finger of Death' ? [!e.c ? 'Zes Necrosis: Finger of Death is gratis' : good ? 'Adrenaline vol: Finger of Death mag ook' : `Finger of Death kost ${e.c}% adrenaline`, !e.c || good ? 'g' : 'x'] : role === 'e' ? [e.s < s.cap ? `Volley met maar ${e.s} souls` : 'Souls vol: Volley of Souls', e.s < s.cap ? 'x' : 'g'] : [role === 'q' && !good ? `${name(e.n)} kost ${e.c}% adrenaline` : `${e.c}% adrenaline: ${name(e.n)}`, role === 'q' && !good ? 'x' : 'g']);
-      if (s.t > 150) S.current = newFight(lantern);
+      if (s.t > 150) S.current = fightOf(bar);
       return;
     }
     const w = want.current, c = score.current; want.current = null;
     if (w && goodNow(s, w, bar)) { c.ok++; go(has[w]); setSay([['Precies goed', 'Mooi op tijd', 'Lekker'][c.ok % 3], 'g']); } else go(byRevolution(s, bar.build, bar));
     for (const k of bar.keys) { if (!goodNow(s, k.role, bar)) c.lit[k.role] = 0; else { c.lit[k.role] = (c.lit[k.role] || 0) + 1; if (c.lit[k.role] === 3) { c.late++; setSay([`Druk ${keys[k.role]} voor ${name(k.name)}`, '']); } } }
-    if (s.t >= 60) { setPlay(false); setStill(true); S.current = newFight(lantern); setSay(!c.ok ? ['Nog niets gedrukt. Druk zodra een ability oplicht.', ''] : [`${c.ok} keer goed, ${c.early} keer te vroeg, ${c.late} keer laat. ${c.early + c.late < 4 ? 'Zo doe je het ook in de game.' : 'Nog een rondje?'}`, c.early + c.late < 4 ? 'g' : '']); }
+    if (s.t >= 60) { setPlay(false); setStill(true); S.current = fightOf(bar); setSay(!c.ok ? ['Nog niets gedrukt. Druk zodra een ability oplicht.', ''] : [`${c.ok} keer goed, ${c.early} keer te vroeg, ${c.late} keer laat. ${c.early + c.late < 4 ? 'Zo doe je het ook in de game.' : 'Nog een rondje?'}`, c.early + c.late < 4 ? 'g' : '']); }
   };
   const on = seen && (play || !still) && (bar.keys.length > 0 || bar.full.length > 0);
   useEffect(() => { if (!on) return undefined; const i = setInterval(() => beat.current(), play ? GCD * 1000 : 1150); return () => clearInterval(i); }, [on, play]);
-  const start = () => { S.current = newFight(lantern); want.current = null; score.current = { ok: 0, early: 0, late: 0, lit: {} }; setPlay(true); setSay(['Wacht tot een ability oplicht', '']); root.current?.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' }); };
+  const start = () => { S.current = fightOf(bar); want.current = null; score.current = { ok: 0, early: 0, late: 0, lit: {} }; setPlay(true); setSay(['Wacht tot een ability oplicht', '']); root.current?.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' }); };
   const pressRef = useRef(null); pressRef.current = press;
   useEffect(() => {
     if (!play) return undefined;

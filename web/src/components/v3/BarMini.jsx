@@ -2,7 +2,8 @@
 import { useEffect } from 'react';
 import { useAsync, playerApi, storeGet } from '../../lib/api.js';
 import { normalizeLevels, acctKey } from '../../lib/store.jsx';
-import { barFor, cleanKeys, shown, styleSkill, STYLES } from '../../../../server/shared/actionbars.js';
+import { useBar } from '../../lib/barcalc.js';
+import { cleanKeys, shown, styleSkill, QUESTS, STYLES } from '../../../../server/shared/actionbars.js';
 import { bigWindow, useMiniSize } from '../../lib/questmini.js';
 import { Icon } from './BarStage.jsx';
 import { whenShort } from '../../lib/barwords.js';
@@ -13,11 +14,12 @@ export default function BarMini({ style: raw }) {
   const p = useAsync(() => playerApi('rs3', rsn), [rsn], { enabled: !!rsn });
   useEffect(() => { document.title = `tick. ${style}`; const f = () => st.reload?.(); window.addEventListener('focus', f); return () => window.removeEventListener('focus', f); }, [style]); // eslint-disable-line react-hooks/exhaustive-deps
   const mine = st.data?.[1]?.[acctKey('rs3', rsn)] || {}, me = p.data ? normalizeLevels('rs3', p.data) : null, lv = (s) => me?.skills?.find((x) => x.name === s)?.level;
-  const log = st.data?.[2]?.[acctKey('rs3', rsn)]?.own || [], own = [...(mine.own || []), ...(log.some((n) => /^soulbound lantern/i.test(n)) && !mine.no?.includes('Soulbound lantern') ? ['Soulbound lantern'] : [])], keys = cleanKeys(mine.keys, mine.wasd !== false), bar = barFor(style, { level: mine.seen?.[style] || lv(styleSkill(style)) || 1, con: lv('Constitution') || 10, own, no: mine.no, group: mine.group, hands: mine.hands || mine.saw?.hands, questOf: (q) => (mine.saw?.lack?.includes(q) ? false : null) });
+  const log = st.data?.[2]?.[acctKey('rs3', rsn)]?.own || [], own = [...(mine.own || []), ...(log.some((n) => /^soulbound lantern/i.test(n)) && !mine.no?.includes('Soulbound lantern') ? ['Soulbound lantern'] : [])], keys = cleanKeys(mine.keys, mine.wasd !== false);
+  const ready = !st.loading && !p.loading && !!me, { bar } = useBar(style, { level: lv(styleSkill(style)) || 1, lv: { Constitution: lv('Constitution') || 10, Defence: lv('Defence') || 1 }, own, no: mine.no || [], group: !!mine.group, hands: mine.hands || mine.saw?.hands || '2h', quests: Object.fromEntries(QUESTS.map((q) => [q, mine.saw?.lack?.includes(q) ? false : null])) }, ready);
   return (
     <div className="qm abm" ref={box}>
-      <header><span>{style}</span><button type="button" onClick={() => bigWindow('bars', '')}>Groot</button>{window.tick?.questMini && <button type="button" onClick={() => window.tick.questClose()}>Sluit</button>}</header>
-      {st.loading || p.loading ? <p className="qh-n">Je bar wordt klaargezet.</p> : !bar.keys.length ? <p className="qh-n">Op dit level doet Revolution alles.</p> : <ul>{bar.keys.map((k) => <li key={k.role}><Icon n={k.name} own={own} /><kbd>{keys[k.role]}</kbd><span><b>{shown(k.name, own)}</b>{whenShort(k, bar, own.includes('Soulbound lantern') ? 5 : 3)}</span></li>)}</ul>}
+      <header><span>{style}{mine.group ? ', AoE' : ''}</span><button type="button" onClick={() => bigWindow('bars', '')}>Groot</button>{window.tick?.questMini && <button type="button" onClick={() => window.tick.questClose()}>Sluit</button>}</header>
+      {!ready && !st.loading && !p.loading ? <p className="qh-n">Stel je RSN in, dan ziet tick. je level.</p> : !bar ? <p className="qh-n">Je bar wordt klaargezet.</p> : !bar.keys.length ? <p className="qh-n">Op dit level doet Revolution alles.</p> : <ul>{bar.keys.map((k) => <li key={k.role}><Icon n={k.name} own={own} /><kbd>{keys[k.role]}</kbd><span><b>{shown(k.name, own)}</b>{whenShort(k, bar, own.includes('Soulbound lantern') ? 5 : 3)}</span></li>)}</ul>}
     </div>
   );
 }

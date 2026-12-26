@@ -183,7 +183,9 @@ async function pages(browser, game, mobile, look) {
     current = r;
     await pg.goto(`${BASE}/#/${r}`);
     try { await pg.waitForSelector('.page', { timeout: 15000 }); } catch { fail(`${where} #/${r}`, 'pagina laadt niet'); continue; }
-    await pg.waitForTimeout(1200);
+    // Wachten tot de pagina klaar is met laden, niet een vaste tijd
+    await pg.waitForFunction(() => !document.querySelector('.content [aria-busy=true], .content .skel'), null, { timeout: 4000 }).catch(() => {});
+    await pg.waitForTimeout(250);
     const crashed = await pg.locator('.page > .card:only-child', { hasText: 'Dat lukte niet' }).count().catch(() => 0);
     if (crashed) fail(`${where} #/${r}`, 'foutscherm zichtbaar');
     if (mobile) {
@@ -204,38 +206,39 @@ async function pages(browser, game, mobile, look) {
     current = 'bars';
     await pg.goto(`${BASE}/#/bars?s=Magic`);
     try {
-      await pg.waitForSelector('.ab-board', { timeout: 15000 });
-      await pg.locator('.ab-board').scrollIntoViewIfNeeded(); await pg.waitForTimeout(600);
-      await pg.keyboard.press('w'); await pg.keyboard.press('g'); await pg.waitForTimeout(1200);
-      const saved = JSON.stringify(await api('/api/store/bars'));
-      if (!/"style":"Magic"/.test(saved) || !/:"G"/.test(saved) || /:"W"/.test(saved)) fail(`${where} #/bars`, `toets of style niet goed bewaard: ${saved.slice(0, 160)}`);
-      // Aanklikken wat je hebt wordt bewaard
-      const tile = pg.locator('.ab-wall button.no').first();
-      if (await tile.count()) { await tile.click(); await pg.waitForTimeout(900); if (!/"own":\["/.test(JSON.stringify(await api('/api/store/bars')))) fail(`${where} #/bars`, 'unlock niet bewaard'); }
-      await pg.locator('.ab-go .primary').click(); await pg.waitForSelector('.ab-stage.play', { timeout: 4000 });
+      const until = async (ok, what) => { for (let k = 0; k < 40; k++) { if (ok(JSON.stringify(await api('/api/store/bars')))) return; await pg.waitForTimeout(150); } fail(`${where} #/bars`, what); };
+      await pg.waitForSelector('.ab-pair:not(.busy) .ab-row li', { timeout: 20000 });
+      if (await pg.locator('.ab-pair article').count() !== 2 || await pg.locator('.ab-grp button').count() < 40) fail(`${where} #/bars`, 'niet alle abilities of bars staan er');
+      await until((x) => /"style":"Magic"/.test(x), 'style niet bewaard');
+      // Aanklikken wat je hebt wordt bewaard en geeft nieuwe bars
+      await pg.locator('.ab-grp button.no').first().click(); await until((x) => /"own":\["/.test(x), 'unlock niet bewaard');
+      await pg.locator('.ab-grp button.have').first().click(); await until((x) => /"no":\["/.test(x), 'uitzetten niet bewaard'); await pg.waitForSelector('.ab-pair:not(.busy)', { timeout: 20000 });
+      if (await pg.locator('.ab-board').count()) { await pg.locator('.ab-board').scrollIntoViewIfNeeded(); await pg.waitForTimeout(500); await pg.keyboard.press('w'); await pg.keyboard.press('g'); await until((x) => /:"G"/.test(x) && !/:"W"/.test(x), 'toets niet goed bewaard'); await pg.locator('.ab-go .primary').click(); await pg.waitForSelector('.ab-stage.play', { timeout: 4000 }); }
     } catch (e) { fail(`${where} #/bars`, String(e.message).slice(0, 160)); }
     await api('/api/store/bars', { method: 'PUT', body: JSON.stringify({}) });
   }
   await ctx.close();
 }
 
+// Eén onderdeel: E2E_PART=gear node tests/e2e.mjs. Zonder: alles achter elkaar. tests/run.mjs verdeelt ze over meerdere testservers.
+const part = (n) => !process.env.E2E_PART || process.env.E2E_PART.split(',').includes(n);
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH, args: ['--no-sandbox'] } : {});
 try {
-  await apiChecks();
+  if (part('api')) await apiChecks();
   // Het ontwerp dat iedereen standaard krijgt: alle pagina's, beide games, ook mobiel
-  for (const game of ['osrs', 'rs3']) {
-    await pages(browser, game, false);
-    await pages(browser, game, true);
-  }
+  if (part('osrs')) await pages(browser, 'osrs', false);
+  if (part('osrs-mobiel')) await pages(browser, 'osrs', true);
+  if (part('rs3')) await pages(browser, 'rs3', false);
+  if (part('rs3-mobiel')) await pages(browser, 'rs3', true);
+  if (part('accounts')) await accountPages(browser);
   // Legacy layout, ook met een licht en een minimaal thema
-  await accountPages(browser);
-  await pages(browser, 'osrs', false, { ui: 'v2', theme: 'ingame', base: 'dag' });
-  await pages(browser, 'rs3', false, { ui: 'v2', theme: 'ingame', base: 'nacht' });
-  await pages(browser, 'osrs', true, { ui: 'v2', theme: 'ingame', base: 'nacht' });
-  await pages(browser, 'rs3', true, { ui: 'v2', theme: 'strak', base: 'schemer', accent: 'robijn' });
+  if (part('oud-osrs')) await pages(browser, 'osrs', false, { ui: 'v2', theme: 'ingame', base: 'dag' });
+  if (part('oud-rs3')) await pages(browser, 'rs3', false, { ui: 'v2', theme: 'ingame', base: 'nacht' });
+  if (part('oud-osrs-mobiel')) await pages(browser, 'osrs', true, { ui: 'v2', theme: 'ingame', base: 'nacht' });
+  if (part('oud-rs3-mobiel')) await pages(browser, 'rs3', true, { ui: 'v2', theme: 'strak', base: 'schemer', accent: 'robijn' });
   // Kaart: elke lens heeft zijn eigen paneel, en een plek openen laat zien hoe je er komt
   await seed('rs3');
-  {
+  if (part('kaart')) {
     const mp = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     mp.on('pageerror', (e) => fail('kaart', `JS-fout: ${String(e.message || e).slice(0, 200)}`));
     await mp.goto(`${BASE}/#/map`);
@@ -250,7 +253,7 @@ try {
     await mp.close();
   }
   // Twee apparaten tegelijk open: allebei een goal erbij, en allebei zien ze ze alle twee
-  {
+  if (part('apparaten')) {
     await seed('rs3'); await put('goals', []);
     const open = async (width) => { const c = await browser.newContext({ viewport: { width, height: 900 } }), p = await c.newPage(); p.on('pageerror', (e) => fail('twee apparaten', `JS-fout: ${String(e.message || e).slice(0, 200)}`)); await p.goto(`${BASE}/#/skills/${width > 800 ? 'Mining' : 'Fishing'}`); await p.getByRole('button', { name: /goal/i }).first().waitFor({ timeout: 20000 }); return p; };
     const pc = await open(1440), tel = await open(390);
@@ -262,7 +265,7 @@ try {
     await put('goals', []);
   }
   // Dynamisch Overzicht: tegels, "niet vandaag", eigen plek per pagina, en de sfeer aan en uit
-  {
+  if (part('overzicht')) {
     await seed('rs3'); await put('rs3log', {});
     const hp = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     hp.on('pageerror', (e) => fail('overzicht', `JS-fout: ${String(e.message || e).slice(0, 200)}`));
@@ -288,7 +291,7 @@ try {
     await hp.close(); await put('sessions', saved.body || { active: null, history: [] });
   }
   // Wrapped als verhaal, Sessions als logboek, Titles als kleedkamer
-  {
+  if (part('logboek')) {
     await seed('rs3'); await put('rs3log', {});
     const F = JSON.parse(await fs.readFile(new URL('./fixtures/logbook.json', import.meta.url), 'utf8'));
     const saved = await api('/api/store/sessions'); await put('sessions', { active: null, history: F.history }); await put('advlog', { 'rs3:speler': F.log });
@@ -322,7 +325,7 @@ try {
     await lp.close(); await put('sessions', saved.body || { active: null, history: [] });
   }
   // Goals, Play now en Progress in het nieuwe ontwerp
-  {
+  if (part('goals')) {
     const F = JSON.parse(await fs.readFile(new URL('./fixtures/logbook.json', import.meta.url), 'utf8'));
     const keep = {}; for (const k of ['goals', 'advlog', 'sessions', 'settings']) keep[k] = (await api(`/api/store/${k}`)).body;
     await put('settings', { ...keep.settings, game: 'rs3', ui: 'v3' }); await put('sessions', { active: null, history: F.history }); await put('advlog', { 'rs3:speler': F.log }); await put('goals', []);
@@ -349,7 +352,7 @@ try {
     await gp.close(); for (const k of Object.keys(keep)) await put(k, keep[k] ?? (k === 'goals' ? [] : {}));
   }
   // Gear, PvM en Quests in het nieuwe ontwerp
-  {
+  if (part('gear')) {
     const F = JSON.parse(await fs.readFile(new URL('./fixtures/logbook.json', import.meta.url), 'utf8'));
     const keep = {}; for (const k of ['goals', 'advlog', 'settings', 'gear', 'rs3log']) keep[k] = (await api(`/api/store/${k}`)).body;
     await put('settings', { ...keep.settings, game: 'rs3', ui: 'v3' }); await put('advlog', { 'rs3:speler': F.log }); await put('goals', []); await put('gear', {}); await put('rs3log', {});
@@ -372,7 +375,7 @@ try {
     await ap.close(); for (const k of Object.keys(keep)) await put(k, keep[k] ?? (k === 'goals' ? [] : {}));
   }
   // Money making, Wealth en skill guide in het nieuwe ontwerp
-  {
+  if (part('money')) {
     const keep = {}; for (const k of ['goals', 'settings', 'wealth']) keep[k] = (await api(`/api/store/${k}`)).body;
     await put('settings', { ...keep.settings, game: 'rs3', ui: 'v3' }); await put('goals', []);
     await put('wealth', { 'rs3:speler': { cash: 50e6, cashAt: Date.now() - 864e5, holdings: [], hist: [{ d: '2026-01-01', t: Date.now() - 7 * 864e5, total: 40e6, cash: 40e6, items: 0 }] } });
@@ -420,7 +423,7 @@ try {
     await mp.close(); for (const k of Object.keys(keep)) await put(k, keep[k] ?? (k === 'goals' ? [] : {}));
   }
   // Settings, Unlocks, Clues en Achievements in het nieuwe ontwerp
-  {
+  if (part('settings')) {
     await seed('rs3');
     const keep = {}; for (const k of ['goals', 'settings', 'pathway']) keep[k] = (await api(`/api/store/${k}`)).body;
     await put('settings', { ...keep.settings, game: 'rs3', ui: 'v3' }); await put('goals', []); await put('pathway', {});
@@ -442,7 +445,7 @@ try {
     await up.close(); for (const k of Object.keys(keep)) await put(k, keep[k] ?? (k === 'goals' ? [] : {}));
   }
   // tick. beweegt mee: startscherm volgt je sessie, band na een level, verslag, voorgesteld goal, alle bosses op de ladder
-  {
+  if (part('beweegt')) {
     const keep = {}; for (const k of ['goals', 'advlog', 'sessions', 'settings']) keep[k] = (await api(`/api/store/${k}`)).body;
     await seed('rs3'); const st = (await api('/api/store/settings')).body; await put('settings', { ...st, game: 'rs3', ui: 'v3' }); await put('goals', []);
     const lp = await browser.newPage({ viewport: { width: 1440, height: 900 } }); const errs = []; lp.on('pageerror', (e) => errs.push(e.message));
@@ -477,7 +480,7 @@ try {
     await lp.close(); for (const k of Object.keys(keep)) await put(k, keep[k] ?? (k === 'goals' ? [] : {}));
   }
   // Quest helper: stappen afvinken, de hele quest, het kleine venster en de voortgang die bewaard blijft
-  {
+  if (part('questhelper')) {
     await seed('rs3'); await put('questprog', {});
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const q = await ctx.newPage(), T = 'quest helper';
@@ -500,7 +503,7 @@ try {
     await ctx.close(); await put('questprog', {});
   }
   // Kleine kaart op de pagina zelf, en terug naar waar je was
-  {
+  if (part('minikaart')) {
     const T = 'kaart en terug', w = await browser.newPage({ viewport: { width: 1280, height: 850 }, locale: 'nl-NL' }); w.on('pageerror', (e) => fail(T, String(e.message).slice(0, 160)));
     await w.goto(`${BASE}/#/bosses/jad`); await w.click('text=Kaart van binnen', { timeout: 15000 }).catch(() => fail(T, 'geen kaart van binnen bij Jad')); await w.waitForSelector('.mp', { timeout: 5000 }).catch(() => fail(T, 'de kleine kaart gaat niet open'));
     if (!/#\/bosses\/jad$/.test(w.url())) fail(T, 'je wordt van de pagina gestuurd');
@@ -511,7 +514,7 @@ try {
     await w.close();
   }
   // Eerste start: naam zoeken, kiezen waar je zin in hebt en meteen op de goede pagina uitkomen; ook zonder account en in het Engels
-  {
+  if (part('start')) {
     const T = 'eerste start', blank = () => put('settings', { ui: 'v3', seenVersion: '99.0.0' }), saved = async () => (await api('/api/store/settings')).body || {};
     const open = async (locale) => { const x = await browser.newPage({ viewport: { width: 1280, height: 850 }, locale }); x.on('pageerror', (e) => fail(T, String(e.message).slice(0, 160))); await x.goto(`${BASE}/`); await x.waitForSelector('.wl form input', { timeout: 9000 }).catch(() => fail(T, `het scherm verschijnt niet (${locale})`)); return x; };
     await blank(); await put('wealth', {});
@@ -536,7 +539,7 @@ try {
     await w.close(); await seed('rs3');
   }
   // Boss prep: stijl kiezen, gear afvinken en een drop in je collection zetten blijft bewaard
-  {
+  if (part('bossprep')) {
     await seed('rs3'); await put('rs3log', {}); await put('gear', {});
     const bp = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     bp.on('pageerror', (e) => fail('boss prep', `JS-fout: ${String(e.message || e).slice(0, 200)}`));
@@ -561,17 +564,19 @@ try {
     for (const t of ['Bijna compleet', 'Pets']) { await bp.click(`.bp-styles button:text-is("${t}")`); await need('.bp-coll', `filter ${t} is leeg`); }
     await bp.close();
   }
-  await seed('rs3');
-  const pg = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-  await pg.goto(`${BASE}/#/`);
-  // Standaard het nieuwe ontwerp; de schakelaar in Instellingen zet het oude aan, en de zijbalk brengt je terug
-  if (await pg.waitForSelector('.v3-nav', { timeout: 8000 }).catch(() => null) == null) fail('ontwerp', 'het nieuwe ontwerp is niet de standaard');
-  await pg.goto(`${BASE}/#/settings?deel=look`);
-  await pg.click('[aria-label="Legacy layout"]');
-  if (await pg.waitForSelector('aside.side', { timeout: 8000 }).catch(() => null) == null) fail('ontwerp', 'Legacy layout schakelt niet in');
-  await pg.click('text=Naar het nieuwe ontwerp');
-  if (await pg.waitForSelector('.v3-nav', { timeout: 8000 }).catch(() => null) == null) fail('ontwerp', 'kan niet terug naar het nieuwe ontwerp');
-  await pg.close();
+  if (part('schakelaar')) {
+    await seed('rs3');
+    const pg = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    await pg.goto(`${BASE}/#/`);
+    // Standaard het nieuwe ontwerp; de schakelaar in Instellingen zet het oude aan, en de zijbalk brengt je terug
+    if (await pg.waitForSelector('.v3-nav', { timeout: 8000 }).catch(() => null) == null) fail('ontwerp', 'het nieuwe ontwerp is niet de standaard');
+    await pg.goto(`${BASE}/#/settings?deel=look`);
+    await pg.click('[aria-label="Legacy layout"]');
+    if (await pg.waitForSelector('aside.side', { timeout: 8000 }).catch(() => null) == null) fail('ontwerp', 'Legacy layout schakelt niet in');
+    await pg.click('text=Naar het nieuwe ontwerp');
+    if (await pg.waitForSelector('.v3-nav', { timeout: 8000 }).catch(() => null) == null) fail('ontwerp', 'kan niet terug naar het nieuwe ontwerp');
+    await pg.close();
+  }
 } finally {
   await browser.close();
 }

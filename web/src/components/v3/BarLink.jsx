@@ -7,10 +7,10 @@ import { Icon } from './BarStage.jsx';
 
 export default function BarLink({ style }) {
   const { game } = useApp(), name = STYLES.find((s) => s.toLowerCase() === String(style || '').toLowerCase()), { bar, own } = useBars(null, name);
-  if (game !== 'rs3' || !name || !bar.keys.length) return null;
+  if (game !== 'rs3' || !name || !bar || !(bar.keys.length || bar.full.length)) return null;
   return (
     <a className="ab-link" href={`${href('bars')}?s=${name}`}>
-      <span className="ics" aria-hidden="true">{bar.keys.map((k) => <Icon key={k.role} n={k.name} own={own} />)}</span>
+      <span className="ics" aria-hidden="true">{(bar.keys.length ? bar.keys.map((k) => k.name) : bar.full.slice(0, 4)).map((n) => <Icon key={n} n={n} own={own} />)}</span>
       <span><b>{`Je action bar voor ${name}`}</b><small>Wat Revolution doet en wat je zelf drukt</small></span>
     </a>
   );

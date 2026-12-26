@@ -8,11 +8,11 @@ import { openMini } from '../lib/questmini.js';
 import { reducedMotion } from '../lib/motion.js';
 import { href } from '../lib/router.js';
 import { wikiFile } from '../lib/theme.js';
-import { WHAT, whenShort, CLIP_MS } from '../lib/barwords.js';
+import { NOTE, WHAT, whenShort, CLIP_MS } from '../lib/barwords.js';
 import { ABILITIES, CAMERA, STYLES, clipSlug, setKey, shown, simulate, styleSkill } from '../../../server/shared/actionbars.js';
 import BarStage, { Icon } from '../components/v3/BarStage.jsx';
-import BarWall from '../components/v3/BarWall.jsx';
-import { Empty, PageHead } from '../components/ui.jsx';
+import BarWall, { TwoBars } from '../components/v3/BarWall.jsx';
+import { Empty, PageHead, Skel } from '../components/ui.jsx';
 
 const HEAD = ['', 'Eén toets, de rest gaat vanzelf', 'Twee toetsen, de rest gaat vanzelf', 'Drie toetsen, de rest gaat vanzelf', 'Vier toetsen, de rest gaat vanzelf', 'Vijf toetsen, de rest gaat vanzelf'];
 const SELF = ['', 'Eén toets zelf', 'Twee toetsen zelf', 'Drie toetsen zelf', 'Vier toetsen zelf', 'Vijf toetsen zelf'], YOURS = ['', 'Jouw toets', 'Jouw twee toetsen', 'Jouw drie toetsen', 'Jouw vier toetsen', 'Jouw vijf toetsen'];
@@ -52,13 +52,13 @@ const times = (sim, own) => sim.ults.map((k) => `${k.n} keer ${shown(k.name, own
 export default function ActionBars({ query }) {
   const { game, rsn } = useApp(), [look, setLook] = useState(null), b = useBars(look), { style, level, mine, own, wasd, keys, bar, set, lantern, mode, setMode } = b, [pick, setPick] = useState('q');
   // Voor het spiekbriefje: wat tick. zelf zag, want dat venster laadt je gear en quests niet
-  const saw = JSON.stringify({ hands: b.hands, lack: bar.quest.map((q) => q.quest) }), kept = b.saw;
+  const saw = JSON.stringify({ hands: b.hands, lack: Object.keys(b.me.quests).filter((q) => b.me.quests[q] === false) }), kept = b.saw;
   useEffect(() => { if (game === 'rs3' && mine != null && look == null && saw !== JSON.stringify(kept)) set({ saw: JSON.parse(saw) }); }, [saw, mine != null, look]); // eslint-disable-line react-hooks/exhaustive-deps
   // Kom je van Gear of een boss, dan staat die style meteen klaar
   useEffect(() => { if (STYLES.includes(query?.s)) { setLook(null); set({ style: query.s }); } }, [query?.s]); // eslint-disable-line react-hooks/exhaustive-deps
   useScene(game === 'rs3' ? skillScene(style === 'Melee' ? 'Attack' : style) : null);
-  const auto = useMemo(() => simulate(bar, 'auto', 120, lantern), [bar, lantern]), self = useMemo(() => simulate(bar, 'you', 120, lantern), [bar, lantern]);
-  const n = bar.keys.length, sel = bar.keys.some((k) => k.role === pick) ? pick : bar.keys[0]?.role, board = useRef(null), seen = useRef(false);
+  const auto = useMemo(() => bar && simulate(bar, 'auto', 120), [bar, lantern]), self = useMemo(() => bar && simulate(bar, 'you', 120), [bar, lantern]);
+  const n = bar?.keys.length || 0, sel = bar?.keys.some((k) => k.role === pick) ? pick : bar?.keys[0]?.role, board = useRef(null), seen = useRef(false);
   const give = (role, c) => { if (wasd && CAMERA.includes(c)) return; set({ keys: setKey(keys, role, c, wasd) }); const i = bar.keys.findIndex((k) => k.role === role); setPick(bar.keys[(i + 1) % n].role); };
   const giveRef = useRef(null); giveRef.current = (c) => sel && give(sel, c);
   // Op je eigen toetsenbord kiezen kan zolang het getekende in beeld is
@@ -69,13 +69,14 @@ export default function ActionBars({ query }) {
     window.addEventListener('keydown', f); return () => { o.disconnect(); window.removeEventListener('keydown', f); };
   }, [game, n > 0]); // eslint-disable-line react-hooks/exhaustive-deps
   if (game !== 'rs3') return <div className="page"><PageHead title="Action bars" /><Empty icon="bolt" title="Alleen voor RS3">OSRS heeft geen action bars.</Empty></div>;
+  if (!bar) return <div className="page ab"><Skel h={620} /></div>;
   const never = auto.ults.length > 0 && auto.ults.every((k) => !k.n), skill = styleSkill(style), isAuto = mode === 'auto' || !n;
-  const [head, sub] = !n ? ['Revolution doet alles', `Op level ${level} is er nog niets om zelf te drukken.`] : isAuto ? never ? ['Alles automatisch mist je beste klappen', `Prima voor zwakke monsters. ${shown(auto.ults[0].name, own)} komt er zo bijna nooit uit.`] : ['Alles gaat vanzelf', 'Prima voor zwakke monsters. Bij een boss haal je meer uit je bar als je meedrukt.'] : [HEAD[n], 'Revolution bouwt op. Jij drukt als een ability oplicht.'];
+  const [head, sub] = !n ? ['Revolution doet alles', 'Met deze bar haal je er zelf niets extra uit. Zet je Revolution aan en kijk mee.'] : isAuto ? never ? ['Alles automatisch mist je beste klappen', `Prima voor zwakke monsters. ${shown(auto.ults[0].name, own)} komt er zo bijna nooit uit.`] : ['Alles gaat vanzelf', 'Prima voor zwakke monsters. Bij een boss haal je meer uit je bar als je meedrukt.'] : [HEAD[n], 'Revolution bouwt op. Jij drukt als een ability oplicht.'];
   const controls = (
     <div className="ab-ctl">
       <div className="ab-seg" role="group" aria-label="Combat style">{STYLES.map((s) => <button key={s} type="button" className="btn" aria-pressed={s === style} onClick={() => { setLook(null); set({ style: s }); }}>{s}</button>)}</div>
       {style === 'Melee' && <div className="ab-seg" role="group" aria-label="Wapen">{[['2h', 'Two-handed'], ['dual', 'Dual wield']].map(([k, l]) => <button key={k} type="button" className="btn" aria-pressed={b.hands === k} onClick={() => set({ hands: k })}>{l}</button>)}</div>}
-      <div className="ab-seg" role="group" aria-label="Tegen wie vecht je">{[[false, 'Eén monster'], [true, 'Een groep']].map(([k, l]) => <button key={l} type="button" className="btn" aria-pressed={b.group === k} onClick={() => set({ group: k })}>{l}</button>)}</div>
+      <div className="ab-seg" role="group" aria-label="Tegen wie vecht je">{[[false, 'Single target'], [true, 'AoE']].map(([k, l]) => <button key={l} type="button" className="btn" aria-pressed={b.group === k} onClick={() => set({ group: k })}>{l}</button>)}</div>
       <label className="ab-lv"><span>{skill} <b>{level}</b></span><input type="range" min="1" max="99" value={Math.min(99, level)} aria-label={`${skill} level`} style={{ '--v': `${(Math.min(99, level) - 1) / 98 * 100}%` }} onChange={(e) => setLook(+e.target.value === mine ? null : +e.target.value)} /></label>
       {look != null && mine != null && <button type="button" className="btn" onClick={() => setLook(null)}>{`Terug naar jouw level ${mine}`}</button>}
       {n > 0 && <div className="ab-seg" role="group" aria-label="Wie drukt er">{[['auto', 'Alles automatisch'], ['you', SELF[n]]].map(([k, l]) => <button key={k} type="button" className="btn" aria-pressed={mode === k} onClick={() => setMode(k)}>{l}</button>)}</div>}
@@ -84,16 +85,17 @@ export default function ActionBars({ query }) {
   return (
     <div className="page ab">
       <BarStage bar={bar} style={style} level={level} mode={isAuto ? 'auto' : 'you'} keys={keys} own={own} lantern={lantern} controls={controls}>
-        <div><h1>{head}</h1><p>{b.group && !bar.group ? style === 'Melee' && b.hands === 'dual' ? 'Voor een groep kun je beter een two-handed wapen pakken.' : 'Op dit level is je bar voor een groep hetzelfde.' : sub}</p>{mine == null && <p>{rsn ? 'Je levels zijn er nog niet, dus dit is een voorbeeld.' : 'Stel je RSN in, dan klopt de bar met jouw levels.'}</p>}</div>
+        <div><h1>{head}</h1><p>{sub}</p>{mine == null && <p>{rsn ? 'Je levels zijn er nog niet, dus dit is een voorbeeld.' : 'Stel je RSN in, dan klopt de bar met jouw levels.'}</p>}</div>
       </BarStage>
-      <BarWall b={b} auto={isAuto} />
+      <TwoBars b={b} auto={mode === 'auto'} keys={keys} play={(g) => { set({ group: g }); window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }} />
+      <BarWall b={b} auto={mode === 'auto'} />
       {(bar.next || bar.quest.length > 0) && <ul className="ab-next">
         {bar.next && <li><Icon n={bar.next} own={own} /><span><b>{shown(bar.next, own)}</b> {`komt erbij op ${gift}.`}</span><a className="btn" href={href('skills', skill)}>Zo train je het</a></li>}
         {bar.quest.map((q) => <li key={q.name}><Icon n={q.name} own={own} /><span><b>{shown(q.name, own)}</b> {`krijg je van de quest ${q.quest}.`}</span><a className="btn" href={href('quests', q.quest)}>Bekijk de quest</a></li>)}</ul>}
 
       {n > 0 && <section><h2 className="h">{YOURS[n]}</h2>
         <ul className={`ab-cards n${n}`}>{bar.keys.map((k) => <li key={k.name}><Clip n={k.name} /><div><Icon n={k.name} own={own} /><h3>{shown(k.name, own)}</h3><p className="w"><kbd>{keys[k.role]}</kbd><When k={k} bar={bar} lantern={lantern} /></p><p>{WHAT[k.name]}</p></div></li>)}</ul>
-        {bar.build.length > 0 && <ul className="ab-small">{bar.build.map((x) => <li key={x}><Icon n={x} own={own} /><span><b>{shown(x, own)}</b>{WHAT[x] ? `${WHAT[x]}, gaat vanzelf` : ABILITIES[x].a > 0 ? 'Bouwt adrenaline op, gaat vanzelf' : 'Kost niets, gaat vanzelf'}</span></li>)}</ul>}
+        {bar.build.length > 0 && <ul className="ab-small">{bar.build.map((x) => <li key={x}><Icon n={x} own={own} /><span><b>{shown(x, own)}</b>{WHAT[x] ? `${WHAT[x]}, gaat vanzelf` : ABILITIES[x].a > 0 ? 'Bouwt adrenaline op, gaat vanzelf' : 'Gaat vanzelf'}</span></li>)}</ul>}
       </section>}
 
       {n > 0 && <section className="ab-keys"><div><h2 className="h">{wasd ? 'Jouw toetsen, naast WASD' : 'Jouw toetsen'}</h2><p>Klik een ability aan en kies een toets, hier of op je eigen toetsenbord. Ze gelden voor al je styles.</p>
@@ -102,9 +104,9 @@ export default function ActionBars({ query }) {
           <label className="ab-check"><input type="checkbox" checked={wasd} onChange={(e) => set({ wasd: e.target.checked })} />Ik beweeg de camera met WASD</label></div>
       </section>}
 
-      {n > 0 && auto.ults.length > 0 && <section><h2 className="h">Waarom zelf drukken helpt</h2><p>Revolution schiet een ability af zodra het kan, niet zodra het slim is. Zo blijft er weinig adrenaline over voor je ultimate.</p>
+      {n > 0 && bar.gain >= 0.02 && auto.ults.length > 0 && <section><h2 className="h">Waarom zelf drukken helpt</h2><p>Revolution schiet een ability af zodra het kan, niet zodra het slim is. Jij kunt sparen voor je sterkste klappen.</p>
         <Graph auto sim={auto} bar={bar} own={own} title="Alles automatisch" sub={times(auto, own)} /><Graph sim={self} bar={bar} own={own} title={SELF[n]} sub={times(self, own)} />
-        <p className="muted">Twee minuten vechten, nagerekend met de kosten en cooldowns van de wiki. In de game kan het iets anders lopen. Hoeveel damage het scheelt is niet gemeten.</p></section>}
+        <p className="muted">Twee minuten vechten, nagerekend met de damage, kosten en cooldowns van de wiki. Je gear, perks en prayers tellen niet mee, dus in de game kan het iets anders lopen.</p></section>}
 
       <section><h2 className="h">Zet hem in je game</h2>
         <ol className="ab-set">
@@ -112,8 +114,9 @@ export default function ActionBars({ query }) {
           <li><h3>Koppel de bar aan je wapen</h3><p>Dat doe je in de Action Bar Settings. Pak je een ander wapen, dan wisselt je bar vanzelf mee.</p><p>Zet daarna het gouden slotje erop, dan sleep je er niets meer af.</p></li>
           {n > 0 && <li><h3>Hou je spiekbriefje open</h3><p>Een klein venster boven je game. Het leest je scherm niet mee.</p><div><button type="button" className="btn primary" onClick={() => openMini(`bars:${style}`)}>Open het spiekbriefje</button></div></li>}
         </ol>
+        {bar.safe.length > 0 && <div className="ab-safe"><h3>Zet deze ergens op je bar</h3><p>Voor als het misgaat. Revolution gebruikt ze niet, je drukt ze zelf.</p><ul>{bar.safe.map((x) => <li key={x}><Icon n={x} /><span><b>{x}</b>{NOTE[x]}</span></li>)}</ul></div>}
       </section>
-      <p className="muted">Volgorde, levels, kosten en opnames: RuneScape Wiki. De verdeling tussen Revolution en jouw toetsen is van tick.</p>
+      <p className="muted">Levels, damage, kosten en opnames: RuneScape Wiki. De volgorde rekent tick. zelf uit, met gemiddelde damage. Bij AoE gaat hij uit van vijf monsters.</p>
     </div>
   );
 }

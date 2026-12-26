@@ -3,6 +3,12 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.46.0', title: 'Al je abilities, twee sterke bars', items: [
+    { icon: 'bolt', text: 'Op Action bars staan nu alle abilities van je style, met Constitution en Defence erbij. Zet aan wat je hebt en uit wat je niet hebt.', to: '#/bars' },
+    { icon: 'target', text: 'tick. zoekt daar zelf de twee sterkste bars bij: één voor single target en één voor AoE. Hij rekent met de damage, kosten en cooldowns van de wiki.', to: '#/bars' },
+    { icon: 'sword', text: 'Je ziet per bar hoeveel het scheelt als je een paar abilities zelf drukt, en wanneer Revolution het net zo goed doet.', to: '#/bars' },
+    { icon: 'shield', text: 'Ook nieuw: welke Defence en Constitution abilities je klaarzet voor als het misgaat.', to: '#/bars' },
+  ] },
   { v: '0.45.0', title: 'Action bars die je snapt', items: [
     { icon: 'bolt', text: 'Nieuwe pagina Action bars voor Necromancy, Melee, Ranged en Magic. tick. kijkt naar je level en laat zien wat Revolution voor je doet en welke paar abilities je zelf drukt.', to: '#/bars' },
     { icon: 'sword', text: 'Kijk een gevecht af of speel het zelf: je bar licht op als het moment daar is. Zo oefen je het ritme voordat je een boss in gaat.', to: '#/bars' },

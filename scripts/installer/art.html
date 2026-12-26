@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Grenze;font-weight:700;src:url(FONT_H)}@font-face{font-family:AS;font-weight:400;src:url(FONT_R)}@font-face{font-family:AS;font-weight:800;src:url(FONT_B)}
+*{box-sizing:border-box;margin:0}body{width:760px;height:480px;position:relative;overflow:hidden;color:#fff;font:19px/1.4 AS,sans-serif;background:#101d33}
+svg.s{position:absolute;inset:0}.in{position:absolute;left:42px;top:34px}.in img{width:62px;display:block;margin-bottom:12px}h1{font:700 58px/1 Grenze,serif;max-width:12ch}.in p{margin-top:9px;width:330px}
+.go,.ln{position:absolute;left:42px;top:392px;height:50px;border-radius:4px;background:#ffc06b;color:#241503;font-weight:800;font-size:20px;display:grid;place-items:center}
+.ln{background:#142331;color:#fff;font-weight:400;font-size:18px;text-decoration:underline;text-underline-offset:4px}
+</style></head><body><svg class="s" viewBox="0 0 760 480"><defs><linearGradient id="lucht" x2="0" y2="1"><stop stop-color="#101d33"/><stop offset=".62" stop-color="#3b4f6d"/><stop offset="1" stop-color="#b9774f"/></linearGradient><radialGradient id="gloed"><stop stop-color="#ffc06b" stop-opacity=".8"/><stop offset="1" stop-color="#ffc06b" stop-opacity="0"/></radialGradient></defs>
+<rect width="760" height="480" fill="url(#lucht)"/><g fill="#fff" id="st"></g><path fill="#f6e6c4" d="M560 50a26 26 0 1 1-24 36 22 22 0 0 0 24-36Z"/>
+<path fill="#334860" d="M300 330 390 214 430 252 520 130 588 220 634 178 694 178 760 262V480H240Z"/><path fill="#dfe8ee" d="m520 130 34 45-20-6-14 14-17-12-11 9Z"/><path fill="#22364a" d="M0 372 130 318 260 352 420 278 560 326 690 270 760 306V480H0Z"/><path fill="#142331" d="M0 380 170 372 340 396 520 366 760 330V480H0Z"/>
+<path d="M352 470C392 462 404 446 432 440S486 424 508 402 540 372 562 352 590 306 612 288 640 236 664 196" fill="none" stroke="#d9b98a" stroke-width="4.5" stroke-dasharray="2 12" stroke-linecap="round" opacity=".75"/><g id="wp"></g>
+<path fill="#0e1a26" d="M640 178v-44h9v-11h8v11h11v-34l15-24 15 24v78Z"/><path id="raam" fill="#51697b" d="M677 108h12v18h-12z"/></svg>
+<div class="in"><img src="LOGO"><h1 id="h"></h1><p id="p"></p></div>
+<script>
+const P=[[388,461],[432,440],[476,426],[512,398],[552,361],[590,308],[624,274],[650,220]],q=new URLSearchParams(location.search),aan=q.get('s')==='klaar';
+document.getElementById('st').innerHTML=Array.from({length:38},(_,i)=>(i*197)%760<420&&(i*83)%190>92?"":`<circle cx="${(i*197)%760}" cy="${(i*83)%190}" r="${i%5?1:1.8}" opacity="${.35+i%4*.15}"/>`).join('');
+document.getElementById('wp').innerHTML=P.map(([x,y])=>`${aan?`<circle cx="${x}" cy="${y}" r="24" fill="url(#gloed)"/>`:''}<path fill="${aan?'#ffc06b':'#51697b'}" d="m${x} ${y-10} 8 10-8 10-8-10Z"/>`).join('');if(aan)document.getElementById('raam').setAttribute('fill','#ffc06b');
+const T={nl:{start:['Klaar voor vertrek?','tick. kijkt naar je account en laat zien wat je nu het best kunt doen.'],bezig:['Onderweg','De lichtjes laten zien hoe ver hij is.'],klaar:['tick. staat klaar','Updates haalt hij voortaan zelf op.'],go:'Installeer tick.',open:'Open tick.',map:'Andere map'},en:{start:['Ready to go?','tick. looks at your account and shows what is best to do right now.'],bezig:['On the way','The lights show how far along it is.'],klaar:['tick. is ready','From now on it fetches updates by itself.'],go:'Install tick.',open:'Open tick.',map:'Choose folder'}}[q.get('l')||'nl'];
+const s=T[q.get('s')||'start'];h.textContent=s[0];p.textContent=s[1];
+if(q.get('b')){const b=document.createElement('div');b.id='b';b.className=q.get('b')==='map'?'ln':'go';b.style.width=q.get('b')==='map'?'130px':'200px';b.textContent=T[q.get('b')];document.body.append(b)}
+</script></body></html>

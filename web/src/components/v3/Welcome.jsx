@@ -1,4 +1,5 @@
 // Eerste start (nieuw ontwerp): je naam, je account dat oplicht, waar je zin in hebt, en meteen een eerste stap die bij je past.
+import { Rune } from '../ui.jsx';
 import { nextBoss } from '../../lib/home.js';
 import { quickJudge } from '../../lib/bossprep.js';
 import { useEffect, useMemo, useState } from 'react';
@@ -81,7 +82,7 @@ export default function Welcome() {
     <div className="wl" data-step={step} role="dialog" aria-modal="true" aria-labelledby="wl-t">
       <img className="wl-bg" key={bg} src={bg} alt="" referrerPolicy="no-referrer" onError={fallImg} />
       <div className="wl-in">
-        <div className="wl-bar"><span className="v3-brand">tick.</span><div className="wl-lang" role="group" aria-label="Taal">{[['nl', 'Nederlands'], ['en', 'English']].map(([l, t]) => <button key={l} type="button" lang={l} aria-pressed={lang === l} onClick={() => lang !== l && setLang(l)}>{t}</button>)}</div></div>
+        <div className="wl-bar"><span className="v3-brand"><Rune size={36} />tick.</span><div className="wl-lang" role="group" aria-label="Taal">{[['nl', 'Nederlands'], ['en', 'English']].map(([l, t]) => <button key={l} type="button" lang={l} aria-pressed={lang === l} onClick={() => lang !== l && setLang(l)}>{t}</button>)}</div></div>
         {step === 'naam' ? <div key="naam"><h1 id="wl-t">Hoe heet je in de game?</h1><p>Meer heeft tick. niet nodig. Je hoeft nergens in te loggen.</p>
           <form onSubmit={search}>{games.map((g, i) => <label key={g}>{games.length > 1 && <span>{GAMES[g].label}</span>}<input autoFocus={!i} maxLength={12} autoComplete="off" spellCheck={false} aria-label={`Je naam in ${GAMES[g].label}`} value={names[g]} onChange={(e) => { setNames((x) => ({ ...x, [g]: e.target.value })); setState(null); }} /></label>)}
             <fieldset><legend className="sr-only">Welk RuneScape speel jij?</legend>{PICK.map(([k, l]) => <label key={k}><input type="radio" name="wl-game" checked={pick === k} onChange={() => { setPick(k); setState(null); }} />{l}</label>)}</fieldset>

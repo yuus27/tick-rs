@@ -3,7 +3,7 @@ import { useApp } from '../../lib/store.jsx';
 import { PLACES, pagesOf, placeOf, artUrl, placeColors } from '../../lib/places.js';
 import { useFocus } from '../../lib/useFocus.js';
 import Topbar from '../Topbar.jsx';
-import { Icon } from '../ui.jsx';
+import { Rune, Icon } from '../ui.jsx';
 import { WrongButton } from '../Wrong.jsx';
 
 export const hideImg = (e) => { e.currentTarget.style.visibility = 'hidden'; };
@@ -24,7 +24,7 @@ export default function TopNav({ section }) {
     <>
       <header className={`v3-nav ${solid ? 'solid' : ''}`}>
         <div className="v3-row">
-          <a className="v3-brand" href="#/" aria-label="tick. overzicht">tick.</a>
+          <a className="v3-brand" href="#/" aria-label="tick. overzicht"><Rune size={36} />tick.</a>
           <nav className="v3-tabs" aria-label="Hoofdmenu">
             {PLACES.map((p) => <a key={p.key} href={`#/${p.pages[0][0]}`} className={tab === p.key ? 'on' : ''} aria-current={tab === p.key ? 'true' : undefined}>{p.label}</a>)}
             <button type="button" onClick={() => setMenu(true)} aria-haspopup="dialog" aria-expanded={menu}>All pages</button>
@@ -62,7 +62,7 @@ function AllPages({ section, onClose }) {
   return (
     <div className="v3-all" role="dialog" aria-modal="true" aria-label="Alle pagina's" ref={ref}>
       <div className="v3-allbar">
-        <span className="v3-brand">tick.</span>
+        <span className="v3-brand"><Rune size={36} />tick.</span>
         <span className="v3-accts">{accounts.length > 1 && accounts.map((a) => { const on = a.name.toLowerCase() === (rsn || '').toLowerCase(); return <button key={a.name} type="button" className={on ? 'on' : ''} aria-pressed={on} onClick={() => { if (!on) switchAccount(game, a.name); onClose(); }}>{a.name}</button>; })}</span>
         <WrongButton onDone={onClose} />
         <a href="#/settings" onClick={onClose}>Instellingen</a>

@@ -36,7 +36,7 @@ html[data-ui='v3'] .page { max-width: 1520px; padding: 30px clamp(16px, 3vw, 44p
 .v3-nav { position: sticky; top: 0; z-index: 30; padding: 14px clamp(16px, 3vw, 44px) 10px; transition: background-color .25s; }
 .v3-nav.solid { background: color-mix(in srgb, var(--ground) 95%, transparent); border-bottom: 1px solid var(--line); }
 .v3-row { display: flex; align-items: center; gap: 26px; }
-.v3-brand { font: 700 35px/1 var(--f-head); color: var(--tx); }
+.v3-brand { font: 700 35px/1 var(--f-head); color: var(--tx); display: inline-flex; align-items: center; gap: 9px; }
 .v3-tabs { display: flex; gap: 26px; }
 .v3-tabs a, .v3-tabs button { position: relative; padding: 5px 0; border: 0; background: none; cursor: pointer; font: 700 22px/1.2 var(--f-head); color: #ffffffd1; }
 .v3-tabs a.on { color: #fff; } .v3-tabs a.on::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 4px; background: var(--acc); }

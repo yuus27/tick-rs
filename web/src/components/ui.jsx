@@ -89,23 +89,20 @@ export function CountUp({ value, format = (x) => Math.round(x).toLocaleString('n
   return <>{value == null ? '–' : format(v)}</>;
 }
 
-// Het logo: een runesteen met een gegraveerde rand en een vinkje. Kleur volgt de game (goud voor OSRS, staalblauw voor RS3).
-export const RUNE_PATH = 'M22 14 C38 5 66 4 82 14 C95 23 97 49 92 68 C87 86 66 96 44 94 C24 92 8 80 6 58 C4 38 9 22 22 14 Z';
-export const RUNE_GROOVE = 'M24 21 C38 13 63 12 77 20 C88 28 89 49 85 65 C81 80 64 88 45 86 C28 84 15 75 14 57 C13 40 16 27 24 21 Z';
-export const RUNE_TICK = 'M30 52 L45 66 L71 36';
+// Het logo (Blad): een vinkje van geslepen metaal op een donkere tegel. Goud voor OSRS, blauw voor RS3; bron: build/logo.svg.
+const TILE = 'M256 16C424 16 496 88 496 256S424 496 256 496 16 424 16 256 88 16 256 16Z';
+const BLADE = [['M117 250.3 158.6 233.2 219.6 298.2 222 362Z', '--rune-1', '--rune-2', 0], ['M117 250.3 97.4 290.8 224.4 425.8 222 362Z', '--rune-3', '--rune-4', 0], ['M222 362 219.6 298.2 359.4 125.6 402.1 139.6Z', '--rune-1', '--rune-2', 1], ['M222 362 224.4 425.8 424.6 178.4 402.1 139.6Z', '--rune-4', '--rune-3', 1]];
 export function Rune({ size = 38, className = '' }) {
   const id = useId().replace(/:/g, '');
   return (
-    <svg className={`rune ${className}`} width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
+    <svg className={`rune ${className}`} width={size} height={size} viewBox="0 0 512 512" aria-hidden="true">
       <defs>
-        <linearGradient id={`rg${id}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" style={{ stopColor: 'var(--rune-hi)' }} />
-          <stop offset="1" style={{ stopColor: 'var(--rune-lo)' }} />
-        </linearGradient>
+        <linearGradient id={`rt${id}`} x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stopColor="#2b3f55" /><stop offset=".55" stopColor="#142130" /><stop offset="1" stopColor="#0a1119" /></linearGradient>
+        <linearGradient id={`rr${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" /><stop offset=".4" stopColor="#7d93a8" /><stop offset="1" stopColor="#1b2a39" /></linearGradient>
+        {BLADE.map(([, a, b, up], n) => <linearGradient key={n} id={`rf${n}${id}`} x1="0" y1={up} x2="1" y2={1 - up}><stop offset="0" style={{ stopColor: `var(${a})` }} /><stop offset="1" style={{ stopColor: `var(${b})` }} /></linearGradient>)}
       </defs>
-      <path className="rune-stone" d={RUNE_PATH} fill={`url(#rg${id})`} />
-      <path className="rune-groove" d={RUNE_GROOVE} />
-      <path className="rune-mark" d={RUNE_TICK} />
+      <path d={TILE} fill={`url(#rt${id})`} /><path d={TILE} fill="none" stroke={`url(#rr${id})`} strokeOpacity=".55" strokeWidth="5" />
+      <g className="rune-mark"><path d="M117 250.3 158.6 233.2 219.6 298.2 359.4 125.6 402.1 139.6 424.6 178.4 224.4 425.8 97.4 290.8Z" transform="translate(0 16)" fill="#04080d" opacity=".55" />{BLADE.map(([d], n) => <path key={n} d={d} fill={`url(#rf${n}${id})`} />)}</g>
     </svg>
   );
 }

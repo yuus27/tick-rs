@@ -3,6 +3,11 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.42.0', title: 'Een nieuw logo', items: [
+    { icon: 'star', text: 'tick. heeft een nieuw logo: een vinkje van geslepen goud, en blauw als je RS3 speelt. Je ziet het in de app, op je bureaublad en in je taakbalk.' },
+    { icon: 'spark', text: 'De installer is helemaal nieuw. Eén klik op Installeer, de lichtjes op het pad laten zien hoe ver hij is, en je opent tick. meteen.' },
+    { icon: 'shield', text: 'Herlaadde je tick. precies tijdens het opstarten, dan kon je naam en instellingen leeg raken. Dat kan niet meer gebeuren.' },
+  ] },
   { v: '0.41.1', title: 'tick. start weer', items: [
     { icon: 'shield', text: 'Versie 0.41.0 kon op je pc niet starten. Dat is opgelost. Gaat er ooit weer iets mis bij het starten, dan haalt tick. zelf een nieuwere versie op.' },
   ] },

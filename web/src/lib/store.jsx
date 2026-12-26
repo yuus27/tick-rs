@@ -1,7 +1,7 @@
 import { sinceAtOf } from './visit.js';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { withTransition } from './motion.js';
-import { storeGet, storePut, playerApi } from './api.js';
+import { storeLoad, storePut, playerApi } from './api.js';
 import { GAMES, skillMax } from './games.js';
 import { levelFor } from './xp.js';
 
@@ -74,12 +74,16 @@ export function AppProvider({ children }) {
   const [data, setData] = useState(DEFAULTS);
   const [prevVisit, setPrevVisit] = useState(null);
   const timers = useRef({});
+  const unread = useRef(new Set()); // niet kunnen lezen: niet overschrijven, anders ben je je gegevens kwijt
   const [toasts, setToasts] = useState([]);
 
   useEffect(() => {
     (async () => {
       const keys = Object.keys(DEFAULTS);
-      const vals = await Promise.all(keys.map((k) => storeGet(k).catch(() => null)));
+      const read = await Promise.all(keys.map((k) => storeLoad(k)));
+      const vals = read.map((r) => r.value);
+      keys.forEach((k, i) => { if (!read[i].ok) unread.current.add(k); });
+      const save = (k, v) => { if (!unread.current.has(k)) storePut(k, v).catch(() => {}); };
       const next = { ...DEFAULTS };
       keys.forEach((k, i) => {
         if (vals[i] == null) return;
@@ -87,7 +91,7 @@ export function AppProvider({ children }) {
       });
       const mig = migrateAccounts(next);
       Object.assign(next, mig.next);
-      for (const k of mig.changed) storePut(k, next[k]).catch(() => {});
+      for (const k of mig.changed) save(k, next[k]);
       setPrevVisit(next.settings.lastVisit);
       const sinceAt = sinceAtOf(next.settings); // vergelijkpunt voor "Sinds je vorige bezoek"
       const today = new Date().toISOString().slice(0, 10);
@@ -95,7 +99,7 @@ export function AppProvider({ children }) {
       next.settings = { ...next.settings, lastVisit: Date.now(), sinceAt, days };
       setData(next);
       setReady(true);
-      storePut('settings', next.settings).catch(() => {});
+      save('settings', next.settings);
     })();
   }, []);
 
@@ -111,7 +115,7 @@ export function AppProvider({ children }) {
         value = value.map((x) => (x.owner || !nameOf(d.settings, x.game) ? x : { ...x, owner: acctKey(x.game, nameOf(d.settings, x.game)) }));
       }
       clearTimeout(timers.current[key]);
-      timers.current[key] = setTimeout(() => storePut(key, value).catch(() => {}), 350);
+      if (!unread.current.has(key)) timers.current[key] = setTimeout(() => storePut(key, value).catch(() => {}), 350);
       return { ...d, [key]: value };
     });
   }, []);

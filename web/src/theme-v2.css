@@ -144,23 +144,18 @@ h1.title .acc { color: var(--acc); }
    Merk: de runesteen
    ===================================================================== */
 .rune { display: block; flex: none; overflow: visible; }
-.rune .rune-stone { transition: opacity .6s; }
-.rune .rune-groove { fill: none; stroke: var(--rune-groove); stroke-width: 2.6; opacity: .8; }
-.rune .rune-mark { fill: none; stroke: var(--rune-ink); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 70; stroke-dashoffset: 0; }
-html, html[data-game='osrs'] { --rune-hi: #F3CF7E; --rune-lo: #C08A2E; --rune-groove: #9A6A1C; --rune-ink: #3B2606; --rune-fill: #E9B85A; }
-html[data-game='rs3'] { --rune-hi: #D3EBFC; --rune-lo: #6FA6D6; --rune-groove: #3F74A3; --rune-ink: #0B2440; --rune-fill: #9CC9F0; }
-html[data-theme='strak'] { --rune-hi: color-mix(in srgb, var(--acc) 80%, #fff); --rune-lo: color-mix(in srgb, var(--acc) 85%, #000); --rune-groove: color-mix(in srgb, var(--acc) 60%, #000); --rune-ink: var(--acc-ink); --rune-fill: var(--acc); }
+html, html[data-game='osrs'] { --rune-1: #fff0c4; --rune-2: #f9bd52; --rune-3: #dc9230; --rune-4: #a35c17; --rune-fill: #E9B85A; }
+html[data-game='rs3'] { --rune-1: #eaf8ff; --rune-2: #8accfa; --rune-3: #4f9bdc; --rune-4: #28639c; --rune-fill: #9CC9F0; }
 
 /* Het teken wordt bij het openen "gegraveerd", daarna een rustige glans */
 .brand-rune { position: relative; width: 38px; height: 38px; display: grid; place-items: center; flex: none; }
 .brand-rune .rune { width: 100%; height: 100%; filter: drop-shadow(0 8px 18px color-mix(in srgb, var(--rune-fill) 35%, transparent)); }
 .brand-rune .rune .rune-mark { animation: runeDraw 1.1s .25s var(--ease) both; }
 .brand-rune .rune { animation: runeIn .7s var(--spring) both; }
-.brand-rune .rune .rune-groove { animation: fade .6s .9s both; }
 /* De game-tick: elke 0,6 s een zachte ring (alleen transform en opacity) */
-.brand-rune::after { content: ''; position: absolute; inset: 4px; border-radius: 44% 50% 46% 52%; border: 2px solid var(--rune-fill); opacity: 0; animation: runeTick .6s 1.4s infinite; will-change: transform, opacity; pointer-events: none; }
+.brand-rune::after { content: ''; position: absolute; inset: 4px; border-radius: 32%; border: 2px solid var(--rune-fill); opacity: 0; animation: runeTick .6s 1.4s infinite; will-change: transform, opacity; pointer-events: none; }
 .brand:hover .brand-rune .rune { animation: runeWiggle .6s var(--spring); }
-@keyframes runeDraw { from { stroke-dashoffset: 70; } to { stroke-dashoffset: 0; } }
+@keyframes runeDraw { from { clip-path: inset(-5% 100% -5% 0); } to { clip-path: inset(-5% 0 -5% 0); } }
 @keyframes runeIn { from { transform: scale(.6) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes runeTick { 0% { transform: scale(.9); opacity: .55; } 100% { transform: scale(1.45); opacity: 0; } }
 @keyframes runeWiggle { 30% { transform: rotate(-8deg) scale(1.06); } 60% { transform: rotate(5deg); } }
@@ -313,7 +308,7 @@ html[data-base='dag'] .card::before { background: radial-gradient(420px circle a
 /* Minder beweging: alles direct, geen doorlopende animaties */
 @media (prefers-reduced-motion: reduce) {
   .brand-rune::after, .nextstep::after, .bar > i::after, .btn.primary::after { display: none; }
-  .brand-rune .rune, .brand-rune .rune .rune-mark, .brand-rune .rune .rune-groove { animation: none; }
+  .brand-rune .rune, .brand-rune .rune .rune-mark{ animation: none; }
   .card::before { display: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }

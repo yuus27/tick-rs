@@ -36,6 +36,18 @@ export async function storeGet(key) {
   const r = await fetch(`/api/store/${key}`);
   return r.ok ? r.json() : null;
 }
+// Leest een sleutel bij het opstarten. Mislukt dat (herladen tijdens het laden, server nog niet klaar), dan opnieuw proberen.
+// ok: false betekent "niet kunnen lezen". Dat is iets anders dan leeg: zo'n sleutel mag je nooit overschrijven.
+export async function storeLoad(key, { tries = 8, wait = 300 } = {}) {
+  for (let i = 0; i < tries; i++) {
+    try {
+      const r = await fetch(`/api/store/${key}`);
+      if (r.ok) return { ok: true, value: await r.json() };
+    } catch { /* zo opnieuw */ }
+    if (i < tries - 1) await new Promise((res) => setTimeout(res, wait * (i + 1)));
+  }
+  return { ok: false, value: null };
+}
 export async function storePut(key, value) {
   await fetch(`/api/store/${key}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(value) });
 }

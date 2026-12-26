@@ -15,10 +15,11 @@ import { href } from '../../lib/router.js';
 import { reducedMotion } from '../../lib/motion.js';
 import { nl } from '../../lib/format.js';
 import { PageHead, ErrorBox, Skel } from '../ui.jsx';
+import { pic, swapImg } from '../../lib/pic.js';
 
 const Word = ({ t }) => <span className="ti-c" style={{ '--tc': t.c || 'var(--acc)' }}>{t.n}</span>;
 const GROUP_SCENE = { Quests: () => placeScene('rs3', 'avontuur'), 'Bosses en skills': () => skillScene('Slayer'), Minigames: () => skillScene('Firemaking'), Feestdagen: () => skillScene('Dungeoneering'), 'Winkel en overig': () => placeScene('rs3', 'geld') };
-const fallback = (e) => { const im = e.currentTarget; if (im.dataset.f) im.style.visibility = 'hidden'; else { im.dataset.f = '1'; im.src = '/api/art/rs3-avontuur'; } };
+const fallback = (e) => { const im = e.currentTarget; if (im.dataset.f) im.style.visibility = 'hidden'; else { im.dataset.f = '1'; swapImg(im, '/api/art/rs3-avontuur'); } };
 
 export default function Wardrobe() {
   const { rsn, questMap, rs3log, update, player } = useApp();
@@ -64,7 +65,7 @@ export default function Wardrobe() {
       {s.wall.length > 0 && <section className="tw-mine" aria-label={`Je ${s.count} titles`}>{s.wall.map((t) => <button key={t.key} type="button" aria-pressed={t === cur} onClick={() => wear(t)}><Word t={t} /></button>)}</section>}
       {next.length > 0 && <section className="col" style={{ gap: 14 }}><h2 className="h" style={{ textAlign: 'left' }}>Volgende titles om te halen</h2>
         <div className={`tw-get n${next.length}`}>{next.map((r, i) => <button key={r.q} type="button" aria-pressed={r.ts.includes(cur)} onClick={() => wear(r.ts[0])}>
-          <img src={imgOf(r.q) || '/api/art/rs3-avontuur'} alt="" loading="lazy" referrerPolicy="no-referrer" onError={fallback} />
+          <img {...pic(imgOf(r.q) || '/api/art/rs3-avontuur')} alt="" loading="lazy" referrerPolicy="no-referrer" onError={fallback} />
           {i ? <span>{r.q}<b><Word t={r.ts[0]} /></b></span> : <span>{missText(r)}<b>{r.q}</b>{r.ts.slice(0, 4).map((t, j) => <i key={t.key}>{j > 0 && ', '}<Word t={t} /></i>)}</span>}</button>)}</div></section>}
       <section className="tw-all"><h2 className="h">Pas alle {nl(s.list.length)} titles</h2>
         <div className="wst-pick" role="group" aria-label="Groep">{groups.map((g) => <button key={g.name} type="button" aria-pressed={!find && g.name === group} onClick={() => { setQ(''); setMax(48); setGroup(g.name === group && !find ? null : g.name); }}>{g.name} {nl(g.list.length)}</button>)}</div>

@@ -6,6 +6,7 @@
 
 import { freshSkills } from './fresh.js';
 import express from 'express';
+import { shrinkAnswers, readyMade } from './compress.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
@@ -104,6 +105,7 @@ async function fetchCached(url, ttlMs, kind = 'json') {
 
 const app = express();
 app.disable('x-powered-by');
+app.use(shrinkAnswers());
 app.use(express.json({ limit: '25mb' }));
 
 // Alleen verzoeken van deze machine accepteren (extra laag naast de 127.0.0.1-binding)
@@ -143,7 +145,7 @@ app.get('/api/:game/prices/:ep', wrap(async (req, res) => {
   // historische uur-snapshots veranderen niet meer: lang cachen
   const ttl = timestamp !== undefined ? 2 * 3600e3 : PRICE_TTL[ep];
   const data = await fetchCached(`${g.prices}/${ep}${qs ? '?' + qs : ''}`, ttl);
-  res.set('Cache-Control', 'no-store').json(data);
+  res.set('Cache-Control', 'private, no-cache').json(data); // bewaren mag, maar altijd eerst vragen of het nog klopt (ETag)
 }));
 
 // Officiële GE-gidsprijs van Jagex (wat de GE in-game laat zien): een daggemiddelde, dus traag, maar handig om te vergelijken
@@ -614,6 +616,8 @@ async function mountFrontend() {
     } catch {
       throw new Error('Geen build gevonden. Draai eerst: npm run build');
     }
+    // Bestanden in assets/ krijgen bij elke versie een nieuwe naam: die mag de browser voor altijd bewaren
+    app.use('/assets', readyMade(path.join(DIST_DIR, 'assets')), express.static(path.join(DIST_DIR, 'assets'), { index: false, maxAge: '365d', immutable: true }));
     app.use(express.static(DIST_DIR, { index: false, maxAge: '1h' }));
     app.get('*', wrap(sendPage));
   }

@@ -30,8 +30,8 @@ const grow = (html, target = 5.2e6) => {
 
 // Een plaatje zoals de wiki ze heeft: PNG van een paar MB
 const png = once(() => {
-  const W = 1920, H = 1080, raw = Buffer.alloc((W * 3 + 1) * H);
-  for (let y = 0, o = 0; y < H; y++) { raw[o++] = 0; for (let x = 0; x < W; x++) { const n = rnd() * 5, l = 90 + 60 * Math.sin(x / 190) * Math.cos(y / 140); raw[o++] = l + n; raw[o++] = l * 0.8 + n; raw[o++] = l * 0.6 + n; } }
+  const W = 1920, H = 1080, raw = Buffer.alloc((W * 3 + 1) * H), tex = Array.from({ length: 256 }, () => Array.from({ length: 256 }, rnd));
+  for (let y = 0, o = 0; y < H; y++) { raw[o++] = 0; for (let x = 0; x < W; x++) { const n = rnd() * 3 + 26 * tex[(y >> 2) & 255][(x >> 2) & 255] * Math.max(0, Math.sin(x / 260 + y / 170)), l = 90 + 50 * Math.sin(x / 190) * Math.cos(y / 140); raw[o++] = l + n; raw[o++] = l * 0.8 + n; raw[o++] = l * 0.6 + n; } }
   const crc = (b) => zlib.crc32(b) >>> 0;
   const part = (t, d) => { const b = Buffer.concat([Buffer.from(t), d]), l = Buffer.alloc(4), c = Buffer.alloc(4); l.writeUInt32BE(d.length); c.writeUInt32BE(crc(b)); return Buffer.concat([l, b, c]); };
   const head = Buffer.alloc(13); head.writeUInt32BE(W, 0); head.writeUInt32BE(H, 4); head[8] = 8; head[9] = 2;

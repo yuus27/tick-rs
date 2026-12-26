@@ -28,9 +28,10 @@ import { mergeLog, kindOf } from '../../lib/advlog.js';
 import { activityOf, activityScene, freshMoment, freshReport, proposeGoal, eveningOf, reportOf } from '../../lib/live.js';
 import { skillMax } from '../../lib/games.js';
 import { LiveHero, Moment, Report, Goals, Still, useSortedGoals } from './Live.jsx';
+import { pic, swapImg } from '../../lib/pic.js';
 
 // Geen plaatje op de wiki: dan de plek van Adventure
-const fallback = (e) => { const im = e.currentTarget; if (im.dataset.f) im.style.visibility = 'hidden'; else { im.dataset.f = '1'; im.src = artUrl('rs3', 'avontuur'); } };
+const fallback = (e) => { const im = e.currentTarget; if (im.dataset.f) im.style.visibility = 'hidden'; else { im.dataset.f = '1'; swapImg(im, artUrl('rs3', 'avontuur')); } };
 
 const COMBAT = new Set(['Attack', 'Strength', 'Defence', 'Constitution', 'Hitpoints', 'Ranged', 'Magic', 'Prayer', 'Necromancy', 'Slayer', 'Summoning']);
 const load = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null') || {}; } catch { return {}; } };
@@ -179,7 +180,7 @@ export default function Home({ goalRows, allRows, skills, views, wnow, flips, up
       {rs3 && rsn && !live && !report && <DayPlan bosses={bosses} board={board} next={nextB} quest={plan?.route?.find((q) => q.now) || null} />}
       {more.length > 1 && <section className="col" style={{ gap: 14, position: 'relative', zIndex: 1 }}>
         <div className="row between wrap" style={{ gap: 10 }}><h2 className="h">Ook interessant nu</h2><a className="btn sm" href={href('play')}>Wat zal ik doen?</a></div>
-        <div className="v3-ideas">{more.map((x) => <button key={x.id} type="button" className={lead === x && !live && !done && !report ? 'on' : ''} aria-pressed={lead === x && !live && !done && !report} onClick={() => setPick(x.id)}><img className={!rs3 && x.scene.skill ? 'ico' : ''} src={imgOf(x)} alt="" loading="lazy" referrerPolicy="no-referrer" onError={rs3 ? fallback : hideImg} /><span><b>{x.name}</b><small>{x.sub}</small></span></button>)}</div>
+        <div className="v3-ideas">{more.map((x) => <button key={x.id} type="button" className={lead === x && !live && !done && !report ? 'on' : ''} aria-pressed={lead === x && !live && !done && !report} onClick={() => setPick(x.id)}><img className={!rs3 && x.scene.skill ? 'ico' : ''} {...pic(imgOf(x))} alt="" loading="lazy" referrerPolicy="no-referrer" onError={rs3 ? fallback : hideImg} /><span><b>{x.name}</b><small>{x.sub}</small></span></button>)}</div>
       </section>}
       {changes.length > 0 && <section className="col" style={{ gap: 12 }}>
         <h2 className="h">Sinds je vorige bezoek, {sinceLabel(sinceAt, now)}</h2>

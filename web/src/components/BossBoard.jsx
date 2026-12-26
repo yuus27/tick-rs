@@ -10,6 +10,7 @@ import { STYLES, styleLevel, whyText, ARMOUR_SLOTS } from '../lib/bossprep.js';
 import { href } from '../lib/router.js';
 import { nl, short } from '../lib/format.js';
 import { ErrorBox, Skel } from './ui.jsx';
+import { pic } from '../lib/pic.js';
 
 const hide = (e) => { e.currentTarget.style.visibility = 'hidden'; };
 const art = (b) => `/api/art/rs3-boss-${b.key}`;
@@ -94,7 +95,7 @@ export default function BossBoard({ bosses, addGoal }) {
       <div className="bb-duo">
         <div className="col" style={{ gap: 34 }}>
           {can.length > 0 && <div className="bb-cards">{can.map(({ g, y }) => (
-            <button key={y.x.b.key} type="button" className={g} aria-pressed={cur.y === y} onClick={() => pick(y)}><img src={art(y.x.b)} alt="" loading="lazy" onError={hide} /><strong>{bossName(y.x.b)}</strong><span className={TONE[g]}>{label(g, y)}</span></button>
+            <button key={y.x.b.key} type="button" className={g} aria-pressed={cur.y === y} onClick={() => pick(y)}><img {...pic(art(y.x.b))} alt="" loading="lazy" onError={hide} /><strong>{bossName(y.x.b)}</strong><span className={TONE[g]}>{label(g, y)}</span></button>
           ))}</div>}
           {steps.length > 0 && <section className="col" style={{ gap: 12 }}><h2 className="h">Wat opent voor jou de volgende boss?</h2>
             <ol className="bb-steps">{steps.map((s) => { const y = s.list[0], gp = gearCost(y.r?.items, s.gear, y.r?.style || STYLES[0]), l = needText(y); return (

@@ -20,9 +20,10 @@ import { skillMax } from '../../lib/games.js';
 import { reducedMotion } from '../../lib/motion.js';
 import { hideImg } from './TopNav.jsx';
 import Proposals from './Proposals.jsx';
+import { pic, swapImg } from '../../lib/pic.js';
 
 const FALL = '/api/art/rs3-avontuur';
-export const fallImg = (e) => { const im = e.currentTarget; if (im.dataset.f) im.style.visibility = 'hidden'; else { im.dataset.f = '1'; im.src = FALL; } };
+export const fallImg = (e) => { const im = e.currentTarget; if (im.dataset.f) im.style.visibility = 'hidden'; else { im.dataset.f = '1'; swapImg(im, FALL); } };
 const date = (t) => new Date(t).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' });
 
 function NewGoal({ close, levels, addSkill, addQuest, planForm, gpForm, quests, plan }) {
@@ -45,12 +46,12 @@ function NewGoal({ close, levels, addSkill, addQuest, planForm, gpForm, quests, 
       <div role="dialog" aria-modal="true" aria-label="Nieuw goal" tabIndex={-1} ref={box}>
         <div className="row between"><h2>Waar wil je naartoe?</h2><button type="button" className="btn" onClick={close}>Sluiten</button></div>
         <div className="wst-pick" role="group" aria-label="Soort goal">{['Skill', 'Boss', 'Quest', 'GP of item', 'Eigen plan'].map((k) => <button key={k} type="button" aria-pressed={k === tab} onClick={() => { setTab(k); setSkill(null); }}>{k}</button>)}</div>
-        {tab === 'Skill' && !skill && <div className="gw-new">{cfg.skills.map((s) => <button key={s} type="button" onClick={() => { setSkill(s); const c = levels[s] || 1; setTo(String(Math.min(skillMax('rs3', s), Math.ceil((c + 1) / 10) * 10))); }}><img src={skillScene(s)?.img} alt="" loading="lazy" onError={fallImg} /><span>{s}<small>nu {levels[s] ?? 1}</small></span></button>)}</div>}
+        {tab === 'Skill' && !skill && <div className="gw-new">{cfg.skills.map((s) => <button key={s} type="button" onClick={() => { setSkill(s); const c = levels[s] || 1; setTo(String(Math.min(skillMax('rs3', s), Math.ceil((c + 1) / 10) * 10))); }}><img {...pic(skillScene(s)?.img)} alt="" loading="lazy" onError={fallImg} /><span>{s}<small>nu {levels[s] ?? 1}</small></span></button>)}</div>}
         {tab === 'Skill' && skill && <form className="gw-lvl" onSubmit={submit}><img src={skillScene(skill)?.img} alt="" onError={fallImg} /><div><h3>{skill}, tot welk level?</h3><div className="wst-pick">{sugg.map((n) => <button key={n} type="button" aria-pressed={String(n) === to} onClick={() => setTo(String(n))}>{n}</button>)}</div>
           <label>Of zelf: level of XP<input className="input" value={to} onChange={(e) => setTo(e.target.value)} placeholder="85 of 50m" inputMode="decimal" /></label>
           <div className="row" style={{ gap: 10 }}><button type="submit" className="btn primary" disabled={!parseXp(to)}>Zet dit goal</button><button type="button" className="btn" onClick={() => setSkill(null)}>Andere skill</button></div></div></form>}
-        {tab === 'Boss' && <div className="gw-new">{(ladder?.list || []).filter((x) => x.status !== 'done').slice(0, 16).map((x) => <button key={x.b.key} type="button" onClick={() => { bossGoal(x); close(); }}><img src={bossScene(x.b.key).img} alt="" loading="lazy" onError={fallImg} /><img className="fg" src={`/api/art/rs3-boss-${x.b.key}`} alt="" loading="lazy" onError={hideImg} /><span>{bossName(x.b)}</span></button>)}</div>}
-        {tab === 'Quest' && <><input className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Zoek een quest" aria-label="Zoek een quest" /><div className="gw-new">{list.map((x) => <button key={x.n} type="button" onClick={() => { addQuest(x.n); close(); }}><img src={wikiFile('rs3', x.im)} alt="" loading="lazy" referrerPolicy="no-referrer" onError={fallImg} /><span>{x.n}</span></button>)}{!list.length && <p>{quests ? 'Geen open quest gevonden.' : 'Quests ophalen…'}</p>}</div></>}
+        {tab === 'Boss' && <div className="gw-new">{(ladder?.list || []).filter((x) => x.status !== 'done').slice(0, 16).map((x) => <button key={x.b.key} type="button" onClick={() => { bossGoal(x); close(); }}><img {...pic(bossScene(x.b.key).img)} alt="" loading="lazy" onError={fallImg} /><img className="fg" {...pic(`/api/art/rs3-boss-${x.b.key}`)} alt="" loading="lazy" onError={hideImg} /><span>{bossName(x.b)}</span></button>)}</div>}
+        {tab === 'Quest' && <><input className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Zoek een quest" aria-label="Zoek een quest" /><div className="gw-new">{list.map((x) => <button key={x.n} type="button" onClick={() => { addQuest(x.n); close(); }}><img {...pic(wikiFile('rs3', x.im))} alt="" loading="lazy" referrerPolicy="no-referrer" onError={fallImg} /><span>{x.n}</span></button>)}{!list.length && <p>{quests ? 'Geen open quest gevonden.' : 'Quests ophalen…'}</p>}</div></>}
         {tab === 'GP of item' && <div className="gw-form">{gpForm(close)}</div>}
         {tab === 'Eigen plan' && <div className="gw-form">{planForm(close)}</div>}
       </div>

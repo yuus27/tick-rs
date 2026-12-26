@@ -4,6 +4,7 @@ import { useApp } from '../../lib/store.jsx';
 import { daylight, hourOf, isDark, particlesFor, seasonOf, seasonTint, SEASON_LOOK, worldSettings } from '../../lib/world.js';
 import { startParticles } from '../../lib/particles.js';
 import { reducedMotion } from '../../lib/motion.js';
+import { wide } from '../../lib/pic.js';
 
 // Klok voor licht en seizoen: elke vijf minuten is ruim genoeg
 function useClock() {
@@ -27,13 +28,13 @@ export default function World({ scene, tall, full, alive, home }) {
   const [shown, setShown] = useState([]);
   useEffect(() => {
     let off = false;
-    const im = new Image();
+    const im = new Image(), img = wide(scene.img);
     if (scene.remote) im.referrerPolicy = 'no-referrer';
-    const done = () => { if (!off) setShown((l) => (l[l.length - 1]?.key === scene.key ? l : [...l.slice(-1), { key: scene.key, img: scene.img, remote: scene.remote }])); };
+    const done = () => { if (!off) setShown((l) => (l[l.length - 1]?.key === scene.key ? l : [...l.slice(-1), { key: scene.key, img, remote: scene.remote }])); };
     im.onload = done;
     // Lukt een quest-plaatje niet, dan de vaste plek van Adventure
-    im.onerror = () => { if (off) return; if (scene.remote) setShown((l) => [...l.slice(-1), { key: scene.key, img: '/api/art/rs3-avontuur' }]); else setShown([]); };
-    im.src = scene.img;
+    im.onerror = () => { if (off) return; if (scene.remote) setShown((l) => [...l.slice(-1), { key: scene.key, img: wide('/api/art/rs3-avontuur') }]); else setShown([]); };
+    im.src = img;
     const t = setTimeout(() => setShown((l) => l.slice(-1)), 2600); // het oude beeld weghalen na het overvloeien
     return () => { off = true; clearTimeout(t); };
   }, [scene.key, scene.img, scene.remote]);

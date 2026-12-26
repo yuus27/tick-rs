@@ -16,6 +16,7 @@ import { Toggle } from '../ui.jsx';
 import { fallImg } from './GoalWall.jsx';
 import { lang } from '../../lib/lang.js';
 import { setLang } from '../../lib/setlang.js';
+import { pic } from '../../lib/pic.js';
 
 const Pick = ({ label, value, options, onChange }) => <div className="wst-pick" role="group" aria-label={label}>{options.map(([v, l]) => <button key={v} type="button" aria-pressed={value === v} onClick={() => onChange(v)}>{l}</button>)}</div>;
 function Hit({ text, q }) {
@@ -33,7 +34,7 @@ function Places() {
   return (<>
     <p>Laat het beeld meebewegen met wat je doet, of kies een vaste plek.</p>
     <div className="pf-places" role="group" aria-label="Jouw plek in RS3"><button type="button" aria-pressed={cur === 'auto'} onClick={() => set('auto')}><img src="/api/art/rs3-vandaag-start" alt="" onError={fallImg} />Automatisch</button>
-      {shown.map(([s, p]) => <button key={s} type="button" aria-pressed={cur === s} title={s} onClick={() => set(s)}><img src={`/api/art/rs3-skill-${s.toLowerCase()}`} alt="" loading="lazy" onError={fallImg} />{p.place}</button>)}</div>
+      {shown.map(([s, p]) => <button key={s} type="button" aria-pressed={cur === s} title={s} onClick={() => set(s)}><img {...pic(`/api/art/rs3-skill-${s.toLowerCase()}`)} alt="" loading="lazy" onError={fallImg} />{p.place}</button>)}</div>
     <button type="button" className="btn" onClick={() => setAll(!all)}>{all ? 'Toon minder' : `Toon alle ${list.length} plekken`}</button>
   </>);
 }

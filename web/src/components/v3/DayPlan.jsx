@@ -15,6 +15,7 @@ import { blockScene } from '../../lib/today.js';
 import { bossScene, questScene, skillScene } from '../../lib/world.js';
 import { wikiFile } from '../../lib/theme.js';
 import { href } from '../../lib/router.js';
+import { pic } from '../../lib/pic.js';
 
 const picOf = (s) => (s.kind === 'boss' ? bossScene(s.boss) : s.kind === 'quest' ? questScene(s.quest, s.im ? wikiFile('rs3', s.im) : null) : s.kind === 'money' ? blockScene({ kind: 'money', title: s.name, category: s.category }) : skillScene('Agility')) || {};
 export default function DayPlan({ bosses, board, next, quest }) {
@@ -33,7 +34,7 @@ export default function DayPlan({ bosses, board, next, quest }) {
     <section className="dp" aria-label="Je plan voor vandaag">
       <div className="col" style={{ gap: 4 }}><h2 className="h">Je plan voor vandaag</h2><p className="muted" style={{ margin: 0 }}>Elke stap is gecontroleerd op je levels, cash, gear en quests.</p></div>
       <div className="dp-row" style={{ '--n': plan.steps.length + (busy ? 1 : 0) }}>
-        {plan.steps.map((s, i) => { const p = picOf(s); return <button key={s.id} type="button" aria-pressed={s === cur} onClick={() => setAt(i)}>{p.img && <img src={p.img} alt="" loading="lazy" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />}{s.kind === 'boss' && p.fig && <img className="fig" src={p.fig} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />}<strong>{s.title}</strong><span>{s.sub}</span></button>; })}
+        {plan.steps.map((s, i) => { const p = picOf(s); return <button key={s.id} type="button" aria-pressed={s === cur} onClick={() => setAt(i)}>{p.img && <img {...pic(p.img)} alt="" loading="lazy" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />}{s.kind === 'boss' && p.fig && <img className="fig" {...pic(p.fig)} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />}<strong>{s.title}</strong><span>{s.sub}</span></button>; })}
         {busy && <div className="dp-wait skel" aria-hidden="true" />}
       </div>
       <div className="dp-why" aria-live="polite"><div className="col" style={{ gap: 12, alignItems: 'flex-start' }}><h3>Waarom {cur.title}?</h3><a className="btn primary" href={href(...cur.to)}>{cur.btn}</a></div><dl>{cur.why.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div>

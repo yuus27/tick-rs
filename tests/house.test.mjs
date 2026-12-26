@@ -1,0 +1,52 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as H from '../server/shared/house.js';
+import { ART } from '../server/art.js';
+import { ABOUT, CAPE, EXTRA, GOAL, KIND, MIXED, ROOM, SIP, WHERE } from '../web/src/lib/housewords.js';
+
+const lv = (l) => Object.fromEntries(['Construction', 'Magic', 'Herblore', 'Farming', 'Slayer', 'Dungeoneering'].map((s) => [s, l]));
+const plan = (level, x = {}) => H.housePlan({ level, levels: lv(level), price: () => 1, ...x });
+const inside = (x, y) => H.ROOMS.some(([, a, b]) => x >= a && x < a + 8 && y >= b && y < b + 8);
+
+test('plattegrond: vijf kamers, niets overlapt, alles past op de plot en teleports liggen bij de portal', () => {
+  assert.equal(H.ROOMS.length, 5);
+  const seen = new Set(), claim = (x, y, w, h, n) => { for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) { assert.ok(i >= 1 && j >= 1 && i <= H.PLOT && j <= H.PLOT, n); assert.ok(!seen.has(`${i},${j}`), `${n} overlapt op ${i},${j}`); seen.add(`${i},${j}`); } };
+  claim(...H.PORTAL, 'portal'); for (const f of H.FURNITURE) for (const a of f.at) claim(...a, f.id);
+  // Een meubel staat helemaal in één kamer of helemaal buiten; de spirit tree en telescope altijd buiten
+  for (const f of H.FURNITURE) for (const [x, y, w, h] of f.at) assert.equal(inside(x, y), inside(x + w - 1, y + h - 1), f.id);
+  for (const id of ['tree', 'scope', 'nexus', 'box', 'fairy']) { const [x, y] = H.FURNITURE.find((f) => f.id === id).at[0]; assert.ok(!inside(x, y) && Math.hypot(x - 24, y - 25) < 7, id); }
+  // De tegels voor en achter een doorgang blijven vrij
+  for (const [x, y, d] of H.DOORS) for (const [a, b] of d === 'v' ? [[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]] : [[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]]) assert.ok(!seen.has(`${a},${b}`), `doorgang ${x},${y} is dicht`);
+});
+
+test('elk level: alleen wat je kunt bouwen, en elk meubel heeft uitleg', () => {
+  for (let l = 1; l <= H.MAX_LEVEL; l++) for (const goal of H.GOALS) {
+    const p = plan(l, { goal }); assert.ok(p.build.every((f) => f.l <= l), `level ${l}`); assert.ok(p.portals.length <= p.slots && p.portals.every((x) => x.l <= l)); assert.ok(p.potions.length <= 5 && new Set(p.potions).size === p.potions.length);
+    for (const k of p.potions) assert.ok(H.POTIONS[k].buy || H.POTIONS[k].h <= l, `${k} op ${l}`);
+  }
+  assert.equal(plan(1).cost.total, 0); assert.ok(plan(1).next[0].l > 1);
+  for (const f of H.FURNITURE) { assert.ok(KIND[f.k]); f.t.forEach((t, i) => { assert.ok(ABOUT[f.id](t), t.n); if (i) assert.ok(t.l > f.t[i - 1].l); }); }
+  for (const p of H.PORTALS) assert.ok(WHERE[p.n] && (!p.x || EXTRA[p.x]), p.n);
+  assert.ok(Object.keys(H.POTIONS).every((k) => SIP[k]) && H.CAPES.every((c) => CAPE[c.id]) && H.GOALS.every((g) => GOAL[g] && MIXED[g]) && H.ROOMS.every(([k]) => ROOM[k]) && ART['rs3-huis']);
+});
+
+test('kosten: afvinken haalt eraf, een upgrade telt alleen wat er nog bij moet', () => {
+  const max = plan(110), done = plan(110, { have: { nexus: 'Grandmaster portal nexus' } });
+  assert.equal(max.cost.furniture - done.cost.furniture, 15); assert.ok(done.items.find((f) => f.id === 'nexus').done);
+  const box = (have) => plan(110, { have }).items.find((f) => f.id === 'box');
+  assert.equal(box({}).mats['Gold leaf'], 5); assert.equal(box({ box: 'Fancy jewellery box' }).mats['Gold leaf'], 2); assert.equal(box({ box: 'Fancy jewellery box' }).mats['Combat bracelet (4)'], undefined);
+  // Een nexus bouwt niet voort op de vorige: dan betaal je de hele nieuwe
+  assert.equal(plan(104, { have: { nexus: 'Portal nexus' } }).items.find((f) => f.id === 'nexus').mats['Marble block'], 5);
+  assert.equal(plan(110, { planned: { portals: { Watchtower: true } } }).cost.runes, max.cost.runes - 4000);
+  // Zonder prijs komt iets bij "niet op de GE" en telt het niet stiekem als 0 in de lijst
+  const p = plan(110, { price: (n) => (n === 'Ring of slaying (8)' ? null : 1) }); assert.deepEqual(p.self.map((b) => b.n), ['Ring of slaying (8)']);
+});
+
+test('smart: quests, capes, lodestones en Herblore tellen mee', () => {
+  const no = plan(110, { questOf: () => 'none', lodes: ['lode_varrock'] });
+  assert.ok(no.portals.every((p) => !p.q) && no.later.some((p) => p.why?.quest === 'Desert Treasure')); assert.deepEqual(no.free.filter((x) => x.lode).map((x) => x.n), ['Varrock']);
+  assert.equal(no.items.find((f) => f.id === 'seren').why.quest, "Plague's End");
+  assert.equal(plan(90, { questOf: () => 'none', questCape: false }).items.find((f) => f.id === 'stand').why.cape, true);
+  assert.equal(H.housePlan({ level: 90, levels: null }).items.find((f) => f.id === 'stand').q, 5);
+  assert.deepEqual([107, 99, 97, 96, 80].map((h) => H.potionsFor('pvm', h)[0]), ['eo', 'so', 'os', 'ov', 'pr']);
+});

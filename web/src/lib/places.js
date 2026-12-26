@@ -7,7 +7,7 @@ export const PLACES = [
   { key: 'vandaag', label: 'Today', pages: [['', 'Overview'], ['goals', 'Goals'], ['play', 'Play now'], ['path', 'Pathway', 'osrs'], ['radar', { rs3: 'Unlocks', osrs: 'Unlock radar' }], ['progress', 'Progress'], ['sessions', 'Sessions'], ['wrapped', 'Wrapped']] },
   { key: 'geld', label: 'Money', pages: [['ge', 'GE-terminal'], ['market', 'Market radar'], ['patch', 'Patch impact', 'rs3'], ['wealth', 'Wealth'], ['money', 'Money making']] },
   { key: 'avontuur', label: 'Adventure', pages: [['quests', 'Quests'], ['questroute', 'Quest route', 'rs3'], ['bosses', 'Boss ladder', 'rs3'], ['pvm', 'PvM'], ['gear', 'Gear'], ['bars', 'Action bars', 'rs3'], ['map', 'Map'], ['lodestones', 'Lodestones', 'rs3'], ['clues', 'Clues', 'rs3'], ['diaries', { rs3: 'Achievements', osrs: 'Diaries' }], ['cape', 'Comp cape', 'rs3'], ['titles', 'Titles', 'rs3'], ['wiki', 'Wiki']] },
-  { key: 'skills', label: 'Skills', pages: [['skills', 'All skills'], ['archaeology', 'Archaeology', 'rs3'], ['invention', 'Invention', 'rs3'], ['tools', 'Calculators']] },
+  { key: 'skills', label: 'Skills', pages: [['skills', 'All skills'], ['archaeology', 'Archaeology', 'rs3'], ['invention', 'Invention', 'rs3'], ['house', 'House planner', 'rs3'], ['tools', 'Calculators']] },
 ];
 const COLORS = {
   rs3: { vandaag: ['#ffd98a', '#0f150c'], geld: ['#ffb35c', '#170b09'], avontuur: ['#c9a2ff', '#130a20'], skills: ['#9af0c4', '#0b1726'] },

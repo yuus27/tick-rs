@@ -41,6 +41,7 @@ const GROUPS = [
     { key: 'tools', label: 'Calculators', icon: 'calc' },
     { key: 'invention', label: 'Invention', icon: 'bolt', only: 'rs3' },
     { key: 'archaeology', label: 'Archaeology', icon: 'flag', only: 'rs3' },
+    { key: 'house', label: 'House planner', icon: 'map', only: 'rs3' },
     { key: 'clues', label: 'Clue helper', icon: 'search', only: 'rs3' },
   ] },
 ];

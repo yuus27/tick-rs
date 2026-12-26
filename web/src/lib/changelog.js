@@ -3,6 +3,12 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.47.0', title: 'Je eigen huis, slim ingericht', items: [
+    { icon: 'map', text: 'Nieuwe pagina House planner voor RS3. Je ziet op een plattegrond van 48 bij 48 tegels waar alles staat, met je teleports naast je portal en je refill één deur verder.', to: '#/house' },
+    { icon: 'target', text: 'Kies PvM, Skilling of Clue scrolls. De meubels, teleports, potions en kosten passen zich aan.', to: '#/house' },
+    { icon: 'coins', text: 'Eén boodschappenlijst met live GE-prijzen. Vink af wat er al staat en je ziet wat je nog moet kopen.', to: '#/house' },
+    { icon: 'star', text: 'tick. kijkt naar je levels, quests en lodestones. Schuif je Construction omhoog om te zien wat er hierna bij komt.', to: '#/house' },
+  ] },
   { v: '0.46.1', title: 'Je adrenaline is weer van jou', items: [
     { icon: 'bolt', text: 'Druk je zelf, dan staat onder Revolution alleen nog wat niets kost. Bloat en alles wat adrenaline kost, druk jij. Zo hou je genoeg over voor je sterkste klappen.', to: '#/bars' },
     { icon: 'sword', text: 'De special van je wapen doet mee. Kies je wapen uit bijna vijftig specials, zoals Death Grasp van je Death guard.', to: '#/bars' },

@@ -22,6 +22,7 @@ import './theme-ingame.css';
 import './theme-v2.css';
 import './theme-v3.css';
 import './bars.css';
+import './house.css';
 import App from './App.jsx';
 import { AppProvider } from './lib/store.jsx';
 import { initScroll } from './lib/scroll.js';

@@ -15,6 +15,7 @@ export const ART = {
   // Zonder account of levels: Lumbridge, waar iedereen begint. Anders de plek van je skill.
   'rs3-vandaag-start': [RS3, 'Lumbridge.png'], 'rs3-geld': [RS3, 'Grand_Exchange_(Varrock).png'], 'rs3-avontuur': [RS3, "War's_Retreat.png"], 'rs3-skills': [RS3, 'Max_Guild.png'],
   'osrs-vandaag': [OSRS, 'Prifddinas.png'], 'osrs-geld': [OSRS, 'Grand_Exchange.png'], 'osrs-avontuur': [OSRS, 'Darkmeyer.png'], 'osrs-skills': [OSRS, 'Farming_Guild.png'],
+  'rs3-huis': [RS3, 'The_homestead_centre.png'],
   'osrs-held': [OSRS, 'TzKal-Zuk.png'],
   ...Object.fromEntries(RS3_BOSSES.map((b) => [`rs3-boss-${b.key}`, [RS3, b.img]])),
   ...Object.fromEntries(Object.entries(BOSS_PLACES).map(([k, [img]]) => [`rs3-bossplek-${k}`, [RS3, img]])),

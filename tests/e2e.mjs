@@ -7,8 +7,8 @@ import fs from 'node:fs/promises';
 import { ACCOUNTS, DATA } from './fixtures/accounts.mjs';
 
 const BASE = process.env.TICK_URL || 'http://localhost:5177';
-const ROUTES = ['', 'cape', 'lodestones', 'bosses', 'bosses/hermod', 'bosses/kq', 'bosses/collection', 'patch', 'titles', 'map?x=3228&y=3148&t=Mijn', 'progress', 'play', 'path', 'radar', 'ge', 'market', 'wealth', 'quests', "quests/Cook's Assistant", 'skills', 'skills/Mining', 'skills/Attack', 'wiki', 'wiki/Abyssal whip', 'map', 'money', 'pvm', 'gear', 'diaries', 'goals', 'sessions', 'tools', 'settings', 'diag', 'invention', 'archaeology', 'clues', 'questroute', 'wrapped', 'bars'];
-const SKIP = { rs3: ['diaries'], osrs: ['bars', 'cape', 'lodestones', 'questroute', 'bosses', 'bosses/hermod', 'bosses/kq', 'bosses/collection', 'patch', 'titles'] };
+const ROUTES = ['', 'cape', 'lodestones', 'bosses', 'bosses/hermod', 'bosses/kq', 'bosses/collection', 'patch', 'titles', 'map?x=3228&y=3148&t=Mijn', 'progress', 'play', 'path', 'radar', 'ge', 'market', 'wealth', 'quests', "quests/Cook's Assistant", 'skills', 'skills/Mining', 'skills/Attack', 'wiki', 'wiki/Abyssal whip', 'map', 'money', 'pvm', 'gear', 'diaries', 'goals', 'sessions', 'tools', 'settings', 'diag', 'invention', 'archaeology', 'clues', 'questroute', 'wrapped', 'bars', 'house'];
+const SKIP = { rs3: ['diaries'], osrs: ['bars', 'house', 'cape', 'lodestones', 'questroute', 'bosses', 'bosses/hermod', 'bosses/kq', 'bosses/collection', 'patch', 'titles'] };
 const failures = [];
 const fail = (where, msg) => { failures.push(`${where}: ${msg}`); console.log(`  ✗ ${where}: ${msg}`); };
 
@@ -23,7 +23,7 @@ async function seed(game, look = {}) {
 }
 
 // Dezelfde pagina's voor elk soort account: van een nieuwe speler tot maxed. Vindt onzin die je alleen bij zo'n account ziet.
-const ACC_ROUTES = ['', 'quests', 'questroute', 'path', 'bosses', 'bosses/zuk', 'pvm', 'titles', 'play', 'goals', 'gear', 'skills', 'skills/Mining', 'progress', 'diaries', 'cape', 'archaeology', 'invention', 'bars'];
+const ACC_ROUTES = ['', 'quests', 'questroute', 'path', 'bosses', 'bosses/zuk', 'pvm', 'titles', 'play', 'goals', 'gear', 'skills', 'skills/Mining', 'progress', 'diaries', 'cape', 'archaeology', 'invention', 'bars', 'house'];
 async function accountPages(browser) {
   for (const [name, make] of Object.entries(ACCOUNTS)) {
     console.log(`Account: ${name}`);
@@ -216,6 +216,16 @@ async function pages(browser, game, mobile, look) {
       if (await pg.locator('.ab-board').count()) { await pg.locator('.ab-board').scrollIntoViewIfNeeded(); await pg.waitForTimeout(500); await pg.keyboard.press('w'); await pg.keyboard.press('g'); await until((x) => /:"G"/.test(x) && !/:"W"/.test(x), 'toets niet goed bewaard'); await pg.locator('.ab-go .primary').click(); await pg.waitForSelector('.ab-stage.play', { timeout: 4000 }); }
     } catch (e) { fail(`${where} #/bars`, String(e.message).slice(0, 160)); }
     await api('/api/store/bars', { method: 'PUT', body: JSON.stringify({}) });
+    // House planner: afvinken wat er staat wordt bewaard, en het level schuift de plattegrond mee
+    current = 'house';
+    await pg.goto(`${BASE}/#/house`);
+    try {
+      await pg.waitForSelector('.hp-lv input', { timeout: 20000 }); await pg.locator('.hp-lv input').fill('110');
+      await pg.waitForSelector('.hp-build input', { timeout: 8000 }); if (await pg.locator('.hp-map button').count() < 25) fail(`${where} #/house`, 'plattegrond mist meubels');
+      await pg.locator('.hp-build input').first().click(); let ok = false; for (let k = 0; k < 40 && !ok; k++) { ok = /Grandmaster portal nexus/.test(JSON.stringify(await api('/api/store/house'))); if (!ok) await pg.waitForTimeout(150); }
+      if (!ok) fail(`${where} #/house`, 'vinkje niet bewaard');
+    } catch (e) { fail(`${where} #/house`, String(e.message).slice(0, 160)); }
+    await api('/api/store/house', { method: 'PUT', body: JSON.stringify({}) });
   }
   await ctx.close();
 }

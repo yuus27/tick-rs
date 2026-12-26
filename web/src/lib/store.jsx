@@ -66,6 +66,7 @@ const DEFAULTS = {
   pins: { osrs: [], rs3: [] },
   lodestones: {},
   bars: {}, // action bars per account: toetsen, unlocks en wapen
+  house: {}, // house planner per account: wat er al staat en je doel
   rs3log: {},
   notes: [],
   paper: { osrs: { cash: 10000000, positions: [], trades: [] }, rs3: { cash: 100000000, positions: [], trades: [] } },

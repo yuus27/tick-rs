@@ -8,14 +8,14 @@ import { openMini } from '../lib/questmini.js';
 import { reducedMotion } from '../lib/motion.js';
 import { href } from '../lib/router.js';
 import { wikiFile } from '../lib/theme.js';
-import { NOTE, WHAT, whenShort, CLIP_MS } from '../lib/barwords.js';
-import { ABILITIES, CAMERA, STYLES, clipSlug, setKey, shown, simulate, styleSkill } from '../../../server/shared/actionbars.js';
+import { NOTE, WHAT, WHEN, whenShort, CLIP_MS } from '../lib/barwords.js';
+import { ABILITIES, CAMERA, STYLES, clipSlug, setKey, shown, simulate, SPEC, styleSkill } from '../../../server/shared/actionbars.js';
 import BarStage, { Icon } from '../components/v3/BarStage.jsx';
 import BarWall, { TwoBars } from '../components/v3/BarWall.jsx';
 import { Empty, PageHead, Skel } from '../components/ui.jsx';
 
-const HEAD = ['', 'Eén toets, de rest gaat vanzelf', 'Twee toetsen, de rest gaat vanzelf', 'Drie toetsen, de rest gaat vanzelf', 'Vier toetsen, de rest gaat vanzelf', 'Vijf toetsen, de rest gaat vanzelf'];
-const SELF = ['', 'Eén toets zelf', 'Twee toetsen zelf', 'Drie toetsen zelf', 'Vier toetsen zelf', 'Vijf toetsen zelf'], YOURS = ['', 'Jouw toets', 'Jouw twee toetsen', 'Jouw drie toetsen', 'Jouw vier toetsen', 'Jouw vijf toetsen'];
+const HEAD = ['', 'Eén toets, de rest gaat vanzelf', 'Twee toetsen, de rest gaat vanzelf', 'Drie toetsen, de rest gaat vanzelf', 'Vier toetsen, de rest gaat vanzelf', 'Vijf toetsen, de rest gaat vanzelf', 'Zes toetsen, de rest gaat vanzelf', 'Zeven toetsen, de rest gaat vanzelf'];
+const SELF = ['', 'Eén toets zelf', 'Twee toetsen zelf', 'Drie toetsen zelf', 'Vier toetsen zelf', 'Vijf toetsen zelf', 'Zes toetsen zelf', 'Zeven toetsen zelf'], YOURS = ['', 'Jouw toets', 'Jouw twee toetsen', 'Jouw drie toetsen', 'Jouw vier toetsen', 'Jouw vijf toetsen', 'Jouw zes toetsen', 'Jouw zeven toetsen'];
 
 // De opname is één vel van 5 bij 3; hij loopt alleen als je hem ziet
 function Clip({ n }) {
@@ -52,14 +52,14 @@ const times = (sim, own) => sim.ults.map((k) => `${k.n} keer ${shown(k.name, own
 export default function ActionBars({ query }) {
   const { game, rsn } = useApp(), [look, setLook] = useState(null), b = useBars(look), { style, level, mine, own, wasd, keys, bar, set, lantern, mode, setMode } = b, [pick, setPick] = useState('q');
   // Voor het spiekbriefje: wat tick. zelf zag, want dat venster laadt je gear en quests niet
-  const saw = JSON.stringify({ hands: b.hands, lack: Object.keys(b.me.quests).filter((q) => b.me.quests[q] === false) }), kept = b.saw;
+  const saw = JSON.stringify({ hands: b.hands, weapons: { ...(b.saw?.weapons || {}), ...(b.weapon ? { [style]: b.weapon.n } : {}) }, lack: Object.keys(b.me.quests).filter((q) => b.me.quests[q] === false) }), kept = b.saw;
   useEffect(() => { if (game === 'rs3' && mine != null && look == null && saw !== JSON.stringify(kept)) set({ saw: JSON.parse(saw) }); }, [saw, mine != null, look]); // eslint-disable-line react-hooks/exhaustive-deps
   // Kom je van Gear of een boss, dan staat die style meteen klaar
   useEffect(() => { if (STYLES.includes(query?.s)) { setLook(null); set({ style: query.s }); } }, [query?.s]); // eslint-disable-line react-hooks/exhaustive-deps
   useScene(game === 'rs3' ? skillScene(style === 'Melee' ? 'Attack' : style) : null);
   const auto = useMemo(() => bar && simulate(bar, 'auto', 120), [bar, lantern]), self = useMemo(() => bar && simulate(bar, 'you', 120), [bar, lantern]);
-  const n = bar?.keys.length || 0, sel = bar?.keys.some((k) => k.role === pick) ? pick : bar?.keys[0]?.role, board = useRef(null), seen = useRef(false);
-  const give = (role, c) => { if (wasd && CAMERA.includes(c)) return; set({ keys: setKey(keys, role, c, wasd) }); const i = bar.keys.findIndex((k) => k.role === role); setPick(bar.keys[(i + 1) % n].role); };
+  const n = bar?.keys.length || 0, bind = bar ? [...bar.keys, ...bar.safe] : [], sel = bind.some((k) => k.role === pick) ? pick : bind[0]?.role, board = useRef(null), seen = useRef(false);
+  const give = (role, c) => { if (wasd && CAMERA.includes(c)) return; set({ keys: setKey(keys, role, c, wasd) }); const i = bind.findIndex((k) => k.role === role); setPick(bind[(i + 1) % bind.length].role); };
   const giveRef = useRef(null); giveRef.current = (c) => sel && give(sel, c);
   // Op je eigen toetsenbord kiezen kan zolang het getekende in beeld is
   useEffect(() => {
@@ -94,13 +94,13 @@ export default function ActionBars({ query }) {
         {bar.quest.map((q) => <li key={q.name}><Icon n={q.name} own={own} /><span><b>{shown(q.name, own)}</b> {`krijg je van de quest ${q.quest}.`}</span><a className="btn" href={href('quests', q.quest)}>Bekijk de quest</a></li>)}</ul>}
 
       {n > 0 && <section><h2 className="h">{YOURS[n]}</h2>
-        <ul className={`ab-cards n${n}`}>{bar.keys.map((k) => <li key={k.name}><Clip n={k.name} /><div><Icon n={k.name} own={own} /><h3>{shown(k.name, own)}</h3><p className="w"><kbd>{keys[k.role]}</kbd><When k={k} bar={bar} lantern={lantern} /></p><p>{WHAT[k.name]}</p></div></li>)}</ul>
+        <ul className={`ab-cards n${n}`}>{bar.keys.map((k) => <li key={k.name}><Clip n={k.name === SPEC ? bar.spec.n : k.name} /><div><Icon n={k.name} own={own} /><h3>{k.label}</h3><p className="w"><kbd>{keys[k.role]}</kbd><When k={k} bar={bar} lantern={lantern} /></p><p>{k.name === SPEC ? `De special van je wapen: ${bar.spec.d}% damage voor ${bar.spec.a}% adrenaline.` : WHAT[k.name]}</p></div></li>)}</ul>
         {bar.build.length > 0 && <ul className="ab-small">{bar.build.map((x) => <li key={x}><Icon n={x} own={own} /><span><b>{shown(x, own)}</b>{WHAT[x] ? `${WHAT[x]}, gaat vanzelf` : ABILITIES[x].a > 0 ? 'Bouwt adrenaline op, gaat vanzelf' : 'Gaat vanzelf'}</span></li>)}</ul>}
       </section>}
 
       {n > 0 && <section className="ab-keys"><div><h2 className="h">{wasd ? 'Jouw toetsen, naast WASD' : 'Jouw toetsen'}</h2><p>Klik een ability aan en kies een toets, hier of op je eigen toetsenbord. Ze gelden voor al je styles.</p>
-        <ul>{bar.keys.map((k) => <li key={k.role}><button type="button" aria-pressed={sel === k.role} onClick={() => setPick(k.role)}><Icon n={k.name} own={own} />{shown(k.name, own)}<kbd>{keys[k.role]}</kbd></button></li>)}</ul></div>
-        <div><div className="ab-board" ref={board}>{['1234567890-', 'QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'].map((r) => <div key={r}>{[...r].map((c) => { const k = bar.keys.find((x) => keys[x.role] === c), cam = wasd && CAMERA.includes(c); return <button key={c} type="button" className={cam ? 'cam' : k ? 'mi' : ''} aria-disabled={cam || undefined} aria-label={cam ? `${c}, camera` : k ? `${c}, ${shown(k.name, own)}` : c} onClick={() => sel && give(sel, c)}>{k && !cam && <Icon n={k.name} own={own} />}<span>{c}</span></button>; })}</div>)}</div>
+        <ul>{bind.map((k) => <li key={k.role}><button type="button" aria-pressed={sel === k.role} onClick={() => setPick(k.role)}><Icon n={k.name} own={own} /><span>{k.label || k.name.replace(' (ability)', '')}<small>{k.label ? whenShort(k, bar, lantern ? 5 : 3) : WHEN[k.name] || NOTE[k.name]}</small></span><kbd>{keys[k.role]}</kbd></button></li>)}</ul></div>
+        <div><div className="ab-board" ref={board}>{['1234567890-', 'QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'].map((r) => <div key={r}>{[...r].map((c) => { const k = bind.find((x) => keys[x.role] === c), cam = wasd && CAMERA.includes(c); return <button key={c} type="button" className={cam ? 'cam' : k ? 'mi' : ''} aria-disabled={cam || undefined} aria-label={cam ? `${c}, camera` : k ? `${c}, ${k.label || k.name}` : c} onClick={() => sel && give(sel, c)}>{k && !cam && <Icon n={k.name} own={own} />}<span>{c}</span></button>; })}</div>)}</div>
           <label className="ab-check"><input type="checkbox" checked={wasd} onChange={(e) => set({ wasd: e.target.checked })} />Ik beweeg de camera met WASD</label></div>
       </section>}
 
@@ -110,11 +110,10 @@ export default function ActionBars({ query }) {
 
       <section><h2 className="h">Zet hem in je game</h2>
         <ol className="ab-set">
-          <li><h3>{isAuto ? `Zet Revolution op ${Math.max(1, bar.full.length)} slots` : `Zet Revolution op ${Math.max(1, bar.build.length)} slots`}</h3><p>Sleep de abilities in deze volgorde op je bar. Het aantal slots staat in Combat Settings.</p><div className="ab-row">{(isAuto ? bar.full : bar.build).map((x) => <Icon key={x} n={x} own={own} title={shown(x, own)} />)}{!isAuto && <><u />{bar.keys.map((k) => <Icon key={k.name} n={k.name} own={own} title={shown(k.name, own)} />)}</>}</div></li>
+          <li><h3>{isAuto ? `Zet Revolution op ${Math.max(1, bar.full.length)} slots` : `Zet Revolution op ${Math.max(1, bar.build.length)} slots`}</h3><p>Sleep de abilities in deze volgorde op je bar. Het aantal slots staat in Combat Settings.</p><div className="ab-row">{(isAuto ? bar.full : bar.build).map((x) => <Icon key={x} n={x} own={own} title={shown(x, own)} />)}{!isAuto && <><u />{bar.keys.map((k) => <Icon key={k.name} n={k.name} own={own} title={k.label} />)}</>}{bar.safe.length > 0 && <><u className="sf" />{bar.safe.map((k) => <Icon key={k.name} n={k.name} title={k.name} />)}</>}</div></li>
           <li><h3>Koppel de bar aan je wapen</h3><p>Dat doe je in de Action Bar Settings. Pak je een ander wapen, dan wisselt je bar vanzelf mee.</p><p>Zet daarna het gouden slotje erop, dan sleep je er niets meer af.</p></li>
           {n > 0 && <li><h3>Hou je spiekbriefje open</h3><p>Een klein venster boven je game. Het leest je scherm niet mee.</p><div><button type="button" className="btn primary" onClick={() => openMini(`bars:${style}`)}>Open het spiekbriefje</button></div></li>}
         </ol>
-        {bar.safe.length > 0 && <div className="ab-safe"><h3>Zet deze ergens op je bar</h3><p>Voor als het misgaat. Revolution gebruikt ze niet, je drukt ze zelf.</p><ul>{bar.safe.map((x) => <li key={x}><Icon n={x} /><span><b>{x}</b>{NOTE[x]}</span></li>)}</ul></div>}
       </section>
       <p className="muted">Levels, damage, kosten en opnames: RuneScape Wiki. De volgorde rekent tick. zelf uit, met gemiddelde damage. Bij AoE gaat hij uit van vijf monsters.</p>
     </div>

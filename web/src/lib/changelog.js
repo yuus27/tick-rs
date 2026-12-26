@@ -3,6 +3,12 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.46.1', title: 'Je adrenaline is weer van jou', items: [
+    { icon: 'bolt', text: 'Druk je zelf, dan staat onder Revolution alleen nog wat niets kost. Bloat en alles wat adrenaline kost, druk jij. Zo hou je genoeg over voor je sterkste klappen.', to: '#/bars' },
+    { icon: 'sword', text: 'De special van je wapen doet mee. Kies je wapen uit bijna vijftig specials, zoals Death Grasp van je Death guard.', to: '#/bars' },
+    { icon: 'shield', text: 'Je bar is nu compleet: een eigen rij voor bescherming, met toetsen en wanneer je ze drukt.', to: '#/bars' },
+    { icon: 'target', text: 'Staat een ability niet op je bar, dan zie je wat hij scheelt. Wil je hem toch, dan zet je hem erop en rekent tick. er omheen.', to: '#/bars' },
+  ] },
   { v: '0.46.0', title: 'Al je abilities, twee sterke bars', items: [
     { icon: 'bolt', text: 'Op Action bars staan nu alle abilities van je style, met Constitution en Defence erbij. Zet aan wat je hebt en uit wat je niet hebt.', to: '#/bars' },
     { icon: 'target', text: 'tick. zoekt daar zelf de twee sterkste bars bij: één voor single target en één voor AoE. Hij rekent met de damage, kosten en cooldowns van de wiki.', to: '#/bars' },

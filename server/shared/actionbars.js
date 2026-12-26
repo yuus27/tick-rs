@@ -38,6 +38,20 @@ const SHARED = {
 };
 // De betere versies: wat er anders is
 const UPS = { 'Greater Fury': { d: 130 }, 'Greater Flurry': {}, 'Greater Barge': {}, 'Greater Ricochet': { d: 135, h: 7, x: [6, 80] }, "Greater Death's Swiftness": {}, 'Greater Sonic Wave': { d: 125 }, 'Greater Chain': { d: 90, x: [6, 90] }, 'Greater Concentrated Blast': { d: 146 }, 'Greater Sunshine': { d: 315 } };
+// De special van je wapen. Revolution gebruikt hem nooit, dus dit is altijd een toets. w = wapens, st = damage per Necrosis of soul erbij
+const sp = (n, w, a, cd, d, x = {}) => ({ n, w, a, cd, d, ...x });
+export const SPECIALS = {
+  Necromancy: [sp('Death Grasp', ['Death guard (tier 70)', 'Death guard (tier 80)', 'Death guard (tier 90)'], 25, 30, 450, { nec: 40 }), sp('Death Essence', ['Omni guard'], 30, 60, 400), sp('Soul Crush', ["Devourer's Guard"], 25, 60, 150, { soul: 150 })],
+  Melee: [sp('Igneous Cleave', ['Ek-ZekKil'], 50, 60, 584), sp("Saradomin's Lightning", ['Saradomin sword'], 100, 0, 610), sp('The Final Flurry', ["Varanus's Mercy"], 50, 0, 491), sp("Armadyl's Judgement", ['Armadyl godsword'], 50, 0, 440), sp('Blackhole', ['Zaros godsword'], 50, 60, 440, { mul: [19.8, 1.25] }), sp('Slice & Dice', ['Dragon claw', 'Superior dragon claw'], 50, 0, 400), sp('Vine Call', ['Abyssal vine whip'], 60, 19.8, 335, { x: [9, 225] }), sp('Icy Tempest', ['Dark Shard of Leng'], 30, 15, 315, { x: [9, 190] }), sp('Draconic Cleave', ['Dragon longsword', 'Superior dragon longsword'], 25, 0, 295), sp('Sunfall Slam', ["Tumeken's Light"], 40, 60, 295, { x: [9, 295] }), sp('Powerstab', ['Dragon 2h sword'], 50, 0, 290, { x: [25, 290] }), sp('Draconic Puncture', ['Dragon dagger', 'Superior dragon dagger'], 25, 0, 280), sp('Feint', ["Vesta's longsword", "Superior Vesta's longsword"], 25, 0, 275), sp('Sweep', ['Dragon halberd'], 30, 0, 270, { x: [9, 270] }), sp('Draconic Blow', ['Dragon mace', 'Superior dragon mace'], 20, 0, 260), sp('Draconic Slash', ['Dragon scimitar', 'Superior dragon scimitar'], 25, 0, 260), sp('Disrupt', ["Korasi's sword"], 60, 0, 250, { x: [9, 250] }), sp('Warstrike', ['Bandos godsword'], 100, 0, 245), sp('Healing Blade', ['Saradomin godsword'], 50, 0, 200), sp('Ice Cleave', ['Zamorak godsword'], 60, 0, 200), sp('Obliterate', ["Statius's warhammer", "Superior Statius's warhammer"], 35, 0, 170)],
+  Ranged: [sp('Shadowfall', ['Gloomfire bow'], 65, 0, 465), sp('Descent of Darkness', ['Dark bow'], 65, 0, 420), sp('Sanguine Volley', ["Malachi's tooth"], 40, 60, 400), sp('Destructive Shot', ['Zamorak bow'], 40, 0, 340), sp('Aimed Shot', ['Hand cannon'], 35, 0, 330, { ch: 3 }), sp('Phantom strike', ["Morrigan's javelin", "Superior Morrigan's javelin"], 50, 0, 305), sp('Crystal Rain', ['Seren godbow'], 30, 30, 420), sp('Twin fang', ['Magic shortbow'], 50, 0, 260), sp('Defiance', ["Zanik's crossbow"], 40, 0, 250), sp('Balance by Force', ['Bow of the Last Guardian'], 30, 0, 245), sp('Powershot', ['Magic longbow', 'Magic composite bow'], 35, 0, 220), sp('Deep Burn', ['Strykebow'], 25, 0, 195), sp('Balanced Shot', ['Guthix bow'], 35, 0, 180), sp('Restorative Shot', ['Saradomin bow'], 30, 0, 140), sp('Twin Shot', ['Quickbow'], 35, 0, 120)],
+  Magic: [sp('Soulfire', ['Roar of Awakening'], 35, 45, 1255), sp('Iban Blast', ["Iban's staff"], 50, 0, 365), sp('Tempest of Armadyl', ['Armadyl battlestaff'], 50, 0, 300, { ch: 3 }), sp('From the Shadows', ['Staff of Sliske'], 50, 0, 300), sp('Reap', ['Penance trident', 'Penance master trident'], 45, 0, 290), sp('The Last Command', ["Legatus's emberstaff"], 35, 0, 290), sp('Saradomin Strike', ['Saradomin staff'], 25, 0, 220), sp('Flames of Zamorak', ['Zamorak staff'], 25, 0, 220), sp('Claws of Guthix', ['Guthix staff'], 25, 0, 220), sp('Devour', ['Obliteration'], 50, 0, 220), sp('Miasmic Barrage', ["Zuriel's staff", "Superior Zuriel's staff"], 50, 0, 170, { x: [8, 220] }), sp('Instability', ['Fractured Staff of Armadyl'], 50, 60, 130)],
+};
+export const SPEC = 'Weapon Special Attack';
+const plain = (n) => String(n || '').toLowerCase().replace(/^augmented /, '').replace(/ \((?:or|blood|ice|shadow|barrows|aurora|third age|soul)\)$/, '');
+// Welke special hoort bij dit wapen (naam uit Gear)?
+export const specialOf = (style, weapon) => { const w = plain(weapon); return (SPECIALS[style] || []).find((s) => s.w.some((x) => plain(x) === w)) || null; };
+// Kies je niets, dan gaat tick. bij Necromancy vanaf 70 uit van je Death guard: die maak je zelf en heeft iedereen
+export const pickSpecial = (style, me = {}) => (me.special === 'geen' ? null : SPECIALS[style].find((s) => s.n === me.special) || specialOf(style, me.weapon) || (style === 'Necromancy' && !me.weapon && (me.level ?? 1) >= 70 ? SPECIALS.Necromancy[0] : null));
 export const ABILITIES = Object.assign({}, ...Object.values(STYLE), SHARED);
 export const STYLES = ['Necromancy', 'Melee', 'Ranged', 'Magic'];
 export const styleSkill = (s) => (s === 'Melee' ? 'Attack' : s);
@@ -52,10 +66,11 @@ export const UNLOCKS = {
   'Greater Barge': { item: 'Greater Barge ability codex', from: 'the Crassian Leviathan' }, "Tuska's Wrath": { item: "Tuska's Wrath ability codex", from: 'Goebie supplies' },
   [LANTERN]: { item: null, from: 'Rasial' },
 };
-export const ROLES = ['q', 'e', 'u60', 'u100', 'x'];
-export const KEYS0 = { q: 'Q', e: 'E', u60: 'R', u100: 'F', x: 'C' };
+// q, e, b, s, u60, u100 en x vallen aan; g1 t/m g6 zijn voor bescherming
+export const ROLES = ['q', 'e', 'u60', 'u100', 'x', 'b', 's', 'g1', 'g2', 'g3', 'g4', 'g5', 'g6'];
+export const KEYS0 = { q: 'Q', e: 'E', u60: 'R', u100: 'F', x: 'C', b: 'Z', s: 'X', g1: 'T', g2: 'G', g3: 'V', g4: '1', g5: '2', g6: '3' };
 export const CAMERA = ['W', 'A', 'S', 'D'];
-const FREE = ['Q', 'E', 'R', 'F', 'Z', 'X', 'C', 'T', 'G', 'V'];
+const FREE = ['Q', 'E', 'R', 'F', 'Z', 'X', 'C', 'T', 'G', 'V', '1', '2', '3', '4', '5', 'B', 'Y', 'H', '6', '7'];
 
 const levelOf = (a, me) => (a.skill ? me.lv?.[a.skill] ?? (a.skill === CON ? me.con : null) ?? 1 : me.level ?? 1);
 const questFn = (me) => me.questOf || ((q) => me.quests?.[q] ?? null);
@@ -73,15 +88,15 @@ const CONJ = ['Conjure Vengeful Ghost', 'Conjure Skeleton Warrior', 'Conjure Put
 
 // ---------- het gevecht: met kosten, stacks, cooldowns en gemiddelde damage. Zonder gear, perks en prayer. ----------
 export const GCD = 1.8;
-export const newFight = (lantern = false, opt = {}) => ({ t: 0, ad: 0, n: 0, s: 0, cap: lantern ? 5 : 3, cd: {}, ld: -1, up: [0, 0], conj: {}, log: [], lost: 0, dmg: 0, bl: 0, buff: [-1, 1], next: 1, wind: -1, haunt: -1, flow: 0, chain: 0, step: {}, left: {}, T: opt.group ? CREW : 1, own: opt.own || [], lv: opt.level ?? 99, can: opt.have ? (n) => opt.have.includes(n) : () => true });
+export const newFight = (lantern = false, opt = {}) => ({ t: 0, ad: 0, n: 0, s: 0, cap: lantern ? 5 : 3, cd: {}, ld: -1, up: [0, 0], conj: {}, log: [], lost: 0, dmg: 0, bl: 0, buff: [-1, 1], next: 1, wind: -1, haunt: -1, flow: 0, chain: 0, step: {}, left: {}, T: opt.group ? CREW : 1, own: opt.own || [], lv: opt.level ?? 99, spec: opt.spec || null, can: opt.have ? (n) => opt.have.includes(n) : () => true });
 const inLiving = (S) => S.ld > S.t, buffed = (S) => S.buff[0] > S.t;
 const cool = (S, n) => Math.max(0, (S.cd[n] || 0) - S.t);
-const stat = (S, n) => { const a = ABILITIES[n]; return a.up && S.own.includes(a.up) ? { ...a, ...UPS[a.up] } : a; };
+const stat = (S, n) => { if (n === SPEC && S.spec) return { ...S.spec, k: 'e', a: -S.spec.a }; const a = ABILITIES[n]; return a.up && S.own.includes(a.up) ? { ...a, ...UPS[a.up] } : a; };
 // Dismember en Spectral Scythe mag je na elkaar nog een keer gebruiken, elke keer sterker en duurder
 const RECAST = { Dismember: { for: 24, steps: [{ n: 'Slaughter', c: 25 }, { n: 'Massacre', c: 25 }] }, 'Spectral Scythe': { for: 15, steps: [{ l: 70, c: 20, d: 200, x: [25, 200] }, { l: 80, c: 30, d: 250, x: [25, 250] }] } };
 const stepOf = (S, n) => { const r = RECAST[n], p = S.step[n]; if (!r || !p || p.until <= S.t) return null; const x = r.steps[p.i]; return x && (x.n ? S.can(x.n) : S.lv >= x.l) ? x : null; };
 const COMMAND = { 'Conjure Skeleton Warrior': 'Command Skeleton Warrior', 'Conjure Vengeful Ghost': 'Command Vengeful Ghost', 'Conjure Putrid Zombie': 'Command Putrid Zombie' };
-export const costOf = (S, n) => { const st = stepOf(S, n), c = n === 'Finger of Death' ? Math.max(0, 60 - 10 * Math.min(6, S.n)) : st ? st.c : Math.max(0, -ABILITIES[n].a); return c * (1 - S.flow); };
+export const costOf = (S, n) => { const st = stepOf(S, n), c = n === 'Finger of Death' ? Math.max(0, 60 - 10 * Math.min(6, S.n)) : st ? st.c : n === SPEC ? S.spec?.a ?? 101 : Math.max(0, -ABILITIES[n].a); return c * (1 - S.flow); };
 export function canCast(S, n) {
   const a = ABILITIES[n];
   if (a.conj) {
@@ -99,6 +114,10 @@ export function goodNow(S, role, bar) {
   const k = Object.fromEntries(bar.keys.map((x) => [x.role, x.name])), n = k[role];
   if (!n || !canCast(S, n)) return false;
   if (role === 'e') return S.s >= S.cap;
+  // Wat doortikt pas opnieuw als het bijna is uitgewerkt, anders gooi je de rest weg
+  if (role === 'b' && inLiving(S) && k.u60) return false; // dan is alles voor Death Skulls
+  if (role === 'b') return n !== 'Bloat' || (S.left.Bloat || 0) <= S.t + 1.8;
+  if (role === 's') return !S.spec?.nec || (inLiving(S) && k.q ? S.n >= 10 : S.n >= 4); // in Living Death is Finger of Death de betere klap
   if (role === 'u100' || role === 'x') return true; // Meteor Strike en Imbue verdienen zichzelf terug
   // Sparen: haal je de adrenaline voor je sterkere ability nog terug voordat die weer klaarstaat? (9% per 1,8 seconde)
   const left = S.ad - costOf(S, n), back = (r, want) => !k[r] || cool(S, k[r]) >= (want - left) / 5;
@@ -114,6 +133,7 @@ export function cast(S, n) {
   let d = st ? st.d ?? ABILITIES[st.n].d : a.d, more = st ? st.x : a.x || (two ? a.x2h : null), h = a.h || 1, wait = a.ch || GCD;
   if (command) { d = ABILITIES[command].d; more = ABILITIES[command].x; } else if (a.conj) { d = 0; more = null; }
   if (n === 'Volley of Souls') d = 150 * S.s;
+  if (n === SPEC && S.spec) { d += (S.spec.nec || 0) * S.n + (S.spec.soul || 0) * S.s; if (S.spec.nec) S.n = 0; if (S.spec.soul) S.s = 0; }
   if (n === 'Death Skulls' && wide) d = 1250;
   if (n === 'Bloat') { const over = Math.max(0, (S.left.Bloat || 0) - S.t); d -= Math.floor(over / GCD) * 37.5; S.left.Bloat = S.t + 19.8; }
   if (n === 'Finger of Death' && live) d *= 1.5;
@@ -147,6 +167,7 @@ export function cast(S, n) {
   if (n === 'Sonic Wave') S.flow = S.own.includes(a.up) ? 0.2 : 0.1;
   if (n === 'Chain') S.chain = S.own.includes(a.up) ? 6 : 2;
   if (n === 'Galeshot') S.wind = S.t + 6;
+  if (n === SPEC && S.spec?.mul && !buffed(S)) S.buff = [S.t + S.spec.mul[0], S.spec.mul[1]];
   // Cooldowns, recasts en helpers
   if (command) { S.cd[command] = S.t + ABILITIES[command].cd; if (n === 'Conjure Vengeful Ghost') S.haunt = S.conj[n]; if (n === 'Conjure Putrid Zombie') S.conj[n] = 0; } else if (n === 'Conjure Undead Army') { S.conj[n] = S.t + 60; for (const c of CONJ) S.conj[c] = S.t + 60; } else if (a.conj) S.conj[n] = S.t + 60;
   if (RECAST[n]) { if (st) S.step[n].i++; else S.step[n] = { i: 0, until: S.t + RECAST[n].for }; }
@@ -165,7 +186,7 @@ export function cast(S, n) {
 }
 export const byRevolution = (S, list, bar) => { for (const n of list) if (canCast(S, n)) return n; return bar.auto; }; // het eerste slot dat kan
 export function byYou(S, bar) {
-  for (const r of ['u100', 'x', 'u60', 'q', 'e']) if (goodNow(S, r, bar)) return bar.keys.find((k) => k.role === r).name;
+  for (const r of ['u100', 'x', 'b', 's', 'u60', 'q', 'e']) if (goodNow(S, r, bar)) return bar.keys.find((k) => k.role === r).name;
   return byRevolution(S, bar.build, bar);
 }
 export const fightOf = (bar) => { const S = newFight(bar.lantern, bar); S.hand = bar.hands; return S; };
@@ -178,11 +199,13 @@ export function simulate(bar, mode, seconds = 120) {
 // ---------- de sterkste bar zoeken bij wat jij hebt ----------
 // Welke abilities mogen op welke toets. tick. probeert alle combinaties uit en houdt de beste over.
 const KEYS = {
-  Necromancy: { q: ['Finger of Death'], e: ['Volley of Souls'], u60: ['Death Skulls'], u100: ['Living Death'] },
-  Melee: { q: ['Hurricane', 'Flurry', 'Assault'], u60: ['Overpower', 'Pulverise'], u100: ['Berserk'], x: ['Meteor Strike'] },
-  Ranged: { q: ['Rapid Fire', 'Bombardment', 'Snap Shot'], u60: ['Deadshot'], u100: ["Death's Swiftness"], x: ['Imbue: Shadows'] },
-  Magic: { q: ['Asphyxiate', 'Wild Magic', 'Magma Tempest'], u60: ['Omnipower'], u100: ['Sunshine', 'Tsunami'] },
+  Necromancy: { q: ['Finger of Death'], e: ['Volley of Souls'], u60: ['Death Skulls'], u100: ['Living Death'], b: ['Bloat', 'Spectral Scythe'], s: [SPEC] },
+  Melee: { q: ['Hurricane', 'Flurry', 'Assault'], u60: ['Overpower', 'Pulverise'], u100: ['Berserk'], x: ['Meteor Strike'], b: ['Dismember'], s: [SPEC] },
+  Ranged: { q: ['Rapid Fire', 'Bombardment', 'Snap Shot'], u60: ['Deadshot'], u100: ["Death's Swiftness"], x: ['Imbue: Shadows'], b: ['Corruption Shot'], s: [SPEC] },
+  Magic: { q: ['Asphyxiate', 'Wild Magic', 'Magma Tempest'], u60: ['Omnipower'], u100: ['Sunshine', 'Tsunami'], b: ['Corruption Blast', 'Magma Tempest'], s: [SPEC] },
 };
+// Bloat begint bij elke cast opnieuw. Revolution doet dat elke keer als er 20% is, en dan blijft er niets over voor de rest.
+const NEVER = ['Bloat'];
 const SLOTS = 14, MARKS = [60, 90, 120, 150, 180, 210];
 // Damage per seconde, gemiddeld over een kort en een lang gevecht. Zo wint een bar niet omdat hij toevallig goed uitkomt.
 function rate(bar, mode) {
@@ -213,8 +236,9 @@ export function barFor(style, me = {}) {
   const level = me.level ?? 1, hands = me.hands === 'dual' ? 'dual' : '2h', own = me.own || [], ok = (n) => canUse(n, me) && (!ABILITIES[n].hand || ABILITIES[n].hand === hands);
   const army = style === 'Necromancy' && ok('Conjure Undead Army'), lantern = style === 'Necromancy' && own.includes(LANTERN);
   const all = [...Object.keys(STYLE[style]), ...Object.keys(SHARED)].filter((n) => n !== AUTO[style]), have = all.filter(ok);
-  const base = { style, auto: AUTO[style], group: !!me.group, own, lantern, hands: style === 'Melee' ? hands : null, level, have };
-  const key = JSON.stringify([style, me.group ? 1 : 0, style === 'Melee' ? hands : 0, lantern, level >= 70, level >= 80, level >= 52, have.filter((n) => ABILITIES[n].k !== 'x'), own.filter((n) => UPS[n])]);
+  const spec = pickSpecial(style, me), base = { style, auto: AUTO[style], group: !!me.group, spec, own, lantern, hands: style === 'Melee' ? hands : null, level, have };
+  const pins = (me.pin || []).filter((n) => n === SPEC ? !!spec : have.includes(n));
+  const key = JSON.stringify([style, spec?.n || 0, pins, me.group ? 1 : 0, style === 'Melee' ? hands : 0, lantern, level >= 70, level >= 80, level >= 52, have.filter((n) => ABILITIES[n].k !== 'x'), own.filter((n) => UPS[n])]);
   let got = memo.get(key);
   if (!got) {
     // Tot 52 kun je maar één conjure tegelijk hebben, daarna twee. Undead Army roept ze allemaal.
@@ -223,31 +247,46 @@ export function barFor(style, me = {}) {
     const score = (mode, keys) => (l) => (fits(l) ? rate({ ...base, full: l, build: l, keys }, mode) : 0);
     const pack = (l) => l.reduce((o, n) => (fits([...o, n]) && o.length < SLOTS ? [...o, n] : o), []), by = (f) => [...pool].sort((a, b) => f(b) - f(a));
     const cost = (n) => Math.max(0, -ABILITIES[n].a), worth = by((n) => ABILITIES[n].d), ults = by((n) => (ABILITIES[n].k === 'u' ? 5000 : 0) + (ABILITIES[n].conj ? 9000 : 0) - cost(n) * 3 + ABILITIES[n].d);
-    const [full, auto] = bestOf([[], pack(ults), pack(ults.filter((n) => cost(n) !== 25 && cost(n) !== 20))], worth, score('auto', []));
+    const revo = (l) => l.filter((n) => !NEVER.includes(n));
+    const [full, auto] = bestOf([[], pack(revo(ults)), pack(revo(ults).filter((n) => cost(n) !== 25 && cost(n) !== 20))], revo(worth), score('auto', []));
     // Zelf drukken: elke mix van toetsen, met daaronder een bar voor Revolution
     let combos = [[]];
-    for (const role of ROLES) { const c = (KEYS[style][role] || []).filter((n) => pool.includes(n)); if (c.length) combos = combos.flatMap((k) => [k, ...c.map((name) => [...k, { role, name }])]); }
-    combos = combos.filter((k) => k.length);
-    const free = (k) => worth.filter((n) => ABILITIES[n].k !== 'u' && !k.some((x) => x.name === n)), calm = (k) => pack(ults.filter((n) => free(k).includes(n) && cost(n) === 0 && ABILITIES[n].d >= 100));
-    const tried = combos.map((k) => [k, score('you', k)(calm(k))]).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k]) => { const [build, v] = bestOf([calm(k), full.filter((n) => free(k).includes(n))], free(k), score('you', k)); 
-      const S = run({ ...base, full, build, keys: k }, 'you', 210), used = k.filter((x) => S.log.filter((e) => e.n === x.name).length >= 2); // een toets die je nooit nodig hebt hoort er niet bij
+    for (const role of ROLES) { const c = (KEYS[style][role] || []).filter((n) => (n === SPEC ? !!spec : pool.includes(n))); if (c.length) combos = combos.flatMap((k) => [k, ...c.map((name) => [...k, { role, name }])]); }
+    combos = combos.filter((k) => k.length && new Set(k.map((x) => x.name)).size === k.length);
+    // Wat jij er zelf op zet blijft erop, ook als het rekenwerk iets anders zegt
+    for (const p of pins) { const l = combos.filter((k) => k.some((x) => x.name === p)); if (l.length) combos = l; }
+    // Druk je zelf, dan raakt Revolution je adrenaline niet aan: alleen abilities die niets kosten, ook hun recast niet
+    const free = (k) => worth.filter((n) => ABILITIES[n].a >= 0 && !RECAST[n] && n !== 'Volley of Souls' && !k.some((x) => x.name === n)), calm = (k) => pack(ults.filter((n) => free(k).includes(n) && cost(n) === 0 && ABILITIES[n].d >= 100));
+    // Een complete bar gaat voor: je grote klappen horen erbij zolang ze je bijna niets kosten
+    const weigh = (k, v) => v * (1 + k.reduce((a, x) => a + (x.role[0] === 'u' ? 0.03 : 0.012), 0));
+    const tried = combos.map((k) => [k, score('you', k)(calm(k))]).sort((a, b) => weigh(b[0], b[1]) - weigh(a[0], a[1])).slice(0, 6).map(([k]) => { const [build, v] = bestOf([calm(k), full.filter((n) => free(k).includes(n))], free(k), score('you', k)); 
+      const S = run({ ...base, full, build, keys: k }, 'you', 210), used = k.filter((x) => pins.includes(x.name) || S.log.filter((e) => e.n === x.name).length >= 2); // een toets die je nooit nodig hebt hoort er niet bij
       return { keys: used, build, v: used.length ? score('you', used)(build) : 0 }; });
-    // Minder toetsen die bijna even goed zijn winnen: elke toets moet zijn plek verdienen
-    let win = tried.filter((x) => x.v >= auto * 0.98).sort((a, b) => b.v - a.v)[0] || { keys: [], build: full, v: auto };
-    for (const { role } of [...win.keys]) { const k = win.keys.filter((x) => x.role !== role), v = k.length ? score('you', k)(win.build) : 0; if (v >= win.v * 0.995) win = { ...win, keys: k, v }; }
-    const { keys } = win;
-    got = { full, build: win.build, keys, gain: auto > 0 ? win.v / auto - 1 : 0 };
+    let win = tried.filter((x) => x.keys.length && (pins.length || x.v >= auto * 0.92)).sort((a, b) => weigh(b.keys, b.v) - weigh(a.keys, a.v))[0] || { keys: [], build: full, v: auto };
+    const uses = (k, role, build) => { const n = k.find((x) => x.role === role)?.name; return run({ ...base, full, build, keys: k }, 'you', 210).log.filter((e) => e.n === n).length; };
+    // Is de toets nog vrij en kost het je bijna niets, dan hoort je grote klap er gewoon bij
+    if (win.keys.length) for (const role of ['u100', 'u60', 's', 'x']) {
+      if (win.keys.some((x) => x.role === role)) continue;
+      const add = (KEYS[style][role] || []).filter((n) => (n === SPEC ? !!spec : pool.includes(n))).map((name) => { const k = [...win.keys, { role, name }]; return { ...win, keys: k, v: score('you', k)(win.build) }; }).sort((a, b) => b.v - a.v)[0];
+      if (add && add.v >= win.v * 0.985 && uses(add.keys, role, add.build)) win = add;
+    }
+    const keys = ROLES.flatMap((r) => win.keys.filter((x) => x.role === r));
+    // Wat je wel hebt maar er niet op staat, met wat het zou schelen
+    const put = (role, name) => [...keys.filter((x) => x.role !== role), { role, name }], out = keys.length ? ROLES.flatMap((role) => (KEYS[style][role] || []).filter((n) => (n === SPEC ? !!spec : pool.includes(n)) && !keys.some((x) => x.name === n) && !win.build.includes(n)).map((name) => ({ name, role, swap: keys.find((x) => x.role === role)?.name || null, diff: score('you', put(role, name))(win.build) / win.v - 1, idle: !uses(put(role, name), role, win.build) }))) : [];
+    const list = [...new Map(out.sort((a, b) => a.diff - b.diff).map((x) => [x.name, x])).values()].sort((a, b) => b.diff - a.diff);
+    got = { full, build: win.build, keys, out: list, gain: auto > 0 ? win.v / auto - 1 : 0 };
     if (memo.size > 400) memo.clear();
     memo.set(key, got);
   }
   const next = Object.entries(STYLE[style]).filter(([, a]) => a.k !== 'x' && !a.own && a.l > level && (!a.hand || a.hand === hands)).sort((a, b) => a[1].l - b[1].l)[0]?.[0] || null;
   // Wat je level al haalt maar waar je nog een quest voor nodig hebt
   const quest = all.filter((n) => ABILITIES[n].quest && ABILITIES[n].k !== 'x' && !ok(n) && canUse(n, { ...me, no: [], questOf: () => true })).map((n) => ({ name: n, quest: ABILITIES[n].quest }));
-  const safe = SAFE.filter((n) => have.includes(n));
-  return { ...base, ...got, next, quest, safe };
+  const keys = got.keys.map((k) => ({ ...k, label: k.name === SPEC ? spec.n : shown(k.name, own) })), room = Math.max(3, SLOTS - got.build.length - keys.length);
+  const safe = SAFE.filter((n) => have.includes(n) && (!ABILITIES[n].need || me.shield)).slice(0, Math.min(6, room)).map((name, i) => ({ role: `g${i + 1}`, name }));
+  return { ...base, ...got, keys, next, quest, safe };
 }
-// Handig voor als het misgaat, in volgorde. Zonder shield, want die wissel je er los bij.
-const SAFE = ['Freedom', 'Anticipation', 'Devotion', 'Debilitate', 'Vital Drain', "Guthix's Blessing", 'Ice Asylum', 'Eat Food'];
+// Bescherming en losse helpers, belangrijkste eerst. Met een shield komen daar betere bij.
+const SAFE = ['Eat Food', 'Freedom', 'Reflect', 'Devotion', 'Barricade', 'Debilitate', 'Anticipation', 'Resonance', 'Immortality', 'Undead Slayer (ability)', 'Demon Slayer (ability)', 'Dragon Slayer (ability)', 'Vital Drain', "Guthix's Blessing", 'Ice Asylum', 'Rejuvenate', 'Runic Charge', 'Vampyre Slayer (ability)', "Slayer's Insight", 'Revenge', 'Divert', 'Preparation'];
 // Alles wat er is voor deze style, zoals in je ability book. st: have, no (je level is er) of lock (level te laag)
 export const GROUPS = ['basic', 'enhanced', 'ultimate', 'other', 'shared', 'defence'];
 export function wallOf(style, me = {}) {
@@ -260,7 +299,7 @@ export function wallOf(style, me = {}) {
   const kind = { b: 'basic', e: 'enhanced', u: 'ultimate', x: 'other' };
   for (const [n, a] of Object.entries(STYLE[style])) { if (n === AUTO[style]) continue; put(n, a, kind[a.k]); if (a.up) put(a.up, { ...a, quest: null }, kind[a.k], n); }
   if (style === 'Necromancy') out.push({ name: LANTERN, base: LANTERN, group: 'other', l: 95, skill: style, kind: 'item', quest: null, sure: false, hand: null, shield: false, st: (me.level ?? 1) < 95 ? 'lock' : own.includes(LANTERN) ? 'have' : 'no' });
-  for (const [n, a] of Object.entries(SHARED)) put(n, a, a.skill === DEF ? 'defence' : 'shared');
+  for (const [n, a] of Object.entries(SHARED)) if (n !== SPEC) put(n, a, a.skill === DEF ? 'defence' : 'shared');
   return GROUPS.flatMap((g) => out.filter((w) => w.group === g).sort((a, b) => a.l - b.l));
 }
 export const statOf = (n) => { const b = ABILITIES[n]; return b || { ...ABILITIES[baseOf(n)], ...UPS[n] }; };
@@ -299,7 +338,7 @@ export function setKey(keys, role, c, wasd = true) {
 // ---------- beeld ----------
 export const iconFile = (n) => `${n.replace(/:/g, '-')}.png`;
 export const clipSlug = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-export const CLIPS = Object.fromEntries([...new Set(Object.values(KEYS).flatMap((k) => Object.values(k).flat()))].map((n) => [clipSlug(n), n]));
+export const CLIPS = Object.fromEntries([...new Set([...Object.values(KEYS).flatMap((k) => Object.values(k).flat()).filter((n) => n !== SPEC), ...Object.values(SPECIALS).flat().map((x) => x.n)])].map((n) => [clipSlug(n), n]));
 const eq = (n) => `${n} equipped (male).png`, W = (l) => (l.map(([t, n]) => [t, eq(n)]));
 export const LOOK = {
   Necromancy: { boss: 'hermod', figs: W([[1, 'Deathwarden robe armour (tier 20)'], [50, 'Deathwarden robe armour (tier 50)'], [70, 'Deathwarden robe armour (tier 70)'], [80, 'Deathwarden robe armour (tier 80)'], [90, 'Deathwarden robe armour (tier 90)']]) },

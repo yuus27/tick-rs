@@ -5,7 +5,7 @@ import { usePriceBook } from '../../lib/pricebook.js';
 import { short } from '../../lib/format.js';
 import { GIVES, NOTE } from '../../lib/barwords.js';
 import { href } from '../../lib/router.js';
-import { nextUnlock, shown, statOf, styleSkill, GROUPS, UNLOCKS, LANTERN } from '../../../../server/shared/actionbars.js';
+import { nextUnlock, shown, statOf, styleSkill, GROUPS, SPEC, SPECIALS, UNLOCKS, LANTERN } from '../../../../server/shared/actionbars.js';
 import { Icon } from './BarStage.jsx';
 
 const TITLE = { basic: 'Basic abilities', enhanced: 'Enhanced abilities', ultimate: 'Ultimates', other: 'Los te gebruiken', shared: 'Constitution', defence: 'Defence' };
@@ -18,22 +18,31 @@ function info(w) {
   if (a.a < 0) out.push(`kost ${-a.a}%`);
   return out.join(', ');
 }
-const names = (bar, own, auto) => (bar ? (auto || !bar.keys.length ? bar.full : [...bar.build, ...bar.keys.map((k) => k.name)]).map((n) => shown(n, own)) : []);
+const names = (bar, own, auto) => (bar ? (auto || !bar.keys.length ? bar.full : [...bar.build, ...bar.keys.map((k) => k.name).filter((n) => n !== SPEC), ...bar.safe.map((k) => k.name)]).map((n) => shown(n, own)) : []);
 
-// Je twee bars naast elkaar: tegen één monster en tegen een groep
+const pct = (d) => `${d < 0 ? '-' : '+'}${Math.max(1, Math.round(Math.abs(d) * 100))}%`;
+const Row = ({ title, from, cls, children, n }) => <><p className={`cap ${cls}`}><b>{title}</b>{n > 1 ? `Slot ${from} t/m ${from + n - 1}` : `Slot ${from}`}</p><ol className={`ab-row ${cls}`}>{children}</ol></>;
+
+// Je twee complete bars naast elkaar: tegen één monster en tegen een groep
 export function TwoBars({ b, auto, keys, play }) {
-  const { single, aoe, own, group, busy } = b;
+  const { style, single, aoe, own, group, busy, spec, special, setSpecial, pin, setPin, shield, set } = b;
   return (
-    <section className="ab-two"><div><h2 className="h">Jouw twee bars</h2><p>{busy ? 'tick. zoekt de sterkste volgorde bij wat jij hebt.' : 'De sterkste volgorde van alles wat jij hebt aangezet. Staat een ability er niet bij, dan levert je bar zonder hem evenveel of meer op.'}</p></div>
+    <section className="ab-two"><div className="ab-wh"><div><h2 className="h">Jouw twee bars</h2><p>{busy ? 'tick. zoekt de sterkste volgorde bij wat jij hebt.' : auto ? 'Alles op Revolution. Zet het bovenaan op zelf drukken voor meer damage.' : 'Revolution doet alleen wat niets kost. Alles wat adrenaline kost, druk jij.'}</p></div></div>
+      <div className="ab-pick"><label><span>De special van je wapen</span><select value={special === 'geen' ? 'geen' : spec?.n || 'geen'} onChange={(e) => setSpecial(e.target.value)}>
+        <option value="geen">Geen special</option>{SPECIALS[style].map((s) => <option key={s.n} value={s.n}>{`${s.w[0].replace(/ \(tier 70\)/, ' vanaf tier 70')}: ${s.n}`}</option>)}</select></label>
+        <label className="ab-check"><input type="checkbox" checked={shield} onChange={(e) => set({ shield: e.target.checked })} />Ik heb een shield bij me</label></div>
       <div className={`ab-pair${busy ? ' busy' : ''}`}>{[['Single target', 'Voor bosses en losse monsters', single, false], ['AoE', 'Voor groepen, zoals Slayer', aoe, true]].map(([t, sub, bar, g]) => {
-        const all = auto || !bar?.keys.length, line = bar ? (all ? bar.full : bar.build) : [];
+        const all = auto || !bar?.keys.length, line = bar ? (all ? bar.full : bar.build) : [], mine = all ? [] : bar?.keys || [], safe = bar ? bar.safe.slice(0, Math.max(3, 14 - line.length - mine.length)) : [];
+        const away = !bar || all ? [] : bar.out.filter((x) => x.diff > -0.2).slice(0, 4);
         return (
           <article key={t} className={group === g ? 'on' : ''}><header><h3>{t}</h3><p>{sub}</p></header>
             {!bar ? <div className="ab-row wait" /> : <>
-              <p className="cap"><b>Revolution</b>{line.length === 1 ? '1 slot' : `${line.length} slots`}</p>
-              <ol className="ab-row">{line.map((n) => <li key={n}><Icon n={n} own={own} title={shown(n, own)} /><small>{clean(shown(n, own))}</small></li>)}</ol>
-              {!all && <><p className="cap mk"><b>Zelf drukken</b></p><ol className="ab-row mk">{bar.keys.map((k) => <li key={k.role}><Icon n={k.name} own={own} title={shown(k.name, own)} /><kbd>{keys[k.role]}</kbd><small>{shown(k.name, own)}</small></li>)}</ol></>}
-              <footer>{!auto && bar.keys.length > 0 && bar.gain >= 0.02 && <span>{`Zelf drukken geeft ongeveer ${Math.round(bar.gain * 100)}% meer damage`}</span>}{!bar.keys.length && !auto && <span>Hier doet Revolution het net zo goed als jij.</span>}
+              {line.length > 0 && <Row title="Revolution" from={1} n={line.length} cls="">{line.map((n) => <li key={n}><Icon n={n} own={own} title={shown(n, own)} /><small>{clean(shown(n, own))}</small></li>)}</Row>}
+              {mine.length > 0 && <Row title="Jij drukt" from={line.length + 1} n={mine.length} cls="mk">{mine.map((k) => <li key={k.role}><Icon n={k.name} own={own} title={k.label} /><kbd>{keys[k.role]}</kbd><small>{k.label}</small></li>)}</Row>}
+              {safe.length > 0 && <Row title="Bescherming" from={line.length + mine.length + 1} n={safe.length} cls="sf">{safe.map((k) => <li key={k.role}><Icon n={k.name} title={k.name} /><kbd>{keys[k.role]}</kbd><small>{clean(k.name)}</small></li>)}</Row>}
+              {(away.length > 0 || pin.length > 0) && !all && <div className="ab-away"><p><b>Niet op deze bar</b> en wat het scheelt als je ze er toch op zet:</p><ul>{away.map((x) => <li key={x.name}><button type="button" onClick={() => setPin(x.name, true)}><Icon n={x.name} own={own} /><span>{x.name === SPEC ? spec?.n : shown(x.name, own)}<b>{x.idle ? 'Geen adrenaline voor over' : Math.abs(x.diff) < 0.005 ? 'Maakt niets uit' : `${pct(x.diff)} damage`}</b></span></button></li>)}
+                {pin.filter((n) => mine.some((k) => k.name === n)).map((n) => <li key={n}><button type="button" className="pin" onClick={() => setPin(n, false)}><Icon n={n} own={own} /><span>{shown(n, own)}<b>Weer aan tick. overlaten</b></span></button></li>)}</ul></div>}
+              <footer>{all && !auto && <span>Hier kan Revolution alles zelf.</span>}{!all && bar.gain >= 0.02 && <span>{`Zo drukken geeft ongeveer ${Math.round(bar.gain * 100)}% meer damage dan alles op Revolution`}</span>}
                 <button type="button" className="btn" aria-pressed={group === g} onClick={() => play(g)}>{group === g ? 'Staat klaar' : 'Bekijk deze'}</button></footer></>}
           </article>);
       })}</div>

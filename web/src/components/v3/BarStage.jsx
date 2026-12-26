@@ -1,6 +1,6 @@
 // Het gevecht bovenaan Action bars: kijk hoe de bar loopt, of druk zelf. Rekent met kosten, stacks en cooldowns; de effecten zijn eigen tekenwerk.
 import { useEffect, useReducer, useRef, useState } from 'react';
-import { ABILITIES, GCD, LOOK, byRevolution, byYou, canCast, cast, costOf, figureOf, goodNow, iconFile, fightOf, shown } from '../../../../server/shared/actionbars.js';
+import { ABILITIES, GCD, LOOK, byRevolution, byYou, canCast, cast, costOf, figureOf, goodNow, iconFile, fightOf, shown, SPEC } from '../../../../server/shared/actionbars.js';
 import { wikiFile } from '../../lib/theme.js';
 import { reducedMotion } from '../../lib/motion.js';
 
@@ -36,7 +36,7 @@ export default function BarStage({ bar, style, level, mode, keys, own, lantern, 
   const S = useRef(fightOf(bar)), want = useRef(null), score = useRef(null), [, paint] = useReducer((x) => x + 1, 0);
   const [play, setPlay] = useState(false), [still, setStill] = useState(reducedMotion), [seen, setSeen] = useState(true), [say, setSay] = useState(['', '']), [flash, setFlash] = useState(null);
   const root = useRef(null), cv = useRef(null), me = useRef(null), boss = useRef(null), fx = useFx(cv, me, boss);
-  const sig = `${style}|${level}|${mode}|${lantern}|${bar.group}|${bar.full}|${bar.build}|${bar.keys.map((k) => k.name)}`, has = Object.fromEntries(bar.keys.map((k) => [k.role, k.name])), name = (n) => shown(n, own);
+  const sig = `${style}|${level}|${mode}|${lantern}|${bar.group}|${bar.full}|${bar.build}|${bar.keys.map((k) => k.name)}`, has = Object.fromEntries(bar.keys.map((k) => [k.role, k.name])), name = (n) => (n === SPEC ? bar.spec?.n || n : shown(n, own));
   useEffect(() => { S.current = fightOf(bar); want.current = null; setPlay(false); setSay(['', '']); paint(); }, [sig]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const o = new IntersectionObserver((e) => setSeen(e[0].isIntersecting), { threshold: 0.12 }); o.observe(root.current); return () => o.disconnect(); }, []);
   const press = (role) => {
@@ -44,7 +44,7 @@ export default function BarStage({ bar, style, level, mode, keys, own, lantern, 
     if (goodNow(s, role, bar)) { want.current = role; paint(); return; }
     score.current.early++;
     const c = costOf(s, n), wait = !canCast(s, n) && (s.cd[n] || 0) > s.t;
-    setSay([wait ? 'Deze staat nog op cooldown.' : n === 'Finger of Death' ? `Nog even. Je hebt ${s.n} van de 6 Necrosis.` : role === 'e' ? `Nog even. Je hebt ${s.s} van de ${s.cap} souls.` : s.ad < c ? `Nog even. Je zit op ${Math.round(s.ad)}% van de ${c}%.` : `Spaar nog even door voor ${name(has.u100 && role !== 'u100' ? has.u100 : has.u60 || n)}.`, 'x']);
+    setSay([wait ? 'Deze staat nog op cooldown.' : n === 'Bloat' && s.left.Bloat > s.t ? 'Bloat tikt nog. Wacht tot hij is uitgewerkt.' : role === 's' && s.ad >= c && bar.spec?.nec ? `Nog even. Je hebt ${s.n} Necrosis, wacht op 4.` : n === 'Finger of Death' ? `Nog even. Je hebt ${s.n} van de 6 Necrosis.` : role === 'e' ? `Nog even. Je hebt ${s.s} van de ${s.cap} souls.` : s.ad < c ? `Nog even. Je zit op ${Math.round(s.ad)}% van de ${c}%.` : `Spaar nog even door voor ${name(has.u100 && role !== 'u100' ? has.u100 : has.u60 || n)}.`, 'x']);
   };
   const beat = useRef(null);
   beat.current = () => {
@@ -52,7 +52,7 @@ export default function BarStage({ bar, style, level, mode, keys, own, lantern, 
     const s = S.current, go = (n) => { const e = cast(s, n); setFlash(n); setTimeout(() => setFlash((f) => (f === n ? null : f)), 320); fx(e, style); paint(); return e; };
     if (!play) {
       const e = go(mode === 'auto' ? byRevolution(s, bar.full, bar) : byYou(s, bar)), role = bar.keys.find((k) => k.name === e.n)?.role, good = mode !== 'auto';
-      if (role) setSay(e.n === 'Finger of Death' ? [!e.c ? 'Zes Necrosis: Finger of Death is gratis' : good ? 'Adrenaline vol: Finger of Death mag ook' : `Finger of Death kost ${e.c}% adrenaline`, !e.c || good ? 'g' : 'x'] : role === 'e' ? [e.s < s.cap ? `Volley met maar ${e.s} souls` : 'Souls vol: Volley of Souls', e.s < s.cap ? 'x' : 'g'] : [role === 'q' && !good ? `${name(e.n)} kost ${e.c}% adrenaline` : `${e.c}% adrenaline: ${name(e.n)}`, role === 'q' && !good ? 'x' : 'g']);
+      if (role) setSay(e.n === 'Finger of Death' ? [!e.c ? 'Zes Necrosis: Finger of Death is gratis' : good ? 'Adrenaline vol: Finger of Death mag ook' : `Finger of Death kost ${e.c}% adrenaline`, !e.c || good ? 'g' : 'x'] : role === 'e' ? [e.s < s.cap ? `Volley met maar ${e.s} souls` : 'Souls vol: Volley of Souls', e.s < s.cap ? 'x' : 'g'] : [role === 'q' && !good ? `${name(e.n)} kost ${e.c}% adrenaline` : e.c ? `${e.c}% adrenaline: ${name(e.n)}` : name(e.n), role === 'q' && !good ? 'x' : 'g']);
       if (s.t > 150) S.current = fightOf(bar);
       return;
     }

@@ -106,3 +106,14 @@ test('opnames: een GIF wordt één klein vel, en alleen namen uit de lijst', asy
   await assert.rejects(get('../settings'), /Onbekende/);
   assert.ok(Object.keys(A.CLIPS).length >= 14);
 });
+
+test('handigste plek: vaak gedrukt ligt dichtbij, WASD blijft vrij en opnieuw vragen verandert niets', () => {
+  for (const style of A.STYLES) for (const wasd of [true, false]) for (const level of [40, 80, 99]) {
+    const bars = [bar(style, level), bar(style, level, { group: true })], tip = A.bestKeys(bars, A.KEYS0, wasd), used = Object.values(tip.keys);
+    assert.equal(new Set(used).size, A.ROLES.length); if (wasd) assert.ok(!used.some((c) => A.CAMERA.includes(c)), style);
+    const top = Object.entries(tip.per).sort((a, b) => b[1] - a[1])[0]; if (top?.[1] > 2) assert.ok(A.reachOf(tip.keys[top[0]], wasd) <= 1.1, `${style} ${level}: ${top[0]} op ${tip.keys[top[0]]}`);
+    const again = A.bestKeys(bars, tip.keys, wasd); assert.ok(again.good && !again.far.length); assert.deepEqual(again.keys, tip.keys); assert.deepEqual(A.cleanKeys(tip.keys, wasd), tip.keys);
+  }
+  // Een eigen toets die deze style niet gebruikt blijft liggen
+  const b = [bar('Ranged', 80)], tip = A.bestKeys(b, { ...A.KEYS0, b: 'H' }, true); assert.equal(tip.keys.b, 'H');
+});

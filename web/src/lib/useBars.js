@@ -39,7 +39,7 @@ export function useBars(tryLevel = null, only = null) {
   const set = (patch) => update('bars', (all) => { const cur = (all || {})[acct] || {}; return { ...(all || {}), [acct]: { ...cur, ...(typeof patch === 'function' ? patch(cur) : patch) } }; });
   // Aan of uit: onthoud allebei, zodat jouw keuze wint van wat tick. zelf ziet
   const put = (names, on) => set((c) => { const s = new Set(names), rest = (l) => (l || []).filter((x) => !s.has(x)); return { own: on ? [...rest(c.own), ...names] : rest(c.own), no: on ? rest(c.no) : [...rest(c.no), ...names] }; });
-  return { style, level, mine, own, no, wasd, keys, hands, group, bar, single: one.bar, aoe: many.bar, busy: one.busy || many.busy, me, wall, set, put, weapon: weapons[style] || null, shield, pin, spec: pickSpecial(style, me), special,
+  return { style, level, mine, own, no, wasd, keys, savedKeys: saved.keys || null, hands, group, bar, single: one.bar, aoe: many.bar, busy: one.busy || many.busy, me, wall, set, put, weapon: weapons[style] || null, shield, pin, spec: pickSpecial(style, me), special,
     setSpecial: (n) => set((c) => ({ special: { ...(c.special || {}), [style]: n } })), setPin: (n, on) => set((c) => { const l = (c.pin?.[style] || []).filter((x) => x !== n); return { pin: { ...(c.pin || {}), [style]: on ? [...l, n] : l } }; }), lantern: style === 'Necromancy' && own.includes(LANTERN), seenLantern, saw: saved.saw, mode: saved.auto?.includes(style) ? 'auto' : 'you',
     setMode: (m) => set((c) => ({ auto: m === 'auto' ? [...new Set([...(c.auto || []), style])] : (c.auto || []).filter((s) => s !== style) })) };
 }

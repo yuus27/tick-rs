@@ -213,8 +213,14 @@ async function pages(browser, game, mobile, look) {
       // Aanklikken wat je hebt wordt bewaard en geeft nieuwe bars
       await pg.locator('.ab-grp button.no').first().click(); await until((x) => /"own":\["/.test(x), 'unlock niet bewaard');
       await pg.locator('.ab-grp button.have').first().click(); await until((x) => /"no":\["/.test(x), 'uitzetten niet bewaard'); await pg.waitForSelector('.ab-pair:not(.busy)', { timeout: 20000 });
-      if (await pg.locator('.ab-board').count()) { await pg.locator('.ab-board').scrollIntoViewIfNeeded(); await pg.waitForTimeout(500); await pg.keyboard.press('w'); await pg.keyboard.press('g'); await until((x) => /:"G"/.test(x) && !/:"W"/.test(x), 'toets niet goed bewaard'); await pg.locator('.ab-go .primary').click(); await pg.waitForSelector('.ab-stage.play', { timeout: 4000 }); }
+      if (await pg.locator('.ab-board').count()) { await pg.locator('.ab-board').scrollIntoViewIfNeeded(); await pg.waitForTimeout(500); await pg.keyboard.press('w'); for (let k = 0; k < 6; k++) { await pg.keyboard.press('g'); await pg.waitForTimeout(400); if (/:"G"/.test(JSON.stringify(await api('/api/store/bars')))) break; await pg.locator('.ab-board').scrollIntoViewIfNeeded(); } await until((x) => /:"G"/.test(x) && !/:"W"/.test(x), 'toets niet goed bewaard'); await pg.locator('.ab-go .primary').click(); await pg.waitForSelector('.ab-stage.play', { timeout: 4000 }); }
     } catch (e) { fail(`${where} #/bars`, String(e.message).slice(0, 160)); }
+    try {
+      await pg.locator('.ab-tip .btn.primary').click({ timeout: 15000 }); let ok = false; for (let k = 0; k < 40 && !ok; k++) { ok = /"keys"/.test(JSON.stringify(await api('/api/store/bars'))); if (!ok) await pg.waitForTimeout(150); }
+      if (!ok) fail(`${where} #/bars`, 'handige toetsen niet bewaard');
+      await pg.locator('.ab-tip .btn').last().click(); for (let k = 0; k < 40 && ok; k++) { ok = /"keys"/.test(JSON.stringify(await api('/api/store/bars'))); if (ok) await pg.waitForTimeout(150); }
+      if (ok) fail(`${where} #/bars`, 'reset van de toetsen werkt niet');
+    } catch (e) { fail(`${where} #/bars toetsen`, String(e.message).slice(0, 160)); }
     await api('/api/store/bars', { method: 'PUT', body: JSON.stringify({}) });
     // House planner: afvinken wat er staat wordt bewaard, en het level schuift de plattegrond mee
     current = 'house';

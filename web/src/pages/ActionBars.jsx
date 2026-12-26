@@ -9,7 +9,7 @@ import { reducedMotion } from '../lib/motion.js';
 import { href } from '../lib/router.js';
 import { wikiFile } from '../lib/theme.js';
 import { NOTE, WHAT, WHEN, whenShort, CLIP_MS } from '../lib/barwords.js';
-import { ABILITIES, CAMERA, STYLES, clipSlug, setKey, shown, simulate, SPEC, styleSkill } from '../../../server/shared/actionbars.js';
+import { ABILITIES, bestKeys, CAMERA, reachOf, STYLES, clipSlug, setKey, shown, simulate, SPEC, styleSkill } from '../../../server/shared/actionbars.js';
 import BarStage, { Icon } from '../components/v3/BarStage.jsx';
 import BarWall, { TwoBars } from '../components/v3/BarWall.jsx';
 import { Empty, PageHead, Skel } from '../components/ui.jsx';
@@ -50,7 +50,7 @@ function Graph({ sim, bar, own, title, sub, auto }) {
 const times = (sim, own) => sim.ults.map((k) => `${k.n} keer ${shown(k.name, own)}`).join(' en ');
 
 export default function ActionBars({ query }) {
-  const { game, rsn } = useApp(), [look, setLook] = useState(null), b = useBars(look), { style, level, mine, own, wasd, keys, bar, set, lantern, mode, setMode } = b, [pick, setPick] = useState('q');
+  const { game, rsn } = useApp(), [look, setLook] = useState(null), b = useBars(look), { style, level, mine, own, wasd, keys, bar, set, lantern, mode, setMode } = b, [pick, setPick] = useState('q'), [peek, setPeek] = useState(false), [undo, setUndo] = useState(null);
   // Voor het spiekbriefje: wat tick. zelf zag, want dat venster laadt je gear en quests niet
   const saw = JSON.stringify({ hands: b.hands, weapons: { ...(b.saw?.weapons || {}), ...(b.weapon ? { [style]: b.weapon.n } : {}) }, lack: Object.keys(b.me.quests).filter((q) => b.me.quests[q] === false) }), kept = b.saw;
   useEffect(() => { if (game === 'rs3' && mine != null && look == null && saw !== JSON.stringify(kept)) set({ saw: JSON.parse(saw) }); }, [saw, mine != null, look]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -59,7 +59,11 @@ export default function ActionBars({ query }) {
   useScene(game === 'rs3' ? skillScene(style === 'Melee' ? 'Attack' : style) : null);
   const auto = useMemo(() => bar && simulate(bar, 'auto', 120), [bar, lantern]), self = useMemo(() => bar && simulate(bar, 'you', 120), [bar, lantern]);
   const n = bar?.keys.length || 0, bind = bar ? [...bar.keys, ...bar.safe] : [], sel = bind.some((k) => k.role === pick) ? pick : bind[0]?.role, board = useRef(null), seen = useRef(false);
-  const give = (role, c) => { if (wasd && CAMERA.includes(c)) return; set({ keys: setKey(keys, role, c, wasd) }); const i = bind.findIndex((k) => k.role === role); setPick(bind[(i + 1) % bind.length].role); };
+  // De handigste plek hangt af van wat jij drukt, bij een enkel doelwit en bij groepen samen
+  const tip = useMemo(() => (bar && b.single && b.aoe && b.single.style === style && b.aoe.style === style ? bestKeys([b.single, b.aoe], keys, wasd) : null), [bar, b.single, b.aoe, style, keys, wasd]);
+  const show = peek && tip ? tip.keys : keys, lay = (next) => { setUndo({ keys: b.savedKeys }); setPeek(false); set({ keys: next }); };
+  const why = (k) => { if (k.role[0] === 'g') return k.role === 'g1' || k.role === 'g2' ? 'Moet je in nood blind kunnen vinden' : ''; const v = tip?.per[k.role] || 0, s = v >= 1.5 ? `${Math.round(v)} keer per minuut` : v >= 0.75 ? 'Ongeveer 1 keer per minuut' : v > 0 ? 'Minder dan 1 keer per minuut' : ''; return s; };
+  const give = (role, c) => { if (wasd && CAMERA.includes(c)) return; setPeek(false); setUndo(null); set({ keys: setKey(keys, role, c, wasd) }); const i = bind.findIndex((k) => k.role === role); setPick(bind[(i + 1) % bind.length].role); };
   const giveRef = useRef(null); giveRef.current = (c) => sel && give(sel, c);
   // Op je eigen toetsenbord kiezen kan zolang het getekende in beeld is
   useEffect(() => {
@@ -99,8 +103,12 @@ export default function ActionBars({ query }) {
       </section>}
 
       {n > 0 && <section className="ab-keys"><div><h2 className="h">{wasd ? 'Jouw toetsen, naast WASD' : 'Jouw toetsen'}</h2><p>Klik een ability aan en kies een toets, hier of op je eigen toetsenbord. Ze gelden voor al je styles.</p>
-        <ul>{bind.map((k) => <li key={k.role}><button type="button" aria-pressed={sel === k.role} onClick={() => setPick(k.role)}><Icon n={k.name} own={own} /><span>{k.label || k.name.replace(' (ability)', '')}<small>{k.label ? whenShort(k, bar, lantern ? 5 : 3) : WHEN[k.name] || NOTE[k.name]}</small></span><kbd>{keys[k.role]}</kbd></button></li>)}</ul></div>
-        <div><div className="ab-board" ref={board}>{['1234567890-', 'QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'].map((r) => <div key={r}>{[...r].map((c) => { const k = bind.find((x) => keys[x.role] === c), cam = wasd && CAMERA.includes(c); return <button key={c} type="button" className={cam ? 'cam' : k ? 'mi' : ''} aria-disabled={cam || undefined} aria-label={cam ? `${c}, camera` : k ? `${c}, ${k.label || k.name}` : c} onClick={() => sel && give(sel, c)}>{k && !cam && <Icon n={k.name} own={own} />}<span>{c}</span></button>; })}</div>)}</div>
+        {tip && <div className="ab-tip"><p aria-live="polite"><b>{tip.good ? 'Je toetsen liggen handig.' : peek ? 'Zo ligt alles het handigst.' : tip.far.length === 1 ? 'Eén ability kan handiger liggen.' : tip.far.length ? `${tip.far.length} abilities kunnen handiger liggen.` : 'Een paar abilities kunnen beter wisselen.'}</b> {tip.good ? 'Wat je vaak drukt, zit dichtbij.' : 'Wat je vaak drukt of in nood nodig hebt, komt dichtbij. Wat je na elkaar drukt, zit onder een andere vinger.'}</p>
+          <div>{!tip.good && <button type="button" className="btn primary" onClick={() => lay(tip.keys)}>Leg ze handig neer</button>}{!tip.good && <button type="button" className="btn" aria-pressed={peek} onClick={() => setPeek(!peek)}>Bekijk eerst</button>}
+            {undo && <button type="button" className="btn" onClick={() => { set({ keys: undo.keys || undefined }); setUndo(null); }}>Ongedaan maken</button>}<button type="button" className="btn" disabled={!b.savedKeys} onClick={() => lay(undefined)}>Reset toetsen</button></div></div>}
+        <ul>{bind.map((k) => <li key={k.role}><button type="button" aria-pressed={sel === k.role} onClick={() => setPick(k.role)}><Icon n={k.name} own={own} /><span>{k.label || k.name.replace(' (ability)', '')}<small>{k.label ? whenShort(k, bar, lantern ? 5 : 3) : WHEN[k.name] || NOTE[k.name]}</small>{tip && why(k) && <small className="fq">{why(k)}</small>}</span><span className="ks"><kbd>{keys[k.role]}</kbd>{tip && !tip.good && tip.keys[k.role] !== keys[k.role] && (peek || tip.far.includes(k.role)) && <em>Handiger op <b>{tip.keys[k.role]}</b></em>}</span></button></li>)}</ul></div>
+        <div><div className="ab-board" ref={board}>{['1234567890-', 'QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'].map((r) => <div key={r}>{[...r].map((c) => { const k = bind.find((x) => show[x.role] === c), cam = wasd && CAMERA.includes(c), near = reachOf(c, wasd), aim = !peek && tip && !tip.good && sel && tip.keys[sel] === c && keys[sel] !== c; return <button key={c} type="button" className={`${cam ? 'cam' : k ? 'mi' : near <= 1.6 ? 'r1' : near <= 2.1 ? 'r2' : ''}${aim ? ' aim' : ''}${peek && k ? ' pk' : ''}`} aria-disabled={cam || undefined} aria-label={cam ? `${c}, camera` : k ? `${c}, ${k.label || k.name}` : c} onClick={() => sel && give(sel, c)}>{k && !cam && <Icon n={k.name} own={own} />}<span>{c}</span></button>; })}</div>)}</div>
+          <p className="ab-leg"><span><i className="r1" />Dichtbij</span><span><i className="r2" />Even strekken</span><span><i />Ver weg</span>{sel && tip && !tip.good && !peek && tip.keys[sel] !== keys[sel] && <span><i className="aim" />Handigste plek</span>}</p>
           <label className="ab-check"><input type="checkbox" checked={wasd} onChange={(e) => set({ wasd: e.target.checked })} />Ik beweeg de camera met WASD</label></div>
       </section>}
 

@@ -3,6 +3,10 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.48.1', title: 'Je toetsen op de handigste plek', items: [
+    { icon: 'bolt', text: 'Action bars laat zien waar elke ability het handigst ligt op je toetsenbord. tick. kijkt naar hoe vaak je hem drukt en houdt WASD vrij als je daarmee je camera beweegt.', to: '#/bars' },
+    { icon: 'check', text: 'Bekijk de indeling eerst, neem hem met één klik over, of zet al je toetsen terug naar de standaard.', to: '#/bars' },
+  ] },
   { v: '0.48.0', title: 'Je huis wordt compleet', items: [
     { icon: 'map', text: 'House planner heeft een tweede indeling: een kamer per skill. Met je portal in het midden, een menagerie, een tuin en twaalf skilling rooms in het zuiden.', to: '#/house' },
     { icon: 'star', text: 'Je jewellery box stap voor stap, met de materialen om af te vinken en de toetsen die je wilt kennen voor PvM, Skilling en Clue scrolls.', to: '#/house' },

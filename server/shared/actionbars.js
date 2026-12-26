@@ -335,6 +335,47 @@ export function setKey(keys, role, c, wasd = true) {
   return { ...k, [role]: up };
 }
 
+// Hoe makkelijk je linkerhand bij een toets kan (1 = blind, 3 = je hand moet van zijn plek), en met welke vinger.
+// Met WASD rust je hand daarop. Zonder WASD ligt hij op Q, W, E en R.
+const REACH = {
+  wasd: { E: 1, Q: 1.1, R: 1.2, F: 1.25, 3: 1.5, 2: 1.55, C: 1.6, X: 1.7, 1: 1.75, 4: 1.8, Z: 1.9, V: 1.9, T: 2, G: 2.1, 5: 2.4, B: 2.7, Y: 2.9, H: 2.9, 6: 2.9 },
+  free: { E: 1, W: 1, R: 1.05, Q: 1.1, D: 1.2, F: 1.25, S: 1.3, 3: 1.4, 2: 1.45, A: 1.45, 4: 1.6, 1: 1.6, C: 1.7, X: 1.75, T: 1.8, G: 1.9, V: 1.9, Z: 2, 5: 2.2, B: 2.6, Y: 2.8, H: 2.8, 6: 2.8 },
+};
+const FINGER = Object.fromEntries([['1QAZ', 0], ['2WSX', 1], ['3ED', 2], ['4RFVC5TGB6YH', 3]].flatMap(([l, f]) => [...l].map((c) => [c, f])));
+export const reachOf = (c, wasd = true) => REACH[wasd ? 'wasd' : 'free'][c] ?? 3.5;
+// Hoe vaak je elke toets per minuut drukt, gemiddeld over je bars, en welke twee vlak na elkaar komen
+export function pressesOf(bars) {
+  const list = bars.filter(Boolean), n = {}, pair = {};
+  for (const bar of list) {
+    const S = run(bar, 'you', 210), role = Object.fromEntries(bar.keys.map((k) => [k.name, k.role])), hits = S.log.map((e) => role[e.n] || null), per = 60 / S.t / list.length;
+    hits.forEach((r, i) => { if (!r) return; n[r] = (n[r] || 0) + per; const p = hits[i - 1]; if (p && p !== r) { const id = [p, r].sort().join('+'); pair[id] = (pair[id] || 0) + per; } });
+    for (const k of bar.keys) n[k.role] = n[k.role] || 0;
+  }
+  return { n, pair };
+}
+// Zoek de handigste plek: wat je vaak drukt of in nood nodig hebt dichtbij, en wat na elkaar komt onder een andere vinger
+export function bestKeys(bars, keys, wasd = true) {
+  const list = bars.filter(Boolean), { n, pair } = pressesOf(list), safe = Math.max(0, ...list.map((b) => b.safe.length)), w = { ...n };
+  for (const r of Object.keys(w)) w[r] = Math.max(0.6, w[r]);
+  for (let i = 0; i < safe; i++) w[`g${i + 1}`] = [1.6, 1.1][i] ?? 0.55 - i * 0.03; // eten en Freedom: komt zelden voor, maar dan moet het meteen raak zijn
+  const roles = Object.keys(w).sort((a, b) => w[b] - w[a] || ROLES.indexOf(a) - ROLES.indexOf(b)), pool = Object.keys(REACH[wasd ? 'wasd' : 'free']).sort((a, b) => reachOf(a, wasd) - reachOf(b, wasd));
+  const cost = (k) => roles.reduce((a, r) => a + w[r] * reachOf(k[r], wasd), 0) + Object.entries(pair).reduce((a, [id, v]) => { const [p, q] = id.split('+'); return a + (FINGER[k[p]] != null && FINGER[k[p]] === FINGER[k[q]] ? v * 0.6 : 0); }, 0);
+  let best = Object.fromEntries(roles.map((r, i) => [r, pool[i]])), low = cost(best);
+  for (let again = true; again;) {
+    again = false;
+    for (const r of roles) for (const c of pool) {
+      if (best[r] === c) continue;
+      const other = roles.find((x) => best[x] === c), k = { ...best, [r]: c, ...(other ? { [other]: best[r] } : {}) }, v = cost(k);
+      if (v < low - 1e-9) { best = k; low = v; again = true; }
+    }
+  }
+  const now = cleanKeys(keys, wasd), used = new Set(Object.values(best));
+  // Wat je bij deze style niet gebruikt blijft liggen, als die toets nog vrij is
+  const all = cleanKeys({ ...Object.fromEntries(ROLES.filter((r) => !best[r] && !used.has(now[r])).map((r) => [r, now[r]])), ...best }, wasd);
+  const far = roles.filter((r) => now[r] !== best[r] && reachOf(now[r], wasd) - reachOf(best[r], wasd) > 0.2);
+  return { keys: all, roles, far, per: n, good: cost(now) <= low * 1.04 };
+}
+
 // ---------- beeld ----------
 export const iconFile = (n) => `${n.replace(/:/g, '-')}.png`;
 export const clipSlug = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

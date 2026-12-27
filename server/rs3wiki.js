@@ -76,6 +76,9 @@ export function reqsOf(json) {
   return { ...(own.length ? { r: own } : {}), ...(q.length ? { q } : {}), ...(x ? { x } : {}) };
 }
 
+// Ability damage en bereik staan alleen in het losse json-veld. Ability damage is voor elke stijl te vergelijken, ook waar de damage van je spell of ammo komt.
+function combatOf(json) { const j = parse(json) || {}, ad = num(j.ability_damage), rg = num(j.attack_range); return { ...(ad ? { ad } : {}), ...(rg ? { rg } : {}) }; }
+
 // Uitrusting: één rij per item (de bruikbare versie), met stats
 export function compactGear(rows) {
   const byName = new Map();
@@ -99,6 +102,7 @@ export function compactGear(rows) {
         d: num(r.weapon_damage) || 0, a: num(r.weapon_accuracy) || 0, ar: num(r.equipment_armour) || 0, lp: num(r.equipment_life_points) || 0,
         b: [num(r.strength_bonus) || 0, num(r.ranged_bonus) || 0, num(r.magic_bonus) || 0, num(r.necromancy_bonus) || 0, num(r.prayer_bonus) || 0],
         sp: num(r.weapon_attack_speed) || 0,
+        ...combatOf(r.json),
         tr: has(r['infobox_item.tradeable']) ? 1 : 0,
         ...(r.degradation_charges ? { dg: String(r.degradation_charges) } : {}),
         ...reqsOf(r.json),
@@ -609,7 +613,7 @@ export function setupRs3Wiki({ app, wrap, UpstreamError, api, dataDir, root = nu
   };
 
   // Versie per dataset: verandert de vorm, dan begint de cache opnieuw (clues v2: paginanaam en kaartplaatje erbij)
-  const VERSION = { ach: 2, quests: 2, clues: 2, bosses: 2, prep: 3, gear: 2 };
+  const VERSION = { ach: 2, quests: 2, clues: 2, bosses: 2, prep: 3, gear: 3 };
   // Updates verouderen snel: na een uur eerst ophalen, en alleen bij een storing de oude tonen
   const FRESH = { updates: 3600e3 };
   const file = (name) => path.join(dir, `rs3-${name}${VERSION[name] ? `-v${VERSION[name]}` : ''}.json`);

@@ -1,5 +1,5 @@
 // Gear (RS3, nieuw ontwerp): van losse slots naar één set. Wat heb je aan, wat is de volgende hele set, en wat kost die?
-import { fits, scoreOf, BONUS_IDX } from './rs3gear.js';
+import { fits, powerOf, scoreOf, BONUS_IDX } from './rs3gear.js';
 
 export const CORE = ['head', 'torso', 'legs', 'hands', 'feet'];
 export const DOLL = ['head', 'torso', 'legs', 'hands', 'feet', 'back', 'neck', 'ring', 'pocket', 'sigil', 'ammo'];
@@ -24,12 +24,12 @@ export function ownedBest(items, style, owned, can, wear = {}) {
 // Wat kun je nu meteen beter dragen dan wat je hebt? plan = gearPlan, mine = ownedBest. null = tick. weet nog te weinig van je gear.
 export function betterNow(plan, mine, style) {
   if (CORE.filter((k) => mine[k]).length < 3) return null;
-  const dmg = (m) => Math.max(m['2h']?.d || 0, (m.mh?.d || 0) + (m.ohw?.d || 0)), out = [];
+  const dmg = (m) => Math.max(powerOf(m['2h']), powerOf(m.mh) + powerOf(m.ohw)), out = [];
   const add = (slot, it) => out.push({ slot, it, from: mine[slot] || null, cost: it.cost ?? it.price ?? null });
   for (const k of CORE) { const n = plan[k]?.now; if (n && n.n !== mine[k]?.n && n.t > (mine[k]?.t || 0)) add(k, n); }
   const have = dmg(mine), w = plan['2h']?.now, a = plan.mh?.now, b = plan.ohw?.now;
-  if ((w?.d || 0) > have * 1.03 && (w.d >= (a?.d || 0) + (b?.d || 0))) add('2h', w);
-  else if ((a?.d || 0) + (b?.d || 0) > have * 1.03) for (const [k, x] of [['mh', a], ['ohw', b]]) if (x && x.n !== mine[k]?.n && x.d > (mine[k]?.d || 0)) add(k, x);
+  if (powerOf(w) > have * 1.03 && powerOf(w) >= powerOf(a) + powerOf(b)) add('2h', w);
+  else if (powerOf(a) + powerOf(b) > have * 1.03) for (const [k, x] of [['mh', a], ['ohw', b]]) if (x && x.n !== mine[k]?.n && powerOf(x) > powerOf(mine[k])) add(k, x);
   for (const k of ['back', 'neck', 'ring', 'pocket']) { const cur = mine[k], u = cur && (plan[k]?.ups || []).find((x) => !x.missing.length && x.bonus > (cur.b?.[BONUS_IDX[style]] || 0) * 1.03); if (u) add(k, u); }
   return out.sort((p, q) => (p.cost ?? 9e15) - (q.cost ?? 9e15));
 }
@@ -38,7 +38,7 @@ export function betterNow(plan, mine, style) {
 export function weaponSlots(at, hand = null) {
   if (hand === '2h' && at['2h']) return ['2h'];
   if (hand === 'dual' && at.mh) return ['mh', at.ohw ? 'ohw' : 'oh'].filter((k) => at[k]);
-  const two = at['2h']?.d ?? 0, dual = (at.mh?.d ?? 0) + (at.ohw?.d ?? 0);
+  const two = powerOf(at['2h']), dual = powerOf(at.mh) + powerOf(at.ohw);
   if (at['2h'] && two >= dual) return ['2h'];
   return at.mh ? ['mh', at.ohw ? 'ohw' : 'oh'].filter((k) => at[k]) : [];
 }

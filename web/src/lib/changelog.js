@@ -3,6 +3,11 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.49.0', title: 'Zie wat je gear doet', items: [
+    { icon: 'sword', text: 'Gear laat de stats van elk stuk zien, met wat je volgende upgrade erbij geeft. Op je personage staat bij elk slot meteen wat het doet.', to: '#/gear' },
+    { icon: 'chart', text: 'Onderaan staat je hele set opgeteld. Klik op de volgende tier en je ziet per stat het verschil.', to: '#/gear' },
+    { icon: 'check', text: 'Opgelost: Gear en Action bars liepen vast bij sommige crossbows en wands. Arrows, bolts en andere gestapelde items hebben nu ook hun plaatje.', to: '#/gear' },
+  ] },
   { v: '0.48.2', title: 'Action bars die echt werken', items: [
     { icon: 'sword', text: 'Het advies voor je action bar is opnieuw opgebouwd voor alle vier de styles. Revolution doet het werk, en je drukt zelf hooguit twee abilities.', to: '#/bars' },
     { icon: 'calc', text: 'tick. rekent niet meer met foutloos drukken. Een toets komt er alleen bij als hij ook loont wanneer je wat laat bent.', to: '#/bars' },

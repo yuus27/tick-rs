@@ -60,7 +60,7 @@ Elk deel van tick. is een plek in Gielinor, met een eigen beeld en kleur. Alles 
 - **PvM**: je kills en drops. In RS3 als zaal met de bosses die je versloeg, met je volgende boss als silhouet.
 - **Action bars** (RS3): alle abilities van je combat style, met Constitution en Defence erbij. Je zet aan wat je hebt, en tick. zoekt de sterkste bar voor single target en voor AoE. Je oefent hem in een nagespeeld gevecht, kiest je eigen toetsen naast WASD en houdt een spiekbriefje boven je game.
 - **House planner** (RS3): de beste inrichting van je player-owned house op jouw Construction level, op een plattegrond met tegels. Met kosten en een boodschappenlijst tegen live GE-prijzen, en advies voor je portal nexus, cauldrons en cape stands, voor PvM, Skilling of Clue scrolls. Kies een compact huis van 5 kamers of een kamer per skill, en vink je teleports en materialen af.
-- **Gear**: welke upgrade nu de beste is. In RS3 zie je een personage met je set aan, en wat de volgende tier kost.
+- **Gear**: welke upgrade nu de beste is. In RS3 zie je een personage met je set aan, en wat de volgende tier kost. Per stuk en voor je hele set zie je de stats, en wat je volgende upgrade erbij geeft.
 - **Unlocks** (RS3): schuif een level omhoog en zie welke quests, bosses en money-methodes er vrijkomen. Eronder je stappenplan.
 - **Achievements en diaries**: in RS3 een rondje per plek met wat je nu al kunt halen, en wat er na een paar levels bij komt.
 - **Comp cape** (RS3): wat je nog mist voor de (trimmed) completionist cape, bosses waar je bijna een achievement hebt en je missende boss pets. Ben je nog niet zover, dan staat er een doel dat dichterbij ligt.

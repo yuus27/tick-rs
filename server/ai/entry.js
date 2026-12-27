@@ -281,7 +281,7 @@ export async function rs3GearAdvice(player, { style = null, armour = null, sourc
   const plan = gearPlan(enriched, ctx.levels);
   const up = gearUpkeep(plan);
   const fmt = (x) => (!x ? null : {
-    item: x.n, tier: x.t, damage: x.d > 0 ? r0(x.d) : undefined, bonus: x.bonus || undefined,
+    item: x.n, tier: x.t, damage: x.d > 0 ? r0(x.d) : undefined, abilityDamage: x.ad || undefined, accuracy: x.a || undefined, armour: x.ar || undefined, lifePoints: x.lp || undefined, prayer: x.b?.[4] || undefined, bonus: x.bonus || undefined,
     requirements: x.req.map((r) => `${r.level} ${r.skill} (you: ${ctx.levels[r.skill] || 1})`),
     questsNeeded: x.questsNeeded.length ? x.questsNeeded.map((q) => `${q.q}${q.done ? ' (done)' : ' (not done)'}`) : undefined,
     otherRequirement: x.x || undefined,

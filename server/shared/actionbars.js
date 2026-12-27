@@ -332,9 +332,9 @@ export function nextUnlock(wall, { price = () => null, cash = null } = {}) {
 export function weaponsOf(items) {
   const out = {};
   for (const style of STYLES) {
-    const c = style.toLowerCase(), top = (s) => items.filter((x) => x.s === s && x.c === c).sort((a, b) => b.d - a.d)[0], two = top('2h'), mh = top('mh'), off = top('ohw');
-    const d2 = two?.d || 0, d1 = (mh?.d || 0) + (off?.d || 0);
-    if (d2 || mh) out[style] = d2 >= d1 ? { hands: '2h', n: two.n, t: two.t } : { hands: 'dual', n: mh.n, t: mh.t };
+    const c = style.toLowerCase(), pow = (x) => x?.ad || x?.d || 0, top = (s) => items.filter((x) => x.s === s && x.c === c).sort((a, b) => pow(b) - pow(a) || b.t - a.t)[0], two = top('2h'), mh = top('mh'), off = top('ohw');
+    const d2 = pow(two), d1 = pow(mh) + pow(off);
+    if (two || mh) out[style] = two && (!mh || d2 >= d1) ? { hands: '2h', n: two.n, t: two.t } : { hands: 'dual', n: mh.n, t: mh.t };
   }
   return out;
 }

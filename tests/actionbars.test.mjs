@@ -74,6 +74,8 @@ test('quests en codexes tellen mee', () => {
 test('je wapen bepaalt two-handed of dual, en de volgende unlock kijkt naar advies en geld', () => {
   const w = A.weaponsOf([{ n: 'A', s: '2h', c: 'melee', d: 100, t: 70 }, { n: 'B', s: 'mh', c: 'melee', d: 80, t: 75 }, { n: 'C', s: 'ohw', c: 'melee', d: 40, t: 75 }, { n: 'S', s: '2h', c: 'magic', d: 90, t: 60 }]);
   assert.equal(w.Melee.hands, 'dual'); assert.equal(w.Magic.n, 'S'); assert.equal(w.Ranged, undefined);
+  // Bij crossbows en wands komt de damage van je ammo of spell: zonder damage mag het niet stuklopen
+  assert.deepEqual(A.weaponsOf([{ n: 'ACB', s: 'mh', c: 'ranged', d: 0, t: 75 }]).Ranged, { hands: 'dual', n: 'ACB', t: 75 }); assert.equal(A.weaponsOf([{ n: 'Staf', s: '2h', c: 'magic', d: 0, ad: 1108.8, t: 77 }, { n: 'Wand', s: 'mh', c: 'magic', d: 0, ad: 672, t: 70 }]).Magic.n, 'Staf');
   const wall = A.wallOf('Magic', { level: 80, lv: lv(80) }), price = (n) => (/Concentrated/.test(n) ? 9e6 : /Sonic/.test(n) ? 1e6 : 5e7);
   assert.equal(A.nextUnlock(wall, { price, cash: 1e7 }).name, 'Greater Concentrated Blast');
   assert.equal(A.nextUnlock(wall, { price, cash: 2e6 }).name, 'Greater Sonic Wave', 'eerst wat je kunt betalen');

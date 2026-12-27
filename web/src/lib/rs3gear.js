@@ -37,8 +37,10 @@ export function fits(it, style, armour) {
   return /^power armour$/.test(ty) || (!ty && it.b?.[BONUS_IDX[style]] > 0);
 }
 
+// Hoe hard slaat een wapen? Bij magic en veel bows en crossbows komt de damage van je spell of ammo; ability damage klopt altijd.
+export const powerOf = (x) => x?.ad || x?.d || 0;
 // Hoe goed is het? Tier eerst, dan schade (wapens) of bonus + armour.
-export const scoreOf = (it, style) => (EXTRA.has(it.s) && it.s !== 'ammo' ? (it.b?.[BONUS_IDX[style]] || 0) * 1000 + (it.b?.[4] || 0) * 100 + it.ar / 10 : it.t * 10000 + (WEAPON.has(it.s) ? it.d : (it.b?.[BONUS_IDX[style]] || 0) * 10 + it.ar / 10 + it.lp / 100));
+export const scoreOf = (it, style) => (EXTRA.has(it.s) && it.s !== 'ammo' ? (it.b?.[BONUS_IDX[style]] || 0) * 1000 + (it.b?.[4] || 0) * 100 + it.ar / 10 : it.t * 10000 + (WEAPON.has(it.s) ? powerOf(it) : (it.b?.[BONUS_IDX[style]] || 0) * 10 + it.ar / 10 + it.lp / 100));
 
 // ---------- het hele advies (gedeeld door de Gear-pagina en de AI-koppeling) ----------
 export const GEAR_SLOTS = ['2h', 'mh', 'ohw', 'oh', 'head', 'torso', 'legs', 'hands', 'feet', 'back', 'neck', 'ring', 'pocket', 'sigil', 'ammo'];
@@ -122,8 +124,8 @@ export function gearPlan(enriched, levels = {}) {
 
 // Onderhoud van je huidige set per uur (wapen: tweehandig of dual-wield, wat meer schade doet)
 export function gearUpkeep(plan) {
-  const dual = plan?.mh?.now && plan?.ohw?.now ? plan.mh.now.d + plan.ohw.now.d : null;
-  const two = plan?.['2h']?.now?.d ?? null;
+  const dual = plan?.mh?.now && plan?.ohw?.now ? powerOf(plan.mh.now) + powerOf(plan.ohw.now) : null;
+  const two = plan?.['2h']?.now ? powerOf(plan['2h'].now) : null;
   const useTwo = two != null && (dual == null || two >= dual);
   const slots = ['head', 'torso', 'legs', 'hands', 'feet', 'back', 'ring', 'oh', ...(useTwo ? ['2h'] : ['mh', 'ohw'])];
   let gp = 0;

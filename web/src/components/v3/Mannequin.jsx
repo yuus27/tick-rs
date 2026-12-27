@@ -7,6 +7,7 @@ import { usePriceBook } from '../../lib/pricebook.js';
 import { rs3Data, gePrice, recipeCost } from '../../lib/rs3cost.js';
 import { enrichGear, gearPlan, extraPlan, reqOf, fits, scoreOf, EXTRA, WEAPON, BONUS_IDX, usableHere } from '../../lib/rs3gear.js';
 import { ownedBest, weaponSlots, nextSet, betterNow, setCost, setImage, CORE, DOLL } from '../../lib/gearset.js';
+import { STATS, valueOf, statKeys, mainOf, topOf, setTotals } from '../../lib/gearstats.js';
 import { bestStyle } from '../../lib/bosses.js';
 import { questStatus } from '../../lib/wiki.js';
 import { useScene } from '../../lib/scene.js';
@@ -25,11 +26,13 @@ const ALL = { ge: true, make: true, drop: true, shop: true, quest: true };
 const req = (l) => l.map((r) => (r.other ? r.other : r.quest ? r.quest : `${r.skill} ${r.level}`));
 const and = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} en ${l[l.length - 1]}` : l[0] || '');
 
+// Gestapelde items heten op de wiki anders (Rune arrow 5), en gear die slijt of oplaadt ook (Black mask (10))
+const STACK = [' detail', '', ' 5', ' 4', ' 1'], CHARGED = [' detail', '', ' 5', ' (10)', ' (40)', ' (70)', ' 100'], isStack = (n) => /\b(?:arrows?|bolts?|brutal|darts?|kni(?:fe|ves)|javelins?|thrownaxes?)\b/i.test(n);
+const found = new Map(); // wat al eens lukte (of niet), zodat een lijst niet opnieuw zoekt
 export function ItemImg({ name }) {
-  const [n, setN] = useState(0);
-  useEffect(() => setN(0), [name]);
-  const src = [`${name} detail.png`, `${name}.png`][n];
-  return src ? <img src={wikiFile('rs3', src)} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setN(n + 1)} /> : <span className="noimg" aria-hidden="true">?</span>;
+  const [n, setN] = useState(found.get(name) || 0), ends = isStack(name) ? STACK : CHARGED;
+  useEffect(() => setN(found.get(name) || 0), [name]);
+  return n < ends.length ? <img src={wikiFile('rs3', `${name}${ends[n]}.png`)} alt="" loading="lazy" referrerPolicy="no-referrer" onLoad={() => found.set(name, n)} onError={() => { if (n + 1 < ends.length) found.set(name, n + 1); else found.delete(name); setN(n + 1); }} /> : <span className="noimg" aria-hidden="true">?</span>;
 }
 // Hoe kom je eraan? Eén zin, de makkelijkste weg eerst.
 function how(x) {
@@ -45,6 +48,26 @@ const one = (v) => v.toLocaleString('nl-NL', { maximumFractionDigits: 1 });
 // Wat doet hij? Sieraden en capes hebben geen tier die iets zegt, dus daar noemen we de bonussen.
 const stats = (x, style) => [x.b?.[BONUS_IDX[style]] > 0 && `+${one(x.b[BONUS_IDX[style]])} damage bonus`, x.b?.[4] > 0 && `+${one(x.b[4])} prayer`, x.ar > 0 && `${one(x.ar)} armour`].filter(Boolean);
 
+const whole = (v) => (v >= 100 ? Math.round(v).toLocaleString('nl-NL') : one(v));
+// De stats van dit stuk als balken tegen het beste wat er voor dit slot bestaat. to = je volgende stap, die loopt door in een lichtere balk
+function ItemStats({ x, to, top, style, shown = x }) {
+  const a = valueOf(x, style), b = to ? valueOf(to, style) : null, keys = statKeys(a, b);
+  if (!keys.length) return <p className="wst-small">Dit stuk heeft geen vaste stats. Je draagt hem om wat hij doet.</p>;
+  return (
+    <div className="mq-stats"><dl>{keys.map((k) => { const d = b ? b[k] - a[k] : 0, w = (v) => `${Math.min(100, (v / Math.max(top[k] || 1, a[k], b?.[k] || 0)) * 100)}%`; return (
+      <div key={k} title={STATS[k].why}><dt>{STATS[k].label}<small>{STATS[k].why}</small></dt><dd><b>{whole(shown === to ? b[k] : a[k])}</b>{Math.abs(d) >= 0.05 && <em className={d > 0 ? 'up' : 'down'}>{`${d > 0 ? '+' : '-'}${whole(Math.abs(d))}`}</em>}</dd>
+        <span className="bar" aria-hidden="true">{b && <u className={d < 0 ? 'less' : ''} style={{ width: w(Math.max(a[k], b[k])) }} />}<i style={{ width: w(b ? Math.min(a[k], b[k]) : a[k]) }} /></span></div>); })}</dl>
+      <p className="wst-small">{b && <><u aria-hidden="true" />{shown === to ? `Verschil met je ${x.n}. ` : `Wat ${to.n} verandert. `}</>}Een volle balk is het beste voor dit slot.{shown.rg > 0 && WEAPON.has(x.s) ? ` Bereik: ${shown.rg} ${shown.rg === 1 ? 'tegel' : 'tegels'}.` : ''}{WEAPON.has(x.s) && style === 'magic' ? ` Gebruik een spell van tier ${shown.t} of hoger.` : ''}</p></div>);
+}
+// Wat je hele set samen doet, met het verschil als je naar de volgende set kijkt
+function SetStats({ now, was, title }) {
+  const keys = statKeys(now.sum, was?.sum);
+  if (!keys.length) return null;
+  return (
+    <section className="mq-tot"><h2>{title}</h2><dl>{keys.map((k) => { const d = was ? now.sum[k] - was.sum[k] : 0; return <div key={k} title={STATS[k].why}><dd>{whole(now.sum[k])}{Math.abs(d) >= 0.05 && <em className={d > 0 ? 'up' : 'down'}>{`${d > 0 ? '+' : '-'}${whole(Math.abs(d))}`}</em>}</dd><dt>{STATS[k].label}</dt></div>; })}</dl>
+      {now.weak && <p className="down">{`Je ammo is tier ${now.weak.ammo.t} en je wapen tier ${now.weak.weapon.t}. Met sterkere ammo haal je er meer uit.`}</p>}</section>);
+}
+
 // Kies wat je echt draagt: alles voor dit slot dat bij je stijl en levels past
 function Choose({ slot, style, items, owned, levels, onPick, onClear, cur }) {
   const [q, setQ] = useState('');
@@ -53,7 +76,7 @@ function Choose({ slot, style, items, owned, levels, onPick, onClear, cur }) {
     .sort((a, b) => owned.has(b.n) - owned.has(a.n) || scoreOf(b, style) - scoreOf(a, style)), [items, slot, style, levels, owned, t]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="mq-choose"><input className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Zoek je ${LABEL[slot]}`} aria-label={`Zoek je ${LABEL[slot]}`} />
-      <ul>{list.slice(0, 40).map((x) => <li key={x.n}><button type="button" aria-pressed={cur === x.n} onClick={() => onPick(x)}><ItemImg name={x.n} /><b>{x.n}</b><small>{EXTRA.has(x.s) && slot !== 'ammo' ? stats(x, style)[0] || 'Geen damage bonus' : `Tier ${x.t}`}</small></button></li>)}</ul>
+      <ul>{list.slice(0, 40).map((x) => <li key={x.n}><button type="button" aria-pressed={cur === x.n} onClick={() => onPick(x)}><ItemImg name={x.n} /><b>{x.n}</b><small>{EXTRA.has(x.s) && slot !== 'ammo' ? stats(x, style)[0] || 'Geen damage bonus' : `Tier ${x.t}${mainOf(x, style) ? `, ${whole(mainOf(x, style).v)} ${STATS[mainOf(x, style).k].label.toLowerCase()}` : ''}`}</small></button></li>)}</ul>
       {!list.length && <p>Niets gevonden dat je met jouw levels kunt dragen.</p>}{onClear && <button type="button" className="btn sm" onClick={onClear}>Ik draag hier niets</button>}</div>
   );
 }
@@ -109,6 +132,8 @@ export default function Mannequin({ children }) {
   const full = view === 'volgende' && !extra ? m.next?.items[cur] : null;
   const list = m.next ? Object.entries(m.next.items).filter(([k]) => CORE.includes(k) || weaponSlots({ ...m.at, ...m.next.items }).includes(k)).map(([, v]) => v) : [];
   const cost = setCost(list, levels), low = cost.need.filter((r) => r.have < r.level), craft = cost.craft.filter((r) => r.have < r.level);
+  const top = topOf(data.data.items.filter((i) => (WEAPON.has(cur) ? i.s === cur : i.s === (x?.s || cur)) && ['power', 'tank', 'hybrid'].some((a) => fits(i, style, a)) && usableHere(i)), style);
+  const tot = setTotals(show, slots, style), was = view === 'volgende' && m.next ? setTotals(m.at, [...weaponSlots(m.at, wear?.hand), ...DOLL], style) : null;
   const img = setImage(show.torso?.n);
   const toggleOwn = (n) => update('rs3log', (all) => { const c = (all || {})[key] || {}, l = c.own || []; return { ...(all || {}), [key]: { ...c, own: l.includes(n) ? l.filter((y) => y !== n) : [...l, n] } }; });
   const pickWear = (it) => {
@@ -133,12 +158,13 @@ export default function Mannequin({ children }) {
       <div className="mq-grid">
         <div className="mq-doll">
           {img && <img key={img} className="who" src={wikiFile('rs3', img)} alt={`Personage met ${show.torso.n} aan`} referrerPolicy="no-referrer" onError={hideImg} />}
-          {slots.map((k) => <button key={k} type="button" aria-pressed={k === cur} aria-label={show[k] ? `${LABEL[k]}: ${show[k].n}` : `${LABEL[k]}: kies wat je draagt`} title={show[k]?.n || `Kies je ${LABEL[k]}`} className={show[k] ? '' : 'leeg'} style={{ left: `${POS[k][0]}%`, top: `${POS[k][1]}%` }} onClick={() => { setSel(k); setChoose(false); }}>{show[k] ? <ItemImg name={show[k].n} /> : <span>{LABEL[k].replace(' item', '')}</span>}{show[k] && owned.has(show[k].n) && <i aria-hidden="true">✓</i>}</button>)}
+          {slots.map((k) => <button key={k} type="button" aria-pressed={k === cur} aria-label={show[k] ? `${LABEL[k]}: ${show[k].n}` : `${LABEL[k]}: kies wat je draagt`} title={show[k]?.n || `Kies je ${LABEL[k]}`} className={show[k] ? '' : 'leeg'} style={{ left: `${POS[k][0]}%`, top: `${POS[k][1]}%` }} onClick={() => { setSel(k); setChoose(false); }}>{show[k] ? <ItemImg name={show[k].n} /> : <span>{LABEL[k].replace(' item', '')}</span>}{show[k] && mainOf(show[k], style) && <small className="st" title={STATS[mainOf(show[k], style).k].label}>{whole(mainOf(show[k], style).v)}<span>{` ${STATS[mainOf(show[k], style).k].unit}`}</span></small>}{show[k] && owned.has(show[k].n) && <i aria-hidden="true">✓</i>}</button>)}
         </div>
         <div className="mq-info">
           {m.next && <div className="wst-pick" role="group" aria-label="Welke set">{!empty && <button type="button" aria-pressed={view === 'nu'} onClick={() => setView('nu')}>{Object.keys(m.mine).length ? 'Wat je nu draagt' : 'Wat je nu kunt dragen'}</button>}<button type="button" aria-pressed={view === 'volgende'} onClick={() => setView('volgende')}>Tier {m.next.tier}</button></div>}
           {x ? <><h1>{x.n}</h1>
             {extra && cur !== 'ammo' ? <p>Dit heb je. {stats(x, style).join(', ') || 'Geen damage bonus'}.</p> : now && <p>{mine ? `Dit heb je, tier ${x.t}.` : up ? `Tier ${x.t}, het beste wat je nu kunt dragen.` : `Tier ${x.t}. Beter bestaat er niet in deze stijl.`}</p>}
+            {!choose && <ItemStats x={full ? m.at[cur] || x : x} to={full ? (m.at[cur] ? x : null) : ups[0]} shown={x} top={top} style={style} />}
             {full && <p>{full.missing.length ? `Je mist nog ${and(req(full.missing))}.` : 'Je kunt hem nu al dragen.'} {how(full)}</p>}
             <div className="row wrap" style={{ gap: 10 }}><button type="button" className="btn" aria-pressed={owned.has(x.n)} onClick={() => toggleOwn(x.n)}>{owned.has(x.n) ? '✓ Heb ik' : 'Dit heb ik'}</button>{now && <button type="button" className="btn" aria-expanded={choose} onClick={() => setChoose(!choose)}>Ik draag iets anders</button>}<a className="btn" href={href('wiki', x.n)}>Open op de wiki</a></div></>
             : extra ? <><h1>{`${HET.has(cur) ? 'Welk' : 'Welke'} ${LABEL[cur]} draag je?`}</h1><p>tick. kan niet zien wat je aan hebt. Kies hem één keer, dan rekent Gear daarmee.</p></> : <h1>Nog geen gear gevonden</h1>}
@@ -151,6 +177,7 @@ export default function Mannequin({ children }) {
             <button type="button" className="btn primary" onClick={setGoal}>Zet tier {m.next.tier} als goal</button></div>}
         </div>
       </div>
+      <SetStats now={tot} was={was} title={view === 'volgende' && m.next ? `Je hele set op tier ${m.next.tier}` : 'Je hele set samen'} />
       {children(style)}
     </div>
   );

@@ -213,7 +213,9 @@ async function pages(browser, game, mobile, look) {
       // Aanklikken wat je hebt wordt bewaard en geeft nieuwe bars
       await pg.locator('.ab-grp button.no').first().click(); await until((x) => /"own":\["/.test(x), 'unlock niet bewaard');
       await pg.locator('.ab-grp button.have').first().click(); await until((x) => /"no":\["/.test(x), 'uitzetten niet bewaard'); await pg.waitForSelector('.ab-pair:not(.busy)', { timeout: 20000 });
-      if (await pg.locator('.ab-board').count()) { await pg.locator('.ab-board').scrollIntoViewIfNeeded(); await pg.waitForTimeout(500); await pg.keyboard.press('w'); for (let k = 0; k < 6; k++) { await pg.keyboard.press('g'); await pg.waitForTimeout(400); if (/:"G"/.test(JSON.stringify(await api('/api/store/bars')))) break; await pg.locator('.ab-board').scrollIntoViewIfNeeded(); } await until((x) => /:"G"/.test(x) && !/:"W"/.test(x), 'toets niet goed bewaard'); await pg.locator('.ab-go .primary').click(); await pg.waitForSelector('.ab-stage.play', { timeout: 4000 }); }
+      if (await pg.locator('.ab-board').count()) { await pg.locator('.ab-board').scrollIntoViewIfNeeded(); await pg.waitForTimeout(500); await pg.keyboard.press('w'); for (let k = 0; k < 6; k++) { await pg.keyboard.press('g'); await pg.waitForTimeout(400); if (/:"G"/.test(JSON.stringify(await api('/api/store/bars')))) break; await pg.locator('.ab-board').scrollIntoViewIfNeeded(); } await until((x) => /:"G"/.test(x) && !/:"W"/.test(x), 'toets niet goed bewaard'); }
+      // Zelf spelen kan alleen als er een toets is die loont: bij Necromancy de special van je wapen
+      await pg.goto(`${BASE}/#/bars?s=Necromancy`); await pg.locator('.ab-go .primary').click({ timeout: 20000 }); await pg.waitForSelector('.ab-stage.play', { timeout: 4000 }); await pg.locator('.ab-go .primary').click();
     } catch (e) { fail(`${where} #/bars`, String(e.message).slice(0, 160)); }
     try {
       await pg.locator('.ab-tip .btn.primary').click({ timeout: 15000 }); let ok = false; for (let k = 0; k < 40 && !ok; k++) { ok = /"keys"/.test(JSON.stringify(await api('/api/store/bars'))); if (!ok) await pg.waitForTimeout(150); }

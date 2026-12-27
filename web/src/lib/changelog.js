@@ -3,6 +3,11 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.48.2', title: 'Action bars die echt werken', items: [
+    { icon: 'sword', text: 'Het advies voor je action bar is opnieuw opgebouwd voor alle vier de styles. Revolution doet het werk, en je drukt zelf hooguit twee abilities.', to: '#/bars' },
+    { icon: 'calc', text: 'tick. rekent niet meer met foutloos drukken. Een toets komt er alleen bij als hij ook loont wanneer je wat laat bent.', to: '#/bars' },
+    { icon: 'check', text: 'Je ziet wat meedrukken oplevert en wat het kost als je het vergeet. Bloat staat weer op Revolution, met uitleg waarom.', to: '#/bars' },
+  ] },
   { v: '0.48.1', title: 'Je toetsen op de handigste plek', items: [
     { icon: 'bolt', text: 'Action bars laat zien waar elke ability het handigst ligt op je toetsenbord. tick. kijkt naar hoe vaak je hem drukt en houdt WASD vrij als je daarmee je camera beweegt.', to: '#/bars' },
     { icon: 'check', text: 'Bekijk de indeling eerst, neem hem met één klik over, of zet al je toetsen terug naar de standaard.', to: '#/bars' },

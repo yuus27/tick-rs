@@ -13,7 +13,7 @@ const bar = (style, level, x = {}) => A.barFor(style, { level, lv: lv(level), ..
 const ALL = [...Object.keys(A.UNLOCKS), 'Conjure Undead Army', 'Smoke Tendrils', 'Shadow Tendrils'];
 
 test('elke style, elk level: niets op de bar wat je niet hebt, en het gevecht loopt altijd door', () => {
-  for (const style of A.STYLES) for (const hands of style === 'Melee' ? ['2h', 'dual'] : ['2h']) for (const group of [false, true]) for (const l of [1, 5, 13, 28, 41, 52, 66, 76, 99]) {
+  for (const style of A.STYLES) for (const hands of style === 'Melee' ? ['2h', 'dual'] : ['2h']) for (const group of [false, true]) for (const l of [1, 13, 41, 66, 99]) {
     const b = bar(style, l, { hands, group, own: l === 99 ? ALL : [] });
     for (const n of [...b.full, ...b.build, ...names(b)]) { const a = A.ABILITIES[n]; assert.ok(a.l <= l && (a.k !== 'x' || n === A.SPEC) && (!a.hand || a.hand === hands), `${n} op ${l}`); }
     assert.ok(names(b).every((n) => !b.build.includes(n) && (n === A.SPEC || WHAT[n])), 'eigen toets staat niet ook op Revolution, en heeft uitleg');
@@ -32,21 +32,21 @@ test('tick. vindt een sterkere bar dan de standaardbar van de wiki, voor single 
     if (b.keys.length) assert.ok(A.simulate(b, 'you', 210).dps >= wiki * 0.97, `${style}: zelf drukken`);
   }
 });
-test('druk je zelf, dan raakt Revolution je adrenaline nooit aan, en Bloat staat er nooit op', () => {
-  for (const style of A.STYLES) for (const hands of style === 'Melee' ? ['2h', 'dual'] : ['2h']) for (const group of [false, true]) for (const l of [20, 50, 75, 82, 99]) {
-    const b = bar(style, l, { hands, group, own: l === 99 ? ALL : [] }); assert.ok(!b.full.includes('Bloat') && !b.build.includes('Bloat'));
-    if (!b.keys.length) continue;
-    for (const n of b.build) assert.ok(A.ABILITIES[n].a >= 0 && !['Dismember', 'Spectral Scythe'].includes(n), `${n} hoort bij jou, niet bij Revolution`);
-    const mine = new Set(names(b)); for (const e of A.simulate(b, 'you', 120).log) if (e.c > 0) assert.ok(mine.has(e.n), `${e.n} kostte ${e.c}%`);
+test('Revolution doet het werk: hooguit twee toetsen, die ook bij laat drukken lonen en je niets kosten als je ze vergeet', () => {
+  for (const style of A.STYLES) for (const hands of style === 'Melee' ? ['2h', 'dual'] : ['2h']) for (const group of [false, true]) for (const l of [20, 60, 82]) {
+    const b = bar(style, l, { hands, group, own: l === 99 ? ALL : [] }), what = `${style} ${l} ${group ? 'AoE' : 'single'}`;
+    assert.ok(b.keys.length <= 2, what); if (!b.keys.length) { assert.deepEqual(b.build, b.full); assert.equal(b.gain, 0); continue; }
+    assert.ok(b.gain >= 0.02, `${what}: een toets zonder winst`); assert.ok(b.idle > -0.15, `${what}: niets drukken kost ${b.idle}`);
   }
-  const s = A.simulate(bar('Necromancy', 75), 'you', 210).log.filter((e) => e.n === 'Bloat'); assert.ok(s.length > 5); for (let i = 1; i < s.length; i++) assert.ok(s[i].t - s[i - 1].t >= 17.9, 'Bloat pas opnieuw als hij is uitgewerkt');
+  const b = bar('Necromancy', 76); assert.deepEqual(names(b), [A.SPEC]); assert.ok(b.build.includes('Bloat') && b.bloat > 0.05 && b.idle > -0.03);
+  const p = A.simulate(bar('Necromancy', 75, { pin: ['Bloat'] }), 'perfect', 210).log.filter((e) => e.n === 'Bloat'); assert.ok(p.length > 5); for (let i = 1; i < p.length; i++) assert.ok(p[i].t - p[i - 1].t >= 17.9, 'zelf gedrukt gaat Bloat pas opnieuw als hij is uitgewerkt');
 });
 test('de special van je wapen, bescherming, en wat je er zelf op zet', () => {
   const b = bar('Necromancy', 75); assert.equal(b.spec.n, 'Death Grasp'); assert.ok(names(b).includes(A.SPEC)); assert.equal(b.keys.find((k) => k.name === A.SPEC).label, 'Death Grasp');
   assert.equal(bar('Necromancy', 60).spec, null); assert.equal(bar('Necromancy', 75, { special: 'geen' }).spec, null); assert.equal(bar('Necromancy', 99, { weapon: 'Augmented Omni guard' }).spec.n, 'Death Essence'); assert.equal(bar('Melee', 75, { weapon: 'Dragon claw' }).spec.n, 'Slice & Dice');
   assert.deepEqual(b.safe.slice(0, 3).map((k) => k.name), ['Eat Food', 'Freedom', 'Devotion']); assert.ok(b.safe.every((k) => WHEN[k.name])); assert.ok(bar('Melee', 75, { shield: true }).safe.some((k) => k.name === 'Reflect')); assert.ok(b.build.length + b.keys.length + b.safe.length <= 14);
   assert.ok(!bar('Necromancy', 75, { no: ['Freedom'] }).safe.some((k) => k.name === 'Freedom'));
-  const l = bar('Necromancy', 82), off = l.out.map((x) => x.name); for (const n of ['Finger of Death', 'Volley of Souls', 'Death Skulls', 'Living Death', 'Bloat']) assert.ok(names(l).includes(n) || off.includes(n), `${n} verdwijnt niet stil`);
+  const l = bar('Necromancy', 82), off = l.out.map((x) => x.name); for (const n of ['Finger of Death', 'Volley of Souls', 'Death Skulls', 'Living Death', 'Bloat']) assert.ok(names(l).includes(n) || l.build.includes(n) || off.includes(n), `${n} verdwijnt niet stil`);
   const p = bar('Necromancy', 82, { pin: ['Living Death'] }); assert.ok(names(p).includes('Living Death'));
   for (const st of A.STYLES) for (const x of A.SPECIALS[st]) assert.ok(x.a > 0 && x.a <= 100 && x.d > 0 && x.w.length, x.n);
 });

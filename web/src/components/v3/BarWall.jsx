@@ -27,7 +27,7 @@ const Row = ({ title, from, cls, children, n }) => <><p className={`cap ${cls}`}
 export function TwoBars({ b, auto, keys, play }) {
   const { style, single, aoe, own, group, busy, spec, special, setSpecial, pin, setPin, shield, set } = b;
   return (
-    <section className="ab-two"><div className="ab-wh"><div><h2 className="h">Jouw twee bars</h2><p>{busy ? 'tick. zoekt de sterkste volgorde bij wat jij hebt.' : auto ? 'Alles op Revolution. Zet het bovenaan op zelf drukken voor meer damage.' : 'Revolution doet alleen wat niets kost. Alles wat adrenaline kost, druk jij.'}</p></div></div>
+    <section className="ab-two"><div className="ab-wh"><div><h2 className="h">Jouw twee bars</h2><p>{busy ? 'tick. zoekt de sterkste volgorde bij wat jij hebt.' : auto ? 'Alles op Revolution. Zet het bovenaan op zelf drukken voor meer damage.' : 'Revolution doet het werk. Wat jij erbij drukt, is extra.'}</p></div></div>
       <div className="ab-pick"><label><span>De special van je wapen</span><select value={special === 'geen' ? 'geen' : spec?.n || 'geen'} onChange={(e) => setSpecial(e.target.value)}>
         <option value="geen">Geen special</option>{SPECIALS[style].map((s) => <option key={s.n} value={s.n}>{`${s.w[0].replace(/ \(tier 70\)/, ' vanaf tier 70')}: ${s.n}`}</option>)}</select></label>
         <label className="ab-check"><input type="checkbox" checked={shield} onChange={(e) => set({ shield: e.target.checked })} />Ik heb een shield bij me</label></div>
@@ -42,7 +42,7 @@ export function TwoBars({ b, auto, keys, play }) {
               {safe.length > 0 && <Row title="Bescherming" from={line.length + mine.length + 1} n={safe.length} cls="sf">{safe.map((k) => <li key={k.role}><Icon n={k.name} title={k.name} /><kbd>{keys[k.role]}</kbd><small>{clean(k.name)}</small></li>)}</Row>}
               {(away.length > 0 || pin.length > 0) && !all && <div className="ab-away"><p><b>Niet op deze bar</b> en wat het scheelt als je ze er toch op zet:</p><ul>{away.map((x) => <li key={x.name}><button type="button" onClick={() => setPin(x.name, true)}><Icon n={x.name} own={own} /><span>{x.name === SPEC ? spec?.n : shown(x.name, own)}<b>{x.idle ? 'Geen adrenaline voor over' : Math.abs(x.diff) < 0.005 ? 'Maakt niets uit' : `${pct(x.diff)} damage`}</b></span></button></li>)}
                 {pin.filter((n) => mine.some((k) => k.name === n)).map((n) => <li key={n}><button type="button" className="pin" onClick={() => setPin(n, false)}><Icon n={n} own={own} /><span>{shown(n, own)}<b>Weer aan tick. overlaten</b></span></button></li>)}</ul></div>}
-              <footer>{all && !auto && <span>Hier kan Revolution alles zelf.</span>}{!all && bar.gain >= 0.02 && <span>{`Zo drukken geeft ongeveer ${Math.round(bar.gain * 100)}% meer damage dan alles op Revolution`}</span>}
+              <footer>{all && !auto && <span>Hier kan Revolution alles zelf.</span>}{!all && bar.gain >= 0.02 && <span>{`Druk je mee, dan doe je ongeveer ${Math.round(bar.gain * 100)}% meer damage dan met alles op Revolution. `}{bar.idle < -0.02 ? `Druk je niets, dan ongeveer ${Math.round(-bar.idle * 100)}% minder.` : 'Vergeet je het, dan verlies je bijna niets.'}</span>}{line.includes('Bloat') && bar.bloat >= 0.03 && <span>{`Bloat staat er bewust op: zonder Bloat doet deze bar ongeveer ${Math.round(bar.bloat * 100)}% minder damage.`}</span>}
                 <button type="button" className="btn" aria-pressed={group === g} onClick={() => play(g)}>{group === g ? 'Staat klaar' : 'Bekijk deze'}</button></footer></>}
           </article>);
       })}</div>

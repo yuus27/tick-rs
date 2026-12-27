@@ -71,7 +71,7 @@ export default function ActionBars({ query }) {
     const o = new IntersectionObserver((e) => { seen.current = e[0].isIntersecting; }, { threshold: 0.6 }); o.observe(board.current);
     const f = (e) => { if (!seen.current || e.repeat || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName) || document.querySelector('[role="dialog"], .ab-stage.play')) return; const c = e.key.toUpperCase(); if (/^[A-Z0-9-]$/.test(c)) giveRef.current(c); };
     window.addEventListener('keydown', f); return () => { o.disconnect(); window.removeEventListener('keydown', f); };
-  }, [game, n > 0]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [game, bind.length > 0]); // eslint-disable-line react-hooks/exhaustive-deps
   if (game !== 'rs3') return <div className="page"><PageHead title="Action bars" /><Empty icon="bolt" title="Alleen voor RS3">OSRS heeft geen action bars.</Empty></div>;
   if (!bar) return <div className="page ab"><Skel h={620} /></div>;
   const never = auto.ults.length > 0 && auto.ults.every((k) => !k.n), skill = styleSkill(style), isAuto = mode === 'auto' || !n;
@@ -99,10 +99,10 @@ export default function ActionBars({ query }) {
 
       {n > 0 && <section><h2 className="h">{YOURS[n]}</h2>
         <ul className={`ab-cards n${n}`}>{bar.keys.map((k) => <li key={k.name}><Clip n={k.name === SPEC ? bar.spec.n : k.name} /><div><Icon n={k.name} own={own} /><h3>{k.label}</h3><p className="w"><kbd>{keys[k.role]}</kbd><When k={k} bar={bar} lantern={lantern} /></p><p>{k.name === SPEC ? `De special van je wapen: ${bar.spec.d}% damage voor ${bar.spec.a}% adrenaline.` : WHAT[k.name]}</p></div></li>)}</ul>
-        {bar.build.length > 0 && <ul className="ab-small">{bar.build.map((x) => <li key={x}><Icon n={x} own={own} /><span><b>{shown(x, own)}</b>{WHAT[x] ? `${WHAT[x]}, gaat vanzelf` : ABILITIES[x].a > 0 ? 'Bouwt adrenaline op, gaat vanzelf' : 'Gaat vanzelf'}</span></li>)}</ul>}
+        {bar.build.length > 0 && <ul className="ab-small">{bar.build.map((x) => <li key={x}><Icon n={x} own={own} /><span><b>{shown(x, own)}</b>{WHAT[x] ? `${WHAT[x].replace(/\.$/, '')}. Gaat vanzelf.` : ABILITIES[x].a > 0 ? 'Bouwt adrenaline op, gaat vanzelf' : 'Gaat vanzelf'}</span></li>)}</ul>}
       </section>}
 
-      {n > 0 && <section className="ab-keys"><div><h2 className="h">{wasd ? 'Jouw toetsen, naast WASD' : 'Jouw toetsen'}</h2><p>Klik een ability aan en kies een toets, hier of op je eigen toetsenbord. Ze gelden voor al je styles.</p>
+      {bind.length > 0 && <section className="ab-keys"><div><h2 className="h">{wasd ? 'Jouw toetsen, naast WASD' : 'Jouw toetsen'}</h2><p>Klik een ability aan en kies een toets, hier of op je eigen toetsenbord. Ze gelden voor al je styles.</p>
         {tip && <div className="ab-tip"><p aria-live="polite"><b>{tip.good ? 'Je toetsen liggen handig.' : peek ? 'Zo ligt alles het handigst.' : tip.far.length === 1 ? 'Eén ability kan handiger liggen.' : tip.far.length ? `${tip.far.length} abilities kunnen handiger liggen.` : 'Een paar abilities kunnen beter wisselen.'}</b> {tip.good ? 'Wat je vaak drukt, zit dichtbij.' : 'Wat je vaak drukt of in nood nodig hebt, komt dichtbij. Wat je na elkaar drukt, zit onder een andere vinger.'}</p>
           <div>{!tip.good && <button type="button" className="btn primary" onClick={() => lay(tip.keys)}>Leg ze handig neer</button>}{!tip.good && <button type="button" className="btn" aria-pressed={peek} onClick={() => setPeek(!peek)}>Bekijk eerst</button>}
             {undo && <button type="button" className="btn" onClick={() => { set({ keys: undo.keys || undefined }); setUndo(null); }}>Ongedaan maken</button>}<button type="button" className="btn" disabled={!b.savedKeys} onClick={() => lay(undefined)}>Reset toetsen</button></div></div>}
@@ -118,7 +118,7 @@ export default function ActionBars({ query }) {
 
       <section><h2 className="h">Zet hem in je game</h2>
         <ol className="ab-set">
-          <li><h3>{isAuto ? `Zet Revolution op ${Math.max(1, bar.full.length)} slots` : `Zet Revolution op ${Math.max(1, bar.build.length)} slots`}</h3><p>Sleep de abilities in deze volgorde op je bar. Het aantal slots staat in Combat Settings.</p><div className="ab-row">{(isAuto ? bar.full : bar.build).map((x) => <Icon key={x} n={x} own={own} title={shown(x, own)} />)}{!isAuto && <><u />{bar.keys.map((k) => <Icon key={k.name} n={k.name} own={own} title={k.label} />)}</>}{bar.safe.length > 0 && <><u className="sf" />{bar.safe.map((k) => <Icon key={k.name} n={k.name} title={k.name} />)}</>}</div></li>
+          <li><h3>{isAuto ? `Zet Revolution op ${Math.max(1, bar.full.length)} slots` : `Zet Revolution op ${Math.max(1, bar.build.length)} slots`}</h3><p>Sleep de abilities in deze volgorde op je bar. Het aantal slots staat in Combat Settings.</p><p>Zet daar ook aan dat Revolution enhanced en ultimate abilities mag gebruiken. Staat dat uit, dan slaat hij je sterkste klappen over.</p><div className="ab-row">{(isAuto ? bar.full : bar.build).map((x) => <Icon key={x} n={x} own={own} title={shown(x, own)} />)}{!isAuto && <><u />{bar.keys.map((k) => <Icon key={k.name} n={k.name} own={own} title={k.label} />)}</>}{bar.safe.length > 0 && <><u className="sf" />{bar.safe.map((k) => <Icon key={k.name} n={k.name} title={k.name} />)}</>}</div></li>
           <li><h3>Koppel de bar aan je wapen</h3><p>Dat doe je in de Action Bar Settings. Pak je een ander wapen, dan wisselt je bar vanzelf mee.</p><p>Zet daarna het gouden slotje erop, dan sleep je er niets meer af.</p></li>
           {n > 0 && <li><h3>Hou je spiekbriefje open</h3><p>Een klein venster boven je game. Het leest je scherm niet mee.</p><div><button type="button" className="btn primary" onClick={() => openMini(`bars:${style}`)}>Open het spiekbriefje</button></div></li>}
         </ol>

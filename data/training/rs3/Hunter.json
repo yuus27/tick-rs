@@ -1,6 +1,6 @@
 {
  "skill": "Hunter",
- "checked": "2026-12-04",
+ "checked": "2026-12-28",
  "status": "geverifieerd",
  "methods": [
   {
@@ -139,6 +139,41 @@
     {
      "wiki": "Pay-to-play Hunter training"
     }
+   ],
+   "req": {
+    "skills": {
+     "Agility": 83
+    }
+   }
+  },
+  {
+   "id": "spores",
+   "from": 92,
+   "to": 110,
+   "kind": "alt",
+   "title": "Fungal spores bij de decaying guards",
+   "where": "Croesus Front (Senntisten)",
+   "why": "Vanaf 88 kun je spores verzamelen, vanaf 92 ook de enriched spores die veel meer XP geven: 500 à 575K XP per uur. Dat haal je alleen als je niet hoeft te banken: gebruik veel signs of the porter (ruim 1.200 ladingen per uur) of laat de spores met een toets vallen. Geen eisen om de Croesus Front in te gaan.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    500000,
+    575000
+   ],
+   "gp": {
+    "type": "cost",
+    "note": "Signs of the porter"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Hunter training"
+    },
+    {
+     "wiki": "Fungal spore"
+    },
+    {
+     "wiki": "Croesus Front"
+    }
    ]
   },
   {
@@ -148,12 +183,12 @@
    "kind": "best",
    "title": "Big Game Hunter in Havenhythe",
    "where": "Havenhythe",
-   "why": "Nieuw met Hunter 110 (2026): de snelste Hunter-XP, onder meer met giant chinchompas.",
+   "why": "Vanaf 96 Hunter en 77 Slayer de snelste Hunter-XP. Een giant chinchompa geeft 21.000 XP per jacht (bij ~20 jachten per uur zo’n 420K), de giant golden chinchompa op 108 zelfs 62.500 (bij 30 jachten per uur rond 1,9M). Kebbits geven sinds 23 november 2026 40% minder XP en zijn nu minder waard dan de chinchompa van hetzelfde niveau. Een jacht duurt 2 à 5 minuten.",
    "effort": "actief",
    "iron": true,
    "xph": [
     420000,
-    2400000
+    1875000
    ],
    "gp": {
     "type": "profit"
@@ -166,6 +201,12 @@
    "src": [
     {
      "wiki": "Pay-to-play Hunter training"
+    },
+    {
+     "wiki": "Havenhythe Big Game Hunter"
+    },
+    {
+     "wiki": "2026 late-game rebalance"
     }
    ]
   },
@@ -176,8 +217,8 @@
    "kind": "cheap",
    "title": "Birdhouse runs",
    "where": "Havenhythe",
-   "why": "Korte runs tussendoor die meeschalen met je level, met nests en veren als bonus.",
-   "effort": "afk",
+   "why": "Vanaf 5 Crafting en 10 Fletching. Je loopt steeds rondjes langs 8 birdhouses (zo’n 3 minuten per rondje) en krijgt er veel bird nests, veren en vlees bij. De XP schaalt mee met je level; de cijfers op de wiki zijn na de XP-verhoging nog niet opnieuw gemeten.",
+   "effort": "actief",
    "iron": true,
    "gp": {
     "type": "profit"
@@ -185,9 +226,24 @@
    "src": [
     {
      "wiki": "Pay-to-play Hunter training"
+    },
+    {
+     "wiki": "Birdhouses"
     }
-   ]
+   ],
+   "req": {
+    "skills": {
+     "Crafting": 5,
+     "Fletching": 10
+    }
+   }
   }
  ],
- "notes": "De lage XP-rates zijn veranderd door de early-game rebalance van 2026; de wiki werkt ze nog bij."
+ "notes": "Sinds de late-game rebalance (23 november 2026) geven de kebbits bij Havenhythe Big Game Hunter 40% minder XP; de giant chinchompas zijn niet aangepast. Brawling gloves en de Scripture of Elidinis staan niet meer in de lijst met Hunter-boosts op de wiki.",
+ "log": [
+  {
+   "date": "2026-12-28",
+   "text": "Havenhythe Big Game Hunter: kies de giant chinchompas, kebbits geven 40% minder XP. Nieuw alternatief vanaf 92: fungal spores bij de Croesus Front. Birdhouse runs zijn actief werk en vragen 5 Crafting en 10 Fletching."
+  }
+ ]
 }

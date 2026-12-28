@@ -1,6 +1,6 @@
 {
  "skill": "Farming",
- "checked": "2026-12-14",
+ "checked": "2026-12-28",
  "status": "geverifieerd",
  "methods": [
   {
@@ -10,7 +10,7 @@
    "kind": "best",
    "title": "Manure mound",
    "where": "Manor Farm (bij Granny Potterington) of Anachronia Dinosaur Farm",
-   "why": "Simpel en de snelste weg naar 15, waarna je bomen kunt planten.",
+   "why": "Simpel en zonder eisen, maar traag. Vanaf level 7 haal je met Seedicide bij tortoises al zo'n 20K XP per uur, dus stap dan over.",
    "effort": "actief",
    "iron": true,
    "xph": [
@@ -132,8 +132,12 @@
    ]
   }
  ],
- "notes": "Sinds Visions of Havenhythe is er een extra boompatch bij Dalia's Tree Nursery (vanaf de Wendlewick-lodestone naar het zuiden, of fairy ring BKS). Volgens de late-game rebalance (23 november 2026) kun je snape grass al vanaf 34 Farming planten; de wiki-trainingspagina noemt nog 80.",
+ "notes": "Sinds Visions of Havenhythe is er een extra boompatch bij Dalia's Tree Nursery (vanaf de Wendlewick-lodestone naar het zuiden, of fairy ring BKS). Sinds de late-game rebalance (23 november 2026) kun je snape grass al vanaf 34 Farming planten in plaats van 80, en vallen de zaden vaker; de allotment-tabel op de wiki-trainingspagina noemt nog 80.",
  "log": [
+  {
+   "date": "2026-12-28",
+   "text": "Snape grass kun je sinds 23 november al vanaf 34 Farming planten (was 80). Manure mound alleen tot 7: daarna is Seedicide sneller."
+  },
   {
    "date": "2026-12-14",
    "text": "Seedicide is nu de beste keuze van 7 tot 120. Foragen en de hoogste gewassen zijn alternatieven."

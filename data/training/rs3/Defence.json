@@ -1,6 +1,6 @@
 {
  "skill": "Defence",
- "checked": "2026-12-04",
+ "checked": "2026-12-28",
  "status": "geverifieerd",
  "methods": [
   {
@@ -9,8 +9,8 @@
    "to": 40,
    "kind": "best",
    "title": "Quests eerst",
-   "where": "Waterfall Quest, Tree Gnome Village, Fight Arena (Attack); Scorpion Catcher, Haunted Mine (Strength)",
-   "why": "Deze quests geven zoveel XP dat je de eerste 30 à 40 levels in een paar kwartier overslaat, en je speelt meteen nuttige content vrij.",
+   "where": "Holy Grail (tot ongeveer level 31); kies Defence bij quests waar je zelf de XP-skill mag kiezen",
+   "why": "Holy Grail alleen brengt je al rond level 31 Defence, en veel quests laten je zelf kiezen welke skill de beloning krijgt. Zo sla je de traagste levels over en speel je meteen nuttige content vrij.",
    "effort": "actief",
    "iron": true,
    "gp": {
@@ -19,6 +19,9 @@
    "src": [
     {
      "wiki": "Pay-to-play melee training"
+    },
+    {
+     "wiki": "Defence"
     }
    ]
   },
@@ -75,12 +78,12 @@
   },
   {
    "id": "mhek",
-   "from": 60,
+   "from": 50,
    "to": 70,
    "kind": "alt",
    "title": "Flesh-hatcher Mhekarnahz",
-   "where": "Instance (entry-level boss)",
-   "why": "Deze boss geeft 50% extra combat-XP per schade. Een sterke actieve optie rond 60–70, en hij dropt waardevolle supplies.",
+   "where": "Resource dungeon achter de mysterious entrance in de oostelijke Wilderness (level 30)",
+   "why": "Solo-boss die net als de bogolins 50% extra combat-XP geeft. De wiki raadt minstens level 50 in je aanvalsstijl en in Defence aan, met tier 50-gear of beter. Hij is zwak tegen Ranged, dus met melee gaat het wat trager; een betrouwbaar XP-cijfer per uur is er niet.",
    "effort": "actief",
    "iron": true,
    "gp": {
@@ -95,6 +98,9 @@
    "src": [
     {
      "wiki": "Flesh-hatcher Mhekarnahz"
+    },
+    {
+     "wiki": "Flesh-hatcher Mhekarnahz/Strategies"
     }
    ]
   },
@@ -137,12 +143,11 @@
    "to": 120,
    "kind": "afk",
    "title": "Ravenous ghouls",
-   "where": "River of Blood (met blood essence)",
+   "where": "Mausoleum onder de Slayer Tower bij Canifis (met blood essence)",
    "why": "Volledig AFK te doen met Soul Split of Vampyrism en een demon horn necklace. Minder XP dan bogolins, maar je hoeft bijna niets te doen.",
    "effort": "afk",
    "iron": true,
    "xph": [
-    600000,
     640000
    ],
    "gp": {
@@ -157,6 +162,9 @@
    "src": [
     {
      "wiki": "Pay-to-play melee training"
+    },
+    {
+     "wiki": "Ravenous ghoul"
     }
    ]
   },
@@ -210,7 +218,7 @@
    "kind": "alt",
    "title": "Met elke combatstijl",
    "where": "Waar je ook traint",
-   "why": "Defence train je mee via de verdedigende stand van melee, ranged, magic of necromancy. Kies dus de plek van je hoofdstijl en zet die op Defence.",
+   "why": "Defence train je mee met elke combatstijl. Kies in het Ribbon-menu onder Combat Options, met een wapen van die stijl vast, voor alleen Defence of Defence samen met je hoofdskill, en train op de plek van je hoofdstijl.",
    "effort": "gemiddeld",
    "iron": true,
    "gp": {
@@ -223,5 +231,11 @@
    ]
   }
  ],
- "notes": "Defence krijgt XP via de defensieve stand van je combatstijl: dezelfde plekken als je hoofdstijl."
+ "notes": "Defence krijgt XP via de defensieve stand van je combatstijl: dezelfde plekken als je hoofdstijl.",
+ "log": [
+  {
+   "date": "2026-12-28",
+   "text": "Het quest-advies noemt nu de Defence-quest (Holy Grail) en hoe je Defence kiest in het nieuwe Combat Options-menu. Mhekarnahz staat vanaf 50 met de juiste plek, ghouls met de juiste locatie en 640K XP per uur."
+  }
+ ]
 }

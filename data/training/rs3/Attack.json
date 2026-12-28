@@ -1,6 +1,6 @@
 {
  "skill": "Attack",
- "checked": "2026-12-04",
+ "checked": "2026-12-28",
  "status": "geverifieerd",
  "methods": [
   {
@@ -75,12 +75,12 @@
   },
   {
    "id": "mhek",
-   "from": 60,
+   "from": 50,
    "to": 70,
    "kind": "alt",
    "title": "Flesh-hatcher Mhekarnahz",
-   "where": "Instance (entry-level boss)",
-   "why": "Deze boss geeft 50% extra combat-XP per schade. Een sterke actieve optie rond 60–70, en hij dropt waardevolle supplies.",
+   "where": "Resource dungeon achter de mysterious entrance in de oostelijke Wilderness (level 30)",
+   "why": "Solo-boss die net als de bogolins 50% extra combat-XP geeft. De wiki raadt minstens level 50 in je aanvalsstijl en in Defence aan, met tier 50-gear of beter. Hij is zwak tegen Ranged, dus met melee gaat het wat trager; een betrouwbaar XP-cijfer per uur is er niet.",
    "effort": "actief",
    "iron": true,
    "gp": {
@@ -95,6 +95,9 @@
    "src": [
     {
      "wiki": "Flesh-hatcher Mhekarnahz"
+    },
+    {
+     "wiki": "Flesh-hatcher Mhekarnahz/Strategies"
     }
    ]
   },
@@ -137,12 +140,11 @@
    "to": 120,
    "kind": "afk",
    "title": "Ravenous ghouls",
-   "where": "River of Blood (met blood essence)",
+   "where": "Mausoleum onder de Slayer Tower bij Canifis (met blood essence)",
    "why": "Volledig AFK te doen met Soul Split of Vampyrism en een demon horn necklace. Minder XP dan bogolins, maar je hoeft bijna niets te doen.",
    "effort": "afk",
    "iron": true,
    "xph": [
-    600000,
     640000
    ],
    "gp": {
@@ -157,6 +159,9 @@
    "src": [
     {
      "wiki": "Pay-to-play melee training"
+    },
+    {
+     "wiki": "Ravenous ghoul"
     }
    ]
   },
@@ -204,5 +209,11 @@
    ]
   }
  ],
- "notes": "Attack en Strength train je met dezelfde methodes. Train ze in de praktijk samen met Defence en Constitution."
+ "notes": "Attack en Strength train je met dezelfde methodes. Train ze in de praktijk samen met Defence en Constitution.",
+ "log": [
+  {
+   "date": "2026-12-28",
+   "text": "Flesh-hatcher Mhekarnahz staat nu vanaf 50 (het wiki-advies) met de juiste plek in de Wilderness. Bij ravenous ghouls kloppen de locatie (Slayer Tower) en het XP-cijfer (640K per uur) nu."
+  }
+ ]
 }

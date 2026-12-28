@@ -1,7 +1,7 @@
 {
  "skill": "Runecrafting",
- "checked": "2026-12-21",
- "status": "te controleren",
+ "checked": "2026-12-28",
+ "status": "geverifieerd",
  "methods": [
   {
    "id": "necrotic",
@@ -10,7 +10,7 @@
    "kind": "best",
    "title": "Necrotic runes (spirit, bone, flesh, miasma)",
    "where": "Necromantic Rune Temple, City of Um",
-   "why": "Volgens de overzichtstabel van de wiki sneller dan de Abyss in elke range tot 90: rond 59–87K XP per uur op level 1 tot 194–285K op 75–90. Je maakt ze van impure essence. Spirit kan vanaf 1, bone 20, flesh 40, miasma 60. Geen Wilderness-risico.",
+   "why": "Volgens de overzichtstabel van de wiki sneller dan de Abyss in elke range tot 90: rond 59–87K XP per uur op level 1 tot 194–285K op 75–90. Je maakt ze van impure essence. Spirit kan vanaf 1, bone 20, flesh 40, miasma 60. Geen Wilderness-risico. De hogere cijfers in de necrotic-sectie van de gids (305–554K) rekenen met 126 essence per trip, wat pas kan met de expansive pouch (105) plus titan en ethereal outfit.",
    "effort": "actief",
    "iron": true,
    "xph": [
@@ -65,7 +65,7 @@
    "effort": "actief",
    "iron": true,
    "xph": [
-    36000,
+    12000,
     254000
    ],
    "gp": {
@@ -117,7 +117,7 @@
    "kind": "best",
    "title": "Runic attuner",
    "where": "Diverse altaren",
-   "why": "Elke 50e attunement geeft een enorme XP-bonus; op 105 is dat minstens 550K XP in één keer. Realistisch kom je op ongeveer 1M XP per uur, maar je moet actief blijven. Met exalted essence kun je per trip twee keer attunen.",
+   "why": "Elke 50e attunement geeft een enorme XP-bonus; op 105 is dat minstens 550K XP in één keer. Realistisch kom je op ongeveer 1M XP per uur, maar je moet actief blijven. Bij de vrije-keuze-attunements (elke 7e) kun je met exalted essence twee keer attunen in één trip.",
    "effort": "actief",
    "iron": true,
    "xph": [
@@ -140,18 +140,24 @@
   },
   {
    "id": "exalted_rc",
-   "from": 30,
+   "from": 65,
    "to": 110,
    "kind": "cheap",
    "title": "Exalted essence",
-   "where": "Altaren (essence die je zelf mijnt)",
-   "why": "Nieuw in 2026: per essence krijg je drie keer zoveel XP en vier keer zoveel runes, met minder klikken. Je moet de essence wel zelf mijnen (65 Mining). Werkt niet samen met een powerburst of sorcery en niet voor Armadyl- en soul runes.",
+   "where": "Altaren (essence uit de Exalted Quarry of de GE)",
+   "why": "Nieuw in 2026, vanaf 65 Runecrafting: per essence krijg je drie keer zoveel XP en vier keer zoveel runes, met minder klikken. Zelf mijnen kan vanaf 65 Mining (ironmen moeten wel); hij is ook op de GE te koop. Werkt niet met een powerburst of sorcery, niet voor Armadyl-, combinatie- en soul runes en niet bij de necrotic altaren.",
    "effort": "gemiddeld",
    "iron": true,
    "gp": {
     "type": "none"
    },
    "src": [
+    {
+     "wiki": "Exalted essence"
+    },
+    {
+     "wiki": "Fire altar"
+    },
     {
      "wiki": "Runecrafting"
     },
@@ -161,6 +167,7 @@
    ],
    "req": {
     "skills": {
+     "Runecrafting": 65,
      "Mining": 65
     },
     "quests": [
@@ -172,6 +179,10 @@
  ],
  "notes": "Sinds de late-game rebalance (23 november 2026) bewaart de wicked hood tot 250 teletabs per soort, kosten die teletabs nog maar 400 Runespan points per 10, en is er een omni altar-teleport (500 points voor 5). De necrotic-sectie op de wiki is nog onvolledig.",
  "log": [
+  {
+   "date": "2026-12-28",
+   "text": "Exalted essence kan pas vanaf 65 Runecrafting (niet 30) en is ook op de GE te koop. De lage Abyss-rate onder 25 klopt nu met de wiki."
+  },
   {
    "date": "2026-12-14",
    "text": "Nagekeken tegen de overzichtstabel van de wiki: de ranges kloppen nog. De soul altar-uitleg is preciezer."

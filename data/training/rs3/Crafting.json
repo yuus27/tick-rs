@@ -1,6 +1,6 @@
 {
  "skill": "Crafting",
- "checked": "2026-12-14",
+ "checked": "2026-12-28",
  "status": "geverifieerd",
  "methods": [
   {
@@ -156,7 +156,7 @@
    "kind": "best",
    "title": "Adorning: starbloom robes en apex hide armour",
    "where": "Tailor's display",
-   "why": "De snelste Crafting-XP vanaf 100: je legt een volledige +5-set op een tailor's display en krijgt 304.128 XP per set (de set gaat verloren). Met zo'n acht sets per uur is dat rond 2,4M XP per uur. Erg duur: elke set kost zo'n 12 tot 14M. Ironmen moeten de +5-sets zelf maken en halen deze rate dus niet.",
+   "why": "De snelste Crafting-XP vanaf 100: je legt een volledige +5-set op een tailor's display en krijgt 304.128 XP per set (de set gaat verloren). Met zo'n acht sets per uur is dat rond 2,4M XP per uur. Op 106 en op 109 Crafting komt er telkens 5% XP per set bij. Erg duur: elke set kost zo'n 12 tot 14M. Ironmen moeten de +5-sets zelf maken en halen deze rate dus niet.",
    "effort": "actief",
    "iron": false,
    "xph": [
@@ -210,6 +210,10 @@
  ],
  "notes": "Veel Crafting-items en portables zijn bij de late-game rebalance (november 2026) verwijderd. Op 2 december 2026 zijn leren en magische armour opnieuw ingedeeld en kosten leren items meer leer. Sinds 23 november 2026 geeft het verzamelen van moonstone-fragments bij de Gate of Elidinis minder XP; de wiki heeft daar nog geen nieuw XP-cijfer voor.",
  "log": [
+  {
+   "date": "2026-12-28",
+   "text": "Adorning geeft vanaf 106 en vanaf 109 Crafting telkens 5% meer XP per set."
+  },
   {
    "date": "2026-12-14",
    "text": "Adorning (starbloom/apex) is nieuw als beste keuze vanaf 100. De Gate of Elidinis is nu de AFK-optie. Exalted essence verwerken geeft Crafting-XP vanaf 51."

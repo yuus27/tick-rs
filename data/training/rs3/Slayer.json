@@ -1,6 +1,6 @@
 {
  "skill": "Slayer",
- "checked": "2026-12-14",
+ "checked": "2026-12-28",
  "status": "geverifieerd",
  "methods": [
   {
@@ -48,7 +48,7 @@
    "kind": "best",
    "title": "Taken van de hoogste master die je kunt krijgen",
    "where": "Vannaka (Edgeville), Mazchna (Canifis)",
-   "why": "Vannaka kan vanaf 30 combat (2 points per taak), Mazchna vanaf 50 combat (4 points). Gebruik The Raptor niet op lage levels: dan geeft hij weinig points.",
+   "why": "Vannaka kan vanaf 30 combat (2 points per taak), Mazchna vanaf 50 combat (4 points). Heb je al 75 combat en Lost City, dan kun je ook naar Chaeldar (10 points).",
    "effort": "actief",
    "iron": true,
    "src": [
@@ -64,7 +64,7 @@
    "kind": "best",
    "title": "Soul Reaper (taken van Death)",
    "where": "Death’s Office",
-   "why": "Vanaf 45 Slayer en 50 combat kun je reaper-taken bij Death halen, nadat je 5 gewone taken hebt gedaan. Volgens de wiki geven die veel meer XP per uur dan gewone taken, ook met matige gear: 100 à 250K. Trage taken sla je over voor 30 Slayer points.",
+   "why": "Vanaf 45 Slayer en 50 combat kun je reaper-taken bij Death halen. Volgens de wiki geven die veel meer XP per uur dan gewone taken, ook met matige gear: 100 à 250K. Slayer points krijg je ervoor zodra je 5 gewone taken hebt gedaan. De Reaper Scroll uit Death’s Store geeft 50% meer XP per taak. Trage taken sla je over voor 30 Slayer points.",
    "effort": "actief",
    "iron": true,
    "xph": [
@@ -126,6 +126,33 @@
    ]
   },
   {
+   "id": "raptor",
+   "from": 75,
+   "to": 120,
+   "kind": "alt",
+   "title": "The Raptor",
+   "where": "Fort Forinthry",
+   "why": "Pas beschikbaar met 110 combat, 75 Slayer en de quest Unwelcome Guests: dezelfde levels als Kuradal, dus geen tussenstap meer vanaf 90 combat. Zijn points groeien mee met je Slayer-level, van 11 per taak op 75 tot 18 op 120, en trophies in de Guardhouse geven er tot 3 bij. Met een trophy kun je ook kortere of langere taken kiezen.",
+   "effort": "actief",
+   "iron": true,
+   "req": {
+    "skills": {
+     "Slayer": 75
+    },
+    "quests": [
+     "Unwelcome Guests"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "The Raptor"
+    },
+    {
+     "wiki": "Slayer training"
+    }
+   ]
+  },
+  {
    "id": "kuradal",
    "from": 99,
    "to": 120,
@@ -144,6 +171,10 @@
  ],
  "notes": "Sinds de late-game rebalance (23 november 2026) geven Slayer-masks en -helms geen extra XP of dubbele loot meer, en dragon trinkets geen Slayer-XP. De drop rates op Slayer-monsters zijn flink omhoog, en enkele Slayer-eisen zijn verlaagd (bijv. ganodermic beasts 75, legiones 88).",
  "log": [
+  {
+   "date": "2026-12-28",
+   "text": "The Raptor kan pas met 110 combat, 75 Slayer en Unwelcome Guests, net als Kuradal; de tip om hem al rond 90 combat te nemen is weg. Bij Soul Reaper zijn de 5 gewone taken alleen nodig voor Slayer points."
+  },
   {
    "date": "2026-12-14",
    "text": "Alles nagelezen op de wiki. Soul Reaper vraagt eerst 5 gewone taken; gewone taken zijn pas beter zodra je Kuradal hebt."

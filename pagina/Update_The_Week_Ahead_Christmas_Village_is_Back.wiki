@@ -1,0 +1,413 @@
+{{Update|date=8 December 2026|rev=8 December 2026|category=Game Updates|toc=t|link=https://rs.runescape.com/news/19758-the-week-ahead-christmas-village-is-back}}
+
+[[File:The Week Ahead- Christmas Village is Back! update header.png|580px|frameless|center]]
+
+{{UB|Index:|header=3}}
+* {{top}}
+* [[#christmas|Christmas Village Returns]]
+* [[#world|Game World Performance Update]]
+* [[#drop|Drop Rates]]
+* [[#gift|J-Mod Gift Guide]]
+* [[#patch|Patch Notes]]
+* [[#community|What's Happening in the Community]]
+
+{{Anchor|topic}}
+{{UB|Community Topics:}}
+
+{{UB|In case you missed it:|header=3}}
+
+* Mod Ryan and Mod Anvil hosted an AMA on /r/Games yesterday. [https://www.reddit.com/r/Games/comments/1yf5ioq/hey_reddit_im_mod_ryan_the_creative_director_for/ Check it out here.]
+* We dropped our December Month Ahead! [https://rs.runescape.com/news/19760-decembers-month-ahead Give it a look here]
+* [https://rs.runescape.com/news/19750-everything-you-need-to-know-about-returning-to-runescape Return to RuneScape] is providing new and eligible existing characters with access to RuneScape Membership and is ongoing until the 12th!
+
+{{UB|Upcoming Streams:|header=3}}
+* Join Mod Yuey this Wednesday at 17:00 game time on [http://twitch.tv/RuneScape Twitch.tv/RuneScape] for a Quest Expedition! If you're new and just starting your journey, this will be perfect for you! Come and celebrate the Return to RuneScape with us!
+
+{{Anchor|christmas}}
+{{UB|Christmas Village Returns}}
+
+Dust off your festive jumpers, the Christmas Village is back from the game update on '''Tuesday 8th December''' until '''3rd January 2027 23.59'''!
+
+This year, Angelo the Snow Imp has got himself into a spot of bother with the naughty list, and he needs your help to put things right. Alongside a brand-new seasonal quest, you'll find returning skilling activities with a fresh coat of snow, a new way to spread cheer with Angelo's Present Delivery, the Advent Calendar, weekly Winter Weekend buffs and, of course, another chance at the coveted Black Partyhat when Santa visits his Lodge!
+
+Best of all, Christmas Spirit can now be earned outside the Christmas Village too, and the Christmas Spirit Shop has had a festive price cut! To join in, hop over to the Land of Snow using the Christmas Village Portal in the Grand Exchange.
+
+<div style="text-align: center;">
+[[File:The Week Ahead- Christmas Village is Back! (1) update image.png|580px|frameless|center]]
+</div>
+
+{{UB|New Seasonal Quest: Holiday Chicanery|header=3}}
+
+Angelo the Snow Imp has a problem: something has gone very wrong with the naughty list, and he's enlisted you to help sort out the mess before Christmas arrives. Track him down in the Christmas Village to get started!
+
+<div style="text-align: center;">
+[[File:The Week Ahead- Christmas Village is Back! (2) update image.png|580px|frameless|center]]
+</div>
+
+{{UB|New Activity: Angelo's Present Delivery|header=3}}
+
+Once you've completed Holiday Chicanery, Angelo will hand '''members '''10 presents every day to spread Christmas cheer by sharing them with other players.
+* '''No need to log in every day:''' Undelivered presents stack up, so you won't miss out if you skip a day or two.
+* '''Every 10 presents delivered''' earns you a Christmas Present of your own to open, plus a chance at the brand-new '''White Santa Hat!'''
+* '''Deliver 150 presents''' and the White Santa Hat is guaranteed.
+
+<div style="text-align: center;">
+[[File:The Week Ahead- Christmas Village is Back! (3) update image.png|580px|frameless|center]]
+</div>
+
+{{UB|Santa's Lodge, the Nice List & the Black Partyhat|header=3}}
+
+Santa will visit his Lodge at '''8pm UTC''' on three Sunday evenings this year:
+* Sunday 13th December
+* Sunday 20th December
+* Sunday 27th December
+
+Getting on the Nice List is simpler than ever. Each day, you can earn '''1 Letter to Santa''' by taking part in the skilling activities around the Christmas Village. Every letter you send earns you a '''Nice Point''', which makes you eligible for a brand-new cosmetic reward and enters you into the draw for the returning '''Black Partyhat'''. If you're unlucky, worry not! Every week, you will also get your hands on the new Cosy Hat, Scarf and Mittens!
+
+<div style="text-align: center;">
+[[File:The Week Ahead- Christmas Village is Back! (4) update image.png|580px|frameless|center]]
+</div>
+
+Missed a day? Any letters you didn't collect can be purchased with Christmas Spirit, so everyone has a fair shot no matter their schedule.
+
+{{UB|Seasonal Skilling Activities|header=3}}
+
+The village's skilling activities are back, and we've made some changes: '''scaling XP has been removed''', and each activity now has '''XP tiers''' with different level requirements, so there's something worthwhile whatever your level!
+
+'''Fishing'''
+
+<div style="text-align: center;">
+[[File:The Week Ahead- Christmas Village is Back! (5) update image.png|580px|frameless|center]]
+</div>
+
+Cast a line at four ice-fishing pools, each with its own catch: Frozen Shrimp, Frozen Trout, Frozen Swordfish and Frozen Shark. Deposit your haul in the nearby fish barrel.
+
+'''Woodcutting'''
+
+<div style="text-align: center;">
+[[File:The Week Ahead- Christmas Village is Back! (6) update image.png|580px|frameless|center]]
+</div>
+
+Chop '''Fir trees''' and '''Hearty Fir trees'''. Their logs can be split and used in other activities around the village, or simply handed in.
+
+'''Fletching'''
+
+<div style="text-align: center;">
+[[File:The Week Ahead- Christmas Village is Back! (7) update image.png|580px|frameless|center]]
+</div>
+
+Pack three sizes of snowball: Snowballs, Roughly round Snowboulders and Perfectly globe-sized Snowglobes. Bigger snowballs are built from smaller ones, and the Snowglobes can be used to finish off the snowmen scattered around the Village.
+
+'''Crafting'''
+
+<div style="text-align: center;">
+[[File:The Week Ahead- Christmas Village is Back! (8) update image.png|580px|frameless|center]]
+</div>
+
+Turn split logs into '''Marionettes'''. At higher Crafting levels, you can take your finished marionettes one step further and enchant them with a new Well added nearby.
+
+'''Construction'''
+
+<div style="text-align: center;">
+[[File:The Week Ahead- Christmas Village is Back! (9) update image.png|580px|frameless|center]]
+</div>
+
+Exchange split logs with '''Dec the Snow Imp''' for unfinished decorations or unfinished fancy decorations, then finish them off and hand them in.
+
+{{UB|Christmas Spirit & the Christmas Spirit Shop|header=3}}
+
+<div style="text-align: center;">
+[[File:The Week Ahead- Christmas Village is Back! (10) update image.png|580px|frameless|center]]
+</div>
+
+For the first time, '''Christmas Spirit can be earned outside the Christmas Village''', so you can build up your festive currency while going about your usual adventures across Gielinor.
+We've also '''reduced the prices of every returning item''' in the Christmas Spirit Shop, making it easier than ever to pick up rewards you may have missed in previous years. Joining them this year are some brand-new additions:
+* Santa's Lodge Sign
+* Violet's Christmas Tree
+* Snowmen
+* Snowy Fir Tree
+* Wintumber Tree (2006)
+* Christmas Jumper (Yak)
+
+{{UB|Advent Calendar|header=3}}
+
+<div style="text-align: center;">
+[[File:The Week Ahead- Christmas Village is Back! (11) update image.png|580px|frameless|center]]
+</div>
+
+The Advent Calendar is back! Claim a free reward every day from '''1st to 24th December'''. Behind its doors you'll find furniture plans, festive jumpers, Christmas Spirit, Christmas Presents and a few more surprises we'll leave you to discover.
+
+{{UB|Christmas Presents!|header=3}}
+
+Christmas Presents can be earned from the Advent Calendar and from Angelo's Present Delivery. Each one is packed with rewards from Christmas events gone by, along with some rare prizes, including:
+* Aurora Santa Hat
+* Festive Aurora Santa Hat
+* Aurora Dye
+* Purple, Yellow, Blue, Pink and Green Santa Hats
+
+{{UB|Festive Caskets|header=3}}
+
+Complete Hard, Elite or Master clue scrolls during the Christmas event and you'll receive '''Festive Caskets''', which have a chance to contain the Aurora Dye!
+
+{{UB|Winter Weekends|header=3}}
+
+Winter Weekends return, with a new set of buffs each week to power up a different part of the game. Each week's buffs last only for that week, and you can check what's active in the in-game interface.
+
+Week 1: Combat 8th Dec - 13th Dec
+* Choose between 2 Slayer tasks when assigned a new task.
+* Receive double Slayer points when completing Slayer tasks.
+* Tier 4 luck is always active.
+* Charm drops give one more charm than normal.
+
+Week 2: Skilling 14th Dec - 20th Dec
+* 10% chance to receive an additional resource when training Gathering skills.
+* 10% chance to save resources or produce double items when training Artisan skills.
+* Receive 50% more XP when completing Agility courses.
+* Pickpocketing has a 20% increased chance of success.
+
+Week 3: Bossing 21st Dec - 27th Dec
+* Choice of Soul Reaper task.
+* Receive double reaper points when completing Soul Reaper tasks.
+* Elder overload cauldrons are active at War's Retreat.
+* All deaths are safe for members, and free for non-members.
+
+Week 4: Clue Scrolls 28th Dec - 3rd Jan
+* 1 free reroll for clue scroll rewards per day.
+* 10% increased chance to get clue scrolls as drops and from pickpocketing.
+* Receive 50% more Treasure Trail points when completing clue scrolls.
+
+{{Anchor|world}}
+{{UB|Game World Performance Update}}
+
+Last month, we gave you a behind-the-scenes look at the game world performance improvements coming to Gielinor on December 2nd, [https://rs.runescape.com/news/19705-runescape-game-worlds-whats-changing-on-december-2nd which you can read here]. We promised to watch how they did in the live game and share the results with you. They've now been live for a little while, so we wanted to give you a little update.
+
+{{UB|You noticed!|header=3}}
+
+Performance work is funny. When it goes well, you mostly just notice that things feel a bit better. So it's been great for the team to see so many of you saying worlds feel smoother since the update, whether in-game, tagging us on socials or on stream. Thank you for sharing! Better numbers in our data are good, but hearing that you can feel the difference is what this work is really for.
+
+{{UB|The numbers|header=3}}
+
+Our data backs that up. Since December 2nd, we're seeing:
+* Around 20% faster server processing on average. Game worlds are getting through the work in each tick faster, which gives them more room to cope when things get busy.
+* Around 30% faster on the slowest ticks. Slow ticks are the moments you'd feel as lag spikes, so this is where you're most likely to notice a difference.
+
+<div style="text-align: center;">
+[[File:The Week Ahead- Christmas Village is Back! (12) update image.png|580px|frameless|center]]
+</div>
+
+{{UB|Busy worlds are seeing the biggest boost|header=3}}
+
+One of our main goals was better performance on busy worlds, where more players means more work for the server every tick. The improvements are doing best exactly there, on worlds with more than 800 players. So the worlds that used to struggle most are now gaining the most.
+As a reminder, RuneScape still runs on its 600ms tick. That hasn't changed. These improvements are about getting each tick processed faster and more consistently.
+
+{{UB|Testing vs. the real world|header=3}}
+
+To be upfront, the live results haven't quite matched what we saw in internal testing, where some tests showed processing more than twice as fast. Bots on our test worlds can only do so much to copy thousands of real players doing thousands of different things at once. Even so, this is the biggest performance boost RuneScape's game worlds have had in a long time, and we're really proud of it.
+
+{{UB|What's next?|header=3}}
+
+We're not stopping here! The team is already looking at more improvements. Longer term, we're also planning a data center refresh next year. We'll share more as soon as we can.
+In the meantime, please keep the feedback coming. If you're noticing a difference, or something still doesn't feel right, let us know
+
+{{Anchor|drop}}
+{{UB|Drop Rates}}
+
+We've recently had a few questions about item drop rates, so as a little early Christmas gift, we thought we'd share a list with you!
+
+'''Bogging goody bags:'''
+
+Completing a Bogolin totem earns you a reward bundle. All three bundles use the same reward table, with higher-tier bundles giving more rolls. Each roll gives a main reward, plus a separate chance at bonus items and a painting piece.
+* Small totem reward bundle: 1 Roll
+* Totem reward bundle: 2 Rolls
+* Grand totem reward bundle: 3 Rolls
+* Fenshell knife / Bogolin sogtorch: 1/90, 1/180 for a unique per reward bag roll
+
+''The first time you obtain one it'll be random but you'll always complete the set the next time you hit the roll. It then returns to random after the first set.''
+* Forgotten painting piece: 1/13 per reward bag roll.
+* Bogolin telepearl: 1/5
+* Fen-orb: 1/175
+* Bogolin stick: 1/35
+
+'''Collosi Divination:'''
+* Forgotten painting piece: The base chance is 1 in 15 for a painting piece each time you fully deposit a memory stone into a mural during Colossi Divination. Improved with luck modifiers.
+
+'''Sanguine Bogolins:'''
+* Fen-orb: 1/500
+* Bogolin telepearl: 1/200
+* Crimson Ichor x 3: 1/200
+
+'''Sanguine Werewolves:'''
+* Crimson Ichor x 4: 1/33
+
+'''Ravenous Strigoi:'''
+* Nightblood Ring:
+* On task: 1/800
+* Off task: 1/4000
+* Crimson Ichor x 5: 1/25
+
+'''Dungeoneering'''
+
+Warped stones can be found on Warped floors while training Dungeoneering. The drop chance depends on the floor size. Group size does not affect the chance, and each player gets an independent roll for every floor.
+* Small warped: 1/200
+* Medium warped: 1/100
+* Large warped: 1/35
+
+'''Wilderness Activity Drop Rates'''
+* Dark Onyx Core
+
+The Dark onyx core can be found while taking part in activities across the Wilderness. Each completed activity below gives you a 1 in 600 chance to receive one:
+* Complete a Wilderness Slayer task
+* Complete a lap of the Wilderness Agility Course
+* Fully harvest the Wilderness herb patch
+* Fell a bloodwood tree in the Wilderness
+
+You can also find a core while catching black salamanders, at a rate of 1 in 9,000 per catch.
+
+{{Anchor|gift}}
+{{UB|J-Mod Gift Guide}}
+
+It's the season of giving, goodwill and... aggressively falling out over RuneScape Monopoly.
+
+<div style="text-align: center;">
+<div data-frame="">{{Youtube|7IhRntrrllU}}
+</div>
+</div>
+
+See how the JMods are getting into the festive spirit, and peruse our selection of epic RuneScape-themed gifts perfect for any adventurer. May your Christmas be less chaotic than ours!
+
+{{UB|Mod Blkwtch|header=3}}
+
+''"The''''''''[https://runescapemerch.com/products/zuk-artisan-3d-keycap Zuk Keycap]'''' is such a unique and perfect gift for anyone in your life who loves customizing their keyboard, which for me, is a surprising amount of people!''
+
+''What's not to love about the''''''''[https://runescapemerch.com/products/scape-ink-slayer-hoodie Scape Ink Slayer Hoodie]''''. It's warm, it's cozy, it's well made and it has an amazing tattoo inspired design on it! I might even gift it to myself for Christmas."''
+
+{{UB|Mod Azanna|header=3}}
+
+''"I'm a simple man. The older I get, the more I appreciate a genuinely good pair of socks at Christmas, and the''''''''[https://runescapemerch.co/products/rune-stone-socks Rune Stone Socks]'''' are both comfy and charming. If you're after something a little bolder, I've also had my eye on the''''''''[https://runescapemerch.co/products/torva-tee Torva Tee]'''' for a while now. Consider this your sign to treat yourself."''
+
+{{Anchor|patch}}
+{{UB|Patch Notes}}
+
+{{UB|General|header=3}}
+
+* Fixed an issue that would cause the game to crash during the zombie fights in the Thok Your Block Off and Nadir sagas.
+* Added functionality to Auto Revoulution that will allow switching between Single and Multi target on the action bar.
+* Fixed an issue where the Elvarg Jr. pet was missing audio
+* Various interface improvements have been made to Christmas UI.
+* The 'Craft' option for logs will now default to open on Incense Sticks if the last crafted item was incense sticks.
+* Kandarin river has been refilled
+* As part of our recent changes, we're making Revolution and ability queueing more predictable and reliable, addressing issues such as queued abilities pulling you back into a boss's attack when you're trying to move out of danger. We'll continue monitoring and are keen to gather any feedback, if you're still experiencing any instances where you feel like Revolution and ability queuing are not acting as you would expect please let us know.
+
+* Fixed an issue where after casting an ability the player would turn to face the target the cycle after, we believe this may have been leading to instances where you would surge whilst in combat and felt like you would go the wrong direction.
+* Target cycling with a queued ability will now correctly release the ability queued first, as expected.
+* Fixed an issue that was causing moving to clear your combat target.
+
+
+* This also fixed cases where moving away to stall an ability caused you to lose your target.
+
+* Clicking to move while using Revolution now pauses combat while keeping your target selected.
+* Revolution and queued abilities pause when you click to move and will no longer pull you back towards your target while you're trying to reposition.
+* Target cycling now correctly resumes Revolution after moving, including after using Surge, Dive or Escape.
+* Clicking to attack a target behind an obstruction correctly resumes combat. This fixed an issue where, after pausing Revolution by moving, your character could approach the target and then stop without attacking.
+
+
+* Fixed a crash during login that could also negatively affect nearby players.
+* Fixed issue where Count Draynor's health bar was not updating after safe death.
+* Saws have been added for purchase to several general stores.
+* The Mask of Dragith Nurn is now a Necromancy item, rather than melee.
+* Fixed graphical issues for the Vampyric outfit
+* Carapace armour now correctly uses magic armour weakness distribution
+* Fixed Adventure Guide menu not being able to be dismissed from interface options.
+* Fixed an issue where the dialogue option on the Draynor Village town crier was no longer available to complete an area task. You can now complete it via the 'What do you do around here' option and the achievement text has been updated to reflect this.
+* Achievements and Bestiary buttons have been added to the ribbon management on modern interface mode.
+* Fixed an issue where players using Classic Combat could not use weapon special attacks.
+* Players eligible for the free trial will now just be defaulted to a members world in the lobby, and can freely switch to a different world if desired.
+* Fixed an issue where weapon and armour accuracy tier values were not being displayed on the item tool tips.
+* Fixed an issue where the Area Loot keybinding was not functioning as intended.
+* Group Ironman achievement tiers now redirect to the relevant achievement when clicked from the activity tracker.
+* Added feedback to the 'Create a new note' button if notes are unavailable.
+* Fixed an issue where players on Modern interface mode were unable to close the minigames UI when their interface was unlocked.
+* The spring cleaner can be reclaimed from diango as intended.
+* Cabbages have been removed from the wilderness slayer chest and replaced with Sirenic Scales.
+* Masterwork platelegs have had their prayer bonus reduced from 3 back down to 2.
+* Diango no longer stores removed items as cabbages in the bank.
+* Replaced the Defence skillcape perk's Check cooldown option with Operate. Selecting Operate now opens a dialog allowing players to either:
+
+
+* Check the perk's remaining cooldown.
+* Reset the perk's cooldown.
+
+* This update applies to all Defence skillcape variants and activation routes, including carried and worn capes, Max cape perk slots, support cape perk slots, the skillcape-perk management interface, and the Master Quest Cape.
+* Added the Ghrazi Blood Knights crossbows to the Ranged skill guide.
+* Fixed an issue where a clue scroll step involving Turael had incorrectly formatted text.
+* Fixed an issue with a cutscene during the Myths of the White Lands quest where the camera was clipping through the environment.
+
+* Sextant can now be removed from the toolbelt.
+* Infernal puzzle box can now be removed from the toolbelt.
+* Added 'Add to tool belt' option on the key ring.
+* Fixed some issues where key ring in backpack wasn't being used when checking keys.
+* The dig option on clue scrolls now requires a spade (either in backpack or tool belt).
+* Added knife to the Lumbridge, Varrock, Falador, Al Kharid, and Lowe's stores.
+* Reduced length of chaos star & wingsuit descriptions to fit in the box.
+
+{{UB|Hotfixed|header=3}}
+* Fixed an issue where target cycling quickly could cause some NPCs to attack rapidly.
+* Re-added the dairy churn back to Sinclair Mansion.
+* Fixed new Slayer Adventure Guide achievements tasks not auto-completing for players who have already met the requirements.
+* Fixed an issue that would cause players to crash on completing a Barbarian Assault wave or dying during Fight Kiln.
+* Added complimentary tools during the construction tutorial.
+* Fixed an issue that was causing mining xp to be gained faster than intended when swapping between mining rocks quickly.
+* Fixed an issue with scan clues where players were unable to start them.
+* Fixed an issue where players who had created an account before the 2nd of December but not progressed the tutorial would still have their toolbelt filled with basic tools.
+* Fixed an issue where the targeting reticle setting could prevent Telos and Araxxor fights from progressing.
+* The Advent Calendar now appears on login and the Events button now works for mobile users.
+
+{{Anchor|community}}
+{{UB|What's Happening in the Community}}
+
+{{UB|Runetube|header=3}}
+
+<div style="text-align: center;">
+<div data-frame="">{{Youtube|1fvgb5TGj3k}}
+</div>
+''Join [https://www.youtube.com/@RunescapeOmid Omid] as he chats with Mod Breezy and Wazzy about Leagues in this episode of Bank Standing!''
+</div>
+
+{{UB|Scapers' Screenshots|header=3}}
+
+<div style="text-align: center;">
+[[File:The Week Ahead- Christmas Village is Back! (13) update image.png|580px|frameless|center]]''Elej has been unda da sea to get some Runecrafting done!''
+</div>
+
+<div style="text-align: center;">
+[[File:The Week Ahead- Christmas Village is Back! (14) update image.png|580px|frameless|center]]''All aboard with Ninthcloud for the scenic view! ''
+</div>
+
+{{UB|Pink Skirts Player Events|header=3}}
+
+Each week the Pink Skirts put on a selection of fun activities that everyone can join. Here are the main events this week:
+
+'''Skill 'n' Chill'''
+* When: Thursday 10th December, 19:00 Gametime
+* Who: MandyPandy and Spirits of Arianwyn.
+* Where: Fort Forinthry
+* World: 116
+
+'''Arch-Glacor 0–5 Mechanics'''
+* When: Sunday 13th December, 17:50 Gametime
+* Who: Doctor Brian, Rubby Ecktuh, Bakkertie2 and the Gielinor Gatherings team
+* Where: Glacor Front - Senntisten
+* World: 67
+* FC: Doctor Brian
+
+'''Winter Bonfire'''
+* When: Tuesday 08th December, 05:00 Gametime
+* Who: Evenstar8888, Darkangel1631 & Astral Divide Clan
+* Where: Burthorpe
+* World: W14
+
+If these don't take your fancy, take a look at the full events schedule[https://teamup.com/ks5ca86e765cac5e75 here]. There's sure to be something you'll enjoy!
+
+{{UB|- The RuneScape Team|header=3}}
+
+'''''Mods Alex, Anvil, Astra, Azanna, Bak, Blkwitch, Boko, Brat, Breezy, Brig, Camel, Chaose, Dark, Daze, Desert, Dorn, Dragon, Drewid, Easty, Echo, Evad, Fallen, Forza, Fox, Frosch, Grace, Gunner, Helen, Kaiju, Keyser, Kristy, Light, Lilith, Locke, Lucifer, Luma, Lykos, Lynx, Makkari, MIC, Mohawk, Morty, Nemo, Neong, Nixon, Pearce, Peppy, Perpetua, Pickle, Pigeon, Rain, Ramen, Rat, Reaper, Rowley, Ryan, Samy, Shiba, Shrew, Shrike, Socks, Soul, Sponge, Sukotto, Titus, Tri, Vegard, Volta, Who, Wov, Yuey, Zarela & Zura'''''

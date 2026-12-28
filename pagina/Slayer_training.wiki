@@ -1,0 +1,1363 @@
+{{External|os}}
+{{ToC|right|limit=2}}
+[[File:Slayer.png|left]]
+[[Slayer]] experience is typically gained when players kill varying amounts of monsters that are [[Slayer assignment|assigned]] to them by a [[Slayer Masters|Slayer Master]].
+
+It can also be trained in other ways, such as completing [[Soul Reaper]] assignments from [[Death]] or [[#Quests for Slayer experience|questing]].
+
+==General information==
+===Slayer masters===
+In general, accepting assignments from the highest level Slayer master available will give the highest experience rates per hour. The experience is received for each monster killed while on an assignment; no extra experience is provided for completing a Slayer task. Different Slayer masters have their own set of monsters that they can give assignments for. These assignments are weighted, which determines the likelihood that a player will get a specific assignment. Some Slayer assignments are shared among multiple Slayer masters, but they may have different quantity ranges or task weights. If players have a preference for the monsters they'd like to slay for experience, it is reasonable to select a Slayer master that is more likely to assign those monsters.
+
+Some players train Slayer using only one master. However, it is a common strategy to train Slayer by switching between two masters; one low level Slayer master for most tasks, switching to the highest level Slayer master available for every 10th and 50th task to maximize [[Slayer points]]. This will give much lower experience per hour than normal training, but higher Slayer points per hour.
+
+Tasks assigned by [[Turael]]/[[Spria]] do not award Slayer points nor do they count towards the Slayer task count. Changing a task with Turael or Spria resets the task count to zero and, therefore, requires the player to complete another four assignments to start receiving points again. [[Jacquelyn]] is the lowest level Slayer master who does award Slayer points.
+
+Upon completing tasks assigned by [[Mandrith]], the player will be awarded a [[Wilderness slayer chest]]. Without [[Death (mechanic)|dying]], killing outside the [[Wilderness]], or skipping tasks, the player will also be awarded one [[reaper points|Reaper point]].
+
+Requirements or quests for accessing different Slayer masters and areas include: 
+{| class="wikitable"
+! rowspan="2" | Master
+! rowspan="2" | Location
+! colspan="2" | Requirement
+! colspan="3" | Slayer points
+|-
+! Skills
+! Quest
+! Per task
+! 10th
+! 50th
+|-
+| [[Turael]] / [[Spria]]<ref group="m" name="wgsmaster">[[Spria]] and [[Lapalok]] replace [[Turael]] and [[Duradel]] upon completion of [[While Guthix Sleeps]].</ref>
+| [[Burthorpe]]
+| {{NA}}
+| {{NA}}
+| 0
+| 0
+| 0
+|-
+| [[Jacquelyn]]
+| [[Lumbridge]]
+| {{NA}}
+| {{NA}}
+| 1
+| 5
+| 15
+|-
+| [[Vannaka]]
+| [[Edgeville]]
+| {{Scm|Combat|30}}
+| {{NA}}
+| 2
+| 10
+| 30
+|-
+| [[Mazchna]]
+| [[Canifis]]
+| {{Scm|Combat|50}}
+| {{NA}}
+| 4
+| 20
+| 60
+|-
+| [[Chaeldar]]
+| [[Zanaris]]
+| {{Scm|Combat|75}}
+| [[Lost City]]
+| 10
+| 50
+| 150
+|-
+| [[Sumona]]
+| [[Pollnivneach]]
+| {{Scm|Combat|90}}, {{Scm|Slayer|35}}
+| [[Smoking Kills]]
+| 12
+| 60
+| 180
+|-
+| [[Duradel]] / [[Lapalok]]<ref group="m" name="wgsmaster" />
+| [[Shilo Village (location)|Shilo Village]]
+| {{Scm|Combat|100}}, {{Scm|Slayer|50}}
+| [[Shilo Village]]
+| 15
+| 75 or 80<ref group="m">80 after [[Elite Karamja achievements]].</ref>
+| 225
+|-
+| [[The Raptor]]
+| [[Fort Forinthry]]
+| {{Scm|Combat|110}}, {{Scm|Slayer|75}}
+| [[Unwelcome Guests]]
+| 11–21
+| 55–105<ref group="m">Multiples of 5.</ref>
+| 165–315<ref group="m">Multiples of 15.</ref>
+|-
+| [[Kuradal]]
+| [[Ancient Cavern]]
+| {{Scm|Combat|110}}, {{Scm|Slayer|75}}
+| [[Barbarian Firemaking]]<ref group="m">Barbarian Firemaking requirement can be bypassed using [[NPC Contact]].</ref>
+| 18
+| 90
+| 270
+|-
+| [[Morvran]]
+| [[Prifddinas]]
+| {{Scm|Combat|120}}, {{Scm|Slayer|85}}
+| [[Plague's End]]
+| 20
+| 100
+| 300
+|-
+| [[Laniakea]]
+| [[Anachronia]]
+| {{Scm|Combat|120}}, {{Scm|Slayer|90}}
+| {{NA}}
+| 22
+| 110
+| 330
+|-
+| [[Mandrith]]<ref group="m">Mandrith's assignments must be completed in the [[Wilderness]].</ref>
+| Deep [[Wilderness]]
+| {{Scm|Combat|120}}, {{Scm|Slayer|95}}
+| {{NA}}
+| 22
+| 110
+| 330
+|}
+;Notes
+<references group="m"/>
+
+===Access to Slayer assignments===
+{| class="wikitable qc-active"
+! Slayer assignment
+! Quest requirement
+! Slayer requirement
+|-
+| [[Mithril dragons (Slayer assignment)|Mithril dragons]]
+| [[Barbarian Firemaking]]
+| 1
+|-
+| [[Chaos giants (Slayer assignment)|Chaos giants]]
+| [[Birthright of the Dwarves]]
+| 1
+|-
+| [[Jungle horrors (Slayer assignment)|Jungle horrors]] and [[Cave horrors (Slayer assignment)|Cave horrors]]
+| [[Cabin Fever]]
+| 1, 58
+|-
+| [[Nightmare creatures (Slayer assignment)|Nightmare creatures]]
+| [[Children of Mah]]
+| 80
+|-
+| [[Killerwatts (Slayer assignment)|Killerwatts]]
+| [[Ernest the Chicken]]
+| 37
+|-
+| [[Nihil (Slayer assignment)|Nihil]], [[Muspah (Slayer assignment)|Muspahs]]
+| [[Fate of the Gods]]
+| 1, 76
+|-
+| [[Dagannoth (Slayer assignment)|Dagannoth]]
+| [[Horror from the Deep]]
+| 1
+|-
+| [[Suqahs (Slayer assignment)|Suqahs]]
+| Partial completion of [[Lunar Diplomacy]]
+| 1
+|-
+| [[Mogres (Slayer assignment)|Mogres]]
+| [[Mogre (lore activity)]]
+| 32
+|-
+| [[Celestial dragons (Slayer assignment)|Celestial dragons]]
+| [[One of a Kind]]
+| 1
+|-
+| [[Warped tortoises (Slayer assignment)|Warped tortoises]]s and [[Warped terrorbirds (Slayer assignment)|warped terrorbirds]]
+| [[The Path of Glouphrie]]
+| 56
+|-
+| [[Glacors (Slayer assignment)|Glacors]]
+| [[Ritual of the Mahjarrat]]
+| 1
+|-
+| [[Fever spiders (Slayer assignment)|Fever spiders]]
+| Partial completion of [[Rum Deal]]
+| 42
+|-
+| [[Tormented demons (Slayer assignment)|Tormented demons]]
+| [[While Guthix Sleeps]]
+| 1
+|-
+| [[Cres's creations (Slayer assignment)|Cres's creations]]
+| Full completion of [[The World Wakes]]
+| 67
+|-
+| [[Stalker creatures (Slayer assignment)|Stalker creatures]]
+| [[Dishonour among Thieves]]
+| 71
+|-
+| [[Crystal shapeshifters (Slayer assignment)|Crystal shapeshifters]]
+| [[The Light Within]]
+| 75
+|-
+| [[Gemstone dragons (Slayer assignment)|Gemstone dragons]]
+| [[Shilo Village]] and [[hard Karamja achievements]]
+| 95
+|-
+| [[Corrupted creatures (Slayer assignment)|Corrupted creatures]]
+| Partial completion of [[Icthlarin's Little Helper]]
+| 88
+|-
+| [[Soul devourers (Slayer assignment)|Soul devourers]]
+| Partial completion of [[Icthlarin's Little Helper]]
+| 105
+|-
+| [[Rune dragons (Slayer assignment)|Rune dragons]]
+| [[Fate of the Gods]], [[Ritual of the Mahjarrat]]
+| 1, 76
+|-
+| [[Vyrewatch (Slayer assignment)|Vyrewatch]]
+| [[The Branches of Darkmeyer]]
+| 1
+|-
+| [[Terror dogs (Slayer assignment)|Terror dogs]]
+| [[Haunted Mine]]
+| 40
+|-
+| [[Skeletal wyverns (Slayer assignment)|Skeletal wyverns]]
+| [[Elemental Workshop I]]
+| 72
+|}
+
+===Quest unlocks===
+For every 50 [[quest points]] the player has, they will be able to prefer or block an additional task; therefore, having a high number of quest points is generally recommended.
+
+Addition to unlock Slayer assignments and Slayer Masters, completing quests unlocks several other Slayer benefits.
+
+{| class="wikitable qc-active"
+! Quest
+! Benefit
+|-
+| [[Smoking Kills]]
+| Gains full Slayer points and unlocks the ability to craft [[slayer helmet]]s and [[ensouled spectral lens]].
+|-
+| [[Ritual of the Mahjarrat]]
+| Unlocks [[bane ammunition]] and allows access to [[Glacor Cave]].
+|-
+| [[Lair of Tarn Razorlor (miniquest)]]
+| Unlocks the ability to craft [[salve amulet (e)]].
+|-
+| [[Necromancy!]]
+| Unlocks [[Necromancy]] and the ability to craft [[ensouled spectral lens]].
+|-
+| [[Animal Magnetism]]
+| Unlocks the ability to craft [[Ava's attractor]] and [[Ava's accumulator]].
+|-
+| [[Do No Evil]] (partial completion)
+| Unlocks the ability to craft [[Ava's alerter]].
+|-
+| [[Dwarf Cannon]]
+| Access to [[dwarf multicannon]].
+|-
+| [[Desert Treasure]]
+| Unlocks [[Ancient Magicks]].
+|-
+| [[King's Ransom]] and [[Knight Waves training ground]]
+| Unlocks [[Piety]], [[Rigour]] [[Augury]], and [[Sanctity]] prayers.
+|-
+| [[A Fairy Tale I - Growing Pains]]
+| Access to [[fairy ring]]s.
+|-
+| [[Legacy of Seergaze]]
+| Access to [[mutated bloodveld]], [[skeletal hand]]s, [[zombie hand]]s.
+|-
+| [[The Jack of Spades]]
+| Access to bursting [[Corrupted Scarab (Menaphos)|Corrupted Scarab]]s and allows players with 99 Slayer to access the [[Slayer Codex]] and [[Sunken Pyramid|personal slayer dungeon]].
+|-
+| [[The Hunt for Surok (miniquest)]]
+| Access to [[Bork]].
+|-
+| [[Fur 'n Seek]],<br>[[Rag and Bone Man/Wish list|Rag and Bone Man wish list]], and [[Fur 'n Seek/Wish list|Fur 'n Seek wish list]]
+| Access to [[skeletal horror]].
+|-
+| [[Back to my Roots]]
+| Access to [[wild jade vine]].
+|-
+| [[In Pyre Need]]
+| Access to [[Phoenix Lair]].
+|}
+
+==Using Slayer points==
+[[Slayer points]] are used to purchase various [[Slayer Rewards|rewards]] from any of the Slayer Masters. It is highly recommended to complete the [[Smoking Kills]] quest as soon as possible to receive full Slayer points from assignments and [[Slayer challenge|challenges]]. Players who have not completed the quest will only receive half of the Slayer points per task.
+
+When training Slayer for better experience rate, this is generally an optimal order for spending Slayer reward points:
+* Blocking assignments
+* Slayer helmet unlocking and upgrades
+* Preferring or extending assignments
+* Extra unlocks (such as [[Ring of slaying|rings of slaying]])
+* Enabling the assignments of certain Slayer monsters
+
+===Cancelling and blocking assignments===
+Slayer assignments can be blocked at any Slayer Master for 100 slayer points; this requires the player's current assignment be the creatures they wish to block. Up to eight assigned monsters, or group of monsters such as [[grotworms]] or [[mutated jadinkos]], can be blocked in this manner, with one block allowed every 50 quest points.
+
+Cancelling the assignment costs 30 points. The monster must be the currently assigned task for it to be cancelled. In order to maximise efficiency, players should cancel tasks which are commonly assigned yet offer slow rates of Slayer experience, often due to issues such as the inability to use a cannon and/or a titan, low life points, or other factors, such as long animations or specialised killing methods. Please see the [[#Assignment summary|assignment summary]] section below to determine which tasks should be considered for the use of a block.
+
+Players are recommended to use the cancel option as often as it can be used while maintaining a stable level of Slayer points. This will ensure that the player spends as much time as possible doing tasks which offer fast Slayer experience.
+
+The task summary section of this guide will tell you which tasks to block, which to skip, and which to complete if you are running low on Slayer points. For example, a player who is running low on points may do a greater demon task even though these tasks are usually cancelled. These tasks also give out more [[ferocious ring]]s if done in [[Kuradal's Dungeon]].
+
+If a toggleable task is on that the player does not wish to do, toggle the task off, as it is essentially a pseudo-block.
+
+===Extending assignments===
+Some assignments can be extended for Slayer points, which will greatly increase the number that you can slay if they give you that creature for a task. Only extend tasks that you generally do; it is a waste of points if you extend a task that you skip frequently or do not like.
+
+===Notable rewards===
+{| class="wikitable"
+! Reward
+! Cost
+! Reason
+|-
+| Learn how to craft [[Ring of slaying|rings of slaying]]
+| 300
+| Various teleport locations reduce downtime between tasks.
+|-
+| Learn how to deliver killing blows quicker
+| 400
+| Tasks such as [[gargoyle]]s will not be slowed down from need to manually kill each gargoyle when they are at low health.<br>A [[legendary pet]] with the [[Pet#Abilities|Slayer Finisher]] ability may be used until this is unlocked.
+|-
+| Learn how to craft [[Slayer helmet]]s
+| 400
+| Slayer helmet is the most important piece of equipment.
+|-
+| Learn how to fuse rings to [[full slayer helmet]]s
+| 500
+| [[Ferocious ring]]s fused into helmets work at [[Kuradal's Dungeon]], allowing a player to wear a ring whilst still benefiting from the damage boost of the ferocious ring.
+|-
+| [[Full slayer helmet]] upgrades
+| 2,100
+| Increases the effectiveness of Slayer helmet. 4 upgrades.
+|-
+| Learn to move the souls in your personal slayer dungeon
+| 1,000
+| [[Sunken Pyramid|Personal slayer dungeon]] would be one of the best source of Slayer monsters
+|-
+| [[Ushabti]]
+| 20
+| Consumable, used to fill the [[Slayer Codex]] or take to the [[Sunken Pyramid|personal slayer dungeon]]
+|}
+Other rewards are either quality of life improvements, unnecessary task unlocks or general consumables.
+
+===Tool belt===
+Players can add many Slayer items to their tool belt, such as a [[rock hammer]] and some special items ([[charming imp]], [[bonecrusher]], [[herbicide]], [[seedicide]], [[advanced gold accumulator]]). The latter items require 500 slayer points each to be able to be added to the tool belt. 
+
+==Assignment summary==
+This table is not indicative of a monster's weakness or other irrelevant data. This table instead serves as a reference point for optimal task completion. Slayer rates are calculated using recommended equipment and Revolution++.
+
+This table is purely based on maximal xp/hr rate. The actual xp/hr rates will vary based on skill/equipment and how active one is when doing these tasks. Players are suggested to make an informed decision based on which tasks they prefer based on their pros and cons. Some of the faster tasks may be done to get slayer points quickly.
+{| class="wikitable sticky-header sortable"
+! Task
+! Slayer XP/hr
+! Use
+! Slayer lvl
+! style="width:60ch" | Notes
+! style="width:60ch" | Pros
+! style="width:60ch" | Cons
+! Priority
+|-
+| [[Gemstone dragons (Slayer assignment)|Gemstone dragons]]
+| 1400k [[Hydrix dragon|Hydrix]]
+400k [[Dragonstone dragon|Dragonstone]]
+| Ranged
+| 95-101
+| Kill hydrix dragons at the [[Gemstone cavern]], or place one in the Sunken Pyramid for AFK training.
+| Use [[Underworld Grimoire 3]] to collect bones, or [[demon horn necklace]] and [[bonecrusher]] combo for prayer restore, or [[Scrimshaw of sacrifice]] for amazing experience
+| Expensive to use [[mechanised chins]]. Dangerous specs if not avoided, Hydrix dragons impair adrenaline, slowing down kills. Need [[antifire potions]].
+| class="table-bg-yellow" | Prefer
+|-
+| [[Ripper demons (Slayer assignment)|Ripper demons]]
+| 700k w/ Darklight
+| Melee
+| 96
+| Use upgraded [[Darklight]] and have low ping to dodge instant-kill attack.
+| Extremely high experience per hour, especially when killed in the Wilderness. Chance of receiving [[cursed Amascut sand]], which is quite valuable, along with other valuable drops. [[Miner's journal]] drops for the [[master quest cape]].  Good money when using [[Binding contract]]s.
+| Potentially difficult and lethal task for beginners, requiring players to stay focused to avoid death. Players can be swarmed in the Wilderness.
+| class="table-bg-yellow" | Prefer
+|-
+| [[Soul devourers (Slayer assignment)|Soul devourers]]
+| 680k
+| Melee<br>Magic if killing [[imperial guard akh]] or [[The Magister|Magister]]
+| 105-117
+| Use halberd either [[Salawa akh|salawa]], [[feline akh|feline]], [[scarab akh|scarab]] or [[crocodile akh]]s. [[Gorilla akh]]s are not recommended due to having high health, less experience and lucrative drops compared to the other akhs below it. The latter three may be more difficult to AFK due to various mechanics (felines and crocodiles have high-hitting special attacks while scarabs apply [[Vulnerability]] but are almost always guaranteed to be empty. Imperial guard akhs are discouraged as they cannot be AFK'ed due to being able to use highly damaging abilities. The Magister may be killed for more experience but players must account for the price of keys and short-term profit loss.
+| Extremely high experience per hour. Use of an aggression potion and AoE abilities can ensure high kills per hour. Has a [[Sophanem Slayer Dungeon#mechanics|different loot mechanic]] than most other monsters, making it slightly more laid back. Potentially good drops including [[Key to the Crossing]] , [[vital spark]] , [[Corrupted gem]]. Bring [[vital spark drop enhancer]]s when doing this task.
+| Require a [[Feather of ma'at]] to be killed (if not killing the Magister). When using aggression potions, the player may get overwhelmed. The [[Sophanem Slayer Dungeon#Corruption|corruption]] mechanic.
+| class="table-bg-yellow" | Prefer
+|-
+| [[Shadow creatures (Slayer assignment)|Shadow creatures]]
+| 680k [[Manifest shadow|Manifest]]
+| Melee
+| 1
+| Use 5 [[Manifest shadow]]s in personal slayer dungeon [[Sunken Pyramid]] with an aggression potion or in the [[Amlodd district]] in [[Prifddinas]].
+| Extremely high experience rates per hour.
+Chance to get part of the [[Penny]] pet
+| Drops not as good as most other monsters, and players can be overwhelmed with use of an aggression potion.
+| class="table-bg-yellow" | Prefer
+|-
+| [[Nightmare creatures (Slayer assignment)|Nightmare creatures]]
+| 650k
+| Melee/Mage
+| 80
+| Use [[Halberd|halberd ranged weapon]] in [[Sunken Pyramid]], aggression potion increases experience rates but also increases the danger from their ball attack.
+| Extremely high experience rates per hour. Frequently drop [[Muspah spine]] which may be used to create the [[Nightmare muspah pouch]] for profit. Valuable alchable drops.
+| Special attack that may kill an inattentive player. Difficult to fight multiple at once due to significant risk of getting overwhelmed.
+| class="table-bg-yellow" | Prefer
+|-
+| [[Creatures of the Lost Grove (Slayer assignment)|Creatures of the Lost Grove]]
+| 1324k w/ Legacy<br/>610k [[Moss golem|Golem]]
+| Mage/Melee
+| 104-108
+| Kill golems or [[bulbous crawler]]s for higher experience rates. [[Enhanced devoted]] perk is highly recommended.
+
+Legacy [[Blood Barrage|blood barrage]] [[moss golem]]s with a [[Dwarf multicannon|cannon]] and [[Aggression potion|aggro pots]] to get fast afk experience.
+| Profit/experience rates are reversed - [[vinecrawler]]s provide the least experience but most valuable drops, while golems provide the most experience but least valuable drops. Bulbous crawlers are a mix of the two, with fairly equal experience and profit rates. All monsters in this category can drop [[cinderbane gloves]], the [[ancient elven ritual shard]] and a [[torn grimoire page]].
+| May require a significant amount of food as all monsters in this category can hit extremely high (over 3,500 damage in a single hit).
+| class="table-bg-yellow" | Prefer
+|-
+| [[Acheron mammoths (Slayer assignment)|Acheron mammoths]]
+| 600k
+| Melee
+| 96
+| Extremely fast and profitable task. Use [[Soul Split]] and [[stab weapon]]s. Dodge ranged and charge attacks ([[Devotion]]/[[Debilitate]] helps).
+| High experience rates and profitable task due to drops of [[mammoth tusk]] and [[cursed Amascut sand]].
+| Potentially difficult and lethal task for beginners, as players can be easily killed by charges and ranged attacks which can deal very high damage.
+| class="table-bg-yellow" | Prefer
+|-
+| [[Corrupted creatures (Slayer assignment)|Corrupted creatures]]
+| 580k [[Corrupted worker|Worker]]
+| Melee
+| 88-103
+| Extremely fast task. Use a [[unicorn stallion]] or a [[scrimshaw of vampyrism]] with Soul Split flicking to restore any lost health. Players may choose between [[Corrupted scorpion|scorpions]], [[Corrupted scarab|scarabs]] or [[Corrupted worker|workers]] as all of these use melee and can be drawn in with aggression potions. Other corrupted mobs cannot be easily AFK'ed as ranged or magic is present, preventing clumping.
+| Extremely high experience rates per hour. Use of an [[aggression potion]] and AoE abilities can ensure high kills per hour. Has a [[Sophanem Slayer Dungeon#mechanics|different loot mechanic]] than most other monsters, making it slightly more laid back. Potentially good drops including [[Key to the Crossing]] , [[vital spark]] , [[Corrupted gem]]. Bring [[vital spark drop enhancer]]s when doing this task.
+| Require a [[Feather of ma'at]] to be killed. When using aggression potions, the player may get overwhelmed. [[Sophanem Slayer Dungeon#Mechanics|corruption]] mechanic
+| class="table-bg-yellow" | Prefer
+|-
+| [[Elves (Slayer assignment)|Elves]]
+| 1200k w/ [[Mechanised chinchompa]]<br>560k
+| Melee/Ranged
+| 1
+| Use halberd to fight [[Iorwerth scout]]s and [[Iorwerth guard|guards]] for elf tasks. Killing them while [[Voice of Seren]] is active adds extra experience.
+
+Lure Cadarn elves into a group and use chinchompas for fast experience
+|
+| Both scouts and guards can use bleeds and stuns and can disable [[protection prayers]]/[[deflect curses]].
+| class="table-bg-yellow" | Prefer
+|-
+| [[Living wyverns (Slayer assignment)|Living wyverns]]
+| 530k
+| Melee
+| 96
+| Extremely fast and moderately profitable task. Use melee with a [[Blood nihil (familiar)|blood nihil]] and [[scrimshaw of vampyrism]] as ranged/magic is significantly slower and players take more damage. It is highly recommended to fight them in melee distance regardless of equipment used, because the wyvern's melee attack is weaker and easier to predict, whereas the magic and ranged attacks are nearly impossible to predict and the attack immediately deals damage before the projectiles even hit the player. Kill wyverns until 90% freeze then return to a fire to warm up. 
+|
+| Heavy damage inflicted by both the monsters, can often be overwhelmed. Stay in melee range as they deal considerably less damage.
+| class="table-bg-yellow" | Prefer
+|-
+| [[Crystal shapeshifters (Slayer assignment)|Crystal shapeshifters]]
+| 500k
+| Melee/Ranged
+| 80
+| Best done with 5 in Sunken Pyramid using aggression potions and a halberd. Watch out for bleeds.
+| High experience task, fairly valuable drops. Drop [[Tarddian crystal]]s, which are used to make [[crystal armour]], which provides a damage boost against them.
+| Hybrid monsters that adapt to the player's combat style, attacking with what the player is weakest against along with a mildly annoying roll attack that deals moderately high damage. See [[Crystal Shapeshifter/Strategies|here]] for additional information.
+| class="table-bg-yellow" | Prefer
+|-
+| [[Greater demons (Slayer assignment)|Greater demons]]
+| 400k-1000k [[Greater demon berserker|Berserkers]]<br>180k K'ril
+| Ranged/Mage
+| 1
+| Skip if not killing [[K'ril Tsutsaroth]] or [[Greater demon berserker|Berserkers]]/[[Greater demon ash lord|Ash Lords]]
+| Killing Berserkers or Ashlord is recommended.
+| Although kills are often slow, the very high experience per kill makes up for it. It is possible to safespot Berserkers using the slope just North of the path leading to the entrance to the Dragonkin Laboratory. When killing K'ril, only K'ril and one of his minions count as greater demons, resulting in a slow task. Recommended to have an active [[Totem of Intimidation]] before fighting K'ril.
+| class="table-bg-yellow" | Prefer
+|-
+| [[Airut (Slayer assignment)|Airut]]
+| 470k
+| Melee
+| 92
+| Extremely fast and profitable task with tier 90+ melee, scrimshaw of vampyrism and a blood nihil.
+| High experience and profit task. Task can be forced via the [[Mask of airut]]. Use of a [[bonecrusher]] and a [[demon horn necklace]], along with [[auto-sanctifier]], also yields significant prayer experience. The [[Spring cleaner]] is highly recommended for [[salvage]] drops. Frequent drops of [[shark]]s which may be used if food is needed.
+| Special attacks dealing rapid and high damage, which can overwhelm players using aggression potions. Can also increase their defence as their health lowers which makes them harder to hit without tier 90+ weapons and a nihil.
+| class="table-bg-green" | Do
+|-
+| [[Nodon dragonkin (Slayer assignment)|Nodon dragonkin]]
+| 450-550k [[Nodon artificer]]/[[Nodon guard]]
+| Ranged (Use [[dragonbane arrows]])<br>Mage (Use air spells)
+| 1,92
+| Nodon artificers recommended as their spawns are closer allowing for easier use of AOE abilities and mechanised chinchompas.
+| Nearby [[siege engine]]s can be repaired and used for faster kills. Can use bonecrusher + demon horn necklace for unlimited prayer. [[Extra action button#Elder God Wars Dungeon|Battlefield abilities]] can make kills easier.
+| Has special attacks although they can easily be avoided or tanked and healed off via soul split.
+| class="table-bg-green" | Do
+|-
+| [[Kal'gerion demons (Slayer assignment)|Kal'gerion demons]]
+| 440k
+| Melee
+| 90
+| Recommended to use upgraded [[Darklight]] for fast kill rates. Can be killed at [[The Shadow Reef]] as there are four respawnable demons in fairly close proximity.
+|
+| Very high defence even with best-in-slot gear.
+| class="table-bg-green" | Do
+|-
+| [[Abyssal demons (Slayer assignment)|Abyssal demons]]
+| 1800k Lords<br>400k demons
+| Melee (halberd)<br>Ranged ([[mechanised chinchompas|chinchompas]])<br>Melee (beasts)<br>Magic (lords)
+| 85
+| Extremely fast task at demons and savages, although at the cost of less experience. Beasts and lords provide more experience and better drops. 
+| Can be forced via [[Mask of the abyss]]. Very fast task with minimal effort when killing demons, savages or beasts. Any monster can be afk'ed.
+| Beasts and lords require semi-afk as they can deal high damage and overwhelm the player. When killing lords in the Wilderness, players must also deal with a beast (thus lowering overall rates) at the cannon spot to fight 5 lords.
+| class="table-bg-green" | Do
+|-
+| [[Camel warriors (Slayer assignment)|Camel warriors]]
+| 390k
+| Melee
+| 96
+| [[Camel Warrior#Mechanics|Mirages]] slow down kill time but can be dealt with easily.
+| Can drop [[cursed Amascut sand]].
+| [[Desert heat]] if not killing in the Sunken Pyramid (unless [[Crocodile Tears]] is completed) and fairly spread out spawns. Also considerably tedious compared to the other raptor mobs, with very slow kills and lots of food generally being needed.
+| class="table-bg-green" | Do
+|-
+| [[Stalker creatures (Slayer assignment)|Stalker creatures]]
+| 682k Magic<br>370k [[Soulgazer]]
+| Ranged
+| 71,99
+|
+Fairly slow task.
+
+350k/phr using [[Animate Dead]], [[Cryptbloom armour|cryptbloom]], dual wield with [[Greater Chain]] and [[Greater Concentrated Blast]] fairly afk, use [[essence of Finality amulet]] with [[guthix staff]] to lower the defence and affinity of elite soulgazers. Don't forget [[Fellstalk incense sticks|fellstalk]] and [[dwarf weed incense sticks]].
+| Chance for [[Veil-ripper Ozharakha]], which has guaranteed drop of [[hexhunter bow]].
+| Relatively high health and damage. [[Soulgazer (elite)|Elite soulgazers]] use considerably more food compared to normal ones.
+| class="table-bg-green" | Do
+|-
+| [[Edimmu (Slayer assignment)|Edimmu]]
+| 360k
+| Melee
+| 90
+| Extremely fast and profitable task, use a halberd to kill edimmu faster. <br>Requires 115 [[Dungeoneering]] to enter [[Edimmu Resource Dungeon]].
+| Very profitable task. Affected by the [[Salve amulet]] and its [[Salve amulet (e)|enhanced version]]. Use of [[Spring cleaner]], [[Attuned ectoplasmator]], and [[Auto-sanctifier]] recommended. [[Edimmu (elite)|Elite edimmu]] has chance of dropping [[Eddy (pet)|Eddy]]. Use a Statius warhammer eof for elites.
+| Use of cannon over aggression potions is preferred. Cost of cannonballs can add up. Players may be overwhelmed by numerous edimmu if using a cannon.
+| class="table-bg-green" | Do
+|-
+| [[Ganodermic creatures (Slayer assignment)|Ganodermic creatures]]
+| 360K [[Ganodermic beast]]s
+| Mage (use fire spells)
+| 75
+| Very fast task with an [[oldak coil]] in the bottom level of east part of the dungeon through agility shortcut (resource/main dungeon has too many [[ganodermic runt]]s).
+|Can be forced via the [[Mask of the Ganodermic]] once every three days. Drops [[big bones]] which allow the use of a bonecrusher and demon horn necklace to replace prayer potions.
+| Clustered with ganodermic runts who have less valauble drops.
+| class="table-bg-green" | Do
+|-
+| [[Chaos giants (Slayer assignment)|Chaos giants]]
+| 350k
+| Melee
+| 1
+| Decent drops, fast and AFK task if a cannon is used with a halberd.
+| Use of a [[bonecrusher]] + [[demon horn necklace]] provides unlimited prayer for healing and curses.
+| Cost of [[cannonballs]] can add up quickly.
+| class="table-bg-green" | Do
+|-
+| [[Dark beasts (Slayer assignment)|Dark beasts]]
+| 340k
+| Mage/Ranged
+| 90
+|
+Extremely fast and profitable task.
+Can use cannon within for a faster task at all locations except Kuradal's Dungeon. Stronger dark beasts in the [[Wilderness (level 35) hobgoblin mine|hobgoblin mine]] for slightly better experience.
+| Can be forced via the [[Mask of gloom]]. Drops big bones which allow the use of [[bonecrusher]] + [[demon horn necklace]] for unlimited prayer.
+| Use of aggression potions discouraged as damage taken is often too high.
+| class="table-bg-green" | Do
+|-
+| [[Cres's creations (Slayer assignment)|Cres's creations]] (Automatons)
+| 320k
+| Ranged
+| 67
+| Any combat style can be used but magic or ranged are recommended to stay out of range of random special attacks.
+| Can be forced via the [[Mask of the Automatons]] once every three days.
+| Special attack may happen randomly for any automaton within the area and hit very hard. This can be avoided by taking off AOE abilities (including [[Corruption shot]]/[[Corruption blast|blast]]) as any automaton that has been targeted immediately sets off their special attack timer, even if they haven't been hit.
+| class="table-bg-green" | Do
+|-
+| [[Ice strykewyrms (Slayer assignment)|Ice strykewyrms]]
+| 310k
+| Mage (use fire spells)
+| 93
+| Use fire spells and a [[Fire cape|fire]]/[[kiln cape|kiln]]/[[igneous cape]] for increased damage output
+| Can be forced via the [[Mask of white wyrm]]. Extremely fast to kill due to the increased damage output from capes and fire spells.
+| Require a [[fire cape]], [[Kiln cape]], or [[Igneous cape]] to do any damage, if the perk to damage them without either cape has not been bought. Elemental spells other than fire deal reduced damage.
+| class="table-bg-green" | Do
+|-
+| [[Dinosaurs (Slayer assignment)|Dinosaurs]] (cluster task)
+| 360k [[Feral Dinosaur]]
+| Melee
+| 90 - 114
+| Use halberd with a cannon and aggression pot. Pray [[protect from melee]] and use [[Turmoil]]/[[Malevolence]] and use a scrimshaw of vampyrism. Kill feral or [[Venomous dinosaur]]s for fast task completion; do not kill [[brutish dinosaur|brutish]] or [[ripper dinosaur]]s for experience rates.
+| Extremely profitable task around 14M gp/h.
+| Potentially difficult and lethal task for beginners. When using aggression potions and cannon, the player may get overwhelmed.
+| class="table-bg-green" | Do
+|-
+| [[Dragons (Slayer assignment)|Dragons]] (cluster task)
+| 1400k [[Hydrix dragon|Hydrix]]
+| Mage/Ranged 
+| 1, 95 - 101
+| Prefer if going for [[hydrix dragon]]s, refer to gemstone dragons task for method. Only when going for the [[Gemstone dragons]], [[King Black Dragon|King]]/[[Queen Black Dragon]], or [[Dragonkin Laboratory]] solo runs
+| Can use [[bonecrusher]] + [[demon horn necklace]] for unlimited prayer. 
+| Dangerous specs if not avoided, Hydrix dragons impair adrenaline, slowing down kills. Need antifire potions.
+| class="table-bg-green" | Do
+|-
+| [[Vile blooms (Slayer assignment)|Vile blooms]] (cluster task)
+| 320k [[Lampenflora]]
+| Magic (fire spells)
+| 102
+|
+Ensure you can kill them before they spawn healers (6 auto attacks, or 21.6 seconds)
+
+Stand in a spot where you can target 3, while avoiding the dinosaur pathing as best as possible.
+
+Pray [[protect from magic]] and use [[Torment]].
+
+[[Enhanced Devoted]] recommended on gear.
+| Has a chance to drop [[dinosaur tooth]] for base camp upgrade.
+| Will require more food than usual if not using devoted or [[Vampyrism]]/scrimshaw of vampyrism as the accuracy/damage is high.
+| class="table-bg-green" | Do
+|-
+| [[Strykewyrms (Slayer assignment)|Strykewyrms]] (cluster task)
+| ?
+| Magic
+| 73 - 94
+| Fast task if [[Ice strykewyrms]] are killed. Use fire Spells with [[Fire cape|Fire Cape]], [[TokHaar-Kal|Kiln Cape,]] or [[Igneous Capes|Igneous capes]] for double damage.
+|
+|
+| class="table-bg-green" | Do
+|-
+| [[Creatures of Daemonheim]] (cluster task)
+| 440k (Kal'gerion demons)<br>360k (Edimmu)
+| Melee/Ranged
+| 1
+| Should only be blocked if not fighting Edimmu or Kal'gerion demons, since both of these count towards these task. [[Frost dragon]]s also count towards the task.
+|
+|
+| class="table-bg-green" | Do
+|-
+| [[Demons (Slayer assignment)|Demons]] (cluster task)
+| 700k
+| Melee
+| 85 - 96
+| Can kill any demon, however, should only be done if fighting ripper, abyssal (all slayer requirement) or Kal'gerion demons. At 96+ Slayer, preferring this task is recommended since it is effectively an additional chance at rolling a Ripper Demon task.
+|
+|
+| class="table-bg-green" | Do
+|-
+| [[Vyrewatch (Slayer assignment)|Vyrewatch]]
+| 280k
+| Mage
+| 67
+| Relatively fast task with the [[Sunspear (magic)|Sunspear]], which also provides decent [[Firemaking]] and Prayer experience.
+| Endlessly aggressive, allowing for continuous kills.
+| [[Ivandis flail]], [[Blisterwood weapons]] or the [[Sunspear (disambiguation)|Sunspear]] is mandatory. May be overwhelmed if not paying attention, tends to be crowded.
+| class="table-bg-orange" | Skip
+|-
+| [[Celestial dragons (Slayer assignment)|Celestial dragons]]
+| 270k
+| Ranged
+| 1
+| Fairly slow task. Only attacks using dragonfire special when outside melee distance, so super antifire potions provide complete protection and are recommended.
+| Fairly fast to kill. Drops are always noted as well as often valuable. Can use [[bonecrusher]] + [[demon horn necklace]] for unlimited prayer.
+| Often scattered far apart. Timestop mechanic discourages attacking multiple dragons at a time, do not use aggression potions.
+| class="table-bg-orange" | Skip
+|-
+| [[Muspah (Slayer assignment)|Muspah]]
+| 270k
+| Mage (use [[blood barrage]])
+| 76
+| Very fast task as Muspah take double damage from [[ancient spells]].
+| Fast and profitable task.
+| Usually done on ancients, which disallows use of [[High level alchemy]]. [[Explorer's ring]] allows 15 rune-free [[High Level Alchemy]] casts per day. Magic notepaper may be taken instead.
+| class="table-bg-orange" | Skip
+|-
+| [[Rune dragons (Slayer assignment)|Rune dragons]]
+| 200k
+| Ranged (use dragonbane ammunition)
+| 1
+| Somewhat slow task.
+| Very profitable, with [[reinforced dragon bones]] and [[small plated rune salvage]] guaranteed per every kill. They have reasonably valuable drops.
+Can use [[bonecrusher]] + [[demon horn necklace]] for unlimited prayer.
+| Slow task, use of [[dragonbane]] ammunition is mandatory.
+| class="table-bg-orange" | Skip
+|-
+| [[Black dragons (Slayer assignment)|Black dragons]]
+| 180k
+| Ranged
+| 1
+| Skip if not killing [[King Black Dragon|King]]/[[Queen Black Dragon]]
+| Killing Queen Black Dragon is recommended
+| Slow task
+| class="table-bg-orange" | Skip
+|-
+| [[Gargoyles (Slayer assignment)|Gargoyles]]
+| 180k
+| Mage (use water spells)
+| 75
+| Very fast task to complete, use aggression potions to guarantee continuous combat.
+| Can be forced with [[Helm of Grotesquery]]. Very fast and easy task, drops plenty of [[rune salvage]]s so spring cleaner is recommended.
+| A [[rock hammer]], upgraded [[Darklight]] or [[Legendary pets]] with [[Pet#Abilities|Slayer Finisher]] is required to kill if [[Slayer points#Rewards|quick kills]] is not unlocked.
+| class="table-bg-orange" | Skip
+|-
+| [[Waterfiends (Slayer assignment)|Waterfiends]]
+| 160k
+| Ranged
+| 1
+| Skip
+| Extremely good source of [[Crimson charm]]s and extra Slayer experience can be applied when killing in the [[Wilderness]].
+| Can deal somewhat high damage.
+| class="table-bg-orange" | Skip
+|-
+| [[Steel dragons (Slayer assignment)|Steel dragons]]
+| 160k
+| Mage (use water spells)
+| 1
+| Skip
+|
+Very fast, afk, and easy task using aggression potions.
+
+Can use [[bonecrusher]] + [[demon horn necklace]] for unlimited prayer.
+|
+| class="table-bg-orange" | Skip
+|-
+| [[Iron dragons (Slayer assignment)|Iron dragons]]
+| 140k
+| Mage (use water spells)
+| 1
+| Skip
+|
+Very fast, afk, and easy task using aggression potions.
+
+Can use [[bonecrusher]] + [[demon horn necklace]] for unlimited prayer.
+|
+| class="table-bg-orange" | Skip
+|-
+| [[Mithril dragons (Slayer assignment)|Mithril dragons]]
+| 140k
+| Mage
+(Use earth spells)
+| 1
+| Skip
+| Very fast, afk, and easy task. Dragons are always aggressive so potions not required. Can use [[bonecrusher]] + [[demon horn necklace]] for unlimited prayer. Fast task, may be done for slayer points
+|
+| class="table-bg-orange" | Skip
+|-
+| [[Kalphite (Slayer assignment)|Kalphite]]
+| 130k
+| Mage (use water spells)
+| 1
+| Skip if not killing the [[Kalphite King]]/[[Kalphite Queen|Queen]] or corrupted variants
+| Reasonably profitable when killing the King or Queen. Fairly fast task when fighting [[exiled kalphite]]s.
+| Kalphite King requires a group (which can disrupt experience rates if the slayer doesn't deal enough damage) or solo, both requiring high-level gear. Kalphite Queen is fairly slow in task progression. [[Feather of Ma'at]] and 100 Slayer required for [[corrupted kalphite]]s.
+| class="table-bg-orange" | Skip
+|-
+| [[Ascension members (Slayer assignment)|Ascension members]]
+| 100k
+| Ranged
+| 81, 95
+| Skip if not killing [[rorarius]], [[capsarius]] or [[legiones]] (this option having a high input/low output)
+| Very fast, afk, and easy task using aggression potions. Additionally can be profitable task.
+| Slow if fighting [[gladius]] or [[scutarius]], although they provide more profit in common drops. Somewhat poor experience if AFKing rorarius (80-100k)
+| class="table-bg-orange" | Skip
+|-
+| [[Adamant dragons (Slayer assignment)|Adamant dragons]]
+| 100k
+| Mage (use air spells)
+| 1
+| Skip
+|
+Fast, afk, and easy task. Dragons are always aggressive so potions not required.
+
+Can use [[bonecrusher]] + [[demon horn necklace]] for unlimited prayer.
+| Fairly slow task.
+| class="table-bg-orange" | Skip
+|-
+| [[Dagannoth (Slayer assignment)|Dagannoth]]
+| 200k [[Dagannoth Kings]]
+70k
+| Melee
+| 1
+| Skip if not killing the [[Dagannoth Kings]].
+| Killing Dagannoth kings is recommended due to decent experience and drops of [[dagannoth bones]] and [[dagannoth hide]].
+| Slow task if killing Dagannoth kings
+| class="table-bg-orange" | Skip
+|-
+| [[Aviansies (Slayer assignment)|Aviansies]]
+| 250k Kree<br>50k
+| Ranged
+| 1
+| Skip if not killing [[Kree'arra]].
+| Killing Kree'arra is recommended.
+| Kree and all of his minions count as aviansie. Moderately fast task. Recommended to have an active [[Totem of Intimidation]] before fighting Kree'arra.
+| class="table-bg-orange" | Skip
+|-
+| [[Nechryael (Slayer assignment)|Nechryael]]
+| 240k
+| Melee
+| 80
+| Poor drops and spawn amount but is a fast task, you may want to save your points and skip instead of blocking as [[Laniakea]] does not assign them.
+| Fast task if using aggression potions.
+|
+| class="table-bg-orange" | Block / Skip
+|-
+| [[Grotworms (Slayer assignment)|Grotworms]]
+| 200k
+| Ranged
+| 1
+| Poor experience rates, you may want to save your points and skip instead of blocking as Laniakea does not assign them.
+| Can use [[bonecrusher]] and [[demon horn necklace]] to keep prayers up.
+| Mediocre drops and low experience rates.
+| class="table-bg-orange" | Block / Skip
+|-
+| [[Lava strykewyrms (Slayer assignment)|Lava strykewyrms]]
+| 200k
+| Ranged
+| 94
+| Highly profitable task but reside only in the [[Wilderness]] and [[Dragonkin Laboratory]]. Can be slow however.
+|
+|
+| class="table-bg-orange" | Block / Skip
+|-
+| [[Black demons (Slayer assignment)|Black demons]]
+| 250k
+| Ranged
+| 1
+| Poor experience rates and drops, should always be blocked. Experience rates much better with a [[Dwarf multicannon]] and [[Corruption Shot]].
+|
+|
+| class="table-bg-orange" | Block / Skip
+|-
+| [[Mutated jadinkos (Slayer assignment)|Mutated jadinkos]]
+| 130k
+| Mage
+| 80,86,91
+| Somewhat lacklustre experience rates but is a fast task.
+|
+|
+| class="table-bg-orange" | Block / Skip
+|-
+| [[TzHaar (Slayer assignment)|TzHaar]]
+| 90k
+| Mage
+| 1
+| Fast but spawns are spread apart from each other, you may want to save your points and skip instead of blocking as Laniakea does not assign them.
+|
+|
+| class="table-bg-orange" | Block / Skip
+|-
+| [[Desert strykewyrms (Slayer assignment)|Desert strykewyrms]]
+| 80k
+| Mage/Ranged
+| 77
+| You may want to save your points and skip instead of blocking as Laniakea does not assign them.
+|
+|
+| class="table-bg-orange" | Block / Skip
+|-
+| [[Glacors (Slayer assignment)|Glacors]]
+| 300k
+| Mage
+| 1
+| Poor drops and experience rates due to [[glacyte]] mechanic despite taking double damage from fire spells. Can be AFKed at the [[Glacor Front]] for slightly more profit. [[Arch-Glacor]] can be killed as a substitute, but only for normal mode. Fairly fast task at the Arch-Glacor if glacytes are enabled.
+| Good for [[crimson charm]]s drop. Profitable task due to boots ([[Steadfast boots]], [[Ragefire boots]], [[Glaiven boots]]) and [[Shards of Armadyl]].
+| Long and slow kills due to mechanics. Special attack can deal a lot of damage.
+| class="table-bg-orange" | Block / Skip
+|-
+| [[Tormented demons (Slayer assignment)|Tormented demons]]
+| 130k
+| Melee
+| 1
+| Requires switches and significantly more effort compared to other tasks if not using the Legacy Mode strategy.
+| Profitable task due to [[dragon limbs]] drop. [[Tormented demon/Strategies#Legacy methods|Can be AFKed in the Sunken Pyramid on Legacy Mode.]]
+| Slow kills due to the demons' prayer switching.
+| class="table-bg-orange" | Block / Skip
+|-
+| [[Nihil (Slayer assignment)|Nihil]]
+| 327k chin<br>100k
+| Ranged
+| 76
+|
+Good drops but somewhat lacklustre experience rates if not chinning; if chinning, do task.
+
+Fast experience rates, and 580 kphr if you aggro all and chin them properly
+| Profitable task due to nihil parts, especially when chinning
+| Dangerous to aggro more than one at a time.
+| class="table-bg-orange" | Block / Skip
+|-
+| [[Aquanites (Slayer assignment)|Aquanites]]
+| 50k
+| Melee
+| 78
+| Bad task.
+| If combined with the use of [[seedicide]], a good amount of [[farming]] experience can be gained.
+| Generally poor drops and very low experience per hour.
+| class="table-bg-orange" | Block / Skip
+|}
+
+==Methods==
+===Levels 1 - 9: Natural history quiz===
+Visit [[Varrock Museum]] and complete the [[Natural history quiz]] for 1,000 Slayer and 1,000 [[Hunter]] XP.
+
+===Levels 9 - 45: Slayer tasks===
+Complete assignments with the highest-level Slayer master available. Alternatively, there are numerous low-level [[Quests/Experience rewards#Slayer|quests]] that grant Slayer experience - if you are planning on completing these quests anyway it is more efficient to do them instead of assignments.
+
+===Levels 45 - 75: Soul Reaper===
+At level 45 (and 50 [[Combat level|combat]]), [[Soul Reaper]] is unlocked. Until around [[combat level|level 110 combat]] training Slayer this way is significantly faster than training with normal Slayer assignments. Expect around 100k experience/hour at level 50 combat, rising to 200k experience/hour at around level 85.
+
+General advice:
+* To earn [[Slayer points]] from Reaper tasks, you must have unlocked ability to gain Slayer points by completing 5 normal slayer tasks.
+** Complete [[Smoking Kills]] quest to double Slayer points awarded.
+* Unlock Reaper Scroll from [[Death's Store]] - this increases XP per task by 50%.
+* Disable group, skilling, and extended tasks
+* Slayer-specific damage boosts ([[Slayer helmet]], [[Genocidal]] perk, etc.) do not apply to Soul Reaper targets unless you ''also'' have a Slayer assignment for that boss.
+
+====Skips and unlocks====
+Reaper tasks can be skipped for 30 [[slayer points]]. They cannot be blocked, but many tasks have additional unlock requirements: this means slow tasks can be "blocked" by never unlocking them. Since this sometimes requires avoiding useful content, it is best to train with Soul Reaper early.
+
+Unlocks to avoid:
+* [[Silverquill, the Dreadhog]]: unlocked by completing [[Hearts of Sanguine]]. Delaying quest completion until after 60 combat will make [[Ivar, King of Bones]] the only task in your pool from 50-60 combat.
+* [[Har-Aken]]: unlocked by completing [[The Elder Kiln]] and sacrificing a [[fire cape]]. Extremely slow task, do not unlock before you're ready to train with normal Slayer assignments.
+
+Assignments to skip:
+* [[TzTok-Jad]]: requires completing the entire fight caves
+* [[Barrows brothers]]: requires killing all six brothers and opening the chest
+* [[Giant mole]]: very slow kills because of the amount of running
+
+====Suggested route====
+This is a tentative route for players new to PvM. It assumes [[Revolution]] combat only, and access to level-appropriate gear. For most bosses, using [[Necromancy]] will be easiest.
+
+* At level 45 Slayer and 50 combat, unlock Soul Reaper. Do not complete [[Hearts of Sanguine]]. Complete [[Ivar, King of Bones]] tasks until 60 combat.
+* Train from 60-70 combat normally. 
+* Get 40 [[Dungeoneering]] (unlocks [[Flesh-hatcher Mhekarnahz]]) and complete [[Hearts of Sanguine]] (unlocks [[Silverquill, the Dreadhog]])
+* Return to training with Soul Reaper, skipping as many [[Giant mole]] tasks as possible.
+* At level 80 combat, unlock access to the [[God Wars Dungeon]]. Each boss in the dungeon has additional unlock requirements. To unlock all four, level 70 [[Strength]], [[Ranged]], [[Consitution]], and [[Agility]] are required.
+* At level 85 combat, start skipping [[TzTok-Jad]] and [[Barrows brothers]] tasks. 
+* Continue until level 110 combat or level 75 Slayer.
+
+===Levels 75 - 99: Slayer tasks===
+By the time you unlock [[Kuradal]], normal Slayer tasks will be better XP/hour than Reaper assignments.
+
+===Levels 99 - 120: Slayer Codex and Sunken Pyramid===
+Players with level 99+ Slayer can start on their [[Slayer Codex]]. Invest [[slayer points]] and time to collect at least 100 different monster souls. For every 20 souls collected, [[slayer helmet]]s grant a +1% gain (up to 5% at 100 souls) to Slayer experience, effectively being an [[Experience-boosting set#Regular experience-boosting items|experience boosting item]].
+
+In addition to the Slayer Codex, players with at least 99 Slayer have access to a [[Sunken Pyramid]]. The following slayer assignments are recommended to fill the three rooms available, or a player can access another player's dungeon if they have a needed room setup.
+
+{| class="wikitable"
+! Assignment
+! Reason
+! Spawns
+|-
+| [[Muspah]]
+| Two additional spawns (the Cradle only possesses three somewhat slow spawns). Place in the small room.
+| 5
+|-
+| [[Ripper Demon]]s
+| With only 1 Ripper Demon, it removes the <35% player's life points [[aggression]] mechanic, meaning that no other demons will become aggressive towards the player when health drops below 35%. This also allows for safe use of [[Aoe abilities]]. A lone ripper demon can also be found just south of the Mage Arena and is quite safe.
+| 1
+|-
+| [[Crystal Shapeshifter]]s
+| Easier grouping and use of AoE abilities. Place in the small room.
+| 5
+|-
+| [[Shadow creature]]s
+| Easier time attacking multiple shadows at once and use of AoE. Best to put Manifest Shadows in your dungeon as they are greater experience/kill than other shadow creatures. Place in the small room.
+| 5
+|-
+| [[Hydrix dragon]]s
+| Easily AFKable by standing under the spawn point, as the dragon uses relatively weak melee and magic attacks that can be easily healed off of via Soul Split.
+| 1
+|}
+
+In addition to the slayer monsters, some set-ups benefit from prayer restoring monsters via [[Bonecrusher]] and [[Demon horn necklace]].
+{| class="wikitable"
+! Monster
+! Reason
+! Spawns
+|-
+| [[Crocodile#Crocodiles east of Sophanem|Sophanem Crocodile]]
+| 1,450 LP, drops only big bones (great for area looting), least [[life points]] among aggro options
+| 2-3
+|-
+| [[Hill Giant]]
+| 4,500 LP, good for [[Champion's Challenge]]
+| 2-3
+|-
+| [[Mogre]]
+| 6,300 LP, has the least life points but does not aggro even with [[aggression potion]], not good for AFK
+| 2-3
+|-
+|}
+
+==Alternative methods of gaining experience==
+
+===Story-mode Vorkath===
+With 75 combat (for access to [[Chaeldar]]) and completion of [[Battle of Forinthry]], players can fight [[Zemouregal & Vorkath]] on story mode while assigned [[Blue dragons (Slayer assignment)|blue dragons]]. Each kill gives 31,340.5 experience, and kill times around 5 minutes are achievable even at level 70 [[Necromancy]], yielding ~375,000 experience per hour. This is generally faster than any other training method available before 85 Slayer, and a full assignment gives at least 3.4M experience. Note that experience is awarded as soon as Vorkath is defeated; you can teleport out afterwards to reset the fight faster (you will not receive loot if you do this).
+
+===Big Game Hunter===
+[[Big game hunter]] on [[Anachronia]] will give some Slayer experience depending on the tier of the dinosaur. It requires at least 75 [[Hunter]].
+
+===Repeatables===
+{| class="wikitable sortable"
+! Methods
+! Notes
+|-
+| [[Phoenix Lair]]
+| 250 (5,000 for the first completion)
+|-
+| [[Wild jade vine]]
+| 2,500 experience every 19 hours.
+|-
+| [[Corrupted Scarab (Menaphos)|Corrupted scarabs]] 
+| Squashing these grants experience equivalent to a [[small XP lamp]] divided by five, with the experience per scarab dropping as you proceed. Bursting corrupted scarabs on a daily basis can give significant Slayer experience which adds up over time. The experience and reputation gained from the scarabs scales with the player's level but decreases with the amount of scarabs squished. This decrease resets at 00:00 UTC.
+|-
+| [[God Statues]]
+| Each statue grants experience equivalent to a [[medium XP lamp]] provided the Slayer experience option is chosen and the fanatic is killed.
+|-
+| Killing the [[Skeletal horror]]
+| The Skeletal horror may be killed weekly after completing the [[Rag and Bone Man/Wish list|Rag and Bone Man]] and [[Fur 'n Seek/Wish list|Fur 'n Seek wish list]]. Killing it grants 10,000 experience the first time, and 9,125-15,125 afterwards, depending on your Slayer level.
+|-
+| [[Player-owned port]]
+| Complete special experience voyages with [[the Assassin]], [[Player-owned port/Special voyages#Honing her Craft|Honing her Craft]], granting 10,000-35,000 Slayer experience depending upon distances travelled, unlocked regions and how often the Assassin visits the port.
+|-
+| [[The Arc]]
+| After unlocking [[the Assassin]] in your [[player-owned port]], you can speak to her (Ling) in [[Aminishi]] after completing the [[Impressing the Locals]] quest to receive contracts. When spoken to, she will give the player Slayer contracts to kill the [[Acolytes of Seiryu]] on the island. She can hand out three contracts per day (shared with [[The Tengu#Waiko|Sojobo]] and [[The Whaler#Whale's Maw|Hubbub]]), but this can be increased to up to seven by buying "Contracts per day increase" from [[Waiko Reward Shop]]. If you have main island contracts disabled on the board by Sojobo, the game will claim you do not have the requirements for any of Ling's contracts. The Acolytes of Seiryu in the [[Temple of Aminishi]] also count towards the contract so it's best if you complete it within there. You can also get Dungeoneering experience and the Elite Dungeon rewards along with the Slayer experience. 
+|}
+
+==Useful equipment and buffs==
+===Combat equipment===
+{{Main|Recommended equipment for PvM}}
+In general, use the best equipment available for the fastest rates. Additionally, power armour is more useful than tank armour. If available, always wear augmented gear when training Slayer.
+
+[[Full slayer helmet]] variants are best-in-slot for any assignments. In order to make the slayer helmet, the player must have a myriad of slayer equipment; most can be bought from a Slayer Master, but the three core components - the [[black mask]], [[hexcrest]] and [[focus sight]], are instead acquired by killing [[cave horror]]s, [[Jungle strykewyrm|jungle]] and [[desert strykewyrm]]s respectively, requiring 73 Slayer. The necromancy equivalent, the [[spectral lens]], is acquired from [[Profane Scabarite]]s, requiring 87 Slayer. Unlike the other components, in order to add the spectral lens to the helmet, the player must additionally undergo an ensoul ritual requiring 80 [[Necromancy]]. If the player cannot make the helm for any reason, using the base component is instead recommended, but it is important to prioritise this upgrade immediately. If the [[slayer helmet stand]] is available, put the slayer helmet there.
+
+[[Cinderbane gloves]] are best-in-slot hand slot equipment for poisonable monsters. Most Slayer monsters are not immune to poison. The gloves can used with any [[weapon poison]] variants to amplify the poison damage. Otherwise, any power armour should be a replacement.
+
+A [[demon horn necklace]] and its lesser variants in combination with a [[bonecrusher]] are useful for slaying monsters that drop bones. The necklace restores [[prayer points]] when burying certain bones. In conjunction with an [[attuned ectoplasmator]] instead of bonecrusher, which monsters drop [[demonic ashes]] or are ghosts, the combination can quickly restore prayer points also, so that the players can keep [[prayers]] much longer without extra prayer restoration. After completing the quest [[Pieces of Hate]], the [[holy wrench]] in the backpack or being worn boosts the amount of prayer points restored, but it occupies a backpack space or pocket slot.
+
+A [[blood amulet of fury]] is great for recovering [[life points]] when slaying the monsters which do not drop bones and demonic ashes, or are not ghosts. If the player has access to [[Soul Split]], the amulet is made more redundant since it can cover everything with proper flicking and improve damage output by slotting in a stronger amulet.
+
+The [[Vampyrism]] and [[Penance]] spells are ideal to use for low-intensity Slayer, by restoring life points and prayer points, respectively.
+
+====Cannons====
+A [[cannons|cannon]] is another incredibly useful piece of equipment, which is often used to speed up tasks. The "Restocking Cannon" perk purchased from the [[Artisans' Workshop Reward Shop]] with 100 [[Respect (Artisans' Workshop)|respect]] (with 150 extra in the upgrade progress) is quite essential to reduce the effort to maintain the cannons. The [[dwarf multicannon]] and [[kinetic cyclone]] are the [[Ranged]] and [[Melee]] variant of the cannons respectively. The [[Oldak coil]] is a [[Magic]] variant which is further recommended to be used instead of the dwarf multicannon, if possible.
+
+Unlocking the [[dwarf multicannon upgrade kit|dwarf multicannon]], [[kinetic cyclone upgrade kit|kinetic cyclone]], and [[Oldak coil upgrade kit]]s can permanently increase their damage output by 100%, 50%, and 50% respectively.
+
+These are incredibly useful for [[Dark beasts (Slayer assignment)|dark beast]] and [[Edimmu (Slayer assignment)|edimmu assignment]]s, as they constantly cycle aggression towards the player whenever they are hit. Most tasks can generally be completed within the duration of the cannon (25 minutes), and even then maintenance is fairly low if it runs out of [[cannonballs]], with a simple click to get it back up and running again. Some areas will prohibit the use of these cannons, so [[aggression potion]]s should be used in their place if necessary.
+
+====Perks====
+{{See also|Optimal PvM perk setup|Low-level Invention perk setup}}
+Any [[perks]] that increase damage output is beneficial while slaying monsters. The perks shown in the table below are specifically useful for Slayer. [[Scavenging]] is arguably the best perk for Slayer and should be prioritised.
+{| class="wikitable"
+! Perk
+! Effect
+|-
+| {{Perk link|Scavenging}}
+| Scavenging gives a 1% chance per rank to get an uncommon Invention component as a drop.
+|-
+| {{Perk link|Demon Slayer}}
+| 
+Demon Slayer increases damage dealt to [[Demon Slayer (perk)#Demons|demons]] by 7%. Demon Slayer is useful if players prefer [[Demons (Slayer assignment)|demon slayer assignment]].
+|-
+| {{Perk link|Dragon Slayer}}
+| 
+Dragon Slayer increases damage dealt to [[Dragon (race)|dragons]] and [[Dragon Slayer (perk)#Effect on Dragon bosses|dragon bosses]] by 7%. Dragon Slayer is useful if players prefer [[Dragons (Slayer assignment)|dragon slayer assignment]].
+|-
+| {{Perk link|Undead Slayer}}
+| 
+Undead Slayer allows you to deal 7% additional damage to [[undead]] monsters. Undead Slayer is useful if players prefer [[Undead (Slayer assignment)|undead slayer assignment]].
+|-
+| {{Perk link|Genocidal}}
+| Genocidal allows you to deal up to 5% extra damage with their weapon, depending how far through their Slayer task you are.
+|}
+
+===Spells===
+[[NPC Contact]] (requires 67 [[Magic]] and the completion of [[Lunar Diplomacy]]) allows players to ask their [[Slayer Master]] for a new assignment remotely. This is only useful if you aren't planning on using [[Magic]] for a Slayer task, or have the [[Magic cape]], as the cape provides the holder to switch their spellbook an unlimited number of times.
+
+===Abilities===
+{{See also|PvM unlock guide#Upgrade order}}
+
+The following abilities are particularly helpful for Slayer training:
+{| class="wikitable align-center-1"
+! colspan="2" | Item
+! Effect
+! Requirements to obtain
+|-
+| {{plinkt|Tuska's Wrath|size=30}}
+| Tuska's Wrath is a basic [[Constitution]] ability. It requires level 50 Constitution to use. The ability deals damage equal to 10,000% of (or 100×) the player's [[Slayer]] level (including any stat changes) against their current Slayer task. It will use this calculation even if that number would be less than 110% weapon damage. The ability has a 120-second cooldown period upon being used. It retains its normal cooldown against specific enemies, such as most bosses.
+| [[Tuska's Wrath ability codex (untradeable)|Untradeable]] or tradeable [[Tuska's Wrath ability codex]]
+|-
+| {{plinkt|Slayer's Insight|size=30}}
+| Slayer's Insight is a utility Constitution ability. When used, all Slayer experience is increased by 10% for 30 seconds. It has a 120-second cooldown.
+| 90,000,000 {{plink|shattered anima|size=x30}} from [[Shattered Worlds Reward Shop]]
+|-
+| {{plinkt|Aggression|size=30}}
+| Aggression is a utility [[Defence]] ability. When activated, it causes up to eight monsters within a five [[game square|tile]] radius of the player to become [[aggressive]] and begin attacking them. It has a 90-second cooldown.
+| 90,000,000 {{plink|shattered anima|size=x30}} from [[Shattered Worlds Reward Shop]]
+|-
+| {{plinkt|Kuradal's Favour|size=30}}
+| Kuradal's Favour is a utility Constitution ability. When activated, for 30 seconds, all monsters killed by the player inside [[Kuradal's Dungeon]] will instantly respawn, including [[elite monster]]s. Monsters respawned by this ability do not drop any loot. It has a 60-second cooldown.
+| 90,000,000 {{plink|shattered anima|size=x30}} from [[Shattered Worlds Reward Shop]]
+|-
+| {{plinkt|Dragon Slayer (ability)|txt=Dragon Slayer|size=30}}
+| Dragon Slayer is a utility Constitution ability. When activated, for {{Ticks|17}}, all damage against [[dragons]] is increased by 15%. It has a 60-second cooldown.
+| [[Dragon slayer ability codex]]
+|-
+| {{plinkt|Demon Slayer (ability)|txt=Demon Slayer|size=30}}
+| Demon Slayer is a utility Constitution ability. When activated, for {{Ticks|17}}, all damage against [[demons]] is increased by 15%. It has a 60-second cooldown.
+| [[Demon slayer ability codex]]
+|-
+| {{plinkt|Undead Slayer (ability)|txt=Undead Slayer|size=30}}
+| Undead Slayer is a utility Constitution ability. When activated, for {{Ticks|17}}, all damage against [[undead]] is increased by 15%. It has a 60-second cooldown.
+| [[Undead slayer ability codex]]
+|-
+| {{plinkt|Vampyre Slayer (ability)|txt=Vampyre Slayer|size=30}}
+| Vampyre Slayer is a utility Constitution ability. When activated, for {{Ticks|17}}, all damage against [[Vampyre (race)|vampyres]] is increased by 15%. It has a 60-second cooldown. Requires level 82 Constitution to use.
+| [[Vampyre Slayer ability codex]]
+|}
+
+===Summoning familiars===
+There are 3 categories for [[Summoning familiars]] that would assist in high-level slayer tasks—Combat, [[Beasts of Burden]], and Healers.
+
+Use of combat familiars like [[Nihil familiar|nihil]] ({{scm|Summoning|87}}) or [[steel titan]]s ({{scm|Summoning|99}}) can increase your experience rates. Nihils are only needed for particularly troublesome tasks such as airut and Kal'gerion demons, who possess high defence and low affinity values, as even the best equipment can still miss relatively often. Otherwise, steel titans should be used, as most monsters don't possess fairly high defence levels or low affinity values that would make it troublesome for their accuracy.
+
+[[Beast of Burden]] familiars may be used at tasks where the additional inventory can prove helpful, such as ripper demons and camel warriors. Otherwise, [[magic notepaper]] should be used to cert drops from monsters such as [[airut]]. [[Pack yak]]s are incredibly useful for most slayer tasks due to their ability to bank up to 240 items per hour, and adding 30 spaces to the player's inventory to fill with extra supplies and carry loot.
+
+{| class="wikitable"
+|+ Commonly used Beasts of Burden
+! colspan="2" | Familiar
+! {{Skill clickpic|Summoning}} requirement
+! Inventory slots
+! Duration (mins)
+|-
+| {{plinkt|Spirit terrorbird pouch|txt=Spirit terrorbird}}
+| 52
+| 12
+| 36
+|-
+| {{plinkt|War tortoise pouch|txt=War tortoise}}
+| 67
+| 18
+| 43
+|-
+| {{plinkt|Pack yak pouch|txt=Pack yak}}
+| 96
+| 30
+| 64
+|}
+
+[[Legendary pets]] are by far the best option for those who want to make some money off of slayer without hindering their experience rates much. These pets have 3 incredibly useful [[Legendary pet#Abilities|abilities]]: Scavenge, Beast of Burden, and Slayer Finisher. The Scavenge ability picks up items after killing enemies with a 10-15 second cooldown. The second ability makes it act as a Beast of Burden when a pouch is used on the familiar. The third ability is for [[Nechryael]] tasks for automatic kills if [[Slayer points#Rewards|quick kills]] is not unlocked.
+
+For most assignments, it is the most beneficial to use a [[Beasts of Burden]], for its ability to store valuable loot, and withdraw food and prayer potions, effectively extending trips before needing to restock. Higher level Beasts of Burden last longer and have more inventory slots. 
+
+When extra inventory slots are not needed, healing familiars, e.g. [[bunyip]] ({{scm|Summoning|68}}) and [[unicorn stallion]] ({{scm|Summoning|88}}) or combat familiars, e.g. [[Ripper Demon (familiar)|Ripper Demon]] ({{scm|Summoning|96}}) and [[steel titan]] ({{scm|Summoning|99}}) can be used instead.
+
+Quick ways of recharging [[summoning point]]s include the [[tribute stone]] near the [[Falador lodestone]], and the [[Altar of War]] in [[War's Retreat]].
+
+===Prayers===
+You should always use [[Turmoil]]/[[Anguish]]/[[Torment]] to increase your kills per hour. If you can afford them, [[Malevolence]]/[[Desolation]]/[[Affliction]] should be used as they provide greater bonuses. [[Soul Split]], whether constantly active or via [[Prayer#Prayer flicking|prayer flicking]], will serve as the "food" for a majority of tasks, negating the need to bring actual food, though a few should be taken for emergencies. 
+
+For some tasks, notably dragons, you can use a [[bonecrusher]] in conjunction with [[demon horn necklace]]. This method negates the need for prayer potions during task. This can also be used with monsters that drop ashes via the use of the [[attuned ectoplasmator]]; though it will eat considerable profit due to the cost of [[ghostly essence]].
+
+[[Holy wrench]] passively increases the prayer points restored from potions. This includes [[super prayer]], [[prayer renewal]], and [[super restore]] potions. The wrench can be worn in the pocket slot to save backpack space.
+
+===Relic powers===
+{{See also|Optimal PvM Relic Power Setup#Slayer}}
+All [[relic powers]] that increase dealt damage are useful for Slayer. The following relic powers are particularly useful:
+{| class="wikitable 
+! colspan="2" | Relic power
+! Effect
+! {{Skill clickpic|Archaeology}} requirement
+! [[File:Monolith energy icon.png]] energy
+|-
+| {{plinkt|Slayer Introspection|size=32}}
+| When requesting a new slayer assignment, you will have a choice between the minimum and maximum assignment amounts.
+| 119
+| 200
+|-
+| {{plinkt|Luck of the Dwarves (relic power)|txt=Luck of the Dwarves|size=32}}
+| You will always gain the effect of tier 4 [[luck]].
+| 83
+| 200
+|-
+| {{plinkt|Death Note|size=32}}
+| Makes all bone and ash drops noted. The effects of the [[attuned ectoplasmator]], [[bonecrusher]], and [[prayer urn]]s take precedence over Death Note. If the [[Bonecrusher#Bonecrusher upgrade|bonecrusher upgrade]] is active, any bones noted by the relic will automatically be placed in the backpack.
+| 108
+| 150
+|}
+
+===Useful items===
+
+====Items modifying Slayer assignments====
+Some items or effects modify your current [[Slayer assignments]] while activated. Some monsters can only be damaged while having them assigned as a Slayer assignment, and when players are hunting for their unique drops they may use one or more of these items to get more kills from one assignment. However, when players do not like their current assignment they may want to shorten and use an item to end the assignment sooner.
+
+{| class="wikitable"
+|-
+! colspan=2 | Modifier
+! Effect
+! Duration
+! style="min-width:200px" | Cost
+|-
+| {{plinkt|Headhunter's sacrifice}}
+| While wearing the bracelet, there is a chance that a kill on a Slayer task will count as two kills, granting no additional experience. 
+Using this on a Slayer task will not reduce the Slayer points earned upon completion of the task.
+| It holds 25 charges, and charges are used only when the effect occurs.
+| {{coins|{{GEP|Headhunter's sacrifice (new)}}}}
+|-
+| {{plinkt|Headhunter's thrill}}
+| While wearing the bracelet, there is a chance that killing a monster on a Slayer assignment will not count towards the Slayer counter, but experience is granted.
+| It contains 25 charges, and charges are used only when the effect occurs. 
+| {{coins|{{GEP|Headhunter's thrill (new)}}}}
+|-
+| {{plinkt|Trophy-taker's}}
+| 3% chance per rank a slain creature will add zero kills to its Slayer assignment; 2% chance per rank it will add two kills. (Rank 1-5 possible)
+| Infinite while [[charge pack]] is not empty
+| Varies
+|-
+| {{plinkt|Slayer Trophy (Skeleton)}}
+| Players mounting the trophy will be able to select between receiving default, short, or long tasks from [[the Raptor]] by talking to him, after which any new Slayer assignments from him will use the selected task length. The default option uses the usual limits for task length, the short option decreases the lower bound by 25%, rounded down, and the long option increases the upper bound by 25%, rounded down.
+| Infinite
+| {{QuestIcon|Unwelcome Guests}}
+|-
+| {{plinkt|Slayer VIP ticket}}
+| It allow players a choice between two different assignments, allowing players to avoid tasks they do not wish to do.
+| 1 per use
+| {{NA}}
+|-
+| {{plinkt|Fellstalk incense sticks}}
+| Each potency level of fellstalk incense sticks provides a x1.01 spawn chance to [[elite monster]]s, up to a maximum increased chance of approximately 4%, for example [[Slasher Demon]]s, [[Edimmu (elite)|elite edimmu]], and [[elite rune dragon]].
+|
+|
+|-
+| {{plinkt|Seeker's charm}}
+| It is used to offer to the portal in the northern part of the [[stalker dungeon]] to increase the chance of [[Soulgazer (elite)|elite soulgazer]]s appearing from 1/50 to 1/10.
+|
+|
+|-
+| {{plinkp|Most Wanted card|pic=Most Wanted card (glacors)}}
+| [[Most Wanted card]]
+| It increases unique drop chance for their respective monsters. Each card contains 100 charges, each kill of the monsters depletes 1 charge. It is untradeable and obtained weekly from the platinum tier of [[Rush of Blood]]. Only one card of each type may be owned at once.
+|
+|
+|-
+| {{plinkp|Mask of Broken Fingers}}{{plinkp|Mask of Mourning}}{{plinkp|Mask of Crimson}}{{plinkp|Mask of the Dagannoth}}
+| [[Slayer mask]]s
+| When the mask is worn, it will allow the player to force a slayer assignment for the corresponding monsters.
+|
+| Purchased from the [[Shattered Worlds Reward Shop]]
+|-
+| {{plinkt|Scrimshaw of sacrifice}}
+| Increases combat and slayer XP gain by 50%, but destroys all drops.
+| 1 hour
+|
+|-
+| {{plinkt|Ferocious ring}}
+| Increases damage dealt to monsters in [[Kuradal's Dungeon]] by 4%. The ability to fuse ferocious rings to [[slayer helmet]]s can be unlocked for 500 [[Slayer points]]; the 4% damage boost is also transferred to the helm. It can be used to teleport to [[Kuradal]] or [[Morvran]] up to five times.
+|
+| Access to Kuradal's Dungeon (partial completion of [[Barbarian Firemaking]], as well as {{skillreq|Slayer|75}} and {{skillreq|Combat|110}}.
+|-
+| {{plinkt|Kethsi ring}} 
+| Provides a 4% damage boost against [[metal dragons]]. In [[Kuradal's Dungeon]] this is increased to 8%.
+|
+| {{QuestIcon|Fate of the Gods}}
+|}
+
+====Drop cleaners====
+{{Main| Drop cleaner}}
+[[Drop cleaner]]s are useful and, arguably, essential items to bring when training Slayer. Drop cleaners automatically convert specific monster drops into experience, or automatically add specific monster drops to the backpack. All drop cleaners work when either worn, in the backpack or in the [[tool belt]], and have the option to customise its settings.
+
+====Container bags====
+{| class="wikitable"
+! colspan="2" | Item
+! Effect
+! Requirements to obtain
+|-
+| {{plinkt|Gem bag}}
+| It can hold up to a total of 100 (total not each) of [[uncut sapphire]], [[uncut emerald]], [[uncut ruby]], and [[uncut diamond]].
+| {{scm|Dungeoneering|25}}, {{scm|Crafting|25}}, 2,000 {{plink|Dungeoneering token}}s
+|-
+| {{plinkt|Gem bag (upgraded)|txt=Upgraded gem bag}}
+| It can hold up to a total of 60 of each [[uncut sapphire]], [[uncut emerald]], [[uncut ruby]], [[uncut diamond]], and [[uncut dragonstone]].
+| {{scm|Dungeoneering|40}}, {{scm|Crafting|45}}, 20,000 {{plink|Dungeoneering token}}s
+|-
+| {{plinkt|Artificer's measure}}
+| It can hold up to a total of 100 of each unnoted [[uncut sapphire]], [[uncut emerald]], [[uncut ruby]], [[uncut diamond]], and [[uncut dragonstone]].
+| {{scm|Dungeoneering|40}}, {{scm|Crafting|99}}, {{scm|Archaeology|102}}, and other materials
+|-
+| {{plinkt|Herb bag}}
+| It can store 50 of each normal grimy [[Herbs|herb]].
+| 200 [[spirit points]]
+|-
+| {{plinkt|Herb bag|txt=Upgraded herb bag}}
+| It can store 100 of each regular grimy [[Herbs|herb]].
+| 200 [[spirit points]]
+|-
+| {{plinkt|Spirit gem bag}}
+| It can store 60 of each [[spirit gems]].
+| 360 {{plink|thaler}}
+|-
+| {{plinkt|Seed bag}}
+| It can hold up to 40 types of [[seeds]]. Seeds that are picked up by the player or by an upgraded [[seedicide]] are not automatically placed into the seed bag.
+| {{scm|Crafting|85}}
+|}
+
+====Notepaper====
+When an item from backpack is used on [[magic notepaper]], it will instantly convert that item (and any identical items) into [[note]]s, thus allowing the items to stack.
+
+====Generic experience boosts====
+Most experience-boosting effects that apply to all skills also apply to Slayer. This includes but is not limited to the following boosts:
+{{Generic experience boosts|inspire=love}}
+
+===Player-owned farm perks===
+Some [[Perks (player-owned farm)|perks]] received from the [[player-owned farm]] are particularly useful for training Slayer. In order to activate these perks:
+* Tier 1 perks: Players need one animal pen with at least one elder animal, with the [[farm totem]] placed on the pen, or have completed the breeding log for a category of animal.
+* Tier 2 perks: Players need two animal pens with at least one elder animal in each, with the farm totem placed on both the pens.
+
+{| class="wikitable"
+|-
+! Farm
+! {{scm|Farming}} level
+! colspan="2" | Animal
+! Perk
+! Tier 1 (and Tier 2) effects
+|-
+| Manor Farm
+| 28
+| {{plinkt|Chicken (player-owned farm)|pic=Rooster (player-owned farm)|txt=Rooster (Chicken{{nbsp}}♂)}}
+| As the Rooster Crows
+| A 7% (10%) drop chance increase to receive [[ghostly essence]] while fighting enemies that drop it, for a number of kills after hearing a rooster's crow.
+|-
+| Manor Farm
+| 64
+| {{plinkt|Spider (player-owned farm)|pic=Spirit spider (player-owned farm)|txt=Spider}}
+| NopeNopeNope
+| Increases damage against all spiders by 2% (3%) (including [[Araxxor|Araxxor/Araxxi]]).
+|-
+| Anachronia Dinosaur Farm
+| 106
+| {{plinkt|Bagrada rex (player-owned farm)|txt=Bagrada rex}}
+| King of Beasts
+| 5% (10%) chance to conserve a [[Bomb (Herblore)|bomb]] when thrown.
+|-
+| Anachronia Dinosaur Farm
+| 112
+| {{plinkt|Corbicula rex (player-owned farm)|txt=Corbicula rex}}
+| No Fear
+| Increases the [[critical hit]] chance of [[Meteor Strike]] by 20% (40%).
+|}
+
+==Quests for Slayer experience==
+{{Main|Quests/Experience rewards#Slayer}}
+<!-- Edit at Template:Slayer Experience Rewards table -->
+{{Slayer Experience Rewards table}}
+
+{{Training guides}}

@@ -1,0 +1,79 @@
+--- Pay-to-play Dungeoneering training @ 37326976 (2026-12-05T22:14:17Z)
++++ Pay-to-play Dungeoneering training @ 37360427 (2026-12-21T22:35:21Z)
+@@ -7,15 +7,15 @@
+ 
+ ==Completing dungeons==
+ [[File:Dungeoneering party interface.png|thumb|175px|The party interface; click 'Form party' to continue]]
+-Dungoneering mostly revolves around completing runs of dungeons. They can be completed solo or as a group; an efficient group can complete dungeons faster and increase experience per hour. Other players training Dungoneering can usually be found on world 77.
++Dungeoneering mostly revolves around completing runs of dungeons. They can be completed solo or as a group; an efficient group can complete dungeons faster and increase experience per hour. Other players training Dungeoneering can usually be found on world 77.
+ 
+ Travel to [[Daemonheim]] to get started. The easiest way to reach it for the first time is by walking north from [[Fort Forinthry]] along the [[Wilderness]] coast. When you arrive, speak to the [[Dungeoneering tutor]] who will provide you with a [[ring of kinship]] and provide a short tutorial. You can get to Daemonheim quickly in the future by right-clicking the ring and clicking Teleport.
+ 
+-To run a dungeon, you should first right-click the ring of kinship and click ''Open Party Interface'' and then ''Form Party'', or join an existing party. The interface allows you to select the [[floor]] and [[complexity]]; floors have themes (which determine what monsters spawn) and specific level requirements, and the complexity determines how simple the dungeon is. When you first start Dungoneering, you will only be able to do floor 1, low complexity.
++To run a dungeon, you should first right-click the ring of kinship and click ''Open Party Interface'' and then ''Form Party'', or join an existing party. The interface allows you to select the [[floor]] and [[complexity]]; floors have themes (which determine what monsters spawn) and specific level requirements, and the complexity determines how simple the dungeon is. When you first start dungeoneering, you will only be able to do floor 1, low complexity.
+ 
+ Once your party is ready, click on one of the entrances to the left or right of the doorway immediately after the [[Fremennik banker]] to enter the dungeon. There are supplies and food on the table next to you when you arrive. You should bind and equip a weapon (talk to the [[Smuggler]] for bind setups) and then complete the dungeon by progressing through each room until you reach and kill the boss. Some doors require keys to unlock, which can be found on the floor in other rooms in the dungeon, and some require proficiency in a skill. Being a higher level in a skill reduces the failure rate of trying to open that skill's door.
+ 
+-After you complete a floor, you will receive experience, [[Dungoneering tokens]] and unlock access to the next floor, which you can run provided you have the level requirement. Running a floor for the first time grants bonus experience, so you should always run your highest floor. Higher floors are more difficult but grant more experience. Dungoneering tokens can be spent to upgrade [[#Passive effects|passive effects]] that are active while you are in a dungeon, and in the [[Daemonheim Rewards]] for useful items such as [[chaotic equipment]] and many useful tools for the [[tool belt]] like the [[charming imp]] or [[bonecrusher]].
++After you complete a floor, you will receive experience, [[dungeoneering tokens]] and unlock access to the next floor, which you can run provided you have the level requirement. Running a floor for the first time grants bonus experience, so you should always run your highest floor. Higher floors are more difficult but grant more experience. dungeoneering tokens can be spent to upgrade [[#Passive effects|passive effects]] that are active while you are in a dungeon, and in the [[Daemonheim Rewards]] for useful items such as [[chaotic equipment]] and many useful tools for the [[tool belt]] like the [[charming imp]] or [[bonecrusher]].
+ 
+ You will be able to choose the size of the dungeon when you enter; larger dungeons provide more experience but can take significantly longer. It is recommended to run small size dungeons until at least floor 18 to be most efficient.
+ 
+@@ -23,11 +23,11 @@
+ 
+ ===Tips===
+ * Always complete floors at '''high complexity''' once it becomes available, as low complexity has a large experience penalty.
+-* As you reach higher Dungeoneering levels, '''try and rush the lower floors''' - avoid wasting too much time on bonus rooms.
++* Consider '''[[Dungeoneering/Rushing|rushing]]''' floors, which means finishing as soon as the boss is found rather than fully clearing the dungeon.
+ * Add the highest tier of tools you find to your [[Dungeoneering/Tool belt|tool belt]] when you find them. Tools you do not have the requirement for can still be added and will act as the highest tier for your level.
+-* [[Dungeoneering#Binding items|Bind]] the best weapons and armour that you find. More bind slots are unlocked at higher Dungoneering levels. You can also bind runes, arrows, and other ammo in a separate slot. Completing [[Salt in the Wound]] allows you to bind more ammo.
++* [[Dungeoneering#Binding items|Bind]] the best weapons and armour that you find. More bind slots are unlocked at higher dungeoneering levels. You can also bind runes, arrows, and other ammo in a separate slot. Completing [[Salt in the Wound]] allows you to bind more ammo.
+ * Binding [[law rune]]s is a good idea so that you can use the [[Group Gatestone Teleport]] spell (the [[Daemonheim achievements#Medium achievements|medium Daemonheim achievements]] also provide some).
+-* For the best experience on deeper floors, run them as large dungeons with a party size of 5 and party size difficulty of 5 (referred to as 5:5). If you are solo, medium sized dungeons are likely more efficient. Open as many doors as possible, even if they're not on the critical path for the boss room.
++* For the best experience on deeper floors, run them as large dungeons with a party size of 5 and party size difficulty of 5 (referred to as 5:5). If you are solo, the most efficient size [[Dungeoneering/Rushing#Getting started|depends on your completion times]]. In a group, open as many doors as possible, even if they're not on the critical path for the boss room.
+ * [[Guardian door]]s require killing all monsters in the room, while any other type of door does not. Unless you need the combat XP or food, there's no need to clear rooms of monsters.
+ * Dying adds a -6% experience penalty per death (up to -24%), so prioritise survival and picking up food.
+ * Consider picking up food as you go along, in case you come across a harder boss such as the [[Skeletal trio]] or [[Runebound behemoth]].
+@@ -43,7 +43,7 @@
+ # +2% Extra Resource Chance
+ # +1% Skilling XP Boost
+ # +1% Damage Reduction 
+-# +10% Floor XP Boost or +5% Large Floor XP Boost
++# +25% Floor XP Boost
+ 
+ If you re-complete a floor you have already completed, another floor of the same theme (e.g Frozen) will be marked off, and if there are no more unticked floors for a theme then no buff will be awarded. Once every floor available to you at your current level has been marked off, the buffs are reset.
+ 
+@@ -51,12 +51,12 @@
+ 
+ ===Passive effects===
+ {{Main|Ring of kinship/Passive effects}}
+-The ring of kinship can be used to upgrade passive effects, which will greatly help your experience in dungeons. The effects include more accuracy with specific combat styles, more resources from gathering, and damage reduction. Each effect has ten tiers that increase the potency of it, with each tier costing Dungoneering tokens to unlock. To upgrade effects, right-click the ring of kinship and click ''Passive effects''. All unlocked effects are active at the same time.
++The ring of kinship can be used to upgrade passive effects, which will greatly help your experience in dungeons. The effects include more accuracy with specific combat styles, more resources from gathering, and damage reduction. Each effect has ten tiers that increase the potency of it, with each tier costing Dungeoneering tokens to unlock. To upgrade effects, right-click the ring of kinship and click ''Passive effects''. All unlocked effects are active at the same time.
+ 
+-You should aim to regularly check your passive effects and upgrade them when you have enough Dungoneering tokens to do so.
++You should aim to regularly check your passive effects and upgrade them when you have enough Dungeoneering tokens to do so.
+ 
+ ===Bind setups===
+-You can bind items to your character, which means that these items can always be obtained at the start of the dungeon. 14 items (or 16 items with [[hard Daemonheim achievements]]) can be bound, excluding ammo. To bind an item, right-click it and click ''Bind''. All players can bind one item by default, increasing to a maximum of 5 at 120 Dungoneering. A single off-hand item can additionally be bound, along with up to two stacks of ammo. After the [[medium Daemonheim achievements]], a potion can be bound.
++You can bind items to your character, which means that these items can always be obtained at the start of the dungeon. 14 items (or 16 items with [[hard Daemonheim achievements]]) can be bound, excluding ammo. To bind an item, right-click it and click ''Bind''. All players can bind one item by default, increasing to a maximum of 5 at 120 Dungeoneering. A single off-hand item can additionally be bound, along with up to two stacks of ammo. After the [[medium Daemonheim achievements]], a potion can be bound.
+ 
+ Bound items can be managed by talking to the [[Smuggler]] in the starting room. You can drag bound items into loadout slots, and you can switch between loadouts at any time. There are 4 loadouts that you can use. You can destroy bound items by dragging them to the trashcan icon in the manage interface.
+ 
+@@ -175,7 +175,7 @@
+ * [[Dungeoneering/Hard mode|Hard mode]] floors will have a much higher chance of tier 99 equipment being dropped from the boss, at the cost of more time spent clearing the floor.
+ 
+ ===Other skills in dungeons===
+-You do not need any additional skills to do Dungoneering, however having higher levels in other skills can greatly improve your efficiency, not least as it will increase your chance at succeeding in passing through a skill door. It is also possible to train some skills efficiently at higher experience rates than outside of Daemonheim, especially gathering skills like [[Divination]].
++You do not need any additional skills to do Dungeoneering, however having higher levels in other skills can greatly improve your efficiency, not least as it will increase your chance at succeeding in passing through a skill door. It is also possible to train some skills efficiently at higher experience rates than outside of Daemonheim, especially gathering skills like [[Divination]].
+ 
+ * {{scl|Defence|link=Dungeoneering/Defence}}: The [[shadow silk hood]] requires level 45 and is useful for running past groups of monsters. Higher defence levels allow you to equip higher tier armour, up to tier 99. Monsters are stronger in deeper floors and at higher party sizes.
+ 
+@@ -223,7 +223,7 @@
+ 
+ ===Resource dungeons===
+ {{Main|Resource dungeon}}
+-Entering a resource dungeon for the first time grants Dungoneering experience, with higher level dungeons rewarding more. You can leave or teleport out after entering it. For lower levels (1-20), it is guaranteed that you will level up 1-5 levels per visit to a unique dungeon. You can check which resource dungeons you haven't entered yet by viewing the [[Very Resourceful]] achievement through the [[Hero]] interface.
++Entering a resource dungeon for the first time grants Dungeoneering experience, with higher level dungeons rewarding more. You can leave or teleport out after entering it. For lower levels (1-20), it is guaranteed that you will level up 1-5 levels per visit to a unique dungeon. You can check which resource dungeons you haven't entered yet by viewing the [[Very Resourceful]] achievement through the [[Hero]] interface.
+ 
+ ===Daemonheim Dig Site===
+ {{Main|Daemonheim Dig Site}}

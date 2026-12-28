@@ -1,0 +1,644 @@
+[[File:Patch Notes- Mid-Game Rebalance (1) update image.jpg|right|400px]]
+{{toc|right}}
+The '''2026 mid-game rebalance''' was an update on [[20 July]] [[2026]] that is part of the [[Road to Restoration]]. It altered how many mid-game and mid-to-high level training methods functioned, from success chance, experience, and loot tables.
+
+Related update posts:
+* [[Update:Mid-Game Rebalance Preview|Mid-Game Rebalance Preview]] - dev blog preview
+* [[Update:Mid-Game Rebalance is Live!|Mid-Game Rebalance is Live!]] - Launch update post
+* [[Update:Patch Notes: Mid-Game Rebalance|Patch Notes: Mid-Game Rebalance]] - Launch patch notes
+
+==Fletching==
+===Overview===
+* Core [[shieldbow (bow type)|shieldbows]] were reverted to their pre-[[Evolution of Combat]] bow type, [[longbow (bow type)|longbows]].
+** The conversion gave the bows +1 range (up to range 9), giving them +2 range over shortbows and crossbows (range 7)
+** The [[Strykebow]] remains as the only shieldbow. The [[dark bow]] was made a longbow.
+** [[Dungeoneering/Equipment/Ranged#Longbows|Dungeoneering longbows]] were also converted to longbows, though Dungeoneering fletching was unchanged.
+* Core fletching items were re-tiered to a level matching the [[Ranged]], [[Woodcutting]], and [[Smithing]] levels required to make them. This affected bows & arrows, and crossbows & bolts.
+** Longbows require the same ranged level and have the same bonuses as shortbows (other than attack range), making them superior to shortbows. Longbows require 5 more fletching levels to make compared to shortbows (but are still tradeable). Crossbows require 3 more levels than shortbows.
+** This makes the yew and magic bows require level 70 and 80 Ranged, and as such are no longer available to [[free-to-play]] players. The maple bows are re-tiered to 40, and the new acadia bows are 50.
+** There are no tier 30 bows, though there are still tier 30 crossbows.
+* The fletching XP associated with many items was rebalanced (see below).
+* Smithing experience of ammunition (arrowheads and unfinished bolts) reduced.
+* Woods used in crossbows now match the woodcutting level required (e.g. a [[mithril crossbow]] (a level 30 weapon) now needs a [[teak stock]] (the level 30 wood) instead of maple (level 40 wood)).
+* Additional bows, crossbows, and ammunition were added to fill in gaps:
+** [[Acadia shortbow]] and [[acadia longbow|longbow]] at level 50.
+** [[Orikalkum crossbow]], [[off-hand orikalkum crossbow|off-hand crossbow]], [[orikalkum 2h crossbow|2h crossbow]], [[orikalkum arrow|arrows]], and [[orikalkum bolts|bolts]] at level 60.
+** [[Necronium crossbow]], [[off-hand necronium crossbow|off-hand crossbow]], [[Necronium 2h crossbow|2h crossbow]], [[necronium arrow|arrows]], and [[necronium bolts|bolts]] at level 70.
+** [[Bane crossbow]], [[off-hand bane crossbow|off-hand crossbow]], [[bane 2h crossbow|2h crossbow]], [[bane arrow|arrows]], and [[bane bolts|bolts]] at level 80.
+** [[Elder crossbow|Elder rune crossbow]], [[off-hand elder crossbow|off-hand crossbow]], [[elder 2h crossbow|2h crossbow]], [[elder rune arrow|arrows]], and [[elder rune bolts|bolts]] at level 90.
+** [[Eternal magic longbow]] and [[primal 2h crossbow]] at level 99.
+* [[Bane ammunition]] now functions similarly to [[jas dragonbane arrow]]s: it is now made by casting [[Tune Bane]] on [[bane arrows]]/[[bane bolts|bolts]] to tune into abyssalbane, basiliskbane, dragonbane, or wallasalkibane ammo.
+* Primal ammunition adjusted to be made like regular ammo:
+** [[Primal bolts (unf)]] are now made 50 per bar then finished with feathers (instead of making primal bolt tips (75 per bar) then attached to [[eternal magic headless shaft]]s; primal arrows are still made with eternal magic shafts)
+** Proficiency levelling benefits have been removed, but experience has been increased.
+* Several items renamed
+** Regular, oak, willow, maple, yew, magic, elder shieldbows renamed to corresponding longbow, including corresponding unstrung bow
+*** Shieldbow sight → [[Longbow sight]], plus sighted bows
+*** Doc's broken shieldbow → [[Doc's broken longbow]]
+*** Signed oak shieldbow → [[Signed oak longbow]]
+** All types of "arrow shaft" renamed "shaft", including:
+*** Arrow shaft → [[Shaft]]
+*** Headless arrow → [[Headless shaft]]
+*** Elder arrow shaft → [[Elder shaft]]
+*** Elder headless arrow → [[Elder headless shaft]]
+** Tuned bane bolts pluralised in line with other bolts
+** Barbbolt tips → [[barbed bolt tips]]
+** Comp ogre bow → [[ogre composite bow]], unstrung comp bow → [[unstrung ogre composite bow]]
+** Primal bolt tips → [[primal bolts (unf)]]
+** Tune banite ore scroll → [[Tune bane scroll]], Tune Banite → [[Tune Bane]]
+* In general, the [[disassemble#Item level|item level used by Disassemble for junk chance]] has been altered for unfinished fletching items to be equal to half of the level requirement, rounded down.
+
+[[Javelins]], [[darts]], [[Throwing knives]], and [[throwing axes]] were not considered as part of the rebalance.
+
+===Level adjustments===
+====Bows====
+{| class="wikitable align-right-2 align-right-3 align-right-4 align-right-5 align-right-6 align-right-7"
+! rowspan="2" | Item
+! colspan="2" | Fletching level
+! colspan="2" | Fletching XP
+! colspan="2" | Ranged
+|-
+! Before !! After
+! Before !! After
+! Before !! After
+|-
+! colspan="7" | Shortbows
+|-
+| {{plink|Shortbow}}
+| 1 || 1
+| 5 || 5
+| 1 || 1
+|-
+| {{plink|Oak shortbow}}
+| 20 || 10
+| 16.5 || 10
+| 10 || 10
+|-
+| {{plink|Willow shortbow}}
+| 35 || 20
+| 33 || 16.5
+| 20 || 20
+|-
+| {{plink|Maple shortbow}}
+| 50 || 40
+| 50 || 41.5
+| 30 || 40
+|-
+| {{plink|Acadia shortbow}}<br>Newly added
+| {{na|-}} || 50
+| {{na|-}} || 50
+| {{na|-}} || 50
+|-
+| {{plink|Yew shortbow}}
+| 65 || 70
+| 67.5 || 75
+| 40 || 70
+|-
+| {{plink|Magic shortbow}}
+| 80 || 80
+| 83 || 83.3
+| 50 || 80
+|-
+| {{plink|Elder shortbow}}
+| 90 || 90
+| 101.2 || 101.2
+| 60 || 90
+|-
+| {{plink|Eternal magic shortbow}}
+| 100 || 100
+| 90<br>50 || 90<br>50
+| 99 || 99
+|-
+! colspan="7" | Longbows
+|-
+| {{plink|Longbow}}
+| 1 || 5
+| 10 || 7.5
+| 1 || 1
+|-
+| {{plink|Oak longbow}}
+| 25 || 15
+| 25 || 14.7
+| 10 || 10
+|-
+| {{plink|Willow longbow}}
+| 40 || 25
+| 41.5 || 25
+| 20 || 20
+|-
+| {{plink|Maple longbow}}
+| 55 || 45
+| 58.2 || 46
+| 30 || 40
+|-
+| {{plink|Acadia longbow}}<br>Newly added
+| {{na|-}} || 55
+| {{na|-}} || 58.3
+| {{na|-}} || 50
+|-
+| {{plink|Yew longbow}}
+| 70 || 75
+| 75 || 80
+| 40 || 70
+|-
+| {{plink|Magic longbow}}
+| 85 || 85
+| 91.5 || 91.5
+| 50 || 80
+|-
+| {{plink|Elder longbow}}
+| 95 || 95
+| 116.4 || 116.4
+| 60 || 90
+|-
+| {{plink|Eternal magic longbow}}<ref group="note">Does not include upgrades like the [[Eternal magic shortbow Mk. 5]].</ref><br>Newly added
+| {{na|-}} || 105
+| {{na|-}} || 106<br>58.5
+| {{na|-}} || 99
+|-
+|}
+;Notes
+<references group="note"/>
+
+====Crossbows====
+The main-hand crossbow is shown in the table, but the changes also apply to off-hand and two-hand crossbows. The smithing level to make limbs is unchanged (i.e. it is still the base smithing level of the metal - rune is 50 smithing, orikalkum is 60, etc).
+{| class="wikitable align-right-4 align-right-5 align-right-6 align-right-7 align-right-8 align-right-9"
+! rowspan="2" | Item
+! colspan="2" | Wood
+! colspan="2" | Fletching level
+! colspan="2" | Fletching XP<ref group="note">Values provided are: stock fletching, attaching limbs to stock, and attaching crossbow string to unstrung crossbow.</ref>
+! colspan="2" | Ranged level
+|-
+! Before !! After
+! Before !! After
+! Before !! After
+! Before !! After
+|-
+| {{plink|Bronze crossbow}}
+| Wood || Wood
+| 9 || 3
+| 6<br>12<br>6 || 4<br>8<br>4
+| 1 || 1
+|-
+| {{plink|Iron crossbow}}
+| Willow || Oak
+| 39 || 13
+| 22<br>44<br>22 || 8<br>16<br>8
+| 10 || 10
+|-
+| {{plink|Blurite crossbow}}
+| Oak || Oak
+| 24 || 16
+| 16<br>32<br>16 || 8<br>16<br>27.9
+| 16 || 16
+|-
+| {{plink|Steel crossbow}}
+| Teak || Willow
+| 46 || 23
+| 27<br>54<br>27 || 14<br>28<br>14
+| 20 || 20
+|-
+| {{plink|Mithril crossbow}}
+| Maple || Teak
+| 54 || 33
+| 32<br>64<br>32 || 21<br>42<br>21
+| 30 || 30
+|-
+| {{plink|Adamant crossbow}}
+| Mahogany || Maple
+| 61 || 43
+| 41<br>82<br>41 || 29<br>58<br>29
+| 40 || 40
+|-
+| {{plink|Rune crossbow}}
+| Yew || Acadia
+| 69 || 53
+| 50<br>100<br>50 || 35.5<br>71<br>35.5
+| 50 || 50
+|-
+| {{plink|Dragon crossbow}}
+| Magic || Mahogany
+| 94 || 63
+| 100<br>200<br>100 || 43.5<br>200<br>100
+| 60 || 60
+|-
+| {{plink|Orikalkum crossbow}}<br>Newly added
+| {{na|-}} || Mahogany
+| {{na|-}} || 63
+| {{na|-}} || 43.5<br>87<br>43.5
+| {{na|-}} || 60
+|-
+| {{plink|Necronium crossbow}}<br>Newly added
+| {{na|-}} || Yew
+| {{na|-}} || 73
+| {{na|-}} || 51<br>102<br>51
+| {{na|-}} || 70
+|-
+| {{plink|Bane crossbow}}<br>Newly added
+| {{na|-}} || Magic
+| {{na|-}} || 83
+| {{na|-}} || 57<br>114<br>57
+| {{na|-}} || 80
+|-
+| {{plink|Elder crossbow|txt=Elder rune crossbow}}<br>Newly added
+| {{na|-}} || Elder
+| {{na|-}} || 93
+| {{na|-}} || 71.5<br>143<br>71.5
+| {{na|-}} || 90
+|-
+| {{plink|Primal crossbow}}<ref group="note">The [[primal 2h crossbow]] was added, which does not include upgrades like the [[primal crossbow Mk. 5]].</ref>
+| Eternal || Eternal
+| 103 || 103
+| 99 || 99
+|}
+;Notes
+<references group="note" />
+
+====Ammo====
+* The smithing level to make arrowheads/unfinished bolts is unchanged (i.e. it is still the base smithing level of the metal - rune is 50 smithing, orikalkum is 60, etc). The experience for smithing them has been significantly reduced (-27.5% for iron, scaling up to -50% for primal).
+* Broad arrows and bolts are unchanged.
+* [[Bane ammunition]], formerly made by using [[Tune Banite]] on monster remains to make [[dragonbane ore]], [[abyssalbane ore]], [[basiliskbane ore]], and [[wallasalkibane ore]] then made into bars then ammo, is now made by casting Tune Banite on [[bane bolts]]. This ammo can now be made without the Smithing requirement, as bane bolts are tradeable (though the requirement for [[ironmen]] has increased from 76 to 80).
+
+{| class="wikitable align-right-2 align-right-3 align-right-4 align-right-5 align-right-6 align-right-7"
+! rowspan="2" | Item
+! colspan="2" | Fletching
+! colspan="2" | Ranged
+! colspan="2" | XP per batch<ref group="note">15 arrows, 10 bolts</ref>
+|-
+! Before !! After
+! Before !! After
+! Before !! After
+|-
+! colspan="7" | Arrows
+|-
+| {{plink|Bronze arrow}}
+| 1 || 1
+| 1 || 1
+| 19.5 || 19.5
+|-
+| {{plink|Iron arrow}}
+| 15 || 10
+| 10 || 10
+| 37.5|| 37.5
+|-
+| {{plink|Steel arrow}}
+| 30 || 20
+| 20 || 20
+| 75 || 75
+|-
+| {{plink|Mithril arrow}}
+| 45 || 30
+| 30 || 30
+| 112.5 || 112.5
+|-
+| {{plink|Adamant arrow}}
+| 60 || 40
+| 40 || 40
+| 150 || 150
+|-
+| {{plink|Rune arrow}}
+| 75 || 50
+| 50 || 50
+| 187.5 || 187.5
+|-
+| {{plink|Orikalkum arrow}}
+| {{na|-}} || 60
+| {{na|-}} || 60
+| {{na|-}} || 225
+|-
+| {{plink|Necronium arrow}}
+| {{na|-}} || 70
+| {{na|-}} || 70
+| {{na|-}} || 243
+|-
+| {{plink|Bane arrow}}
+| {{na|-}} || 80
+| {{na|-}} || 80
+| {{na|-}} || 262.5
+|-
+| {{plink|Elder rune arrow}}
+| {{na|-}} || 90
+| {{na|-}} || 90
+| {{na|-}} || 280
+|-
+| {{plink|Primal arrow}}
+| 100 || 100
+| 99 || 99
+| 147 || 300
+|-
+! colspan="7" | Bolts
+|-
+| {{plink|Bronze bolts}}
+| 9 || 3
+| 1 || 1
+| 5 || 5
+|-
+| {{plink|Iron bolts}}
+| 39 || 13
+| 10 || 10
+| 15 || 15
+|-
+| {{plink|Steel bolts}}
+| 46 || 23
+| 20 || 20
+| 35 || 35
+|-
+| {{plink|Mithril bolts}}
+| 54 || 33
+| 30 || 30
+| 50 || 50
+|-
+| {{plink|Adamant bolts}}
+| 61 || 43
+| 40 || 40
+| 70 || 70
+|-
+| {{plink|Rune bolts}}
+| 69 || 53
+| 50 || 50
+| 100 || 100
+|-
+| {{plink|Orikalkum bolts}}<br>Newly added
+| {{na|-}} || 63
+| {{na|-}} || 60
+| {{na|-}} || 112
+|-
+| {{plink|Necronium bolts}}<br>Newly added
+| {{na|-}} || 73
+| {{na|-}} || 70
+| {{na|-}} || 125
+|-
+| {{plink|Bane bolts}}<br>Newly added
+| {{na|-}} || 83
+| {{na|-}} || 80
+| {{na|-}} || 137
+|-
+| {{plink|Elder rune bolts}}<br>Newly added
+| {{na|-}} || 93
+| {{na|-}} || 90
+| {{na|-}} || 150
+|-
+| {{plink|Primal bolts}}
+| 103 || 103
+| 99 || 99
+| 150 || 162
+|}
+
+;Notes
+<references group="note"/>
+
+==Agility==
+Following the [[2026 early-game rebalance|early-game rebalance]], the remaining agility courses were rebalanced (generally increasing experience).
+
+{| class="wikitable align-center-1 align-right-3 align-right-4 align-right-5 align-right-6 align-right-7"
+! rowspan="2" | Level
+! rowspan="2" | Course
+! colspan="2" | XP per lap
+! colspan="2" | XP per hour
+! rowspan="2" | XP change
+|-
+! Before !! After
+! Before !! After
+|-
+| 48
+| [[Ape Atoll Agility Course]]
+| 580  || 615
+| 46,400.0  || 49,200.0
+| +6%
+|-
+| 50
+| [[Anachronia Agility Course]] (novice)
+| 520  || 650
+| 37,440.0  || 46,800.0
+| +25%
+|-
+| 52
+| [[Wilderness Agility Course]]
+| 571  || 571
+| 51,390.0  || 51,390.0
+| {{na|±0%}}
+|-
+| 60
+| [[Werewolf Agility Course]]
+| 540  || 750
+| 43,200.0  || 60,000.0
+| +39%
+|-
+| 60
+| [[Bandos's Throne Room Agility Course]]
+| 380  || 585
+| 39,085.7  || 60,171.4
+| +54%
+|-
+| 65
+| [[Het's Oasis Agility Course]]
+| 2,045  || 2,045
+| 70,114.3  || 70,114.3
+| {{na|±0%}}
+|-
+| 70
+| [[Anachronia Agility Course]] (advanced)
+| 860  || 1,300
+| 51,600.0  || 78,000.0
+| +51%
+|-
+| 77
+| [[Hefin Agility Course]] (at level 77)
+| 704  || 1,200
+| 60,342.9  || 102,857.1
+| +70%
+|-
+| 80
+| [[Dorgesh-Kaan Agility Course]]
+| 2,375  || 5,500
+| 53,437.5  || 123,750.0
+| +132%
+|-
+| 82
+| [[Hefin Agility Course]] (at level 82)
+| 880  || 1,400
+| 75,428.6  || 120,000.0
+| +59%
+|-
+| 85
+| [[Gnome Stronghold Agility Course#Advanced course|Advanced Gnome Stronghold Agility Course]]
+| 725  || 1,800
+| 65,250.0  || 162,000.0
+| +148%
+|-
+| 85
+| [[Anachronia Agility Course]] (full course)
+| 20,040  || 28,000
+| 150,300.0  || 210,000.0
+| +40%
+|-
+| 87
+| [[Hefin Agility Course]] (at level 87)
+| 1,056  || 1,600
+| 90,514.3  || 137,142.9
+| +52%
+|-
+| 90
+| [[Barbarian Outpost Agility Course#Advanced course|Advanced Barbarian Outpost Agility Course]]
+| 753  || 2,000
+| 71,336.8  || 189,473.7
+| +166%
+|-
+| 92
+| [[Hefin Agility Course]] (at level 92)
+| 1,184  || 1,800
+| 101,485.7  || 154,285.7
+| +52%
+|-
+| 97
+| [[Hefin Agility Course]] (at level 97)
+| 1,328  || 2,000
+| 113,828.6  || 171,428.6
+| +51%
+|}
+
+==Divination==
+Following the [[2026 early-game rebalance|early-game rebalance]], the remaining energy types had the success chance increased. All energy types now start at 70% success chance (at the level requirement with no other bonuses).
+
+The below table shows the average success chance increase over the level range of the energy type.
+
+{| class="wikitable align-center-2 align-right-3"
+! Energy type
+! Level band
+! Success chance increase
+|-
+| {{plink|Gleaming energy|txt=Gleaming}}
+| 50-60
+| +4.0%
+|-
+| {{plink|Vibrant energy|txt=Vibrant}}
+| 60-70
+| +3.0%
+|-
+| {{plink|Lustrous energy|txt=Lustrous}}
+| 70-80
+| +2.0%
+|-
+| {{plink|Brilliant energy|txt=Brilliant}}
+| 80-85
+| +1.0%
+|-
+| {{plink|Radiant energy|txt=Radiant}}
+| 85-90
+| +1.0%
+|-
+| {{plink|Luminous energy|txt=Luminous}}
+| 90-95
+| +0.6%
+|-
+| {{plink|Incandescent energy|txt=Incandescent}}
+| 95-99
+| +0.5%
+|}
+
+==Combat==
+===God Wars Dungeons===
+[[God Wars Dungeon]] changes:
+* Killcount in the dungeon now functions like killcount in the [[Heart of Gielinor]]: it is no longer cleared when leaving the dungeon, and you can store up to 200 kills for entering boss rooms.
+* [[Soulstone]]s have been removed as they are no longer needed.
+
+[[Heart of Gielinor]] changes:
+* Maximum reputation reduced to 2,000
+* Drop-rate unlocks were removed; all players now receive the highest available drop rates.
+
+===Boss instances===
+Instance cost (in coins) removed from all [[boss instance]]s. Non-coins items are still required for the corresponding boss, i.e. [[Ascension Keystone]]s, [[Key to the Crossing|Keys to the Crossing]], and [[barrows totem]]s.
+
+===TzRek-Jad===
+[[TzRek-Jad]] is now a drop from [[TzTok-Jad]], [[TokHaar-Jad]], and [[TzekHaar-Jad]] (the [[tzhaar egg]]), instead of being purchased using [[zeal]] or [[thaler]].
+
+===Slayer===
+Increased the weighting for Vannaka to offer Sanguine Crawler tasks.
+
+===Drop chances===
+Several drop chances were adjusted (generally making them more common):
+{| class="wikitable"
+! Drop
+! Monster
+! Chance before
+! Chance after
+! Notes
+|-
+| {{plink|Dragon pickaxe}}
+| [[Chaos dwarf (Chaos Dwarf Battlefield)]]<br>[[Chaos dwarf hand cannoneer]]<br>[[Chaos dwogre]]
+| 1/5,000
+| 1/3,000
+| Now also affected by [[luck]]
+|-
+| {{plink|Dragon pickaxe}}
+| [[Chaos Giant]]
+| 1/10,000
+| 1/1,000
+| Now also affected by [[luck]]
+|-
+| {{plink|Vampyrism gloves}}
+| [[Sanguine crawler]]
+| 1/500 on slayer task<br>1/2,000 off-task
+| 1/200 on-task<br>1/1,000 off-task
+|
+|-
+| {{plink|Arcane sigil}}<br>{{plink|Divine sigil}}<br>{{plink|Elysian sigil}}<br>{{plink|Spectral sigil}}
+| [[Corporeal Beast]]
+| 1/512 of sigil drop, split to 2/5 spectral, 1/5 each of the others<br>Overall: spectral 1/1,280, others 1/2,560 each
+| 1/256 of sigil drop, split 1/4 each<br>Overall: 1/1,024 each
+|
+|-
+| {{plink|Linza the Disgraced's equipment|pic=Linza's helm}}
+| [[Linza the Disgraced]] ([[Barrows]])
+| 1/192
+| 1/96
+|
+|}
+
+==General changes==
+===Demonic skull===
+The [[demonic skull]] was removed. All existing demonic skulls were replaced with the purchase cost (550,000 coins).
+
+===Invention perks===
+Many purely negative invention perks were removed. Existing gizmos and augmented items with these perks had them automatically removed.
+
+The perks removed are:
+* {{perk link|Antitheism}}
+* {{perk link|Profane}}
+* {{perk link|Inaccurate}}
+* {{perk link|Junk Food}}
+* {{perk link|Undead Bait}}
+* {{perk link|Demon Bait}}
+* {{perk link|Dragon Bait}}
+* {{perk link|Cautious}}
+* {{perk link|Mediocrity}}
+* {{perk link|Fatiguing}}
+* {{perk link|Committed}}
+* {{perk link|Butterfingers}}
+* {{perk link|Blunted}}
+* {{perk link|Cheapskate}}
+* {{perk link|Confused}}
+
+===Dive===
+The [[dive]] ability is now unlocked with level 30 [[Agility]] instead of requiring the [[Succession]] quest.
+
+===Red and crystal sandstone===
+[[Red sandstone (rock)|Red sandstone]] and [[crystal-flecked sandstone (rock)|crystal-flecked sandstone]] rocks had their mining hitpoints reduced by 50. The Sophanem sandstone rock (requiring [[Elite Desert achievements]]) and the Meilyr crystal-flecked sandstone rock (requiring 115 Dungeoneering) had their hitpoints reduced by an additional 50.
+
+===Harps===
+[[Harmonic dust]] from [[harp]]s has been increased by 40%.{{fact|success chance?}}
+
+===Gem bag===
+The [[upgraded gem bag]] and [[artificer's measure]] can now hold up to 100 of each gem, and can hold [[uncut jade]], [[uncut opal]], and [[uncut red topaz]]. They can also be filled with noted gems.
+
+===Luck===
+[[Luck]] now applies to:
+* [[Dragon pickaxe]] drops from the [[Chaos Dwarf Battlefield]] and [[Chaos Giant]]s
+* Unchecked dinosaur eggs from [[dinosaurs (Slayer assignment)|dinosaurs]]{{fact|also BGH?}}
+* [[Gout tuber]] spawn chance in [[Tai Bwo Wannai Cleanup]]
+* Messaging fixed for:
+** [[Off-hand khopesh of the Kharidian]] from [[Shifting Tombs]]
+* [[Seren symbol]] pieces from [[Prifddinas]] pickpocketing
+
+{{Skill reworks and expansions}}
+[[Category:Update overviews]]

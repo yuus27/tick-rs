@@ -1,0 +1,25 @@
+--- Sinkholes @ 37290384 (2026-11-23T18:15:30Z)
++++ Sinkholes @ 37363736 (2026-12-24T16:43:40Z)
+@@ -235,7 +235,7 @@
+ 
+ ==Strategy==
+ * Make sure to get at least one of every resource turned in. The prizes give experience based on #/3 of variety of resources as well as Dungeoneering level. For example, only turning in ores and combat totems gives 66% as much as turning in all three objectives. (It is still possible to get completion credit even if the quota is met, though points are not given)
+-* Ranged or magic is recommended to reach monsters faster. [[Ricochet]] and [[Chain]] are extremely effective. [[Bombardment]] and especially [[Fragmentation Shot]] may also help in the unique rooms with strong monsters.
++* Ranged or magic is recommended to reach monsters faster. [[Ricochet]] and [[Chain]] are extremely effective. [[Bombardment]] may also help in the unique rooms with strong monsters.
+ * Without competition, try prioritising long-ranged monsters, as this allows melee monsters to walk closer for easier totem collection. With competition - especially against melee players - killing melee monsters first would be better.
+ * Combat totems are visible only to the player who killed the monster for a short time. Always prioritise killing monsters over picking up combat totems.
+ * Avoid fighting higher level monsters - just run past them. Every monster can only drop one totem. As well, a single multi-target attack can kill several low level monsters, while higher levelled ones will merely be injured. However, players with 90+ in combat stats may find killing them worth the relatively short time.
+@@ -249,11 +249,11 @@
+ * In terms of experience given, there is about 10% difference between small and medium, 25% between small and large, and nearly double going from small to huge. However, small plus medium (from meerkats) gives more experience than a single huge.
+ 
+ ===Strategy for cards===
+-* Know which cards to prioritise. Thieving locust, reversing phoenix and trading leech are good for higher ranks, while titan and trading mantis are good for lower ranks.
++* Know which cards to prioritise. Thieving locust, reversing phoenix, and trading leech are good for higher ranks, while titan and trading mantis are good for lower ranks.
+ * Meerkats are generally the most powerful card, but in rare situations it might cause a loss. If the player is the fifth ranked, using meerkats would almost certainly lead to their chest taken by leech or locust. If the player is the fifth ranked and get a large lamp, a titan may be a better bet.
+ * Cards can be deleted even in the treasure room. High ranked players with five cards may want to delete a card so that the extra card effect of meerkats can be taken advantage of. The player ranked first gets an extra card immediately - the fifth card must be deleted '''before''' entering the treasure room.
+ * Avoid picking up duplicates. Deleting cards can take precious time.
+-* To collect cards quickly, explore or kill monsters. It is possible to acquire cards through resource gathering but the majority of them are found underneath exploratory totems or through combat.
++* To collect cards quickly, explore or kill monsters. It is possible to acquire cards through resource gathering, but the majority of them are found underneath exploratory totems or through combat.
+ :{| class="wikitable"
+ |-
+ !Item

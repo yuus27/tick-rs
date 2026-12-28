@@ -1,0 +1,181 @@
+{{Havenhythe content}}
+{{Infobox Location
+|name = Wendlewick fish farm
+|image = Wendlewick fish farm.png
+|release = [[23 March]] [[2026]]
+|update = Havenhythe Out Now
+|location = [[Havenhythe]]
+|leagueRegion = Havenhythe
+|members = Yes
+|teleport = 
+|music = 
+|banks = 
+|shops = 
+|map = {{Map|x=4074|y=3294|mapID=28|mtype=square|r=10}}
+}}
+'''Wendlewick fish farm''' is located on the docks west of [[Wendlewick]]. It allows to cultivate batches of [[lobster]]s, [[swordfish]], [[shark]]s, and [[giant crayfish]] in a more active [[Fishing]] method, requiring the player to manage up to four pools by feeding fish, cleaning the water, and preventing algae growth. In exchange, the players can harvest more fish and gain more experience than at traditional spots. To begin training here you must talk to [[Banker Nathan|Nathan the Banker]] in [[Wendlewick]], and partial completion of his achievement [[Trader Woes]].
+
+== Requirements ==
+
+* {{Skillreq|Fishing|45}} {{Not boostable}}
+* {{Skillreq|Farming|25}}
+* [[Trader Woes]]
+
+==Getting there==
+* Use the [[Wendlewick lodestone]], the [[Wendlewick Teleport]], or the [[Wendlewick teleport (item)]]. Then, run west.
+* Run south from the dock [[Captain Lorris]] brings players from [[Port Sarim]].
+* Run west from the [[Canoe station (Havenhythe)|canoe station]] stop {{Chat options|1 Wendlewick (Burnt Lobster Tavern)}} if coming from another canoe station.
+
+==Fish Farm pools==
+The [[lobster pool]] is repaired by default during the tutorial with [[Maya]]. In order to unlock the other three farm pools, the player must repair the existing broken nets. A [[plank box]] from the [[Construction Contracts Rewards Store]] can be used to bring all the necessary planks to the docks in one trip. Repairing the nets has the following requirements:
+
+{| class="wikitable lighttable sticky-header align-center-2 align-center-3 align-center-5"
+! colspan= | Pool
+! {{sc|Fishing}} level{{Not boostable}}
+! {{sc|Construction}} level
+! Materials required
+! {{sc|Construction}} XP
+|-
+| {{plink|Swordfish pool|pic=Raw swordfish}}
+| 55
+| 50
+| {{plink amount|Big fishing net|1}}<br>{{plink amount|Acadia plank|10}}<br>{{plink amount|Steel nails|75}}
+| 2,000
+|-
+| {{plink|Shark pool|pic=Raw shark}}
+| 79
+| 70
+| {{plink amount|Big fishing net|1}}<br>{{plink amount|Yew plank|10}}<br>{{plink amount|Adamant nails|75}}
+| 4,000
+|-
+| {{plink|Giant crayfish pool|pic=Raw giant crayfish}}
+| 84
+| 80
+| {{plink amount|Big fishing net|1}}<br>{{plink amount|Magic plank|10}}<br>{{plink amount|Rune nails|75}}<br>{{plink amount|Bolt of cloth|5}}
+| 6,000
+|}
+
+The nails may not be replaced with nails of a different type.
+
+Once the pools have been successfully built, they can be populated with raw fish for that pool. Each pool requires a different amount of fish to populate it: 10 [[raw lobster]]s, 10 [[raw swordfish]], 8 [[raw shark]]s, and 6 [[raw giant crayfish]]. The food that can be added to the food hatch for each pond can be any raw fish of a lower tier than the one in the pond (e.g., swordfish are caught at level 50 Fishing, so any fish requiring a Fishing level of less than 50 can be used to feed them). [[Magnetic minnow]]s cannot be used as fish feed. Each food hatch can hold 100 food, but only 10 are consumed per operation of the food dispenser controls.
+
+Once the controls have been activated, all populated and fed pools will begin multiplying fish within, but [[algae]] blooms will begin to appear. These must be cleared to prevent the fish in each pool from dying off. [[Clam]]s, which are stackable and can be collected in lots of 50 at the [[crate o' clams]] on the West side of the farm, must be thrown at each algae bloom to remove it.
+
+When the timer above an active pool completes, the fish will be available to collect until the pool is depleted, whereupon a final clam will need to be used to clean the empty pool and allow it to be repopulated.
+
+The maximum number of fish that can be generated in each pool is 60 lobster, 50 swordfish, 40 shark, and 36 giant crayfish. Deducting the fish added at the start to populate the pool, this represents a maximum yield of 50 lobster, 40 swordfish, 32 shark and 30 giant crayfish per run. Usual fishing boosts such as the [[Fortune]] perk or the [[fury shark outfit]] can increase yield above this limit.
+
+{| class="wikitable"
+! colspan="2" | Fish farm pool
+! {{sc|Fishing}}
+! Fish required<br>to populate
+! Fish<br>generated
+! Maximum<br>yield
+! {{scm|Fishing}} XP<br>per catch
+! {{scm|Fishing}} XP<br>per hour
+|-
+| {{plinkt|Lobster pool|pic=Raw lobster}}
+| 45
+| 10
+| 60
+| 50
+| 110
+| 66,000
+|-
+| {{plinkt|Swordfish pool|pic=Raw swordfish}}
+| 55
+| 10
+| 50
+| 40
+| 160
+| 110,000{{efn|Assuming both lobster and swordfish pools simultaneously.}}
+|-
+| {{plinkt|Shark pool|pic=Raw shark}}
+| 79
+| 8
+| 40
+| 32
+| 350
+| 200,000{{Efn|''Needs confirmation''|name=confirmation}}
+|-
+| {{plinkt|Giant crayfish pool|pic=Raw giant crayfish}}
+| 84
+| 6
+| 36
+| 30
+| 460
+| 250,000{{Efn|name=confirmation}}
+|}
+{{Notelist}}
+
+Maya offers a free service to exchange certain raw fish for their respective [[Note|banknotes]]. Maya also exchanges those banknotes back to raw fish, at a cost of 10% of the banknote value. Initially, this service is only offered for [[raw tuna]] (which is a low enough level to be used as food in all four pools) and raw lobster. Once the player has caught 250 of the fish from any of the other pools, Maya will also exchange the fish from that pool. Fish that are consumed by a shark outfit are not counted towards the 250.
+
+Therefore, once all banknote services have been unlocked, it is possible to continue fishing in this area without needing to bank, by bringing a large stack of raw tuna banknotes, paying to convert to raw tuna and adding to the food hatches, running the farm and collecting the fish, repopulating the farm with some of the fish caught, and then converting the excess to banknotes at no cost. Until that point, the closest place to bank caught fish is the deposit box next to the fishing shop, which has a right-click 'Deposit all fish' option. If players wish to avoid the 10% fee for un-noting raw fish banknotes, there are Net/Bait fishing spots just to the east of the fish farm where [[raw shrimps]] and [[raw anchovies]] may be caught and used as food for all four pools instead.
+
+It is possible to get [[fishing notes]] from fishing at any pool here.
+
+==Strategy==
+Tips:
+* Having more pools active per run will grant the [[Pool Synergy]] buff, allowing pools to populate faster.
+* It is advised to unlock the noting service for the fish types you're planning to aim for in the long run by utilising [[Sign of the porter|porters]]. After the initial 250 have been caught, players may note them through [[Maya]].
+* [[Fury shark outfit]], augmented fishing tool ([[augmented dragon harpoon]] or [[fishing rod-o-matic]]) with [[Fortune]] and [[Imp Souled]], [[Fishing cape]] and the [[granite lobster]] familiar will improve the yield. The latter also forages raw sharks and raw swordfish, which can be used to populate the pools. [[Furnace (perk)|Furnace]] will grant triple experience when it activates while fishing from pools despite only consuming one of the two fish caught.
+* [[Surge]] and [[Escape]] abilities can be used to reduce downtime. [[Dive]] or [[Bladed Dive]] are also suggested to use here as they significantly improve the speed at which you can remove algae. It is also possible to dive through the pools diagonally.
+* Fishing from the shark pool while under the effect of [[juju fishing potion]] (or the [[Perfect juju fishing potion|perfect variant]], as well as [[perfect plus potion]]) will yield [[raw baron shark]]s. It is suggested to utilise them, especially for Ironman Mode players, as baron sharks provide the highest-healing among any of the food that can be caught here at 2500 with giant crayfish being the runner up at 2150.
+* Ironmen can consider using [[Managing Miscellania]] to stock up on raw tuna to bait the lobster pool, then use the lobster pool to bait subsequent pools. By not needing to fish at the shrimp spot, you can increase your xp rates by 25%.
+
+Start by bringing a stack of raw tuna to the fish farm and 10 unnoted fish of all the fish you can fish from the pools. Bank if needed if you're filling up 3 or 4 pools. Use Maya to unnote your tuna and fill the food hatches. If you're an ironmen or otherwise unable to get raw tuna quickly, it is advised to only fill up the lobster food hatch with tuna, and use the fished lobster to fill up the subsequent food hatches. If this applies to you, you can start by only putting 10 tuna in swordfish and above.
+
+Once the food hatches are filled (either all filled or only lobster filled with 10 in the rest) and the pools are populated, take as many clams you need from the crate of clams.
+
+Head to the center to operate the food dispenser to start the pools. Run around the pools clearing all the algae with your clams. Start fishing immediately from pools that are done (presumably lobster first), only stopping to clear an algae. If you're using lobster to fill the food hatches from now on, every 10 you fish should be immediately deposited into a food hatch, otherwise you can just note a full inventory of lobsters. Use 10 lobsters that you just fished to re-populate the pool
+
+Then, start on the next pool, fish and note all but 10 of them to re-populate. Once all pools have been fished and re-populated, repeat the process.
+
+==Achievements==
+* {{Achievement|Maya Use Your Fish Farm?}}
+* {{Achievement|Maximum Carpacity}}
+* {{Achievement|Maximum Poolpulation}}
+* {{Achievement|Maximum Effishiency}}
+* {{Achievement|Like Farming Fish in a Pool - Swordfish}}
+* {{Achievement|Like Farming Fish in a Pool - Shark}}
+* {{Achievement|Like Farming Fish in a Pool - Giant Crayfish}}
+
+==Transcript==
+{{Hastranscript}}
+
+==Gallery==
+<gallery mode="packed" heights="150">
+File:The Roadmap That Changes RuneScape Forever (20) update image.jpg|Fish farm
+File:Our Biggest Area Expansion Yet (33) update image.jpg|Fish farm
+</gallery>
+
+==Update history==
+{{UH|
+* {{UL|type=patch|update=Graphical Rendering, Boss Rates & More!|date=26 May 2026}}
+** Fixed inconsistencies in skill level requirements for Barbarian Fishing on the Fishing Farm, which prevented players from successfully catching swordfish and sharks with bare-handed fishing toggled on.
+
+* {{UL|type=patch|update=Game Jam QoL, Simpler Enrage Scaling & More!|date=20 April 2026}}
+** Players can now use fish on food hatches to specifically only add the fish (or algae) of the used type to the food hatch.
+** Fish Farm XP yield per catch has been adjusted for each fish type.
+** Pools on the Fish Farm now generate more fish per run.
+** Required number of fish to start farming the swordfish pool has been increased.
+** Players are now informed that Maya will note/unnote more types of fish.
+** Added a buff icon explaining the Pool Synergy effect.
+
+* {{UL|type=patch|update=April Patch Week|date=7 April 2026}}
+** The fish farm's tooltip on the [[world map]] has been updated to include [[raw great white shark]] at level 80 Fishing.
+** Maya will now also note [[raw great white shark]]s and [[raw baron shark]]s.
+
+* {{UL|type=patch|update=Blooming Burrow Returns!|date=30 March 2026}}
+** Adjusted the size of fish pool clickboxes in the Fish Farm to be easier to use.
+
+* {{UL|type=hotfix|date=24 March 2026}}
+** Fish caught using porter effects at the Fish Farm will now correctly count towards related achievements.
+
+* {{UL|type=update|update=Havenhythe Out Now|date=23 March 2026}}
+** Added to game.
+}}
+
+{{Fishing spots}}
+{{Wendlewick}}
+{{Havenhythe}}

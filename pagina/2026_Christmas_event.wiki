@@ -1,0 +1,193 @@
+{{Infobox Event
+|name = 2026 Christmas event
+|image = The Week Ahead- Christmas Village is Back! (1) update image.png
+|release = [[8 December]] [[2026]]
+|update = The Week Ahead: Christmas Village is Back!
+|end = [[3 January]] [[2027]]
+|endupdate =
+|reward = <small>N/A</small>
+|quest = [[Holiday Chicanery]]
+|preceded = 2025 Christmas event
+|precededyear = 2025
+}}
+[[File:Christmas sprite.png|left]]
+[[File:Community (Christmas Village).png|left]]
+The '''2026 Christmas event''' is the [[Christmas event]] for [[2026]]. It runs from [[8 December]] [[2026]] until 23:59 [[game time]] on [[3 January]] [[2027]].
+
+The event takes place in the [[Christmas Village]] in the [[Land of Snow]], accessible through the portal at the [[Grand Exchange]].
+
+==Seasonal quests==
+Four seasonal quests are available in the Christmas Village quest series.
+
+===It's Snow Bother===
+{{main|It's Snow Bother}}
+''It's Snow Bother'' is the returning seasonal quest originally released in 2023.
+
+===A Christmas Reunion===
+{{main|A Christmas Reunion}}
+''A Christmas Reunion'' is the returning seasonal quest originally released in 2024.
+
+===Cold Front===
+{{main|Cold Front}}
+''Cold Front'' is the returning seasonal quest originally released in 2025.
+
+===Holiday Chicanery===
+{{main|Holiday Chicanery}}
+''Holiday Chicanery'' is the new seasonal quest for 2026. Players assist Angelo the snow imp with a problem involving the naughty list.
+
+==Angelo's Present Delivery==
+Following Holiday Chicanery, members receive ten presents daily from Angelo to distribute to other players. Unused allocations accumulate. 
+
+Every ten deliveries grants a Christmas present from Angelo and an opportunity to obtain a [[white Santa hat]]. The hat is guaranteed after 150 deliveries.{{CiteNews|author=The RuneScape Team|url=https://rs.runescape.com/news/19758-the-week-ahead-christmas-village-is-back|title=The Week Ahead: Christmas Village is Back!|newsdate=8 December 2026|name=Christmas2026}} 
+
+==Letters to Santa==
+Village skilling provides one letter daily. Posting a letter grants one Nice Point. Missed letters are purchasable using Christmas spirit.
+
+===Nice Points===
+Nice Points determine eligibility for Santa's weekly rewards and the chance of receiving a [[black partyhat]].{{NamedRef|Christmas2026}}
+
+===Santa's Lodge===
+Santa visits his lodge between 20:00 and 22:00 game time on the following dates:
+
+* [[13 December]] [[2026]]
+** Rewards [[peppermint outfit]], [[Winter Hat (red and white)]], [[Cosy Pyjamas (Trees)]], [[Cosy Pyjamas (Plaid)]] and [[Cosy Slippers (Zuk)]] for players who did not have them unlocked, as well as the new [[Cosy Bobble Hat (Christmas)]] override.
+* [[20 December]] [[2026]]
+** Rewards [[Winter Scarf (red and white)]], [[Cosy Pyjamas (Snowflakes)]], [[Cosy Slippers (Plain)]] and [[Cosy Slippers (Plaid)]] for players who did not have them unlocked, as well as the new [[Cosy Scarf (Christmas)]] override.
+* [[27 December]] [[2026]]
+** Rewards new [[Cosy Mittens (Christmas)]] override.
+
+The weekly rewards include new cosy clothing cosmetics.
+
+==Seasonal skilling activities==
+The activities use level-dependent experience tiers instead of the scaling experience used in previous events.
+
+===Fishing===
+Four ice-fishing pools provide frozen shrimp, trout, swordfish and shark. When deposited into one of the two [[Barrel of fish (Christmas Village)|barrels of fish]] the player is awarded [[Christmas spirit]] for each fish. 
+
+{| class="wikitable sortable"
+!Spot
+!Level
+!XP
+!Christmas Spirit
+|-
+|Icy Shrimp
+|1
+|15
+|15
+|-
+|Icy Trout
+|20
+|50
+|16
+|-
+|Icy Swordfish
+|50
+|100
+|17
+|-
+|Icy Shark
+|76
+|110
+|18
+|}
+
+===Woodcutting===
+Players gather logs from fir trees and hearty fir trees. Split logs supply other village activities.
+
+===Fletching===
+Players produce progressively larger snowballs, culminating in snowglobes used to finish snowmen.
+
+===Crafting===
+Split logs are used to manufacture marionettes, which can subsequently be enchanted at higher levels.
+
+===Construction===
+Dec the snow imp exchanges split logs for unfinished decorations and unfinished fancy decorations, which players complete and hand in.
+
+==Christmas spirit==
+[[Christmas spirit]] can now also be obtained outside the Christmas Village.
+
+===Christmas Spirit Shop===
+Prices of returning rewards have been reduced. New additions include:
+
+* Santa's Lodge Sign
+* Violet's Christmas Tree
+* Snowmen
+* Snowy Fir Tree
+* Wintumber Tree (2006)
+* Christmas Jumper (Yak)
+
+==Advent Calendar==
+{{main|Advent Calendar (2026)}}
+The calendar offers daily rewards from 1 to 24 December.
+
+==Christmas presents==
+Presents obtained through the Advent Calendar and Angelo's deliveries may contain rare rewards, including:
+
+* [[Aurora Santa hat]]
+* [[Festive aurora Santa hat]]
+* [[Aurora dye]]
+* [[Purple Santa hat]]
+* [[Yellow Santa hat]]
+* [[Blue Santa hat]]
+* [[Pink Santa hat]]
+* [[Green Santa hat]]
+
+==Festive caskets==
+Hard, elite, and master [[clue scroll]]s award [[festive reward casket]]s during the event. These may contain [[aurora dye]].{{NamedRef|Christmas2026}}
+
+==Winter Weeks==
+{{Main|Winter Weeks (2026)}}
+Four sets of temporary bonuses are available throughout the event.
+
+===Week 1: Combat===
+The combat week runs from 8 to 13 December.
+
+* Players may choose between two assignments when receiving a new Slayer task.
+* Slayer point rewards are doubled.
+* Tier 4 luck remains active throughout the week.
+* Charm drops contain one additional charm.
+
+These bonuses are unavailable to Ironmen.
+
+===Week 2: Skilling===
+The skilling week runs from 14 to 20 December.
+
+* Gathering skills have a 10% chance of yielding an extra resource.
+* Artisan skills have a 10% chance of conserving resources or doubling products.
+* Agility course completion experience is increased by 50%.
+* Pickpocketing success chance is increased by 20%.
+
+These bonuses are unavailable to Ironmen.
+
+===Week 3: Bossing===
+The bossing week runs from 21 to 27 December.
+
+* Players may select their Soul Reaper assignment.
+* Reaper point rewards are doubled.
+* Elder overload cauldrons are available at War's Retreat.
+* Deaths are safe for members and free for non-members.
+
+The first three bonuses are unavailable to Ironmen.
+
+===Week 4: Clue Scrolls===
+The clue scroll week runs from 28 December 2026 to 3 January 2027.
+
+* One additional free clue reward reroll is available each day.
+* Clue acquisition chance from drops and pickpocketing is increased by 10%.
+* Treasure Trail point rewards are increased by 50%.
+
+These bonuses are unavailable to Ironmen.
+
+==See also==
+* [[Christmas Village]]
+* [[Christmas event]]
+* [[2025 Christmas event]]
+* [[Advent Calendar]]
+* [[Winter Weeks]]
+
+==References==
+{{Reflist}}
+
+{{2026 Christmas event}}
+{{Christmas Village}}
+{{Events}}

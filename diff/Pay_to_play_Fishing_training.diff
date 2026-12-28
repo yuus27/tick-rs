@@ -1,0 +1,31 @@
+--- Pay-to-play Fishing training @ 37333864 (2026-12-08T21:20:12Z)
++++ Pay-to-play Fishing training @ 37359783 (2026-12-21T00:43:07Z)
+@@ -4,7 +4,8 @@
+ [[File:Fishing.png|left]]
+ This guide describes the most effective pay-to-play methods to train the [[Fishing]] skill. The experience rate estimates in this guide do not incorporate the use of any experience boosting items or bonus experience. They also assume that players do not bank the raw fish that they catch. Banking fish decreases the amount of experience players can gain per hour and, as most raw fish are not very valuable, is usually not worth the time taken from Fishing training. Players using the Evolution of Combat mode can drop raw fish by adding the raw fish to their [[action bar]] and pressing the associated keybind to drop the fish. As opposed to dropping items directly from the inventory using their right-click drop option, dropping raw fish via the action bar does not interrupt fishing.
+ 
+-Fishing is a gathering skill which involves catching [[Fish|raw fish]] at [[fishing spots]]. Fishing requires a range of tools such as [[crayfish cages]] and [[fishing rods]], most of which are already stored in a player's [[tool belt]] when their account is created. Catching some kinds of fish also requires players to use various types of bait, one of which is used up each time that a fish is caught. Levelling up the Fishing skill increases the rate at which players catch fish and gain experience while fishing.
++Fishing is a gathering skill which involves catching [[Fish|raw fish]] at [[fishing spot]]s. Fishing requires a range of tools such as [[crayfish cage]]s and [[fishing rod]]s, most of which can be bought from [[fishing shops]]. Players can add these tools to their [[tool belt]] by right-clicking them and selecting "Add to tool belt", so that they do not take up backpack space<ref>Before the [[Update:December 2nd Mega-Patch Notes|December 2nd Mega-Patch]] on [[2 December]] [[2026]], most tools were added to the tool belt automatically, so most older accounts already have them.</ref>. Catching some kinds of fish also requires players to use various types of bait, one of which is used up each time that a fish is caught. Levelling up the Fishing skill increases the rate at which players catch fish and gain experience while fishing.
++
+ 
+ ==Methods==
+ ===Summary===
+@@ -68,7 +69,7 @@
+ 
+ ===Levels 1-20===
+ [[File:Raw crayfish detail.png|right|60px]]
+-At level 1 Fishing players should begin catching [[raw crayfish]]. Fishing crayfish gives around 11,500 Fishing experience an hour between levels 1 and 20 Fishing. Assuming a player has no previous experience in the Fishing skill, they should be able to achieve these levels in around 23 minutes. Locations to catch crayfish include east of [[Lumbridge Church]] and along the northern shore of the lake in [[Taverley]], near [[Nicholas Angle]]. No bait is required when catching crayfish.
++At level 1 Fishing players should begin catching [[raw crayfish]]. Fishing crayfish gives around 11,500 Fishing experience an hour between levels 1 and 20 Fishing. Assuming a player has no previous experience in the Fishing skill, they should be able to achieve these levels in around 23 minutes. Locations to catch crayfish include east of [[Lumbridge Church]] and along the northern shore of the lake in [[Taverley]]. No bait is required when catching crayfish.
+ {{clear}}
+ 
+ ===Levels 20-70===
+@@ -480,5 +481,8 @@
+ }}
+ |}
+ 
++==Notes==
++{{Reflist}}
++
+ {{Training guides}}
+ [[Category:Fishing]]
+\ No newline at end of file

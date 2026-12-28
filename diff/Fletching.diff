@@ -1,0 +1,22 @@
+--- Fletching @ 37345101 (2026-12-15T20:06:05Z)
++++ Fletching @ 37366603 (2026-12-28T06:01:00Z)
+@@ -38,7 +38,7 @@
+ ! Notes
+ |-
+ | {{plinkt|Knife}}
+-| Knives are used to whittle wood into unstrung bows/crossbows or shafts. Every player has a knife on their [[tool belt]].
++| Knives are used to whittle wood into unstrung bows/crossbows or shafts. Can be added to the [[tool belt]].
+ |-
+ | {{plinkt|Beaver|pic=Beaver pouch}} (members only)
+ | The beaver acts as a knife (for fletching '''only'''). To fletch with a beaver you use your log on your beaver. You will need 33 [[Summoning]] to summon this familiar.
+@@ -66,6 +66,10 @@
+ |-
+ | {{plinkt|Amulet of Offerings}}
+ | The Amulet of Offerings is an [[Items|item]] rewarded upon completion of the [[Ode of the Devourer]] quest. Wearing it grants a [[passive effect]] called ''Artisan's Acolyte'', providing a 3% bonus to any [[Crafting]] and [[Fletching]] experience gained, which stacks with the [[Artisan's outfit|artisan's]] and [[fletcher's outfit]]s, respectively.
++|-
++| {{plinkp|Fletching cape}} {{plinkp|Fletching master cape}}
++| [[Fletching cape]] & [[Fletching master cape]]
++|The fletching capes when worn provide a 0.75% chance to make extra bolts, arrows, and darts. This effect stacks additively with other benefits. Experience is awarded for making extra ammunition.
+ |}
+ 
+ ===Making weapons===

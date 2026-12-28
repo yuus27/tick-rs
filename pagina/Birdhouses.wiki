@@ -1,0 +1,281 @@
+{{Havenhythe content}}
+{{External|os=Bird house trapping}}
+'''Birdhouses''' are a [[Hunter]] training method found in [[Havenhythe]]. It involves placing birdhouses in [[Birdhouse plot|birdhouse plots]], adding [[seeds]], then waiting for the birdhouses to passively fill with birds. Once the time has passed, the player can empty the birdhouses for Hunter XP and rewards including [[bird's nests]], [[feather|feathers]], and [[raw bird meat]].
+
+==Birdhouses==
+Birdhouses are made using the [[Crafting]] and [[Fletching]] skills, requiring [[Logs (type)#Core logs|logs]] and a piece of [[clockwork]] to craft. The birdhouse can then be placed in a birdhouse plot. The amount of seeds that need to be added to a birdhouse and the time it takes for the trap to be ready to empty is dependent on the tier of logs used when crafting the birdhouse.
+
+When Birdhouses are still in their Wait Time, they are considered an active trap and counts towards your trap limit, which is 2 at lvl 1-29, 3 at 30-59, 4 at 60-79 and 5 at 80+, with the [[Volcanic trapper outfit|Volcanic Trapper Outfit]] providing 1 more. Once the Wait Time is finished, they no longer count towards your trap limit. Birdhouses are designed such that you unlock a new birdhouse with 15 seconds longer Wait Time the level after you unlock a new max trap.
+
+All birdhouses require level 10 Fletching to craft. Players without the skill requirements to craft the birdhouses can still place them by purchasing from other players or from the [[Grand Exchange]], as long as they have the required Hunter level. The below rates assume 220 Birdhouses per hour, but up to 240 is possible with precise play.
+
+{| class="wikitable align-center-1 align-center-4 align-center-5 align-center-6 align-center-7 align-center-8
+
+! {{Skill clickpic|Hunter}}<br>level
+! Birdhouse
+! Logs
+! {{Skill clickpic|Crafting}}<br>level
+! # seeds
+! Wait time (seconds)
+! {{Skill clickpic|Hunter}}<br>XP
+! {{Skill clickpic|Hunter}}<br>Baseline XP/hr
+|-
+| 5
+| {{plink|Birdhouse|txt=Regular}}
+| {{plink|Logs}}
+| 5
+| 1
+| 30
+| 35
+| 7,700
+|-
+| 11
+| {{plink|Oak birdhouse|txt=Oak}}
+| {{plink|Oak logs}}
+| 10
+| 1
+| 30
+| 85
+| 18,700
+|-
+| 21
+| {{plink|Willow birdhouse|txt=Willow}}
+| {{plink|Willow logs}}
+| 20
+| 1
+| 30
+| 188
+| 41,360
+|-
+| 31
+| {{plink|Teak birdhouse|txt=Teak}}
+| {{plink|Teak logs}}
+| 30
+| 2
+| 45
+| 258
+| 56,760
+|-
+| 41
+| {{plink|Maple birdhouse|txt=Maple}}
+| {{plink|Maple logs}}
+| 40
+| 2
+| 45
+| 355
+| 78,100
+|-
+| 51
+| {{plink|Acadia birdhouse|txt=Acadia}}
+| {{plink|Acadia logs}}
+| 50
+| 2
+| 45
+| 495
+| 108,900
+|-
+| 61
+| {{plink|Mahogany birdhouse|txt=Mahogany}}
+| {{plink|Mahogany logs}}
+| 60
+| 3
+| 60
+| 675
+| 148,500
+|-
+| 71
+| {{plink|Yew birdhouse|txt=Yew}}
+| {{plink|Yew logs}}
+| 70
+| 3
+| 60
+| 888
+| 195,360
+|-
+| 81
+| {{plink|Magic birdhouse|txt=Magic}}
+| {{plink|Magic logs}}
+| 80
+| 4
+| 75
+| 1190
+| 261,800
+|-
+| 91
+| {{plink|Elder birdhouse|txt=Elder}}
+| {{plink|Elder logs}}
+| 90
+| 4
+| 75
+| 1688
+| 371,360
+|-
+| 101
+| {{plink|Eternal birdhouse|txt=Eternal magic}}
+| {{plink|Eternal magic logs}}
+| 100
+| 4
+| 75
+| 2250
+| 495,000
+|}
+
+==Strategy==
+For Regular, Oak and Willow Trees, your aim will be to use two plots with 30 seconds per lap. Using the plots at [[Shrine of Inanna]] and the plot immediately south of the [[Fairy ring|Fairy Ring]] (B K S) is easiest, but will require you to spend time banking occasionally, and ideally return through fairy ring. Using the plots at [[Dalia's Tree Nursery]] and next to the [[Groundskeeper (Wendlewick)|Groundskeeper]] provides easy access to a bank (after [[Trader Woes]] is complete), but requires more precise clicks and movements as well as both Dive and Surge. Alternatively, use the plot at Groundskeeper and the westernmost [[Marigold Farm]] plot, still banking at Dalia's Tree Nursery.
+
+For Teak, Maple and Acadia your aim is to use three plots with 45 seconds per lap. This is doable both at Shrine of Inanna and Marigold Farm, players with access to Fairy Ring will probably have the quickest banking time at Shrine of Inanna. Players can also use the same two plots as the previous birdhouses, while also adding in the one at Dalia's Tree Nursery, giving a reliable bank during the route. Surge and Dive can help on this route.
+
+For Mahogany and Yew your aim is to use four plots in 60 seconds. As there is no cluster of 4 nearby plots, you need to use from multiple clusters. The ideal location is Dalia's Tree Nursery and Marigold Farm, also giving you access to a bank. This will be greatly helped by having Mobile and/or Double Surge.
+
+For the remaining birdhouses, your aim is to use five plots in 75 seconds. Use the same Cluster near Dalia's Tree Nursery and Marigold farm, but also use the plot near the Groundskeeper now. This again will be greatly helped by having Mobile and/or Double Surge.
+
+If done perfectly, this will provide 240 Birdhouses per hour.
+
+==Drops==
+Harvesting birdhouses will result in [[raw bird meat]], [[bird's nests]], and [[feather]]s being deposited in the player's inventory. An [[oaken key]] can also occasionally be found. These bird nests are capable of containing Imcando hatchet pieces if the player has Tier 3 of the [[Woodcutters' Grove]] unlocked at [[Fort Forinthry]]. The expected number of each item per birdhouse is shown in the table below, along with hourly rates assuming players harvest 220 Birdhouses per hour.
+
+If the bird meat is not desired, there is a setting to automatically discard them located in [[Settings/Skills & XP/Hunter]].
+
+When harvesting or dismantling a birdhouse, the birdhouse itself is lost; however, the [[clockwork]] is returned to the player's backpack.
+
+{| class="wikitable align-center-1 align-center-3 align-center-4 align-center-5 align-center-6 align-center-7"
+! {{Skill clickpic|Hunter}}<br>level
+! Birdhouse
+! {{plink|Raw bird meat}}
+! {{plink|Bird's nest (empty)|txt=Bird's nests}}
+! Nests/hr
+! {{plink|Feather}}s
+! Feathers/hr
+|-
+| 5
+| {{plink|Birdhouse|txt=Regular}}
+| 3
+| 0.4
+| {{fe|0.4 * {{#var:houses/hr|220}}}}
+| {{fe|(9 + 12 + 15 + 18) / 4}}
+| {{fe|(9 + 12 + 15 + 18) / 4 * {{#var:houses/hr|220}}}}
+|-
+| 11
+| {{plink|Oak birdhouse|txt=Oak}}
+| 3
+| <abbr title="To be confirmed">TBC</abbr>
+| <abbr title="To be confirmed">TBC</abbr>
+| {{fe|(9 + 12 + 15 + 18) / 4}}
+| {{fe|(9 + 12 + 15 + 18) / 4 * {{#var:houses/hr|220}}}}
+|-
+| 21
+| {{plink|Willow birdhouse|txt=Willow}}
+| 3
+| <abbr title="To be confirmed">TBC</abbr>
+| <abbr title="To be confirmed">TBC</abbr>
+| {{fe|(9 + 12 + 15 + 18) / 4}}
+| {{fe|(9 + 12 + 15 + 18) / 4 * {{#var:houses/hr|220}}}}
+|-
+| 31
+| {{plink|Teak birdhouse|txt=Teak}}
+| 4
+| <abbr title="To be confirmed">TBC</abbr>
+| <abbr title="To be confirmed">TBC</abbr>
+| {{fe|(12 + 16 + 20 + 24) / 4}}
+| {{fe|(12 + 16 + 20 + 24) / 4 * {{#var:houses/hr|220}}}}
+|-
+| 41
+| {{plink|Maple birdhouse|txt=Maple}}
+| 4
+| <abbr title="To be confirmed">TBC</abbr>
+| <abbr title="To be confirmed">TBC</abbr>
+| {{fe|(12 + 16 + 20 + 24) / 4}}
+| {{fe|(12 + 16 + 20 + 24) / 4 * {{#var:houses/hr|220}}}}
+|-
+| 51
+| {{plink|Acadia birdhouse|txt=Acadia}}
+| 4
+| 0.725
+| {{fe|0.725 * {{#var:houses/hr|220}}}}
+| {{fe|(12 + 16 + 20 + 24) / 4}}
+| {{fe|(12 + 16 + 20 + 24) / 4 * {{#var:houses/hr|220}}}}
+|-
+| 61
+| {{plink|Mahogany birdhouse|txt=Mahogany}}
+| 5
+| <abbr title="To be confirmed">TBC</abbr>
+| <abbr title="To be confirmed">TBC</abbr>
+| {{fe|(15 + 20 + 25 + 30) / 4}}
+| {{fe|(15 + 20 + 25 + 30) / 4 * {{#var:houses/hr|220}}}}
+|-
+| 71
+| {{plink|Yew birdhouse|txt=Yew}}
+| 5
+| <abbr title="To be confirmed">TBC</abbr>
+| <abbr title="To be confirmed">TBC</abbr>
+| {{fe|(15 + 20 + 25 + 30) / 4}}
+| {{fe|(15 + 20 + 25 + 30) / 4 * {{#var:houses/hr|220}}}}
+|-
+| 81
+| {{plink|Magic birdhouse|txt=Magic}}
+| 6
+| 0.625
+| {{fe|0.625 * {{#var:houses/hr|220}}}}
+| {{fe|(18 + 24 + 30 + 36) / 4}}
+| {{fe|(18 + 24 + 30 + 36) / 4 * {{#var:houses/hr|220}}}}
+|-
+| 91
+| {{plink|Elder birdhouse|txt=Elder}}
+| 6
+| <abbr title="To be confirmed">TBC</abbr>
+| <abbr title="To be confirmed">TBC</abbr>
+| {{fe|(18 + 24 + 30 + 36) / 4}}
+| {{fe|(18 + 24 + 30 + 36) / 4 * {{#var:houses/hr|220}}}}
+|-
+| 101
+| {{plink|Eternal birdhouse|txt=Eternal magic}}
+| 6
+| 1
+| {{fe|1 * {{#var:houses/hr|220}}}}
+| {{fe|(18 + 24 + 30 + 36) / 4}}
+| {{fe|(18 + 24 + 30 + 36) / 4 * {{#var:houses/hr|220}}}}
+|}
+
+==Birdhouse plots==
+{{Birdhouse plot locations}}
+
+==Transcript==
+{{Hastranscript}}
+
+==Gallery==
+<gallery mode="packed" heights="190">
+File:The Roadmap That Changes RuneScape Forever (31) update image.jpg|Concept art
+File:Our Biggest Area Expansion Yet (30) update image.jpg|Promotional image
+</gallery>
+
+==Update history==
+{{UH|
+* {{UL|type=patch|update=Update:December 2nd Mega-Patch Notes|date=2 December 2026}}
+** Hunter XP increased.
+
+* {{UL|type=patch|update=April Patch Week|date=7 April 2026}}
+** The birdhouse tooltips now reflect the updated catch times.
+
+* {{UL|type=hotfix|date=30 March 2026}}
+** 16:00 UTC: Birdhouse catch timings have been halved to restore their previous values.{{CiteDiscord|author=Mod Yuey|url=https://discord.com/channels/303835144073248770/425234333582753792/1488208748655939745|quote=Quick heads up, we’ve hotfixed birdhouses so their trap times are back to what they were last week (all timers have been halved again).<br><br>One thing to note, the tooltip hasn’t been updated yet, so it’ll still show the incorrect (longer) time until next Monday’s update.|date=30 March 2026|archiveurl=https://reldo.runescape.wiki/i/27963216|archivedate=31 March 2026}}
+*** The tooltips cannot be hotfixed and will still show the incorrect doubled times until the next patch.
+
+* {{UL|type=hidden|update=Blooming Burrow Returns!|date=30 March 2026}}
+** Birdhouse catch timings have been unintentionally doubled.
+
+* {{UL|type=update|update=Havenhythe Out Now|date=23 March 2026}}
+** Added to game.
+}}
+
+==Trivia==
+* Birdhouses first appeared in ''[[Old School RuneScape]]'' before being added to ''RuneScape''. While {{OSL|Bird house trapping|Old School birdhouses}} are mechanically similar to the ''RuneScape'' version, there are fewer plots, birdhouses each require five high-level or ten low-level seeds, and it takes significantly more time for birdhouses to fill with birds.
+* While birdhouses are a members only feature, they can be looted on free worlds if previously built on members worlds. This will not grant experience if you are over the the level 5 cap on free accounts.
+
+==References==
+{{Reflist}}
+
+{{Birdhouses}}
+{{Hunter techniques}}
+{{Havenhythe}}
+
+[[pt:Aviários]]

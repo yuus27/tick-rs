@@ -1,0 +1,94 @@
+{{Otheruses|the Hunter activity|the Fremennik achievement|Big Game Hunter (achievement)}}
+{{otheruses|def=no|the activity in Anachronia|Anachronia Big Game Hunter}}
+{{Havenhythe content}}
+{{HasStrategy}}
+{{Infobox Activity
+|image = [[File:Havenhythe_big_game_hunter.png]]
+|release = [[23 March]] [[2026]]
+|update = Havenhythe Out Now
+|areas = [[Havenhythe]]
+|leagueRegion = Havenhythe
+|members = Yes
+|requirements = 
+* {{Skillreq|Hunter|96}}
+* {{Skillreq|Slayer|77}}
+}}
+'''Havenhythe Big Game Hunter''' is a [[Hunter]] activity on [[Havenhythe]], with requirements starting at level 96 [[Hunter]] and level 77 [[Slayer]]. It is a non-combat, single-player activity where players hunt giant [[chinchompa|chinchompas]] and [[kebbits]] with boss-like mechanics. It is similar to the lower-level [[Anachronia Big Game Hunter]] activity. To begin playing Big Game Hunter the player must go to the continent of Havenhythe, enter [[Hollow Hill]] near [[Ivar, King of Bones]] to find either the [[chinchompa pen]] or the [[kebbit pen]], and use the "Start encounter" option on it. Choosing to start the encounter will open a dialog box for the player to choose which level of creature they would like to hunt. The player must have the proper bait for each creature that the player is trying to catch.
+
+Provided that a [[grace of the elves]] is being worn, [[Seren spirit]]s can appear during the activity.
+
+Completing one Big Game Hunter encounter is equivalent to a 3 minute (300 tick) action for the purpose of obtaining [[Ace]], the Hunter pet.{{CiteTwitter|author=Mod Daze|url=https://x.com/JagexDaze/status/1824047605602570729|quote=Just had a look, and yup, that is correct!|date=15 August 2024
+|archiveurl=https://reldo.runescape.wiki/i/27963223|archivedate=2 April 2026|notes=In response to: "@JagexDaze I was looking for the chance to get ace from Big Game Hunter and I found this Reddit post: [https://archive.ph/cJnvu https://reddit.com/r/runescape/comments/z77ajb/what_are_the_chances_of_getting_hunter_pet_at_bgh/]<br>It claims you confirmed that a BGH encounter counts for 3 minutes (300 ticks) of pet rolls. However, I cannot find a source. Can you confirm this? Thanks"}}
+
+==Overview==
+There are eight different species of creature to hunt on [[Havenhythe]], shown in the table below. Each species is found in a separate "arena", which is a fairly open space within the [[Cave (Hollow Hill)|cave]] inside [[Hollow Hill]], and are accessed by interacting with a pen for the respective creature located in each arena. Both arenas are found at opposite ends of the cave. While the creatures exist as non-interactive NPCs in the overworld they can be interacted with while within encounters. 
+
+There is a minimum level requirement for starting encounters in [[Hunter]] and [[Slayer]] for each creature. These levels can be boosted to start the encounter, but do not need to be maintained during the encounter. However, if the levels drop below the minimum levels for Big Game Hunter (levels 96 Hunter and 77 Slayer), the boost must be reapplied for all steps involved in building, baiting, and springing traps. For example, a player with 109 Hunter and 91 Slayer would need to apply a boost to start the [[giant dashing kebbit]] encounter, but would not need to maintain the boost. However, a player with 95 Hunter and 77 Slayer would need to boost Hunter by 3 levels to begin a [[giant kebbit]] encounter, and maintain the boost at 96 Hunter to interact with the traps in the encounter.
+
+Each creature also requires specific bait to be lured and caught. Experience values in the table below are based on the experience gained after completing the hunt when skinning the corresponding dead creature. 
+
+{{Havenhythe Big Game Hunter creatures}}
+
+==Rewards==
+<!-- [[File:World map Big Game Hunter tooltip.png|thumb|World map tooltips list requirements, bait and rewards for each encounter]] -->
+All creatures are guaranteed to give some [[big bones]], [[apex hide]]s, and their respective raw meat; all creature types also have separate secondary drop tables. Unlike Anachronia Big Game Hunter, hides will never be damaged.
+
+Higher level creatures award more hides and meat on average. Unlike Anachronia Big Game Hunter, there is no possibility of a double or triple encounter for increased rewards or experience.
+
+<!-- Unsure if the t1 kebb/chin drops are similar, t2 drops similar, etc. probably but needs confirmation. -->
+Along with these 100% drops, a secondary table roll is always guaranteed from each creature. <!-- Most of this table is generally consistent across all dinosaurs, with a few drops unique to that dinosaur's tier - for example, tier 1 dinosaurs can drop [[ciku seed]]s, tier 2 dinosaurs have [[guarana seed]]s, while tier 3 dinosaurs have drops like [[raw rocktail]]s and [[uncut dragonstone]]s. -->
+<!-- Unknown uniques/chance. -->
+<!-- All dinosaurs have a 1/101 chance of dropping a [[dragon mattock]], with an equal drop rate across all tiers. The dragon mattock drop can also be multiplied; 2 or even 3 mattocks may be obtained from one dinosaur within a multi-dinosaur encounter. -->
+<!-- The tier 3 dinosaurs have unique drops of their own: the [[superior long bone]], [[tribal fin]], and [[volcanic fragments]] from the pavosaurus rex, oculi apoterrasaur and malletops, respectively. These three components are required to create the [[terrasaur maul]], a tier 80 two-handed melee weapon effective against ranged opponents. -->
+<!-- In encounters with multiple creatures that are successfully cleared, additional experience and loot is obtained from the next creature skinned in line from that encounter. For example, in a double encounter, the second creature will yield double experience and loot compared to the first creature. As such, in triple encounters, experience and loot is tripled respectively. --> 
+<!-- The multiplier applies differently to the unique drops of tier 3 dinosaurs. They are not multiplied; instead, the drop rate is drastically increased, making them more common in double and triple encounters. -->
+The rewards from all creatures can be doubled with the effects of [[Hazelmere's signet ring]].
+There are several coloured texts for drops received: white for secondary commons and green for 100%.
+
+==Money making guide==
+{{Mmgsection|Havenhythe Big Game Hunter}}
+
+==Achievements==
+{{Main|Hunter achievements}}
+<!-- Unknown if these original BGH achievements can be cleared in this mode (I have them already) -->
+<!-- * {{Achievement|Do You Think He Saw Us?}}
+* {{Achievement|Dinosaur Hunter}}
+* {{Achievement|In and Out, Nice and Slow}}
+* {{Achievement|Got to Go Around It}}
+* {{Achievement|Three In a Bed}} -->
+* {{Achievement|Giant Game Hunter}}
+* {{Achievement|Giant Chinchompa Hunter}}
+* {{Achievement|Giant Kebbit Hunter}}
+
+==Update history==
+{{UH|
+* {{UL|type=patch|update=Patch Notes: Late-Game Rebalance|date=23 November 2026}}
+** Giant Kebbit XP reduced from 25,750 to 15,450 per hunt
+** Giant Spiked Kebbit XP reduced from 33,750 to 20,250 per hunt
+** Giant Diseased Kebbit XP reduced from 60,000 to 34,800 per hunt
+** Giant Dashing Kebbit XP reduced from 75,000 to 45,300 per hunt
+
+* {{UL|type=update|update=Blooming Burrow Returns|date=30 March 2026}}
+** The required amount of rope for traps in Chinchompa encounters has been lowered from 2 to 1.
+** Moths spawned from the Hollow trees during Chinchompa encounters have been increased in size.
+** Moths spawned from the Hollow trees during Chinchompa encounters now give 2 moths instead of 1 on a successful catch.
+** Moths spawned from the Hollow trees during Chinchompa encounters have had their movement and speed slowed down and adjusted to make them easier to catch.
+** Burned tall grass during Chinchompa encounters now regrows after 18 seconds.
+
+* {{UL|type=hotfix|date=25 March 2026}}
+**  Fixed an issue that caused Skeka's hypnowand to not function correctly in the new Big Game Hunter encounters.
+
+* {{UL|type=hotfix|date=24 March 2026}}
+** Havenhythe chinchompa and kebbit encounters now drop their apex hides noted.
+
+* {{UL|type=update|update=Havenhythe Out Now|date=23 March 2026}}
+** Added to game.
+}}
+
+==References==
+{{Reflist}}
+
+{{Havenhythe Big Game Hunter}}
+{{Hollow Hill}}
+{{Havenhythe}}
+{{Hunter areas}}

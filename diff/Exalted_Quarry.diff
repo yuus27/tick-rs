@@ -1,0 +1,11 @@
+--- Exalted Quarry @ 37283361 (2026-11-18T14:19:43Z)
++++ Exalted Quarry @ 37356803 (2026-12-18T21:28:45Z)
+@@ -8,7 +8,7 @@
+ |location = South of [[Heathervein]]
+ |music = [[Heathervein (music track)|Heathervein]]
+ |map = [[#Map|See map section]]
+-{{Map|mtype=square|x=4557|y=3423}}
++{{Map|x=4557|y=3423}}
+ |leagueRegion = Havenhythe
+ }}
+ The '''Exalted Quarry''' is a [[Mines|mine]] south of [[Heathervein]] and north of [[Berylbrook]]. It consists of part of the petrified corpse of [[Gyggusu]], a [[colossus]] that once lived beneath [[Havenhythe]], from which players can mine [[exalted essence]] for [[Runecrafting]]. Partial completion of [[Heralds of Crimson]] is required to access it. Before starting mining the deposit, players must talk to [[Azur]] on the lowest level of the mine.

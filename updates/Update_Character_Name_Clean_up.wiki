@@ -1,0 +1,37 @@
+{{Game update FAQ|30 July|2014|3=https://web.archive.org/web/20140810222541/http://services.runescape.com/m=forum/a=13/forums.ws?15,16,69,65440378#2}}
+;<center><span style="font-size:150%>{{letter|Character Name Clean-up FAQ}}</span></center>
+
+;When will the names be released?
+
+We will be releasing names in batches. Our first batch will go live around 2pm BST on the 5th August. For future batches please check back to this thread for more information.
+
+
+;Who can change their name?
+
+Members accounts are able to change their character names once every 28 days. The names we are releasing will only be available to members.
+
+
+;How do I change my name?
+
+To change your Character Name, visit the hero interface and switching to the summary page. From there click the ‘Change Name’ button that is above your avatar. It is also possible to change your name on the Account Management page.
+
+
+;How do I change my name early by using a bond?
+
+If you are currently waiting for the name-change cooldown to expire, you will be able to redeem a bond to change your character name early.
+
+Please note that if you have a Bank PIN activated, you will be asked to enter this when redeeming RuneScape Bonds.
+
+
+;Can I reserve a name?
+
+We understand that with the release of millions of new names into the community, players may want to have more than one name attached to their account or may wish to reserve a name.
+
+We are unable to reserve a name for players. Rather than contact us, we encourage players to use our new Character name change system if you wish to change your name and not miss out on one of the cool names being released. Some people add the names to their friend list, some check the availability after redeeming a bond
+
+Our current reserve system where your old name remains linked to your account for a short time will remain in effect. This means if you have had a name for a few years and want to try out a new name then you will be able to revert back to your previous Character Name if you change it within the allotted time. You can revert back to your previous Character Name by waiting for the 28 day period or by using a Character Name change.
+
+
+;Can I see a list of released names?
+
+The full list of released names will be available soon!

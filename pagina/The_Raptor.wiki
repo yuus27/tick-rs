@@ -1,0 +1,707 @@
+{{Redirect3|Raptor|For the pet, see [[Guthix raptor]]}}
+{{Otheruses|def=no|the cosmetic override set|Raptor (override)}}
+{{Infobox NPC
+|defver = 16
+|version1 = Daemonheim
+|version2 = Legends' Guild
+|version3 = Raptor
+|version4 = Song from the Depths
+|version5 = Battle of Lumbridge
+|version6 = Battle of Lumbridge (combat stance)
+|version7 = Raptor's Challenge
+|version8 = Player-owned farm
+|version9 = Burthorpe Troll Cave
+|version10 = Glacor Front
+|version11 = Once Upon a Time in Gielinor
+|version12 = Extinction
+|version13 = The Raptor's Rampage
+|version14 = Unwelcome Guests
+|version15 = Unwelcome Guests (combat stance)
+|version16 = Fort Forinthry
+|version17 = Dead and Buried (idle)
+|version18 = Dead and Buried (switchable)
+|version19 = Dead and Buried (without helmet, examinable)
+|version20 = Dead and Buried (without helmet)
+|version21 = Dead and Buried (mace on shoulder)
+|version22 = Ancient Awakening (combat)
+|version23 = Ancient Awakening (defeated)
+|version24 = Ancient Awakening (mace on shoulder)
+|version25 = Ancient Awakening (idle)
+|version26 = Zemouregal & Vorkath
+|version27 = Battle of Forinthry
+|name = The Raptor
+|name5 = "The Raptor"
+|name6 = "The Raptor"
+|name8 = Raptor (dragon expert)
+|image1 = [[File:The Raptor (combat stance).png|200px]]
+|image2 = [[File:The Raptor.png|200px]]
+|image3 = [[File:The Raptor.png|200px]]
+|image4 = [[File:The Raptor.png|200px]]
+|image5 = [[File:The Raptor.png|200px]]
+|image6 = [[File:The Raptor (combat stance).png|200px]]
+|image7 = [[File:The Raptor.png|200px]]
+|image8 = [[File:The Raptor.png|200px]]
+|image9 = [[File:The Raptor (combat stance).png|200px]]
+|image10 = [[File:The Raptor (combat stance).png|200px]]
+|image11 = [[File:The Raptor (combat stance).png|200px]]
+|image12 = [[File:The Raptor (combat stance).png|200px]]
+|image13 = [[File:The Raptor.png|200px]]
+|image14 = [[File:The Raptor.png|200px]]
+|image15 = [[File:The Raptor (combat stance).png|200px]]
+|image16 = [[File:The Raptor.png|200px]]
+|image17 = [[File:The Raptor (idle stance, neutral).png|200px]]
+|image18 = [[File:The Raptor (idle stance, neutral).png|200px]]
+|image19 = [[File:The Raptor (without helmet).png|200px]]
+|image20 = [[File:The Raptor (without helmet).png|200px]]
+|image21 = [[File:The Raptor.png|200px]]
+|image22 = <!--[[File:The Raptor (Ancient Awakening, 1).png|200px]]-->
+|image23 = <!--[[File:The Raptor (Ancient Awakening, 2).png|200px]]-->
+|image24 = [[File:The Raptor.png|200px]]
+|image25 = <!--[[File:The Raptor (Ancient Awakening, 1).png|200px]]-->
+|image26 = [[File:The Raptor (combat stance).png|200px]]
+|image27 = [[File:The Raptor.png|200px]]
+|release1 = [[9 August]] [[2011]]
+|release2 = [[9 August]] [[2011]]
+|release3 = [[9 August]] [[2011]]
+|release4 = [[22 May]] [[2012]]
+|release5 = [[22 July]] [[2013]]
+|release6 = [[22 July]] [[2013]]
+|release7 = [[2 November]] [[2015]]
+|release8 = [[3 September]] [[2018]]
+|release9 = [[31 January]] [[2012]]
+|release10 = [[27 September]] [[2021]]
+|release11 = [[22 November]] [[2021]]
+|release12 = [[4 April]] [[2022]]
+|release13 = [[9 January]] [[2023]]
+|release14 = [[11 April]] [[2023]]
+|release15 = [[11 April]] [[2023]]
+|release16 = [[11 April]] [[2023]]
+|release17 = [[17 July]] [[2023]]
+|release18 = [[17 July]] [[2023]]
+|release19 = [[17 July]] [[2023]]
+|release20 = [[17 July]] [[2023]]
+|release21 = [[17 July]] [[2023]]
+|release22 = [[9 October]] [[2023]]
+|release23 = [[9 October]] [[2023]]
+|release24 = [[9 October]] [[2023]]
+|release25 = [[9 October]] [[2023]]
+|release26 = [[20 November]] [[2023]]
+|release27 = [[20 November]] [[2023]]
+|update1 = Graphical and Audio Updates
+|update2 = Graphical and Audio Updates
+|update3 = Graphical and Audio Updates
+|update4 = Song from the Depths
+|update5 = RuneScape 3 Now Live
+|update6 = RuneScape 3 Now Live
+|update7 = Raptor's Challenge - Wyverns
+|update8 = Player Owned Farm
+|update9 = Troll Warzone
+|update10 = This Week In RuneScape: The Croesus Front
+|update11 = This Week In RuneScape: Golden Party Hat Hunt & Once Upon A Time: Finale!
+|update12 = Extinction Grandmaster Quest - This Week In RuneScape
+|update13 = Reduced Death Costs & Raptor's Rampage Event! - This Week In RuneScape
+|update14 = Unwelcome Guests Slayer Content - This Week In RuneScape
+|update15 = Unwelcome Guests Slayer Content - This Week In RuneScape
+|update16 = Unwelcome Guests Slayer Content - This Week In RuneScape
+|update17 = Dead and Buried Launch & Soul Dye Update - This Week In RuneScape
+|update18 = Dead and Buried Launch & Soul Dye Update - This Week In RuneScape
+|update19 = Dead and Buried Launch & Soul Dye Update - This Week In RuneScape
+|update20 = Dead and Buried Launch & Soul Dye Update - This Week In RuneScape
+|update21 = Dead and Buried Launch & Soul Dye Update - This Week In RuneScape
+|update22 = Ancient Awakening Launches - This Week in RuneScape
+|update23 = Ancient Awakening Launches - This Week in RuneScape
+|update24 = Ancient Awakening Launches - This Week in RuneScape
+|update25 = Ancient Awakening Launches - This Week in RuneScape
+|update26 = Vorkath, Battle for Forinthry - This Week In RuneScape
+|update27 = Vorkath, Battle for Forinthry - This Week In RuneScape
+|level = N/A
+|level22 = 132
+|race = Human
+|members = No
+|members2 = Yes
+|members4 = No
+|members5 = No
+|members6 = No
+|members7 = Yes
+|members8 = Yes
+|members9 = No
+|members10 = Yes
+|members11 = Yes
+|members12 = Yes
+|members13 = No
+|members14 = Yes
+|members15 = Yes
+|members16 = Yes
+|members17 = Yes
+|members18 = Yes
+|members19 = Yes
+|members20 = Yes
+|members21 = Yes
+|members22 = Yes
+|members23 = Yes
+|members24 = Yes
+|members25 = Yes
+|members26 = Yes
+|members27 = Yes
+|quest = No
+|quest4 = [[Song from the Depths]]
+|quest10 = [[Once Upon a Time in Gielinor: Finale]]
+|quest12 = [[Extinction]]
+|quest14 = [[Unwelcome Guests]]
+|quest15 = [[Unwelcome Guests]]
+|quest16 = [[Unwelcome Guests]], [[Dead and Buried]]
+|quest17 = [[Dead and Buried]]
+|quest18 = [[Dead and Buried]]
+|quest19 = [[Dead and Buried]]
+|quest20 = [[Dead and Buried]]
+|quest21 = [[Dead and Buried]]
+|quest22 = [[Ancient Awakening]]
+|quest23 = [[Ancient Awakening]]
+|quest24 = [[Ancient Awakening]]
+|quest25 = [[Ancient Awakening]]
+|quest26 = [[Battle of Forinthry]]
+|quest27 = [[Battle of Forinthry]]
+|location1 = [[Daemonheim]]
+|location2 = [[Legends' Guild]]
+|location3 =
+|location4 = Outside [[Grotworm Lair]]
+|location7 = Varies
+|location8 = [[Manor Farm]]
+|location9 = [[Burthorpe Troll Cave]]
+|location10 = [[Glacor Front]]
+|location11 = [[Black Knights' Fortress]]
+|location12 = [[Glacor Front]]
+|location13 = [[War's Retreat]]
+|location14 = [[Fort Forinthry]], [[Wilderness]]
+|location15 = [[Wilderness]]
+|location16 = [[Fort Forinthry]]
+|location17 = [[Fort Forinthry]], [[Wilderness]], [[Crypt (Wilderness)]], [[Varrock Palace#Library|Varrock Palace library]], the Raptor's dream realm
+|location18 = [[Fort Forinthry]]
+|location19 = [[Crypt (Wilderness)]]
+|location20 = [[Crypt (Wilderness)]], the Raptor's dream realm
+|location21 = The Raptor's dream realm
+|location22 = [[Ungael]]
+|location23 = [[Ungael]]
+|location24 = [[Crypt (Wilderness)]], [[Fort Forinthry]], [[Ungael]]
+|location25 = [[Ungael]]
+|location26 = [[Fort Forinthry]]
+|location27 = [[Fort Forinthry]]
+|shop = No
+|shop16 = [[Slayer Equipment]], [[Slayer Rewards]]
+|gender = Male{{CiteReddit|author=[[Mod Jack]]|url=https://www.reddit.com/r/runescape/comments/12htmse/the_raptor_dialogue_notes/|title=The Raptor: Dialogue Notes
+|quote=The Raptor (he/him)|date=10 April 2023|archiveurl=https://reldo.runescape.wiki/i/103411|archivedate=11 April 2023}}
+|gender19 = Female
+|gender20 = Female
+|options1 = Talk to, Examine
+|options2 = Examine
+|options3 = Talk to, Examine
+|options4 = Talk to, Examine
+|options5 = Examine
+|options6 = Examine
+|options7 = Talk to, Get-task, Examine
+|options8 = Sell Animals, Quick-sell animals, Examine
+|options9 = Talk to, Examine
+|options10 = Talk to, Examine
+|options11 = Talk to, Examine
+|options12 = Talk to, Examine
+|options13 = Talk to, Grant favour, Examine
+|options14 = Talk to, Examine
+|options15 = Talk to, Examine
+|options16 = Talk to, Get task, Trade, Rewards, Examine
+|options17 = Talk to, Examine
+|options18 = Switch to, Talk to, Examine
+|options19 = Examine
+|options20 = Switch to, Talk to, Examine
+|options21 = Talk to, Examine
+|options22 = Examine
+|options23 = Examine
+|options24 = Talk to, Examine
+|options25 = Talk to, Examine
+|options26 = Talk to, Follow, Examine
+|options27 = Talk to, Examine
+|examine1 = A mysterious warrior clad in thick plate armour.
+|examine2 = A mysterious warrior clad in thick plate armour.
+|examine3 = A mysterious warrior clad in thick plate armour.
+|examine4 = A mysterious warrior clad in thick plate armour.
+|examine5 = 
+|examine6 = 
+|examine7 =
+|examine8 = How to sell your dragon.
+|examine9 = A mysterious warrior clad in thick plate armour.
+|examine10 = A mysterious warrior clad in thick plate armour.
+|examine11 = A mercenary working with the Grey Knights.
+|examine12 = Who could move in all that armour?
+|examine13 = A mysterious warrior, hosting a mysterious event.
+|examine14 = Who could move in all that armour?
+|examine15 = Who could move in all that armour?
+|examine16 = A mysterious warrior clad in thick plate armour.
+|examine19 = The Raptor!
+|examine20 = 
+|examine21 = The Raptor unmasked!
+|examine22 = 
+|examine23 = A mysterious warrior clad in thick plate armour.
+|examine24 = A renowned warrior clad in thick plate armour.
+|examine25 = A renowned warrior clad in thick plate armour.
+|examine26 = A mysterious warrior clad in thick plate armour.
+|examine27 = A renowned warrior clad in thick plate armour.
+|map1 = {{NPC map|npcname=The Raptor|npcid=13955|mapID=28|plane=0|x=3464|y=3700|group=Daemonheim}}
+|map2 = {{NPC map|npcname=The Raptor|npcid=13957|mapID=28|plane=1|x=2729|y=3375|group=legend}}
+|map3 = 
+|map4 = {{NPC map|npcname=The Raptor|npcid=15474|mapID=28|plane=0|x=2995|y=3231|group=qbd}}
+{{NPC map|npcname=The Raptor|npcid=15474|mapID=68|plane=0|x=1065|y=6176|group=qbd}}
+|map5 = no
+|map6 = no
+|map7 = no
+|map8 = {{NPC map|npcname=Raptor (dragon expert)|npcid=25859|mapID=28|plane=0|x=2643|y=3352|group=pof}}
+|map9 = {{NPC map|npcname=The Raptor|npcid=26622|mapID=-1|plane=0|x=2211|y=4392|group=trolls}}
+|map10 = {{NPC map|npcname=The Raptor|npcid=28445|mapID=735|plane=0|x=1754|y=1161|group=Glacor}}
+|map11 = no
+|map12 = 
+|map13 = {{NPC map|npcname=The Raptor|npcid=29795|mapID=10003|x=3296|y=10144|type=pins|group=Rampage}}
+|map14 = no
+|map15 = no
+|map16 = {{NPC map|npcname=The Raptor|npcid=30043|mapID=28|x=3290|y=3540|type=pin}}
+|map17 = no
+|map18 = no
+|map19 = no
+|map20 = no
+|map21 = no
+|map22 = 
+|map23 = 
+|map24 = 
+|map25 = 
+|map26 = 
+|map27 = 
+|voice1 = Yes
+|id1 = 13955
+|id2 = 13957
+|id3 = 13958, 13959
+|id4 = 15474
+|id5 = 17804
+|id6 = 17806
+|id7 = 21993
+|id8 = 25859
+|id9 = 26622
+|id10 = 28445
+|id11 = 28610
+|id12 = 28822
+|id13 = 29795
+|id14 = 30028
+|id15 = 30037, 30082
+|id16 = 30043
+|id17 = 30081, 30083, 30086
+|id18 = 30090
+|id19 = 30091
+|id20 = 30092
+|id21 = 30151
+|id22 = 30544
+|id23 = 30547
+|id24 = 30553
+|id25 = 30582, 30593
+|id26 = 30674
+|id27 = 30694
+|voice=Yes
+|leagueRegion = Misthalin
+}}
+{{Synced switch
+|version1 = [[File:The Raptor chathead.png|left|75px]]
+|version2 = [[File:The Raptor chathead.png|left|75px]]
+|version3 = [[File:The Raptor chathead.png|left|75px]]
+|version4 = [[File:The Raptor chathead.png|left|75px]]
+|version5 = [[File:The Raptor chathead.png|left|75px]]
+|version6 = [[File:The Raptor chathead.png|left|75px]]
+|version7 = [[File:The Raptor chathead.png|left|75px]]
+|version8 = [[File:The Raptor chathead.png|left|75px]]
+|version9 = [[File:The Raptor chathead.png|left|75px]]
+|version10 = [[File:The Raptor chathead.png|left|75px]]
+|version11 = [[File:The Raptor chathead.png|left|75px]]
+|version12 = [[File:The Raptor chathead.png|left|75px]]
+|version13 = [[File:The Raptor chathead.png|left|75px]]
+|version14 = [[File:The Raptor chathead.png|left|75px]]
+|version15 = [[File:The Raptor chathead.png|left|75px]]
+|version16 = [[File:The Raptor chathead.png|left|75px]]
+|version17 = [[File:The Raptor chathead.png|left|75px]]
+|version18 = [[File:The Raptor chathead.png|left|75px]]
+|version19 = <!--[[File:The Raptor (without helmet) chathead.png|left]]--><nowiki></nowiki>
+|version20 = <!--[[File:The Raptor (without helmet) chathead.png|left]]--><nowiki></nowiki>
+|version21 = [[File:The Raptor chathead.png|left|75px]]
+|version22 = [[File:The Raptor chathead.png|left|75px]]
+|version23 = [[File:The Raptor chathead.png|left|75px]]
+|version24 = [[File:The Raptor chathead.png|left|75px]]
+|version25 = [[File:The Raptor chathead.png|left|75px]]
+|version26 = [[File:The Raptor chathead.png|left|75px]]
+|version27 = [[File:The Raptor chathead.png|left|75px]]
+}}
+'''The Raptor''' is one of the seven [[Signature Heroes]], and is arguably the most mysterious, with the update blog [[Update:Blog - Signature Heroes: Who are the Signature Heroes?|''Who are the Signature Heroes?'']] only describing him as a mysterious warrior. When speaking to the Raptor, he will comment on monsters killed by the player in quests, often stating his opinion on whether their feat is impressive or not.
+
+A piece of artwork of the Raptor was released by Jagex with the release of the website's [[Adventurer's Log]]. The Raptor seems to be very protective of his true identity, always appearing fully clad in armour and refusing to take any of it off. This armour was defined as having been made by [[Linza]] in the third episode of the Above the Lore [[podcast]], and further clarified by the Raptor himself in [[Ancient Awakening]], with the helmet being enchanted by [[Charos]] to alter the wearer's voice.{{CitePodcast|episode=3|author=Mods Osborne and John A|quote= Mod Osborne - I think our intention is that thematically, [Linza] kind of outfits all the characters. Mod John A - She does, yes. I think she made the Raptor's armour, for example.}}{{CiteNPC|npc=Ellamaria|quote=The Raptor's armour was hand-crafted by the renowned smith Linza. The helmet was later enchanted by Reldo to alter the voice of whomever wears it.|loc=Ancient Awakening}}
+
+During the [[Dead and Buried]] quest, the Raptor is identified as [[Ellamaria|Queen Ellamaria]]. She has been using the male persona of the Raptor to hide her identity and pursue an adventuring lifestyle, away from her royal duties. In the following quest, [[Ancient Awakening]], Ellamaria tells the player she has no intentions of revealing herself to be the Raptor and that his identity will remain anonymous.{{CiteNPC|npc=Ellamaria|quote=There are benefits to anonymity. To having the Raptor's exploits separated from the crown. More than that, my accomplishments as the Raptor are not attributed by the masses to my husband or marriage. I do not take that for granted. As such, I have decided that the Raptor will remain as he always has. For now.|loc=Ancient Awakening}}
+
+Following [[Unwelcome Guests]], the Raptor will give Slayer assignments to members with 75 Slayer and a combat level of 110 or higher.
+
+==Slayer points==
+The amount of [[Slayer points]] gained by completing tasks depends on the amount of consecutively completed tasks. The Raptor rewards Slayer points based on Slayer level, plus bonus Slayer points based on [[Slayer trophy|Slayer Trophies]] mounted (obtained from his challenges). The full amount of base and the trophy points are rewarded upon completing [[Smoking Kills]]; otherwise, they are halved, rounded down.
+
+{| class="wikitable"
+|+ Slayer points awarded by the Raptor with no trophies mounted
+! Slayer level
+! Points per task
+! Points per 10<sup>th</sup> task
+! Points per 50<sup>th</sup> task
+|-
+| style="text-align: center;" | 75
+| style="text-align: center;" | 11
+| style="text-align: center;" | 55
+| style="text-align: center;" | 165
+|-
+| style="text-align: center;" | 76–82
+| style="text-align: center;" | 12
+| style="text-align: center;" | 60
+| style="text-align: center;" | 180
+|-
+| style="text-align: center;" | 83–90
+| style="text-align: center;" | 13
+| style="text-align: center;" | 65
+| style="text-align: center;" | 195
+|-
+| style="text-align: center;" | 91–98
+| style="text-align: center;" | 14
+| style="text-align: center;" | 70
+| style="text-align: center;" | 210
+|-
+| style="text-align: center;" | 99–105
+| style="text-align: center;" | 15
+| style="text-align: center;" | 75
+| style="text-align: center;" | 225
+|-
+| style="text-align: center;" | 106–112
+| style="text-align: center;" | 16
+| style="text-align: center;" | 80
+| style="text-align: center;" | 240
+|-
+| style="text-align: center;" | 113–119
+| style="text-align: center;" | 17
+| style="text-align: center;" | 85
+| style="text-align: center;" | 255
+|-
+| style="text-align: center;" | 120
+| style="text-align: center;" | 18
+| style="text-align: center;" | 90
+| style="text-align: center;" | 270
+|}
+Completing 50 tasks assigned by the Raptor grants an average of {{#expr:(21*45 + 105*4 + 315)/50}} points per tasks, if all three challenges are completed and at Slayer level 120.
+
+==Slayer assignments==
+On completion of the [[Unwelcome Guests]] quest, the Raptor becomes available as a [[Slayer Masters|Slayer Master]] offering [[Slayer assignments]] at [[Fort Forinthry]].
+
+Similarly to [[Laniakea]], the Raptor assigns cluster tasks, but in lower quantities and only specific groups.
+
+===Standard assignments===
+{{:Slayer assignment/The Raptor}}
+
+====Assignment weighting====
+{{:Slayer Master/Task Weighting}}
+
+===Slayer challenge===
+{{See also|Slayer/Challenges#The Raptor}}
+On requesting a task from the Raptor, there is a possibility that he will offer a special challenge instead of a regular assignment. The challenge requires the player to slay 120–149 undead surrounding the fort, although killing certain monsters count as multiple kills toward this task:
+* [[Fetid zombie]]s grant one kill.
+* [[Bound skeleton]]s grant two kills.
+* [[Risen ghost]]s grant three kills.
+* [[Armoured phantom]]s grant four kills.
+
+Each challenge grants 3,000 Slayer [[experience]] and 20 [[Slayer points]]. Normal Slayer experience for killing each monster or Slayer points for completing a task isn't awarded.
+
+After completing the challenge, the Raptor will award a slayer trophy, which can provide permanent benefits for completing his Slayer tasks if mounted on a trophy stand in the [[Guardhouse]] at [[Fort Forinthry]]. One of these benefits is to increase the Slayer points gained from completing his Slayer tasks. There are three trophies awarded, received in order, with one trophy received each time the challenge is completed. The slayer trophies require players to reach three specific Slayer levels, per below, in order to enable the benefit. Mounting all three heads will also complete the ''[[A Place For My Heads]]'' achievement.
+
+{{Trophy stand benefits}}
+
+The chance of receiving the special assignment from the Raptor increases with the number of Slayer tasks completed in a row. Completing tasks from any slayer master has a chance that the next slayer task offered from the Raptor is a special challenge. This chance is rolled once per completed task. In other words, skipping tasks does not roll for a special challenge again. It is not necessary to do one of the Raptor's unique tasks, such as [[Zemouregal's undead]], to roll for a special challenge.
+
+The chance to receive a special assignment from the Raptor is <math>2 \times (X + 1)%</math> where <math>X</math> is the number of Slayer tasks completed in a row from any Slayer Master. Cancelling a slayer task (including purchasing "Cancel task" through the [[Slayer_points#Rewards|Rewards]] interface) will reset your number of completed tasks to 0. Therefore, to have the best chance of getting his special assignment, players should only accept tasks (or secondary tasks using [[Slayer VIP ticket]]s) given by the Raptor and without cancelling them.{{CiteTwitter|author=Mod Azanna||url=https://twitter.com/JagexAzanna/status/1646478025490350081|date=13 April 2023|archiveurl=https://reldo.runescape.wiki/i/96791|archivedate=14 April 2023|name=taskodd}} Receiving and/or completing a special assignment from any Slayer Master also resets the counter to 0.{{CiteDiscord|author=Mod Azanna|url=https://discord.com/channels/382696689812766720/420394006229549056/1096111398708322334|quote=So if you get a special task and complete it then your chances of another one are reset (the system is intended to get you a special task not chain special tasks)|date=13 April 2023|lost=yes|archiveurl=https://reldo.runescape.wiki/i/27962989#chat-messages-420394006229549056-1096111398708322334|archivedate=8 March 2026}}
+
+The amount of tasks that one would expect to complete before receiving a special assignment from the Raptor is approximately 8.5.
+{| class="wikitable mw-collapsible mw-collapsed"
+|-
+! Calculation
+|-
+|
+Assuming each task is accepted and not skipped, the probability that the <math>k</math>th task is a special assignment is <math>\frac{k}{50}</math>.
+
+Using the formula for expectation,
+
+<math>
+\mathbb{E}(X) = \sum_{k=1}^\infty\mathbb{P}(X \geq k)
+</math>
+
+Note that the probability that we receive a slayer task on the <math>k</math>th task or later is
+<math>
+\prod_{i=1}^{k-1} \left(1-\frac{i}{50}\right)
+</math>
+
+Therefore the expected number of tasks until we receive our special task is
+
+<math>
+\sum_{k=1}^{50}\prod_{i=1}^{k-1} \left(1-\frac{i}{50}\right) \approxeq 8.5
+</math>
+|}
+
+==Player-owned farm==
+The Raptor occasionally appears at the [[Manor Farm]], as '''Raptor (dragon expert)'''. He may be sold [[Dragon (player-owned farm)|dragons]] in exchange for [[beans]]. As a large-sized animal buyer, he will appear or renew his order for dragons every three days and purchase up to 6 animals before leaving, unless the player is at least 'Senior Master Farmer' rank in the [[farming reputation]] system; then he will buy up to 12. 
+
+Positive traits give more beans, negative traits give fewer beans, specific traits that the buyer wants give significantly more beans.
+
+{{clear|left}}
+{| class="wikitable"
+! colspan="3" | Base beans per growth stage
+|-
+! Stage
+! % of beans
+! Sell price 
+|-
+| Elder
+| 70%
+| 1,400 beans
+|-
+| Adult
+| 85%
+| 1,700 beans
+|-
+| Adolescent
+| 100%
+| 2,000 beans
+|-
+| Baby
+| 20%
+| 400 beans
+|-
+| Egg
+| 10%
+| 200 beans
+|}
+
+==Personality==
+Very little is known about the Raptor, even amongst the other [[Signature Heroes]]. He places great worth in combat prowess, often embarking on expeditions purely for the chance to fight stronger monsters, considering treasure and glory to be worthless.{{CiteLore |url = https://www.runescape.com/lore/worth-comes-in-battle|title = Worth Comes in Battle|name = Worth|archivedate=30 September 2018|archiveurl=https://reldo.runescape.wiki/i/11061088}} He has great respect for those willing and capable of facing strong opponents, including the [[Pest Queen]], the [[Mahjarrat]] [[Lucien]], and himself.{{NamedRef|Worth}} However, he does not consider all strong monsters to be worthy of respect - slaying powerful dragons like [[Elvarg]] or demons like [[Nezikchened]] are unimpressive feats to him. His solution to any problem he encounters is to simply kill whatever is causing it,{{CiteNPC|npc=Lucille|quote=His solution to a problem is to destroy everything linked to it.|loc=Song from the Depths}}{{CiteNPC|npc=The Raptor|quote=Only thing left to do is to kill HER.|loc=Song from the Depths}}{{CiteNPC|npc=The Raptor|quote=Killing her is the only way to stop this happening again.|loc=Song from the Depths}} and dislikes any solution that is not combat-related.{{CiteNPC|npc=The Raptor|quote=Grr. Fine. You get us out of here, and I'll let you live a bit longer. But I'll be keeping an eye on you.|loc=Song from the Depths}} He is rather arrogant, believing himself to be unstoppable{{CiteNPC|npc=The Raptor|quote=Try to stop me and you die.|loc=Song from the Depths}} and capable of surviving feats that nobody should survive.{{CiteNPC|npc=The Raptor|quote=I guess this is the end of the line. No one could make that jump and survive. It would be foolish to even try. Heh.|loc=Song from the Depths|notes=The Raptor jumps into the chasm after saying this.}} His stubborn refusal to consider being a Slayer master causes Kuradal to remark that she hopes others do not end up like him.
+
+The Raptor can often be found facing strong monsters such as [[lesser demon|lesser]] and [[greater demon]]s and [[brutal green dragon]]s. He rarely stays for long before moving onto the next foe. He appears to get bored easily, as during his brief tenure as a [[Slayer Master]] he could only stay in one location for a week before moving onto stronger foes. After a month, he abandoned his role as Slayer Master, stating that it was not what he expected and that he dislikes standing around doing nothing when there are challenging foes to hunt down.
+
+The Raptor has a reputation as a fierce warrior, being feared and respected by many.{{NamedRef|Worth}}{{CiteNPC|npc = Lucille|quote = I'm not afraid to say that I fear the Raptor|loc=Song from the Depths}} However, he appears to have little value for life.{{CiteNPC|npc=The Raptor|quote=Heh. It's too late to save Waylan.|loc=Song from the Depths}}{{CiteNPC|npc=The Raptor|quote = For the best. Power like that can be too dangerous.|loc=Song from the Depths|notes=When asked about [[Remora|Remora's]] death.}}
+
+==Capabilities==
+[[File:The Raptor's mace.png|thumb|The Raptor's weapon]]
+The Raptor is a strong warrior, capable of dealing 10,000 life points worth of damage to a [[brutal green dragon]] with his unique mace. He also has strong defensive capabilities, utilising his giant shield to withstand the fiery breath of the [[Queen Black Dragon]] and covering his comrades during troll attacks. He is a powerful [[slayer]], being able to kill [[Acheron mammoth]]s, [[Camel Warrior]]s, [[Ripper Demon]]s and [[wyvern]]s. [[Kuradal]], one of the most powerful Slayer Masters around, is in awe of him, initially refusing to give him a task as she should be his student, rather than the other way round.
+
+==History==
+===Early life===
+Very little is known about the Raptor's life. His abilities in combat earned him a reputation as a fierce warrior. At one point, he allied himself with [[Ariane]] and [[Ozan]] to track down an artefact, only joining them to fight the demons guarding it. One of the workers at the [[Blue Moon Inn]] in [[Varrock]] saw the trio as they were resting and went to get his friends [[Jonty]] and [[Kherian]], who was a huge admirer of the Raptor. When they made to leave the city, Kherian threw a snowball at the Raptor in a bid to catch his attention. He angrily demanded to know who the culprit was and ignored Ozan's attempts to peacefully leave. Kherian came up to him, extremely nervous. He demanded to know why Kherian had done so, and when the boy quoted him he left, satisfied.{{NamedRef|Worth}}
+
+===Dragon Slaying===
+{{OccDur|Song from the Depths}}
+In year 169 of the [[Fifth Age]], the Raptor heard of a strange affliction in the town of [[Rimmington]]. He met with [[Lucille]], but his presence intimidated her into giving him a restless sleep potion to find the culprit. Another adventurer soon arrived, and Lucille gave them the potion to make sure the Raptor would not do anything rash. The Raptor was met by the adventurer, who warned them not to get in his way as he tried to find the witch.
+
+As he followed the voice and the men's souls, they arrived at a large chasm, which he jumped into. He was swallowed by the [[Queen Black Dragon]] alongside the adventurer, but the two were separated. The Raptor easily fought his way through the beast's stomach, before finding the adventurer with the so-called "witch", [[Remora]]. The adventurer persuaded him not to kill her, as they would have no other way out. He begrudgingly spared Remora, but warned her not to try anything funny.
+
+Remora instructed the adventurer to grab her crossbow to burst the cyst she was in, causing the Queen Black Dragon to spit the three out. Seeing that her dream was disturbed, she proceeded to unleash a barrage of dragonfire on the trio. The Raptor's shield easily guarded all three. Remora attempted to grab her necklace so they could teleport out, but was scorched to death. The adventurer grabbed her necklace and used it to teleport themselves and the Raptor away.
+
+The Raptor proceeded to give the adventurer Remora's crossbow and some ammunition, claiming that he had no use for her weapon. He then showed excitement over killing the dragon, even if it would take him substantial time to do so.
+
+===Raptor's Challenge===
+{{Main|Raptor's Challenge}}
+[[File:Raptor Slayer Master location.png|thumb|right|250px|The Raptor's final location during his challenge.]]
+During the month of [[November]] in [[2015]], the Raptor acted as a unique [[slayer master]] who gave separate assignments from a smaller list of potential monsters. He only gave one assignment per day. His assignments gave two times the normal amount of slayer experience per kill. He also had his own [[Raptor gem|gem]] with which he could be contacted, similar to an [[enchanted gem]]. 
+
+The Raptor's appearance as a slayer master coincided with the release of four new slayer monsters throughout the month, with one released every week. Following each monster's release, it was possible that they would be received as one of the Raptor's assignments, with special rewards available through drops from the new monster.
+
+In the first week of the month, following the release of the [[wyvern]]s, he could be found south of the [[Port Sarim Jail]]. While he was there a body of a dead wyvern could be found near him and his chest. During his stay near the entrance to the [[Ripper Demon cave]], the body of a [[Ripper Demon]] was added on top of the wyvern. During his stay outside the walls of [[Sophanem]], the body of a [[Camel Warrior]] was added on top of his current pile of corpses. During his stay outside [[Rellekka]], the body of an [[Acheron mammoth]] was added on top of the current pile, squishing everything else underneath it due to its massive weight.
+
+After a while, the Raptor, disgusted by how a slayer master operates by simply telling people to kill whatever they asked and how these new opponents were terribly weak, stopped his challenges. He decided to look for even more challenging opponents but left his chest, the [[Raptor's chest of slaying]], in Burthorpe for anyone who managed to complete his [[raptor key|key]]. Soon afterwards, the chest was moved to [[War's Retreat]].
+
+===Defending Gielinor===
+{{OccDur|Croesus Front}}
+The Raptor eventually heard of the battle taking place in the buried city of [[Senntisten]] and made his way there, as it would be place for him to find strong foes. The glacors were able to push further towards the cathedral by the time he arrived. He was locked in battle with a [[glacor]].
+
+After the battle was over, the Raptor left the area.
+
+===An Experiment===
+Sometime after the Elder God crisis was over, the Raptor was invited by [[War]] to his [[War's Retreat|retreat]] to help out in a special event as a guest of honour, which he gladly accepted. For the duration of the event, the Raptor would give passing adventurers a blessing that would increase the chances of them getting special rewards from powerful opponents once a day.
+
+===Defending Misthalin===
+{{OccDur|Unwelcome Guests}}
+After a [[Murder on the Border|security incident]] in [[Fort Forinthry]], the World Guardian was advised by [[Overseer Siv]] to secure the fort before another incident would take place. She informed them of the Raptor's arrival and told them to deal with him while she helped find some guards for the fort. The Raptor explained to the World Guardian that their land was under attack again as numerous [[fetid zombie]]s appeared. After eliminating them, he advised them to fortify the walls before they would begin making a ramp from their corpses. Once they fortified the walls, Siv returned with a group of [[dark warrior]]s. The World Guardian asked if he would lead them, but he immediately refused, stating that he was not a leader.
+
+Taking the guards with him, they eliminated more zombies before an [[armoured phantom]] attacked him, though he quickly slew it. Discerning that it came from the north, he and the World Guardian entered the crypt and discovered [[Zemouregal]] inside, who had been creating all the undead. Zemouregal was surprised to see the Raptor but claimed that he had gotten everything he needed before summoning a large amount of undead, so the Raptor retreated. The Raptor then chose to remain at the fort, as he knew that if the fort fell, the rest of Misthalin would be in danger. He assigns players [[Slayer assignment]]s and functionally acts as a Slayer Master however he is in fact not a member of the [[Slayer Master#History|Order of the Slayer Masters]].{{CiteNPC|npc=The Raptor|loc=Unwelcome Guests|quote=[Player: Oh, so you're a slayer master now? The Raptor:] No}}{{CiteReddit|author=Mod Camel|url=https://www.reddit.com/r/runescape/comments/12jf4sb/achievement_order_of_slayers_needs_updating/jfxz8w2/|archiveurl=https://reldo.runescape.wiki/i/103829|archivedate=30 May 2023|title=Achievement - Order of Slayers needs updating|quote=The Raptor not appearing here is deliberate. While he functionally acts as a slayer master in terms of assigning creatures to kill, when it comes to lore he is not a slayer master.|date=12 April 2023}}
+
+===Investigating Zemouregal===
+{{OccDur|Dead and Buried}}
+Some time after discovering the crypt, the Raptor decided to make his move on the crypt. The World Guardian was worried about leaving the fort lightly guarded, as the current guards were melee warriors and lacked discipline, resulting in unnecessary injuries tackling the undead. They hired [[Guard captain Sofía|Sofía]] to become the new guard captain after she proposed building a fletcher's workshop to produce ranged weapons for the guards. Once the workroom was consutructed, the Raptor and the World Guardian made their way inside the crypt.
+
+The Raptor fought off several [[risen ghost]]s while the World Guardian scavenged materials to create a bridge to the vault. After closely examining the door, they managed to pry a [[Dragonkin device (Dead and Buried)|small, polyhedral device]] from the seal; recognising the artefact as a Dragonkin item, the duo went to [[Reldo]] to learn more about it. Reldo told them that the device was designed to record Dragonkin dreams, and that it was activated by staring into one of its facets; the Raptor immediately looked into one of the facets, only to fall asleep. Reldo then told the World Guardian that the item brought about the user's worst nightmares as a safeguard against would-be thieves, before handing them a [[potion of dreamless sleep]] to repel its effects and enter the Raptor's nightmare. Once inside, the duo discovered a house, which appeared to be the only real place within the dreamscape. As they made their way to the house, a girl and two parents appeared before the house began burning and the parents went inside. When the duo finally reached the house, the parents were dead while the child was left alone and crying. The World Guardian tried to reach out to the girl, only for the Raptor to reveal that it was no use, since the girl had died a long time ago. When the World Guardian questioned how the Raptor knew this, he revealed that he was the girl in question; as the girl continued to grow into a recognisable face, the Raptor removed his helmet and revealed his true identity: [[Ellamaria]], the Queen of Varrock.
+
+Ellamaria told the World Guardian not to pay attention to her persona and they continued investigating the nightmare, finally discovering what Zemouregal had been up to. When they returned to the real world, the Raptor told the World Guardian not to reveal his identity to anyone, which they agreed as they raced back to the vault, only to find the guards stationed outside killed by Zemouregal. Making their way inside, they fought the undead and restored the map in the centre of the crypt, revealing an island in the Fremennik seas. Unsure as to what the island was and why it was hidden, the World Guardian went to Overseer Siv, who told them that it was called [[Ungael]] and that the Fremennik avoided it as there was a powerful dragon there. The World Guardian informed the Raptor of the discovery, and while he was not impressed about the dragon, the World Guardian reminded him that Zemouregal was interested and they would need to prepare themselves.
+
+==Appearances==
+The Raptor can be found in various places around [[Gielinor]], but mainly in combat-related areas.
+
+===Fixed===
+The Raptor can always be found in several locations.
+* Standing on the {{FloorNumber|2}} of the [[Legends' Guild]].
+* Fighting [[Troll chucker]]s in the [[Burthorpe]] troll cave.
+* At [[Fort Forinthry]], after starting [[Unwelcome Guests]].
+
+===Roaming===
+[[File:Raptor killing demons.png|thumb|The Raptor slaying greater demons.]]
+The Raptor will frequently appear in these places for a while (around 3-4 minutes), then [[Teleportation|teleport]] away.
+* Inside the [[Warriors' Guild]] in [[Burthorpe]].
+* Killing [[chaos dwarf hand cannoneers]], and [[chaos dwarves]] at the [[Chaos Dwarf Battlefield]].
+* Killing [[lesser demon]]s outside the [[Karamja Volcano resource dungeon|resource dungeon]] inside the [[Karamja Volcano]].
+* Killing [[Khazard trooper]]s at the [[Battlefield|Khazard Battlefield]].
+* Killing [[brutal green dragons]] in the [[Ancient Caverns]].
+* Killing lesser demons and sometimes [[greater demon]]s in the [[Wilderness Crater]].
+* Standing outside of [[East Ardougne]]'s castle.
+* Standing inside the [[Stealing Creation]] lobby.
+* Near [[Daemonheim]], east of the [[Marmaros the rewards trader]].
+
+===Special===
+* Inside the [[Gamers' Grotto]] talking to the [[Head mystic]]. The Raptor refuses to take off any armour in order to play [[Stealing Creation]], and then teleports away.
+* Standing next to [[Kuradal]]. When speaking to him he demands a task from her, and after she argues that he could be a slayer master himself (but he wants to fight, not stand around all day) and that he should be teaching her, she assigns him 5,000 [[Dagannoths]]. After he teleports away, Kuradal will tell [[the player]] that she hopes they never become like that.
+* For one month ([[November]] [[2015]]), the Raptor became a special "slayer master", appearing in Port Sarim, Al Kharid, Sophanem and near Rellekka each week.
+
+===Cinematic trailer===
+[[File:Raptor cinematic trailer.png|thumb|The Raptor in the cinematic trailer.]]
+The Raptor appears in the ''RuneScape'' cinematic trailer that can be watched [https://www.youtube.com/watch?v=ajz5Poh_giI here]. Along with [[Sir Owen]], [[Ozan]] and [[Ariane]], the Raptor fights against a gigantic [[troll]], and narrowly saves Ozan from the brute's axe.
+
+==Dialogue==
+* After [[Dragon Slayer]], he comments that [[Elvarg]] is just a [[Dragon (race)|dragon]] and that he isn't impressed.
+* After [[Nomad's Requiem]], he comments about the player killing [[Nomad]], and reckons the player could be as good as himself.
+* After [[While Guthix Sleeps]], he comments on the player's skill in defeating the [[Balance Elemental]] and considers going after [[Lucien]] himself.
+* After [[Within the Light]], he comments on the player finding their way into [[Prifddinas]], but has no desire of his own to help the [[elves]].
+* After [[Dream Mentor]], he comments on the player killing [[The Inadequacy]] and states that it was just an imaginary monster.
+* After [[Legends' Quest]], he comments that [[Nezikchened]] is just a [[demon]] and that he isn't impressed.
+* After [[The Void Stares Back]], he comments on the player killing the [[Pest Queen]] and expresses his regret on not being at the fight.
+* After [[Ritual of the Mahjarrat]], he comments on the player defeating the [[Balance Elemental]] and helping to sort out [[Lucien]]. He then comments about the player not going after the [[Dragonkin]].
+* Throughout the [[Gielinor Games]], he has many lines.
+
+{{Hasdialogue|npc}}
+
+==Gallery==
+<gallery mode="packed" heights="190">
+Signature Heroes' Legends.png|The Raptor's location in the [[Legends' Guild]]
+The Raptor production art (2023).jpg|Concept art for the 2023 graphical rework
+The Raptor weapons concept art (2023).jpg|Weapons concept art for the 2023 graphical rework
+Raptor artwork.jpg|Raptor artwork by [[Mod DBarker]]
+The Raptor in Adventurer's Log.png|The Raptor as depicted in the Adventurer's Log
+Dead and Buried wallpaper.png|Wallpaper for [[Dead and Buried]] quest
+</gallery>
+
+==Graphical updates==
+===NPCs===
+{{GU|subject=NPCs
+|{{GUL|date=[[9 August]] [[2011]]|update=Graphical and Audio Updates|img=The Raptor (2011).png|name=The Raptor}}
+|{{GUL|date=[[17 July]] [[2023]]|update=Dead and Buried Launch & Soul Dye Update - This Week In RuneScape|img=The Raptor (17 July 2023).png|name=The Raptor}}
+|{{GUL|date=[[17 July]] [[2023]]|update=Dead and Buried Launch & Soul Dye Update - This Week In RuneScape|img=The Raptor (combat stance).png|name=The Raptor}}
+|{{GUL|date=[[24 July]] [[2023]]|update=Double XP Live & Logout Timer Extension - This Week In RuneScape|img=The Raptor.png|name=The Raptor}}
+|{{GUL|date=[[24 July]] [[2023]]|update=Double XP Live & Logout Timer Extension - This Week In RuneScape|img=The Raptor (idle stance, neutral).png|name=The Raptor}}
+}}
+===Chatheads===
+{{GU|subject=chatheads
+|{{GUL|date=[[9 August]] [[2011]]|update=Graphical and Audio Updates|img=The Raptor chathead (2011).png|name=The Raptor's chathead}}
+|{{GUL|date=[[17 July]] [[2023]]|update=Dead and Buried Launch & Soul Dye Update - This Week In RuneScape|img=The Raptor chathead.png|name=The Raptor's chathead}}
+}}
+
+==Update history==
+{{UH|
+* {{UL|type=patch|update=December 2nd Mega-Patch Notes|date=2 December 2026}}
+** Added a 110 Combat and 75 Slayer requirement to the Raptor.
+
+* {{UL|type=hotfix|update=Havenhythe Out Now|date=23 March 2026}}
+** Fixed an issue where the player would receive additional slayer points instead of the expected points if they had a Raptor slayer task active.
+
+* {{UL|type=update|update=Vorkath, Battle for Forinthry - This Week In RuneScape|date=20 November 2023}}
+** Added variants for [[Battle of Forinthry]].
+
+* {{UL|type=patch|update=Ongoing Um-provements - This Week In RuneScape|date=29 August 2023}}
+** The Raptor should now appear less shiny.
+
+* {{UL|type=patch|update=Double XP Live & Logout Timer Extension - This Week In RuneScape|date=24 July 2023}}
+** Prevented Raptor transmogrification from persisting if the player teleports out of a Dead Buried instance at the Crypt north of Fort Forinthry.
+** The Raptor now leans his mace on his shoulder during the two townhall scenes of Dead and Buried.
+** In response to player feedback, updated the Raptor's examine from "Who can move in all that armour?" to "A mysterious warrior clad in thick plate armour" and replaced his casual angry posture with either a modified variant of his original "weapon on shoulder, shield in hand" or another more natural pose.
+
+* {{UL|type=patch|update=Dead and Buried Launch & Soul Dye Update - This Week In RuneScape|date=17 July 2023}}
+** The Raptor has been graphically updated.
+
+* {{UL|type=patch|update=SteelSeries & Patch Week - This Week in RuneScape|date=24 April 2023}}
+** Doubled the chance of the player receiving a special Raptor assignment, with the chance to get it now set to 1/50
+*** The chance to receive a special Raptor assignment still increases by 1 after every consecutive task you complete.
+
+* {{UL|type=update|update=Reduced Death Costs & Raptor's Rampage Event! - This Week In RuneScape|date=11 April 2023}}
+** Added to Fort Forinthry with Unwelcome Guests quest.
+
+* {{UL|type=update|update=Reduced Death Costs & Raptor's Rampage Event! - This Week In RuneScape|date=9 January 2023}}
+** Added to War's Retreat with [[The Raptor's Rampage]].
+
+* {{UL|type=patch|update=Ninja Strike & 2.25XP for FSW! - This Week In RuneScape|date=31 October 2022}}
+** Ariane, Linza, Owen, Ozan, Raptor and Xenia will now acknowledge the accomplishments of anyone who has completed the quests they are associated with.
+
+* {{UL|type=hidden|update=This Week In RuneScape: The Croesus Front|date=27 September 2021}}
+** The Raptor was added to the [[Glacor Front]] and fights a non-attackable glacor.
+
+* {{UL|type=patch|update=Patch Notes (9 November 2015)|date=9 November 2015}}
+** [[Black demons]] have been added to the Raptor's list of slayer targets for players with 120+ Combat.
+
+* {{UL|type=patch|update=Patch Notes (24 June 2013)|date=24 June 2013}}
+** The Raptor will no longer die to so-called [[Brutal green dragon|"Brutal" green dragons]].
+
+* {{UL|type=patch|update=Patch Notes (30 April 2013)|date=30 April 2013}}
+** The Raptor has been adjusted to make him effective post-[[Evolution of Combat]].
+
+* {{UL|type=patch|update=Patch Notes (13 November 2012)|date=13 November 2012}}
+** The [[Ariane]], [[Ozan]], The Raptor, [[Sir Owen|Owen]] and [[Xenia]] no longer appear multiple times in certain locations.
+
+* {{UL|type=patch|update=Patch Notes (4 January 2012)|date=4 January 2012}}
+** The Raptor no longer teleports into the [[Sword of Edicts|large sword]] in the middle of the [[Wilderness]].
+
+* {{UL|type=patch|update=Patch Notes (6 September 2011)|date=6 September 2011}}
+** The Raptor no longer tries to steal players' targets when fighting in single-combat areas.
+
+* {{UL|type=update|update=Graphical and Audio Updates|date=9 August 2011}}
+** Added to game.
+}}
+
+==Trivia==
+{{Listen|filename=The Raptor.ogg|align=right|title=The Raptor's menacing voice|desc=I'm going to put an end to your witchcraft.}}
+{{Listen|filename=Raptor.ogg|align=right|title=The Raptor making a threat|desc=If you're here to stop me, then you have a problem.}}
+* If one tries talking to the Raptor before they have defeated any "worthy opponents", he will completely ignore them.
+* The Raptor had about 1000 [[life points]] before they were increased, as for a small time he could be slain by the [[brutal green dragon]]s due to an update which buffed their strength.
+* The Raptor is [[Voice Over|voiced]] by [https://www.imdb.com/name/nm1050409/ Rob Rackstraw]. The Raptor has the same voice actor as [[Bandos]].{{fact}}
+* The Raptor would retaliate if attacked with a [[mindspike]] during the course of its glitch.
+* When you talk to the Raptor for the first time as a slayer master, he says "You, come here. I'm your slayer master now." which is a reference to the 2013 film ''{{Wp|Captain Phillips (film)|Captain Philips}}''.
+* [[Raptor's armour|His armour]] can be found in Zemouregal's treasure room in [[New Varrock]]. The armour's examine text and his head being missing from Zemouregal's bedroom wall collection suggests the Raptor was the only Signature Hero to survive Zemouregal's attack.
+** As it is revealed during the quest [[Dead and Buried]] that the Raptor is a disguise of [[Queen Ellamaria]], the 'survival' of the Raptor (as a zombie) is confirmed and the lack of his head revealed.
+* His player-owned farm version's examine text is a reference to the film ''{{Wp|How To Train Your Dragon}}''.
+* He should be addressed as "Raptor" rather than "The Raptor". Indirectly he should be referred to as "the Raptor", but the article "the" should not be capitalised.{{CiteReddit|author=[[Mod Jack]]|url=https://www.reddit.com/r/runescape/comments/12htmse/the_raptor_dialogue_notes/|title=The Raptor: Dialogue Notes
+|quote="The Raptor" is an awkward name to work with. If absolutely necessary, he should be addressed as "Raptor" (as in Batman) rather than "The Raptor" (as in The Rock), but avoid having characters address him directly as "The Raptor" or "Raptor" by just not structuring the sentence in this way. Indirectly he should be referred to as "the Raptor", but the 'the' should not be capitalised.|date=10 April 2023|archiveurl=https://reldo.runescape.wiki/i/103411|archivedate=11 April 2023}}
+* Previously, he was available as a Slayer master to players with [[combat level]] 35 and 10 Slayer, among other requirements. Despite the low requirements, the Raptor's assignments were comparable to, if not harder than, those from [[Sumona]] (who requires 90 combat and 35 Slayer). The Slayer points he awarded were also very poor at low Slayer levels. His requirements were increased in the [[2 December]] [[2026]] update.
+
+==References==
+{{Reflist}}
+
+{{Daemonheim}}
+{{Slayer Master}}
+{{Player-owned farm}}
+{{Song from the Depths}}
+{{Once Upon a Time in Gielinor: Finale}}
+{{Extinction}}
+{{Unwelcome Guests}}
+{{Dead and Buried}}
+{{Ancient Awakening}}
+{{Battle of Forinthry}}
+{{Signature Hero quests}}
+{{Raptor's Challenge}}
+{{Gielinor Games}}
+{{Worth Comes in Battle}}
+
+{{DEFAULTSORT|Raptor, The}}
+[[Category:NPCs that can move at running speed]]
+[[pt:O Raptor]]

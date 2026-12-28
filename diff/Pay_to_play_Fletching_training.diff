@@ -1,0 +1,770 @@
+--- Pay-to-play Fletching training @ 37334785 (2026-12-09T06:18:22Z)
++++ Pay-to-play Fletching training @ 37360057 (2026-12-21T11:34:09Z)
+@@ -10,276 +10,292 @@
+ * Some finished ammunition items may be sold to a [[General stores|general store]] instead of the Grand Exchange if the store buys for more than it is possible to sell for on the GE.
+ * Finished items may also be [[Disassemble|disassembled]] for [[Materials|invention materials]].
+ {{#vardefine:ThreeTickActionsPerHour|{{#expr:3600 / 1.8 * 0.9}}}}{{#vardefine:TwoTickActionsPerHour|{{#expr:3600 / 1.2 * 0.9}}}}{{#vardefine:OneTickActionsPerHour|{{#expr:3600 / 0.6 * 0.9}}}}
+-* The XP rates and profit/loss calculations on this page do not take into consideration XP-boosting or material-saving equipment. See [[Pay-to-play_Fletching_training#Useful_equipment|Useful Equipment]] below for more information, and use the [[Calculator:Fletching|Fletching Calculator]] for more precise calculations.
++* The XP rates and profit/loss calculations on this page do not take into consideration XP-boosting or material-saving equipment. See [[Pay-to-play Fletching training#Useful equipment|Useful Equipment]] below for more information, and use the [[Calculator:Fletching|Fletching Calculator]] for more precise calculations.
+ 
+ ==Fletching bows: slow but (often) cheap==
+-
+ ===Levels 1-100: Shortbows to Elder Longbows===
+-Fletching and stringing [[Bows|bows]] is a slower, less intensive method of training fletching that is usually cheap or profitable.
++Fletching and stringing [[bows]] is a slower, less intensive method of training fletching that is usually cheap or profitable.
+ 
+-Fletching an [[Unstrung bow|unstrung bow]] from a [[Logs|log]] vs. stringing a bow grant the same amount of experience per action. However, fletching a bow is slower (1.8s per bow) than stringing a bow (1.2s per bow). In addition, 28 bows can be fletched from a full inventory of logs via the [[Make-X|Make-X Interface]] at a time (taking 50.4s), while only 14 bows may be strung at a time (taking 16.8s) due to both 14 [[Unstrung bow|unstrung bows]] and 14 [[Bowstring|bowstring]] needing to be present in inventory.
++Fletching an [[unstrung bow]] from a [[Logs|log]] vs. stringing a bow grant the same amount of experience per action. However, fletching a bow is slower (1.8s per bow) than stringing a bow (1.2s per bow). In addition, 28 bows can be fletched from a full inventory of logs via the [[Make-X|Make-X Interface]] at a time (taking 50.4s), while only 14 bows may be strung at a time (taking 16.8s) due to both 14 [[unstrung bow]]s and 14 [[bowstring]] needing to be present in inventory.
+ 
+ Thus, fletching unstrung bows is more AFK-able but yields less experience per hour, while stringing bows is faster and more click-intensive.
+ 
+ The following table indicates how many bows must be fletched '''or''' strung to reach the next level milestone. If you plan to fletch '''and''' string the same bows, cut this number in half.
+ 
+ {| class="wikitable sortable align-center-1 align-center-2 align-center-3 align-left-4" style="text-align:right;"
+-! rowspan="2" |{{sc|Fletching}}<br> Level
+-! rowspan="2" colspan="3" |Bow
+-! rowspan="2" |XP
+-! colspan="2" |XP/h
+-! rowspan="2" |# to goal
+-! colspan="3" |Material cost (to goal)
+-! colspan="2" |Total profit (to goal)<ref name="getariff">Includes [[Grand Exchange#Trade tariff|Grand Exchange tariff]] on sale prices.</ref>
+-! colspan="2" |GP/XP<ref name="getariff"></ref>
+-|-
+-!Fletching<ref>Assumes {{formatnum:{{#var:ThreeTickActionsPerHour}}}} bows fletched per hour.</ref>
+-!Stringing<ref>Assumes {{formatnum:{{#var:TwoTickActionsPerHour}}}} bows strung per hour.</ref>
+-!Logs
+-!Unstrung bow+String
+-!Logs+String
+-!Fletching
+-!Stringing
+-!Fletching
+-!Stringing
+-|-
+-|1
+-|{{plinkp|Shortbow (unstrung)}}||{{plinkt|Shortbow|txt=Short}}
+-|5
+-|{{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 5}}}}
+-|{{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 5}}}}
+-|78
+-|{{Coins|{{GEP|Logs|78}}}}
+-|{{Coins|{{GEP|Shortbow (unstrung)|78}}+{{GEP|Bowstring|78}}}}
+-|{{Coins|{{GEP|Logs|(78 / 2)}}+{{GEP|Bowstring|(78 / 2)}}}}
+-|{{Coins|{{GEPT|Shortbow (unstrung)|78}}-{{GEP|Logs|78}}}}
+-|{{Coins|{{GEPT|Shortbow|78}}-({{GEP|Shortbow (unstrung)|78}}+{{GEP|Bowstring|78}})}}
+-|{{Coins|({{GEPT|Shortbow (unstrung)}}-{{GEP|Logs}})/5}}
+-|{{Coins|({{GEPT|Shortbow}}-({{GEP|Shortbow (unstrung)}}+{{GEP|Bowstring}}))/5}}
+-|-
+-|5
+-|{{plinkp|Longbow (unstrung)}}||{{plinkt|Longbow|txt=Long}}
+-|7.5
+-|{{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 7.5}}}}
+-|{{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 7.5}}}}
+-|103
+-|{{Coins|{{GEP|Logs|103}}}}
+-|{{Coins|{{GEP|Longbow (unstrung)|103}}+{{GEP|Bowstring|103}}}}
+-|{{Coins|{{GEP|Logs|(103 / 2)}}+{{GEP|Bowstring|(103 / 2)}}}}
+-|{{Coins|{{GEPT|Longbow (unstrung)|103}}-{{GEP|Logs|103}}}}
+-|{{Coins|{{GEPT|Longbow|103}}-({{GEP|Longbow (unstrung)|103}}+{{GEP|Bowstring|103}})}}
+-|{{Coins|({{GEPT|Longbow (unstrung)}}-{{GEP|Logs}})/7.5}}
+-|{{Coins|({{GEPT|Longbow}}-({{GEP|Longbow (unstrung)}}+{{GEP|Bowstring}}))/7.5}}
+-|-
+-|10
+-|{{plinkp|Oak shortbow (unstrung)}}||{{plinkt|Oak shortbow|txt=Oak short}}
+-|10
+-|{{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 10}}}}
+-|{{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 10}}}}
+-|126
+-|{{Coins|{{GEP|Oak logs|126}}}}
+-|{{Coins|{{GEP|Oak shortbow (unstrung)|126}}+{{GEP|Bowstring|126}}}}
+-|{{Coins|{{GEP|Oak logs|(126 / 2)}}+{{GEP|Bowstring|(126 / 2)}}}}
+-|{{Coins|{{GEPT|Oak shortbow (unstrung)|126}}-{{GEP|Oak logs|126}}}}
+-|{{Coins|{{GEPT|Oak shortbow|126}}-({{GEP|Oak shortbow (unstrung)|126}}+{{GEP|Bowstring|126}})}}
+-|{{Coins|({{GEPT|Oak shortbow (unstrung)}}-{{GEP|Oak logs}})/10}}
+-|{{Coins|({{GEPT|Oak shortbow}}-({{GEP|Oak shortbow (unstrung)}}+{{GEP|Bowstring}}))/10}}
+-|-
+-|15
+-|{{plinkp|Oak longbow (unstrung)}}||{{plinkt|Oak longbow|txt=Oak long}}
+-|14.7
+-|{{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 14.7}}}}
+-|{{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 14.7}}}}
+-|141
+-|{{Coins|{{GEP|Oak logs|141}}}}
+-|{{Coins|{{GEP|Oak longbow (unstrung)|141}}+{{GEP|Bowstring|141}}}}
+-|{{Coins|{{GEP|Oak logs|(141 / 2)}}+{{GEP|Bowstring|(141 / 2)}}}}
+-|{{Coins|{{GEPT|Oak longbow (unstrung)|141}}-{{GEP|Oak logs|141}}}}
+-|{{Coins|{{GEPT|Oak longbow|141}}-({{GEP|Oak longbow (unstrung)|141}}+{{GEP|Bowstring|141}})}}
+-|{{Coins|({{GEPT|Oak longbow (unstrung)}}-{{GEP|Oak logs}})/14.7}}
+-|{{Coins|({{GEPT|Oak longbow}}-({{GEP|Oak longbow (unstrung)}}+{{GEP|Bowstring}}))/14.7}}
+-|-
+-|20
+-|{{plinkp|Willow shortbow (unstrung)}}||{{plinkt|Willow shortbow|txt=Willow short}}
+-|16.5
+-|{{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 16.5}}}}
+-|{{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 16.5}}}}
+-|205
+-|{{Coins|{{GEP|Willow logs|205}}}}
+-|{{Coins|{{GEP|Willow shortbow (unstrung)|205}}+{{GEP|Bowstring|205}}}}
+-|{{Coins|{{GEP|Willow logs|(205 / 2)}}+{{GEP|Bowstring|(205 / 2)}}}}
+-|{{Coins|{{GEPT|Willow shortbow (unstrung)|205}}-{{GEP|Willow logs|205}}}}
+-|{{Coins|{{GEPT|Willow shortbow|205}}-({{GEP|Willow shortbow (unstrung)|205}}+{{GEP|Bowstring|205}})}}
+-|{{Coins|({{GEPT|Willow shortbow (unstrung)}}-{{GEP|Willow logs}})/16.5}}
+-|{{Coins|({{GEPT|Willow shortbow}}-({{GEP|Willow shortbow (unstrung)}}+{{GEP|Bowstring}}))/16.5}}
+-|-
+-|25
+-|{{plinkp|Willow longbow (unstrung)}}||{{plinkt|Willow longbow|txt=Willow long}}
+-|25
+-|{{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 25}}}}
+-|{{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 25}}}}
+-|221
+-|{{Coins|{{GEP|Willow logs|221}}}}
+-|{{Coins|{{GEP|Willow longbow (unstrung)|221}}+{{GEP|Bowstring|221}}}}
+-|{{Coins|{{GEP|Willow logs|(221 / 2)}}+{{GEP|Bowstring|(221 / 2)}}}}
+-|{{Coins|{{GEPT|Willow longbow (unstrung)|221}}-{{GEP|Willow logs|221}}}}
+-|{{Coins|{{GEPT|Willow longbow|221}}-({{GEP|Willow longbow (unstrung)|221}}+{{GEP|Bowstring|221}})}}
+-|{{Coins|({{GEPT|Willow longbow (unstrung)}}-{{GEP|Willow logs}})/25}}
+-|{{Coins|({{GEPT|Willow longbow}}-({{GEP|Willow longbow (unstrung)}}+{{GEP|Bowstring}}))/25}}
+-|-
+-|30
+-|{{plinkp|Unstrung ogre composite bow}}||{{plinkt|Ogre composite bow|txt=Ogre composite}} <ref>Requires partial completion of [[Zogre Flesh Eaters]]</ref>
+-|45
+-|{{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 45}}}}
+-|{{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 45}}}}
+-|531
+-|{{Coins|{{GEP|Achey tree logs|531}}+{{GEP|Wolf bones|531}}}}<ref name="wolfbones">Includes the cost of wolf bones.</ref>
+-|{{Coins|{{GEP|Unstrung ogre composite bow|531}}+{{GEP|Bowstring|531}}}}
+-|{{Coins|{{GEP|Achey tree logs|(531 / 2)}}+{{GEP|Wolf bones|(531 / 2)}}+{{GEP|Bowstring|(531 / 2)}}}}<ref name="wolfbones" />
+-|{{Coins|{{GEPT|Unstrung ogre composite bow|531}}-{{GEP|Achey tree logs|531}}-{{GEP|Wolf bones|531}}}}<ref name="wolfbones" />
+-|{{Coins|{{GEPT|Ogre composite bow|531}}-({{GEP|Unstrung ogre composite bow|531}}+{{GEP|Bowstring|531}})}}
+-|{{Coins|({{GEPT|Unstrung ogre composite bow}}-{{GEP|Achey tree logs}})/45}}
+-|{{Coins|({{GEPT|Ogre composite bow}}-({{GEP|Unstrung ogre composite bow}}+{{GEP|Bowstring}}))/45}}
+-|-
+-|40
+-|{{plinkp|Maple shortbow (unstrung)}}||{{plinkt|Maple shortbow|txt=Maple short}}
+-|41.5
+-|{{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 41.5}}}}
+-|{{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 41.5}}}}
+-|586
+-|{{Coins|{{GEP|Maple logs|586}}}}
+-|{{Coins|{{GEP|Maple shortbow (unstrung)|586}}+{{GEP|Bowstring|586}}}}
+-|{{Coins|{{GEP|Maple logs|(586 / 2)}}+{{GEP|Bowstring|(586 / 2)}}}}
+-|{{Coins|{{GEPT|Maple shortbow (unstrung)|586}}-{{GEP|Maple logs|586}}}}
+-|{{Coins|{{GEPT|Maple shortbow|586}}-({{GEP|Maple shortbow (unstrung)|586}}+{{GEP|Bowstring|586}})}}
+-|{{Coins|({{GEPT|Maple shortbow (unstrung)}}-{{GEP|Maple logs}})/41.5}}
+-|{{Coins|({{GEPT|Maple shortbow}}-({{GEP|Maple shortbow (unstrung)}}+{{GEP|Bowstring}}))/41.5}}
+-|-
+-|45
+-|{{plinkp|Maple longbow (unstrung)}}||{{plinkt|Maple longbow|txt=Maple long}}
+-|46
+-|{{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 46}}}}
+-|{{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 46}}}}
+-|866
+-|{{Coins|{{GEP|Maple logs|866}}}}
+-|{{Coins|{{GEP|Maple longbow (unstrung)|866}}+{{GEP|Bowstring|866}}}}
+-|{{Coins|{{GEP|Maple logs|(866 / 2)}}+{{GEP|Bowstring|(866 / 2)}}}}
+-|{{Coins|{{GEPT|Maple longbow (unstrung)|866}}-{{GEP|Maple logs|866}}}}
+-|{{Coins|{{GEPT|Maple longbow|866}}-({{GEP|Maple longbow (unstrung)|866}}+{{GEP|Bowstring|866}})}}
+-|{{Coins|({{GEPT|Maple longbow (unstrung)}}-{{GEP|Maple logs}})/46}}
+-|{{Coins|({{GEPT|Maple longbow}}-({{GEP|Maple longbow (unstrung)}}+{{GEP|Bowstring}}))/46}}
+-|-
+-|50
+-|{{plinkp|Acadia shortbow (unstrung)}}||{{plinkt|Acadia shortbow|txt=Acadia Short}}
+-|50
+-|{{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 50}}}}
+-|{{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 50}}}}
+-|1,307
+-|{{Coins|{{GEP|Acadia logs|1307}}}}
+-|{{Coins|{{GEP|Acadia shortbow (unstrung)|1307}}+{{GEP|Bowstring|1307}}}}
+-|{{Coins|{{GEP|Acadia logs|(1307 / 2)}}+{{GEP|Bowstring|(1307 / 2)}}}}
+-|{{Coins|{{GEPT|Acadia shortbow (unstrung)|1307}}-{{GEP|Acadia logs|1307}}}}
+-|{{Coins|{{GEPT|Acadia shortbow|1307}}-({{GEP|Acadia shortbow (unstrung)|1307}}+{{GEP|Bowstring|1307}})}}
+-|{{Coins|({{GEPT|Acadia shortbow (unstrung)}}-{{GEP|Acadia logs}})/50}}
+-|{{Coins|({{GEPT|Acadia shortbow}}-({{GEP|Acadia shortbow (unstrung)}}+{{GEP|Bowstring}}))/50}}
+-|-
+-|55
+-|{{plinkp|Acadia longbow (unstrung)}}||{{plinkt|Acadia longbow|txt=Acadia Long}}
+-|58.3
+-|{{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 58.3}}}}
+-|{{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 58.3}}}}
+-|9,795
+-|{{Coins|{{GEP|Acadia logs|9795}}}}
+-|{{Coins|{{GEP|Acadia longbow (unstrung)|9795}}+{{GEP|Bowstring|9795}}}}
+-|{{Coins|{{GEP|Acadia logs|(9795 / 2)}}+{{GEP|Bowstring|(9795 / 2)}}}}
+-|{{Coins|{{GEPT|Acadia longbow (unstrung)|9795}}-{{GEP|Acadia logs|9795}}}}
+-|{{Coins|{{GEPT|Acadia longbow|9795}}-({{GEP|Acadia longbow (unstrung)|9795}}+{{GEP|Bowstring|9795}})}}
+-|{{Coins|({{GEPT|Acadia longbow (unstrung)}}-{{GEP|Acadia logs}})/58.3}}
+-|{{Coins|({{GEPT|Acadia longbow}}-({{GEP|Acadia longbow (unstrung)}}+{{GEP|Bowstring}}))/58.3}}
+-|-
+-|70
+-|{{plinkp|Yew shortbow (unstrung)}}||{{plinkt|Yew shortbow|txt=Yew short}}
+-|75
+-|{{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 75}}}}
+-|{{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 75}}}}
+-|6,304
+-|{{Coins|{{GEP|Yew logs|6304}}}}
+-|{{Coins|{{GEP|Yew shortbow (unstrung)|6304}}+{{GEP|Bowstring|6304}}}}
+-|{{Coins|{{GEP|Yew logs|(6304 / 2)}}+{{GEP|Bowstring|(6304 / 2)}}}}
+-|{{Coins|{{GEPT|Yew shortbow (unstrung)|6304}}-{{GEP|Yew logs|6304}}}}
+-|{{Coins|{{GEPT|Yew shortbow|6304}}-({{GEP|Yew shortbow (unstrung)|6304}}+{{GEP|Bowstring|6304}})}}
+-|{{Coins|({{GEPT|Yew shortbow (unstrung)}}-{{GEP|Yew logs}})/75}}
+-|{{Coins|({{GEPT|Yew shortbow}}-({{GEP|Yew shortbow (unstrung)}}+{{GEP|Bowstring}}))/75}}
+-|-
+-|75
+-|{{plinkp|Yew longbow (unstrung)}}||{{plinkt|Yew longbow|txt=Yew long}}
+-|80
+-|{{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 80}}}}
+-|{{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 80}}}}
+-|9,696
+-|{{Coins|{{GEP|Yew logs|9696}}}}
+-|{{Coins|{{GEP|Yew longbow (unstrung)|9696}}+{{GEP|Bowstring|9696}}}}
+-|{{Coins|{{GEP|Yew logs|(9696 / 2)}}+{{GEP|Bowstring|(9696 / 2)}}}}
+-|{{Coins|{{GEPT|Yew longbow (unstrung)|9696}}-{{GEP|Yew logs|9696}}}}
+-|{{Coins|{{GEPT|Yew longbow|9696}}-({{GEP|Yew longbow (unstrung)|9696}}+{{GEP|Bowstring|9696}})}}
+-|{{Coins|({{GEPT|Yew longbow (unstrung)}}-{{GEP|Yew logs}})/80}}
+-|{{Coins|({{GEPT|Yew longbow}}-({{GEP|Yew longbow (unstrung)}}+{{GEP|Bowstring}}))/80}}
+-|-
+-|80
+-|{{plinkp|Magic shortbow (unstrung)}}||{{plinkt|Magic shortbow|txt=Magic short}}
+-|83.3
+-|{{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 83.3}}}}
+-|{{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 83.3}}}}
+-|15,277
+-|{{Coins|{{GEP|Magic logs|15277}}}}
+-|{{Coins|{{GEP|Magic shortbow (unstrung)|15277}}+{{GEP|Bowstring|15277}}}}
+-|{{Coins|{{GEP|Magic logs|(15277 / 2)}}+{{GEP|Bowstring|(15277 / 2)}}}}
+-|{{Coins|{{GEPT|Magic shortbow (unstrung)|15277}}-{{GEP|Magic logs|15277}}}}
+-|{{Coins|{{GEPT|Magic shortbow|15277}}-({{GEP|Magic shortbow (unstrung)|15277}}+{{GEP|Bowstring|15277}})}}
+-|{{Coins|({{GEPT|Magic shortbow (unstrung)}}-{{GEP|Magic logs}})/83.3}}
+-|{{Coins|({{GEPT|Magic shortbow}}-({{GEP|Magic shortbow (unstrung)}}+{{GEP|Bowstring}}))/83.3}}
+-|-
+-|85
+-|{{plinkp|Magic longbow (unstrung)}}||{{plinkt|Magic longbow|txt=Magic long}}
+-|91.5
+-|{{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 91.5}}}}
+-|{{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 91.5}}}}
+-|22,817
+-|{{Coins|{{GEP|Magic logs|22817}}}}
+-|{{Coins|{{GEP|Magic longbow (unstrung)|22817}}+{{GEP|Bowstring|22817}}}}
+-|{{Coins|{{GEP|Magic logs|(22817 / 2)}}+{{GEP|Bowstring|(22817 / 2)}}}}
+-|{{Coins|{{GEPT|Magic longbow (unstrung)|22817}}-{{GEP|Magic logs|22817}}}}
+-|{{Coins|{{GEPT|Magic longbow|22817}}-({{GEP|Magic longbow (unstrung)|22817}}+{{GEP|Bowstring|22817}})}}
+-|{{Coins|({{GEPT|Magic longbow (unstrung)}}-{{GEP|Magic logs}})/91.5}}
+-|{{Coins|({{GEPT|Magic longbow}}-({{GEP|Magic longbow (unstrung)}}+{{GEP|Bowstring}}))/91.5}}
+-|-
+-|90
+-|{{plinkp|Elder shortbow (unstrung)}}||{{plinkt|Elder shortbow|txt=Elder short}}
+-|101.2
+-|{{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 101.2}}}}
+-|{{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 101.2}}}}
+-|33,847
+-|{{Coins|{{GEP|Elder logs|33847}}}}
+-|{{Coins|{{GEP|Elder shortbow (unstrung)|33847}}+{{GEP|Bowstring|33847}}}}
+-|{{Coins|{{GEP|Elder logs|(33847 / 2)}}+{{GEP|Bowstring|(33847 / 2)}}}}
+-|{{Coins|{{GEPT|Elder shortbow (unstrung)|33847}}-{{GEP|Elder logs|33847}}}}
+-|{{Coins|{{GEPT|Elder shortbow|33847}}-({{GEP|Elder shortbow (unstrung)|33847}}+{{GEP|Bowstring|33847}})}}
+-|{{Coins|({{GEPT|Elder shortbow (unstrung)}}-{{GEP|Elder logs}})/101.2}}
+-|{{Coins|({{GEPT|Elder shortbow}}-({{GEP|Elder shortbow (unstrung)}}+{{GEP|Bowstring}}))/101.2}}
+-|-
+-|95
+-|{{plinkp|Elder longbow (unstrung)}}||{{plinkt|Elder longbow|txt=Elder long}}
+-|116.4
+-|{{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 116.4}}}}
+-|{{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 116.4}}}}
+-|48,279
+-|{{Coins|{{GEP|Elder logs|48279}}}}
+-|{{Coins|{{GEP|Elder longbow (unstrung)|48279}}+{{GEP|Bowstring|48279}}}}
+-|{{Coins|{{GEP|Elder logs|(48279 / 2)}}+{{GEP|Bowstring|(48279 / 2)}}}}
+-|{{Coins|{{GEPT|Elder longbow (unstrung)|48279}}-{{GEP|Elder logs|48279}}}}
+-|{{Coins|{{GEPT|Elder longbow|48279}}-({{GEP|Elder longbow (unstrung)|48279}}+{{GEP|Bowstring|48279}})}}
+-|{{Coins|({{GEPT|Elder longbow (unstrung)}}-{{GEP|Elder logs}})/116.4}}
+-|{{Coins|({{GEPT|Elder longbow}}-({{GEP|Elder longbow (unstrung)}}+{{GEP|Bowstring}}))/116.4}}
++! rowspan="2" | {{sc|Fletching}}<br> Level
++! rowspan="2" colspan="3" | Bow
++! rowspan="2" | XP
++! colspan="2" | XP/h
++! rowspan="2" | # to goal
++! colspan="3" | Material cost (to goal)
++! colspan="2" | Total profit (to goal)<ref name="getariff">Includes [[Grand Exchange#Trade tariff|Grand Exchange tariff]] on sale prices.</ref>
++! colspan="2" | GP/XP<ref name="getariff"></ref>
++|-
++! Fletching<ref>Assumes {{formatnum:{{#var:ThreeTickActionsPerHour}}}} bows fletched per hour.</ref>
++! Stringing<ref>Assumes {{formatnum:{{#var:TwoTickActionsPerHour}}}} bows strung per hour.</ref>
++! Logs
++! Unstrung bow+String
++! Logs+String
++! Fletching
++! Stringing
++! Fletching
++! Stringing
++|-
++| 1
++| {{plinkp|Shortbow (unstrung)}}
++| {{plinkt|Shortbow|txt=Short}}
++| 5
++| {{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 5}}}}
++| {{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 5}}}}
++| 78
++| {{Coins|{{GEP|Logs|78}}}}
++| {{Coins|{{GEP|Shortbow (unstrung)|78}}+{{GEP|Bowstring|78}}}}
++| {{Coins|{{GEP|Logs|(78 / 2)}}+{{GEP|Bowstring|(78 / 2)}}}}
++| {{Coins|{{GEPT|Shortbow (unstrung)|78}}-{{GEP|Logs|78}}}}
++| {{Coins|{{GEPT|Shortbow|78}}-({{GEP|Shortbow (unstrung)|78}}+{{GEP|Bowstring|78}})}}
++| {{Coins|({{GEPT|Shortbow (unstrung)}}-{{GEP|Logs}})/5}}
++| {{Coins|({{GEPT|Shortbow}}-({{GEP|Shortbow (unstrung)}}+{{GEP|Bowstring}}))/5}}
++|-
++| 5
++| {{plinkp|Longbow (unstrung)}}
++| {{plinkt|Longbow|txt=Long}}
++| 7.5
++| {{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 7.5}}}}
++| {{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 7.5}}}}
++| 103
++| {{Coins|{{GEP|Logs|103}}}}
++| {{Coins|{{GEP|Longbow (unstrung)|103}}+{{GEP|Bowstring|103}}}}
++| {{Coins|{{GEP|Logs|(103 / 2)}}+{{GEP|Bowstring|(103 / 2)}}}}
++| {{Coins|{{GEPT|Longbow (unstrung)|103}}-{{GEP|Logs|103}}}}
++| {{Coins|{{GEPT|Longbow|103}}-({{GEP|Longbow (unstrung)|103}}+{{GEP|Bowstring|103}})}}
++| {{Coins|({{GEPT|Longbow (unstrung)}}-{{GEP|Logs}})/7.5}}
++| {{Coins|({{GEPT|Longbow}}-({{GEP|Longbow (unstrung)}}+{{GEP|Bowstring}}))/7.5}}
++|-
++| 10
++| {{plinkp|Oak shortbow (unstrung)}}
++| {{plinkt|Oak shortbow|txt=Oak short}}
++| 10
++| {{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 10}}}}
++| {{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 10}}}}
++| 126
++| {{Coins|{{GEP|Oak logs|126}}}}
++| {{Coins|{{GEP|Oak shortbow (unstrung)|126}}+{{GEP|Bowstring|126}}}}
++| {{Coins|{{GEP|Oak logs|(126 / 2)}}+{{GEP|Bowstring|(126 / 2)}}}}
++| {{Coins|{{GEPT|Oak shortbow (unstrung)|126}}-{{GEP|Oak logs|126}}}}
++| {{Coins|{{GEPT|Oak shortbow|126}}-({{GEP|Oak shortbow (unstrung)|126}}+{{GEP|Bowstring|126}})}}
++| {{Coins|({{GEPT|Oak shortbow (unstrung)}}-{{GEP|Oak logs}})/10}}
++| {{Coins|({{GEPT|Oak shortbow}}-({{GEP|Oak shortbow (unstrung)}}+{{GEP|Bowstring}}))/10}}
++|-
++| 15
++| {{plinkp|Oak longbow (unstrung)}}
++| {{plinkt|Oak longbow|txt=Oak long}}
++| 14.7
++| {{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 14.7}}}}
++| {{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 14.7}}}}
++| 141
++| {{Coins|{{GEP|Oak logs|141}}}}
++| {{Coins|{{GEP|Oak longbow (unstrung)|141}}+{{GEP|Bowstring|141}}}}
++| {{Coins|{{GEP|Oak logs|(141 / 2)}}+{{GEP|Bowstring|(141 / 2)}}}}
++| {{Coins|{{GEPT|Oak longbow (unstrung)|141}}-{{GEP|Oak logs|141}}}}
++| {{Coins|{{GEPT|Oak longbow|141}}-({{GEP|Oak longbow (unstrung)|141}}+{{GEP|Bowstring|141}})}}
++| {{Coins|({{GEPT|Oak longbow (unstrung)}}-{{GEP|Oak logs}})/14.7}}
++| {{Coins|({{GEPT|Oak longbow}}-({{GEP|Oak longbow (unstrung)}}+{{GEP|Bowstring}}))/14.7}}
++|-
++| 20
++| {{plinkp|Willow shortbow (unstrung)}}
++| {{plinkt|Willow shortbow|txt=Willow short}}
++| 16.5
++| {{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 16.5}}}}
++| {{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 16.5}}}}
++| 205
++| {{Coins|{{GEP|Willow logs|205}}}}
++| {{Coins|{{GEP|Willow shortbow (unstrung)|205}}+{{GEP|Bowstring|205}}}}
++| {{Coins|{{GEP|Willow logs|(205 / 2)}}+{{GEP|Bowstring|(205 / 2)}}}}
++| {{Coins|{{GEPT|Willow shortbow (unstrung)|205}}-{{GEP|Willow logs|205}}}}
++| {{Coins|{{GEPT|Willow shortbow|205}}-({{GEP|Willow shortbow (unstrung)|205}}+{{GEP|Bowstring|205}})}}
++| {{Coins|({{GEPT|Willow shortbow (unstrung)}}-{{GEP|Willow logs}})/16.5}}
++| {{Coins|({{GEPT|Willow shortbow}}-({{GEP|Willow shortbow (unstrung)}}+{{GEP|Bowstring}}))/16.5}}
++|-
++| 25
++| {{plinkp|Willow longbow (unstrung)}}
++| {{plinkt|Willow longbow|txt=Willow long}}
++| 25
++| {{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 25}}}}
++| {{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 25}}}}
++| 221
++| {{Coins|{{GEP|Willow logs|221}}}}
++| {{Coins|{{GEP|Willow longbow (unstrung)|221}}+{{GEP|Bowstring|221}}}}
++| {{Coins|{{GEP|Willow logs|(221 / 2)}}+{{GEP|Bowstring|(221 / 2)}}}}
++| {{Coins|{{GEPT|Willow longbow (unstrung)|221}}-{{GEP|Willow logs|221}}}}
++| {{Coins|{{GEPT|Willow longbow|221}}-({{GEP|Willow longbow (unstrung)|221}}+{{GEP|Bowstring|221}})}}
++| {{Coins|({{GEPT|Willow longbow (unstrung)}}-{{GEP|Willow logs}})/25}}
++| {{Coins|({{GEPT|Willow longbow}}-({{GEP|Willow longbow (unstrung)}}+{{GEP|Bowstring}}))/25}}
++|-
++| 30
++| {{plinkp|Unstrung ogre composite bow}}
++| {{plinkt|Ogre composite bow|txt=Ogre composite}} <ref>Requires partial completion of [[Zogre Flesh Eaters]]</ref>
++| 45
++| {{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 45}}}}
++| {{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 45}}}}
++| 531
++| {{Coins|{{GEP|Achey tree logs|531}}+{{GEP|Wolf bones|531}}}}<ref name="wolfbones">Includes the cost of wolf bones.</ref>
++| {{Coins|{{GEP|Unstrung ogre composite bow|531}}+{{GEP|Bowstring|531}}}}
++| {{Coins|{{GEP|Achey tree logs|(531 / 2)}}+{{GEP|Wolf bones|(531 / 2)}}+{{GEP|Bowstring|(531 / 2)}}}}<ref name="wolfbones" />
++| {{Coins|{{GEPT|Unstrung ogre composite bow|531}}-{{GEP|Achey tree logs|531}}-{{GEP|Wolf bones|531}}}}<ref name="wolfbones" />
++| {{Coins|{{GEPT|Ogre composite bow|531}}-({{GEP|Unstrung ogre composite bow|531}}+{{GEP|Bowstring|531}})}}
++| {{Coins|({{GEPT|Unstrung ogre composite bow}}-{{GEP|Achey tree logs}})/45}}
++| {{Coins|({{GEPT|Ogre composite bow}}-({{GEP|Unstrung ogre composite bow}}+{{GEP|Bowstring}}))/45}}
++|-
++| 40
++| {{plinkp|Maple shortbow (unstrung)}}
++| {{plinkt|Maple shortbow|txt=Maple short}}
++| 41.5
++| {{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 41.5}}}}
++| {{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 41.5}}}}
++| 586
++| {{Coins|{{GEP|Maple logs|586}}}}
++| {{Coins|{{GEP|Maple shortbow (unstrung)|586}}+{{GEP|Bowstring|586}}}}
++| {{Coins|{{GEP|Maple logs|(586 / 2)}}+{{GEP|Bowstring|(586 / 2)}}}}
++| {{Coins|{{GEPT|Maple shortbow (unstrung)|586}}-{{GEP|Maple logs|586}}}}
++| {{Coins|{{GEPT|Maple shortbow|586}}-({{GEP|Maple shortbow (unstrung)|586}}+{{GEP|Bowstring|586}})}}
++| {{Coins|({{GEPT|Maple shortbow (unstrung)}}-{{GEP|Maple logs}})/41.5}}
++| {{Coins|({{GEPT|Maple shortbow}}-({{GEP|Maple shortbow (unstrung)}}+{{GEP|Bowstring}}))/41.5}}
++|-
++| 45
++| {{plinkp|Maple longbow (unstrung)}}
++| {{plinkt|Maple longbow|txt=Maple long}}
++| 46
++| {{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 46}}}}
++| {{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 46}}}}
++| 866
++| {{Coins|{{GEP|Maple logs|866}}}}
++| {{Coins|{{GEP|Maple longbow (unstrung)|866}}+{{GEP|Bowstring|866}}}}
++| {{Coins|{{GEP|Maple logs|(866 / 2)}}+{{GEP|Bowstring|(866 / 2)}}}}
++| {{Coins|{{GEPT|Maple longbow (unstrung)|866}}-{{GEP|Maple logs|866}}}}
++| {{Coins|{{GEPT|Maple longbow|866}}-({{GEP|Maple longbow (unstrung)|866}}+{{GEP|Bowstring|866}})}}
++| {{Coins|({{GEPT|Maple longbow (unstrung)}}-{{GEP|Maple logs}})/46}}
++| {{Coins|({{GEPT|Maple longbow}}-({{GEP|Maple longbow (unstrung)}}+{{GEP|Bowstring}}))/46}}
++|-
++| 50
++| {{plinkp|Acadia shortbow (unstrung)}}
++| {{plinkt|Acadia shortbow|txt=Acadia Short}}
++| 50
++| {{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 50}}}}
++| {{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 50}}}}
++| 1,307
++| {{Coins|{{GEP|Acadia logs|1307}}}}
++| {{Coins|{{GEP|Acadia shortbow (unstrung)|1307}}+{{GEP|Bowstring|1307}}}}
++| {{Coins|{{GEP|Acadia logs|(1307 / 2)}}+{{GEP|Bowstring|(1307 / 2)}}}}
++| {{Coins|{{GEPT|Acadia shortbow (unstrung)|1307}}-{{GEP|Acadia logs|1307}}}}
++| {{Coins|{{GEPT|Acadia shortbow|1307}}-({{GEP|Acadia shortbow (unstrung)|1307}}+{{GEP|Bowstring|1307}})}}
++| {{Coins|({{GEPT|Acadia shortbow (unstrung)}}-{{GEP|Acadia logs}})/50}}
++| {{Coins|({{GEPT|Acadia shortbow}}-({{GEP|Acadia shortbow (unstrung)}}+{{GEP|Bowstring}}))/50}}
++|-
++| 55
++| {{plinkp|Acadia longbow (unstrung)}}
++| {{plinkt|Acadia longbow|txt=Acadia Long}}
++| 58.3
++| {{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 58.3}}}}
++| {{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 58.3}}}}
++| 9,795
++| {{Coins|{{GEP|Acadia logs|9795}}}}
++| {{Coins|{{GEP|Acadia longbow (unstrung)|9795}}+{{GEP|Bowstring|9795}}}}
++| {{Coins|{{GEP|Acadia logs|(9795 / 2)}}+{{GEP|Bowstring|(9795 / 2)}}}}
++| {{Coins|{{GEPT|Acadia longbow (unstrung)|9795}}-{{GEP|Acadia logs|9795}}}}
++| {{Coins|{{GEPT|Acadia longbow|9795}}-({{GEP|Acadia longbow (unstrung)|9795}}+{{GEP|Bowstring|9795}})}}
++| {{Coins|({{GEPT|Acadia longbow (unstrung)}}-{{GEP|Acadia logs}})/58.3}}
++| {{Coins|({{GEPT|Acadia longbow}}-({{GEP|Acadia longbow (unstrung)}}+{{GEP|Bowstring}}))/58.3}}
++|-
++| 70
++| {{plinkp|Yew shortbow (unstrung)}}
++| {{plinkt|Yew shortbow|txt=Yew short}}
++| 75
++| {{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 75}}}}
++| {{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 75}}}}
++| 6,304
++| {{Coins|{{GEP|Yew logs|6304}}}}
++| {{Coins|{{GEP|Yew shortbow (unstrung)|6304}}+{{GEP|Bowstring|6304}}}}
++| {{Coins|{{GEP|Yew logs|(6304 / 2)}}+{{GEP|Bowstring|(6304 / 2)}}}}
++| {{Coins|{{GEPT|Yew shortbow (unstrung)|6304}}-{{GEP|Yew logs|6304}}}}
++| {{Coins|{{GEPT|Yew shortbow|6304}}-({{GEP|Yew shortbow (unstrung)|6304}}+{{GEP|Bowstring|6304}})}}
++| {{Coins|({{GEPT|Yew shortbow (unstrung)}}-{{GEP|Yew logs}})/75}}
++| {{Coins|({{GEPT|Yew shortbow}}-({{GEP|Yew shortbow (unstrung)}}+{{GEP|Bowstring}}))/75}}
++|-
++| 75
++| {{plinkp|Yew longbow (unstrung)}}
++| {{plinkt|Yew longbow|txt=Yew long}}
++| 80
++| {{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 80}}}}
++| {{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 80}}}}
++| 9,696
++| {{Coins|{{GEP|Yew logs|9696}}}}
++| {{Coins|{{GEP|Yew longbow (unstrung)|9696}}+{{GEP|Bowstring|9696}}}}
++| {{Coins|{{GEP|Yew logs|(9696 / 2)}}+{{GEP|Bowstring|(9696 / 2)}}}}
++| {{Coins|{{GEPT|Yew longbow (unstrung)|9696}}-{{GEP|Yew logs|9696}}}}
++| {{Coins|{{GEPT|Yew longbow|9696}}-({{GEP|Yew longbow (unstrung)|9696}}+{{GEP|Bowstring|9696}})}}
++| {{Coins|({{GEPT|Yew longbow (unstrung)}}-{{GEP|Yew logs}})/80}}
++| {{Coins|({{GEPT|Yew longbow}}-({{GEP|Yew longbow (unstrung)}}+{{GEP|Bowstring}}))/80}}
++|-
++| 80
++| {{plinkp|Magic shortbow (unstrung)}}
++| {{plinkt|Magic shortbow|txt=Magic short}}
++| 83.3
++| {{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 83.3}}}}
++| {{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 83.3}}}}
++| 15,277
++| {{Coins|{{GEP|Magic logs|15277}}}}
++| {{Coins|{{GEP|Magic shortbow (unstrung)|15277}}+{{GEP|Bowstring|15277}}}}
++| {{Coins|{{GEP|Magic logs|(15277 / 2)}}+{{GEP|Bowstring|(15277 / 2)}}}}
++| {{Coins|{{GEPT|Magic shortbow (unstrung)|15277}}-{{GEP|Magic logs|15277}}}}
++| {{Coins|{{GEPT|Magic shortbow|15277}}-({{GEP|Magic shortbow (unstrung)|15277}}+{{GEP|Bowstring|15277}})}}
++| {{Coins|({{GEPT|Magic shortbow (unstrung)}}-{{GEP|Magic logs}})/83.3}}
++| {{Coins|({{GEPT|Magic shortbow}}-({{GEP|Magic shortbow (unstrung)}}+{{GEP|Bowstring}}))/83.3}}
++|-
++| 85
++| {{plinkp|Magic longbow (unstrung)}}
++| {{plinkt|Magic longbow|txt=Magic long}}
++| 91.5
++| {{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 91.5}}}}
++| {{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 91.5}}}}
++| 22,817
++| {{Coins|{{GEP|Magic logs|22817}}}}
++| {{Coins|{{GEP|Magic longbow (unstrung)|22817}}+{{GEP|Bowstring|22817}}}}
++| {{Coins|{{GEP|Magic logs|(22817 / 2)}}+{{GEP|Bowstring|(22817 / 2)}}}}
++| {{Coins|{{GEPT|Magic longbow (unstrung)|22817}}-{{GEP|Magic logs|22817}}}}
++| {{Coins|{{GEPT|Magic longbow|22817}}-({{GEP|Magic longbow (unstrung)|22817}}+{{GEP|Bowstring|22817}})}}
++| {{Coins|({{GEPT|Magic longbow (unstrung)}}-{{GEP|Magic logs}})/91.5}}
++| {{Coins|({{GEPT|Magic longbow}}-({{GEP|Magic longbow (unstrung)}}+{{GEP|Bowstring}}))/91.5}}
++|-
++| 90
++| {{plinkp|Elder shortbow (unstrung)}}
++| {{plinkt|Elder shortbow|txt=Elder short}}
++| 101.2
++| {{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 101.2}}}}
++| {{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 101.2}}}}
++| 33,847
++| {{Coins|{{GEP|Elder logs|33847}}}}
++| {{Coins|{{GEP|Elder shortbow (unstrung)|33847}}+{{GEP|Bowstring|33847}}}}
++| {{Coins|{{GEP|Elder logs|(33847 / 2)}}+{{GEP|Bowstring|(33847 / 2)}}}}
++| {{Coins|{{GEPT|Elder shortbow (unstrung)|33847}}-{{GEP|Elder logs|33847}}}}
++| {{Coins|{{GEPT|Elder shortbow|33847}}-({{GEP|Elder shortbow (unstrung)|33847}}+{{GEP|Bowstring|33847}})}}
++| {{Coins|({{GEPT|Elder shortbow (unstrung)}}-{{GEP|Elder logs}})/101.2}}
++| {{Coins|({{GEPT|Elder shortbow}}-({{GEP|Elder shortbow (unstrung)}}+{{GEP|Bowstring}}))/101.2}}
++|-
++| 95
++| {{plinkp|Elder longbow (unstrung)}}
++| {{plinkt|Elder longbow|txt=Elder long}}
++| 116.4
++| {{formatnum:{{#expr:{{#var:ThreeTickActionsPerHour}} * 116.4}}}}
++| {{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 116.4}}}}
++| 48,279
++| {{Coins|{{GEP|Elder logs|48279}}}}
++| {{Coins|{{GEP|Elder longbow (unstrung)|48279}}+{{GEP|Bowstring|48279}}}}
++| {{Coins|{{GEP|Elder logs|(48279 / 2)}}+{{GEP|Bowstring|(48279 / 2)}}}}
++| {{Coins|{{GEPT|Elder longbow (unstrung)|48279}}-{{GEP|Elder logs|48279}}}}
++| {{Coins|{{GEPT|Elder longbow|48279}}-({{GEP|Elder longbow (unstrung)|48279}}+{{GEP|Bowstring|48279}})}}
++| {{Coins|({{GEPT|Elder longbow (unstrung)}}-{{GEP|Elder logs}})/116.4}}
++| {{Coins|({{GEPT|Elder longbow}}-({{GEP|Elder longbow (unstrung)}}+{{GEP|Bowstring}}))/116.4}}
+ |}
+ <references/>
+ 
+@@ -292,69 +308,69 @@
+ 
+ {| class="wikitable"
+ !
+-!Mk. 5 (from scratch)
+-!Martial (from scratch)
+-!Martial (from Mk. 5s purchased on G. E.)
+-|-
+-|XP per bow
+-|52,700
+-|79,900
+-|27,200
+-|-
+-|Bows needed
+-|95
+-|63
+-|184
+-|-
+-|Bows cost
+-|{{coins|{{GEP|Eternal magic shortbow|95}}}}
+-|{{coins|{{GEP|Eternal magic shortbow|63}}}}
+-|{{coins|{{GEP|Eternal magic shortbow Mk. 5|184}}}}
+-|-
+-|Logs needed
+-|5,890
+-|3,906
+-|0
+-|-
+-|Logs cost
+-|{{coins|{{GEP|Eternal magic logs|5890}}}}
+-|{{coins|{{GEP|Eternal magic logs|3906}}}}
+-|{{coins|{{GEP|Eternal magic logs|0}}}}
+-|-
+-|Total cost
+-|{{coins|{{GEP|Eternal magic shortbow|95}}+{{GEP|Eternal magic logs|5890}}}}
+-|{{coins|{{GEP|Eternal magic shortbow|63}}+{{GEP|Eternal magic logs|3906}}}}
+-|{{coins|{{GEP|Eternal magic shortbow Mk. 5|184}}+{{GEP|Eternal magic logs|0}}}}
+-|-
+-|Time per bow
+-|15m 9s
+-|17m 11s
+-|2m 1.8s
+-|-
+-|Total time
+-|23h, 59m
+-|18h, 3m
+-|6h, 14m
+-|-
+-|XP per hour
+-|{{formatnum:{{#expr:52700/((15 + 9/60)/60) round 0}}}}
+-|{{formatnum:{{#expr:79900/((17 + 11/60)/60) round 0}}}}
+-|{{formatnum:{{#expr:27200/((2 + 1.8/60)/60) round 0}}}}
+-|-
+-|Total output value
+-|{{coins|{{GEP|Eternal magic shortbow Mk. 5|95}}}}
+-|{{coins|0}}
+-|{{coins|0}}
+-|-
+-|Total Profit/Loss
+-|{{coins|{{GEP|Eternal magic shortbow Mk. 5|95}}-{{GEP|Eternal magic shortbow|95}}-{{GEP|Eternal magic logs|5890}}}}
+-|{{coins|0-{{GEP|Eternal magic shortbow|63}}-{{GEP|Eternal magic logs|3906}}}}
+-|{{coins|0-{{GEP|Eternal magic shortbow Mk. 5|184}}-{{GEP|Eternal magic logs|0}}}}
+-|-
+-|Profit/Loss per XP
+-|{{coins|({{GEP|Eternal magic shortbow Mk. 5|95}}-{{GEP|Eternal magic shortbow|95}}-{{GEP|Eternal magic logs|5890}})/(95*52700)}}
+-|{{coins|(0-{{GEP|Eternal magic shortbow|63}}-{{GEP|Eternal magic logs|3906}})/(63*79900)}}
+-|{{coins|(0-{{GEP|Eternal magic shortbow Mk. 5|184}}-{{GEP|Eternal magic logs|0}})/(184*27200)}}
++! Mk. 5 (from scratch)
++! Martial (from scratch)
++! Martial (from Mk. 5s purchased on G. E.)
++|-
++| XP per bow
++| 52,700
++| 79,900
++| 27,200
++|-
++| Bows needed
++| 95
++| 63
++| 184
++|-
++| Bows cost
++| {{coins|{{GEP|Eternal magic shortbow|95}}}}
++| {{coins|{{GEP|Eternal magic shortbow|63}}}}
++| {{coins|{{GEP|Eternal magic shortbow Mk. 5|184}}}}
++|-
++| Logs needed
++| 5,890
++| 3,906
++| 0
++|-
++| Logs cost
++| {{coins|{{GEP|Eternal magic logs|5890}}}}
++| {{coins|{{GEP|Eternal magic logs|3906}}}}
++| {{coins|{{GEP|Eternal magic logs|0}}}}
++|-
++| Total cost
++| {{coins|{{GEP|Eternal magic shortbow|95}}+{{GEP|Eternal magic logs|5890}}}}
++| {{coins|{{GEP|Eternal magic shortbow|63}}+{{GEP|Eternal magic logs|3906}}}}
++| {{coins|{{GEP|Eternal magic shortbow Mk. 5|184}}+{{GEP|Eternal magic logs|0}}}}
++|-
++| Time per bow
++| 15m 9s
++| 17m 11s
++| 2m 1.8s
++|-
++| Total time
++| 23h, 59m
++| 18h, 3m
++| 6h, 14m
++|-
++| XP per hour
++| {{formatnum:{{#expr:52700/((15 + 9/60)/60) round 0}}}}
++| {{formatnum:{{#expr:79900/((17 + 11/60)/60) round 0}}}}
++| {{formatnum:{{#expr:27200/((2 + 1.8/60)/60) round 0}}}}
++|-
++| Total output value
++| {{coins|{{GEP|Eternal magic shortbow Mk. 5|95}}}}
++| {{coins|0}}
++| {{coins|0}}
++|-
++| Total Profit/Loss
++| {{coins|{{GEP|Eternal magic shortbow Mk. 5|95}}-{{GEP|Eternal magic shortbow|95}}-{{GEP|Eternal magic logs|5890}}}}
++| {{coins|0-{{GEP|Eternal magic shortbow|63}}-{{GEP|Eternal magic logs|3906}}}}
++| {{coins|0-{{GEP|Eternal magic shortbow Mk. 5|184}}-{{GEP|Eternal magic logs|0}}}}
++|-
++| Profit/Loss per XP
++| {{coins|({{GEP|Eternal magic shortbow Mk. 5|95}}-{{GEP|Eternal magic shortbow|95}}-{{GEP|Eternal magic logs|5890}})/(95*52700)}}
++| {{coins|(0-{{GEP|Eternal magic shortbow|63}}-{{GEP|Eternal magic logs|3906}})/(63*79900)}}
++| {{coins|(0-{{GEP|Eternal magic shortbow Mk. 5|184}}-{{GEP|Eternal magic logs|0}})/(184*27200)}}
+ |}
+ 
+ |-|
+@@ -368,7 +384,7 @@
+ !
+ ! Mk. 5 (from scratch)
+ ! Martial (from scratch)
+-!Martial (from Mk. 5s purchased on G. E.)
++! Martial (from Mk. 5s purchased on G. E.)
+ |-
+ | XP per bow
+ | 65,100
+@@ -434,10 +450,9 @@
+ 
+ ==Fletching ammo: Fast but expensive==
+ ===Levels 1+: Tipping arrows===
++Tipping [[arrows]] is more expensive compared to fletching bows, but yields higher hourly xp rates. A maximum of 300 arrows (20 sets of 15) can be made in 24 seconds via the [[Make-X|Make-X Interface]] at a time.
+ 
+-Tipping [[Arrows|arrows]] is more expensive compared to fletching bows, but yields higher hourly xp rates. A maximum of 300 arrows (20 sets of 15) can be made in 24 seconds via the [[Make-X|Make-X Interface]] at a time.
+-
+-Because [[Arrow tip|arrow tips]], [[Headless arrow shaft|headless shafts]], and [[Arrows|finished arrows]] are stackable, tipping arrows can be done at any location and does not require access to a bank.
++Because [[arrow tip]]s, [[headless arrow shaft|headless shafts]], and [[arrows|finished arrows]] are stackable, tipping arrows can be done at any location and does not require access to a bank.
+ 
+ {| class="wikitable sticky-header sortable align-left"
+ |-
+@@ -575,10 +590,9 @@
+ * [[Blackstone arrows]], [[Stalker arrows]], [[Deathspore arrows]], [[Splintering arrows]], & [[Dinarrows]] due to low G.E. buy limits.
+ 
+ ===Levels 11+ Feathering darts (fastest)===
++Feathering [[darts]] is the fastest, but most expensive and click-intensive fletching method. A maximum of 200 darts (20 sets of 10) can be made in 12 seconds via the [[Make-X|Make-X Interface]] at a time.
+ 
+-Feathering [[Darts|darts]] is the fastest, but most expensive and click-intensive fletching method. A maximum of 200 darts (20 sets of 10) can be made in 12 seconds via the [[Make-X|Make-X Interface]] at a time.
+-
+-Because [[Dart tip|dart tips]], [[Feather|feathers]], and [[Darts|finished darts]] are stackable, feathering darts can be done at any location and does not require access to a bank.
++Because [[dart tip]]s, [[feather]]s, and [[darts|finished darts]] are stackable, feathering darts can be done at any location and does not require access to a bank.
+ 
+ {| class="wikitable sticky-header sortable align-left"
+ |-
+@@ -661,7 +675,7 @@
+ {{plinkp|Petrified logs}}{{plinkp|Petrified bark}}{{plinkp|Petrified roots}} With at least 65 Fletching and 65 Woodcutting, players can start carving [[Fenmoor Totems]]. The activity scales up to 105 Fletching and provides a cheap way to train Fletching, though a significant amount of time must be spent on chopping the wood required for the activity. The activity provides a viable way to train Woodcutting and Fletching at the same time, and is a good method to train both skills, but falls off in usefulness if only one of the skills needs to be trained. By maximising woodcutting buffs to get logs as quickly as possible, more time is spent fletching to get good experience rates in each skill. At level 105 Woodcutting and Fletching, players can achieve upwards of 380,000 Woodcutting experience and 400,000 Fletching experience an hour from completing 12-13 elemental totems.
+ 
+ ===Level 75+ Dream of Iaia===
+-{{plinkp|Wood_(Anachronia_base_camp)}} After the [[Extinction]] quest, players may train Fletching at the [[Fletcher's hut]] in the [[Dream of Iaia]]. Working at this skilling station yields 350,000 base Fletching experience per hour. Up to 350,000 experience may be stored in the station before it must be recharged with [[Wood (Anachronia base camp)|wood]] from the [[Anachronia base camp]].
++{{plinkp|Wood (Anachronia base camp)}} After the [[Extinction]] quest, players may train Fletching at the [[Fletcher's hut]] in the [[Dream of Iaia]]. Working at this skilling station yields 350,000 base Fletching experience per hour. Up to 350,000 experience may be stored in the station before it must be recharged with [[Wood (Anachronia base camp)|wood]] from the [[Anachronia base camp]].
+ 
+ ===Level 82+ Zygomite Carestyling===
+ {{plinkp|Tempered fungal shaft}} After completing the [[Extinction]] quest, players with at least level 82 Fletching can participate in the [['Accidental' Fletching and Firemaking#Zygomite Carestyling|Zygomite Carestyling]] activity as part of [['Accidental' Fletching and Firemaking]]. There, players can style [[scruffy zygomite]]s' cuticles for around 200,000 Fletching experience per hour. Carestyling zygomites is fairly laid-back and can generate a profit from the [[tempered fungal shaft]]s gathered and occasional [[unchecked zygomite]]s found while taking part in the activity.
+@@ -672,15 +686,15 @@
+ {{plinkp|Sagaie}} Another alternative is making [[Sagaie]] at the Jadinko lair at level 83 Fletching, although this also requires 83 Woodcutting and 83 Firemaking, and it can be a lot slower than making Dragon darts or arrows due to the time spent collecting supplies. However, it is completely free.
+ 
+ ===Level 90+ Ascension Bolts===
+-{{plinkp|Ascension bolts}} At 90 Fletching, [[Ascension bolts]] can be fletched profitably from [[Ascension shard|ascension shards]] purchased via the G.E. or obtained as drops from killing monsters in the [[Monastery of Ascension]]. A maximum of 600 bolts (60 sets of 10) can be fletched in 72 seconds via the [[Make-X|Make-X Interface]] at a time. Fletching one set of ascension bolts grants 200 xp (20 xp per bolt). Players can theoretically obtain around {{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 200}}}} xp and {{Coins|(({{GEPT|Ascension bolts}} - {{GEP|Ascension shard}}) * 10) * {{#var:TwoTickActionsPerHour}}}} profit per hour; however, players can only buy {{formatnum:{{GELimit|Ascension shard}}}} ascension shards from the G.E. every 4 hours due to the buy limit.
++{{plinkp|Ascension bolts}} At 90 Fletching, [[ascension bolts]] can be fletched profitably from [[ascension shard]]s purchased via the G.E. or obtained as drops from killing monsters in the [[Monastery of Ascension]]. A maximum of 600 bolts (60 sets of 10) can be fletched in 72 seconds via the [[Make-X|Make-X Interface]] at a time. Fletching one set of ascension bolts grants 200 xp (20 xp per bolt). Players can theoretically obtain around {{formatnum:{{#expr:{{#var:TwoTickActionsPerHour}} * 200}}}} xp and {{Coins|(({{GEPT|Ascension bolts}} - {{GEP|Ascension shard}}) * 10) * {{#var:TwoTickActionsPerHour}}}} profit per hour; however, players can only buy {{formatnum:{{GELimit|Ascension shard}}}} ascension shards from the G.E. every 4 hours due to the buy limit.
+ 
+ ===Level 95+ Charging Elder God Arrows===
+-{{plinkp|Bik arrow}}{{plinkp|Wen arrow}}{{plinkp|Ful arrow}}{{plinkp|Jas dragonbane arrow}} At 95 Fletching, players can create [[Bik arrow|Bik arrows]], [[Wen arrow|Wen arrows]], [[Ful arrow|Ful arrows]], & [[Jas dragonbane arrow|Jas dragonbane arrows]] by charging [[Dinarrow|dinarrows]] with [[Resonant anima|resonant anima]] or its tradeable variant. Doing so is required for the [[Minor Wisdom]] and [[Elder Wisdom]] achievements. Players can obtain approximately 250,000 xp per hour via this method (as long as the [[Wisdom of Anima]] benefit is disabled).
++{{plinkp|Bik arrow}}{{plinkp|Wen arrow}}{{plinkp|Ful arrow}}{{plinkp|Jas dragonbane arrow}} At 95 Fletching, players can create [[Bik arrow]]s, [[Wen arrow]]s, [[Ful arrow]]s, & [[Jas dragonbane arrow]]s by charging [[dinarrow]]s with [[resonant anima]] or its tradeable variant. Doing so is required for the [[Minor Wisdom]] and [[Elder Wisdom]] achievements. Players can obtain approximately 250,000 xp per hour via this method (as long as the [[Wisdom of Anima]] benefit is disabled).
+ 
+ ===Level 96+ Bundling bamboo===
+ {{plink|Bundle of bamboo|txt=Bundling bamboo}} gives 100 experience per bundle, can be done with 2 [[golden bamboo]] or 5 [[bamboo]] obtained from the Arc region.
+ 
+-== Useful equipment ==
++==Useful equipment==
+ {| class="wikitable sortable align-center-1 align-center-4 align-center-6"
+ ! colspan="2" style="min-width: 200px;" | Item
+ ! Effect
+@@ -732,12 +746,12 @@
+ | Grants 5% chance of getting double [[shaft]]s from fletching [[logs]], or double [[tempered fungal shaft]]s from [['Accidental' Fletching and Firemaking|Zygomite Carestyling]]. Also provides 5% chance of giving a strung bow instead of an unstrung bow when fletching unstrung bows.
+ | [[The Eyes of Glouphrie]] and [[Plague's End]]
+ |-
+-|{{plinkp|Wood box|pic=Eternal magic wood box}}
+-|[[Wood boxes]]
+-|Store logs.
+-|{{plinkp|Inventory|pic=Backpack icon|size=30}}
+-|Required for creating [[Eternal magic shortbow Mk. 5|eternal magic shortbows Mk. 5]] and [[Primal crossbow Mk. 5|primal crossbows Mk. 5]] due to the number of logs needed to complete the upgrades.
+-|None
++| {{plinkp|Wood box|pic=Eternal magic wood box}}
++| [[Wood boxes]]
++| Store logs.
++| {{plinkp|Inventory|pic=Backpack icon|size=30}}
++| Required for creating [[Eternal magic shortbow Mk. 5|eternal magic shortbows Mk. 5]] and [[Primal crossbow Mk. 5|primal crossbows Mk. 5]] due to the number of logs needed to complete the upgrades.
++| None
+ |-
+ | {{plinkt|Wergali incense sticks}} 
+ | 0.5-2% chance to produce strung bows

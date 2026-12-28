@@ -1,0 +1,306 @@
+{{Otheruses|the boss|the music track|Flesh-hatcher Mhekarnahz (music track)|the achievement|Flesh-hatcher Mhekarnahz (achievement)}}
+{{HasStrategy}}
+{{Multi Infobox
+|text1 = Combat
+|item1 =
+{{Infobox Monster
+|name = Flesh-hatcher Mhekarnahz
+|image = [[File:Flesh-hatcher Mhekarnahz.png]]
+|release = [[8 December]] [[2025]]
+|update = Flesh-hatcher Mhekarnahz launches today! - This Week In RuneScape
+|members = Yes
+|options = Attack, Examine
+|size = 5
+|examine = Eyes to meet you.
+|level = 368
+|lifepoints = 125000
+|experience = 9375
+|aggressive = Yes
+|poisonous = No
+|slaylvl = 1
+|slayxp = 3091.8
+|slayercat = Stalker creatures, Creatures of Daemonheim
+|max_melee = 1750
+|max_ranged = 1750
+|max_magic = 1750
+|max_spec = 4000
+|style = Magic
+|primarystyle = magic
+|speed = 5
+|attack = 50
+|ranged = 70
+|magic = 70
+|necromancy = 1
+|max_necromancy = 0
+|acc_necromancy = 0
+|acc_melee = 850
+|acc_ranged = 1386
+|acc_magic = 1386
+|armour = 983
+|defence = 55
+|weakness = Ranged
+|susceptibility = Ruinous
+|aff_weakness = 90
+|aff_melee = 55
+|aff_ranged = 65
+|aff_magic = 55
+|immune_to_poison = Yes
+|immune_to_deflect = No
+|immune_to_stun = Yes
+|immune_to_drain = No
+|leagueRegion = Wilderness
+|id = 30823
+}}
+|text2 = Defeated
+|item2 =
+{{Infobox NPC
+|name = Flesh-hatcher Mhekarnahz
+|image = [[File:Flesh-hatcher Mhekarnahz (defeated).png]]
+|release = [[8 December]] [[2025]]
+|update = Flesh-hatcher Mhekarnahz launches today! - This Week In RuneScape
+|members = Yes
+|race = Stalker
+|quest = No
+|location = [[Daemonheim]]
+|options = Loot, Examine
+|examine = Eyes to meet you.
+|map = 
+|leagueRegion = Wilderness
+|configname = stalker_boss_defeated
+|id = 32508
+}}
+}}
+
+'''Flesh-hatcher Mhekarnahz''' is a [[Bosses|boss monster]] belonging to the [[stalker]] race, hailing from the realm of [[Ocularis]]. The encounter may be accessed via [[Mysterious entrance (Flesh-hatcher Mhekarnahz)|mysterious entrance]] located in the [[Wilderness]]. Level 40 [[Dungeoneering]] is required to access the boss.
+
+The unique rewards from this boss include the [[dragon harpoon]] and the [[stalker's charm]].
+
+This boss is designed to appear earlier in the player's [[monster killing]] journey, offering a way to learn core combat skills while training their [[abilities]] and movement skills. The players can fight it alone, as it was designed as a solo encounter, or as a group. It also offers a unique 50% boost in [[combat experience]], shared only with [[sanguine bogolin]]s.
+
+This boss is fought [[solo-together]]; if fighting this boss as a group, then each player fights Flesh-hatcher Mhekarnahz with their own health bar, while the mechanics are shared. However, [[Buffs and debuffs|debuffs]] (such as a [[vulnerability bomb]]) will affect everyone in the instance.
+
+Obtaining all [[Boss collection log|unique rewards]] from this encounter completes the achievement [[Ocularis Rift]], awarding the title, {{TitleAnchor|Flesh-hatcher}}. While the boss can drop a [[hexhunter bow]], it is not this boss's unique reward and thus is not needed for the title.
+
+==Location==
+{{LocTableHead}}
+{{LocLine
+|x:3354,y:3757
+|loc=[[Flesh-hatcher Mhekarnahz resource dungeon]]
+|mem=yes
+|levels=368
+|requirements = {{Skillreq|Dungeoneering|40}}
+|mapID=28
+|leagueRegion = Wilderness
+}}
+{{LocTableBottom}}
+
+===Getting there===
+Flesh-hatcher Mhekarnahz is located in [[Flesh-hatcher Mhekarnahz resource dungeon|a resource dungeon]] accessed via [[Mysterious entrance (Flesh-hatcher Mhekarnahz)|mysterious entrance]] in the eastern level 30 [[Wilderness]], just west of the [[charming moth]]s. 
+
+Before entering the Wilderness, players should '''ensure that they are not opted into PvP'''. If the player has not done so, they must talk to [[Vala]] to opt out, preventing them from getting [[Skull (status)|skulled]] and potentially being attacked by other opted-in PvP players.
+
+The dungeon in which the boss is located is not considered a part of the Wilderness, and players will land on a raised ledge, which is safe from the boss. Once players have jumped down the [[Ledge (Flesh-hatcher Mhekarnahz)|ledge]], the fight will begin.
+
+There are multiple ways to get to the dungeon:
+* Use the [[ring of kinship]] to teleport to [[Daemonheim]], run southwest to the Fremmenik guard, talk to the guard to state that understanding the risk inherent of going into the Wilderness, run southwest past the [[Shipwreck (Daemonheim/Wilderness)|shipwreck on the Daemonheim peninsula]], run northwest to cross the isthmus, run past the [[waterfiend]]s, [[green dragon]]s, and [[charming moth]]s until reaching the mysterious entrance.
+* Teleport to [[Fort Forinthry lodestone]] and go through the north gate and head north past the [[waterfiend]]s, [[green dragon]]s, and [[charming moth]]s until reaching the mysterious entrance.
+* Teleport to [[Wilderness Crater lodestone]] (or [[Obelisk (Wilderness)|level 18 Wilderness obelisk]]) and head north-east past the [[Graveyard of Shadows]] and the [[boneyard]]. Then head past the [[soulgazer]]s, [[green dragon]]s, and [[charming moth]]s until reaching the mysterious entrance.
+
+==Strategies==
+{{Main|/Strategies}}
+The fight is designed as a solo-together experience. Although multiple players may fight Flesh-hatcher Mhekarnahz simultaneously, each player is assigned an individual instance of the boss with its own life points. Damage dealt by other players does not contribute to another player's kill, allowing players of differing combat levels to fight alongside one another without competition or kill-stealing.
+
+Flesh-hatcher Mhekarnahz primarily attacks using magic, interspersed with periodic special attacks. The boss displays an ability bar above itself, which fills as it performs auto-attacks. After every four auto-attacks, the ability bar is completed, and the boss executes a special attack. These special attacks consist of either area-based telegraphs or a minion phase.
+
+The boss's standard attacks deal relatively low damage; however, its special attacks can deal up to 4,000 damage if not avoided. Most telegraphed attacks can be negated by moving a short distance away from the affected area, reinforcing positional awareness rather than sustained damage mitigation. The encounter is therefore intended to introduce players to telegraph-based mechanics in a low-pressure environment.
+
+At certain points in the fight, Flesh-hatcher Mhekarnahz becomes immune to damage and summons warped flesh sacs. These minions must be defeated before the boss can be damaged again, preventing prolonged inactivity and encouraging the use of area-of-effect abilities. Each player receives their own set of summoned minions.
+
+The boss follows a repeating attack cycle consisting of auto-attacks, a fixed square telegraph, three additional ground telegraphs in a randomised order, and a minion phase. While the order of the three telegraphs varies between cycles, each telegraph occurs only once per rotation.
+
+==Drops==
+Loot is awarded from the corpse of Flesh-hatcher Mhekarnahz on a separate platform, with "Bank All", "Take All", and "Abandon All" options. Seven rolls on the tables below are awarded for each kill in addition to a guaranteed drop from the charm table. Some items may be rolled repeatedly. A new fight cannot be started without banking, taking, or abandoning rewards from the previous kill.
+
+Flesh-hatcher Mhekarnahz does not appear to have access to the [[rare drop table]].
+
+===Pre-roll===
+{{DropsTableHead}}
+{{DropsLine|name=Dragon harpoon|quantity=1|rarity=1/128}}
+{{DropsLine|name=Seeker's charm|quantity=1|rarity=Rare}}
+{{DropsLine|name=Stalker's charm|quantity=1|rarity=1/128}}
+{{DropsTableBottom}}
+
+===Weapons===
+{{DropsTableHead}}
+{{DropsLine|name=Dragon longsword|quantity=1|rarity=Uncommon}}
+{{DropsLine|name=Off-hand dragon longsword|quantity=1|rarity=Uncommon}}
+{{DropsLine|name=Orikalkum 2h crossbow|quantity=1|rarity=Uncommon}}
+{{DropsTableBottom}}
+
+===Salvage===
+{{DropsTableHead}}
+{{DropsLine|name=Small spiky adamant salvage|quantity=2-4|rarity=Common}}
+{{DropsLine|name=Large bladed adamant salvage|quantity=1|rarity=Common}}
+{{DropsLine|name=Medium blunt rune salvage|quantity=1|rarity=Common}}
+{{DropsTableBottom}}
+
+===Seeds===
+{{DropsTableHead}}
+{{DropsLine|name=Spirit weed seed|quantity=2-4|rarity=Common}}
+{{DropsLine|name=Irit seed|quantity=2-4|rarity=Common}}
+{{DropsLine|name=Avantoe seed|quantity=2|rarity=Common}}
+{{DropsLine|name=Kwuarm seed|quantity=2-7|rarity=Common}}
+{{DropsLine|name=Cadantine seed|quantity=2-4|rarity=Common}}
+{{DropsTableBottom}}
+
+===Supplies===
+{{DropsTableHead}}
+{{DropsLine|name=Adamant arrowheads|quantity=20-70|rarity=Common}}
+{{DropsLine|name=Dragonstone bolt tips|quantity=15-40|rarity=Common}}
+{{DropsLine|name=Onyx bolt tips|quantity=2|rarity=Common}}
+{{DropsLine|name=Bowstring|quantity=7-12|rarity=Common}}
+{{DropsLine|name=Battlestaff|quantity=2-5|rarity=Common}}
+{{DropsLine|name=Fire talisman|quantity=4-9|rarity=Common}}
+{{DropsTableBottom}}
+
+===Consumables===
+{{DropsTableHead}}
+{{DropsLine|name=Prayer potion (3)|quantity=1-2|rarity=Common}}
+{{DropsLine|name=Swordfish|quantity=2-12|rarity=Common}}
+{{DropsTableBottom}}
+
+===Spirits and anima stones===
+{{DropsTableHead}}
+{{DropsLine|name=Gold stone spirit|quantity=12-25|rarity=Common}}
+{{DropsLine|name=Orichalcite stone spirit|quantity=8-24|rarity=Common}}
+{{DropsLine|name=Necrite stone spirit|quantity=6-10|rarity=Common}}
+{{DropsLine|name=Acadia wood spirit|quantity=8-24|rarity=Common}}
+{{DropsLine|name=Mahogany wood spirit|quantity=8-24|rarity=Common}}
+{{DropsLine|name=Elemental anima stone|quantity=8-20|rarity=Common}}
+{{DropsTableBottom}}
+
+===Tertiary===
+{{DropsTableHead}}
+{{DropsLine|name=Hexhunter bow|quantity=1|rarity=1/1000000|citations={{CiteVideo|url=2644617014|site=Twitch|timestamp=43:45|author=RuneScape|title=Merry Xmas, ya filthy Flesh-Hatcher...we're fighting this festive stalker! Come join Mody Yuey, Pigeon and Agent Kyle!|date=15 December 2025|archiveurl=https://archive.org/details/merry-xmas-ya-filthy-flesh-hatcher...were-fighting-this-festive-stalker-come|archivedate=15 December 2025}}}}
+{{DropsLine|name=Mhekarnahz's eye|quantity=1|rarity=1/800|altrarity=10/800|altraritydash=yes|gemw=no|alch=no|raritynotes={{DropNote|Has a base drop rate of 1/800 with a [[Boss pets#Boss pets unlocked by item drops|threshold of 200]].}}}}
+{{DropsLine|name=Flesh-hatcher Mhekarnahz's eye|quantity=1|rarity=1/500}}
+{{DropsTableBottom}}
+
+====Charm====
+{{DropsTableHead}}
+{{DropsLine|name=Gold charm|quantity=8|rarity=Common}}
+{{DropsLine|name=Green charm|quantity=6|rarity=Common}}
+{{DropsLine|name=Crimson charm|quantity=6|rarity=Common}}
+{{DropsLine|name=Blue charm|quantity=2|rarity=Common}}
+{{DropsTableBottom}}
+
+==History==
+Flesh-hatcher Mhekarnahz is a [[stalker]] entity originating from [[Ocularis]], the living moon that serves as the homeworld and collective intelligence of the stalkers. It was drawn into [[Gielinor]] through a portal opened by the [[Veil-ripper Ozharakha]] within the [[Daemonheim - Depths excavation site|Warped Depths]] of [[Daemonheim]].
+
+The portal was created as part of the stalkers' efforts to observe and study reality beyond Ocularis. Although the breach was opened deep beneath Daemonheim, it manifests on the surface as a [[Mysterious entrance (Flesh-hatcher Mhekarnahz)|mysterious entrance]] in the eastern [[Wilderness]], providing access to the [[Flesh-hatcher Mhekarnahz resource dungeon|resource dungeon]] in which Mhekarnahz resides.
+
+Mhekarnahz emerged through the portal and was corrupted by [[the Rift]]. It continued to grow until it ultimately outgrew the portal, preventing a return to Ocularis and causing the breach to collapse. As a result, Mhekarnahz became trapped beneath Daemonheim, severed from the greater stalker hive mind. Now confined within its subterranean prison, Flesh-hatcher Mhekarnahz continues to mutate amid lingering rift energies, awaiting those who venture into the depths.{{CiteVideo|url=g2g3qUl5mes|title=The Newest Mid-Game Boss - Flesh-hatcher Mhekarnahz ft. @TheRSGuy|date=8 December 2025|authpr=RuneScape|quote=Under Daemonheim, something stirs in the Warped Depths. Veil-ripper Ozharakha has opened another portal to Ocularis, the stalker homeworld. Through the breach emerged Flesh-hatcher Mhekarnahz, corrupted by the Warped Depths, they outgrew the portal, blocking a possible return to their homeland. They await you now in their newfound prison beneath the Warped Depths.}}
+
+==Achievements==
+===Flesh-hatcher Mhekarnahz achievements===
+{{Main|Flesh-hatcher Mhekarnahz achievements}}
+* {{Achievement|Flesh-hatcher Mhekarnahz (achievement)}}
+* Eye See You:
+** {{Achievement|Eye See You I}}
+** {{Achievement|Eye See You II}}
+** {{Achievement|Eye See You III}}
+** {{Achievement|Eye See You IV}}
+** {{Achievement|Eye See You V}}
+** {{Achievement|Eye See You VI}}
+* Flesh-hatcher Mhekarnahz Speed Killer:
+** {{Achievement|Flesh-hatcher Mhekarnahz Novice Speed Killer}}
+** {{Achievement|Flesh-hatcher Mhekarnahz Beginner Speed Killer}}
+* {{Achievement|Don't Blink}}
+* {{Achievement|Eyes On The Prize (Combat achievement)}}
+* {{Achievement|Nipped in the Bud}}
+
+===Boss Pet===
+{{Main|Boss Pets achievements}}
+* {{Achievement|Flesh-hatchling Mhekarnahz (achievement)}}
+
+===Boss Log===
+{{Main|Boss Logs achievements}}
+* {{Achievement|Ocularis Rift}}
+
+===Slayer Log===
+{{Main|Slayer Logs achievements}}
+* {{Achievement|61 Shades of Red}} 
+** [[Seeker's charm]] and [[hexhunter bow]] drops. Collection log doesn't currently progress for the hexhunter bow.
+
+==Transcript==
+{{Hastranscript|npc}}
+
+==Gallery==
+<gallery mode="packed" heights="190">
+Flesh-hatcher Mhekarnahz (Christmas).png|Flesh-hatcher Mhekarnahz during the Christmas period
+Flesh-hatcher Mhekarnahz in resource dungeon.png|Flesh-hatcher Mhekarnahz in the resource dungeon
+</gallery>
+
+==Development history==
+The Flesh-hatcher Mhekarnahz was designed as a mid-level PvM encounter intended to bridge the gap between early bossing and more mechanically demanding fights.{{CiteNews|url=https://secure.runescape.com/m=news/flesh-hatcher-mhekarnahz-launches-today---this-week-in-runescape|newsdate=8 December 2025|title=Flesh-hatcher Mhekarnahz launches today! - This Week In RuneScape|notes=Unlike our most recently released boss, Amascut, this encounter is designed for an earlier stage in your PvM journey. It introduces common mechanics and serves as an alternative way to train your combat skills. Although this is a solo boss, you can still fight it alongside other players to observe, learn, and study how they tackle the encounter. Don't worry, only your actions and contributions will count toward defeating the boss and earning your rewards!}} During development, the boss was internally nicknamed "Martin" by the development team, a name that was also used informally during a [[Merry Xmas, ya filthy Flesh-Hatcher...we’re fighting this festive stalker! Come join Mody Yuey, Pigeon and Agent Kyle!|Q&A livestream]].
+
+The boss's name follows the phonetic and stylistic conventions of several [[Stalker]] bosses, a deliberate choice made during the naming process. A key design goal was to create a boss that was engaging but difficult to fully AFK, allowing for stronger average rewards without significantly devaluing them through prolonged idle farming. The encounter was also intended to introduce players to telegraphed attacks and positional awareness in a lower-pressure environment.
+
+Loot is collected via a temporary loot interface rather than a permanent chest or direct ground drops. This approach was chosen as a compromise between traditional floor loot and the practical limitations of social encounters involving multiple players.
+
+The Flesh-hatcher Mhekarnahz was inspired in part by mechanics seen in ''[[Old School RuneScape]]'', particularly encounters that allow players to fight alongside others while maintaining individual progression. Its design was influenced by experiments in creating encounters that could be fought socially without requiring shared boss health.{{CiteVideo|url=2644617014|site=Twitch|author=RuneScape|title=Merry Xmas, ya filthy Flesh-Hatcher...we're fighting this festive stalker! Come join Mody Yuey, Pigeon and Agent Kyle!|date=15 December 2025|archiveurl=https://archive.org/details/merry-xmas-ya-filthy-flesh-hatcher...were-fighting-this-festive-stalker-come|archivedate=15 December 2025|name=Stream}}
+
+==Credits==
+{{Infobox Credits
+|name = Flesh-hatcher Mhekarnahz
+|developer = [[Mod Pigeon]]{{CiteVideo|url=2644617014|site=Twitch|timestamp=15:54|author=RuneScape|title=Merry Xmas, ya filthy Flesh-Hatcher...we're fighting this festive stalker! Come join Mody Yuey, Pigeon and Agent Kyle!|date=15 December 2025|archiveurl=https://archive.org/details/merry-xmas-ya-filthy-flesh-hatcher...were-fighting-this-festive-stalker-come|archivedate=15 December 2025|name=Credits}}
+|designreview = [[Mod Sponge]], [[Mod Ryan]], [[Mod Ramen]]{{NamedRef|Credits}}
+|qa = [[Mod Reaper]], [[Mod Lunatear]]
+}}
+
+==Update history==
+{{UH|
+* {{UL|type=hotfix|date=16 November 2026}}
+** The Flesh Hatcher boss will once again give consistent XP on every kill.
+
+* {{UL|type=update|update=The Week Ahead: Well of Restoration & Flesh Hatcher Combat Achievements|date=16 November 2026}}
+** Combat Mastery Achievements added.
+
+* {{UL|type=hidden|update=The Week Ahead: More Trophies, PoH Marketplace Bundles & More Leagues Reveals!|date=3 August 2026}}
+** The temporary loot interface's max capacity was increased from 34 to 40 items.
+
+* {{UL|type=hidden|update=Mid-Game Rebalance is Live!|date=20 July 2026}}
+** The [[elder shortbow]] drop was replaced with an [[orikalkum 2h crossbow]].
+
+* {{UL|type=patch|update=Chill June Patch Week|date=29 June 2026}}
+** The [[portent of death]] now correctly deals damage to Flesh-Hatcher Mhekarnahz.
+
+* {{UL|type=patch|update=February's Month Ahead & New Quest|date=2 February 2026}}
+** Flesh-hatcher Mhekarnahz has had their Santa hat removed. The addition and removal of the hat should now happen automatically during Christmas.
+
+* {{UL|type=patch|update=25th Anniversary Celebrations - This Week In RuneScape|date=5 January 2026}}
+** The minimum combat level requirement for the private instance was adjusted.
+** Fixed a rare issue that could leave spawned minions alive at 0 life points.
+
+* {{UL|type=patch|update=Winter Patch Week - This Week In RuneScape|date=15 December 2025}}
+** Fixed an issue where Flesh-Hatcher Mhekarnahz's shout lines could trigger multiple times during special attacks.
+
+* {{UL|type=hotfix|update=Winter Patch Week - This Week In RuneScape|date=15 December 2025}}
+** Fixed a bug that prevented christmas wrapping paper from dropping after fighting against Flesh-hatcher Mhekarnahz.
+
+* {{UL|type=update|update=Flesh-hatcher Mhekarnahz launches today! - This Week In RuneScape|date=8 December 2025}}
+** Added to game.
+}}
+
+==Trivia==
+* If Flesh-hatcher Mhekarnahz spawns minions and gains immunity at the same time it reaches 0 life points, it will remain at 0 life points and cannot be killed even after the spawns are killed. The player will need to teleport out and restart the encounter to fix it.
+* At launch, the flamebound rival status from the Ek-ZekKil special attack would persist on the boss like other debuffs in a public instance for as long as another player remains in the instance. At some unknown point, this was silently changed; the flamebound rival status no longer remains if the user teleports out.
+
+==References==
+{{Reflist}}
+
+{{Flesh-hatcher Mhekarnahz}}
+{{Stalkers}}
+{{Soul Reaper}}
+[[Category:Bosses]]
+[[Category:NPCs that block game squares]]

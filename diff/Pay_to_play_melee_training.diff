@@ -1,0 +1,218 @@
+--- Pay-to-play melee training @ 37358484 (2026-12-20T03:15:18Z)
++++ Pay-to-play melee training @ 37366153 (2026-12-27T20:19:54Z)
+@@ -10,12 +10,9 @@
+ 
+ ==General training notes==
+ The experience gained from killing each monster is directly related to the amount of Hitpoints they have; 50 experience for every 1000 Hitpoints. This has the following consequences for melee training:
+-* [[Hit chance]] on monsters has a direct effect on experience per hour, as damage dealt is equal to the base damage multiplied by your hit chance.
+-** Monsters often have a [[weakness]] to certain combat styles and weapon types. As killing monsters with 100% hit chance is preferable, it is recommended to kill monsters with a weakness against melee and if possible, your equipped weapon.
+ * Being able to utilise [[Area of effect|area of effect]] abilities increases experience per hour a lot, as the damage dealt is multiplied by the number of monsters hit.
+ ** For Melee, area of effect abilities are: [[Flurry]], [[Hurricane]], and [[Meteor Strike]]. [[Adaptive Strike]] also has an area of effect when using a two-handed weapon.
+-
+-* An [[emergency teleport]] that can be activated with one click can be useful to avoid [[death]]. With a total of 10 [[boss]] kills, it is recommended to use the [[War's Retreat Teleport]], as it provides quick bank access, and with 200 boss kills, prayer can be restored at the [[altar of War]].
++* [[Halberds]] are ''by far'' the best weapons to train with: their extra reach increase the range of area-of-effect abilities, particularly [[Hurricane]].
+ 
+ === Attack vs Strength ===
+ Because Attack unlocks abilities and new weapons, it is usually better to level Attack before Strength. However the weapon's damage is capped by Strength level, so after reaching the new tier you should switch to leveling Strength until it matches your Attack level.
+@@ -27,66 +24,6 @@
+ 
+ See [[Revolution/Bars#Bars_for_levelling|the guide for revolution bars]] for examples of action bar setups.
+ 
+-===Common equipment, accessories, and setups===
+-====Weaponry====
+-{{Main|Halberds}}
+-Halberds are almost always the best weapon to train with, since their extra range applies to area-of-effect abilities. Weapon upgrades have the largest impact on damage output, and should be prioritized.
+-
+-====Armour====
+-{{Main|Melee armour}}
+-For training (and most other combat) players should use the highest-tier [[power armor]] available.
+-
+-====Accessories and other equipment====
+-Having a good equipment setup includes using good accessories, such as [[capes]], rings, and [[neckwear]]. Consider the suggestions below:
+-
+-<tabber>
+-High level items=
+-{{Recommended equipment
+-|style = Melee training
+-|neck1 = {{plink|Essence of Finality amulet}}
+-|neck2 = {{plink|Amulet of souls}}
+-|neck3 = {{plink|Reaper necklace}}
+-|neck4 = {{plink|Brawler's knockout necklace}}
+-|neck5 = {{plink|Saradomin's whisper}}
+-|cape1 = {{plink|Igneous Kal-Ket}}
+-|cape2 = {{plink|Max cape}} (With the {{plink|Cape of accomplishment|pic=Strength cape}} perk)
+-|cape3 = {{plink|TokHaar-Kal-Ket}}
+-|cape4 = {{plink|Fire cape}}
+-|cape5 = {{plink|Cape of accomplishment|pic=Strength cape}}
+-|gloves1 = {{plink|Gloves of passage}}
+-|gloves2 = {{plink|Masterwork melee gloves}}
+-|gloves3 = {{plink|Torva gloves}}
+-|gloves4 = {{plink|Bandos gloves}}
+-|gloves5 = {{plink|Dragon gauntlets}}
+-|boots1 = {{plink|Vestments of havoc boots}}
+-|boots2 = {{plink|Masterwork melee boots}}
+-|boots3 = {{plink|Torva boots}}
+-|boots4 = {{plink|Bandos boots}}
+-|boots5 = {{plink|Dragon boots}}
+-|ring1 = {{plink|Reaver's ring}} (if 100% hit chance)
+-|ring2 = {{plink|Champion's ring}}
+-|ring3 = {{plink|Asylum surgeon's ring}}
+-|ring4 = {{plink|Ring of death}}
+-|ring5 = {{plink|Sixth-Age circuit}}
+-}}
+-
+-|-|
+-Low level items=
+-{{Recommended equipment
+-|style = Melee training
+-|neck1 = {{plink|Amulet of fury}}
+-|neck2 = {{plink|Am-zi}}
+-|neck3 = {{plink|Amulet of glory}}
+-|neck4 = {{plink|Amulet of power}}
+-|cape1 = {{plink|Obsidian cape}}
+-|gloves1 = {{plink|Rock-shell gloves}}
+-|boots1 = {{plink|Rock-shell boots}}
+-|ring1 = {{plink|Luck of the Dwarves}}
+-|ring2 = {{plink|Warrior ring}}
+-|ring3 = {{plink|Ring of Wealth}}
+-}}
+-</tabber>
+-
+ ===Healing===
+ {{Main|Life_points#Healing}}
+ 
+@@ -103,34 +40,7 @@
+ * The [[Saradomin godsword (passive)|Saradomin godsword]]'s passive effect (requires 70 [[Agility]]), Healing Blade, has a 25% chance of healing the player 3% life points and 3% prayer points every hit or special attack Healing Blade, which deals 75-275% ability damage and restores life points by half of the damage dealt and prayer points by 2.5% of it.
+ * [[Summoning familiars]] with healing effects, such as the [[bunyip]] and the [[unicorn stallion]].
+ 
+-To reduce the amount of healing required, the following can be used:
+-*[[Protection prayers]], to reduce damage taken by 50%.
+-** Combined with [[Powder of protection]], Essence of Finality amulet or amulet of souls, damage is reduced by a further 10%.
+-** The [[Perks|Invention perk]] [[Enhanced Devoted]] and its [[Devoted|lesser variant]] have, on each hit taken, a chance to reduce damage taken by 100% for 3 seconds.
+-* Tank armour reduces damage taken by 2% for each piece worn.
+-* A higher amour rating on equipment reduces the amount of damage taken.
+-
+-===Potions===
+-There are some notable [[potion]]s that can be used to increase experience per hour:
+-* Potions that temporarily increase [[Strength]], [[Attack]] and [[Defence]] levels. These increase damage, hit chance and decrease damage taken. [[Extreme potion]]s are recommended at higher levels.
+-* Potions that restore prayer points. These can allow players to use [[Protection prayers]] or [[Soul Split]]. [[Super restore]]s and [[prayer potion]]s are the cheapest prayer restoring potions.
+-* [[Aggression potion]]s make nearby monsters aggressive. For melee training, this means that non-aggressive melee monsters walk into melee distance, making them easier to hit with area of effect abilities.
+-
+-===Relic powers===
+-{{Main|Optimal PvM Relic Power Setup}}
+-[[Relic powers]] can be unlocked through the [[Archaeology]] skill to unlock permanent passive buffs to assist in combat training among other things. Only three relic powers can be active at one time.
+-===Kinetic cyclone===
+-Players who already have other combat skills trained, or who have a low melee level, can use the [[kinetic cyclone]]. It requires level 70 [[Invention]], 55 or more [[Dwarven Currency]], and consumes a high number of [[cannonball]] per hour—approximately 2,000 cannonballs per hour.
+-
+-It is recommended to use it on monsters that provide decent GP per hour, so the profit can cover the cost per hour. Examples include [[abyssal demon]]s, [[abyssal beast]]s, and some Slayer monsters.
+-
+-Using a [[kinetic cyclone upgrade kit]] is also recommended.
+-
+-With 100% [[Respect (Artisans' Workshop)|respect]] in [[Artisans' Workshop]], it is possible to unlock [[Restocking Cannon]], which makes the setup significantly less click-intensive.
+-
+-===Generic experience boosts===
+-Most experience-boosting effects that apply to all skills also apply to melee skills. This includes but is not limited to the following boosts: 
+-{{Generic experience boosts|inspire=awe}}
++To reduce the amount of healing required, [[Protection prayers]] can be used to reduce damage taken by 50%.
+ 
+ ==Suggested monsters to train on==
+ 
+@@ -249,7 +159,7 @@
+ |xphour=880,000-1,000,000+
+ |requirements=Partial completion of [[Heralds of Crimson]]
+ |drops=[[Crimson ichor]]
+-|advantages= * Permanently aggressive
++|advantages= *Close to Fairy ring DIQ after fixing it with 5 Bogwart Mushrooms.
+ |disadvantages= * Crowded
+ * High damage. Sustain is difficult without access to at least [[Vampyrism]]. 
+ |notes= 
+@@ -317,6 +227,89 @@
+ 
+ As an additional bonus, Shattered Worlds is a '''safe''' [[minigames|minigame]].
+ 
++==Useful equipment and buffs==
++===Common equipment, accessories, and setups===
++====Weaponry====
++{{Main|Halberds}}
++Halberds are almost always the best weapon to train with, since their extra range applies to area-of-effect abilities. Weapon upgrades have the largest impact on damage output, and should be prioritized.
++
++====Armour====
++{{Main|Melee armour}}
++For training (and most other combat) players should use the highest-tier [[power armor]] available.
++
++====Accessories and other equipment====
++Having a good equipment setup includes using good accessories, such as [[capes]], rings, and [[neckwear]]. Consider the suggestions below:
++
++<tabber>
++High level items=
++{{Recommended equipment
++|style = Melee training
++|neck1 = {{plink|Essence of Finality amulet}}
++|neck2 = {{plink|Amulet of souls}}
++|neck3 = {{plink|Reaper necklace}}
++|neck4 = {{plink|Brawler's knockout necklace}}
++|neck5 = {{plink|Saradomin's whisper}}
++|cape1 = {{plink|Igneous Kal-Ket}}
++|cape2 = {{plink|Max cape}} (With the {{plink|Cape of accomplishment|pic=Strength cape}} perk)
++|cape3 = {{plink|TokHaar-Kal-Ket}}
++|cape4 = {{plink|Fire cape}}
++|cape5 = {{plink|Cape of accomplishment|pic=Strength cape}}
++|gloves1 = {{plink|Gloves of passage}}
++|gloves2 = {{plink|Masterwork melee gloves}}
++|gloves3 = {{plink|Torva gloves}}
++|gloves4 = {{plink|Bandos gloves}}
++|gloves5 = {{plink|Dragon gauntlets}}
++|boots1 = {{plink|Vestments of havoc boots}}
++|boots2 = {{plink|Masterwork melee boots}}
++|boots3 = {{plink|Torva boots}}
++|boots4 = {{plink|Bandos boots}}
++|boots5 = {{plink|Dragon boots}}
++|ring1 = {{plink|Reaver's ring}} (if 100% hit chance)
++|ring2 = {{plink|Champion's ring}}
++|ring3 = {{plink|Asylum surgeon's ring}}
++|ring4 = {{plink|Ring of death}}
++|ring5 = {{plink|Sixth-Age circuit}}
++}}
++
++|-|
++Low level items=
++{{Recommended equipment
++|style = Melee training
++|neck1 = {{plink|Amulet of fury}}
++|neck2 = {{plink|Am-zi}}
++|neck3 = {{plink|Amulet of glory}}
++|neck4 = {{plink|Amulet of power}}
++|cape1 = {{plink|Obsidian cape}}
++|gloves1 = {{plink|Rock-shell gloves}}
++|boots1 = {{plink|Rock-shell boots}}
++|ring1 = {{plink|Luck of the Dwarves}}
++|ring2 = {{plink|Warrior ring}}
++|ring3 = {{plink|Ring of Wealth}}
++}}
++</tabber>
++
++===Potions===
++There are some notable [[potion]]s that can be used to increase experience per hour:
++* Potions that temporarily increase [[Strength]], [[Attack]] and [[Defence]] levels. These increase damage, hit chance and decrease damage taken. [[Extreme potion]]s are recommended at higher levels.
++* Potions that restore prayer points. These can allow players to use [[Protection prayers]] or [[Soul Split]]. [[Super restore]]s and [[prayer potion]]s are the cheapest prayer restoring potions.
++* [[Aggression potion]]s make nearby monsters aggressive. For melee training, this means that non-aggressive melee monsters walk into melee distance, making them easier to hit with area of effect abilities.
++
++===Relic powers===
++{{Main|Optimal PvM Relic Power Setup}}
++[[Relic powers]] can be unlocked through the [[Archaeology]] skill to unlock permanent passive buffs to assist in combat training among other things. Only three relic powers can be active at one time.
++===Kinetic cyclone===
++Players who already have other combat skills trained, or who have a low melee level, can use the [[kinetic cyclone]]. It requires level 70 [[Invention]], 55 or more [[Dwarven Currency]], and consumes a high number of [[cannonball]] per hour—approximately 2,000 cannonballs per hour.
++
++It is recommended to use it on monsters that provide decent GP per hour, so the profit can cover the cost per hour. Examples include [[abyssal demon]]s, [[abyssal beast]]s, and some Slayer monsters.
++
++Using a [[kinetic cyclone upgrade kit]] is also recommended.
++
++With 100% [[Respect (Artisans' Workshop)|respect]] in [[Artisans' Workshop]], it is possible to unlock [[Restocking Cannon]], which makes the setup significantly less click-intensive.
++
++===Generic experience boosts===
++Most experience-boosting effects that apply to all skills also apply to melee skills. This includes but is not limited to the following boosts: 
++{{Generic experience boosts|inspire=awe}}
++
+ ==Quests for melee training==
+ Completing quests with low combat level requirements, including [[Fight Arena]], [[Holy Grail]], [[Waterfall Quest]], [[Scorpion Catcher]], and [[Tree Gnome Village]], gives efficient combat experience at low combat levels.
+ 

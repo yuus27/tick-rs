@@ -1,0 +1,254 @@
+{{Other uses|the Thieving training activity|the minigame|Heist (minigame)|other uses|Heist}}
+'''Heists''' are a repeatable [[Thieving]] activity centred around sneaking into high-security locations in order to obtain [[loot (heists)|loot]]. The first two heists were released on [[24 November]] [[2025]] as part of the [[2025 Thieving update|120 Thieving update]]. The activity is meant to offer an active gameplay compared to more relaxed training methods and offer loot and [[experience]] proportionate to the player's performance. Heists are [[solo-together]] content; each player progresses through the heist independently, but it is possible to observe other players and their performance.
+
+Heists require the player to avoid guards and traps, while also utilising core Thieving gameplay like pickpocketing, lockpicking, and looting chests to progress in the encounter. Various Thieving equipment contributes to the player's success chance. Additionally, new routes and loot sources are unlocked at higher levels, improving the runs. [[Pilfer points]] can be earned while looting chests and cracking the safes during the activity.
+
+[[Liara]], a representative of the [[Thieves' Guild]], provides the player with a [[stolen goods|stolen goods bag]] as the player enters a heist. Looting the chests and safes throughout the heists provides the player with points of loot with a cap of 500. Whenever the player is caught by a guard or triggers a trap, they lose a portion of their loot, but each heist can provide more than 500 points, so there is a margin of error. The amount of loot points determines the amount of coins and supplies received after a run. Rewards can be claimed from the [[heist storage]] chest outside. The final reward chest of each heist provides a significant amount of loot points, meaning that completing a run always rewards the player regardless of their overall performance.
+
+==Heists==
+{|class="wikitable"
+! Image
+! Name
+! Thieving requirement
+! Location
+! Unique rewards
+|-
+| [[File:From the Vault- Heists & Thieving Skill Increase (1) update image.png|250px]]
+| [[Vault of Hereditas]]
+| 
+* 95{{Boostable|n}}
+* [[Safe (Vault of Hereditas)|Safes]]: 102{{Boostable|y}}
+| [[Kharid-et Dig Site]]<br>({{Maplink|x:127,y:28|mapID=720|mtype=pin|text=Entrance location}})
+| align="center" |
+{{plink|Gloomfire bow}}<br>
+{{plink|Legatus's emberstaff}}<br>
+{{plink|Misalionar's death mask}}
+|-
+| [[File:From the Vault- Heists & Thieving Skill Increase (2) update image.png|250px]]
+| [[Asuran Arsenal]]
+| 
+* 108{{Boostable|n}}
+* [[Safe (Asuran Arsenal)|Safes]]: 114{{Boostable|y}}
+| East of [[Anachronia Swamp Fortress]]<br>({{Maplink|x:4165,y:4051|mtype=pin|text=Entrance location}})
+| align="center" |
+{{plink|Varanus's Mercy}}<br>
+{{plink|Nodon spike harness}}
+|-
+|}
+
+===Vault of Hereditas===
+{{Main|Vault of Hereditas}}
+The Vault of Hereditas is located within a sealed wing of the [[Kharid-et Dig Site]] and requires level 95 [[Thieving]] to access. The area is protected by ghostly legionaries trapped inside when it was sealed. The player needs to avoid the patrols and pickpocket pylon batteries to progress further.
+
+The unique rewards from the Vault of Hereditas include:
+* [[Gloomfire bow]], a tier 90 bow with a powerful [[special attack]]
+* [[Legatus's emberstaff]], a tier 90 staff with a powerful special attack
+* [[Misalionar's death mask]], a tier 95 Necromancy head slot
+
+===Asuran Arsenal===
+{{Main|Asuran Arsenal}}
+The Asuran Arsenal is located in south-eastern [[Anachronia]] and requires level 108 [[Thieving]] to access. It is a [[dragonkin]] area that used to store the [[siege engine]]s that [[Kerapac]] used in his assault on [[Senntisten]]. This heist focuses on timing, as the players have to navigate between machinery, cannons, and flamethrowers. The area is dangerous and players can suffer a regular death inside, making food or other healing methods an important factor.
+
+The unique rewards in the Asuran Arsenal include:
+* [[Varanus's Mercy]], a tier 90 dagger with a powerful special attack
+* [[Nodon spike harness]], a tier 90 ammunition slot item which can be filled with armour spikes
+
+==Useful equipment==
+{| class="wikitable align-center-1 align-center-2"
+!colspan="2" | Item
+!Description
+|-
+| {{plinkt|Thieving master cape}}
+| Reduces loot lost from getting caught or hit by traps by 30%.
+|-
+| {{plinkt|Agility cape|pic=Agility cape (t)}}
+| Prevents you from scraping yourself on Agility obstacles, reducing damage taken.{{CiteDiscord|author=Mod Sponge|url=https://discord.com/channels/303835144073248770/989232885712166972/1442556511871172638|quote=yea|notes=In reply to "does agility cape perk prevent you from scraping yourself on obstacles?"|date=24 November 2025|archiveurl=https://reldo.runescape.wiki/i/27962979#chat-messages-989232885712166972-1442556511871172638|archivedate=8 March 2026}}
+|-
+| {{plinkt|Support cape}}
+| Allows you to have both the [[Thieving master cape]] and [[Agility cape]] perks active.
+|-
+| {{plinkt|Camouflage outfit|pic=Master camouflage head}}
+| Improves success rate when looting chests, picking locks, and rummaging.{{CiteDiscord|author=Mod Sponge|url=https://discord.com/channels/303835144073248770/989232885712166972/1442526782652682452|quote=Outfit, lockpick, stethoscope, etc all useful|date=24 November 2025|name=useful|archiveurl=https://reldo.runescape.wiki/i/27962977#chat-messages-989232885712166972-1442526782652682452|archivedate=8 March 2026}}
+|-
+| {{plinkp|Lockpick}}{{plinkp|Hair clip}}
+| [[Lockpick]] or<br>[[Hair clip]]
+| Improves success rate when unlocking chests by 3%.{{NamedRef|useful}}
+|-
+| {{plinkt|Master thief's lockpick}}
+| Improves success rate when unlocking chests by 7%.{{CiteX|author=Mod Sponge|url=https://x.com/JagexSponge/status/1993052268858646920|quote=Because I forgot to add a tooltip - Lockpicks will improve success rate when cracking chests by 3% and Master lockpick by 7% (both inside and outside the heists)|archiveurl=https://archive.is/oP4qC|archivedate=24 November 2025|date=24 November 2025}}
+|-
+| {{plinkp|Stethoscope}}{{plinkp|Master thief's stethoscope}}
+| [[Stethoscope]] or<br>[[master thief's stethoscope]]
+| Vastly improves safecracking rates.{{NamedRef|useful}}
+|-
+| {{plinkp|Mobile}}{{plinkp|Shadow's Grace|size=30}}
+| [[Mobile]]<br>[[Shadow's Grace]]
+| Reduces the cooldown of [[Surge]], [[Escape]], and [[Dive]] by 50%.
+|-
+| {{plinkp|Luck of the Dwarves}}{{plinkp|Hazelmere's signet ring}}{{plinkp|Luck of the Dwarves (relic power)|size=30}}
+| Tier-4 [[luck enhancer]]
+| Improves drop rates of unique items.
+|-
+| {{plinkt|Hazelmere's signet ring}}
+| Has a 1/1000 chance to duplicate any items received as rewards.{{CiteReddit|author=Mod Azanna|url=https://www.reddit.com/r/runescape/comments/1p5hw5g/heists_thieving_skill_update_launches_today_this/nqqxuxq/|quote=Resolved an issue with Hazelmere's signet ring not correctly doubling loot received via Heists|date=25 November 2025|archivedate=25 November 2025|archiveurl=https://archive.is/EgerW}}
+|-
+| {{plinkt|Ring of Vitur}}
+| Improves [[Thieving]] success rate by 5%.
+|}
+
+===Vault of Hereditas only===
+{| class="wikitable align-center-1 align-center-2"
+!colspan="2" | Item
+!Description
+|-
+| {{plinkt|Mushroomy pickpocketing bag}}
+| +5% chance to increase rummaging speed by 0.6 seconds. Can be augmented.
+|-
+| [[File:Crystal_Mask_icon.png|40px]]
+| [[Crystal Mask]]
+| Reduces chance of disturbing ghosts when rummaging.{{CiteDiscord|author=Mod Sponge|url=https://discord.com/channels/303835144073248770/989232885712166972/1442559109181210725|quote=think it'll work for rummaging only|date=24 November 2025|notes=In reply to "Sorry forgot to ask, does crystal mask+light form actually work in heists?"|archiveurl=https://reldo.runescape.wiki/i/27962980#chat-messages-989232885712166972-1442559109181210725|archivedate=8 March 2026}}
+|-
+| {{plinkt|Light Form|size=30}}
+| Further reduces chance of disturbing ghosts while Crystal Mask is active.
+|-
+| {{plinkp|Sticky Fingers|size=30}}
+| [[Sticky Fingers]]
+| Increases the rate of rummaging by 50%. (1.2 seconds from 1.8 seconds. Alternatively can use tick manipulation)
+|}
+
+===Asuran Arsenal only===
+{| class="wikitable align-center-1 align-center-2"
+!colspan="2" | Item
+!Description
+|-
+| {{plinkp|Sign of life}}{{plinkp|Sign of death}}{{plinkp|Defence cape|pic=Defence cape (t)}}{{plinkp|Portent of life}}{{plinkp|Portent of death}}
+| [[Sign of life]]<br>[[Portent of life]]
+| Prevents lethal damage and heals you.
+|-
+| {{plinkt|Constitution cape|pic=Constitution cape (t)}}
+| Doubles base [[life point]] regeneration.
+|-
+| {{plinkp|Necklace of gluttony}}{{plinkp|Expensive spices}}
+| [[Necklace of gluttony]]<br>[[Expensive spices]]
+| Increases healing from eating food.
+|-
+| {{plinkt|Enhanced Excalibur}}
+| Can be activated to heal over time.
+|-
+| {{plinkp|Spectral spirit shield}}{{plinkp|Kalphite defender}}
+| [[Spirit shields#Passive effect|Blessed spirit shield]]<br>[[Defender]]
+| Reduces damage taken. Can be augmented.
+|-
+| {{plinkp|Warpriest of Armadyl armour|pic=Warpriest of Armadyl helm}}{{plinkp|Warpriest of Bandos armour|pic=Warpriest of Bandos helm}}
+| [[Warpriest of Armadyl armour]]<br>[[Warpriest of Bandos armour]]
+| Has a 5, 15%, or 20% chance to reduce long ability cooldowns, based on pieces worn.
+|-
+| {{plinkt|Regen bracelet}}
+| Triples base [[life point]] regeneration.
+|-
+| {{plinkt|Ring of life}}
+| Teleports you out when your health is critically low, saving your loot.
+|-
+| {{plinkt|Ring of death}}
+| Allows you to cheat death for a short time, giving you a chance to teleport out to save your loot.
+|-
+| {{plinkp|Rapid Heal|size=30}}{{plinkp|Rapid Renewal|size=30}}{{plinkp|Fortitude|size=30}}
+| [[Rapid Heal]]<br>[[Rapid Renewal]]<br>[[Fortitude]]
+| Increases base life point regeneration.
+|-
+| {{plinkt|Brutish dinosaur (player-owned farm)|link=Brutish dinosaur (player-owned farm)#Perks|txt=Brutish dinosaur}}
+| With a [[farm totem]], increases base life point regeneration.
+|-
+| {{plinkp|Soul Link|size=30}}{{plinkp|Heal Other|pic=Heal Other icon|size=30}}{{plinkp|Heal Group|pic=Heal Group icon|size=30}}{{plinkp|Intercept|pic=Intercept icon|size=30}}{{plinkp|Shield Dome|pic=Shield Dome icon|size=30}}
+| [[Soul Link]]<br>[[Heal Other]]<br>[[Heal Group]]<br>[[Intercept]]<br>[[Shield Dome]]
+| Can be used to help other players mitigate damage.
+|-
+| {{plinkt|Binding contract (hellhound)|txt=Hellhound}}
+| Absorbs 20% of damage taken.
+|-
+| {{plinkt|Pack mammoth pouch|txt=Beast of Burden}}
+| Can carry additional food for you.
+|-
+| {{plinkp|Void spinner pouch}}{{plinkp|Bunyip pouch}}
+| [[Void spinner]]<br>[[Bunyip]]
+| Passively heals you.
+|-
+| {{plinkp|Unicorn stallion pouch}}{{plinkp|Unicorn Stallion scroll (Healing Aura)}}
+| [[Unicorn stallion]]<br>([[Unicorn Stallion scroll (Healing Aura)|Healing Aura]])
+| Special move that heals you by 10% of your maximum life points.
+|-
+| {{plinkt|Lucky}}
+| Reduces soft typeless damage.
+|-
+|-
+| {{plinkt|Brief Respite}}
+| Reduces cooldown of [[Guthix's Blessing]] and [[Rejuvenate]], but reduces the healing.
+|-
+| {{plinkp|Persistent Rage|size=30}}
+| [[Persistent Rage]]
+| Allows you to use abilities like [[Barricade]] and [[Immortality]] to mitigate damage taken.
+|-
+| {{plinkp|Blessing of Het|size=30}}
+| [[Blessing of Het]]
+| Food and potions heal 10% more life points.
+|}
+
+==Development history==
+Heists were first [[Update:From the Vault: Heists & Thieving Skill Increase|announced]] on [[23 September]] [[2025]] as a part of the Thieving update meant to raise the skill's level cap. Unlike the [[Level 110|previous skill cap increases]] released since [[2024]], it was decided that the update should be primarily content-driven, with level cap increase facilitating new content rather than adding a new tier of existing training methods. Heists were intended to be high-risk, high-reward training method, inspired by the [[Big Game Hunter]] encounters and offer an alternative, active way to train the skill, as well as make it a viable money making method with unique rewards. A more detailed [[Update:Heists & Thieving Level increase - New Skilling Update|blog post]] with the lists of new training methods, levels, and rewards was published on [[21 November]] [[2025]].
+
+==Gallery==
+<gallery mode="packed" heights="190">
+File:Heists & Thieving Level increase - New Skilling Update (12) update image.png|Liara at the Vault of Hereditas' entrance
+File:From the Vault- Heists & Thieving Skill Increase (1) update image.png|The Vault of Hereditas
+File:Heists & Thieving Level increase - New Skilling Update (3) update image.png|The Vault of Hereditas
+File:Heists & Thieving Level increase - New Skilling Update (4) update image.png|The Vault of Hereditas
+File:Heists & Thieving Level increase - New Skilling Update (5) update image.png|The Vault of Hereditas
+File:Heists & Thieving Level increase - New Skilling Update (6) update image.png|The Vault of Hereditas
+File:Heists & Thieving Level increase - New Skilling Update (7) update image.png|The Asuran Arsenal's entrance on Anachronia
+File:Heists & Thieving Level increase - New Skilling Update (1) update image.jpg|The Asuran Arsenal
+File:Heists & Thieving Level increase - New Skilling Update (2) update image.png|The Asuran Arsenal
+File:Heists & Thieving Level increase - New Skilling Update (8) update image.png|The Asuran Arsenal
+File:Heists & Thieving Level increase - New Skilling Update (9) update image.png|The Asuran Arsenal
+File:Heists & Thieving Level increase - New Skilling Update (10) update image.png|The Asuran Arsenal
+File:Heists & Thieving Level increase - New Skilling Update (11) update image.png|The Asuran Arsenal
+File:From the Vault- Heists & Thieving Skill Increase (2) update image.png|The Asuran Arsenal
+File:Heists & Thieving Level increase - New Skilling Update (13) update image.png|[[Gloomfire bow]]
+File:Heists & Thieving Level increase - New Skilling Update (14) update image.png|[[Legatus's emberstaff]]
+File:Heists & Thieving Level increase - New Skilling Update (15) update image.png|[[Visage of the First Necromancer]]
+File:Heists & Thieving Level increase - New Skilling Update (16) update image.png|[[Varanus's Mercy]]
+File:From the Vault- Heists & Thieving Skill Increase (3) update image.jpg|Varanus's mercy concept art
+</gallery>
+
+==Update history==
+{{UH|
+* {{UL|type=update|update=Patch Notes: Aura Overhaul|date=13 April 2026}}
+** Pilfer points are now also obtainable via Heists. Any loot gathered will earn pilfer points, with the exception of the rare chests at the end of each Heist.
+
+* {{UL|type=patch|update=February's Month Ahead & New Quest|date=2 February 2026}}
+** Resolved an issue where the safes found in heists were not completing the thieving daily challenge for safes.
+
+* {{UL|type=patch|update=Flesh-hatcher Mhekarnahz launches today! - This Week In RuneScape|date=8 December 2025}}
+** Following feedback, the following changes have been made with 120 Thieving content:
+*** Reduced the size of the hitbox of the Ghost Guards within the Vault of Hereditas heist to fix an issue that prevented players from using bladed dive.
+** Following feedback, the following changes have been made to 120 Thieving Heists:
+*** Added the ability to automatically pass through doors when they are fully unlocked. Note: In instances where it may path you directly into a guard, the door will not auto move the player.
+** Added quickchats for each heist completed, alongside a players' quickest completion time.
+** Added a flavour quickchat which shows 'Let's go to this heist: "heist name"'.
+** Added in several missing entries from the 'Try thieving from: X' quickchat.
+
+* {{UL|type=hotfix|update=Heists: Thieving Skill Update - Known Issues|date=25 November 2025}}
+** Increased end of Heist XP modifier
+*** Vault of Hereditas: 300 XP -> 400 XP per 'loot'
+*** Asuran Arsenal: 400 -> 450 XP per 'loot'
+** Resolved an issue with [[Hazelmere's signet ring]] not correctly doubling loot received via Heists
+*** Previously, it destroyed items instead of doubling them.
+
+* {{UL|type=update|update=Heists: Thieving Skill Update Launches Today! - This Week In RuneScape|date=24 November 2025}}
+** Added to game.
+}}
+
+==References==
+{{Reflist}}
+
+{{Heists}}
+[[Category:Thieving]]

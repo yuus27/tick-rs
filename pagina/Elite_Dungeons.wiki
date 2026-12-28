@@ -1,0 +1,244 @@
+[[File:Elite Dungeons final bosses artwork.jpg|thumb|right|The final bosses for the first 3 elite dungeons. From left to right: Seiryu from the Temple of Aminishi, The Ambassador from the Shadow Reef, and the black stone dragon from the Dragonkin Laboratory.]]
+'''Elite Dungeons''' are instanced combat encounters that require navigating large dungeons and fighting groups of monsters in order to progress to the [[boss]] fight. The dungeons are designed for both solo players and groups. They share some similarities with [[Liberation of Mazcab]].
+
+The first elite dungeon, [[Temple of Aminishi]], was released on [[25 June]] [[2018]] as part of a set of three dungeons with the same narrative. This was followed by the [[Dragonkin Laboratory]] and [[the Shadow Reef]]. The overarching story that connects these three dungeons is introduced and explored in the quest [[Curse of the Black Stone]]. The fourth dungeon, [[The Zamorakian Undercity]], is connected to the [[Aftermath]] quest, following up from the events of the [[Elder God Wars]] and introducing the [[Legacy of Zamorak]] storyline.
+
+Players gain [[Dungeoneering]] [[experience]] from fighting monsters in the Elite Dungeons and receive the experience together with the combat experience after a monster is defeated, scaling based on the amount of damage the player did before it died.
+
+There are two modes when entering an Elite Dungeon: normal mode, a standard play of the dungeon; and [[story mode]], an easier version where all enemies in the dungeon have 50% less health and deal 90% less damage, but most achievements cannot be completed. Additionally the story mode heavily limits the available rewards and loot. In the [[Black stone (material)|black stone]] trilogy the enemies do not drop anything apart from the bosses, who drop only lore books. In the Zamorakian Undercity all drops are available in story mode, but at significantly lower rate. The drop rate of the lore books is increased in story mode. The amount of Dungeoneering tokens is also reduced by 90% in story mode. [[Death (mechanic)|Dying]] in the dungeons, regardless of setting, are considered unsafe deaths.
+
+Both modes have two options: solo and group, using the [[Grouping System]] before entering. While teams can attempt the dungeons in groups anywhere from 1-3 players for the trilogy or 1-5 for the Zamorakian Undercity, this is up to personal preference. Solo runs have a slower kill time but generally yield better rewards, while group encounters clear faster but have reduced rewards. The loot within the dungeons is collected into a chest, which can also be toggled off for a 20% chance to double the drop. The chests also act as checkpoints.
+
+Completing the [[Curse of the Black Stone]] and the [[Twilight of the Gods]] quests grants a permanent effect of taking 10% less damage from monsters in the original three and the boss in the fourth dungeon respectively. This effect stacks with the [[Enfeeble]] and [[Weaken]] curses. The former quest also allows players to unlock the ability to use the loot chest as a bank chest as well as the chance to double loot in its auto-collect form.
+
+Elite Dungeons are indicated on the [[world map]] with an icon ([[File:Demon flash mobs map icon.png]]). Maps of the dungeons are not available even when inside dungeons - 'It would be unwise to try and open the map now.'
+
+==Dungeons==
+===Temple of Aminishi===
+{{Main|Temple of Aminishi}}
+[[File:Temple of Aminishi (Elite Dungeon).png|thumb|Temple of Aminishi]]
+The [[Temple of Aminishi]] is the first elite dungeon, released on [[25 June]] [[2018]]. It features three bosses: [[the Sanctum Guardian]], [[Masuta the Ascended]], and [[Seiryu the Azure Serpent]]. The dungeon is inside the Temple of Aminishi which is located on the island of [[Aminishi]] and only requires completion of [[Impressing the Locals]] to access. The island can be accessed via a boat from [[Port Sarim]].
+
+Rewards from the dungeon include [[ancient scale]]s, materials which are required to upgrade [[sirenic armour]] into its [[Elite sirenic armour|elite variant]] and [[Masuta's warspear]], a tier 82 halberd-type spear.{{CiteNews|url=https://secure.runescape.com/m=news/month-ahead--july|title=June - RuneScape's Month Ahead (2018)|newsdate=2 June 2018}} Cosmetics are also available including a [[Sakadagami]] outfit. The enemies in the dungeon can also drop [[steadfast scale|steadfast]], [[sirenic scale]]s, [[Seasinger weapon upgrade kit|seasinger]]/[[Tetsu sword upgrade kit]]s, and [[Death lotus extract]] which upgrades the Ports weapons from tier 85 to 88.
+
+===Dragonkin Laboratory===
+{{Main|Dragonkin Laboratory}}
+[[File:Dragonkin Laboratory.png|thumb|Dragonkin Laboratory]]
+The Dragonkin Laboratory is the second elite dungeon, released on [[13 August]] [[2018]]. 
+
+The dungeon features three bosses: [[Astellarn]], [[Verak Lith]], and the [[Black Stone Dragon]]. The laboratory is located in the [[Deep Wilderness Castle Ruins]], but the area is safe, and teleports are available to quickly access the area.{{CiteNews|url=https://secure.runescape.com/m=news/month-ahead--june|title=July - RuneScape's Month Ahead (2018)|newsdate=29 June 2018}} Unlike the Temple of Aminishi and the Shadow Reef, which is divided into multiple sections, the laboratory is contained within one full map.
+
+Rewards from the dungeon include [[draconic energy]], materials which are required to upgrade [[tectonic armour]] to its [[Elite tectonic armour|elite variant]], and three codices to upgrade the [[Fury]], [[Flurry]] and [[Barge]] abilities into their greater counterparts. The enemies in the dungeon can also drop [[glaiven wing-tip]]s, [[draconic visage]]s and [[lucky dragonkin coin]]s with the use of the dungeon's lucky charms.
+
+===The Shadow Reef===
+{{Main|The Shadow Reef}}
+[[File:The Shadow Reef.png|thumb|The Shadow Reef]]
+The third elite dungeon, The Shadow Reef, was released on [[25 February]] [[2019]]. The Shadow Reef is set in [[Ulthven Kreath]] and draws on lore from [[Pieces of Hate]], [[Nomad's Elegy]], [[Til Death Do Us Part]], and the [[Pirate quest series]].{{CiteVideo|url=kYn1hnGj8oI|title=RuneScape Winter Reveals (RuneFest 2018)|date=6 October 2018|timestamp= 10:26}}
+
+Unlike the two previous dungeons, the Shadow Reef contains 16 potential mini-bosses, compared to 13 in the Temple of Aminishi and Dragonkin Laboratory. The dungeon features three bosses: the [[Crassian Leviathan]], [[Taraket the Necromancer]], and [[The Ambassador]].
+
+Rewards from the dungeon include components to create the tier 92 [[eldritch crossbow]], [[black stone heart]]s (used for the creation of various items) [[black stone arrow tips]], and the [[shadowy egg]] which unlocks a pet. The enemies in the dungeon can also drop [[ragefire gland]]s with the use of the dungeon's lucky charms.
+
+===The Zamorakian Undercity===
+{{Main|The Zamorakian Undercity}}
+[[File:The Zamorakian Undercity.png|thumb|The Zamorakian Undercity.]]
+The fourth elite dungeon, the Zamorakian Undercity, was released on [[4 July]] [[2022]]. Unlike the previous dungeons, this one features only one boss, [[Zamorak, Lord of Chaos]]; however, when doing a full run, the player must also clear two minibosses; [[Mefis, the Jailer]] and [[Eterna, Ritual Leader]], who could be considered the first and second "bosses" respectively.
+
+The quest [[Twilight of the Gods]], which requires completion of [[Extinction]], was released on 6 June 2022 and explains the premise of the boss. The quest grants a 10% damage reduction in the boss encounter and the ability to grant loot reroll tokens for the dungeon, which are dropped by the [[Elder God Wars Dungeon]] bosses. It is not known if this damage reduction will stack with the other damage reduction bonus.
+
+Unlike the other Elite Dungeons, the Undercity can be attempted in a group of 1-5 players, two more than usual. Notably, the enemies in the dungeon scale to both enrage and team size. Enrage affects the monsters' stats and combat capabilities, while team size simply increases the health of the monsters with a 100% increase per player.
+
+Various rewards are available from the dungeon, including the [[vestments of havoc]], tier 95 melee power armour with tier 115 damage bonuses and a unique set effect, [[Codex of lost knowledge|codices of lost knowledge]] to create [[Greater Sunshine]] and [[Greater Death's Swiftness]] and components for the [[Bow of the Last Guardian]], a tier 95 longbow.
+
+==Mechanics==
+===Monsters===
+Many "mob" type monsters roam around in the settings they are found in. These mobs generally consist of either low or moderate health opponents found in clusters, or high health opponents often found in smaller numbers. Some of these monsters are linked to barriers throughout the dungeon, and in order to progress through them players must kill most if not all of the "linked" enemies. They are always found near the barriers they are guarding.
+
+The enemies of these dungeons are significantly different compared to other common mobs in Gielinor; if one enemy spots a player, nearby enemies will also become aggressive, and can do so through corners or doorways that would limit their line of sight. One common trait shared between most monsters is that they are aggressive towards the player closest to them, regardless if distant players have [[Incite]] active or use [[Provoke]]. Like the [[demon boss]] and [[WildyWyrm]], damaging monsters makes players eligible for rewards even if they did not deal the majority of damage.
+
+[[Elite sirenic armour|Elite sirenic]], [[elite tectonic armour|elite tectonic]], and [[trimmed masterwork equipment]] will not degrade (or drain charges if augmented) when used in the dungeons, making them the best armour for combat.
+
+===Bosses and mini-bosses===
+In the original three Elite Dungeon there are three boss fights, and four random mini-bosses appropriately themed for the dungeon for every new Elite Dungeon generated. In the Undercity, there is only one boss fight and all of the mini-bosses spawn, though two of these mini-bosses are mandatory fights, making them similar to the other Elite Dungeons.
+
+Mini-bosses fall under three categories; "plain" mini-bosses who have no mechanics, "normal" mini-bosses who either use abilities or have special mechanics, and "challenging" mini-bosses who use mechanics similar to their original boss fight.
+
+The first three elite dungeons contain several "plain" mini-bosses, though the Dragonkin Laboratory is the only elite dungeon to have exclusively mini-bosses under this category. The Temple of Aminishi and Shadow Reef contain several "normal" mini-bosses. The Shadow Reef is the only elite dungeon which contains "challenging" mini-bosses.
+
+The first two bosses must be defeated in order to progress further into the dungeon. These two bosses come with a variety of special mechanics which can prove deadly if not dealt with accordingly. All bosses' mechanics scale accordingly based on the amount of players in the arena when combat is initiated, and have two kill counters; "normal" kills count bosses killed in group encounters (even if a member leaves if the dungeon started with two or three players), while "hard" kills count bosses killed in solo encounters.
+
+Upon killing a boss or mini-boss, excluding [[Zamorak, Lord of Chaos]], players who dealt damage to them will be awarded with 5,000 [[dungeoneering token]]s.
+
+With [[Soul Reaper]] assignments, the dungeon's final boss is always the one assigned, and killing the bosses are requirements for the Final Boss title (along with its insane variant).
+
+===Rewards===
+[[File:Elite dungeon reward chest.png|right|thumb|x150px|The Elite dungeon reward chest where drops from all Elite dungeons collect]]
+Elite dungeons use a chest-looting format like the [[Sophanem Slayer Dungeon]]. It can hold up to 48 different rewards, and excess rewards will be dropped on the ground instead. The original trio of Elite Dungeons shares the same chest in terms of storage, while the Undercity's chest has its own storage. Regardless, all of these chests can teleport to the other Elite Dungeons.
+
+After completing [[Curse of the Black Stone]], players may buy an elite dungeons chest perk for 750,000 Dungeoneering tokens, which allows the chests inside the dungeons to act as a bank, though no healing effect is provided. The chests also provide a 20% and 5% chance to double drops obtained from boss and common monsters respectively in the dungeon, even when autoloot is enabled. Autoloot can still be disabled to get the full 20% chance of double item drops from common monsters.
+
+Whenever this effect activates, a message in the chat box will appear stating {{RSFont|You received/stockpiled (depending on chest settings) 2x [item])}}, and bypasses the limited filter option. Drops can be doubled even if the auto-loot feature is active, but at a reduced rate. {{CiteTwitter|author=Mod Chaose|url=https://twitter.com/JagexChaose/status/1039076491089379328|quote=Full chests don't give the full 20% chance, by design. You need to intentionally toggle it off.|date=9 September 2018|archiveurl=https://reldo.runescape.wiki/i/98163|archivedate=23 October 2020}}
+
+Completing the original trio of Elite Dungeons in consecutive order through Normal Mode will award players with an [[elite chest]] at the end of the Shadow Reef, and a 1/15 chance for it to become an [[Ultra elite chest]] instead. These runs can be done in solo or groups.
+
+===Spotlight===
+{{Elite Dungeon spotlight}}
+{{Reset|hard|The spotlight will reset regardless of whether players log out}}
+The three elite dungeons operate on a "Spotlight" system, similar to the [[minigame spotlight]]. Every day one of the dungeons is in the spotlight, which provides that dungeon with:
+* an extra 25% Dungeoneering experience
+* one additional miniboss spawn
+* 20% reduction of death reclaim costs
+
+The spotlight cycles through dungeons in their canonical order. The dungeon currently in the spotlight is indicated in the Grouping System selection interface.
+
+{{clear}}
+
+==Dungeoneering Rewards shop==
+{{Main|Daemonheim Rewards}}
+The Daemonheim Rewards shop is located in [[Daemonheim]]. [[Marmaros the rewards trader]] sells general (elite) Dungeoneering related rewards as well as other useful items. The shop contains [[lucky charm]]s, which are drop enhancers that allow bosses, minibosses, and regular monsters within the dungeon to access an additional drop table.
+
+==Non-degrading items==
+All [[Masterwork equipment|Masterwork]], [[Elite sirenic armour|Elite sirenic]], and [[Elite tectonic robe armour|Elite tectonic robe]] armour items do not degrade in an elite dungeon (including the augmented versions). 
+
+<tabber>
+Head=
+<dpl>
+namespace = 
+category = Items that do not degrade in elite dungeons
+category = Head slot items
+notcategory = Future content
+notcategory = Pages using information from game APIs or cache
+format = ,\n* {{plink|%PAGE%}}
+</dpl>
+|-|
+Body=
+<dpl>
+namespace = 
+category = Items that do not degrade in elite dungeons
+category = Torso slot items
+notcategory = Future content
+notcategory = Pages using information from game APIs or cache
+format = ,\n* {{plink|%PAGE%}}
+</dpl>
+|-|
+Legs=
+<dpl>
+namespace = 
+category = Items that do not degrade in elite dungeons
+category = Legs slot items
+notcategory = Future content
+notcategory = Pages using information from game APIs or cache
+format = ,\n* {{plink|%PAGE%}}
+</dpl>
+|-|
+Hand=
+<dpl>
+namespace = 
+category = Items that do not degrade in elite dungeons
+category = Hand slot items
+notcategory = Future content
+notcategory = Pages using information from game APIs or cache
+format = ,\n* {{plink|%PAGE%}}
+</dpl>
+|-|
+Feet=
+<dpl>
+namespace = 
+category = Items that do not degrade in elite dungeons
+category = Feet slot items
+notcategory = Future content
+notcategory = Pages using information from game APIs or cache
+format = ,\n* {{plink|%PAGE%}}
+</dpl>
+</tabber>
+
+==Achievements==
+Each elite dungeon has its own achievement subcategory within the [[Combat achievements]] category. These include [[Temple of Aminishi achievements]], [[Dragonkin Laboratory achievements]], [[Shadow Reef achievements]], and [[Zamorak achievements]].
+
+{{Achievements list|Elite Dungeon: Temple of Aminishi|storymode=yes}}
+{{Achievements list|Elite Dungeon: Dragonkin Laboratory|storymode=yes}}
+{{Achievements list|Elite Dungeon: Shadow Reef|storymode=yes}}
+{{Achievements list|Zamorak|storymode=yes}}
+
+==Update history==
+{{UH|
+* {{UL|type=hotfix|update=Cosmetic Mega Drop Experiment - This Week In RuneScape|date=1 September 2025}}
+** We've returned the ability to place Combat Dummies within the Elite Dungeons boss instances, whilst we review how we want them to work within PvM scenarios.
+
+* {{UL|type=patch|update=Zamorak, Lord of Chaos - This Week In RuneScape|date=4 July 2022}}
+** Players can no longer skip to the final boss of an Elite Dungeon.
+
+* {{UL|type=patch|update=This Week In RuneScape: Combat Cleanup Strike|date=14 March 2022}}
+** Increased the drop rate of items across team modes and sizes.
+** Chests now hold 48 items up from 32.
+
+* {{UL|type=patch|update=This Week In RuneScape: Skilling Week Begins#Patch Notes|date=12 April 2021}}
+** A number of exploits within the Elite Dungeons have now been fixed.
+*** Over the coming weeks we will be looking at actions we can take against the small minority of players who exploited these issues.
+
+* {{UL|type=patch|update=This Week In RuneScape - 03/08/20#patch-notes|date=3 August 2020}}
+** Adding Elite Dungeon lore pages to a partially complete lore book no longer creates a new lore book in your backpack if you already have one in the Bank.
+** Players can no longer attack the boss from outside of the boss arena. Instead, players will now teleport inside the boss arena after the boss is activated.
+** Starting a boss fight will also teleport all players within the boss area to its centre.
+
+* {{UL|type=patch|update=Patch Notes (18 May 2020)|date=18 May 2020}}
+** Combat experience calculations in Elite Dungeons now award a ratio of experience relative to the damage dealt to the defeated NPC.
+
+* {{UL|type=patch|update=Patch Notes (17 February 2020)|date=17 February 2020}}
+** Players can no longer receive the first two bosses from Elite Dungeons as [[Soul Reaper#Assignments|Reaper assignments]].
+
+* {{UL|type=patch|update=Patch Notes (9 December 2019)|date=9 December 2019}}
+** Elite Dungeon Teletabs are now able to be used while in combat.
+
+* {{UL|type=patch|update=Patch Notes (3 June 2019)|date=3 June 2019}}
+** A stockpiled message is no longer displayed if the Elite Dungeon chest hits the item limit when 2 or more items fill it.
+** The message to say if a drop inside an Elite Dungeon was doubled is no longer filtered.
+
+* {{UL|type=update|update=Quality of Life Week|date=28 May 2019}}
+** The ability to bank inside an elite dungeon and double drops without toggling has been added as a reward option for 750,000 tokens.
+** Players can now teleport between Elite Dungeons using the chests outside each dungeon if they have completed the 'Impressing the Locals' quest.
+** Combat dummies can be placed near and within the sight of an elite dungeon chest inside the dungeon.
+** Completing an elite dungeon now counts towards the daily Dungeoneering challenge.
+** Clearer message to denote if an item has been stockpiled in the elite dungeon chest.
+** Players can now teleport to other elite dungeon entrances with the chest outside each dungeon.
+** Lucky charms of one elite dungeon can be converted into a lucky charm of another elite dungeon.
+** All shops have been merged together and can be accessed at any elite dungeon location.
+
+* {{UL|type=patch|update=Patch Notes (15 April 2019)|date=15 April 2019}}
+** Added duo loot tables across all three elite dungeons.
+** Buffed the loot slightly of the elite chest and added a 1/15 chance to receive an 'ultra' elite chest that contains addition loot.
+** Buffed the base loot of Temple of Aminishi on trio mode.
+** Buffed the based loot value of all bosses inside the Shadow Reef, most noticeably the Ambassador.
+** Added several rare high value drops to the non boss creatures and lucky charm in the Shadow Reef.
+
+* {{UL|type=patch|update=Patch Notes (8 April 2019)|date=8 April 2019}}
+** Players will no longer get [[ED1]] spotlight effects occurring in other Elite Dungeons.
+
+* {{UL|type=update|update=Elite Dungeons - Shadow Reef|date=25 February 2019}}
+** Boss timers added when starting a boss fight.
+** New Elite Dungeon, [[The Shadow Reef]] is released.
+** Elite dungeon final bosses can now be assigned without having to rely on Reaper's Choice perk.
+
+* {{UL|type=patch|update=Patch Notes (25 February 2019)|date=25 February 2019}}
+** Fixed a potential crash in busy areas.
+** Fixed a crash happening when recycling resources.
+** Fixed a crash in Elite Dungeons when using the [[Java|Java client]].
+
+* {{UL|type=hotfix|update=Patch Notes (28 January 2019)|date=28 January 2019}}
+** Optimised some of the aggro scripts used in elite dungeons.
+
+* {{UL|type=patch|update=Weekly Update: 15th October 2018|date=15 October 2018}}
+** Damage taken in Elite Dungeons story mode reduced from 33% of normal mode to 10%.
+
+* {{UL|type=patch|update=Patch Notes (28 August 2018)|date=28 August 2018}}
+** Teleporting with chests and through doors in elite dungeons no longer requires you to be out of combat.
+
+* {{UL|type=patch|update=Patch Notes (2 July 2018)|date=2 July 2018}}
+** Other than for Seiryu itself, token rewards in story mode have been reduced to 10%.
+}}
+
+==References==
+{{Reflist}}
+
+{{Elite dungeons}}
+{{Dungeoneering}}

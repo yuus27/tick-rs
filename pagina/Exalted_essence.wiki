@@ -1,0 +1,116 @@
+{{Havenhythe content}}
+{{Infobox Item
+|name = Exalted essence
+|image = [[File:Exalted essence.png]]
+|release = [[28 September]] [[2026]]
+|update = Havenhythe Part II out now!
+|members = Yes
+|quest = No
+|restriction = surface
+|tradeable = Yes
+|equipable = No
+|stackable = No
+|disassembly = Yes
+|noteable = Yes
+|value = 100
+|destroy = Drop
+|options = Use, Drop, Examine
+|kept = reclaimable
+|exchange = gemw
+|examine = An uncharged rune stone of incredible capability.
+|weight = 0.002
+|configname = exalted_essence
+|id = 63938
+}}
+[[File:Exalted essence detail.png|left|100px]]
+'''Exalted essence''' can be used instead of [[Pure essence|pure]] or [[rune essence]] at [[runecrafting altars]], quadrupling the [[elemental runes|elemental]] or [[catalytic runes]] crafted and providing three times as much experience for every exalted essence used. This uses up the essence one at a time (3 ticks per essence), akin to using a charged soul altar, therefore offering a slower but more XP-rich means of training [[Runecrafting]]. Using exalted essence requires level 65 Runecrafting.
+
+It cannot be used on the [[soul altar]] or [[necromancy altar]]s, to make [[combination runes]] or [[Armadyl rune]]s, or to [[Runecrafting#Imbuing weapons|imbue weapons]].
+
+Just like other essences, they can be put into [[runecrafting pouches]], [[infinity ethereal outfit]], and used with both [[catalytic anima stone|catalytic]] and [[elemental anima stone]]s. It will ''not'' work with [[powerburst of sorcery]], however. 
+
+Runecrafting tool perks may proc when runecrafting with exalted essence. [[Polishing]] works as expected and will upgrade all runes crafted from one essence to the next tier of rune. Since only one essence is used at a time, [[Wild Runes]] will also produce runes of exactly one type as well; however the type will be selected at random.
+
+==Creation==
+{{Switch infobox
+|text1 = Lump
+|item1 = {{Infobox Recipe
+|members = Yes
+|ticks = 4
+|facility = Essence processor
+|skill1 = Crafting
+|skill1lvl = 51
+|skill1boostable = Yes
+|skill1exp = 300.0
+|mat1 = Exalted essence lump
+|mat1cost = No
+|output1 = Exalted essence
+|output1qty = 6
+}}
+|text2 = Chunk
+|item2 = {{Infobox Recipe
+|members = Yes
+|ticks = 4
+|facility = Essence processor
+|skill1 = Crafting
+|skill1lvl = 71
+|skill1boostable = Yes
+|skill1exp = 450.0
+|mat1 = Exalted essence chunk
+|mat1cost = No
+|output1 = Exalted essence
+|output1qty = 9
+}}
+|text3 = Slab
+|item3 = {{Infobox Recipe
+|members = Yes
+|ticks = 4
+|facility = Essence processor
+|skill1 = Crafting
+|skill1lvl = 91
+|skill1boostable = Yes
+|skill1exp = 600.0
+|mat1 = Exalted essence slab
+|mat1cost = No
+|output1 = Exalted essence
+|output1qty = 12
+}}
+|text4 = Colossal leg
+|item4 = {{Infobox Recipe
+|members = Yes
+|ticks = 0
+|facility = Azur
+|skill = No
+|mat1 = Colossal leg
+|mat1cost = No
+|output1 = Exalted essence
+|output1qty = 50
+}}
+}}
+
+==Products==
+{{Uses material list}}
+
+==Shop locations==
+{{Shop locations list}}
+
+==Disassembly==
+{{Disassembly
+|level = 10
+|category = default
+}}
+
+==Update history==
+{{UH|
+* {{UL|type=patch|update=The Week Ahead: October Patch Week|date=26 October 2026}}
+** Exalted essence can now be used at the Ourania altar.
+*** The altar now uses shared Runecrafting systems to apply XP and rune quantity modifiers more consistently. Percentage rune bonuses that would previously have rounded down now give a chance to receive an extra rune.
+
+* {{UL|type=hotfix|update=The Week Ahead: Plugin Beta Starts Today!|date=30 September 2026}}
+** Significantly reduced the number of invention charges that are consumed when runecrafting using exalted essence.
+
+* {{UL|type=update|update=Havenhythe Part II out now!|date=28 September 2026}}
+** Added to game.
+}}
+
+{{Runecrafting}}

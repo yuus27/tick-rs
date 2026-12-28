@@ -1,0 +1,242 @@
+{{External|os=Hitpoints|rsc=Hits|dw=Health}}
+{{Otheruses|def=no|a list of all requirements and unlockables within the Constitution skill|Constitution/Level up table}}
+{{redirect3|HP|For the Barbarian Assault reward system, see [[Honour Points]]}}
+{{otheruses|def=no|the historical skill before the 3 March 2010 update|Hitpoints (historical)}}
+{{Has skill guide|members=Pay-to-play_Constitution_training|free=Free-to-play Constitution training}}
+{{Infobox Skill
+|AKA = HP
+|release = [[4 January]] [[2001]]
+|update = Runescape beta is now online!
+|members = No
+|type = Combat
+|max = 99
+}}
+[[File:Constitution detail.png|left]]
+'''Constitution''' (also known as '''health''', '''HP''', and '''hitpoints''') is a [[combat]] [[skill]] that affects how many [[life points]] a player has. Life points represent the amount of damage a player can withstand before they die; [[Death (mechanic)|death]] occurs when a player's life points reach zero.
+{{Listen
+|align    = right
+|filename = Constitution Level Up! (1-49).ogg
+|desc     = 
+|title    = Constitution level-up jingle (1–49)
+}}
+{{Listen
+|align    = right
+|filename = Constitution Level Up! (50-99).ogg
+|desc     = 
+|title    = Constitution level-up jingle (50–99)
+}}
+==Mechanics==
+[[File:Balanced Strike (two-handed sword).gif|thumb|Life point bars appear above the heads of those in combat.]]
+Any player or creature who is hit in a fight will have a life point bar shown above them, which represents their life points. There are two colours on the bar: green and red. The green part of the bar is on the left and represents how many life points the player has remaining. The red part of the bar appears on the right and represents how much damage has been taken away from their maximum life points. This allows an easy estimation of the percentage of health a player has left.
+
+Players may look to their [[action bar]] to see exact numbers for their current maximum life points, as well as how many they have remaining.
+
+===Hitsplats===
+{{Main|Hitsplat}}
+A change of life points usually results in a [[hitsplat]] appearing on a player, monster, or other entity. Hitsplats display the number of life points that the recipient has either lost or gained, and the source or type of damage.
+
+===Poison===
+{{main|Poison}}
+Players may become [[poison]]ed during combat against other players or certain monsters. This effect will continue to reduce life points periodically, even after the fight is over, but will eventually wear off.
+
+For instance, if a player is hit by another player that poisons them, they would be hit for an initial amount of damage depending on the type of poison they were using. As time goes on, the amount of damage is slowly reduced until it is gone. Players may cure the poison at any time with an [[antipoison]] or [[super antipoison]] potion made using the [[Herblore]] skill. Super antipoisons will give a player temporary immunity to any poison-based attack.
+
+==Life points==
+[[File:Heal Group.gif|thumb|A player casting the [[Heal Group]] spell]]
+{{Main|Life points}}
+
+A player's maximum number of [[life points]] is determined by their Constitution level. Every level gives 100 life points to the base amount, starting at 1,000 at level 10, and capping at 9,900 at level 99 ([[skill mastery]]).
+
+A player can heal to restore their life points, or even boost them over the maximum. There are a number of ways to heal:
+
+===Passive effects===
+* Life points will recharge on their own, albeit slowly. A player naturally heals at the rate of 0.1% of maximum life points (rounded down) every six seconds when not in combat.
+* [[Rest]]ing restores 1% of life points (rounded up) every 6 seconds, in addition to the 0.1% normally.
+* Listening to a [[musician]] restores 1% of life points every 3 seconds.
+* Entering a [[bank]] or using a bank chest heals about 500 life points a second.
+
+Passive restorations run on two separate clocks: resting and listening to music are on one clock, while the player's natural regeneration is on a second clock.
+
+===Consumable items===
+* The most common method of healing, eating [[food]] recovers life points.
+* Drinking potions. [[Members]] have access to [[Saradomin brew]]s, which heal up to 1000 of a player's total life points and adds it to their life points. This can exceed their limit.
+
+===Equipable items===
+* The [[Regen bracelet]] triples the rate at which life points naturally restore.
+* Some weapons have [[passive effect]]s that recover life points, such as the [[enhanced excalibur]] and [[Saradomin godsword]]. Additionally, the [[Guthan's set]] effect occasionally heals a player by the amount of damage done to an opponent.
+
+===Prayers and spells===
+* The prayer [[Rapid Heal]] (level 22 Prayer) doubles the rate at which life points naturally restore.
+* The prayer [[Rapid Renewal]] (level 65 Prayer) reduces the interval between natural healing to the users life points from 6 seconds to 1.2 seconds.
+* [[Soul Split]] (level 92 Prayer) adds 10% of damage dealt during combat back to life points. Since this method depends on high damage output, it is often used together with [[Turmoil]] (level 95 Prayer).
+* The Seren prayer [[Fortitude]] (level 94 Prayer) doubles life point regeneration rate and allows increased regeneration during combat.
+* The [[lunar spell]] [[Dream]] restores life points 10 times faster than normal.
+* Two lunar spells can be cast to heal other players: [[Heal Other]] (level 92 Magic), and [[Heal Group]] (level 95 Magic).
+
+===Summoning familiars===
+* The [[void spinner]] (10 life points every 6 seconds) and the [[bunyip]] (2% of maximum life points, rounded down, every 15 seconds) will heal a player over time.
+* The [[Fire titan|fire]], [[Moss titan|moss]], and [[ice titan]]s can heal 6% of the player's life points through their special move, [[Elemental Titan scroll (Titan's Constitution)|Titan's Constitution]].
+* The [[Blood reaver (familiar)|blood reaver]] can heal the player up to 1,000 lifepoints through its special move, [[Blood Reaver scroll (Blood Siphon)|Blood Siphon]], until it depletes all of its life points and despawns.
+* The [[unicorn stallion]] can heal 10% of the player's life points through its special move, [[Unicorn Stallion scroll (Healing Aura)|Healing Aura]].
+
+:{| class="wikitable align-center-1"
+! {{skill clickpic|Summoning}} level
+! Familiar
+! Heal rate
+|-
+| 34
+| [[Void spinner]]
+| 10 life points every 6 seconds
+|-
+| 68
+| [[Bunyip]]
+| 2% of maximum life points every 15 seconds
+|-
+|73
+|[[Blood reaver (familiar)|Blood reaver]]
+|5% of familiars life points up to 1,000 ([[Blood Reaver scroll (Blood Siphon)|special move]])
+|-
+| 79
+| [[Fire titan|Fire]], [[Moss titan|moss]], and [[ice titan]]
+| 6% of maximum life points ([[Elemental Titan scroll (Titan's Constitution)|special move]])
+|-
+| 88
+| [[Unicorn stallion]]
+| 10% of maximum life points ([[Unicorn Stallion scroll (Healing Aura)|special move]])
+|}
+
+===Other===
+* When a player [[Death (mechanic)|dies]], they respawn at full health and full energy. This is not recommended unless the player has [[bank]]ed all items and wants to go to an area near their [[respawn]] point.
+* The monks at the [[Monastery of Saradomin]] and [[Entrana]] will heal 20% of the player's life points level if asked.
+* [[Surgeon General Tafani]] and [[Jaraah]] in northern [[Al Kharid]] will heal players if asked.
+
+==Death==
+[[File:Gravestone.gif|thumb|151px|A player dying and his Gravestone appearing]]
+{{main|Death (mechanic)}}
+
+Death occurs when a player's life points reach zero. A message in the chat box informs you of this: ''Oh dear, you are dead!''. A [[gravestone]] will appear in the location they died, and the player will either be placed at [[Death's office]] if there was [[Items Kept on Death|wealth risked upon death]], or the nearest [[Spawning|respawn hub]] if no wealth was risked. Life points are fully replenished upon respawning.
+
+The Grim Reaper, or [[Death]], will hold the items the player was carrying when they died. Players can choose to pay Death to reclaim their items with [[coins]], or they can leave Death's office and retrieve their items without paying the fee if they reach their gravestone before the time limit runs out. However, keep in mind that grave timers are very short (averaging 2–3 minutes depending on the gravestone) before they collapse. 
+
+[[Minigames]] are either considered safe (for example, [[Fishing Trawler]]) or dangerous (for example, [[Pyramid Plunder]]). If a player dies whilst participating in a safe minigame, the player will retain all items and respawn at a location specific to the minigame. If a player dies whilst participating in a dangerous minigame, the player will respawn at the chosen hub, and a gravestone will be placed either at the place of death or at the entrance to the minigame.
+
+==Training==
+{{Main|Free-to-play Constitution training|Pay-to-play Constitution training}}
+
+Players earn Constitution [[experience]] by defeating [[Monster killing|monsters]] or [[Player killing|other players]] in combat. Experience is received upon the kill. The amount earned is found using the formula <math>experience \times .33</math> (truncated to the nearest tenth of an experience point). Constitution experience is earned at one third the rate of [[Attack]], [[Ranged]], [[Strength]], [[Defence]], [[Magic]], and [[Necromancy]] if trained via combat, making this one of the slowest combat skills to train.
+
+Alternatively, players can complete [[#Quests with a Constitution experience reward|quests that award Constitution experience]], or use items that grant experience and bonus experience directly, such as [[Experience lamp (disambiguation)|lamps]], [[fallen star]]s and [[black pearl]]s.
+
+===Level-up table===
+{{Main|Constitution/Level up table}}
+
+==Temporary boosts==
+{{main|Temporary skill boost}}
+
+===Boosts to life points===
+[[File:Constitution Emote.gif|thumb|151px|A player wearing a [[Constitution cape]] and performing the Skillcape emote]]
+* Praying at the [[Elidinis Statuette]] in [[Nardah]] will heal the player, temporarily raise their total [[life points]] by 500, and will also fully refill your prayer. To use the statuette, players will need to have completed [[Spirits of the Elid]].
+*[[Bonfire]]s boost the maximum life points cap by 1-5% of the total life points originating from the players Constitution level and worn equipment, for 6–82 minutes. The percentage depends on the players Firemaking level, and the duration of the boost depends on the type of logs or bones used on the bonfire, and whether the Bonfire booster has been unlocked from the [[Death's Store]].
+* The thermal bath at the [[spa]] in [[Oo'glog]] (requires completion of [[As a First Resort]]) or [[Anachronia_base_camp#Spa|Anachronia base camp]] boosts life points by +3 per Constitution level, for a maximum of +297 at level 99. This stacks in addition to life point boosts from [[bonfires]], [[Fortitude]], and life point boosting equipment.
+* [[Saradomin brew]]s, [[Super Saradomin brew]]s, [[Rocktail]]s, [[Tiger shark]]s, [[Sailfish]], [[Rocktail soup]]s and [[Sailfish soup]]s can heal above the maximum life points cap, in the case of soups by 15%.
+* Using the [[Fortitude]] curse, unlocked after completing the quest [[The Light Within]], grants a life points boost of up to 1,000 as long as the prayer is activated. Using fortitude before using a bonfire will not increase the additional life points given by the bonfire meaning the addition life points are only available while the curse is active.
+* [[Abidor Crank]] will boost a player's life points by 20%.
+* [[Powerburst of vitality]] is a potion that doubles current and maximum life points for six seconds. Drinking this triggers the global powerburst cooldown, which prevents drinking another powerburst or adrenaline potion for two minutes. At the end of the powerburst's effect, current and maximum life points are halved, which effectively halves the damage taken (and healed) during the active time.
+*[[Font of Life]] will boost the players will increase maximum health by 500 while active.
+*[[Totem of Vitality]], which increases the player's [[life points]] by 25% up to a maximum of 1,500.
+*[[Boon of Het]] increases the players [[life points]] by 5%. This does not override or cancel other life point boosts.
+
+===Boosts to Constitution===
+*[[Constitution cape]] - Owners of a Constitution cape can boost their Constitution skill by 1 every minute, by operating the cape or re-equipping it. The Constitution cape is one of the [[Capes of Achievement]], which can be bought and equipped by players with 99 Constitution only. The cape is sold by [[Surgeon General Tafani]] in [[Al Kharid]] for 99,000 coins.
+*[[Avocado wrap]] - Originally obtained from the now-discontinued [[Squeal of Fortune]] between 5 May and [[13 May]] [[2013]] and then again from 2019 [[Summer Escape]] event, the wraps can be eaten which provide a boost to Constitution by up to +13. This is the highest boost outside of minigames and quests.
+*[[Sundown Stout]] - Boosts Constitution by 5 levels.
+
+==Cape of Accomplishment==
+For players with level 99 Constitution, a [[Constitution cape]] can be bought from [[Surgeon General Tafani]], in the northern house in [[Al Kharid]]. The cape will cost 99,000 coins, like all other [[Cape of Accomplishment]]. If Constitution is a player's only mastered skill, they will have an untrimmed cape. If the player has 99 in any other skill, it will sport a red trim.
+The Constitution cape's perk doubles base life point regeneration to 0.2% every 6 seconds, which heals during combat and stacks with [[Fortitude]].
+
+==Skilling pet==
+[[File:Morty (pet).png|200px|right]]
+Like all skills, there is a [[skilling pet]] obtainable from training this skill; the pet for Constitution is [[Morty]].
+
+==Quests with a Constitution requirement==
+{{list|c=2
+|{{Quest skill requirement|Constitution|icon=yes}}
+}}
+
+==Quests with a Constitution experience reward==
+{{Main|Quest experience#Constitution}}
+<!-- Edit at Template:Constitution Experience Rewards table -->
+{{Constitution Experience Rewards table}}
+
+==Gallery==
+<gallery mode="packed" heights="5px">
+File:Old HP bar.png|The old HP bar.
+</gallery>
+
+==Update history==
+{{UH|
+* {{UL|type=patch|update=The Week Ahead: Double XP Returns & New Marketplace Bundles|date=2 November 2026}}
+** The Constitution skillguide now loads all entries correctly.
+
+* {{UL|type=update|update=Patch Notes: Part 1 - Combat Style Modernisation|date=2 March 2026}}
+** [[Food]] no longer scales its healing based on Constitution level. It now restores its full listed value regardless of your level, making its effect consistent and simple to understand.
+
+* {{UL|type=patch|update=SteelSeries & Patch Week - This Week in RuneScape|date=24 April 2023}}
+** The Constitution requirement on the following abilities has been lowered from 10, allowing them to be used by 9 Constitution accounts:
+*** [[Regenerate]]
+*** [[Sacrifice]]
+*** [[Transfigure]]
+*** [[Revolution (ability)]]
+*** [[Weapon Special Attack]]
+*** [[Ingenuity of the Humans]]
+*** [[Demon Slayer (ability)]]
+*** [[Undead Slayer (ability)]]
+*** [[Limitless]]
+*** [[Slayer's Insight]]
+*** [[Kuradal's Favour]]
+*** [[Essence of Finality]]
+
+* {{UL|type=patch|update=This Week In RuneScape - 01/09/20#Patch Notes|date=1 September 2020}}
+** The Essence of Finality ability will now appear in the Constitution Ability Book when the filter is enabled.
+
+* {{UL|update=Legacy Mode Launch, Global Combat Improvements and Gear Guide|date=14 July 2014}}
+** Life points calculation is now 100 times your skill level. Level 10 constitution provides 1000 life points, scaling to 9900 at level 99. 
+
+* {{UL|update=Evolution of Combat: Now Live!|date=20 November 2012}}
+** Evolution of Combat changes life point calculation to be 40 times your skill level. Level 10 constitution provides 400 life points, scaling to 3960 at level 99. 
+
+<!-- Be sure to include any updates beyond this update on the historical Hitpoints page as well.-->
+* {{UL|update=Changes to the Hitpoints Skill|date=3 March 2010}}
+** Today, we have made significant modifications to the Hitpoints skill, the most important of these being that all ‘hitpoints’ are now multiplied by 10 and renamed ‘'''[[life points]]'''’, and the name of the actual skill being changed to '''Constitution'''. The numbers you see will be bigger, but they will still affect things in the same way.
+
+* {{UL|type=patch|update=Ardougne Achievement Diary|date=20 October 2009}}
+** Health bars will no longer become completely red unless the player/monster has zero hitpoints.
+
+* {{UL|type=patch|update=Patch Notes (22 June 2009)|date=22 June 2009}}
+** Corrected the level-up message for Hitpoints regarding the cape of accomplishment and the name of the character to speak to.
+
+* {{UL|type=patch|update=Dungeon maps and spam filter|date=27 May 2009}}
+** Graphical improvements made to leprechauns, hitsplats, and the Hitpoint bar.
+** The Hitpoint bars of monsters with more than 200 Hitpoints have been extended to help you see more clearly how many Hitpoints a monster you’re fighting has.
+
+* {{UL|type=hidden|date=December 2008}}
+** Falling to 1/4 of maximum HP or lower will result in a heart-beat—like sound.
+
+* {{UL|update=Runescape beta is now online!|date=4 January 2001}}
+** Runescape beta goes live, releasing '''[[Hitpoints (historical)|Hitpoints]]''' into the game.
+}}
+
+==Trivia==
+* The Constitution skill was originally called [[Hitpoints (historical)|Hitpoints]]. On [[3 March]] [[2010]], the skill was completely revamped in an [[Update:Changes to the Hitpoints Skill|update]], with the skill being renamed Constitution and damage received and given separated into a separate stat called [[life points]]. However, to this day, Constitution is still referred to commonly by players by the both the prior-used acronym "HP", and, less commonly, the old full name, "Hitpoints". This is partially because players will typically use the first five letters of any skill as shorthand in chat for the full skill name, but, as Constitution shares the first five characters of its name with [[Construction]], players typically refer to it simply as "HP", to avoid confusion.
+* It is possible, albeit extremely rare, for accounts to have less than level 10 Constitution. In ''[[RuneScape Classic]]'', all players started with level 10 Hits and 1000 XP - slightly less XP than would be required for level 10 in all other skills. When ''[[RuneScape 2]]'' was released, accounts that had not gained the Hits XP needed to reach level 10 or higher had their Hitpoints stat "corrected" to level 9. Accounts may also have less than 10 Constitution if they were created during the period where players chose a class when the account was created. Depending on the class chosen, it was possible to have a Hitpoints level lower than 10 (while starting with other stats boosted over 1), and this would remain if they never trained their Constitution level. Finally, there are accounts with less than 10 Constitution due to a [[Skills#Stat wipe|stat wipe]], a possible punishment for rule-breaking.
+* If a player gained 200 million experience in Attack, Strength, Defence, Ranged, Magic, and Necromancy (assuming that no experience lamps or bonus experience were used), they would have gained 400,000,000 Constitution experience. In other words, training all combat style skills by killing monsters a player would end up with twice the experience than one of the other skills trained individually.
+* {{Skill minimum rank|Constitution}} {{Skill 99s|Constitution}} {{Skill 120s|date=no|Constitution}}
+
+==See also==
+* [[Constitution/Experience table]], a list of all Constitution experience sources
+* [[Constitution/Level up table]], a list of all requirements and unlockables within the Constitution skill
+
+{{Skills}}
+[[Category:Constitution]]
+[[pt:Condição Física]]

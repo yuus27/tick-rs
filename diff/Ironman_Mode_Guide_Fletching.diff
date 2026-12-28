@@ -1,0 +1,29 @@
+--- Ironman Mode/Guide/Fletching @ 37345358 (2026-12-16T00:34:56Z)
++++ Ironman Mode/Guide/Fletching @ 37360259 (2026-12-21T17:38:10Z)
+@@ -44,7 +44,7 @@
+ Experience rates are taken from the main guide and the pages for each activity, and assume no experience boosts unless stated. Methods that are slower, more situational or use logs you need elsewhere, such as [[#Eternal magic shortbows|eternal magic shortbows]], the [[#Dream of Iaia|Dream of Iaia]] and [[#Fletching combat drops|ammunition from combat drops]], are covered under [[#Alternative methods of gaining experience|alternative methods]].
+ 
+ ===Levels 1–52: Bows===
+-{{See also|Ironman Mode/Guide/Construction#Log sources}}
++{{See also|Ironman Mode/Guide/Woodcutting#What your logs are for|Ironman Mode/Guide/Construction#Log sources}}
+ Add a [[knife]] to your [[tool belt]], then fletch your logs into the best [[unstrung bow]] you can make. The whole stretch needs only 123,660 experience.
+ 
+ {| class="wikitable align-center-1 align-center-3 align-center-4"
+@@ -96,7 +96,7 @@
+ 
+ * [[Temple of Ikov]] rewards 8,000 Fletching experience and has no Fletching requirement, so completing it at level 1 takes you straight to level 25. It requires level 40 [[Ranged]] and 42 [[Thieving]]. See [[#Quests for Fletching experience|quests for Fletching experience]] for others.
+ * Stringing a bow gives the same experience as fletching it, so stringing your bows halves the number of logs you need. [[Bowstring]]s are spun from [[flax]] on a [[spinning wheel]], obtained as a common drop from [[Flesh-hatcher Mhekarnahz]], or chosen as a reward from [[Temple Trekking]]<ref>It is not worth going out of your way to obtain flax or bowstrings, as you do not get much experience for doing so, but it is worth using any bowstrings you acquire passively from other activities, for example while levelling [[Slayer]], doing [[Soul Reaper|Reaper tasks]], or [[Temple Trekking]] for the [[Constructor's outfit]], [[Lumberjack outfit]] and [[Elite Morytania achievements]].</ref>.
+-* [[Managing Miscellania]] supplies [[maple logs]] in bulk: up to 6,244 a week with ten subjects at 100% approval after [[Royal Trouble]]. You will want these for arrow shafts later too.
++* [[Managing Miscellania]] supplies [[maple logs]] in bulk: up to 6,244 a week with ten subjects at 100% approval. You will want these for arrow shafts later too.
+ * If you intend to make [[#Broad arrows|broad arrows]], make [[headless shaft]]s instead of maple bows from level 40. Cutting [[maple logs]] into shafts and attaching [[feather]]s takes you from level 40 to 52 with about 1,820 logs and 32 [[feather pack]]s<ref>86,436 experience at 47.5 per maple log: 12.5 for cutting it into 35 shafts and 35 for attaching the feathers.</ref>, and leaves you with about 63,700 headless shafts, which is almost exactly what your first week of arrowheads needs. At about 33,000 experience an hour this is slower than fletching bows, but it is work you would have to do anyway, and it saves the 1,938 maple logs that the bows would use. If you do not intend to make broad arrows, fletch bows as above.
+ * From level 50, [[acadia shortbow (unstrung)|acadia shortbows]] (50 experience) are slightly better than maple longbows if you are cutting [[acadia tree]]s anyway, for example in the [[Menaphos Imperial district|Imperial district]] of [[Menaphos]].
+ 
+@@ -161,6 +161,8 @@
+ 
+ Neither is quick to get. With average luck you will have carved 180 toad totems, or the equivalent in rolls from larger totems, before you see each one. If you start at level 65, this would take you to about level 85<ref>180 toad totems need about 9,900 petrified roots and give about 3,070,000 Fletching experience.</ref>.
+ 
++The [[Ironman Mode/Guide/Woodcutting#Fenmoor Totems|ironman Woodcutting guide]] stays in Fenmoor from level 65 to 100 Woodcutting. If you follow it and carve everything you cut, you gain about 11.6 million Fletching experience along the way, which is enough to go from level 65 to about level 98 without using any arrowheads<ref>Assumes the ordinary [[Dry Heat]] buff throughout, which gives a 1/2 chance of wood on each cut. A cut that gives no wood still gives half experience, so on average you gain 1.5 times the base Woodcutting experience for each piece of wood you receive: 252 for roots (base 168) and 585 for bark (base 390). Levels 65 to 85 Woodcutting then give about 11,100 petrified roots (310 Fletching experience each), and levels 85 to 100 about 19,000 pieces of petrified bark (430 each). With no buff you would reach about level 95. These figures leave out anything that gives extra wood, such as the [[Scraps]] perk.</ref>.
++
+ ===Levels 82–110: Zygomite Carestyling===
+ {{Anchor|Zygomite Carestyling}}
+ {{Main|'Accidental' Fletching and Firemaking#Zygomite Carestyling}}

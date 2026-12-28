@@ -1,0 +1,471 @@
+--- Pay-to-play Mining training @ 37333871 (2026-12-08T21:26:17Z)
++++ Pay-to-play Mining training @ 37365398 (2026-12-26T20:29:36Z)
+@@ -17,7 +17,6 @@
+ 
+ ''These are baseline exp rates, assuming the player only has access to the best pickaxe for their tier.''
+ 
+-
+ {| class="wikitable"
+ ! Levels
+ ! Method
+@@ -290,71 +289,71 @@
+ If a player does not reach the safe zone before the end of a round or loses all of their life points then they will be turned into a gorilla guard. As a gorilla guard, the player is severely limited in their ability to increase their score. Once per round a gorilla guard can lay a trap in the arena, which awards two scores. Gorillas can also attack non-gorilla players; all gorilla guards will receive two scores if a player is successfully killed. Gorilla guards do not take damage from obstacles in the arena.
+ 
+ {| class="wikitable"
+-!Mining level
+-!Bonus experience granted per renown point
++! Mining level
++! Bonus experience granted per renown point
+ |-
+-|1
+-|2.2
++| 1
++| 2.2
+ |-
+-|5
+-|7.1
++| 5
++| 7.1
+ |-
+-|10
+-|13.2
++| 10
++| 13.2
+ |-
+-|15
+-|19.3
++| 15
++| 19.3
+ |-
+-|20
+-|25.4
++| 20
++| 25.4
+ |-
+-|25
+-|31.5
++| 25
++| 31.5
+ |-
+-|30
+-|37.6
++| 30
++| 37.6
+ |-
+-|35
+-|43.7
++| 35
++| 43.7
+ |-
+-|40
+-|49.8
++| 40
++| 49.8
+ |-
+-|45
+-|55.9
++| 45
++| 55.9
+ |-
+-|50
+-|62.0
++| 50
++| 62.0
+ |-
+-|55
+-|68.1
++| 55
++| 68.1
+ |-
+-|60
+-|74.2
++| 60
++| 74.2
+ |-
+-|65
+-|80.4
++| 65
++| 80.4
+ |-
+-|70
+-|86.5
++| 70
++| 86.5
+ |-
+-|75
+-|92.6
++| 75
++| 92.6
+ |-
+-|80
+-|98.7
++| 80
++| 98.7
+ |-
+-|85
+-|104.2
++| 85
++| 104.2
+ |-
+-|90
+-|110.8
++| 90
++| 110.8
+ |-
+-|95
+-|117.0
++| 95
++| 117.0
+ |-
+-|99
+-|121.9
++| 99
++| 121.9
+ |}
+ 
+ ===Stealing Creation===
+@@ -386,338 +385,17 @@
+ 
+ Solid crystals produce stacking [[crystal fragments]] rather than normal ores, reducing the amount of banking or item dropping required. The fragments can by taken to Angof and turned into [[Tarddian crystal]]s which are used to repair or buy [[crystal equipment| crystal armour]] from [[Angof's Crystal Armour Shop]]. Active mining can obtain 90,000 experience an hour, along with 500-1,100 fragments (equal to 160-350 Tarddian crystals) per hour depending on how many pieces of crystal armour are worn.
+ 
+-== Useful equipment ==
+-
+-=== Pickaxes ===
++==Useful equipment==
++===Pickaxes===
+ Higher-level pickaxes deal greater amounts of damage to rocks and thereby increase the rate of receiving ores and larger experience drops. Pickaxes may be used from the player's inventory, [[tool belt]], or whilst equipped. This guide assumes that the best possible pickaxe is being used.
+ {{Clear|left}}
+ {{MiningPicks|short=y}}
+ 
+-===Augmented pickaxes=== 
+-{{Main|Optimal skilling perk setup#Gathering skill perk setups}}
+-[[File:Tool gizmo detail.png|left|50px]]
+-Players with at least level 22 [[Invention]] can discover how to augment pickaxes. This allows the player to create [[augmented dragon pickaxe]]s, [[augmented crystal pickaxe]]s, [[augmented Imcando pickaxe]]s, [[augmented pickaxe of earth and song|augmented pickaxes of earth and song]], and [[augmented pickaxe of life and death|augmented pickaxes of life and death]] by using [[augmentor]]s on their regular pickaxe counterpart. At 22 Invention, players can also discover how to make [[tool gizmo]]s. A tool gizmo may be added to an augmented pickaxe to give it [[perks]]. The following perks may be useful to players training Mining:
+-
+-<tabber>
+-Recommended perks=
+-{| class="wikitable"
+-! Best perk combination<br>(link to perk calculator)
+-! Best rank effect
+-|-
+-| {{perk setup row|perks=Careless[5],Naturalist[5]|Offcut|Offcut|Offcut|Offcut|Offcut|Offcut|Offcut|Offcut|Offcut|gizmo=tool|level=120|potion=extreme|text=Probability: (calculating) at 120}}
+-| rowspan="2" | '''Careless 5''': Increases mining damage by 10% in exchange for 50% more stamina drain.<br>'''Naturalist 5''': 2.5% chance for a random mining buff when an ore is gained. Use this combo if chasing [[rockertunities]] or mining non-[[core ores]].<br>'''Explosive''': Increases mining damage by 20% in exchange for no rockertunities. No effect on non-core ores.<br>If running out of stamina when mining core ores AFK, use a lower rank of Careless instead.
+-|-
+-| {{perk setup row|perks=Careless[5],Explosive|Manufactured|Manufactured|Manufactured|Offcut|Offcut|Offcut|Offcut|Offcut|Offcut|gizmo=tool|level=120|potion=extreme|text=Probability: (calculating) at 120}}
+-|-
+-| {{perk setup row|perks=Furnace[4],Wise[2]|Vintage|Vintage|Vintage|Vintage|Vintage|Vintage|Seren|Seren|Seren|gizmo=tool|level=120|potion=extreme|text=Probability: (calculating) at 120}}
+-| '''Furnace 4''': 20% chance to consume a mined resource and double the experience gain from mining it.<br/>'''Wise 2''': 2% increase in experience gain, capped at 50,000 per day.<br>If not using [[Tagga's corehammer]], a [[Wise]] 4 off-hand weapon such as an [[enhanced Excalibur]] should be used, and the {{Perk calclink|perks=Furnace[4],Naturalist[3]|Vintage|Vintage|Vintage|Vintage|Vintage|Offcut|Offcut|Offcut|Offcut|gizmo=tool|level=120|potion=extreme|text=Furnace 4, Naturalist 3 ((calculating) at 120)}} should be used if Naturalist 5 is not used in the combo with Careless 5.
+-|}
+-|-|
+-Possible perks=
+-{| class="wikitable"
+-! Name
+-! Effect
+-! Max rank
+-|-
+-| {{perk link|Careless}}
+-| While mining, increases your damage by 2% per rank, at the cost of reducing your stamina by an additional 10% per rank.  
+-| 5
+-|-
+-| {{perk link|Explosive}}
+-| While mining core rocks, mining damage is increased by 20%, but rockertunities no longer spawn.  
+-| 1
+-|-
+-| {{perk link|Furnace (perk)}}
+-| Has a 5% chance per rank of granting double experience, without any progress.  
+-| 4
+-|-
+-| {{perk link|Honed}}
+-| Has a 2% chance per rank of mining an additional ore.
+-| 6
+-|-
+-| {{perk link|Imp Souled}}
+-| Has a 3% chance per rank to bank what you have gathered for the cost of 30 [[prayer points]].
+-| 6
+-|-
+-| {{perk link|Naturalist}}
+-| When successfully gathering from a Mining resource, gives a 0.5% chance per rank to activate a random Mining specific buff.
+-
+-Possible perks include:
+-* [[Mining geode enhancer (status)|Mining geode enhancer]] (+10% chance)
+-* [[Mining critical enhancer (status)|Mining critical chance enhancer]] (+10% chance)
+-* [[Shooting Star (status)|Star sprite buff]] (25% chance at extra ore)
+-| 5
+-|-
+-| {{perk link|Polishing}}
+-| Has a 3% chance per rank of transmuting a gathered resource to a higher tier.
+-| 4
+-|-
+-| {{perk link|Refined}}
+-| Increases the chance of finding a geode by 2% per rank.
+-| 4
+-|-
+-| {{perk link|Fortune}}
+-| Has a 0.5% chance per rank on gathering skills and 0.1% chance per rank on production skills to double and bank what you have gathered or produced.
+-| 3
+-|}
+-</tabber>
+-
+-To use an augmented pickaxe's perks, the player must have charges in their [[charge pack]]. Use of charges can be reduced by researching charge drain improvements or by adding the [[efficient]] perk to the item.
++===Useful invention perks===
++{{Useful Perks/Mining}}
+ 
+-The Wise perk can also be put on an off-hand weapon or shield, and it will give the bonus experience regardless, enabling players to have two useful perks on their pickaxe in combination with their skilling outfit.
+-
+-=== Other Mining equipment ===
+-{| class="wikitable sortable align-center-1 align-center-4 align-center-6"
+-! colspan="2" style="min-width: 200px;" | Item
+-! Effect
+-! Slot
+-! class="unsortable" | Description
+-! Requirements
+-|- class="sortbottom"
+-! colspan="6" | High priority
+-|-
+-| data-sort-value="Ore box" | {{plinkp|Ore box|pic=Primal ore box}}
+-| [[Ore boxes]]
+-| Store ores and stone spirits
+-| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+-| Stores metal ores and [[stone spirits]]. They can store up to 150 of each ore when fully upgraded. Only one ore box can be used at a time. The ore box can be added to the action bar, and clicking it there allows filling of the box without interrupting mining.
+-| None
+-|-
+-| data-sort-value="Sign of the porter" | {{plinkp|Sign of the porter|pic=Sign of the porter VII}}<br>{{plinkp|Grace of the elves}}
+-| [[Sign of the porter]]<br>[[Grace of the elves]]
+-| Automatic banking of ore
+-| {{nowrap|{{plinkp|Pocket slot|size=30}}/{{plinkp|Inventory|pic=Backpack icon|size=30}}}}<br>{{plinkp|Neck slot|size=30}}
+-| Signs of the porter can be used to automatically transport mined ores to the [[metal bank]]. The grace of the elves can store up to 500 porter charges (or 2,000 if the [[Dark Facet of Grace]] has been unlocked). Additionally, it will regularly spawn [[Seren spirit]]s while training Mining.
+-| None
+-|-
+-| data-sort-value="Golden mining suit" | {{nowrap|{{plinkp|Golden mining helmet}} {{plinkp|Golden mining top}}<br>{{plinkp|Golden mining gloves}} {{plinkp|Golden mining trousers}}<br>{{plinkp|Golden mining boots}}}}
+-| [[Golden mining suit]]
+-| +1 to 6% XP
+-| {{nowrap|{{plinkp|Worn equipment|pic=Head slot|size=30}} {{plinkp|Worn equipment|pic=Torso slot|size=30}}<br>{{plinkp|Worn equipment|pic=Hands slot|size=30}} {{plinkp|Worn equipment|pic=Legs slot|size=30}}<br>{{plinkp|Worn equipment|pic=Feet slot|size=30}}}}
+-|
+-* Provides a 1% experience boost per piece of the outfit worn. Wearing a full set will give an extra 1% bonus experience, for 6% bonus experience in total.
+-* Provides the double ore chance from the [[Varrock armour]] if owned.
+-| [[King of the Dwarves]]
+-|-
+-| data-sort-value="Golem outfits" | {{plinkp|Sapphire golem outfit|pic=Sapphire golem head}} {{plinkp|Emerald golem outfit|pic=Emerald golem head}} {{plinkp|Ruby golem outfit|pic=Ruby golem head}}
+-| [[Golem outfit]]s
+-| +5% critical swing chance<br>+1 to 6% XP (golden mining suit)
+-| {{plinkp|Head slot|size=30}} {{plinkp|Torso slot|size=30}}<br>{{plinkp|Legs slot|size=30}} {{plinkp|Gloves slot|size=30}}<br>{{plinkp|Feet slot|size=30}}
+-| Wearing a full [[Sapphire golem outfit|sapphire]], [[Emerald golem outfit|emerald]], or [[ruby golem outfit]] provides the following benefits:
+-* 5% increased critical swing chance.
+-* Provides the double ore chance from the [[Varrock armour]].
+-* Uses [[golden mining suit]] bonus experience if owned.
+-Wearing the full [[magic golem outfit]] provides the additional benefits:
+-* +1 [[Mining#Rockertunities|rockertunity]] multiplier.
+-* Removes aggression from [[living rock creature]]s.
+-| {{sc|Mining|80}}<br>{{sc|Invention|20}}
+-|-
+-| data-sort-value="Mining urns" | {{nowrap|{{plinkp|Cracked mining urn}} {{plinkp|Fragile mining urn}}<br>{{plinkp|Plain mining urn}} {{plinkp|Strong mining urn}}<br>{{plinkp|Decorated mining urn}} {{plinkp|Exquisite mining urn}}}}
+-| [[Urns#Mining|Mining urns]]
+-| +20% XP
+-| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+-| When carried in the inventory, these will fill automatically when mining, providing a 20% bonus on the experience required to fill them. Cannot be used at the same time as effigies.
+-| 1 to {{sc|Crafting|102}}
+-|-
+-| {{plinkp|Urn enhancer}}
+-| [[Urn enhancer]]
+-| +25% XP from urns
+-| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+-| Increases experience urns give by 25%, consuming a small amount of [[charge pack|charges]] for each urn teleported.
+-| {{sc|Invention|24}}<br>[[Nomad's Elegy]]
+-|-
+-| data-sort-value="Stone spirits" | {{plinkp|Copper stone spirit}} {{plinkp|Tin stone spirit}} {{plinkp|Iron stone spirit}} {{plinkp|Coal stone spirit}} {{plinkp|Silver stone spirit}} {{plinkp|Mithril stone spirit}} {{plinkp|Adamantite stone spirit}}  {{plinkp|Luminite stone spirit}} {{plinkp|Gold stone spirit}} {{plinkp|Runite stone spirit}}  {{plinkp|Orichalcite stone spirit}} {{plinkp|Drakolith stone spirit}} {{plinkp|Necrite stone spirit}} {{plinkp|Phasmatite stone spirit}} {{plinkp|Banite stone spirit}} {{plinkp|Light animica stone spirit}} {{plinkp|Dark animica stone spirit}}{{plinkp|Primal stone spirit}}
+-| [[Stone spirits]]
+-| Additional ores
+-| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+-| Double every ore mined, in exchange for one stone spirit of the ores type. No additional experience is awarded for the extra ore. When combined with a [[sign of the porter]], one spirit is consumed, one porter charge is consumed, and two ores are banked. They can be stored in an ore box for convenience.
+-| None
+-|-
+-| {{plinkp|Perfect juju mining potion}} {{plinkp|Perfect plus potion}}
+-| [[Perfect juju mining potion]]
+-| Refresh stamina<br>10% chance to gain stone spirits
+-| {{plinkp|Herblore|size=30}}
+-| While under the effect of the potion, consuming a [[stone spirits|stone spirit]] to generate an additional ore completely refills the mining stamina bar. Also grants a 10% chance to gain a stone spirit of the type of ore mined.
+-| None
+-|-
+-| {{plinkp|Desert wyrm pouch}}  
+-| [[Desert wyrm]]
+-| +1 damage per swing
+-| {{plinkp|Summoning|size=30}}
+-| Grants +1 Mining damage per swing while summoned.
+-| {{sc|Summoning|18}}
+-|-
+-| {{plinkp|Void ravager pouch}}  
+-| [[Void ravager]]
+-| +3 damage per swing
+-| {{plinkp|Summoning|size=30}}
+-| Grants +3 Mining damage per swing while summoned.
+-| {{sc|Summoning|34}}
+-|-
+-| {{plinkp|Obsidian golem pouch}}  
+-| [[Obsidian golem]]
+-| +7 damage per swing
+-| {{plinkp|Summoning|size=30}}
+-| Grants +7 Mining damage per swing while summoned.
+-| {{sc|Summoning|73}}
+-|-
+-| data-sort-value="Gargoyle" | {{plinkp|Binding contract (gargoyle)}}  
+-| [[Gargoyle (familiar)|Gargoyle familiar]]
+-| +12 damage per swing
+-| {{plinkp|Summoning|size=30}}
+-| Grants +12 Mining damage per swing while summoned.
+-| {{sc|Summoning|75}}
+-|-
+-| {{plinkp|Lava titan pouch}}  
+-| [[Lava titan]]
+-| +10 damage per swing
+-| {{plinkp|Summoning|size=30}}
+-| Grants +10 Mining damage per swing while summoned.
+-| {{sc|Summoning|83}}
+-|- class="sortbottom"
+-! colspan="6" | Additional mining damage
+-|-
+-| {{plinkp|Ring of Whispers}}
+-| [[Ring of Whispers]]
+-| +3 invisible Mining level
+-| {{plinkp|Ring slot|size=30}}
+-| Grants an invisible +3 Mining level while worn, increasing damage dealt with each swing.
+-| [[Sliske's Endgame]]
+-|-
+-| {{plinkp|Tagga's corehammer}}
+-| [[Tagga's corehammer]]
+-| +10% critical swing chance<br>+35 critical swing damage
+-| {{plinkp|Worn equipment|pic=Off-hand slot|size=30}}
+-| When equipped, the corehammer provides the ''Shattering Strikes'' effect:
+-* The player has +10% critical swing chance and +35 critical swing damage while mining.
+-* While mining [[Ores#Core ores|core ore]], the player has a chance to receive [[deathspore arrow tips]] used in the creation of [[deathspore arrows]].
+-| {{sc|Mining|80}}
+-|-
+-| {{plinkp|Rock-crushing scrimshaw}}
+-| [[Rock-crushing scrimshaw]]<sup>([[Superior rock-crushing scrimshaw|Superior]])</sup>
+-| +2 to 3% critical swing chance
+-| {{plinkp|Pocket slot|size=30}}
+-| Grants 2% (3%) critical swing chance while Mining.
+-| {{sc|Mining|70}} (normal)<br>{{sc|Mining|80}} {{sc|Fletching|80}} (superior)
+-|-
+-| data-sort-value="Powerful Beast perk" | {{plinkp|Asciatops (player-owned farm)}}
+-| [[Anachronia Dinosaur Farm#Perks|Powerful Beast perk]]
+-| +3 to 6% critical swing chance
+-| {{plinkp|Perks (player-owned farm)|pic=Farm totem}}
+-| Increases the chance of a critical swing while Mining by 3% (6%).
+-| {{sc|Farming|110}}
+-|-
+-| data-sort-value="Skillchompas" | {{plinkp|Cobalt skillchompa}}{{plinkp|Viridian skillchompa}}{{plinkp|Azure skillchompa}}{{plinkp|Crimson skillchompa}}{{plinkp|Crystal skillchompa}}
+-| [[Skillchompa]]s
+-| +30 to 70 critical swing damage
+-| {{plinkp|Inventory|pic=Backpack icon|size=30}}<br>{{plinkp|Main hand slot|size=30}}
+-| Grant 30 to 70 additional damage when landing a critical swing while mining, consuming a skillchompa in the process. They also act as the type of pickaxe they're equivalent to.
+-| 31 to {{sc|Mining|71}}
+-|-
+-| data-sort-value="Pontifex rings" | {{plinkp|Pontifex observation ring}} {{plinkp|Pontifex shadow ring}} {{plinkp|Enriched pontifex shadow ring}}
+-| [[Pontifex observation ring]]
+-| Increased rockertunities frequency
+-| {{plinkp|Ring slot|size=30}}
+-| Increases the frequency of rockertunities appearing. Can be upgraded after [[Extinction]] to increase this frequency even further. Also acts as a tier 1, 2, or 3 [[luck]] item, depending on upgrades.
+-| [[Azzanadra's Quest]]
+-|-
+-| {{plinkp|Brooch of the Gods}}
+-| [[Brooch of the Gods]]
+-| +1 rockertunity multiplier<br>Urn/effigy storage
+-| {{plinkp|Pocket slot|size=30}}
+-| Increases [[rockertunity]] multiplier by 1 while Mining. It can also store up to 1,000 effigies and [[decorated mining urn]]s. If [[Invention]] has been unlocked it will also regularly spawn [[divine blessing]]s which give Invention [[materials]].
+-| None
+-|-
+-| {{plinkp|Powerburst of opportunity}}
+-| [[Powerburst of opportunity]]
+-| Increase rockertunity multiplier
+-| {{plinkp|Herblore|size=30}}
+-| May be sipped every 2 minutes to double the effect of [[Rockertunity|rockertunities]] for the next 15 seconds.
+-| None
+-|-
+-| data-sort-value="Strength boosts" | {{plinkp|Strength potion}} {{plinkp|Elder overload potion}} {{plinkp|Dragon battleaxe}}
+-| [[Strength#Temporary boosts|Strength boosts]]
+-| Temporary +1-3 mining damage
+-| {{plinkp|Herblore|size=30}}<br>{{plinkp|Inventory|pic=Backpack icon|size=30}}
+-| Temporarily increases [[Strength]] between 1 and 25, depending on the boost used. As 1/10 of the player's Strength level is added to the player's mining damage, this can temporarily increases mining damage per swing by 1 to 3, depending on the player's Strength level.
+-
+-The [[dragon battleaxe]]'s special attack can be used to temporarily increase the player's strength level, without any additional costs. Legacy combat mode or the [[Persistent Rage]] relic power can be used to replenish adrenaline passively.
+-| None
+-|- class="sortbottom"
+-! colspan="6" | Additional XP
+-|-
+-| data-sort-value="Crystallise" | {{ilinkp|Crystallise}}
+-| [[Crystallise]]
+-| +20% XP
+-| {{plinkp|Magic|size=30}}
+-| [[Crystallise]] can be cast on any core rock to increase the Mining experience gained from it by 20% for 30 seconds, but prevents gaining any resources from it. Only one rock can be crystallised at a time.
+-| {{sc|Magic|88}}<br>[[The Light Within]]
+-|-
+-| {{plinkp|Light Form|size=30}}
+-| [[Light Form]]
+-| Crystallise grants +40% XP
+-| {{plinkp|Prayer|size=30}}
+-| Further increases additional Mining experience gained from a crystallised rocks to 40% (up from 20%). At level 99 Prayer, players will need to consume around 53 doses of [[prayer potion]] per hour to keep Light Form activated. Use of [[prayer renewal]] potions can be used to help regain Prayer points. Additionally, players can use [[grace of the elves]] to further cut [[Light Form]]'s cost in half. Summoning a [[holy scarab]] will reduce the Prayer drain rate by 50% for 64 minutes.
+-| [[The Light Within]]
+-|-
+-| {{plinkp|Insatiable spirit necklace}}
+-| [[Insatiable spirit necklace]]
+-| Use additional stone spirit per ore and grant extra experience
+-| {{plinkp|Neck slot|size=30}}
+-| Every time an ore is mined, one additional stone spirit of the corresponding type is consumed and 10% of the ore's original XP is granted. Has 50 charges.
+-| None
+-|-
+-| data-sort-value="Effigies" | {{nowrap|{{plinkp|Explosive effigy}} {{plinkp|Volatile effigy}}}}
+-| [[Effigy Incubator#Effigies|Effigies]]
+-| Extra experience granted
+-| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+-| Similar to urns, can be filled while gaining Mining experience. Once filled, grant experience (volatile) or bonus experience (explosive) in a chosen skill, including Mining. Cannot be used at the same time as urns. These will give more experience than using urns after level 90 and more experience than urns with an enhancer after level 95.
+-| {{sc|Crafting|85}} or {{sc|Smithing|85}}<br>[[Sins of the Father]]
+-|-
+-| {{plinkp|Mining accumulator}}
+-| [[Mining accumulator]]s
+-| Extra experience granted
+-| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+-| When carried in the inventory, these will gain 1% charge each time that the player performs a critical swing while mining. Can be consumed when full, providing 2,500 Mining experience.
+-| {{sc|Invention|50}}
+-|- class="sortbottom"
+-! colspan="6" | Additional GP
+-|-
+-| data-sort-value="Varrock armour " | {{plinkp|Varrock armour 1}} {{plinkp|Varrock armour 2}} {{plinkp|Varrock armour 3}} {{plinkp|Varrock armour 4}}
+-| [[Varrock armour]]
+-| Additional ores
+-| {{plinkp|Worn equipment|pic=Torso slot|size=30}}
+-| While mining with the armour equipped, players have a chance of mining two ores at the same time. Completing the [[New Varrock achievements#Easy achievements|easy New Varrock Achievements]] set during [[Dimension of Disaster]] grants access to the armour's benefits without having it equipped. Completing the [[New Varrock achievements#Medium achievements|medium set]] doubles the effects of the Varrock armour.
+-| [[Easy Varrock achievements]]
+-|-
+-| {{plinkp|Mining cape}} {{plinkp|Mining cape (t)}}
+-| [[Mining cape]]
+-| 5% chance of double ore
+-| {{plinkp|Worn equipment|pic=Back slot|size=30}}
+-| Grants a 5% chance of receiving double ores on core rocks, awarding experience equal to the level requirement for mining that type of rock.
+-| {{sc|Mining|99}}
+-|-
+-| data-sort-value="Waterfiend familiar" | {{plinkp|Binding contract (waterfiend)}}
+-| [[Waterfiend (familiar)|Waterfiend familiar]]
+-| +5% ores
+-| {{plinkp|Summoning|size=30}}
+-| Grants a 5% chance to duplicate gained resources, including [[ores]], and store it within itself. Duplicated resources don't grant any additional experience. The familiar can carry up to 32 items, despite showing only 20. Its special move, [[Waterfiend scroll (Straight Flush)|Straight Flush]] can be used to teleport all ores stored to the player's [[metal bank]].
+-| {{sc|Summoning|50}}
+-|-
+-| data-sort-value="Living Mountain perk" | {{plinkp|Scimitops (player-owned farm)}}
+-| [[Anachronia Dinosaur Farm#Perks|Living Mountain perk]]
+-| +1 to 2% chance of finding geodes
+-| {{plinkp|Perks (player-owned farm)|pic=Farm totem}}
+-| Increases the chance of finding a geode while Mining by 1% (2%).
+-| {{sc|Farming|104}}
+-|-
+-| {{plinkp|Luck#Luck enhancers|pic=Luck of the Dwarves}}
+-| [[Luck#Luck enhancers|Luck enhancers]]
+-| +0.5 to 2% chance to find metamorphic geodes
+-| Varies
+-| By default, all base ores from level 60 have a 1% chance of awarding a metamorphic geode in place of an igneous geode whilst mining. [[Luck#Luck enhancers|Luck enhancers]] increase the odds of receiving a metamorphic geode. Wearing a charged [[amulet of glory]] increases the chance of finding geodes by 1%.  
+-| None
+-|}
++===Other Mining equipment===
++{{Useful Equipment/Mining}}
+ 
+ ===Generic experience boosts===
+ Most experience-boosting effects that apply to all skills also apply to Mining. This includes but is not limited to the following boosts: 

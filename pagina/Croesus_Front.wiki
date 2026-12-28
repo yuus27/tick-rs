@@ -1,0 +1,317 @@
+{{Infobox Location
+|name = Croesus Front
+|image = Croesus_Front.png
+|release = [[27 September]] [[2021]]
+|update = This Week In RuneScape: The Croesus Front
+|members = Yes
+|location = [[Senntisten]]
+|leagueRegion = Misthalin
+|teleport = 
+* [[Boss portal (Max Guild)]]
+* [[Boss portal (War's Retreat)]]
+|music = [[The Graveyard]]
+|map = [[#Map|See map section]]
+{{Area map|mapID=735|1792,1278|1984,1278|1984,1219|1792,1219}}
+}}
+[[File:Croesus Front promotional image.png|thumb|right|Promotional art featuring the Croesus, with Bik looming in the distance]]
+The '''Croesus Front''' is the third of four fronts of the [[Elder God Wars Dungeon]], released on [[27 September]] [[2021]]. The front has no requirements to access; however, levels 88 and 92 in [[Fishing]], [[Hunter]], [[Mining]] and [[Woodcutting]] are required to interact with the skilling nodes outside the boss area, while levels 80 in those skills and [[Construction]] are recommended for the boss encounter.{{CiteNews|author=|url=https://secure.runescape.com/m=news/elder-god-wars-dungeon-the-croesus-front|title=Elder God Wars Dungeon: The Croesus Front|newsdate=21 September 2021|name=croesusfront}}{{CiteNews|author=|url=https://secure.runescape.com/m=news/elder-god-wars-dungeon-the-croesus-front-survival-guide|title=Elder God Wars Dungeon: The Croesus Front Survival Guide|newsdate=24 September 2021|notes=|name=croesussurvival}} Additionally, the completion of [[City of Senntisten]] is recommended for a better understanding of the [[Elder God Wars]] narrative.{{CiteNews|author=|url=https://secure.runescape.com/m=news/elder-god-wars-prepare-for-war|title=Elder God Wars: Prepare For War|newsdate=9 July 2021|notes=|name=prepare}}
+
+The Croesus Front features the third assault on the [[Cathedral (Senntisten)|cathedral]] in [[Senntisten]], where united forces of young gods keep the eggs of the [[Elder Gods]] from hatching and destroying [[Gielinor]] in the process. The attack to the east of the cathedral is led by [[Croesus]], the game's first [[skilling boss]], revived by [[Bik]] after being buried beneath the city's graveyard since the [[Second Age]]. The fungal spread has killed most of the forces on this front, with [[Gorvek]] leading the defence.{{CiteVideo|url=e8DShgMqGM0|title=Elder God Wars - Third Front Reveal ft. Maikeru|author=RuneScape|date=21 September 2021|name=croesusstream}}{{NamedRef|croesusfront}}
+
+For the duration of the first week after release, Jagex instated a [[Free death week]], despite Croesus being a safe encounter.{{NamedRef|croesusstream}}
+
+==Getting there==
+The Croesus Front is located in the eastern section of [[Senntisten]], which can be accessed by the [[Ancient door (Senntisten)|ancient door]] north of the [[Archaeology Guild]] and directly east of [[Tolna's rift]]. After entering Senntisten the player needs to access the [[Cathedral (Senntisten)|cathedral]] to the south of the entrance and then leave through the eastern [[cathedral door]]. Passing through the eastern door for the first time will trigger a cutscene.
+
+Travel methods include:
+* Use the [[Archaeology journal]] to teleport to the Archaeology Guild, then walk north to the ancient door.
+* Using a [[gnome glider]] to fly to Lemanto Andra (3) leaves the player very close to the ancient door.
+* The [[Pontifex shadow ring]], restored after the [[City of Senntisten]] quest, can teleport the player directly to the cathedral.
+* The [[dig sites map]] in the Archaeology Guild, [[archaeology teleport]] or the [[master archaeologist's outfit]] can be used to teleport to the [[Senntisten Dig Site]] camp just north-east of the cathedral, provided the player has level {{scm|Archaeology|60}} [[Archaeology]] or access to those items.
+* The [[Boss portal (War's Retreat)|boss portal]] in [[War's Retreat]] (requiring at least one kill of Croesus) or the [[Boss portal (Max Guild)|boss portal]] in the [[Max Guild]] (doesn't require a kill) can be attuned to teleport the player to the Croesus Front.
+
+==Map==
+{{Map:Croesus Front}}
+
+==Croesus==
+{{Main|Croesus}}
+[[File:Senntisten Croesus.png|thumb|right|The Croesus.]]
+Croesus is an ancient fungus brought to Senntisten by an expedition from the [[Unquiet Ocean]] in the Second Age. Intended to be used as a weapon, it broke free, killing fifty thousand people and nearly destroying the Tenth Legion until it was buried beneath the earth by [[Zaros]]. Croesus is the game's first skilling boss and can be taken on by as many as 18 people in either a public or an instanced encounter, although the recommended group size is 8 players. The boss cannot be killed and needs to be put to a dormant state. To do that the players need to clear fungus from the graves of four heroes from the Second Age who have been buried with corpses of the beasts they slew. Clearing the fungus from the carcasses reduces Croesus' strength, however the fungus can grow back, which can be slowed by using the collected rotten fungus. After collecting enough materials, the players can restore four statues and pray to them to subdue the boss, which grants access to the core fungus, which needs to be destroyed to complete the encounter.{{NamedRef|croesusfront}}{{NamedRef|croesusstream}}{{NamedRef|croesussurvival}}
+
+The boss does not deal damage and the players cannot die in the encounter, however the fight can be failed, as Croesus' attacks lower their skill levels. The drain can be reduced by wearing the [[shadow pontifex ring]] upgraded with [[resonant anima of Bik]] and the levels can be restored using potions. While the nodes inside the boss area have no requirements to interact with, they are balanced around level 80. The lower the levels, the higher the chance of failure. [[Experience]] and rewards from the encounter are based on personal contributions, however a lower number of players in the fight allows for more contributions than massing. The rewards are placed inside a chest. [[Ironman Mode|Ironmen]] can take part in the activity alongside the regular accounts. The boss does not have a hard mode version.{{NamedRef|croesusfront}}{{NamedRef|croesusstream}}
+
+While Croesus is a skilling boss, it does have all the features of a regular boss, including a skilling category of [[Soul Reaper]] assignments, a boss pet, a collection log with a title and a boss portal.{{NamedRef|croesusfront}}{{NamedRef|croesusstream}}
+
+==Skilling==
+Unlike the previous two fronts, the Croesus Front does not feature combat encounters. Instead, the first area of the graveyard includes gathering nodes which require level 88 in respective skills to harvest from standard versions and level 92 for enriched variants. The enriched nodes appear occasionally in place of the regular nodes and last for 90 seconds. The change between the regular and enriched state interrupts the skilling action and the current version of the node needs to be clicked again. The nodes can also temporarily deplete when harvested.
+
+Various fungi can be harvested from these nodes, which can be used to feed animals at a player-owned farm. They are also used to create various rewards, including skilling off-hands, [[seed bag]], as well as a number of potions and soups. While skilling in the front, players can receive the [[resonant anima of Bik]] as well as Bik [[Elder Trove]]s of the tier based on the tier of the [[pontifex shadow ring]]{{NamedRef|croesusfront}}{{NamedRef|croesusstream}}{{NamedRef|croesussurvival}}{{CiteVideo|url=https://www.youtube.com/watch?v=xkMhjpb6f_A|title=Elder God Wars Dungeon: An introduction to the Croesus Front {{!}} RuneScape|author=RuneScape|date=24 September 2021|site=YouTube|name=croesusintroduction}}. Additionally four lore books can be found while interacting with any of the nodes.
+
+{|class="wikitable"
+! Node !! Resource !! Skill !! Xp !! Location
+|-
+|rowspan="2"|
+* [[Colonised Varrock guard]]
+* [[Colonised Lumbridge guard]]
+|{{plink|Fungal algae}}
+|88 {{scm|Fishing}} [[Fishing]]
+|105
+|rowspan="2"|Pond on the south side
+|-
+||{{plink|Enriched fungal algae}}
+|92 {{scm|Fishing}} [[Fishing]]
+|145
+|-
+|rowspan="2"|
+* [[Decaying Varrock guard]]
+* [[Decaying Lumbridge guard]]
+|{{plink|Fungal spore}}
+|88 {{scm|Hunter}} [[Hunter]]
+|375
+|rowspan="2"|Mausoleum in the south-east
+|-
+|{{plink|Enriched fungal spore}}
+|92 {{scm|Hunter}} [[Hunter]]
+|520
+|-
+|rowspan="2"|
+* [[Moulding Varrock guard]]
+* [[Moulding Lumbridge guard]]
+|{{plink|Calcified fungus}}
+|88 {{scm|Mining}} [[Mining]]
+| rowspan="2" |Varies
+|rowspan="2"|North-east side
+|-
+|{{plink|Enriched calcified fungus}}
+|92 {{scm|Mining}} [[Mining]]
+|-
+|rowspan="2"|
+* [[Dead Varrock guard]]
+* [[Dead Lumbridge guard]]
+|{{plink|Timber fungus}}
+|88 {{scm|Woodcutting}} [[Woodcutting]]
+|550
+|rowspan="2"|North side
+|-
+|{{plink|Enriched timber fungus}}
+|92 {{scm|Woodcutting}} [[Woodcutting]]
+|585
+|}
+
+<gallery mode="packed" heights="200">
+Croesus Fishing area.png|Fishing area
+Croesus Hunter area.png|Hunter area
+Croesus Mining area.png|Mining area
+Croesus Woodcutting area.png|Woodcutting area
+</gallery>
+
+==Rewards==
+* [[Cryptbloom armour]], a tier 90 [[Magic]] tank armour with set effects granted for wearing a number of the pieces. The armour has the same stats as [[Primeval equipment|Achto Primeval equipment]] and can be augmented, but not dyed.
+** 2 pieces: incoming magic damage is reduced by 12% and incoming melee damage is reduced by 8%.
+** 3 pieces: incoming magic damage is reduced by a further 6%, melee damage is reduced by a further 4%, and these bonuses are doubled if the player uses earth spells.
+** 4 pieces: every time the player takes damage, they have a 6% chance to infect their target with Croesus' death spores, which increase the damage taken by the target from behind by 10%.
+** All 5 pieces: if the player's life points fall below 20%, they gain a fungal shield, providing additional life points pool, scaling with armour rating and [[Defence]] level, lasting 15 seconds with a 120 seconds cooldown.
+* [[Skilling off-hands]]:
+** [[Tagga's corehammer]], a level 80 [[Mining]] off-hand. It provides an additional 10% critical strike chance and deals 35 additional critical strike damage. While mining, provides a chance to receive [[deathspore arrow tips]]. The chance increases with the ore's tier.
+** [[Sana's fyrtorch]], a level 80 [[Woodcutting]] off-hand. It provides an additional 6% success chance and 20% chance for an additional log. While chopping logs, provides a chance to receive [[splintering arrow tips]]. The chance increases with the logs' tier. Additionally, the fyrtorch dispels [[Croesus]]' [[Sticky fungus|Sticky Fungi]] attack automatically.
+* Tier 95 arrows. They retain their effects when switching weapons as long as the weapon uses arrows.
+** [[Deathspore arrows]], crafted from [[deathspore arrow tips]] and [[elder logs]]. The player gains a stack of [[Feasting Spores]] for every Ranged hit. With twelve stacks, they receive a buff making their next [[Ranged]] ability to not consume adrenaline if cast within 9 seconds. The effect has a 30 second cooldown.
+** [[Splintering arrows]], crafted from [[splintering arrow tips]] and elder logs. They cause all attacks used to apply [[Punctured]] stacks, up to a maximum of 250 stacks, for 30 seconds. Punctured stacks store 1% of ability damage and deal stored damage as damage over time.
+*[[Seed bag]], a storage for up to 40 types of [[seed]] up to their maximum stack. It can be crafted with materials collected during the boss encounter. While the materials are tradeable, the seed bag is not and has a [[Crafting]] requirement.
+* [[Grasping rune pouch]], an upgrade to the [[large rune pouch]]. Holds up to four types of runes and provides a +4 [[Prayer]] bonus as well as Nature's Cradle, a 25% chance to not consume runes when casting combat spells. It can be dyed and retains the dye from the pouch used in the upgrade.
+* [[Scripture of Bik]], a skilling god book. When equipped, can spawn a [[catalyst of alteration]], a mushroom which grants a 5% [[experience]] bonus for a minute. It can grant 1–3 clue scrolls up to elite difficulty or a master clue scroll. It bypasses the clue cap.
+* Lore books: all of which are obtainable from the skilling areas outside of the Croesus encounter. They are required for the [[Heroes of the Graveyard]] achievement for the [[master quest cape]]. They can be reclaimed from [[Gorvek]], located near the eastern exit from the cathedral, if they've been destroyed. The books are not tied to specific skilling nodes.
+** [[The Great Beast]]
+** [[Kings and Queens]]
+** [[A Life in Colour]]
+** [[The Massacrer of Moles]]
+
+===Potions===
+Potions can be brewed with [[Herblore]] using fungus.
+
+{|class="wikitable"
+! {{scm|Herblore}}
+! Potion
+! Primary
+! Secondary
+|-
+| 49
+| {{plink|Woodcutting potion (3)}}
+| rowspan="2" | {{plink|Clean avantoe}}
+| {{plink|Timber fungus}}
+|-
+| 51
+| {{plink|Mining potion (3)}}
+| {{plink|Calcified fungus}}
+|-
+| 71
+| {{plink|Super woodcutting potion (3)}}
+| {{plink|Woodcutting potion (3)}}
+| {{plink|Enriched timber fungus}}
+|-
+| 74
+| {{plink|Super mining potion (3)}}
+| {{plink|Mining potion (3)}}
+| {{plink|Enriched calcified fungus}}
+|-
+| 75
+| {{plink|Super fishing potion (3)}}
+| {{plink|Fishing potion (3)}}
+| {{plink|Enriched fungal algae}}
+|}
+
+===Soups===
+Soups can be [[Cooking|cooked]] with enriched fungus.
+
+{|class="wikitable"
+! {{scm|Cooking}}
+! Soup
+! Raw soup
+! Ingredients
+|-
+| 80
+| {{plink|Fungal algae soup}}
+| {{plink|Raw fungal algae soup}}
+| {{plink|Bowl of water}}<br>26 × {{plink|Enriched fungal algae}}
+|-
+| 80
+| {{plink|Timber fungus soup}}
+| {{plink|Raw timber fungus soup}}
+| {{plink|Bowl of water}}<br>26 × {{plink|Enriched timber fungus}}
+|-
+| 80
+| {{plink|Calcified fungus soup}}
+| {{plink|Raw calcified fungus soup}}
+| {{plink|Bowl of water}}<br>26 × {{plink|Enriched calcified fungus}}
+|-
+| 80
+| {{plink|Fungal spore soup}}
+| {{plink|Raw fungal spore soup}}
+| {{plink|Bowl of water}}<br>26 × {{plink|Enriched fungal spore}}
+|}
+
+<gallery mode="packed" heights="200">
+Elder God Wars Dungeon- The Croesus Front (6) update image.jpg|Cryptbloom armour
+Elder God Wars Dungeon- The Croesus Front (7) update image.jpg|Tagga’s Core Hammer
+Elder God Wars Dungeon- The Croesus Front (8) update image.jpg|Sana's Fyrtorch
+</gallery>
+
+==Personalities==
+Throughout the Croesus Front, several allied NPCs can be found, providing additional narrative background or gameplay options. The main defenders of the front are [[Lumbridge Guard|Lumbridge]] and [[Varrock Guard]], although most of them were killed by Croesus, with the survivors recovering in the Cathedral.
+* [[Gorvek]], a [[dragon]] who fought Croesus when it originally spread in Senntisten, now leading the defence after the defenders fell on the eastern front. He grants a battlefield ability, which can be used in the other fronts.{{NamedRef|croesusfront}}{{NamedRef|croesusstream}} He was originally found across the eastern bridge, near the graveyard's entrance, however when the [[TzekHaar Front]] was opened, he moved to the other side of the bridge, near the cathedral, due to the spread of the fungus.
+
+==Music unlocked==
+* [[Croesus (music track)|Croesus]]
+* [[The Graveyard]]
+
+==Transcript==
+{{Hastranscript}}
+
+==Development history==
+The third front of the Elder God Wars Dungeon was first teased on [[17 September]] [[2021]] with a short animation of the front's artwork background and ominous ambient sounds, as well as the message ''It feeds on the dead...''.{{CiteTwitter|archiveurl=https://reldo.runescape.wiki/i/99605|archivedate=16 April 2022|author=RuneScape|url=https://twitter.com/RuneScape/status/1438895684288225285|quote=It feeds on the dead...|date=17 September 2021}} A [[Update:This Week In RuneScape: SteelSeries & Prime Gaming|newspost]] published on [[20 September]] announced that the front will be revealed the next day during a livestream featuring an artwork from artist Nina_Ray. The stream began with a trailer of the front, revealing its name and release date.{{CiteVideo|url=https://www.youtube.com/watch?v=hG5-l3XyAQE|title=Elder God Wars: The Croesus Front - Announcement Trailer {{!}} RuneScape|author=RuneScape|date=21 September 2021|site=YouTube|name=croesustrailer}} During the stream the developers showcased the front, including the cutscene, the skilling area, the boss area and revealed the rewards.{{NamedRef|croesusstream}} The information from the stream were also published in a newspost on the same day.{{NamedRef|croesusfront}} On [[24 September]] another [[Update:Elder God Wars Dungeon: The Croesus Front Survival Guide|newspost]] with further details was published alongside an introductory video.{{NamedRef|croesusintroduction}}
+
+The theme of the front was teased in game with the release of [[Senntisten Dig Site]], mentioning a dangerous fungus which tried to consume and infect the city, before it was defeated and contained beneath a graveyard located to the east of the cathedral.{{CiteText|text=Inquisitior's Memoirs (page 1)|author=Aurelius|quote=To the east I can see the magnificent graveyard. A morbid site, perhaps, but the architecture and the artistry cannot be denied. To the west I see the Grand Cathedral itself, the central structure of the district, gazing out over the city.}}{{CiteText|text=Inquisitior's Memoirs (page 5)|author=Aurelius|quote=She had been digging in the city graveyard again. When I asked her why, she claimed she was seeking out the monstrous creature that was sealed away there. She spoke of the dread corruption that plagued our city so long ago. A monstrous fungus that threatened to consume and infect the city, before it was fought back and sealed away beneath our dead.}} In the gods' dialogue in the cathedral released on 20 September, Seren also referenced the graveyard as well as trying to reinforce the east flank with the Varrock and Lumbridge guards.{{CiteNPC|loc=Elder God Wars Dungeon|npc=Seren|quote=Perhaps. But we must be wary of attacks on our vulnerable flanks. That is why I have called auxiliaries from the Varrock and Lumbridge Guard to cover the east.}}{{CiteNPC|loc=Elder God Wars Dungeon|npc=Seren|quote=And the Graveyard has been quiet thus far.}}
+
+The Croesus Front was developed by [[Mod Shrew]] and [[Mod Sponge]].{{CiteTwitter|archiveurl=https://reldo.runescape.wiki/i/100975|archivedate=24 September 2021|author=Mod Shrew|url=https://twitter.com/JagexShrew/status/1439967431628398601|quote=Really excited to show you all what we've been working on! See you at 17:00 BST|date=20 September 2021}}{{NamedRef|croesusstream}} The environment was created by [[Mod Alex]].{{CiteTwitter|archiveurl=https://reldo.runescape.wiki/i/103502|archivedate=24 September 2021|author=Mod Alex|url=https://twitter.com/JagexAlex/status/1440380555560841218|quote=This is one of the most fun environments I’ve had the pleasure of working on, hope you all enjoy it! Just a few days to wait 🍄🍄🍄|date=21 September 2021}}
+
+With the release of the Croesus front, [[The Nodon Front]] and [[The Glacor Front]] received multiple visual changes.
+
+==Gallery==
+===In-game===
+<gallery mode="packed" heights="200">
+File:Senntisten Croesus Front bridge 2.png|The bridge leading to the Croesus Front after the opening of the TzekHaar Front.
+Senntisten Croesus Front entrance.png|Gorvek at the entrance to the graveyard.
+Senntisten Croesus arena.png|The hero section of the graveyard, where Croesus is fought.
+Senntisten Croesus Front inaccessible area (south).png|Inaccessible area to the south of Croesus.
+Senntisten Croesus Front inaccessible area (north, 1).png|Inaccessible area to the north of the central graveyard.
+Senntisten Croesus Front inaccessible area (north, 2).png|Inaccessible area to the north of Croesus.
+</gallery>
+
+===Promotional===
+<gallery mode="packed" heights="200">
+Croesus Front promotional image.png|Main artwork of the Croesus Front.
+Croesus Front art by Nina Ray.png|Artwork of the Croesus Front drawn by Nina_Ray.
+Elder God Wars Dungeon- The Croesus Front (2) update image.jpg|Senntisten graveyard.
+The Croesus Front Survival Guide (1) update image.jpg|Fishing area.
+The Croesus Front Survival Guide (2) update image.jpg|Hunter area.
+Elder_God_Wars_Dungeon-_The_Croesus_Front_(1)_update_image.jpg|Mining area.
+Elder God Wars Dungeon- The Croesus Front (9) update image.jpg|Woodcutting area.
+</gallery>
+
+===Cutscene===
+<gallery mode="packed" heights="180">
+Croesus Front - Experimenting on the fungus.png|Experimenting on Croesus
+Croesus Front - Croesus feeds.png|Croesus feeds
+Croesus Front - Croesus breaks free again.png|Croesus breaks free again
+Croesus Front - The Tenth Legion attacks Croesus.png|The Tenth Legion attacks Croesus
+Croesus Front - Zaros buries the graveyard.png|Zaros buries the graveyard
+Croesus Front - Bik summons Croesus.png|Bik summons Croesus
+</gallery>
+
+===Development===
+<gallery mode="packed" heights="200">
+Croesus skilling nodes.jpg|Croesus skilling nodes
+Croesus hero statues concept art.jpg|Croesus hero statues
+Croesus Front greenhouse concept art.jpg|Concept art for a scrapped greenhouse
+Bik early concepts.jpg|Bik early ideas
+Voice of Bik ideas.jpg|Voice of Bik early ideas
+Bik general early ideas.jpg|Bik general early ideas
+Bik minion early ideas.jpg|Bik minion early ideas
+</gallery>
+
+==Graphical updates==
+{{GU|subject=location
+|{{GUL|date=[[26 July]] [[2021]]|update=This Week In RuneScape: Elder God Wars Dungeon - The Nodon Front|img=Senntisten eastern bridge.png|name=The bridge}}
+|{{GUL|date=[[27 September]] [[2021]]|update=This Week In RuneScape: The Croesus Front|img=Senntisten Croesus Front bridge.png|name=The bridge}}
+|{{GUL|date=[[25 October]] [[2021]]|update=This Week In RuneScape: The TzekHaar Front|img=Senntisten Croesus Front bridge phase 2.png|name=The bridge}}
+
+|{{GUL|date=[[26 July]] [[2021]]|update=This Week In RuneScape: Elder God Wars Dungeon - The Nodon Front|img=Croesus Front placeholder.png|name=The entrance}}
+|{{GUL|date=[[27 September]] [[2021]]|update=This Week In RuneScape: The Croesus Front|img=Senntisten Croesus Front entrance.png|name=The entrance}}
+|{{GUL|date=[[25 October]] [[2021]]|update=This Week In RuneScape: The TzekHaar Front|img=Senntisten Croesus front entrance phase 2.png|name=The entrance}}
+}}
+
+==Credits==
+{{Infobox Credits
+|name = 
+|developer = [[Mod Shrew]], [[Mod Sponge]]
+|writing = [[Mod Jack]], [[Mod Raven]] (lore books)
+|environment = [[Mod Alex]]
+}}
+
+==Update history==
+{{UH|
+* {{UL|type=patch|update=Cookbook And Progression Wrapup Update - This Week In RuneScape|date=25 March 2024}}
+** Repaired a broken piece of wall in the Croesus Front.
+
+* {{UL|type=patch|update=July Patch Week - This Week In RuneScape (2022)|date=25 July 2022}}
+** Added the missing information for the Croesus Front resources in the skill guides.
+
+* {{UL|type=update|update=This Week In RuneScape: Golden Party Hat Hunt & Once Upon A Time: Finale!|date=22 November 2021}}
+** Increased drop rate of the Resonant anima of Bik from skilling nodes in the Senntisten:
+*** Fishing and Hunter nodes now have a 50% chance to reward anima when successfully gathering resources.
+*** Mining and Woodcutting nodes now reward guaranteed anima on successful resource gather.
+** The particles that appear on the core underneath Croesus are now Red, Blue and Yellow, in order to help with colourblindness. Colourblind mode can be toggled through right-clicking on Gorvek.
+
+* {{UL|type=update|update=This Week In RuneScape: Vic The Trader & Duel Arena Changes|date=8 November 2021}}
+** Balancing adjustments have been made to the Croesus Front skilling nodes.
+*** Nodes outside of the boss encounter exhaust at a reduced rate.
+*** Enriched nodes now remain active for 90 seconds.
+
+* {{UL|type=patch|update=This Week In RuneScape: Patch Week (2021)|date=11 October 2021}}
+** Potions added with The Croesus Front can now be [[decant]]ed by the appropriate NPCs.
+
+* {{UL|type=hidden|update=This Week In RuneScape: The TzekHaar Front|date=25 October 2021}}
+** [[Gorvek]] was pushed back to the [[Cathedral (Senntisten)|cathedral]] entrance at the Croesus Front.
+** The bridge of the Croesus Front and the area just east of it were covered in more fungal spread.
+** Croesus Front - Mushrooms that are safe to climb will no longer change location.
+
+* {{UL|type=update|update=This Week In RuneScape: The Croesus Front|date=27 September 2021}}
+** Added to game.
+}}
+
+==References==
+{{Reflist}}
+
+{{Croesus Front}}
+{{Elder God Wars Dungeon}}
+[[pt:Fronte de Croesus]]

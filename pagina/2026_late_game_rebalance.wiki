@@ -1,0 +1,1158 @@
+[[File:Late-Game Rebalance Design Preview update header.png|right|250px]]
+{{ToC|right}}
+The '''2026 late-game rebalance''' was an update released on [[23 November]] [[2026]] as part of the [[Road to Restoration]], ''RuneScape''<nowiki>'</nowiki>s "Integrity Roadmap" for [[2026]].{{CiteNews|author=The RuneScape Team|url=https://secure.runescape.com/m=news/the-week-ahead-ghrazi-blood-knights-4k-late-game-rebalance--mtx-item-cleanup|title=The Week Ahead: Ghrazi Blood Knights 4k, Late Game Rebalance & MTX Item Cleanup|newsdate=23 November 2026}}{{CiteNews|author=The RuneScape Team|url=https://secure.runescape.com/m=news/patch-notes-late-game-rebalance|title=Patch Notes: Late-Game Rebalance|newsdate=23 November 2026}}
+
+As with the [[2026 early-game rebalance|early]] and [[2026 mid-game rebalance|mid-game]] rebalance updates, the late-game rebalance focuses on improving the player experience through various quality-of-life changes, targeted buffs or rebalancing, and specific updates that will help to reduce friction and create a more unified experience overall.{{CiteNews|author=The RuneScape Team|url=https://secure.runescape.com/m=news/patch-notes-early-game-rebalance|title=Patch Notes: Early-Game Rebalance|newsdate=16 February 2026}}{{CiteNews|author=The RuneScape Team|url=https://secure.runescape.com/m=news/patch-notes-mid-game-rebalance|title=Patch Notes: Mid-Game Rebalance|newsdate=20 July 2026}}
+
+Related update posts:
+* [[19 January]] [[2026]]: [[Update:The Roadmap That Changes RuneScape Forever]] - Game rebalance announced
+* [[30 October]] [[2026]]: [[Update:Late-Game Rebalance Design Preview]] - Initial discussion and preview
+* [[3 November]] [[2026]]: [[Update:November's Month Ahead]] - Release date announced
+* [[9 November]] [[2026]]: [[Update:The Week Ahead: Ghrazi Blood Knights Solo Mode & Community Updates!]] - Extra changes
+* [[16 November]] [[2026]]: [[Update:The Week Ahead: Well of Restoration & Flesh Hatcher Combat Achievements]] - [[Runecrafting]] and [[Spring cleaner]] updates
+* [[23 November]] [[2026]]: [[Update:The Week Ahead: Ghrazi Blood Knights 4k, Late Game Rebalance & MTX Item Cleanup]] - Launch post
+* [[23 November]] [[2026]]: [[Update:Patch Notes: Late-Game Rebalance]] - Launch patch notes
+
+==Combat==
+===Masterwork Melee upgrade===
+{{Main|Masterwork melee equipment#Armour}}
+* Existing tier 92 Masterwork melee sets were given tier 100 stats
+* The ability to upgrade tier 90 to tier 100 will unlock at 110 [[Smithing]] and require the achievement [[It Still Should Have Been Called Aetherium]]
+* The upgrade process will require:
+** [[Primed glorious bar]]s
+** [[Masterwork melee armour trim]]
+** A set of tier 90 Masterwork melee armour
+* The upgraded tier 100 set can be custom fit and spiked
+* No changes are being made to tier 90 Masterwork melee armour
+
+===Boss drop rates===
+* Drop rates were increased for various [[pet]] and [[item]] drops from [[bosses]]
+* Any changes will be monitored as they roll out and be adjusted where necessary{{CiteNews|author=The RuneScape Team|url=https://secure.runescape.com/m=news/late-game-rebalance-design-preview|title=Late-Game Rebalance Design Preview|newsdate=30 October 2026}}
+* Drop rates for [[boss trophies]] will be revisited in a seperate project after the late-game rebalance{{CiteNews|author=The RuneScape Team|url=https://secure.runescape.com/m=news/the-week-ahead-ghrazi-blood-knights-solo-mode--community-updates|title=The Week Ahead: Ghrazi Blood Knights Solo Mode & Community Updates!|newsdate=9 November 2026|name=extrachanges}}
+
+====Boss pets====
+{{Main|Boss pets}}
+{| class="wikitable mw-collapsible lighttable sortable sticky-header"
+! colspan="2" rowspan="2" | Boss Pet
+! rowspan="2" | Boss
+! colspan="2" rowspan="2" | Unlock item
+! colspan="2" | Drop rate<br/>(hard/challenge mode)
+! colspan="2" | Threshold
+|-
+! Old
+! New
+! Old
+! New
+|-
+| {{plinkt|Ivarsson}}
+| [[Ivar, King of Bones]]
+| {{plinkt|Ivar's loincloth}}
+| 1/1,250
+| 1/500
+| 250
+| 100
+|-
+| {{plinkt|Needlemouse}}
+| [[Silverquill, the Dreadhog]]
+| {{plinkt|Silverquill's blood-filled cyst}}
+| 1/1,250
+| 1/500
+| 250
+| 100
+|-
+| {{plinkt|Molly (pet)|pic=Molly (pet) icon|txt=Molly}}
+| [[Giant mole]]
+| {{plinkt|Rotten fang}}
+| 1/2,500<br/>(1/1,500)
+| 1/1,000<br/>(1/500)
+| 500
+| 200
+|- 
+| {{plinkt|King Black Dragonling}}
+| [[King Black Dragon]]
+| {{plinkt|King black dragon scale}}
+| 1/2,500
+| 1/1,000
+| 500
+| 100
+|-
+| {{plinkt|Kalphite Grublet|rowspan=2}}
+| [[Kalphite Queen]]
+| {{plinkt|Kalphite egg|rowspan=2}}
+| rowspan="2" | 1/2,500
+| rowspan="2" | 1/1,000
+| rowspan="2" | 500
+| rowspan="2" | 200
+|-
+| [[Exiled Kalphite Queen]]
+|-
+| {{plinkt|Kalphite Grubling}}
+| [[Kalphite King]]
+| {{plinkt|Kalphite claw}}
+| 1/2,000
+| 1/1,000
+| 400
+| 200
+|-
+| {{plinkt|Prime hatchling}}
+| [[Dagannoth Prime]]
+| {{plinkt|Dagannoth egg}}
+| rowspan="3" | 1/2,500
+| rowspan="3" | 1/1,500
+| rowspan="3" | 1,500
+| rowspan="3" | 900
+|-
+| {{plinkt|Rex hatchling}}
+| [[Dagannoth Rex]]
+| {{plinkt|Shrivelled dagannoth claw}}
+|-
+| {{plinkt|Supreme hatchling}}
+| [[Dagannoth Supreme]]
+| {{plinkt|Dagannoth scale}}
+|-
+| {{plinkt|Corporeal Puppy}}
+| [[Corporeal Beast]]
+| {{plinkt|Corporeal bone}}
+| 1/2,500
+| 1/2,000
+| 500
+| 400
+|-
+| {{plinkt|Baby Osseous}}
+| [[Osseous]]
+| {{plinkt|Calcified heart}}
+| rowspan="4" | 1/2,000
+| rowspan="4" | 1/1,200
+| rowspan="4" | 1,000
+| rowspan="4" | 960
+|-
+| {{plinkt|Bagra}}
+| [[Orikalka]]
+| {{plinkt|Pristine Bagrada rex egg}}
+|-
+| {{plinkt|Corbi}}
+| [[Rathis]]
+| {{plinkt|Pristine Corbicula rex egg}}
+|-
+| {{plinkt|Pavo}}
+| [[Pthentraken]]
+| {{plinkt|Pristine Pavosaurus rex egg}}
+|-
+| {{plinkt|Edie}}
+| [[The Gate of Elidinis]]
+| {{plinkt|Fragment of the Gate}}
+| 1/1,500
+| 1/1,000
+| 400
+| 200
+|-
+| {{plinkt|The Minister}}
+| [[The Magister]]
+| {{plinkt|Soul fragment (The Magister)|txt=Soul fragment}}
+| 1/1,000
+| 1/500
+| 200
+| 100
+|-
+| {{plinkt|Solly}}
+| [[Solak, Guardian of the Grove]]
+| {{plinkt|Imbued bark shard}}
+| 1/2,000
+| 1/1,000
+| 240
+| 200
+|-
+| {{plinkt|Legio Primulus}}
+| [[Legio Primus]]
+| {{plinkt|Corrupted Ascension signet I}}
+| rowspan="6" | 1/1,000
+| rowspan="6" | 1/750
+| rowspan="6" | 1,200
+| rowspan="6" | 900
+|-
+| {{plinkt|Legio Secundulus}}
+| [[Legio Secundus]]
+| {{plinkt|Corrupted Ascension signet II}}
+|-
+| {{plinkt|Legio Tertiolus}}
+| [[Legio Tertius]]
+| {{plinkt|Corrupted Ascension signet III}}
+|-
+| {{plinkt|Legio Quartulus}}
+| [[Legio Quartus]]
+| {{plinkt|Corrupted Ascension signet IV}}
+|-
+| {{plinkt|Legio Quintulus}}
+| [[Legio Quintus]]
+| {{plinkt|Corrupted Ascension signet V}}
+|-
+| {{plinkt|Legio Sextulus}}
+| [[Legio Sextus]]
+| {{plinkt|Corrupted Ascension signet VI}}
+|-
+| {{plinkt|Little Sus}}
+| [[Croesus]]
+| {{plinkt|Croesus's enriched root}}
+| 1/1,000
+| 1/1,000
+| 500
+| 200
+|-
+| {{plinkt|Chick'arra}}
+| [[Kree'arra]]
+| {{plinkt|Giant feather}}
+| rowspan="4" | 1/5,000<br/>(1/1,000)
+| rowspan="4" | 1/2,500<br/>(1/1,000)
+| rowspan="4" | 1,000
+| rowspan="4" | 500
+|-
+| {{plinkt|Commander Miniana}}
+| [[Commander Zilyana]]
+| {{plinkt|Auburn lock}}
+|-
+| {{plinkt|General Awwdor}}
+| [[General Graardor]]
+| {{plinkt|Decaying tooth}}
+|-
+| {{plinkt|K'ril Tinyroth}}
+| [[K'ril Tsutsaroth]]
+| {{plinkt|Severed hoof}}
+|-
+| {{plinkt|Reeves}}
+| [[Nex, Angel of Death]]
+| {{plinkt|Blood tentacle}}
+| 1/3,000
+| 1/2,500
+| 600
+| 500
+|-
+| {{plinkt|Queen Black Dragonling}}
+| [[Queen Black Dragon]]
+| {{plinkt|Queen Black Dragon scale}}
+| 1/2,500
+| 1/1,000
+| 500
+| 200
+|-
+| {{plinkt|Vitalis (pet)|txt=Vitalis|pic=Vitalis (pet) icon}}
+| [[Vorago]]
+| {{plinkt|Ancient summoning stone}}
+| 1/5,000<br/>(1/2,500)
+| 1/1,000<br/>(1/500)
+| 1,000
+| 200
+|-
+| {{plinkt|Dave}}
+| rowspan="3" | [[Araxxi]]
+| {{NA|colspan=2|rowspan=3}}
+| rowspan="3" | 1/1,000
+| rowspan="3" | 1/500{{Refn|group=b|[[Araxxor]] enrage will no longer affect the base pet drop chance ([[Dave]], [[Pete]], and [[Steve]]).}}
+| {{NA|colspan=2|rowspan=3}}
+|-
+| {{plinkt|Pete}}
+|-
+| {{plinkt|Steve}}
+|}
+<references group="b"/>
+
+====Collection log items====
+{{Main|Boss collection log}}
+{| class="wikitable mw-collapsible lighttable sortable sticky-header"
+! rowspan="2" | Boss
+! colspan="2" rowspan="2" | Item
+! colspan="2" | Rarity
+|-
+! Old
+! New
+|-
+| rowspan="2" | [[Barrows Brothers]]
+| {{plinkt|Amulet of the forsaken}}
+| 1/480
+| 1/240
+|-
+| {{plinkt|Barrows chest}}
+| 1/500
+| 1/250
+|-
+| rowspan="2" | [[Giant mole]]
+| {{plinkt|Dragon 2h sword}}
+| 1/520
+| 1/64
+|-
+| {{plinkt|Clingy mole}}
+| 1/104 (1/52){{Refn|group=b|The previous drop rate of 1/52 is for Normal and Hard Mode for [[free-to-play]], and for [[members]] Hard Mode only.}}
+| 1/50{{Refn|group=b|Increased for both modes (Normal and Hard).}}
+|-
+| rowspan="6" | [[King Black Dragon]]
+| {{plinkt|Draconic visage}}
+| 1/5,000
+| 1/252
+|-
+| {{plinkt|Dragon Rider boots}}
+| rowspan="2" | 1/2,000
+| rowspan="2" | 1/100
+|-
+| {{plinkt|Dragon Rider gloves}}
+|-
+| {{plinkt|Dragon kite ornament kit (or)}}
+| rowspan="2" | 1/2,000
+| rowspan="2" | 1/250
+|-
+| {{plinkt|Dragon kite ornament kit (sp)}}
+|-
+| {{plinkt|Last riders}}
+| 1/1,000
+| 1/250{{Refn|group=b|[[Bad luck mitigation]] mechanics were also adjusted.}}
+|-
+| rowspan="2" | [[Kalphite Queen]] <sup>([[Exiled Kalphite Queen|Exiled]])</sup>
+| {{plinkt|Dragon chainbody}}
+| 1/128
+| 1/64
+|-
+| {{plinkt|Dragon 2h sword}}
+| 1/256
+| 1/64
+|-
+| rowspan="4" | [[The Gate of Elidinis]]
+| {{plinkt|Memory dowser}}
+| rowspan="4" | 1/480
+| rowspan="4" | 1/256
+|-
+| {{plinkt|Runic attuner}}
+|-
+| {{plinkt|Scripture of Elidinis}}
+|-
+| {{plinkt|Eclipsed Soul prayer codex}}
+|-
+| rowspan="2" | [[The Magister]]
+| {{plinkt|Phylactery}}
+| 1/18
+| 1/10
+|-
+| {{plinkt|Gloves of passage}}
+| 1/500
+| 1/128
+|-
+| rowspan="2" | [[Solak, Guardian of the Grove]]
+| {{plinkt|Blightbound crossbow}}
+| rowspan="2" | 1/400
+| rowspan="2" | 1/100{{Refn|group=b|This is the drop rate for either crossbow, effectively making the drop-rate 1/200 for each main-hand/off-hand version.}}
+|-
+| {{plinkt|Off-hand Blightbound crossbow}}
+|-
+| [[Legio Primus]]
+| {{plinkt|Ascension signet I}}
+| rowspan="6" | 1/50
+| rowspan="6" | 1/30
+|-
+| [[Legio Secundus]]
+| {{plinkt|Ascension signet II}}
+|-
+| [[Legio Tertius]]
+| {{plinkt|Ascension signet III}}
+|-
+| [[Legio Quartus]]
+| {{plinkt|Ascension signet IV}}
+|-
+| [[Legio Quintus]]
+| {{plinkt|Ascension signet V}}
+|-
+| [[Legio Sextus]]
+| {{plinkt|Ascension signet VI}}
+|-
+| rowspan="2" | [[Vorago]]
+| {{plinkt|Seismic wand}}
+| rowspan="2" | 1/200
+| rowspan="2" | 1/120{{Refn|group=b|The drop rate is per pile.}}{{NamedRef|extrachanges}}
+|-
+| {{plinkt|Seismic singularity}}
+|-
+| rowspan="9" | [[Croesus]]
+| {{plinkt|Scripture of Bik}}
+| rowspan="4" | 1/5,400
+| rowspan="4" | 1/2,500
+|-
+| {{plinkt|Croesus foultorch}}
+|-
+| {{plinkt|Croesus sporehammer}}
+|-
+| {{plinkt|Croesus spore sack}}
+|-
+| {{plinkt|Cryptbloom helm (incomplete)}}
+| rowspan="5" | 1/5,400
+| rowspan="5" | 1/3,000
+|-
+| {{plinkt|Cryptbloom top (incomplete)}}
+|-
+| {{plinkt|Cryptbloom bottoms (incomplete)}}
+|-
+| {{plinkt|Cryptbloom gloves (incomplete)}}
+|-
+| {{plinkt|Cryptbloom boots (incomplete)}}
+|-
+| rowspan="26" | [[God Wars Dungeon]]
+| {{plinkt|Armadyl crossbow}}
+| rowspan="2" | 1/640
+| rowspan="2" | 1/320
+|-
+| {{plinkt|off-hand Armadyl crossbow}}
+|-
+| {{plinkt|Armadyl helmet}}
+| rowspan="6" | 1/384
+| rowspan="6" | 1/320
+|-
+| {{plinkt|Armadyl chestplate}}
+|-
+| {{plinkt|Armadyl chainskirt}}
+|-
+| {{plinkt|Armadyl gloves}}
+|-
+| {{plinkt|Armadyl boots}}
+|-
+| {{plinkt|Armadyl buckler}}
+|-
+| {{plinkt|Bandos helmet}}
+| rowspan="6" | 1/384
+| rowspan="6" | 1/320
+|-
+| {{plinkt|Bandos chestplate}}
+|-
+| {{plinkt|Bandos tassets}}
+|-
+| {{plinkt|Bandos gloves}}
+|-
+| {{plinkt|Bandos boots}}
+|-
+| {{plinkt|Bandos warshield}}
+|-
+| {{plinkt|Hood of subjugation}}
+| rowspan="6" | 1/384
+| rowspan="6" | 1/320
+|-
+| {{plinkt|Garb of subjugation}}
+|-
+| {{plinkt|Gown of subjugation}}
+|-
+| {{plinkt|Gloves of subjugation}}
+|-
+| {{plinkt|Boots of subjugation}}
+|-
+| {{plinkt|Ward of subjugation}}
+|-
+| {{plinkt|Zamorakian spear}}
+| 1/512
+| 1/384
+|-
+| {{plinkt|Steam battlestaff}}
+| 1/512
+| 1/64
+|-
+| {{plinkt|Armadyl hilt}}
+| rowspan="4" | 1/512
+| rowspan="4" | 1/384{{Refn|group=b|[[Godsword shards]] will benefit from [[Bad luck mitigation|rare drop boosts]].}}
+|-
+| {{plinkt|Bandos hilt}}
+|-
+| {{plinkt|Saradomin hilt}}
+|-
+| {{plinkt|Zamorak hilt}}
+|-
+| rowspan="2" | [[Nex, Angel of Death]]
+| {{plinkt|Wand of the praesul}}
+| rowspan="2" | 1/512 (solo)<br/>1/1,988 (7-player group)
+| rowspan="2" | 1/85 (solo)<br/>1/595 (7-player group){{Refn|group=b|Drop rates were increased across all [[scaling]].}}
+|-
+| {{plinkt|Imperium core}}
+|-
+| [[Vindicta & Gorvek]]
+| {{plinkt|Crest of Zaros}}
+| rowspan="4" |1/256
+| rowspan="4" |1/128
+|-
+| [[Helwyr]]
+| {{plinkt|Crest of Seren}}
+|-
+| [[Gregorovic]]
+| {{plinkt|Crest of Sliske}}
+|-
+| [[The Twin Furies]]
+| {{plinkt|Crest of Zamorak}}
+|}
+<references group="b"/>
+
+===Slayer drop rates===
+{{Main|Slayer collection log}}
+* Unlock requirements and drop rewards were adjusted to make progression more cohesive
+* Drop rates were increased significantly while on and off task for [[Slayer task|Slayer assignments]]
+* [[Slayer points]], [[Raptor's lamp]]s, and [[Slayer VIP ticket]]s were removed from the [[Raptor's chest of slaying]] rewards drop table
+* [[Onyx bolt tips]] dropped by [[Hydrix Dragon]]s were replaced with [[Hydrix bolt tips]] at the same quantity
+* [[Ascension grips]], [[Corrupted gem]]s, and [[Raptor key|Raptor key parts]] will remain exclusive to [[Slayer]] tasks
+
+{| class="wikitable mw-collapsible lighttable sortable sticky-header"
+! colspan="2" rowspan="3" | Item
+! rowspan="3" | Slayer monster(s)
+! colspan="4" | Drop rate
+|-
+! colspan="2" | Old
+! colspan="2" | New
+|-
+! off-task
+! on task
+! off-task
+! on task
+|-
+| {{plinkt|Blast diffusion boots|rowspan=4}}
+| [[Devil's Snare]]
+| 1/10,000
+| 1/2,500
+| rowspan="3" | 1/1,024
+| rowspan="3" | 1/512
+|-
+| [[Luminous snaggler]]
+| 1/8,000
+| 1/2,000
+|-
+| [[Lampenflora]]
+| 1/16,000
+| 1/4,000
+|-
+| [[Liverworts]]
+| 1/8,000
+| 1/2,000
+| 1/512
+| 1/256
+|-
+| {{plinkt|Laceration boots|rowspan=4}}
+| [[Feral Dinosaur]]
+| rowspan="4" | 1/8,000
+| 1/3,000
+| rowspan="2" | 1/2,048
+| rowspan="2" | 1/512
+|-
+| [[Venomous dinosaur]]
+| 1/4,000
+|-
+| [[Brutish dinosaur]]
+| rowspan="2" | 1/2,000
+| rowspan="2" | 1/1,024
+| rowspan="2" | 1/256
+|-
+| [[Ripper dinosaur]]
+|-
+| colspan="2" rowspan="4" | {{Pic link|Blowpipe chitin}}{{Refn|group=b|Blowpipe parts will now drop in order (see section on [[2026 late-game rebalance#Bone blowpipe|Slayer gear]]).}}<br />{{Pic link|Blowpipe feather}}<br />{{Pic link|Blowpipe fins}}<br />{{Pic link|Bone blowpipe}}
+| [[Feral Dinosaur]]
+| rowspan="4" | 1/20,000
+| rowspan="4" | 1/6,000
+| rowspan="2" | 1/2,048
+| rowspan="2" | 1/512
+|-
+| [[Venomous dinosaur]]
+|-
+| [[Brutish dinosaur]]
+| rowspan="2" | 1/1,024
+| rowspan="2" | 1/256
+|-
+| [[Ripper dinosaur]]
+|-
+| {{plinkt|Wyvern crossbow}}
+| [[Wyvern]]
+| rowspan="4" | 1/10,000
+| rowspan="2" | 1/1,940
+| rowspan="2" | 1/2,048
+| rowspan="2" | 1/512
+|-
+| {{plinkt|Camel staff}}
+| [[Camel Warrior]]
+|-
+| {{plinkt|Ripper claw}}
+| rowspan="2" | [[Ripper demon]]
+| rowspan="2" | 1/1,980
+| rowspan="2" | 1/5,120
+| rowspan="2" | 1/256
+|-
+| {{plinkt|Off-hand ripper claw}}
+|-
+| {{plinkt|Raptor key part 1}}{{Refn|group=b|Can only be dropped during a [[Slayer task]].|name=taskonly}}
+| [[Wyvern]]
+| {{NA|rowspan=4}}
+| rowspan="4" | 1/256
+| {{NA|rowspan=4}}
+| rowspan="4" | 1/100
+|-
+| {{plinkt|Raptor key part 2}}{{NamedRef|group=b|taskonly}}
+| [[Ripper demon]]
+|-
+| {{plinkt|Raptor key part 3}}{{NamedRef|group=b|taskonly}}
+| [[Camel Warrior]]
+|-
+| {{plinkt|Raptor key part 4}}{{NamedRef|group=b|taskonly}}
+| [[Acheron mammoth]]
+|-
+| {{plinkt|Staff of light}}
+| [[Ice strykewyrm]]
+| 1/2,000
+| 1/512
+| 1/1,024
+| 1/256
+|-
+| {{plinkt|Wyrm spike}}
+| rowspan="3" | [[Lava strykewyrm]]
+| rowspan="3" | 1/12,288
+| rowspan="3" | 1/6,105
+| rowspan="3" | 1/1,280
+| rowspan="3" | 1/256
+|-
+| {{plinkt|Wyrm heart}}
+|-
+| {{plinkt|Wyrm scalp}}
+|-
+| {{plinkt|Static gloves}}
+| [[Automaton Guardian]]
+| rowspan="3" | 1/1,024
+| rowspan="3" | 1/512{{Refn|group=b|This drop rate is the initial roll for uniques. For further information on current [[Automaton (monster)|Automaton]] drop mechanics, see [[Automaton Guardian#Unique|here]].}}
+| rowspan="3" | 1/1,024
+| rowspan="3" | 1/512
+|-
+| {{plinkt|Pneumatic gloves}}
+| [[Automaton Tracer]]
+|-
+| {{plinkt|Tracking gloves}}
+| [[Automaton Generator]]
+|-
+| {{plinkt|Amulet of ranging}}
+| [[Aquanite]]
+| 1/1,024
+| 1/512
+| 1/1,024
+| 1/256
+|-
+| {{plinkt|Gemstone gauntlets}}
+| rowspan="2" | [[Dragonstone dragon]]
+| rowspan="2" | 1/5,000
+| rowspan="2" | 1/2,000
+| rowspan="2" | 1/5,000
+| rowspan="2" | 1/1,000
+|-
+| {{plinkt|Gemstone boots}}
+|-
+| {{plinkt|Gemstone helm}}
+| rowspan="3" | [[Onyx Dragon]]
+| rowspan="2" | 1/5,000
+| rowspan="2" | 1/2,000
+| rowspan="2" | 1/5,000
+| rowspan="2" | 1/850
+|-
+| {{plinkt|Gemstone greaves}}
+|-
+| {{plinkt|Onyx}}
+| 1/7,500
+| 1/5,000
+| 1/7,500
+| 1/1,024
+|-
+| {{plinkt|Draconic visage}}
+| [[Onyx Dragon]]<br/>[[Hydrix Dragon]]
+| 1/10,000{{Refn|group=b|The previous drop rate was not increased when on a [[Slayer]] task.|name=slayertask}}
+| {{NA}}
+| 1/2,048
+| 1/1,024
+|-
+| {{plinkt|Gemstone hauberk}}
+| [[Hydrix Dragon]]
+| 1/2,500
+| 1/1,000
+| 1/2,500
+| 1/750
+|-
+| {{plinkt| Abyssal whip}}
+| rowspan="3" | [[Abysal demon]]
+| 1/1,024{{NamedRef|group=b|slayertask}}
+| {{NA}}
+| 1/1,024
+| 1/512
+|-
+| {{plinkt|Abyssal wand}}
+| {{NA|rowspan=2}}
+| rowspan="2" | 1/6,104{{NamedRef|group=b|taskonly}}
+| rowspan="2" | 1/6,104
+| rowspan="2" | 1/2,048
+|-
+| {{plinkt|Abyssal orb}}
+|-
+| {{plinkt|Nightmare gauntlets}}
+| [[Nightmares]]
+| 1/10,000
+| 1/2,000
+| 1/4,096
+| 1/1,024
+|-
+| {{plinkt|Dark bow}}
+| [[Dark Beast]]
+| 1/1,024{{NamedRef|group=b|slayertask}}
+| {{NA}}
+| 1/1,024
+| 1/512
+|-
+| {{plinkt|Granite maul}}
+| [[Gargoyle]]
+| 1/512{{NamedRef|group=b|slayertask}}
+| {{NA}}
+| 1/512
+| 1/256
+|-
+| {{plinkt|Tuska's Wrath ability codex}}
+| rowspan="2" | [[Airut]]
+| 1/1,000
+| 1/400
+| 1/1,000
+| 1/256
+|-
+| {{plinkt|Razorback gauntlets}}
+| {{NA}}
+| 1/400{{NamedRef|group=b|taskonly}}
+| 1/2,048
+| 1/256
+|-
+| {{plinkt|Whip vine|rowspan=2}}
+| [[Mutated jadinko guard]]
+| 1/2,048{{NamedRef|group=b|slayertask}}
+| {{NA}}
+| 1/2,048
+| 1/1,024
+|-
+| [[Mutated jadinko male]]
+| 1/512{{NamedRef|group=b|slayertask}}
+| {{NA}}
+| 1/512
+| 1/256
+|-
+| {{plinkt|Khopesh of the Kharidian|rowspan=14}}
+| [[Corrupted scorpion]]
+| rowspan="14" | 1/15,000
+| rowspan="14" | 1/8,000
+| rowspan="6" | 1/15,000
+| 1/9,000
+|-
+| [[Corrupted scarab]]
+| 1/7,500
+|-
+| [[Corrupted lizard]]
+| 1/6,000
+|-
+| [[Corrupted dust devil]]
+| 1/4,500
+|-
+| [[Corrupted kalphite marauder]]
+| 1/3,000
+|-
+| [[Corrupted worker]]
+| 1/1,250
+|-
+| [[Salawa akh]]
+| rowspan="8" | 1/5,000
+| 1/1,000
+|-
+| [[Feline akh]]
+| 1/900
+|-
+| [[Scarab akh]]
+| 1/800
+|-
+| [[Crocodile akh]]
+| 1/700
+|-
+| [[Gorilla akh]]
+| 1/600
+|-
+| [[Imperial mage akh]]
+| rowspan="3" | 1/500
+|-
+| [[Imperial ranger akh]]
+|-
+| [[Imperial warrior akh]]
+|-
+| {{plinkt|Corrupted gem|rowspan=14}}{{NamedRef|group=b|taskonly}}
+| [[Corrupted scorpion]]
+| {{NA|rowspan=14}}
+| rowspan="14" | 1/5,000
+| {{NA|rowspan=14}}
+| 1/6,000
+|-
+| [[Corrupted scarab]]
+| 1/5,000
+|-
+| [[Corrupted lizard]]
+| 1/4,000
+|-
+| [[Corrupted dust devil]]
+| 1/3,000
+|-
+| [[Corrupted kalphite marauder]]
+| 1/2,000
+|-
+| [[Corrupted worker]]
+| 1/1,000
+|-
+| [[Salawa akh]]
+| rowspan="2" | 1/900
+|-
+| [[Feline akh]]
+|-
+| [[Scarab akh]]
+| 1/800
+|-
+| [[Crocodile akh]]
+| 1/700
+|-
+| [[Gorilla akh]]
+| 1/600
+|-
+| [[Imperial mage akh]]
+| rowspan="3" | 1/500
+|-
+| [[Imperial ranger akh]]
+|-
+| [[Imperial warrior akh]]
+|-
+| {{plinkt|Ascension grips|rowspan=4}}{{NamedRef|group=b|taskonly}}
+| [[Rorarius]]
+| {{NA|rowspan=4}}
+| 1/3,000
+| {{NA|rowspan=4}}
+| 1/2,056
+|-
+| [[Gladius]]
+| 1/2,650
+| 1/1,992
+|-
+| [[Capsarius]]
+| 1/2,300
+| 1/1,024
+|-
+| [[Scutarius]]
+| 1/2,056
+| 1/500
+|}
+<references group="b"/>
+
+===Slayer gear===
+====Weapons====
+=====Abyssal whip and vine whip=====
+* [[Abyssal whip]] damage and accuracy were increased from tier 70 to tier 75
+* [[Abyssal vine whip]] damage and accuracy were increased from tier 75 to tier 80
+* Equip requirements remain the same
+
+=====Dark bow=====
+* [[Dark bow]] damage and accuracy were increased from tier 70 to tier 75
+* Equip requirements remain the same
+
+=====Granite maul=====
+* [[Granite maul]] damage and accuracy were increased from tier 55 to tier 65
+* Equip requirements remain the same
+
+=====Bone blowpipe=====
+* Blowpipe pieces now drop in order of missing parts:
+** [[Bone blowpipe]]
+** [[Blowpipe chitin]]
+** [[Blowpipe feather]]
+** [[Blowpipe fins]]
+* Blowpipe pieces will drop in a random order once all four components have been obtained after the base blowpipe
+* The [[bone blowpipe]] was increased from tier 50 to tier 70
+
+====Boosted items====
+=====Slayer masks and Spirit of Battle=====
+* The following effects have been removed from all [[Slayer mask]]s and helms:
+** [[Spirit of Battle]] refreshes
+** [[Slayer helmet]] effects
+** Double loot chances
+** Bonus Slayer XP
+* The following features remain unchanged:
+** Task forcing
+** Daily teleports
+** Kill counters
+** The ability to unlock and switch between a mask and helm after reaching the required kill count
+*** Upgrading a mask is a cosmetic feature only and offers no other benefits
+* The costs of masks in the [[Shattered Worlds Reward Shop]] were reduced by 80%
+** Masks have a minimum price of 100,000 [[Shattered anima]]
+* Spirit of Battle have been removed from the game
+
+=====Dragon trinkets=====
+* [[Dragon trinkets]] and [[metallic dragon trinkets]] retain their teleport functionality only
+* All other benefits were removed (Auto Loot Bones, Auto Loot Hides, Slayer XP and Insta-Kill)
+
+===Boss mechanics===
+====Araxxor====
+=====Web burning speed=====
+* The web burn speed during phase one was increased
+* Forcing [[Araxxor]]'s health to reset in phase one will speed up the burning web by two seconds
+* Both players in Araxxor duo mode will see the web burn progress on their boss activity bar
+
+=====Mirrorback spiders=====
+* [[Mirrorback spider]]s appear closer to players and provide a brief chance to react before shielding Arraxor
+* Mirrorback spiders reflect 25% of damage (reduced from 100%)
+** Reflection damage increases with enrage
+
+====Black Stone Dragon flight phase====
+* The flight phase for [[Black Stone Dragon]] is skipped outside story mode
+* The phase has fewer jumps and have faster dialogue in story mode
+
+====Vorago drop pile changes====
+* [[Vorago]] will distribute five enhanced reward piles each kill:
+** Prioritising the base tank, bomb tank, then damage dealt
+** Smaller groups share the remaining piles
+* Up to 10 players will now receive a drop
+** Players 6-10 will receive a "common" reward (excludes Seismics, the [[ancient summoning stone]] and [[tectonic energy]])
+* Enhanced piles can independantly award a Seismic weapon ([[Seismic wand|wand]] or [[Seismic singularity|singularity]]) and tectonic energy
+* [[Vitalis (pet)]] - eligible players roll for the pet once per kill at a base rate of:
+** 1/1,000 in Normal Mode
+** 1/500 in Hard Mode
+** The new kill threshold will be 200
+* Hard Mode - each player eligible for [[Bombi]] will have their own 1/50 chance (including players who receive a common pile)
+** Bombi is an additional reward - more than one player will be able to receive it from the same kill
+
+====Gate of Elidinis (GateCrafting)====
+* The majority of the [[Crafting]] XP awarded from gathering [[moonstone fragments|fragments]] was shifted to striking [[the Gate]]
+* Collecting moonstone fragments only grants minimal XP
+* Fragments held in the inventory will empower [[Cleansed shard of Elidinis|cleansed statue shards]] when used against the boss, awarding Crafting XP as they're consumed (two fragments per shard)
+* Boss attacks will still shatter up to five moonstone fragments each hit
+* Crafting XP gained from empowered statue shards scales with your Crafting level, up to 450 XP per shard at level 99
+
+===Combat Mastery speed times===
+{{Main|Combat Mastery achievements}}
+The following bosses had their speed timer achievements updated:
+* [[Black Stone Dragon achievements|Black Stone Dragon]]
+** [[Black Stone Dragon Competent Speed Killer|Hard]]: From 5:30 to 5:00
+** [[Black Stone Dragon Elite Speed Killer|Elite]]: From 4:00 to 3:30
+** [[Black Stone Dragon Master Speed Killer|Master]]: From 2:15 to 1:45
+** [[Black Stone Dragon Grandmaster Speed Killer|Grandmaster]]: From 1:45 to 1:24
+* [[Araxxi achievements|Araxxor]]
+** [[Araxxi Competent Speed Killer|Hard]]: From 5:00 to 4:45
+** [[Araxxi Elite Speed Killer|Elite]]: From 3:00 to 2:42
+** [[Araxxi Master Speed Killer|Master]]: From 1:42 to 1:22
+
+===Other combat-related changes===
+====GWD1 Invention components====
+* [[Warpriest armour]] will no longer guarantee [[god components]] when disassembled
+* Each piece will have a 25% chance to provide its respective god component
+
+====Godsword smithing level====
+* The [[Smithing]] level required to forge a [[Godsword blade]] was reduced from 80 to 75 (matching the tier of the four [[God wars dungeon 1|God Wars Dungeon 1]] [[Godswords]])
+
+====Rex Matriarch rings====
+* [[Rex Matriarch]] ring upgrade recipes now require five matching [[Dagannoth King]] rings instead of ten
+
+====Life refresh revised====
+* [[Life refresh]] as an item was removed from the game, along with [[Marks of War]]
+* [[Divine Energy]] can be used to reset [[portent of life]], [[sign of life]], [[sign of death]], and [[portent of death]] [[Sign of Life cooldown|cooldowns]]
+* Cooldowns can only be reset on [[members]] worlds while the effect is on cooldown and a player is within a bank area
+
+{| class="wikitable sortable sticky-header align-center-3"
+! colspan="2" | Divine energy{{Refn|group=b|The energy required is consumed directly from your [[backpack]].}}
+! Quantity to use reset
+|-
+| {{plinkt|Ancestral energy}}
+| 45
+|-
+| {{plinkt|Incandescent energy}}
+| 100
+|-
+| {{plinkt|Luminous energy}}
+| 156
+|-
+| {{plinkt|Radiant energy}}
+| 178
+|-
+| {{plinkt|Brilliant energy}}
+| 200
+|-
+| {{plinkt|Elder energy}}
+| 223
+|-
+| {{plinkt|Lustrous energy}}
+| 245
+|-
+| {{plinkt|Vibrant energy}}
+| 289
+|-
+| {{plinkt|Gleaming energy}}
+| 312
+|-
+| {{plinkt|Sparkling energy}}
+| 356
+|-
+| {{plinkt|Glowing energy}}
+| 378
+|-
+| {{plinkt|Bright energy}}
+| 400
+|-
+| {{plinkt|Flickering energy}}
+| 445
+|-
+| {{plinkt|Pale energy}}
+| 889
+|}
+<references group="b"/>
+
+====Slayer VIP tickets revised====
+* [[Slayer VIP ticket]]s were not removed as part of the [[2026 microtransaction items changes]] update
+* They will remain as a reward from the [[Cabbage Facepunch Bonanza]] minigame
+
+==Skilling==
+===Brooch of the Gods===
+{{Main|Brooch of the Gods}}
+* [[Portable skilling stations]] (and their associated benefits) were removed from the Brooch
+* New effect of the Brooch: +5% chance to trigger [[Daemonheim Rewards#Unlocks|Dungeoneering scrolls]]' effects
+** Affects: [[Scroll of life]], [[Scroll of cleansing|of cleansing]], [[Scroll of efficiency|of efficiency]], [[Scroll of proficiency|of proficiency]], [[Scroll of dexterity|of dexterity]], [[Scroll of restoration|of Restoration]]
+
+===Farming===
+====POF animal drop rates====
+Improved [[player-owned farm]] unchecked [[animals]] drop rate from skilling/combat sources:
+* [[Chinchompa (unchecked)]] drops from [[box trapping]]
+** Increased drop rate from 1/1,500 to 1/250
+* [[Spider egg (unchecked)]] drops from combat
+** Increased drop rate from 1/1,480 - 1/750 to 1/500 - 1/250 (scaling by spider strength)
+* [[Fremennik yak (unchecked)]] drops from combat
+** Increased drop rate from 1/3,000 to 1/300
+* [[Spirit yak (unchecked)]] drops from summoning pouch creation
+** Increased drop rate from 1/5,000 to 1/1,000
+* [[Dragon egg (unchecked)]] drops from [[Green dragon|green]], [[Blue dragon|blue]], [[Red dragon|red]], [[Black dragon|black]], and [[King Black Dragon]] kills
+** Increased drop rate from 1/2,000 to 1/1,200
+
+====Snape grass====
+* The [[Farming]] level of [[snape grass]] was reduced from level 80 to 34
+** Experience rates have been adjusted accordingly
+* [[Snape grass seed]]s are available from more accessible sources to align with their lower level
+** Monster allotment seed drops can give three seeds at 17/1000 within that seed roll
+** Shared allotment seed drops can give one to three seeds at 2/130
+** [[Ivar, King of Bones]] can drop two to three seeds at 3/102
+** [[Beastmaster's hound]]s can drop one to three seeds at 30/487
+** Ordinary [[seed stall (disambiguation)|seed stalls]] can give one seed at 12/1000
+*** These seeds take a small share of existing seed drop space
+
+===Hunter===
+====Anachronia Big Game Hunter====
+* [[Dinosaur hide]]
+** Increased drop rate from 1/10 to 1/6
+* [[Terrasaur maul]] pieces
+** Increased drop rate from 1/1,000 to 1/256 for single [[Anachronia Big Game Hunter|Big Game Hunter]] encounters
+** Double and triple encounter drop rates remain the same
+
+====Havenhythe Big Game Hunter====
+Hunter XP awarded from all [[kebbits]] in [[Havenhythe Big Game Hunter]] was reduced by 40%:
+* [[Giant kebbit]]
+** Reduced XP from 25,750 to 15,450 per hunt
+* [[Giant spiked kebbit]]
+** Reduced XP from 33,750 to 20,250 per hunt
+* [[Giant diseased kebbit]]
+** Reduced XP from 60,000 to 34,800 per hunt
+* [[Giant dashing kebbit]]
+** Reduced XP from 75,000 to 45,300 per hunt
+
+===Divination===
+Changes are currently on hold while more data is gathered on [[Colossi Divination]], a new high-level [[Divination]] training method introduced with [[Update:Havenhythe Part II out now!|Havenhythe Part II]] on [[28 September]] [[2026]].{{CiteNews|author=The RuneScape Team|url=https://secure.runescape.com/m=news/havenhythe-part-ii-out-now|title=Havenhythe Part II out now!|newsdate=28 September 2026}}
+
+===Runecrafting===
+====Wicked hood and teleport tokens====
+* The [[wicked hood]] and [[Runecrafting teleport tablets]] were changed:
+** The wicked hood now stores up to 250 of each type of teletabs
+** Teletabs in [[Wizard Rinsit's Runecrafting Shop]] had their prices reduced:
+*** Old - 2000 [[Runespan points]] for 10 teletabs
+*** New - 400 Runespan points for 10 teletabs
+** The relevent [[talisman]] must be fed to the Wicked hood before it can store the equivalent teletab
+** A new [[omni altar teleport]] was added which teleports to any unlocked [[Runecrafting altar]]
+*** Can be obtained in the Runespan shop at a rate of 500 points for 5 omni altar teleports
+*** Can be stored in the Wicked hood once it has been fed an [[omni-talisman]]
+*** [[Wicked hood token]]s were converted into 3 omni altar teleports each
+
+===Invention machines===
+{{Main|Machines}}
+====Alchemiser Mk. 2====
+* Max number of machines which can be placed was decreased from 2 to 1
+* The amount of items converted per hour was decreased from 25 to 15
+* Item capacity was reduced from 5,000 to 3,000
+* Machine charge per processing hour changes from 150 to 120
+====Alchemiser====
+* Max number of machines which can be placed was decreased from 2 to 1
+* Machine charge per processing hour changes from 45 to 65
+
+===Dungeoneering===
+====Edimmu resource dungeon====
+* Decreased the [[Dungeoneering]] level required to enter the [[Edimmu resource dungeon]] from 115 to 92
+
+===Slayer===
+====Sophanem Slayer Dungeon====
+* Reduced [[The Magister]]'s [[Slayer]] requirement from 115 to 95
+* Changed some of the [[Soul Devourer]] Slayer level requirements:
+** Decreased the level requirement to kill [[Salawa akh]] from 105 to 95
+** Decreased the level requirement to kill [[Feline akh]] from 107 to 100
+** Decreased the level requirement to kill [[Scarab akh]] from 109 to 105
+* [[Key to the Crossing]] drop rate increased from [[Sophanem Slayer Dungeon]] monsters:
+** Increased drop rate from 1/400 to 1/300 kills while off task
+** Increased drop rate from 1/75 to 1/50 kills while on Slayer task
+
+====Monastery of Ascension====
+* Decreased the Slayer requirement of [[Legiones]] from 95 to 88
+
+====Polypore Dungeon====
+* [[Ganodermic runts]] and [[Ganodermic beasts|beasts]]
+** Decreased the Slayer level required from 95 to 75
+** Reduced Combat Level from 112 to 95
+* [[Grifolapines (Slayer assignment)|Grifolapines]]
+** Decreased the Slayer level required from 88 to 68
+** Reduced Combat Level from 103 to 87
+* [[Grifolaroos (Slayer assignment)|Grifolaroos]]
+** Decreased the Slayer level required from 82 to 62
+** Reduced Combat Level from 107 to 82
+
+===Spring cleaner===
+{{Main|Spring cleaner}}
+As of [[9 November]] [[2026]]{{NamedRef|extrachanges}} the initial plans for the spring cleaner were:
+* Functions removed:
+** [[Spring cleaner#Research mode|Research mode]]
+** [[Spring cleaner#High alch mode|High alch mode]]
+* Functions maintained:
+** [[Spring cleaner#Disassembly mode|Disassembly mode]] - this would consume charges
+* [[Spring cleaner#Dismantle mode|Dismantle mode]] was still being evaluated{{CiteReddit|author=Mod Anvil|url=https://www.reddit.com/r/runescape/comments/1xrpgto/comment/19sdhlz77uoqt/|title=Ghrazi Blood Knights Solo Mode & API, LGR and MTX Item News!|quote=We are still considering what to do with Dismantle (whether to maintain it or not, or perhaps merge it with Disassemble).|date=9 November 2026|archiveurl=https://web.archive.org/web/20261110091548/https://www.reddit.com/r/runescape/comments/1xrpgto/comment/19sdhlz77uoqt/?solution=765b59df6ad59b6f765b59df6ad59b6f&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c331502a5e4fbc0e26d6708feb24ae63e67c&jsc_orig_r=|archivedate=10 November 2026}}{{CiteReddit|author=Mod Anvil|url=https://www.reddit.com/r/runescape/comments/1xrv15x/lets_discuss_the_spring_cleaner/|title=Let's Discuss the Spring Cleaner|quote=|date=9 November 2026|archiveurl=https://web.archive.org/web/20261115223327/https://www.reddit.com/r/runescape/comments/1xrv15x/lets_discuss_the_spring_cleaner/?solution=b7762cb9b9f5390fb7762cb9b9f5390f&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c3314d320db6ee634a7165613c211e1c4f9c&jsc_orig_r=|archivedate=15 November 2026}}
+
+On [[16 November]] [[2026]], a follow up post was released{{CiteReddit|author=Mod Anvil|url=https://www.reddit.com/r/runescape/comments/1xue0ui/midweek_news_update/|title=Midweek News Update|quote=|date=12 November 2026|archiveurl=https://web.archive.org/web/20261116094242/https://www.reddit.com/r/runescape/comments/1xue0ui/midweek_news_update/?solution=5272e55c9f15e1f85272e55c9f15e1f8&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33177967d92965cf01d1fe070187f17fffd&jsc_orig_r=|archivedate=16 November 2026}}{{CiteNews|author=The RuneScape Team|url=https://secure.runescape.com/m=news/the-week-ahead-well-of-restoration--flesh-hatcher-combat-achievements|title=The Week Ahead: Well of Restoration & Flesh Hatcher Combat Achievements|newsdate=16 November 2026}} announcing additional changes as a result of player feedback:
+
+* Alchemy (revised [[High alch]] mode)
+** The auto-alchemy feature was adjusted to return [[Low Level Alchemy|low-alchemy]] values instead
+** It will still consume charges when used
+** Automatic loot clearing will be maintainted while reducing the [[GP]] generated to 66% of its current value
+* Disassembly mode: Unchanged and will remain free to use (not consume charges)
+* Dismantle mode: Unchanged
+* [[Tight spring]]s and [[springs]] were merged into the same craftable and tradeable item: Springs
+** The recipe to create the item was also adjusted:
+*** Previous recipe: 120 [[Tensile parts]] + 1 [[Subtle component]] = 20 Tight springs
+*** New recipe: 60 Tensile parts + 1 Subtle component = 50 Springs
+
+===Notepaper===
+* [[Magic notepaper]] and [[Enchanted notepaper]] were merged into one craftable and tradeable item: Magic notepaper
+* Recipe to create remains the same: 1 [[Elder log]], 5 [[Astral runes]], 15 [[Magic parts]], 1 [[Ethereal components|Ethereal component]]
+
+==Gallery==
+<gallery mode="packed" heights="190">
+File:Late-Game Rebalance Design Preview (1) update image.png
+File:Late-Game Rebalance Design Preview (2) update image.png
+File:Late-Game Rebalance Design Preview (3) update image.png
+File:Late-Game Rebalance Design Preview (4) update image.png
+File:Late-Game Rebalance Design Preview (5) update image.png
+File:Late-Game Rebalance Design Preview (6) update image.png
+File:Late-Game Rebalance Design Preview (7) update image.jpg
+File:Late-Game Rebalance Design Preview (8) update image.png
+File:November's Month Ahead (1) update image.jpg
+</gallery>
+
+==See also==
+* [[2026 early-game rebalance]]
+* [[2026 mid-game rebalance]]
+* [[2026 microtransaction items changes]]
+* [[Road to Restoration]]
+
+==References==
+{{Reflist}}
+
+{{Skill reworks and expansions}}
+[[Category:Update overviews]]

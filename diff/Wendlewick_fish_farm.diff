@@ -1,0 +1,62 @@
+--- Wendlewick fish farm @ 37311248 (2026-12-01T05:44:35Z)
++++ Wendlewick fish farm @ 37344600 (2026-12-15T08:56:30Z)
+@@ -13,7 +13,7 @@
+ |shops = 
+ |map = {{Map|x=4074|y=3294|mapID=28|mtype=square|r=10}}
+ }}
+-'''Wendlewick fish farm''' is located on the docks west of [[Wendlewick]]. It allows to cultivate batches of [[lobster]]s, [[swordfish]], [[shark]]s, and [[giant crayfish]] in a more active [[Fishing]] method, requiring the player to manage up to four pools by feeding fish, cleaning the water, and preventing algae growth. In exchange, the players can harvest more fish and gain more experience than at traditional spots. To begin training here you must talk to [[Banker Nathan|Nathan the Banker]] in [[Wendlewick]], and complete his achievement [[Trader Woes]].
++'''Wendlewick fish farm''' is located on the docks west of [[Wendlewick]]. It allows to cultivate batches of [[lobster]]s, [[swordfish]], [[shark]]s, and [[giant crayfish]] in a more active [[Fishing]] method, requiring the player to manage up to four pools by feeding fish, cleaning the water, and preventing algae growth. In exchange, the players can harvest more fish and gain more experience than at traditional spots. To begin training here you must talk to [[Banker Nathan|Nathan the Banker]] in [[Wendlewick]], and partial completion of his achievement [[Trader Woes]].
+ 
+ == Requirements ==
+ 
+@@ -29,38 +29,29 @@
+ ==Fish Farm pools==
+ The [[lobster pool]] is repaired by default during the tutorial with [[Maya]]. In order to unlock the other three farm pools, the player must repair the existing broken nets. A [[plank box]] from the [[Construction Contracts Rewards Store]] can be used to bring all the necessary planks to the docks in one trip. Repairing the nets has the following requirements:
+ 
+-{| class="wikitable lighttable sticky-header text-align-center align-left-1 align-left-5 align-left-6"
+-! Fish farm pool
+-! {{sc|fishing}} {{Not boostable}}
+-! {{sc|construction}}
+-! colspan="4" | Materials required
+-! {{sc|construction}} XP earned
++{| class="wikitable lighttable sticky-header align-center-2 align-center-3 align-center-5"
++! colspan= | Pool
++! {{sc|Fishing}} level{{Not boostable}}
++! {{sc|Construction}} level
++! Materials required
++! {{sc|Construction}} XP
+ |-
+-| Swordfish
++| {{plink|Swordfish pool|pic=Raw swordfish}}
+ | 55
+ | 50
+-| 1x {{plink|big fishing net}}
+-| 10x {{plink|acadia plank}}
+-| 75x {{plink|steel nails}}
+-| {{n/a}}
++| {{plink amount|Big fishing net|1}}<br>{{plink amount|Acadia plank|10}}<br>{{plink amount|Steel nails|75}}
+ | 2,000
+ |-
+-| Shark
++| {{plink|Shark pool|pic=Raw shark}}
+ | 79
+ | 70
+-| 1x {{plink|big fishing net}}
+-| 10x {{plink|yew plank}}
+-| 75x {{plink|adamant nails}}
+-| {{n/a}}
++| {{plink amount|Big fishing net|1}}<br>{{plink amount|Yew plank|10}}<br>{{plink amount|Adamant nails|75}}
+ | 4,000
+ |-
+-| Giant crayfish
++| {{plink|Giant crayfish pool|pic=Raw giant crayfish}}
+ | 84
+ | 80
+-| 1x {{plink|big fishing net}}
+-| 10x {{plink|magic plank}}
+-| 75x {{plink|rune nails}}
+-| 5x {{plink|bolt of cloth}}
++| {{plink amount|Big fishing net|1}}<br>{{plink amount|Magic plank|10}}<br>{{plink amount|Rune nails|75}}<br>{{plink amount|Bolt of cloth|5}}
+ | 6,000
+ |}
+ 

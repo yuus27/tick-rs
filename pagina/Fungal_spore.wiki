@@ -1,0 +1,57 @@
+{{Otheruses|the fungi in Croesus Front|other uses|Mushroom}}
+{{Otheruses|def=no|the enriched variant|Enriched fungal spore{{!}}enriched}}
+{{Infobox Item
+|name = Fungal spore
+|image = [[File:Fungal spore.png]]
+|release = [[27 September]] [[2021]]
+|update = This Week In RuneScape: The Croesus Front
+|members = Yes
+|quest = No
+|restriction = surface
+|tradeable = Yes
+|equipable = No
+|stackable = No
+|disassembly = Yes
+|noteable = Yes
+|value = 1
+|destroy = Drop
+|actions = no
+|kept = reclaimable
+|exchange = gemw
+|examine = Round spores of fungus.
+|weight = 0.05
+|configname = egwd_bik_boss_spores
+|id = 52325
+}}
+[[File:Fungal spore detail.png|left|100px]]
+'''Fungal spores''' are a crafting material obtained at the [[Croesus Front]] at level 88 [[Hunter]] (boostable). They are gathered from [[Decaying Lumbridge guard|decaying Lumbridge]] and [[Decaying Varrock guard|Varrock guards]] in the south-east section of the front (the Hunter action).
+
+Their low cost makes them ideal for [[mushy mush]] which is the only type of food that a [[zygomite (player-owned farm)]] would eat. They are gathered faster than other fungal items at the Croesus Front. They can be banked with [[sign of the porter]]. Otherwise, [[War's Retreat Teleport]] with a  [[Boss portal (War's Retreat)]] attuned to Croesus offers a fairly quick way of banking.
+{{clear|left}}
+==Products==
+{{Uses material list}}
+
+==Sources==
+{{Drop sources}}
+
+==Disassembly==
+{{Disassembly
+|level = 1
+|category = default
+}}
+
+==Update history==
+{{UH|
+*{{UL|type=patch|update=July Patch Week - This Week In RuneScape (2022)|date=25 July 2022}}
+** Added the missing information for the Croesus Front resources in the skill guides.
+
+* {{UL|type=ninja|update=This Week In RuneScape: Ninja Strike 27 - Autumn Strike|date=4 October 2021}}
+** Updated the buy limit to 10,000 for the new fungus and fungal materials introduced with the Croesus Front.
+
+* {{UL|type=update|update=This Week In RuneScape: The Croesus Front|date=27 September 2021}}
+** Added to game.
+}}
+
+{{Croesus Front}}
+[[Category:Sign of the porter items]]
+[[pt:Esporos fúngicos]]

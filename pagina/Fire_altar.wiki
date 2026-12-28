@@ -1,0 +1,198 @@
+{{External|os=Fire Altar}}
+{{Redirect|Fire altar|the altar in Mort'ton|Fire altar (Flamtaer)}}
+{{Infobox Scenery
+|version1 = Altar
+|version2 = Entrance
+|name1 = Fire altar
+|name2 = Fire ruins
+|image1 = Fire Altar inside.png
+|image2 = Fire Altar outside.png
+|release = [[29 March]] [[2004]]
+|update = RS2 Launched!
+|members = No
+|location1 = [[Fire Rune Temple]]
+|location2 = West of [[Het's Oasis]]
+|leagueRegion = Desert,Wilderness
+|options1 = Use, Craft runes, Imbue weapons, Configure
+|options2 = Enter
+|examine1 = A mysterious power emanates from this shrine.
+|examine2 = There is a powerful presence about these ruins...
+|map1 = {{Object map|objectname=Fire altar|objectid=2482|x=2584|y=4837|mapID=154|group=altar}}
+|map2 = {{Object map|objectname=Fire ruins|objectid=2456|x=3312|y=3254|group=ruins}}
+|configname1 = fire_altar
+|id1 = 2482
+|configname2 = firetemple_ruined
+|id2 = 2456
+}}
+[[File:Crafting fire runes.gif|150px|thumb|right|Crafting fire runes]]
+{{Listen
+|filename = Crafting fire runes.ogg
+|align    = right
+|title    = Crafting fire runes
+}}
+The '''fire altar''' is a [[Runecrafting altars|runecrafting altar]] located in the [[Fire Rune Temple]], which is used to craft [[fire rune]]s from [[rune essence]] or [[pure essence]] with the [[Runecrafting]] skill. The temple can be entered via the '''fire ruins''', located west of [[Het's Oasis]] and north of [[Al Kharid]], as long as the player has a [[fire talisman]] in their inventory or wears a [[fire tiara]].
+
+[[Roark Runeweaver]], the Runecrafting [[skill tutor]], can also be found near the fire ruins. He provides free teleportation to the [[Rune Essence mine]], allowing a quicker way to obtain rune essence for lower-level players. 
+
+Players need a Runecrafting level of at least 14 to craft fire runes. Crafting a fire rune grants 7 Runecrafting experience. 
+
+==Access==
+As with most other [[rune temples]], it can be accessed via the [[Abyss]] without a talisman.
+
+Players can enter the ruins with any of the following talismans or replacements:
+* A [[fire talisman]]
+* An [[elemental talisman]]
+* An [[omni-talisman]]
+* A [[fire tiara]]
+* An [[omni-tiara]]
+* A [[wicked hood]] imbued with any of the above
+* A [[fire talisman staff]]
+* An [[omni-talisman staff]]
+* A full set of [[ethereal outfit]] (while a wicked hood is in the bank or the backpack, but not in [[armour case]])
+
+Players can reach the ruins in any of the following ways:
+* Break a [[fire altar teleport]] or [[omni altar teleport]] tablet. It teleports the player to the ruins.
+* Use a [[ring of duelling]] to teleport to [[Het's Oasis]], then go north to the altar.
+* Use a [[dungeoneering cape]] to teleport to the [[Al Kharid scorpion mine]], then go south to the altar.
+* Use a [[sand seed]] or [[mystical sand seed]] to teleport to the [[Garden of Kharid]], then go south to the altar.
+* Use [[Home Teleport]] to [[Al Kharid lodestone]], then go north out of the city and north to the altar.
+
+==Max efficiency==
+The average number of fire runes crafted in one visit is up to 4,071.
+
+This would be achieved by having 88 Runecrafting and 275 [[elemental anima stone]]s, activating the tier 2 perk of [[Arcane apoterrasaur (player-owned farm)|arcane apoterrasaur]]s, and drinking a dose of [[extreme runecrafting]] and a dose of [[powerburst of sorcery]], giving a 14x multiplier. Each essence has a 1 in 10 chance to produce additional runes when wearing [[explorer's ring 2]] or higher tiers. The player has the 5% runes bonus from the rewards of [[Hero's Welcome]] quest.
+
+{| class="wikitable"
+|+ Source of multiplier
+! Method
+! Multiplier
+|-
+| 105 Runecrafting
+| 4
+|-
+| Tier 2 perk of arcane apoterrasaurs
+| 2
+|-
+| Powerburst of sorcery
+| 6
+|-
+| Elemental anima stones
+| 2
+|-
+! Total
+| 14
+|}
+
+Players can bring up to 275 essences for crafting per visit.
+{| class="wikitable"
+|+ Source of essence
+! Source
+! Amount
+|-
+| Stored in 5 different sizes of [[runecrafting pouches]]
+| 48
+|-
+| Stored on [[abyssal titan]]
+| 20
+|-
+| Stored in [[infinity ethereal outfit]]
+| 12
+|-
+| Remaining backpack spaces
+| 20
+|-
+| Claimed from the wicked hood (once per day)
+| 100
+|-
+| Bonus after purchased [[wicked cape]]
+| 25
+|-
+| Bonus after purchased [[wicked robe top]]
+| 25
+|-
+| Bonus after purchased [[wicked legs]]
+| 25
+|-
+! Total
+| 275
+|}
+
+==Combination runes==
+It is possible to make [[steam rune]]s, [[smoke rune]]s, and [[lava rune]]s while at this altar, but at a 50% success rate. This will result in less runes than normal being made. To make a combination rune, the player needs one set of elemental runes, a stack of pure essence, and 2 talismans.
+
+The player needs to use the opposing rune on the altar to craft combination runes. Simply clicking on the altar would just result in regular elemental runes.
+
+[[Magic Imbue]] negates the need for a talisman.
+
+If the player equips a [[binding necklace]], the success rate will increase to 100%. The necklace has a total of 15 uses before breaking. A charge is used each time a batch of combination runes is crafted, instead of each time the altar is entered or for each rune crafted.
+{| class="wikitable"
+! rowspan="2" colspan="2" |Runes to make
+! colspan="6" |Items required
+|-
+! colspan="2" |Talisman
+! colspan="2" |Rune
+! colspan="2" |Essence
+|-
+|{{plinkt|Steam rune}}
+|{{plinkt|Water talisman}}
+|{{plinkt|Water rune}}
+|{{plinkt|Pure essence|rowspan=3}}
+|-
+|{{plinkt|Smoke rune}}
+|{{plinkt|Air talisman}}
+|{{plinkt|Air rune}}
+|-
+|{{plinkt|Lava rune}}
+|{{plinkt|Earth talisman}}
+|{{plinkt|Earth rune}}
+|}
+
+==Tiaras==
+A [[fire tiara]] may be created at this altar by using an unenchanted [[tiara]] on the altar whilst carrying a [[fire talisman]]. Doing so will grant 35 Runecrafting experience.
+
+==Rewards==
+{{DropsTableHead}}
+{{DropsLineMagicalThread}}
+{{DropsTableBottom}}
+
+==Products==
+{{Uses facility list|Fire altar}}
+
+==Achievements==
+* {{Achievement|Altar Native}}
+
+==Transcript==
+{{Hastranscript|scenery}}
+
+==Update history==
+{{UH|
+* {{UL|type=patch|update=Update:December 2nd Mega-Patch Notes|date=2 December 2026}}
+** Graphically updated.
+** Roark Runeweaver has been added outside of the four elemental altars to provide teleportation to the Rune Essence mine.
+
+* {{UL|update=110 Runecrafting & RSAhead Roundup - This Week In RuneScape|date=3 March 2025}}
+** Runecrafting altars have been given the ability to imbue weapons.
+
+* {{UL|type=hidden|update=110 Runecrafting & RSAhead Roundup - This Week In RuneScape|date=3 March 2025}}
+** Graphically updated.
+** Changed main interact option from "Craft-rune" to "Use".
+** Added a secondary option "Craft runes".
+
+* {{UL|type=patch|update=This Week In RuneScape: Ninja Strike 27 - Autumn Strike|date=4 October 2021}}
+** The names of [[Runecrafting altar]]s and mysterious ruins now reflect their associated runes.
+*** The altar has been renamed from "Altar" to "Fire altar".
+*** The mysterious ruins have been renamed from "Mysterious ruins" to "Fire ruins".
+
+* {{UL|type=patch|update=Patch Notes (9 July 2013)|date=9 July 2013}}
+** The omni-talisman now allows one-click access to the fire altar.
+
+* {{UL|type=update|update=RS2 Launched!|date=29 March 2004}}
+** Added to game.
+}}
+
+{{Runecrafting}}
+{{Al Kharid}}
+{{Kharidian Desert}}
+[[Category:Runecrafting altars]]
+
+[[pt:Altar do fogo]]

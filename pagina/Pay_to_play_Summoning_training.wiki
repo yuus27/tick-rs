@@ -1,0 +1,694 @@
+{{toc|right|limit=2}}
+[[File:Summoning.png|left]]
+'''Summoning training''' can become very expensive and tedious, but [[familiars]] at higher levels make [[Summoning]] a rewarding skill.
+
+[[Free-to-play]] players can gain experience up to level 5 and continue to collect [[gold charm]]s after level 5, which may be useful if you intend on becoming [[members]] eventually.
+
+==Starting==
+To begin training the Summoning skill, players may complete [[Wolf Whistle]], which will grant 276 experience to Summoning (increasing the player's [[level]] to 4), as well as 275 gold charms (enough for level 16, or 5 on F2P). After that you will have to collect your own charms.
+
+Free-to-play players can collect additional gold charms from collecting one free sample from [[Pikkupstix's Summoning Shop]] or by killing [[troll brute]]s and [[troll chucker]]s in [[Burthorpe]]. Then create [[dreadfowl pouch]] to train the Summoning skill to level 5.
+
+The [[Shaman's outfit]] can be obtained by crafting pouches at the [[Shrine of Inanna]], with 3,600 pouches required for the full shaman's outfit.
+
+==Pouches==
+The only viable way of training Summoning is to create [[Summoning pouches]]. To begin making a Summoning pouch, the following are required:
+* An empty [[Pouch (Summoning)|pouch]], which can be bought from [[Pikkupstix]] for 1 gp each. (Not required for Summoning within [[Daemonheim]])
+* A quantity of [[charms]], which must be collected by the player through monster killing and other methods. Good ways to do this are listed below.
+* A large number of [[spirit shards]], which can be bought from Pikkupstix for 25 coins each or you can buy a set of 5,000 for 125,000. (Not required for Summoning within Daemonheim), spirit shards can also be bought at the [[Grand Exchange]]. Though the guide price is not always 25 coins (currently {{GEPrice|Spirit shards}} coins), it is rare that anyone will sell it for anything less than that. On the other hand, spirit shards can be sold by pet store owners (such as the one in [[Taverley]]) in arbitrarily large amounts, so spirit shards are essentially equivalent to 25 coins. Finally, spirit shards are one of the drops from opening [[Geode|geodes]], gathered by mining.
+* A '''tertiary''' ingredient which is specific to the creature you are creating, similar to the secondary ingredients used in [[Herblore]].
+
+If you have access to Prifddinas use the [[attuned crystal teleport seed]] and teleport to [[Amlodd district]], followed by a short run to the Summoning obelisk, then teleport to [[Ithell district ]]to re-supply with bank preset and [[Beasts of Burden]] (BoB) set-up. Exchange pouches for shards with [[Lord Amlodd]] if you feel like it.  Note that doing this when [[Voice of Seren]] is active in Amlodd district results in more shards returned, and more XP.
+
+==Spirit shards==
+With the use of [[Bogrog]] or [[Lord Amlodd]] the pouches you make can be turned back into shards; the number of shards returned to you is 70% of the pouch cost. With this in mind, you can drastically reduce the number of shards you have to originally buy by continually converting the pouches you make back into shards. Players with the [[hard Tirannwn achievements]] completed should use [[Lord Amlodd]] for all shard returns as he will instead return 77% of the pouch cost, further reducing the number of shards needed for training.
+
+==Obtaining charms==
+{{main|/Obtaining charms}}
+
+==How many spirit shards do I buy?==
+{{Anchor|Effective shards}}
+Since spirit shards can be sold back for the same price they were purchased at either a [[Summoning shop]] or the [[Pet shop owner (Taverley)|Taverley pet shop owner]] (who will buy shards in quantities larger than 500), it is simpler to take an educated guess at how many shards you'll need, and sell back any extras.
+
+With the use of [[Bogrog]] in [[Gu'Tanoth]] or [[Lord Amlodd]] in [[Prifddinas]], you can turn the pouches you make back into spirit shards; the amount of shards you get is usually 70% (77% with Lord Amlodd with the [[hard Tirannwn achievements]] completed) of the required shard number for the pouch. Utilising this, the number of shards you need to initially buy can be drastically reduced, however the effectiveness of this varies greatly with number of shards you initially have and the number of times you are willing to exchange your pouches. Also, some pouches may be worth more if sold rather than converted. See [[Shard swap|Calculators/Shard swap]].
+
+The formula which calculates the effective number of shards owned is as follows:
+<math>\sum_{i=0}^{n}S\times{x}^{\ i} = S \times \frac{1}{1-x} \left(1 - x^{n+1}\right)</math>
+
+where,
+* <math>S</math> is initial amount of shards
+* <math>n</math> is number of shard return iterations
+* <math>x</math> is 0.7 if using Bogrog or Amlodd, 0.77 if using Amlodd with the hard Tirannwn achievements.
+* <math>i</math> is summation parameter
+
+The calculator below can be used for this summation for any integer <math>S,0 \leq S \leq 2\,147\,483\,647</math> and any integer <math>n, 1 \leq n \leq 100</math>:
+<div class="jcConfig"> 
+ template  = Calculator:Summoning shard return
+ form      = CalcForm
+ result    = CalcResult
+ param     = shards|Initial shards|1|int
+ param     = returns|Number of returns|0|int
+ param     = location|Location|Bogrog/Amlodd|select|Bogrog/Amlodd,Amlodd (with Hard Tirannwn achievements)||Amlodd with the Hard tirannwn achievements returns 77% of the shard cost instead of 70%.
+</div>
+
+<div id="CalcForm" style="float:left; max-width:40%;">Calculator requires JavaScript</div>
+{{clear}}
+<div id="CalcResult">Please submit the form to display the results.</div>
+
+{{clear}}
+However, it becomes tedious to recalculate this continuously to find the required number of shards you need initially. It is much easier to first decide how many times you are willing to do spend the time returning your pouches into shards. This will dictate what percentage increase you will ultimately get (regardless of initial count). Amlodd is strongly recommended if available due to how close it is to a teleport and bank chest, as well as being next to an obelisk for creating pouches. The increases can be seen below:
+
+{| class="wikitable"
+! rowspan="2" | Trips
+! colspan="2" | Bogrog/Amlodd
+! colspan="3" | Amlodd (with hard Tirannwn achievements)
+|-
+! Percentage increase
+! Effectiveness
+! Percentage increase
+! Effectiveness
+|-
+| 0
+| 0%||1.00
+| 0%||1.00
+|-
+| 1
+| 70%||1.70
+| 77%||1.77
+|-
+| 2
+| 119%||2.19
+| 136%||2.36
+|-
+| 3
+| 153%||2.53
+| 182%||2.82
+|-
+| 4
+| 177%||2.77
+| 217%||3.17
+|-
+| 5
+| 194%||2.94
+| 244%||3.44
+|-
+| 6
+| 206%||3.06
+| 265%||3.65
+|-
+| 7
+| 214%||3.14
+| 281%||3.81
+|-
+| 8
+| 220%||3.20
+| 293%||3.93
+|-
+| 9
+| 224%||3.24
+| 303%||4.03
+|-
+| 10
+| 227%||3.27
+| 310%||4.10
+|-
+| 15
+| 229%||3.29
+| 328%||4.28
+|-
+| 20
+| 230%||3.30
+| 333%||4.33
+|-
+| 25
+| 231%||3.31
+| 334%||4.34
+|-
+| 30
+| 232%||3.32
+| 335%||4.35
+|}
+
+The maximum possible number to divide by is 3 and a third (3.33). As shown in the table, to get close to this number requires many trips.
+
+For example, let's say you needed 55,000 shards to attain a certain level, the first thing you do need to decide upon is how many times you would be willing to visit a location you can exchange pouches for shards. In this example, let's use [[Bogrog]], and say you are willing to do this 10 times (any more than this, the gain in shards is minimal; for example doing 20 trips instead of 10 when having an initial starting shard count of 100,000 only yields an extra 6,405 shards). The amount of trips you are willing to do is something you have to decide.
+
+At 10 trips, the increase is 227% so the effective amount will be 327% of the initial amount, or 3.27 times the initial amount. You then divide 55,000 by 3.27 to get 16,820 (rounded up). Therefore, to effectively have 55,000 shards whilst willing to do 10 trips to Bogrog you only initially need to have 16,820 [[spirit shards]]. In practice, however, you may need extra shards, as after some shard return trades, you may end up with so few shards it won't even be enough to make one pouch.
+
+==How to make pouches==
+{{Inventory
+| align = right|caption = Sample inventory setup for creating [[Granite crab pouches]] (level 16).|Iron ore|Iron ore|Iron ore|Iron ore|Iron ore|Iron ore|Iron ore|Iron ore|Iron ore|Iron ore|Iron ore|Iron ore|Iron ore|Iron ore|Iron ore|Iron ore|Iron ore|Iron ore|Iron ore|Iron ore|Iron ore|Iron ore|Iron ore|Iron ore|Iron ore|Gold charm\100|Pouch\100|Spirit shards\1000
+}}
+When making pouches, you should have the charms you are using, empty pouches, spirit shards, and the rest of the inventory filled with the tertiary ingredient. 
+*It is ''highly recommended to use bank presets'' to load the required setup, so you can instantly load the required items into your inventory on each bank trip.
+* Note that the charms, pouch, and shards are placed at the end of the inventory to facilitate [[Summoning training#Methods using Beasts of Burden|training with familiars using the drop trick]].
+*Because these methods require a lot of running, you may want to have infinite run energy, equip weight reducing equipment, or use a [[spirit terrorbird]] for infinite run (not recommended as a beast of burden for the tertiary ingredients can get you better xp rates).
+**You can also drink [[energy potions]] or [[super energy potions]] from time to time to refill your run energy.
+
+The simplest method consists of running between a bank and an [[obelisk]]. The obelisks closest to a bank are:
+#[[Menaphos Merchant district]] in [[Menaphos]]
+#[[Amlodd district]] in [[Prifddinas]]
+#[[Taverley]]
+
+The Taverley and Prifddinas bank locations are near a house portal, so you could set your house to be in Taverley or Prifddinas and use a house teleport to shorten your trips. Alternatively, an [[Attuned crystal teleport seed]] is good for navigating within Prifddinas.
+===Methods using Beasts of Burden===
+There is a specific order of actions needed when using Beasts of burden to make pouches. To set up, the stack of pouches, charms, and shards should be the ''last three'' items in the inventory. This method does not work if they are the first three items. In addition, for maximum efficiency, the tertiary ingredient of the pouch should: 
+*Be able to be carried by the BOB. (e.g. [[light core]]s for [[light creature (familiar)|light creature]]s would not work)
+*Have the action on the ability bar to be "drop". (e.g. [[water talisman]]s for [[geyser titan]]s would not work as the action is "locate" instead of "drop")
+
+Here is the procedure for each trip.
+#Fill inventory and BOB's inventory with the tertiary ingredients and summoning supplies (using bank preset). Make sure to fill your BOB up to full, regardless of how many pouches you will be making.
+# Get to the obelisk.
+#Drop all tertiary items from inventory. Dropping should be performed with the action bar. Beware that some tertiary ingredients do not have "Drop" as their default option on the action bar. For such items, one can drop them by moving the action bar near the bottom of the client (but not snapped to the bottom) so that dropping can be achieved by alternating left and right clicks without moving the mouse.
+#Retrieve all items from the BOB by clicking the ''retrieve'' button on the BOB interface. (This can be done through action bar.)
+#Click the obelisk to make the first batch of pouches.
+#Deposit all items to the BOB by clicking the deposit button on the interface. (This takes a single click, again, doable with action bar. This requires charms, shards, and pouches to be at the last three spots in the inventory. As you only retrieved 25 tertiary ingredients from the BOB, there should only be enough space to deposit all the pouches you just made, leaving the charms, shards, and pouches in your inventory)
+#Pick up all of the dropped tertiary ingredients. This should be performed using Area loot so that picking up only takes one click and one keystroke.
+#Make the second batch of pouches. It is totally normal to have some tertiary ingredients unused left in the BOB. Any ingredient after the 25th will not be used, but are essential to be there for this method to work.
+#Restock, possibly using a bank teleport.
+
+===Methods using special teleports===
+Above level 57 Summoning, you can use a [[spirit kyatt]] to teleport near the Piscatoris summoning obelisk, and use [[War's Retreat Teleport]], a [[Tokkul-Zo]], [[ring of duelling]], or [[grace of the elves]] with the first portal at the [[Max Guild]] garden set to [[Deep Sea Fishing hub]] to bank. Using this method it is possible to make over 2700 pouches per hour, making it one of the fastest ways to train Summoning.
+
+Below level 57 Summoning, you can use [[Phoenix Lair Teleport]]s and run north-east to the Piscatoris obelisk.
+
+Should the player not wish to spend money on [[spirit kyatt pouch]]es, they can use the nature grotto in [[Mort Myre Swamp]]. This method requires a [[Tokkul-Zo]], access to the [[fairy ring]] network, and the Mort Myre shortcut unlocked from [[Temple Trekking]] (total follower level 100). Start at the [[TzHaar Fight Cave]] bank, and use the fairy ring to Canifis (code {{fairycode|CKS}}). Run south to [[Gate (Mort Myre Swamp)|gate]] and right-click the option 'Quick travel' for shortcut to the [[Nature Grotto]]. Make the pouches in the grotto, and bank using the Tokkul-Zo. This method is slower than using a spirit kyatt, but faster than running to Pikkupstix's house in Taverley.
+
+It is also possible to use the [[balloon transport system]] to make pouches in [[Taverley]]. Equip a [[ring of duelling]] and have charges stored with the balloon assistants, take a balloon to Taverley, make pouches, then teleport to the bank at [[Castle Wars]].
+
+If the player has access to Prifddinas (requires completion of [[Plague's End]]) they can use [[Crystal teleport seed]]<nowiki/>s to rapidly teleport to the [[Amlodd Clan]] district to craft pouches and then back to either the [[Ithell Clan]] or the [[Trahaearn Clan]] district to bank. This is made even more efficient if the player has the 85 [[Smithing]] required to craft an [[Attuned crystal teleport seed]] which has infinite charges and thus doesn't need to be changed out every few trips. If the player is training in Prifddinas, it is recommended to wait until the [[Voice of Seren]] is affecting the Amlodd district in order to take advantage of the 20% base experience buff it provides.
+
+Using a [[portable fairy ring]] with the coordinates {{fairycode|DJS}} to travel to the [[Amlodd district]] obelisk appears to be the fastest way to get to an obelisk for making pouches.
+
+===Shrine of Inanna===
+The [[Shrine of Inanna]] is a free-to-play area located on [[Havenhythe]] near the village of [[Wendlewick]] which contains three summoning obelisks. Rather than instantly infusing all pouches in your inventory in one go, pouches are slowly infused one-by-one at these obelisks. At any given time, one of the three obelisks will be empowered; infusing pouches at the empowered obelisk grants a stacking [[Spirit Plane Connection]] buff which increased experience per pouch made, and gives a scaling chance to infuse pouches without using any ingredients. As long as this buff is maintained above 90%, training summoning here is beneficial for maximizing experience gained from a charm supply whilst minimizing costs from spirit shards and/or secondary ingredients. 
+
+Stacks are obtained at the same rate regardless of the type of pouch made. Therefore, if training with valuable charms or secondary ingredients, it is recommended to infuse cheaper pouches to build up [[Spirit Plane Connection]] to 100% before infusing more costly pouches.
+
+A bank is located to the west by the tree farm which is unlocked by completing the [[Trader Woes]] achievement. Alternatively, a fairy ring is located to the southeast of the shrine accessed through the code {{fairycode|BKS}}. This allows for faster banking by teleporting to a bank (such as [[War's Retreat Teleport]] or [[Prifddinas lodestone]]), then teleporting to the [[player owned house]] using [[House Teleport]] and then using a [[fairy ring (furniture)|fairy ring furniture]] to return quickly. Optionally, one can bring a [[Beasts of Burden|Beast of Burden]] familiar to carry extra secondary ingredients and extend the number of pouches made per trip. However, ingredients and pouches must be manually exchanged between the inventories of the player and familiar by dragging items between slots as the pouches are infused, requiring significantly more effort.
+
+The Shrine awards 1 [[Blessings of the Wolf]] per pouch created, which can be used to purchase the Shaman's outfit at the [[Shrine of the Spirit Wolves]] shop (3,600 for the full set plus the headress add-on).
+
+Occasionally, a [[Spirit Wolf (Shrine of Inanna)|Spirit Wolf]] will spawn in the centre of the three obelisks that will take an offering of 100 [[spirit shards]] to empower the player with [[Spirit Communion]]. For the next 100 pouches made at any of the three obelisks, [[Spirit Plane Connection]] will not decrease and pouch creation time is reduced by 0.6 seconds. Spirit Communion will persist even after leaving the shrine, and has the additional benefit of preventing Spirit Plane Connection stacks from depleting over time while the player is away. For this reason, it is recommended to obtain the Spirit Communion buff before ending a training session so Spirit Plane Connection stacks won't need to be built up again when returning later.
+
+==Pouches to make (levelling techniques)==
+===Maximising xp/charm, reasonable cost per pouch===
+In this subsection, we provide the pouches that maximise experience per charm using only tradeable tertiary ingredients and within reasonable cost. However, it also includes pouches created with [[obsidian charm]]s, which are untradeable.
+
+The number in parentheses is the number of pouches it takes for the experience between those levels. However, the number of pouches required between each level can be reduced by roughly 17% by using [[Summoning focus]]es. If in your inventory while making pouches, the focuses will be consumed and grant an additional 20% bonus experience. One focus is needed for each pouch.
+
+{| class="wikitable sticky-header align-center-1"
+![[File:Summoning-icon.png]] Level
+! class="table-bg-yellow" |[[File:Gold charm.png]] [[Gold charm|Gold]]
+! class="table-bg-green" |[[File:Green charm.png]] [[Green charm|Green]]
+! class="table-bg-red" |[[File:Crimson charm.png]] [[Crimson charm|Crimson]]
+! class="table-bg-blue" |[[File:Blue charm.png]] [[Blue charm|Blue]]
+|-
+|'''1-4'''
+| class="table-bg-yellow" style="text-align: center" |Save
+| rowspan="3" class="table-bg-green" style="text-align: center" |Save
+| rowspan="3" class="table-bg-red" style="text-align: center" |Save
+| rowspan="12" class="table-bg-blue" style="text-align: center" |Save
+|-
+|'''4-16'''
+| class="table-bg-yellow" |[[Dreadfowl pouch|Dreadfowl]] (266)
+|-
+|'''16-22'''
+| class="table-bg-yellow" |[[Granite crab pouch|Granite crab]] (134)
+|-
+|'''22-28'''
+| class="table-bg-yellow" |[[Granite crab pouch|Granite crab]] (241)
+| class="table-bg-green" |[[Desert wyrm pouch|Desert wyrm]] (167) or save
+| class="table-bg-red" |[[Spirit tz-kih pouch|Spirit tz-kih]] (54) or save
+|-
+|'''28-33'''
+| rowspan="7" class="table-bg-yellow" style="text-align: center" |Save
+| class="table-bg-green" |[[Compost mound pouch|Compost mound]] (150) 
+| class="table-bg-red" |[[Spirit tz-kih pouch|Spirit tz-kih]] (77) or save
+|-
+|'''33-41'''
+| class="table-bg-green" |[[Beaver pouch|Beaver]] (398)
+| class="table-bg-red" |[[Vampyre bat pouch|Vampyre bat]] (169) or [[Honey badger pouch|Honey badger]] (163)
+|-
+|'''41-43'''
+| class="table-bg-green" |[[Macaw pouch|Macaw]] (127)
+| class="table-bg-red" |[[Vampyre bat pouch|Vampyre bat]] (68) or [[Honey badger pouch|Honey badger]] (66)
+|-
+|'''43-46'''
+| class="table-bg-green" |[[Macaw pouch|Macaw]] (244) or [[Spirit cockatrice pouch|Spirit cockatrice]] (235)
+| class="table-bg-red" |[[Vampyre bat pouch|Vampyre bat]] (130) or [[Honey badger pouch|Honey badger]] (126)
+|-
+|'''46-47'''
+| class="table-bg-green" |[[Macaw pouch|Macaw]] (99) or [[Spirit cockatrice pouch|Spirit cockatrice]] (95)
+| class="table-bg-red" |[[Pyrelord pouch|Pyrelord]] (36)
+|-
+|'''47-49'''
+| class="table-bg-green" |[[Magpie pouch|Magpie]] (200)
+| class="table-bg-red" |[[Pyrelord pouch|Pyrelord]] (82)
+|-
+|'''49-52'''
+| class="table-bg-green" |[[Magpie pouch|Magpie]] (384)
+| class="table-bg-red" |[[Bloated leech pouch|Bloated leech]] (149)
+|-
+|'''52-56'''
+| class="table-bg-yellow" |[[Spirit terrorbird pouch|Spirit terrorbird]] (883)
+| class="table-bg-green" |[[Magpie pouch|Magpie]] (726)
+| class="table-bg-red" |[[Bloated leech pouch|Bloated leech]] (281)
+|-
+|'''56-58'''
+| class="table-bg-yellow" |[[Spirit terrorbird pouch|Spirit terrorbird]] (592)
+| class="table-bg-green" |[[Ibis pouch|Ibis]] (410)
+| class="table-bg-red" |[[Bloated leech pouch|Bloated leech]] (188)
+| class="table-bg-blue" |[[Spirit jelly pouch|Spirit jelly]] (84) or [[Steel minotaur pouch|Steel minotaur]] (83) or save
+|-
+|'''58-61'''
+| class="table-bg-yellow" |[[Spirit terrorbird pouch|Spirit terrorbird]] (1,138)
+| class="table-bg-green" |[[Ibis pouch|Ibis]] (788)
+| class="table-bg-red" |[[Bloated leech pouch|Bloated leech]] (362)
+| class="table-bg-blue" |[[Spirit jelly pouch|Spirit jelly]] (161) or [[Steel minotaur pouch|Steel minotaur]] (158) or [[Karam. overlord pouch|Karam. overlord]] (153) or save
+|-
+|'''61-64'''
+| class="table-bg-yellow" |[[Spirit terrorbird pouch|Spirit terrorbird]] (1,532)
+| class="table-bg-green" |[[Ibis pouch|Ibis]] (1,060)
+| class="table-bg-red" |[[Smoke devil pouch|Smoke devil]] (391)
+| class="table-bg-blue" |[[Spirit jelly pouch|Spirit jelly]] (217) or [[Steel minotaur pouch|Steel minotaur]] (213) or [[Karam. overlord pouch|Karam. overlord]] (206) or save
+|-
+|'''64-66'''
+| class="table-bg-yellow" |[[Spirit terrorbird pouch|Spirit terrorbird]] (1,305) 
+| class="table-bg-green" |[[Ibis pouch|Ibis]] (904)
+| class="table-bg-red" |[[Stranger plant pouch|Stranger plant]] (317) or [[Smoke devil pouch|Smoke devil]] (333)
+| class="table-bg-blue" |[[Spirit jelly pouch|Spirit jelly]] (185) or [[Steel minotaur pouch|Steel minotaur]] (182) or [[Karam. overlord pouch|Karam. overlord]] (175) or save
+|-
+|'''66-69'''
+| class="table-bg-yellow" |[[Barker toad pouch|Barker toad]] (1,975)
+| class="table-bg-green" |[[Ibis pouch|Ibis]] (1,739)
+| class="table-bg-red" |[[Stranger plant pouch|Stranger plant]] (611) or [[Smoke devil pouch|Smoke devil]] (642)
+| class="table-bg-blue" |[[Mithril minotaur pouch|Mithril minotaur]] (296) or save
+|-
+|'''69-73'''
+| class="table-bg-yellow" |[[Barker toad pouch|Barker toad]] (3,734)
+| class="table-bg-green" |[[Fruit bat pouch|Fruit bat]] (2,681) or [[Bunyip pouch|Bunyip]] (2,726)
+| class="table-bg-red" |[[Stranger plant pouch|Stranger plant]] (1,154) or [[Smoke devil pouch|Smoke devil]] (1,213)
+| class="table-bg-blue" |[[Mithril minotaur pouch|Mithril minotaur]] (560) or save
+|-
+|'''73-74'''
+| class="table-bg-yellow" |[[Barker toad pouch|Barker toad]] (1,189)
+| class="table-bg-green" |[[Fruit bat pouch|Fruit bat]] (853) or [[Bunyip pouch|Bunyip]] (868)
+| class="table-bg-red" |[[Stranger plant pouch|Stranger plant]] (368) or [[Smoke devil pouch|Smoke devil]] (387)
+| class="table-bg-blue" |[[Obsidian golem pouch|Obsidian golem]] (161)
+|-
+|'''74-79'''
+| class="table-bg-yellow" |[[Barker toad pouch|Barker toad]] (8,076)
+| class="table-bg-green" |[[Fruit bat pouch|Fruit bat]] (5,797) or [[Bunyip pouch|Bunyip]] (5,894)
+| class="table-bg-red" |[[Granite lobster pouch|Granite lobster]] (2,158)
+| class="table-bg-blue" |[[Obsidian golem pouch|Obsidian golem]] (1,094) or save
+|-
+|'''79-80'''
+| class="table-bg-yellow" |[[Barker toad pouch|Barker toad]] (2,153)
+| class="table-bg-green" |[[Fruit bat pouch|Fruit bat]] (1,546) or [[Bunyip pouch|Bunyip]] (1,571)
+| class="table-bg-red" |[[Granite lobster pouch|Granite lobster]] (576)
+| class="table-bg-blue" |[[Fire titan pouch|Fire titan]] (270) or [[Moss titan pouch|Moss titan]] (270) or [[Ice titan pouch|Ice titan]] (270)
+|-
+|'''80-83'''
+| class="table-bg-yellow" |[[Barker toad pouch|Barker toad]] (7,898)
+| class="table-bg-green" |[[Fruit bat pouch|Fruit bat]] (5,669) or [[Bunyip pouch|Bunyip]] (5,764) or [[Hydra pouch|Hydra]] (4,880)
+| class="table-bg-red" |[[Granite lobster pouch|Granite lobster]] (2,111)
+| class="table-bg-blue" |[[Fire titan pouch|Fire titan]] (989) or [[Moss titan pouch|Moss titan]] (989)
+|-
+|'''83-85'''
+| class="table-bg-yellow" |[[Barker toad pouch|Barker toad]] (6,730)
+| class="table-bg-green" |[[Fruit bat pouch|Fruit bat]] (4,831) or [[Bunyip pouch|Bunyip]] (4,912) or [[Hydra pouch|Hydra]] (4,159)
+| class="table-bg-red" |[[Granite lobster pouch|Granite lobster]] (1,799) or [[Spirit dagannoth pouch|Spirit dagannoth]] (1,605)
+| class="table-bg-blue" |[[Lava titan pouch|Lava titan]] (802)
+|-
+|'''85-86'''
+| class="table-bg-yellow" |[[Barker toad pouch|Barker toad]] (3,899)
+| class="table-bg-green" |[[Fruit bat pouch|Fruit bat]] (2,799) or [[Bunyip pouch|Bunyip]] (2,846) or [[Hydra pouch|Hydra]] (2,410)
+| class="table-bg-red" |[[Spirit dagannoth pouch|Spirit dagannoth]] (930) or [[Swamp titan pouch|Swamp titan]] (908)
+| class="table-bg-blue" |[[Lava titan pouch|Lava titan]] (465)
+|-
+|'''86-88'''
+| class="table-bg-yellow" |[[Barker toad pouch|Barker toad]] (9,058)
+| class="table-bg-green" |[[Fruit bat pouch|Fruit bat]] (6,502) or [[Bunyip pouch|Bunyip]] (6,611) or [[Hydra pouch|Hydra]] (5,597)
+| class="table-bg-red" |[[Spirit dagannoth pouch|Spirit dagannoth]] (2,161) or [[Swamp titan pouch|Swamp titan]] (2,110)
+| class="table-bg-blue" |[[Lava titan pouch|Lava titan]] (1,079) or [[Rune minotaur pouch|Rune minotaur]] (1,042)
+|-
+|'''88-89'''
+| class="table-bg-yellow" |[[Barker toad pouch|Barker toad]] (5,248)
+| class="table-bg-green" |[[Unicorn stallion pouch|Unicorn stallion]] (2,957) or [[Fruit bat pouch|Fruit bat]] (3,767) or [[Bunyip pouch|Bunyip]] (3,830)
+| class="table-bg-red" |[[Spirit dagannoth pouch|Spirit dagannoth]] (1,252) or [[Swamp titan pouch|Swamp titan]] (1,222)
+| class="table-bg-blue" |[[Lava titan pouch|Lava titan]] (626) or [[Rune minotaur pouch|Rune minotaur]] (604)
+|-
+|'''89-93'''
+| class="table-bg-yellow" |[[Barker toad pouch|Barker toad]] (27,050)
+| class="table-bg-green" |[[Unicorn stallion pouch|Unicorn stallion]] (15,242)
+| class="table-bg-red" |[[Spirit dagannoth pouch|Spirit dagannoth]] (6,452)
+| class="table-bg-blue" |[[Geyser titan pouch|Geyser titan]] (3,005)
+|-
+|'''93-96'''
+| class="table-bg-yellow" |[[Barker toad pouch|Barker toad]] (28,609)
+| class="table-bg-green" |[[Unicorn stallion pouch|Unicorn stallion]] (16,121) or [[Abyssal titan pouch|Abyssal titan]] (15,251)
+| class="table-bg-red" |[[Spirit dagannoth pouch|Spirit dagannoth]] (6,823)
+| class="table-bg-blue" |[[Geyser titan pouch|Geyser titan]] (3,178)
+|-
+|'''96-99'''
+| class="table-bg-yellow" |[[Barker toad pouch|Barker toad]] (38,505)
+| class="table-bg-green" |[[Unicorn stallion pouch|Unicorn stallion]] (21,696) or [[Abyssal titan pouch|Abyssal titan]] (20,526)
+| class="table-bg-red" |[[Pack yak pouch|Pack yak]] (7,931)
+| class="table-bg-blue" |[[Geyser titan pouch|Geyser titan]] (4,278)
+|}  
+
+*These are only recommendations, you should be very careful when deciding what pouches to make for summoning, as prices change, and some pouches may only be good to make at certain times.
+*If you can, save blue charms until levels 89-99 and make [[Geyser titan pouch|Geyser titans]].
+*Some people choose to stop using [[gold charm]]s at around level 66 because the experience rate is around 230,000-240,000 experience per hour which makes it expensive for the experience gained and not worth the time.
+*Some people choose to stop using [[green charm]]s at around level 80 because the experience rate varies from 370,000-420,000 experience per hour which is expensive for the experience gained and not worth the time.
+*If players have the right [[Divination]] levels, they can transmute lower-tier charms to higher ones. This is generally not recommended at a lower level, but at higher levels, when low-tier charms give only a small amount of xp/pouch, it can be worth it to transmute them to a higher tier. Players can then transmute the charm again for an even better charm.
+*[[Wolpertinger]] pouches require two tertiary ingredients, [[wolf bones]] and [[raw rabbit]], which results in roughly half the xp/hr when compared to [[swamp titan]]s. You will need to decide whether the extra experience granted and cheaper tertiary ingredients used when making wolpertingers over swamp titans are worth the extra time.
+
+==Training to 200m XP==
+The most efficient way to train the Summoning skill from max level to 200m XP is to use [[magic notepaper]] or a [[portable deposit box]] placed next to the Taverley summoning obelisk and make [[geyser titan pouch]]es. If these options are unavailable, a secondary and tertiary method have been provided below.
+
+* The setup below yields a base XP rate of approximately '''11.7m/hr''' for the most efficient method. The secondary method and tertiary method yield base XP rates of approximately '''4.62m/hr''' and '''3.72m/hr''' respectively.
+* These rates do not include global boosts such as Bonus XP or the [[clan avatar]] buff. The boost from a Summoning focus to XP is not factored in due to the high GP/XP. Including these buffs, a user can earn a Summoning XP rate using the primary method in excess of '''26.8m/hr''' not accounting for DXP.
+* If not all items are owned, use the next best available item, however the XP rates will need to be recalculated by the user.
+
+===Basic preset for training to 200m XP===
+{{Equipment
+  | align      = right
+  | caption    = A message to display at the bottom
+  | helm   = Modified shaman's headdress
+  | pocket = Spirit onyx
+  | cape   = Summoning cape
+  | neck   = Grace of the elves
+  | ammo   = Grasping rune pouch
+  | weap   = Augmented Wilderness sword 4
+  | body   = Shaman's poncho
+  | legs   = Shaman's leggings
+  | shield = 
+  | gloves = Shaman's hand wraps
+  | boots  = Shaman's moccasins
+  | ring   = 
+}}
+{{Inventory|align=right
+|Torstol incense sticks\11|Water talisman\500| Spirit shards\3500000|Blue charm\20000
+|pouch\20000|Magic notepaper\500|Summoning focus\500|Water talisman
+|Water talisman|Water talisman|Water talisman|Water talisman
+|Water talisman|Water talisman|Water talisman|Water talisman
+|Water talisman|Water talisman|Water talisman|Water talisman
+|Water talisman|Water talisman|Water talisman|Water talisman
+|Water talisman|Water talisman|Water talisman|Water talisman
+}}
+
+;Equipment
+*[[Shaman's outfit]] for experience boost, modified headgear will additionally save charms
+*[[Summoning cape]] to save charms
+*Any augmented main-hand with [[Wise]] 4 and [[Mobile]], [[Wilderness sword 4]] is universally good as this option
+**Any off-hand weapon to use [[Bladed Dive]] if necessary, but regular [[Dive]] is better as you always target the floor instead of accidentally targeting NPCs or scenery
+*[[Spirit onyx]] or any spirit gem owned, leave empty if none are owned - equip [[attuned crystal teleport seed]] if no spirit gems owned and using Amlodd
+*[[Grasping rune pouch]] with runes to use [[Taverley Teleport]], or 3 air runes, 1 fire rune, and 1 law in inventory to use once and keep open inventory space
+*[[Grace of the elves]] for 0 step bank, optional
+
+;Inventory setup
+*[[Torstol incense sticks]] - apply at bank and exclude from preset to save inventory space
+
+;Relics and boosts
+*[[Inspire Awe]]
+*[[Summoning focus]] not recommended due to GP/XP but wealthier players may consider it worthwhile.
+
+===Viable methods to 200m XP===
+<tabber>
+Primary method (Taverley buy/sell)=
+[[File:Summoning DXP Method.gif|thumb|200px|Speed-training Summoning using portable deposit boxes]]
+;How it works:
+#Deploy a portable deposit box, or find an existing one someone else has deployed. Players can use [[magic notepaper]] on created pouch if a portable deposit box is not available.
+#Withdraw the pouches, shards, charms and 500 of the tertiary item (noted) in your inventory (you can load a [[bank preset]])
+#Head to the Taverley obelisk and sell the noted tertiary items to the shopkeeper [[Magestix]]
+#Now the backpack has space, buy back the tertiary items from [[Magestix]] to get it un-noted (costs only a few coins)
+#Click on the obelisk to create the pouches
+#Deposit your pouches into the portable deposit box (be careful not to dump your entire inventory) or note them with magic notepaper
+#Repeat from step 4 till you run out of tertiaries, at which point repeat from step 2
+#Your tertiary items will start to despawn if left in the shop for too long. ''Do not'' sell too many to the shopkeeper in a go.
+
+This method can yield upwards of 15,000 pouches per hour.
+|-|
+Secondary method (Amlodd runs)=
+{{Inventory|align=right
+|Torstol incense sticks\11|Water talisman\500| Spirit shards\3500000|Blue charm\20000
+|pouch\20000|Attuned crystal teleport seed|Summoning focus\500|Water talisman
+|Water talisman|Water talisman|Water talisman|Water talisman
+|Water talisman|Water talisman|Water talisman|Water talisman
+|Water talisman|Water talisman|Water talisman|Water talisman
+|Water talisman|Water talisman|Water talisman|Water talisman
+|Water talisman|Water talisman|Water talisman|Water talisman
+}}
+
+;How it works:
+#Use an [[attuned crystal teleport seed]] to teleport to the Ithell district in Prifddinas
+#Use this bank to withdraw your preset
+#Travel north towards the Amlodd summoning obelisk (Dive west towards the robust glass machine, surge north, then surge north again across the bridge)
+#Make your pouches on the obelisk
+#Teleport back to the Ithell district using the teleport seed
+#Repeat steps 2 to 5
+
+This method can yield upwards of 5,900 pouches per hour.
+|-|
+Tertiary method (Attuned crystal seed method)=
+{{Inventory|align=right
+|Torstol incense sticks\11|Water talisman\500| Spirit shards\3500000|Blue charm\20000
+|pouch\20000|Attuned crystal teleport seed|Summoning focus\500|Water talisman
+|Water talisman|Water talisman|Water talisman|Water talisman
+|Water talisman|Water talisman|Water talisman|Water talisman
+|Water talisman|Water talisman|Water talisman|Water talisman
+|Water talisman|Water talisman|Water talisman|Water talisman
+|Water talisman|Water talisman|Water talisman|Water talisman
+}}
+
+This method should only be used if [[Double Surge]] and/or [[Dive]] is not owned, as this method is slower than teleporting back to Ithell.
+
+;How it works:
+#Use an [[attuned crystal teleport seed]] to teleport to the Ithell district in Prifddinas
+#Use this bank to withdraw your preset
+#Use the Attuned crystal teleport seed again to teleport to the Amlodd district.
+#Run west to the second square of the exposed tile on the ground and Bladed Dive directly in front of the obelisk
+#Make your pouches on the obelisk
+#Repeat steps 2 to 5
+
+This method can yield upwards of 4,750 pouches per hour.
+|-|
+</tabber>
+
+==Opportunity costs of similar pouches==
+This subsection presents a counterpoint to the previous section and argues that one should not always make the pouch that maximises experience per charm. Instead, Sacrificing a somewhat small amount of experience per charm in favour of slightly higher cost-effectiveness can imply an unexpectedly large savings of coins per experience point. This is a rather subtle consideration and has its share of limitations, as does the perspective in the previous subsection. Again, we ignore pouches that use untradeable ingredients for simplicity, but in practice, these pouches can make a difference in training.
+
+====Similar pouches using blue charms====
+Since the release of the [[Arch-Glacor]], water talisman prices have crashed and therefore a player would prefer making Geyser titan pouches vs the next best alternative (rune minotaur).
+
+====Similar pouches using crimson charms====
+For crimson charms, Pack mammoths are the clear best pouch to make, but they require 99 Summoning and may be hard to trade. Further calculations show that pack yaks are usually the clear second-best pouch to make, but they require level 96 Summoning. Further calculations show that the next-best pouches to make (from the perspective in this section) are the Brawler/Deacon demons, then Granite lobsters, then Smoke devils, then Bloated leeches and finally pyrelords. Other pouches may give more experience but are far outclassed by the next-highest pouch in the aforementioned list from the point of view of relative opportunity cost.
+
+====Similar pouches using green charms ====
+For green charms, one may find that Fruit bat pouches are actually preferable to Unicorn stallion pouches. This is because the implied cost per experience of preferring Unicorn stallion pouches over Fruit bat pouches must be {{NoCoins|({{GEP|Unicorn stallion pouch}}-{{GEP|Unicorn horn}}-{{GEP|Spirit shards|140}} - ( {{GEP|Fruit bat pouch}}-{{GEP|Banana}}-{{GEP|Spirit shards|130}} ) ) / (154.4 - 121.2) round 2|c}} per experience point.
+
+====Similar pouches using gold charms====
+For gold charms, if one uses them at all, one may find that Spirit terrorbirds are actually preferable to Barker toads. This is because the implied cost per experience of preferring Barker toads over Spirit terrorbirds must be {{NoCoins|({{GEP|Barker toad pouch}}-{{GEP|Swamp toad}}-{{GEP|Spirit shards|11}} - ( {{GEP|Spirit terrorbird pouch}}-{{GEP|Raw bird meat}}-{{GEP|Spirit shards|12}} ) )/ (87.0 - 68.4)|c}} per experience point.
+
+====Further calculations====
+This article has omitted further comparisons such as Fire titans versus rune minotaurs, etc. One will find that the implied cost to prefer Rune minotaurs over Fire titans is very large. This analysis easily extends to using Summoning focuses. Assuming that one uses Summoning focuses for two comparable pouches, the cost of using the focus is the same for each option, so its cost can be cancelled out as before. The only difference is that now, both options have their experience reward multiplied by 1.2, so the implied relative tradeoff is multiplied by exactly 5/6 or about 0.833.
+
+====Further limitations==== 
+*These calculations are somewhat sensitive to small price changes. For example, a drop in the price of Water talismans by 2000 coins, or about 40 percent, changes the implied relative tradeoff rate to {{NoCoins|({{GEP|Geyser titan pouch}} + 2000 -{{GEPrice|Water talisman}}-{{GEPrice|Spirit shards|222}} - ({{GEP|Fire titan pouch}}-{{GEPrice|Fire talisman}}-{{GEPrice|Spirit shards|195}}) ) / 88 round 2|c}}, and perhaps many players would accept this new tradeoff.
+*This method cannot be used to compare pouches used made with different charms.
+*This method also does not apply to pouches with a single untradeable component.
+*This method cannot compare pouches that use two tertiary ingredients (such as wolpertingers) with pouches which use only one tertiary ingredient (such as Swamp titans).
+*Often, when comparing two (comparable) pouches in this way, the higher-level pouch will be preferable because it might, for example, imply a relative cost of 5 coins per experience point, or maybe even a "negative cost" per point. Of course, this does not mean that one should always prefer to make the higher-level pouch because if ones current Summoning level is in between the two required levels, then one does not have any choice. However, this may serve as a strong incentive to reach the higher level without using any of that charm.
+
+''Example: best pouches if one accepts an implied relative tradeoff of 20 coins per experience point''
+
+The claims in this section are sensitive to price changes, so they can be out of date. This section does consider summoning focuses. Their use can significantly change the following lists.
+
+For gold charms, the only acceptable pouches are the dreadfowl, spirit spider, and spirit terrorbird. All other pouches are unacceptable because the next-highest pouch in the aforementioned list yields an implied relative tradeoff of over 20 coins per experience point (and far more than 20 coins in some cases).
+
+For green charms, the only acceptable pouches are the desert wyrm, compost mound, beaver, macaw, ibis (bunyip are barely worse than Ibises, subject to price changes), and Fruit bat. All other pouches are unacceptable. The fruit bat is far superior to the bunyip and only requires one higher level.
+
+For crimson charms, the only acceptable pouches are the spirit scorpion, vampyre bat (barely not honey badger), pyrelord, bloated leech, smoke devil, granite lobster, the cheaper of brawler/deacon demon (barely not spirit dagannoth), wolpertinger, pack yak, and pack mammoth.
+
+For blue charms, the only acceptable pouches are the albino rat, bronze minotaur, iron minotaur, spirit jelly (barely not steel minotaur), karamthulhu overlord, mithril minotaur, adamant minotaur, rune Minotaur, and fire titan.
+
+==Creating summoning scrolls quickly==
+{{Map:Amlodd Summoning training}}
+This method covers converting pouches to scrolls during the '''Amlodd''' Voice of Seren (not during the Ithell Voice of Seren, although we will be banking in Ithell). The VoS grants a passive buff that grants additional Summoning experience and creates an additional 2 scrolls per pouch.
+
+===Method 1===
+Using Double Surge, Bladed Dive or Dive, and one teleport to bank
+
+*[[Prifddinas]] unlocked from completing [[Plague's End]].
+*Bladed Dive or Dive and Double Surge unlocked from the [[Double Surge codex]].
+*[[Attuned crystal teleport seed]] (level 85 Smithing required).
+*[[Mobile]] perk on a piece of augmented equipment or [[Shadow's Grace]] relic power activated.
+*2 melee weapons for Bladed Dive or any melee weapon with [[laceration boots]]. No weapons needed if using Dive.
+
+For greater efficiency, place the attuned crystal teleport seed on your action bar to activate it quicker.
+
+After the following requirements have been met, the player can reach Amlodd's obelisk from Ithell in a matter of seconds. The runs are done in this order:
+
+# Starting from the Ithell teleport's bank chest, withdraw (preferably from a bank preset) summoning-related items into the inventory.
+# Use the first surge on the straightaway north.
+# Use the second surge on the straightaway west.
+# Use the Bladed Dive or Dive on the straightaway north to the obelisk. Be careful not to select an elf or the obelisk itself.
+# Click on the obelisk and infuse pouch on obelisk.
+# Activate the Attuned crystal teleport seed by clicking on it or using the action bar and teleport to Ithell (option 8) to bank.
+
+Doing the following allows the player to make 15-18 second obelisk runs, depending on ping, human error, etc. The mobile perk or Shadow's Grace relic is necessary for the runs, as the cooldown for [[Surge]] is 20.4 seconds, which would ultimately slow the average run time.
+
+It is also possible to exit the Ithell teleport location through the west instead of the north, past the harps and clay/sandstone rocks. However, there are different pathing obstacles here and includes having to Bladed Dive or Dive diagonally, so there is more room for error. Starting from the bank chest area, walk out west into the open, Bladed Dive or Dive diagonally towards the Robust glass machine, then line yourself up to Surge through the two arches up to the obelisk. Attempting to surge diagonally may sometimes surge you into the wrong direction, so try to leave the diagonal movement to Bladed Dive or Dive.
+
+Either method drains run energy faster than can be naturally regenerated, so light-reducing gear or stamina regeneration methods should be utilised.
+
+[[File:Summoning training - first Bladed Dive spot.png|thumb|(Step 3) You will want to stand in this location for a straight path to Bladed Dive or Dive to the obelisk.]]
+
+===Method 2===
+Secondary method using Bladed Dive or Dive and two teleports: 
+
+*[[Prifddinas]] unlocked from completing [[Plague's End]].
+*[[Attuned crystal teleport seed]] (level 85 Smithing required).
+*[[War's Retreat Teleport]] for fast banking without having to menu through the teleport seed.
+*[[Mobile]] perk on a piece of augmented equipment or [[Shadow's Grace]] relic activated.
+
+For greater efficiency, place the attuned crystal teleport seed on your action bar to activate it quicker.
+
+After the following requirements have been met, the player can reach Amlodd's obelisk from Ithell in a matter of seconds. The runs are done in this order:
+
+# Starting from War's Retreat's bank chest, withdraw (preferably from a bank preset) summoning-related items into the inventory.
+# Activate the Attuned crystal teleport seed by clicking on it or using the action bar and teleport to Amlodd (option 3).
+# Run west to the second square of the exposed tile on the ground.
+# Select Bladed Dive or Dive and click directly in front of the obelisk. Be careful not to select an elf or the obelisk itself.
+# Click on the obelisk and infuse pouch on obelisk.
+# Teleport to War's Retreat to bank.
+
+==What to do with the pouches==
+Some options only work well with some pouches, some only work well depending on prices. You should analyse the data and figure out what is the best option for you.
+
+{| class="wikitable"
+!Method
+!Benefits
+! Drawbacks
+|-
+| Sell to [[Grand Exchange]]
+|Works for almost every pouch and will generally get a fair price.
+|Dependent on demand. 
+|-
+|[[Calculators/Shard swap|Trade]] to [[Bogrog]] or [[Lord Amlodd]] for [[spirit shards]]. (P2P) 
+| Immediate conversion to coins / shards; many (but not all) pouches have market value equal to the exchange value at Amlodd after unlocking the 10% exchange boost.
+|Requires higher Summoning level than what is required to make the pouch.
+|-
+|Use for skilling/combat 
+|Avoids [[Grand Exchange#Trade tariff|2% Trade Tariff]] from buying pouches directly from G. E.
+|
+*Takes a long time to pay out and will require a lot more capital invested in Summoning.
+*Selling and employing the cash, then buying back when needed, may be more efficient.
+|-
+| Convert to summoning scrolls
+|Marginally more experience per charm. Some scrolls may be worth more than the pouches.
+|The extra time required to turn pouches into scrolls may not be worth the trivially small extra amount of experience. 
+|-
+|[[Disassemble]]
+|Good source of [[Powerful Component|Powerful Components]].
+| Selling the pouches and buying [[Calculator:Disassembly_by_material/Powerful|other items]] may be more efficient.
+|}
+
+==Alternative methods of gaining experience==
+Using levelling methods that do not require charms, allows players to save the most valuable ones for later use in higher level familiars.
+
+===Distractions and Diversions===
+Players may complete certain activities to receive Summoning experience, including: 
+*[[Familiarisation]]
+*[[Penguin Hide and Seek]]
+*[[Tears of Guthix]]
+*[[Troll Invasion]]
+
+== Useful items ==
+{| class="wikitable sortable align-center-1 align-center-4 align-center-6"
+! colspan="2" style="min-width: 200px;" | Item
+! Effect
+! Slot
+! class="unsortable" | Description
+! Requirements
+|- class="sortbottom"
+! colspan="6" | High priority
+|-
+| {{plinkp|Shaman's headdress}} {{plinkp|Shaman's poncho}} {{plinkp|Shaman's hand wraps}} {{plinkp|Shaman's leggings}} {{plinkp|Shaman's moccasins}}
+| [[Shaman's outfit]]
+| +1 to 6% XP
+| {{nowrap|{{plinkp|Head slot|size=30}} {{plinkp|Torso slot|size=30}} {{plinkp|Hands slot|size=30}}<br>{{plinkp|Legs slot|size=30}} {{plinkp|Feet slot|size=30}}}}
+| Provides a 1% experience boost per piece of the outfit worn. Wearing a full set will give an extra 1% bonus experience, for 6% bonus experience in total.
+| None
+|-
+| {{plinkt|Modified shaman's headdress}}
+| Save charms
+| {{plinkp|Head slot|size=30}}
+| When worn, grants 5% chance of saving a charm when infusing pouches. Provides the same 1% experience boost as the [[shaman's headdress]].
+| None
+|- 
+| {{nowrap|{{plinkp|Spirit sapphire}} {{plinkp|Spirit emerald}} {{plinkp|Spirit ruby}}<br>{{plinkp|Spirit diamond}} {{plinkp|Spirit dragonstone}} {{plinkp|Spirit onyx}}}}
+| [[Spirit gems]]
+| Save charms
+| {{plinkp|Pocket slot|size=30}}
+| When worn in the pocket slot, [[spirit gems]] grant 10 to 60% chance to save charms when infusing pouches, depending on the gem type. Each gem has a limited amount of charges and each charm saved consumes one charge. It's generally recommended to use spirit gems for pouches that require blue or crimson charms to make the most of them.
+| None
+|- class="sortbottom"
+! colspan="6" | Low priority
+|-
+| {{plinkt|Spirit Weaver|size=32}}
+| +50% XP
+| {{plinkp|Relic power|pic=Monolith energy icon|size=30}}
+| Creating pouches grants 50% extra experience, but pouches are created one at a time and take 2.4 seconds to create.
+| {{sc|Archaeology|87}}
+|-
+| {{plinkt|Summoning focus}}
+| +20% XP
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| When in the inventory, grants 20% extra experience when crafting pouches. One focus is consumed for each pouch made.
+| None
+|-
+| {{plinkp|Summoning cape}} {{plinkp|Summoning cape (t)}} {{plinkp|Summoning master cape}}
+| [[Summoning cape]]
+| Save charms
+| {{plinkp|Back slot|size=30}}
+| When worn, provides a 2% chance of saving a charm when infusing pouches.
+| {{sc|Summoning|99}}
+|}
+
+===Generic experience boosts===
+Most experience-boosting effects that apply to all skills also apply to Summoning. This includes but is not limited to the following boosts:
+{{Generic experience boosts|inspire=awe}}
+
+==Quests for Summoning experience==
+{{Main|Quests/Experience rewards#Summoning}}
+<!-- Edit at Template:Summoning Experience Rewards table -->
+{{Summoning Experience Rewards table}}
+
+==Frequently asked questions==
+*Why aren't [[arctic bear]]s listed?
+**Arctic bears only give slightly more experience per pouch than barker toads, but they cost much more. Also, their secondary ingredient has a very low buy limit so it can be difficult to stock up on.
+*Why aren't any abyssal pouches listed? 
+**They are usually difficult to gather but because the [[Abyss]] is a great spot for magic and range trainers, it is possible to pick up these charms as they drop two at a time very commonly. However, it is not recommended to make these pouches due to the time spent gathering the charms.
+*Why aren't [[talon beast]]s listed? 
+** Although the talon beast pouch gives the most experience in game, in order to make talon beast pouches, talon beast charms are needed. The only way to obtain these charms is to play the [[Temple Trekking]] activity over and over again to encounter [[nail beast]]s that drops them. If players have talon beast charms, then it is recommended that they use them, but talon beast charms usually take more effort to obtain than any other charm. Therefore, it is not recommended to list talon beast pouches as your only option to gain experience.
+*Why does it say to wait so long before using [[blue charm]]s?
+**Blue charms are harder to obtain and give lots of experience at higher levels. As it is easy to level with the other charms at first, it would be a waste to use your blue charms at early levels when you could gain way more experience in the long run by using them at higher levels.
+*Why should [[gold charm]]s be saved from levels 28-51?
+**There are not many good gold charm pouches at these levels, and it is better to use [[green charm]]s and [[crimson charm]]s for this period.
+*Why should [[spirit larupia]]s not be made when they are essentially the same as [[spirit graahk]]s and [[spirit kyatt]]s? 
+**Spirit larupias are in lower demand because they are not quite as useful, so it is better to make the other ones. Also, spirit kyatts can be used in the [[Piscatoris]] method of making pouches.
+*Why should [[ice titan]]s not be made when they are essentially the same as [[fire titan]]s and [[moss titan]]s?
+** Ice titans require both an [[air talisman]] and a [[water talisman]] for every pouch, meaning they take more than twice as long and cost more money.
+*What's the fastest way to make pouches? Where's the closest bank?
+** The fastest way to make pouches is to trade noted ingredients with Pikkupstix in Taverley, buy them back, make pouches and sell them to Pikkupstix, repeating the process until you run out of charms. Despite being the quickest method for creating pouches, with a usage rate of 14,000-16,000 charms per hour at full concentration, it is also a very expensive method and should only be used by players with a considerable amount of coins.
+**When the [[Voice of Seren]] is active in the [[Amlodd Clan]] area in [[Prifddinas]], you receive 120% (20% extra) experience for making pouches and scrolls at the obelisk there. This obelisk is very close to the [[Ithell Clan]] bank, and even closer to the Amlodd teleport of the [[crystal teleport seed]] or its [[Attuned crystal teleport seed|attuned]] variant (which can also be used to teleport directly back to a bank with the Trahaearn or Ithell teleports). 
+***The Voice of Seren's buff affects the base XP for the pouch rather than providing bonus XP. This means that the 20% increase from the Voice of Seren will also increase how much [[bonus experience]] you get.
+
+==Trivia== 
+*After reaching level 17 it is theoretically possible to get to any level (even level 99) in a single trip by making either [[spirit mosquito pouch|spirit mosquito]], [[giant chinchompa pouch|giant chinchompa]], or [[holy scarab pouch|holy scarab]] pouches at the [[Feldip Hills]] obelisk. All of these familiars require a stackable tertiary ingredient, allowing a player to collect all the required charms and seconds for any level within a single inventory. While technically possible, it requires immense amounts of preparation and time (includes getting all the blue charms, and buying a maximum of 10,000 pouches at a time from the Grand Exchange), and you would have to drop all made pouches or turn them into scrolls, and does not have much of a benefit, so it is not suggested. The player could also do this method by buying [[mithril seeds]], picking the [[flowers]] and making [[praying mantis]] pouches. For the above to work, one must also make the pouches into scrolls or [[Calculator:Summoning/Shard swap|swap them]] for shards (with the required level), otherwise the inventory would fill up from pouches.
+*A way to avoid all the methods above is to have all the charms, pouches, shards, and noted secondary items at hand. Friends or people could trade you un-noted secondary items for noted items, although such an occurrence without reward is highly unlikely.
+
+{{Training guides}}

@@ -1,0 +1,83 @@
+{{Havenhythe content}}
+{{Infobox Item
+|name = Apex hide armour (adorned)
+|image = [[File:Apex hide armour (adorned).png]]
+|release = [[23 March]] [[2026]]
+|update = Havenhythe Out Now
+|members = Yes
+|quest = No
+|restriction = surface
+|tradeable = No
+|equipable = No
+|stackable = No
+|disassembly = N/A
+|value = 1
+|destroy = N/A
+|options = N/A
+|kept = reclaimable
+|examine = N/A
+|weight = No
+|configname = apex_adorn
+|id = 60603
+}}
+[[File:Apex hide armour (adorned) detail.png|left|100px]]
+'''Apex hide armour (adorned)''' are the final upgrade in the [[apex hide armour]] crafting process. To create the adorned armour, a full set of + 5 armour, consisting of [[apex hide cowl + 5|cowl]], [[apex hide body + 5|body]], [[apex hide chaps + 5|chaps]], [[apex hide vambraces + 5|vambraces]], and [[apex hide boots + 5|boots]], must be placed on a [[tailor's display]]. This process sacrifices the + 5 armour (receiving no items in return), requires no additional [[apex leather]], and awards the player 304,128 [[Crafting]] experience. Upon completion, the item is automatically removed from the backpack.
+
+Upon reaching level 106 Crafting, players receive +5% experience from adorning the armour. An additional +5% experience is received after reaching level 109 Crafting. 
+
+==Creation==
+{{Infobox Recipe
+|members = Yes
+|ticks = Varies
+|facility = Tailor's display
+|skill1 = Crafting
+|skill1lvl = 100
+|skill1boostable = 
+|skill1exp = 304128
+|mat1 = Apex hide cowl + 5
+|mat1qty = 1
+|mat2 = Apex hide body + 5
+|mat2qty = 1
+|mat3 = Apex hide vambraces + 5
+|mat3qty = 1
+|mat4 = Apex hide chaps + 5
+|mat4qty = 1
+|mat5 = Apex hide boots + 5
+|mat5qty = 1
+|mat6 = Thread
+|mat6qty = 171
+|mat6qtynote = Quantity varies; value shown is an approximation of the maximum and assumes [[Crafting cape]] perk is not used, progress is uninterrupted, and miscuts are not prevented
+|output1 = Apex hide armour (adorned)
+|output1cost = No
+}}
+
+===Making from scratch===
+To make a full set (cowl, body, chaps, vambraces, boots) of +5 apex hide armour, 384 [[apex leather]] is needed. [[Thread]] will also be required and consumed if a player is not wearing a [[Crafting cape]]. The base items also require a total of 12 [[apex sinew]], 3 [[steel studs]], and 1 [[steel bar]].
+
+Creating a set of adorned armour from hides grants players a total of 1,317,888 Crafting experience.
+
+{| class="wikitable text-align-center align-left-2"
+|+ Apex leather needed
+! colspan="2" | Item || Base || +1 || +2 || +3 || +4 || +5 || Total || Cumulative XP
+|-
+| {{plinkt|Apex hide cowl}} || 2 || 2 || 4 || 8 || 16 || 32 || 64 || 168,960
+|-
+| {{plinkt|Apex hide body}} || 5 || 5 || 10 || 20 || 40 || 80 || 160 || 422,400
+|-
+| {{plinkt|Apex hide chaps}} || 3 || 3 || 6 || 12 || 24 || 48 || 96 || 253,440
+|-
+| {{plinkt|Apex hide boots}} || 1 || 1 || 2 || 4 || 8 || 16 || 32 || 84,480
+|-
+| {{plinkt|Apex hide vambraces}} || 1 || 1 || 2 || 4 || 8 || 16 || 32 || 84,480
+|-
+! colspan="2" | Total
+| 12 || 12 || 24 || 48 || 96 || 192 || 384 || 1,013,760
+|}
+
+==Update history==
+{{UH|
+* {{UL|type=update|update=Havenhythe Out Now|date=23 March 2026}}
+** Added to game.
+}}
+
+{{Apex hide armour}}

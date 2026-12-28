@@ -1,0 +1,1200 @@
+{{Update|date=2 December 2026|category=Game Updates|toc=t|link=https://rs.runescape.com/news/19751-december-2nd-mega-patch-notes}}
+
+[[File:December 2nd Mega-Patch Notes update header.png|580px|frameless|center]]
+
+<div class="context">
+
+<div style="text-align: center;">
+''Note: This blog post focuses on detailed changes launching as part of today's game update. These patch notes are actually so long that we've had to split them into their own "Mega-Patch Notes" blog. If you're a new or returning player, we recommend visiting our "[https://rs.runescape.com/news/19750-everything-you-need-to-know-about-returning-to-runescape Everything You Need To Know about Returning to RuneScape]" blog for a more general overview of today's main updates: The Remastered Journey and the Adventure Guide. To find out more about broader news for RuneScape this week, check out our [https://rs.runescape.com/news/19734-december-2nd-general-news third dedicated blog for that here.]''
+</div>
+</div>
+
+{{UB|General|header=3}}
+* Added in-game character selection for Jagex Accounts on mobile.
+* Please note that you may need to log-out and back into your Jagex Account again in order to take advantage of these changes.
+* Clickbox improvements
+* Improved clickboxes across the game and increased the picking radius on desktop
+* Improved the clickboxes for small objects to make them easier to interact with.
+* Decommissioned Daily Challenges.
+* For more information on this change, [https://secure.runescape.com/m=news/return-to-runescape-december-2nd-preview-round-up-3#daily please visit this blog.]
+* Smoother movement
+* Improved player follow movements to ensure routing doesn't break and prevent a delay when first starting to follow
+* Improved the ability to interact with items in your backpack while moving around the world
+* Movement abilities will move you in the direction you are facing more consistently
+* Interface Scaling
+* Improved interface scaling to draw the interface at a higher resolution instead of upscaling to ensure smoother text and graphics at different levels of zoom
+* Minimap now draws at a constant size regardless of interface scaling setting, but can be zoomed in/out
+
+{{UB|Tutorial Island|header=3}}
+* Converted Tutorial Island into a quest
+* Tutorial Island is now a quest, Learning the Ropes, with a full quest journal
+* The quest is completed upon arrival in Lumbridge
+* The quest tutor now tutorialises quest journals
+* Rewrote Tutorial Island dialogue
+* Updated dialogue across the tutorial's instructors, drawing inspiration from Old School RuneScape
+* Dialogue is more light-hearted, warm and inviting
+* Slimmed down some sections to improve tutorial flow
+* Converted Tutorial Island into a shared multiplayer experience
+* Tutorial Island now takes place in a public environment, where you can see other players
+* Made several other changes to accommodate this, such as flow tweaks and adding new resource nodes and enemy NPC's
+* Introduced Ranged combat tutorial
+* Vannaka now tutorializes ranged combat
+* Introduced Magic combat tutorial
+* Terrova now tutorializes magic combat and runes
+* Introduced two level-ups
+* The player will receive a level up in cooking and defence from following the core flow of the tutorial
+* Reordered the survival section
+* Players now catch shrimp first, followed by chopping a tree and then lighting a fire.
+* Improve skilling interactions
+* Catching fish and chopping trees take several game cycles rather than completing instantly, more closely matching normal gameplay
+* Removed forced shrimp burning
+* The player no longer burns the first shrimp they cook, it always succeeds
+* Simplified the bread-making tutorial
+* Lev now provides a filled bucket of water, eliminating the step where you fill the bucket from the sink
+* Improved tutorial progression safeguards
+* Players are now prevented from dropping, destroying or emptying objects necessary for progression, in most cases
+* Improved tutorial prompts
+* Intrusive info boxes have been replaced with more organic messaging.
+* Improved Prayer tutorial
+* Added a tutorial step where the player needs to pray at an altar to recharge their prayer points
+* Immersion Improvements
+* Updated tutor names
+* The Mining and Smithing tutor is now a dwarf
+* The Financial Advisor is now a gnome
+* Added critter NPCs
+* Added flavourful examine text
+
+* Visual Improvements
+
+* Environment and lighting has been overhauled
+* Human NPCs have been visually updated
+* Rats have been visually updated
+
+* Audio Improvements
+
+* Updated environmental sound emitters
+* Full audio pass
+
+* Elvarg Cutscene
+
+* Added a cutscene to the end of the tutorial where Elvarg makes an appearance!
+
+* Tutorial Resetting
+
+* Players who have been lapsed for more than a month, who are mid tutorial, will have their tutorial progress reset upon returning
+
+{{UB|Character Create|header=3}}
+* Changed default character appearance
+* New characters use a more familiar classic RuneScape appearance by default.
+* Updated clothing options
+* Updated available clothing pieces to the basic clothing that was visually updated with the Avatar Update.
+* Updated background
+* Updated background to remove black space and visually appear fit for purpose.
+* Updated icons
+* Updated icons across all options to be reflective of how they actually look.
+
+{{UB|Interface and Settings|header=3}}
+* Made Classic mode the default interface
+* Applied Classic mode as the default interface for the new-player experience
+* Added activity tracker to Classic mode
+* Integrated activity tracking with the Classic interface and Adventure Guide
+* Added all five action bars to Classic mode
+* All five action bars are accessible in Classic mode. Additional bars are disabled by default and can be independently enabled through Settings → Combat → Action Bar
+* Refreshed Classic interface layout
+* Adjusted overlapping elements, including boss health bars, Necromancy ritual information, XP popups, Slayer counters and RuneMetrics
+* Improved the default ribbon
+* Combined similar windows together, such as social ones in Classic mode
+* Reorganised parent tabs
+* My Examine and RuneMetrics configuration into Settings, and renamed Beasts to Bestiary. Calendar, quests, skills, minigames, beasts, achievements, loadout, group ironman are now accessible from more contextual homes
+* Removed redundant interface parents
+* Removed obsolete parent interfaces as part of the navigation reorganisation. Includes Social and Hero
+* Powers and RuneMetrics only accessible on mobile
+* Improved interface scaling
+* Embedded the loot window
+* Embedded the loot window into the drops child interface, so it can be always open and avoids awkward closing/opening
+* Applied updated defaults to returning players
+* Improved settings UX and action bar bindings
+* Refined settings organisation, action bar bindings and interface behaviour
+* Action bars can be viewed, edited and shared directly in settings
+* Renamed Edit Layout Mode to Edit Interface Layout
+* Introduced a character summary panel
+* Designed a panel containing collection progress, quests, achievements, total level, combat level, total XP and time played
+* Replaced tombstone UI
+* Added master volume slider
+* Added a 'Master Volume' slider in the audio settings
+
+{{UB|Skilling|header=3}}
+* Skillguide Improvements
+* Added landing pages for each skill, which give an overview of what the skill is, how to train it, and equipment needed
+* Overhauled formatting and data for skillguide entries, with requirements now crossing out when met, locations listed consistently, and unnecessary entries removed or combined
+* Various formatting improvements
+* Added search bar that filters options within the selected skill
+* Tool Belt Improvements
+* New players are now required to add most tools to the tool belt rather than them being automatically added
+* Tutorial Island now physically gives tools to players
+* Added removal support for most tools, including tiered pickaxes and hatchets
+* Dungeoneering tools can be purchased from the Smuggler, added to the Toolbelt and removed, rather than being automatically available
+* Converted the incense burner to a physical object and added it to various general stores
+* Made the watch, chart and sextant obtainable from Zaida
+* Added a Mining stamina tutorial
+* Added a tutorial when stamina is unlocked at level 15 Mining
+* Added a level 10 requirement to discover Shooting Stars
+* Improved Mining Prospect interaction
+* Allowed Prospect to be used from a distance instead of requiring players to stand next to the rock.
+* Smithing interface improvements
+* Added a locked recipe filter
+* Will now only show the bronze bar and bronze dagger in the interface on Tutorial Island
+* Improved Smithing heat messaging
+* Removed heat number info box when using a forge
+* Added an equipment upgrade tutorial
+* Added tutorial when the first equipment upgrade is unlocked at level 10 Smithing
+* Added a furnace to Varrock smithy
+* Removed the Edgeville furnace achievement requirement
+* Players no longer need to complete the easy Varrock achievements before using the furnace
+* Increased basic log chop success rates
+* Removed the Firemaking burn-hand mechanic
+* Removed the low-level mechanic that occasionally interrupts lighting logs
+* Separated fishing spots by fishing method
+* Separated out fishing spots per method:
+* Bait
+* Net
+* Lure
+* Cage
+* Harpoon
+
+* Added Survey op to fishing spots
+
+* Players can inspect fishing spots to see available fish, level requirements, bait and other potential catches
+
+* Updated fishing animations
+
+* Added custom catch animation to bait spots
+
+* Rebalanced early-game fishing catch rates
+
+* Improved catch rates for Crayfish, Shrimp, Sardine, Herring, Mackerel and Cod
+* Improved XP rates for Crayfish/Shrimp/Mackerel and Cod
+
+{| class="wikitable"
+|-
+! Fish
+! Level
+! Current
+! High
+! Increase To catch rate
+|-
+| Crayfish
+| 1
+| 48/256
+| 64/256
+| 7.25%
+|-
+| Shrimp
+| 1
+| 48/256
+| 64/256
+| 7.25%
+|-
+| Sardine
+| 5
+| 24/192
+| 48/192
+| 8.33%
+|-
+| Mackerel
+| 16
+| 5/65
+| 46/65
+| 11.48%
+|-
+| Cod
+| 23
+| 4/55
+| 8/55
+| 1.22%
+|}
+* Added a Cooking range to Draynor
+* Added Cooking range map icons to Wendlewick and Edgeville
+* Increased early-game Cooking success rates
+* Reduced burn rates for beef, shrimp, crayfish, chicken, rabbit, anchovies, sardine, herring, and mackerel
+* Added a Make-X interface for planting seeds
+* Added left-click 'Plant' op to weeded Farming patches that open a make-X menu with all possible seeds to plant
+* Removed the 'Guide' op on Farming patches
+* Added growth information to Farming patches
+* Updated the 'Inspect' op on Farming patches to show estimated growth time alongside patch information, compost and watering details
+* Re-formatted the information for parity with other skilling node inspects
+* Rebalanced birdhouse experience
+* Improved Hunter XP from birdhouses
+
+{| class="wikitable"
+|-
+! Birdhouse
+! Level
+! Old Xp
+! New Xp
+|-
+| Regular
+| 5
+| 18
+| 35
+|-
+| Oak
+| 11
+| 35
+| 85
+|-
+| Willow
+| 21
+| 70
+| 188
+|-
+| Teak
+| 31
+| 155
+| 258
+|-
+| Maple
+| 41
+| 235
+| 355
+|-
+| Acadia
+| 51
+| 335
+| 495
+|-
+| Mahogany
+| 61
+| 485
+| 675
+|-
+| Yew
+| 71
+| 605
+| 888
+|-
+| Magic
+| 81
+| 745
+| 1190
+|-
+| Elder
+| 91
+| 950
+| 1688
+|-
+| Eternal magic
+| 101
+| 1,255
+| 2250
+|}
+* Re-tiered crafted Ranged armour
+* Updated Crafting levels and XP requirements for early-game Craftable Ranged sets, aligning all pieces in a set to the same Crafting level:
+* Soft leather - All level 1 to craft
+* Hard leather - All level 10 to craft
+* Studded leather - All level 20 to craft
+* Snakeskin - All level 30 to craft
+* Carapace - Moved from a Ranged to a Magic armour
+* Re-tiered crafted Magic armour
+* Updated Crafting levels and XP requirements for early-game Craftable Magic sets, aligning all pieces in a set to the same Crafting level:
+* Wizard - All level 1 to craft
+* Imphide - All level 10 to craft
+* Spidersilk - All level 20 to craft
+* Batwing - All level 30 to craft
+* Carapace - All level 40 to craft & moved from a Ranged to a Magic armour
+* Mystic - All level 50 to craft
+* Splitbark - All level 60 to craft/purchase & moved from T40 armour to T60
+* Increased leather armour material costs
+* Standardised requirements to one leather for gloves and boots, two for hats and bottoms, three for tops and four for shields
+* Improved tanning requirements and information
+* Standardised hide tanning to level 1 Crafting while displaying the requirements needed to craft equipment from different hides
+* Standardised skilling requirement messages
+* Increased time between Mining low-tool messaging from 2 → 5 minutes
+* Added messaging when using a tool 20+ tiers lower than the current node for Archaeology and Woodcutting
+* Improved log interaction menus
+* Converted logs 'Craft' op to open the make-X menu
+* Moved log incense sticks make-X menu into the 'Craft' op menu
+* Added right-click 'Add to bonfire' op
+* Revamped Skill Tutors
+* General:
+* Skill tutor dialogue has been overhauled, to provide better information about the skills to newer players
+* Specific Tutors:
+* Mess Sergeant Ramsey has been renamed Cook Ramsey, and moved to the Blue Moon Inn kitchen
+* Chaplain Sarah has been renamed Sister Sarah, and moved to the Lumbridge Church
+* Tobias Bronzearms has been moved to the Lumbridge smithy, and now instructs the player on both Mining and Smithing
+* Nicholas Angle has been moved to the Lumbridge docks
+* Head Farmer Jones has been moved to the farming patch south of Falador
+* Ellis the tanner in Al Kharid is now the crafting skill tutor
+* Lowe in Varrock is now the Fletching skill tutor
+* A new Runecrafting tutor, Roark Runeweaver, has been added to each of the four elemental rune altars (water, air, fire earth)
+
+* He can teleport players to the rune essence mine
+* If a player has not yet obtained the required talisman, he can explain how to obtain them
+
+* Added movement ability tutorials
+
+* Added tutorials for Surge at level 5 Agility, Escape at level 6 and Dive at level 30
+
+* Converted the Archaeology tutorial into a quest
+
+* Created a new quest, Archaeology 101, that wraps the Archaeology tutorial
+
+* Added a Prayer offering tutorial
+
+* Added a tutorial about offering bones to altars, when first burying a bone after Tutorial Island
+
+* Removed Rune Essence Mine instancing
+* Thieving Balance Changes
+
+* Pickpocketing NPCs XP has been rebalanced. For more information on why this change has been implemented, please visit our [https://secure.runescape.com/m=news/return-to-runescape-december-2nd-preview-round-up-3#thieving PREVIOUS BLOG].
+
+{| class="wikitable"
+|-
+! NPC
+! Before XP
+! After XP
+|-
+| Man
+| 8.0
+| 5.5
+|-
+| Pompous merchant
+| 8.0
+| 5.5
+|-
+| Gullible tourist
+| 29.5
+| 37.1
+|-
+| Farmer
+| 14.5
+| 8.9
+|-
+| H.A.M. follower
+| 22.2
+| 10.8
+|-
+| Warrior
+| 26.0
+| 14.6
+|-
+| Desert phoenix
+| 26.0
+| 14.6
+|-
+| Rogue
+| 12.0
+| 17.2
+|-
+| Cave Goblin
+| 40.0
+| 19.6
+|-
+| Master farmer
+| 43.0
+| 19.5
+|-
+| Guard
+| 46.8
+| 22.3
+|-
+| Druid (Garden of Kharid)
+| 58.0
+| 23.9
+|-
+| Fremennik
+| 65.0
+| 29.5
+|-
+| Brigand
+| 65.0
+| 29.5
+|-
+| Menaphos marketeer
+| 66.6
+| 30.9
+|-
+| Trainee archaeologist
+| 75.0
+| 35.7
+|-
+| Desert bandit
+| 79.4
+| 40.8
+|-
+| Knight
+| 84.3
+| 43.7
+|-
+| Bandit (Pollnivneach)
+| 84.3
+| 43.7
+|-
+| Rogue enforcer
+| 35.0
+| 53.6
+|-
+| Wizards' Tower mage
+| 94.5
+| 56.5
+|-
+| Watchman
+| 96.2
+| 57.9
+|-
+| Thug
+| 96.2
+| 57.9
+|-
+| Paladin
+| 106.2
+| 66.6
+|-
+| Gnome
+| 138.8
+| 87.2
+|-
+| Archaeologist
+| 168.0
+| 94.8
+|-
+| Hero
+| 191.3
+| 107.8
+|-
+| Desert druid (high level)
+| 194.2
+| 111.4
+|-
+| Elf
+| 247.3
+| 128.4
+|-
+| Waiko islander
+| 40.5
+| 129.3
+|-
+| Cyclops
+| 40.5
+| 137.4
+|-
+| Dwarf trader
+| 389.5
+| 145.4
+|-
+| Iorwerth elf
+| 125.0
+| 151.4
+|-
+| Ithell elf
+| 130.0
+| 157.5
+|-
+| Rogue captain
+| 125.0
+| 157.5
+|-
+| Cadarn elf
+| 135.0
+| 163.5
+|-
+| Amlodd elf
+| 140.0
+| 169.5
+|-
+| Trahaearn elf
+| 145.0
+| 175.6
+|-
+| Hefin elf
+| 150.0
+| 181.6
+|-
+| Crwys elf
+| 155.0
+| 187.6
+|-
+| Meilyr elf
+| 170.0
+| 193.7
+|-
+| Vyrewatch
+| 422.0
+| 205.7
+|-
+| Goebie
+| 441.0
+| 206.9
+|-
+| Menaphos market guard
+| 462.0
+| 218.4
+|-
+| Wizards' Tower archmage
+| 483.0
+| 241.9
+|-
+| Professor archaeologist
+| 493.5
+| 247.7
+|-
+| TzHaar-Hur
+| 504.0
+| 272.1
+|-
+| Fairy
+| 525.0
+| 277.0
+|-
+| Vyrelord
+| 577.5
+| 314.3
+|}
+* You now require level 48 Thieving to pickpocket the Gullibile Tourist
+
+{{UB|Combat|header=3}}
+* Made attacking NPCs the default left-click action
+* Introduced automatic action bar setup
+* Auto setup action bars updated to take into account the most optimal revolution bar at each tier.
+* Prevented automatic action bar setup from removing abilities at the end of the bar
+* Auto setup action bars removed abilities at the end of the bar to prevent abilities from being removed when the player did not intend it.
+* Added advanced combat tutorials
+* Introduced additional guidance for deeper combat systems.
+* Improved equipment tier tooltips
+* Updated equipment tooltips to show normalised damage values e.g. comparing two one handed rune weapons will show them with the same damage.
+* Rearranged the order equipment tooltips draw in.
+* Equipment tooltips now state their level requirements to equip.
+* Equipment tooltips now more consistently state their damage/armor/accuracy tiers.
+* Updated milestone cape stats
+* Added hybrid damage bonuses to bring milestone capes in line with similar equipment
+* Re-tiered Slayer Master requirements
+* Added a 40 Combat requirement to Turael/Spria, with three points per task
+* Added a 110 Combat and 75 Slayer requirement to the Raptor to 110 Combat and 75 Slayer
+* Overhauled Turael/Spria's task list
+* Removed ghosts from Jacquelyn's Slayer assignments
+* Rebalanced level 1–30 enemy statistics
+* Increased stats for select undead monsters, and dark wizards
+* Rebalanced level 1–30 enemy drops
+* Revised low-level drop tables, including herb seed availability and goblin rewards.
+* Added Dark Wizard aggression
+* Added Lumbridge Catacombs enemy aggression
+* Increased number of bears in Highweald Forest
+* Removed the Regenerate ability.
+* Regenerate was often seen as a weak skill that could negatively affect players who opted into having it turned on by default as the adrenaline it consumed was often better used to end fights faster, this coupled with the improvements to combat such base health regen functioning in combat, more style focused healing options and food being more useful as a healing tool we felt it was best to remove this ability.
+* Removed Special Attack from the Constitution Skill Guide
+* Moved Bloodlust's unlock to level 18 Attack
+
+* Updated the ability unlock and tutorial timing to introduce Bloodlust alongside Rend rather than Assault at level 3.
+
+* Updated One Piercing Note combat abilities
+
+* Increased Devotion's Defence requirement to level 37, Devotion has no real use whilst you don't have access to protection prayers. Moved to 37 to coincide with the first unlock, makes the unlock of protections more meaningful
+* Increased Sacrifice's Constitution requirement to level 55 - Sacrifice has historically seen low usage compared to other abilities. Moving its unlock requirement to Constitution level 55 places it later in player progression, where higher damage output allows players to make better use of both its healing effect and its potential double-heal bonus.
+* Removed Transfigure - Transfigure has long been one of the least-used abilities in combat, with very limited practical applications. So as part of our ongoing effort to simplify combat and align abilities with our core design principles, We removed Transfigure.
+
+* Made Gudrik's starter equipment cosmetic-only, this equipment was potent and free to acquire which undermined very early progression.
+
+* Updated the following items from Gudrik to be cosmetic-only/level 1 weapon stats:
+
+* Pathfinder armour
+* Ring of Potency
+* Keenblade
+* Quickbow
+* Mindspike
+
+* Added drape capes to Lumbridge drop tables
+
+* Added Arrowstorm, Bladestorm and Spellstorm drapes to Lumbridge Catacomb enemy drops
+
+* Relocated Jacquelyn to Lumbridge Market
+* Simplified Slayer task dialogue
+
+* Added more options to ask about current task directly from Slayer Masters, rather than only once you immediately receive the task
+* Ensure you jump straight into asking about a new Slayer Master when meeting them for the first time
+* Removed auto-giving the Slayer log if not owned
+
+* Renamed corpse enemies to zombies
+
+* Updated corpse archers, corpse mages, corpse spiders and crawling corpse torsos to use zombie instead of corpse
+
+* Reduced repetitive combat messages
+
+* Updated messaging when attempting to trigger Ranged or Magic abilities without ammo to be less spammy
+
+* Improved the transition into Lumbridge Catacombs
+
+* Players now enter the Catacombs directly following The Blood Pact rather than having to click multiple objects to get there
+
+* Swapped required levels for Freedom and Anticipation
+
+* Freedom is now level 3 Defence, and Anticipation is now level 34 Defence
+* This gives newer players a way to react to stuns as they learn combat, before introducing an ability that rewards predicting and preventing them.
+
+* Ability Queueing bugfixes
+
+* Fixed an issue where queued abilities wouldn’t fire against new targets.
+* Fixed an issue where queued abilities wouldn’t fire when target cycling.
+* Fixed an issue where target cycling whilst approaching a target with a queued ability would stop the player from moving.
+* Fixed an issue where some actionbar binds wouldn’t fire in specific circumstances, such as herblore bombs being placed next to the intercept spell.
+
+* Introduced Auto Revolution as the default combat mode for new players.
+
+* Provides a dedicated ability bar that automatically selects and orders abilities based on the player’s weapon, combat level and ability unlocks. Players can choose Single-target or Multi-target presets, with the bar updating as they progress. Existing saved bars are preserved, and players can switch to standard Revolution whenever they want to customise their ability order.
+
+{{UB|Quests & Cutscenes|header=3}}
+* The Blood Pact
+* Rewrote much of the dialogue to reduce excessive text and tutorial elements
+* Rebalanced the combat encounters
+* Equipment gained in the quest now require runes and arrows
+* Added a new Dragith Nurn encounter featuring Necromancy mechanics
+* Visual updates to the three cultists, Ilona, Dragith Nurn and the Lumbridge Catacombs
+* Cook's Assistant
+* Updated dialogue
+* Reworked cook dialogue tree
+* Improved blue box highlighting
+* The Restless Ghost
+* Updated dialogue
+* Reworked Father Aereck's dialogue
+* Improved blue box highlighting
+* Added a skull pickup animation and converted the skull rock to a non-interactable multi-loc outside of necessary interaction states
+* Sheep Shearer
+* Added a spinning wheel to Fred's house
+* The full 2,000-coin reward is now awarded on completion, without needing to speak to Fred a second time
+* Imp Catcher
+* Updated dialogue
+* Visually updated the imps
+* Refreshed the final cutscene
+* Added imposter map squares to the air altar instance.
+* Shield of Arrav
+* Updated dialogue
+* Improved the flow of the quest
+* Added missing quest journal steps
+* Can now combine the shield halves using their primary interaction
+* Gertrude's Cat
+* Updated dialogue
+* Made relevant item interactions more intuitive
+* Updated the cutscene to work better with widescreen displays
+* Visual update to fluffs
+* Updated the following Quest cutscenes to work better with widescreen displays
+* Goblin Diplomacy
+* Gunnar's Ground
+* Rune Mysteries
+* Rune Memories
+* Druidic Ritual
+* Wolf Whistle
+* In Search Of The Myreque
+* One Piercing Note
+* Priest in Peril
+* Large-scale dialogue rewrite, based on Old School RuneScape's rewrite of the quest
+* Made interacting with Drezel easier while he's in the cell
+* Added an additional clue for where to obtain the iron key
+* Myths of the White Lands
+* You can now use the megaphone without needing to inspect the wall or encounter the yeti first
+* After picking up the stones, there is an option to immediately return to the front of the cave
+* Simplified the quest journal
+* Visually updated the snow imps and land of snow
+
+* Demon Slayer
+
+* New level 12 Attack requirement
+* Silverlight is now equivalent to an iron longsword +2
+
+* Now requires 12 attack to wield
+
+* Rebalanced rewards
+* Rebalanced combat encounters
+* Updated dialogue and guidance
+* Visually updated the Silverlight Crypt and Zamorakian Dungeon
+
+* Delrith quest boss fight
+
+* Updated Delrith with a Greater Demon model
+* Delrith now utilizes a boss healthbar
+* Rebalanced Delrith's stats to make the encounter more challenging
+* Added clearer telegraphing for Delrith's invulnerability mechanic
+
+* Vampyre Slayer
+
+* New 10 quest point requirement
+* Updated dialogue
+* Added a warning when attempting to enter the crypt without all of the required vampyre slaying tools
+
+* Count Draynor quest boss fight
+
+* Visually updated Count Draynor
+* Count Draynor now utilizes a boss healthbar
+* Count Draynor has rebalanced stats, new abilities, and multiple phases
+
+* Dragon Slayer
+
+* Updated dialogue
+* Improved the Oracle's riddle
+* Overhauled Melzar's combat encounter
+* Remade the cutscenes
+* Visual updates to the Melzar's Maze basement, Elvar's lair, and Crandor
+
+* Elvarg boss fight
+
+* Remastered Elvarg's model
+* Elvarg now utilizes a boss healthbar
+* Elvarg now uses a more complex attack pattern, incorporating various new mechanics
+* Rebalanced the fight so that Elvarg remains appropriately challenging
+
+* Lumbridge Church cutscene
+
+* Updated the cutscene that plays when interacting with the organ in the Lumbridge Church to work better with widescreen displays and improved the cutscenes visuals
+
+* Miscellaneous quest changes
+
+* Eclipse of the Heart is now classified as a 'Grandmaster' quest
+* Desert Treasure: You no longer break your lockpick if you fail at opening the secure chest.
+* Desert Treasure: Traps in the Jaldraocht Pyramid now have a failure rate appropriate to the quest's level requirements.
+* The Havenhythe Quests are now classified as Ambiguous rather than Age of Chaos
+* Minor typos fixes in Wanted!, The Feud, Extinction, Family Crest, Ritual of the Mahjarrat
+* Evil Dave's Big Day Out: Removed out-of-character post quest dialogue for Saradomin
+* Curse of the Black Stone: dialogue and punctuation improvements
+* Carnillean Rising: Some examines updated
+* Lunar Diplomacy: When asking the Oneiromancer about Lunar gear, the dialogue tree is now less awkward to navigate
+* New Foundations: The quest start point is now an NPC, rather than a floating quest icon
+* Vessel of the Harbinger: If you talk to Frank in Death's office about Vessel of the Harbinger, he now has a chathead
+* While Guthix Sleeps: A post-quest encounter with Xenia has been moved from Falador park to the bridge to the White Knight's castle
+
+{{UB|Other|header=3}}
+* Open Lodestone while Mining
+* Can now open the lodestone interface while mining
+* Burthorpe and Taverley Declutter
+* Removed the skill banners
+* Removed boats to Lumbridge and Daemonheim
+* Removed the potato patch and spinning wheels
+* Distributed skill tutors across F2P game world
+* Removed sixth age references
+* Removed remaining tutorial-style dialogue
+* Significantly reduced the number of rabbits
+* Updated dwarven army axe
+* Wielding the axe, or having it in your inventory, no longer grants an additional 3 experience in a variety of skilling actions
+* Gathering wooden knots when woodcutting and uncut lapis lazuli gems when mining no longer grants extra experience
+* Reduced the chance of gathering wooden knots and uncut lapis lazuli gems to 1 in 20
+* Improved Grand Exchange tutorialisation
+* Renamed Brugsen Bursen to Brugsen Bursen the Grand Exchange Tutor
+* Removed the redundant Grand Exchange Tutor NPC
+* Updated Guide Price content
+* May's Quest Caravan and its Quest Point store are being removed, with rewards now unlocking automatically as you reach certain Quest Point milestones.
+
+{| class="wikitable"|-
+! Quest Points
+! Reward
+|-
+| 35 QP
+| The Adventurer title
+|-
+| 50 QP
+| Vanquish (Cosmetic Override)
+|-
+| 100 QP
+| Armour of Trials (Cosmetic Override)
+|-
+| 150 QP
+| Lorehound Pet
+|-
+| 200 QP
+| Ring of Quests
+|}
+* Quest Dice have been removed, with no replacement rewards.
+* Vanquish & Armour of Trials are now both cosmetic-only rewards.
+* They retain their existing appearances, but their combat stats and special effects against quest bosses are removed.
+* The Lorehound pet remains available but its functional benefits are removed.
+* The increased lore drop chance will now be permanently active for everyone, While the increased area loot range and free item claims are removed.
+* Quest Item Storage has moved into Diango's Item Reclaim system, where you'll be able to access it without any requirements.
+* The Bank Chest & Quest Portal have been removed alongside the Caravan.
+* May herself has been relocated to the western side of the Grand Exchange
+* Updated set dressing to feel more grounded
+
+* Relocated Zaida to south-west of the Grand Exchange
+
+* Updated set dressing to feel more grounded
+
+* Relocated Nastroth to Gunnarsgrunn
+* Renamed musicians to bards
+* Improved town criers
+
+* Town crier dialogue has been updated to be more immersive, no longer referencing player moderators and RuneScape
+* Added a town crier to Lumbridge
+* Moved some town criers to more central locations
+
+* Changed 'Gunnarsgrunn' to 'Barbarian Village' in quest dialogue, when Gunnar's Ground is not completed
+
+* Quests that mentioned 'Gunnarsgrunn', such as New Foundations, now call it Barbarian Village if Gunnar's Ground has not been completed yet, to match what it is called on the world map
+
+* Converted Aggie's dye purchasing to a Make-X interface
+
+* Replaced dialogue-based dye purchasing with an interface similar to hide tanning
+
+* Added interactive combat dummies to Varrock
+
+* Added combat dummies back to combat training building in Varrock
+
+* Added a level 7 Magic requirement to Mage Training Arena
+* Improved Circus entry and exit
+
+* Added confirmation before entering the Circus
+* Added exit interaction to exit locs in the Circus
+
+* Made druids interactable
+
+* Druids and druidesses in Taverley can be attacked and drop loot
+
+* Removed security books from general stores
+* Removed event noticeboards
+
+* Cleaned up some event noticeboards that had not been removed earlier in 2026
+* Noticeboards no longer spawn when a holiday event starts
+
+* Removed the ability to obtain herald capes, they were removed to help streamline early-game goals as they conflicted with Adventure Guide whilst also being quite outdated.
+
+* Heralds of Lumbridge, Falador, and Varrock have been removed
+* Existing herald capes can now be reclaimed from Diango and customised via the cape directly
+
+* Added new cosmetic rewards
+
+* Added Chef title to Cook's Assistant
+* Added Count Draynor's cape cosmetic to Vampyre Slayer
+* Added Elvarg pet to Dragon Slayer
+
+* Modernised pet cat interactions
+
+* Moved pick up op to below talk to
+* Added options to feed cat without directly using food or drink on it
+
+* Increased messaging visibility when attempting to enter rune altars without the talisman
+* Improved world immersion
+
+* Added flavour NPC’s across Lumbridge, Varrock, Burthorpe and the dwarven mines
+* Added seagulls to Port Sarim and crows to Draynor Village and Draynor Manor
+* Added a log bench by the duck pond near Lumbridge
+
+* Centralised base outfit customisation
+
+* Added shoe customisation to Thessalia in Varrock
+
+* Replaced the Customisations tutorial
+
+* Introduced a replayable tutorial accessible through the Help button.
+
+* Updated God Statues cutscene view
+
+* Updated the cutscene to work better with widescreen displays
+
+* World map improvements
+
+* Added detailed agility course icons which display course name and level
+* Added Transport links, and rolled these out to the Draynor hub, Mazcab and Zolarea.
+* Rolled out detailed hunter area icons which display catches and level
+* Added detailed minigame and D&D icons which display name, information, and rewards
+* Removed unnecessary map icons such as skill training icons
+
+* Lodestone unlock cutscenes
+
+* Improved the lodestone unlock cutscenes
+* Reduced the length of the lodestone unlock cutscenes
+* Removed the 'Info' op from all lodestones
+
+* Brawling Gloves no longer available
+* Brawling gloves have been removed from all drop tables
+* Any owned brawling gloves will continue to work as normal
+
+{{UB|Art}}
+
+{{UB|Character|header=3}}
+* Metal Armours
+* Graphically remastered bronze, iron, steel, mithril, adamant and rune armour sets:
+* Gloves
+* Boots
+* Full helm
+* Med helm
+* Platebody
+* Chainbody
+* Platelegs
+* Plateskirt
+* Count Draynor
+* Graphically remastered, using new avatar model and clothing
+* Blood Pact Trio
+* Graphically remastered Kayle, Caitlin, and Reese, using new avatar models and clothing
+* Dragith Nurn
+* Graphically remastered using new skeleton model and clothing
+* Restless Ghost
+* Graphically remastered using new ghostly texture and clothing
+* Tutorial Island Instructors
+* Graphically updated Reginald, Brynna, Lev, Arthur, Brace, Terrova, Iroh, and the banker, using new avatar models and clothing
+* Bats
+* Graphically updated all bats across the game to use the modern bat model
+* Imps
+* Graphically updated most red imps across the game to use the modern red imp model
+* Lumbridge Catacomb Rats
+* Graphically updated rats in the Lumbridge Catacombs to use the modern giant rat model
+* Lesser Demons
+* Graphically updated most lesser demons across the game
+* Goblins
+* Graphically updated most goblins across the game
+* Skeletons
+* Graphically updated most skeletons across the game to use the modern skeleton model
+* Zombies
+* Graphically updated early-game zombies to use the modern zombie model
+* Elvarg
+* Graphically updated Elvarg
+
+{{UB|Environment|header=3}}
+* Tutorial Island
+* Updated terrain and cliff geometry
+* Updated lighting
+* Updated building kits
+* Replaced props and trees
+* Updated ponds, rivers and waterfall
+* Added foliage and critters
+* Tree Updates
+* Remastered Yew, Maple and Mahogany trees
+* Seers' Village
+* Updated building kits
+* Updated lighting
+* Updated terrain materials in selected areas
+* Camelot
+* Updated terrain materials
+* Updated building kit
+* Removed three front fountains and replaced them with a boulder
+* Updated lighting
+* Sinclair Mansion
+* Updated building kit
+* Updated lighting
+* Keep Le Faye
+* Updated building kit
+* Updated interior terrain materials
+* Updated exterior props
+* Updated lighting
+* Sorcerer's Tower
+* Updated building kit
+* Updated interior flooring
+* Draynor Manor
+* Updated building kit
+* Updated interior terrain materials
+* Updated lighting
+* Draynor Manor Basement
+* Updated terrain materials
+* Updated lighting
+* Updated wall kits
+* Updated props
+* Draynor Sewers
+* Updated terrain materials
+* Updated lighting
+* Updated walls
+* Count Draynor's Basement
+* Updated terrain materials
+* Updated lighting
+* Updated wall kits
+* Updated props
+* Lumbridge Castle Basement
+* Updated wall kits
+* Updated lighting
+* Updated props
+* Updated terrain materials
+* Lumbridge Catacombs
+* Updated terrain materials
+* Updated lighting
+* Updated wall kits
+* Thieves' Guild
+* Updated terrain materials
+* Updated lighting
+* Updated wall kits
+* Updated props
+
+* Blue Moon Inn Basement
+
+* Updated terrain materials
+* Updated lighting
+
+* Delrith Basement
+
+* Updated terrain materials
+* Updated lighting
+
+* Silverlight Basement
+
+* Updated terrain materials
+* Updated lighting
+
+* Phoenix Gang Hideout
+
+* Updated terrain materials
+* Updated lighting
+
+* Melzar's Maze Basement
+
+* Updated terrain materials
+* Updated lighting
+
+* Elvarg's Lair
+
+* Updated terrain materials
+* Updated lighting
+* Updated wall kits
+* Updated props
+
+* Crandor
+
+* Updated lighting
+* Updated skydome with stormy clouds
+* Added rainfall effects throughout the island
+
+* Desert Cliff Set
+
+* Updated cliff kit to match surrounding terrain
+* Improved dirt material blending
+
+* Troll Stronghold
+
+* Updated terrain materials
+* Updated wall materials
+* Updated lighting
+
+* Trollheim
+
+* Updated lighting
+* Updated terrain materials
+* Retextured cliff tops to improve terrain blending
+* Replaced outdated rubble and grass models
+
+* Sabbot's Cave
+
+* Updated terrain materials
+* Updated lighting
+
+* Paterdomus Mausoleum
+
+* Updated lighting
+
+* Taverley Troll Cave
+
+* Updated terrain materials
+* Updated lighting
+* Updated wall kits
+
+* Nature Grotto
+
+* Updated terrain materials
+* Updated lighting
+* Retextured wall kits
+
+* Land of Snow
+
+* Updated trees
+* Updated interior and exterior terrain materials
+* Updated interior and exterior lighting
+* Updated ice sheets with newer versions
+
+* Morytania Overground
+
+* Updated terrain materials
+* Updated lighting
+* Updated fairy ring models
+* Updated swamp mushroom models
+* Updated furniture models in Netty's cabin
+
+* Morytania Underground
+
+* Updated terrain materials
+* Updated lighting across Canifis Underground, Werewolf Agility Course, Fenkenstrain's Basement, Myreque Hideout and other underground areas
+
+* Kandarin and Feldip Hills
+
+* Updated terrain materials
+* Updated lighting
+
+* Rune Essence Mine
+
+* Updated terrain materials
+* Updated lighting
+* Updated cliff kits
+* Retextured rune essence stones
+* Updated props
+* Added snowy skybox and weather effects
+* Added snowdrifts and snow-covered trees
+
+* Dwarven Mines
+
+* Updated terrain materials
+* Updated lighting
+
+* Hetty and Betty's Basements
+
+* Updated terrain materials
+* Updated lighting
+* Updated wall kits
+
+* Elemental Rune Altars
+
+* Complete area overhaul - Air Altar, Earth Altar, Water Altar, Fire Altar
+
+* Water Reflectivity
+
+* Improved overly-reflective water materials, reducing sun brightness on the water for increased visibility
+
+* Material Improvements
+
+* Additional detail added to flat-looking materials:
+
+* Mud
+* Wilderness terrain
+* Rocks
+* Mining rocks
+* Runecrafting altars
+
+{{UB|UI|header=3}}
+* Ribbon and Parent Icons
+* Upscale pass over ribbon and parent icons to visually increase icon fidelity with engine UI scaling work
+* Quest Completion Graphics
+* Graphically remastered quest complete scroll
+* Books Interface
+* Graphically remastered book graphics
+* Character Create Background
+
+{{UB|Engine|header=3}}
+* Camera Improvements
+* Camera will no longer pitch upwards when moving between levels and teleporting
+* Reduced 'deadclick' action occurrences across a number of skilling systems.
+* Headbars will now scale correctly
+* Fixed an issue where clicking to move away during certain activities could be ignored.
+* Fixed NPC headbars losing their rounded edges as they depleted.
+* Fixed Surge and Escape using an incorrect direction when targeting NPCs.
+* Fixed unexpected camera tilting when changing floors or teleporting between areas.
+* Fixed world map labels turning black when hovered over at certain zoom levels.
+* Fixed Plugin Hub authentication failing for email addresses containing a "+" symbol.
+* Fixed a crash caused by repeatedly clicking the install button in the Plugin Hub.
+* Fixed a crash that could occur when updating plugins that depend on one another.
+* Fixed a crash that could occur when importing Tile Marker presets.
+* Fixed crashes when logging out or hopping worlds with certain plugins installed.
+* Fixed crashes when using Vulkan in several areas, including the Clan Citadel.
+* Added support for portrait mode on the iOS web sign-in screen.
+* Improved the responsiveness and consistency of player inputs.
+* Improved the ease of clicking on NPCs and objects in the world.
+* Improved player following, players are now less likely to get stuck while following one another.
+* Improved game server performance.
+* Improved interface scaling, including text clarity and cutscene display at different scale settings.
+* Improved performance and memory usage when using certain plugins.
+* Improved Vulkan rendering performance at higher resolutions.
+* Increased the maximum in-game audio volume. RuneScape has officially been turned up to 11!
+* Reduced the initial animation delay when starting to walk or run, making movement feel more responsive.
+* Updated the minimum supported iOS version to iOS 15.
+* Updated the Linux client in preparation for integration with the Jagex Launcher at a later date.
+
+{{UB|Hotfixed last week|header=3}}
+* Abyssal Wands and Orbs can now drop from Abyssal Demons off task, with a base chance of 1/6,104 each. On a Slayer task, their base chance improves to 1/2,048 each.
+* Resolved an issue with Lord Ghrazi's co-ordinate being off for the 'Just the Right Distance' combat achievement.
+* Resolved an issue where Lord Ghrazi could occasionally fire off an auto attack during Phase 4 and 5 too quickly after the arena destruction mechanic, resulting in it not having an animation.
+* Fixed an issue where the Ghrazi Blood Knights were incorrectly both aggro'ing the player during P3 in enrages under 4k
+
+{{UB|Other|header=3}}
+* During phases 4 and 5 of the Ghrazi Blood Knight encounter, the bosses will now wait longer before attempting to drag you in after losing line of sight.
+* In duo mode, the Ghrazi Blood Knights now only applies anti-tank stacks when you fail to use the correct protection prayer against a basic attack, matching solo mode.
+* The associated achievement 'Some Stacks Short of a Dozen' has been renamed 'Third Time's the Harm' and now requires defeating the boss without either player reaching three anti-tank stacks.
+* Removed inventory interruptions while an action is active.
+* Fixed an issue where placing vulnerability bombs next to Intercept on the action bar broke vulnerability bombs functionality.
+
+{{UB|- The RuneScape Team|header=3}}

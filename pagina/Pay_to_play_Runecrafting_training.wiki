@@ -1,0 +1,1149 @@
+{{External|os=Pay-to-play Runecraft training}}
+{{Otheruses|members' methods of training the Runecrafting skill|non-members methods of training Runecrafting|Free-to-play Runecrafting training}}
+{{Incomplete|Needs information regarding necrotic runes. Missing information due to 110 runecrafting update. Needs new rates with Savvy Runecrafting unlocks.}}
+
+{{toc|right|limit=2}}
+[[File:Runecrafting.png|left]]
+This guide describes the most effective methods to train the [[Runecrafting]] skill. The experience rate estimates in this guide do not incorporate the use of any experience boosting items or bonus experience. Runecrafting is an [[artisan skill]] which involves using [[runecrafting altars]] to create [[runes]] from [[rune essence]], [[pure essence]] and [[impure essence]]. Levelling up the Runecrafting skill allows players to create runes which award greater amounts of experience when they are crafted. Having a higher Runecrafting level also increases the player's chance of creating multiple runes from a single piece of essence, though this does not grant additional Runecrafting experience.
+
+==Overview==
+Each bracket in the table below assumes the player is using all of the rune pouches available to them at that level and includes the experience boost from [[Savvy runecrafting]].
+
+{| class="wikitable sortable sticky-header"
+!rowspan="2" | Levels
+!rowspan="2" | Method
+!colspan="2" | Experience per hour
+!rowspan="2" style="width:60ch" | Alternative methods
+|-
+!Base
+!style="width:25ch" |With [[abyssal titan]] & [[infinity ethereal outfit]]
+|-
+|1–25
+|rowspan="10"|[[#Runecrafting through the Abyss|Runecrafting through the Abyss]]
+|12,000–<br />25,000
+|20,000–<br />52,000
+|rowspan="10"|Players can train at [[Runespan]] to gain between 16,500 experience an hour, with level 1 Runecrafting, and 93,000 experience an hour, with level 99 Runecrafting.
+
+At level 100 Runecrafting, you can start imbuing [[Eternal magic wand (inert)|eternal magic wands]] and [[Eternal magic orb (inert)|eternal magic orbs]] at any runecrafting altar. This acts in a similar manner to fletching or smithing new items. At 104 runecrafting, you can start imbuing [[Eternal magic staff (inert)|eternal magic staves]].
+107+
+[[Pay-to-play Runecrafting training#Imbuing Eternal Magic Weapons|Imbuing eternal magic staves]]
+225,000+
+|-
+|25–35
+|36,000–<br />67,000
+|71,000–<br />129,000
+|-
+|35–50
+|70,000–<br />118,000
+|133,000–<br />226,000
+|-
+|50–60
+|91,000–<br />153,000
+|158,000–<br />267,000
+|-
+|60–70
+|115,000–<br />178,000
+|200,000–<br />310,000
+|-
+|70–75
+|135,000–<br />207,690
+|236,000–<br />362,000
+|-
+|75–90
+|170,000–<br />254,000
+|270,000–<br />404,000
+|-
+|90–95
+|221,000–<br />407,000
+|340,000–<br />456,000
+|-
+|95–105
+|237,000–<br />449,000
+|384,000–<br />652,000
+|-
+|105+
+|409,000–<br />655,000
+|583,000–<br />871,000
+|-
+|1-20
+|rowspan="9"|[[#Crafting necrotic runes|Crafting necrotic runes]]
+|59,000–<br />87,000
+|122,000–<br />180,000
+|rowspan="9"|
+|-
+|20–25
+|81,000–<br />118,000
+|167,000–<br />245,000
+|-
+|25–40
+|94,000–<br />138,000
+|180,000–<br />265,000
+|-
+|40–50
+|109,000–<br />160,000
+|209,000–<br />307,000
+|-
+|50–60
+|134,000–<br />197,000
+|234,000–<br />344,000
+|-
+|60–75
+|154,000–<br />227,000
+|270,000–<br />396,000
+|-
+|75–90
+|194,000–<br />285,000
+|309,000–<br />454,000
+|-
+|90–105
+|255,000–<br />374,000
+|370,000–<br />543,000
+|-
+|105+
+|349,000–<br />512,000
+|464,000–<br />681,000
+|-
+|90–95
+|rowspan="3"|[[#Runecrafting at the soul altar|Runecrafting at the soul altar]]
+|364,000–<br />407,000
+|407,000–<br />456,000
+|rowspan="3"|
+|-
+|95–105
+|390,000–<br />436,000
+|436,000–<br />488,000
+|-
+|105+
+|418,000–<br />465,000
+|465,000–<br />512,000
+|-
+|105+
+|rowspan="3"|[[#Runecrafting using a Runic attuner|Runecrafting using a Runic attuner]]
+|900,000–<br />1,100,000
+|1,500,000–<br />1,600,000
+|}
+
+==Runecrafting through the Abyss==
+{{Dangerous|wild}}
+Players can train Runecrafting by using the [[Abyss]] to travel to runecrafting altars to create runes.
+
+Entering the Abyss drains the player's [[prayer points]]. 
+
+===Steps===
+{{NPC map|npcname=Mage of Zamorak|npcid=2257|mapID=28|plane=0|x=3106|y=3558|align=right|caption=The Mage of Zamorak location}}
+# Teleport to [[Edgeville]] using a {{plink|Wilderness sword 1}} 
+# Fill your [[runecrafting pouches]] or have them prefilled with presets and inventory with {{plink|Pure essence}}.
+# Run north towards the [[Wilderness wall]] (the [[Surge]] ability can be used to cut down running time).
+# Enter the [[Wilderness]] and walk north to the [[Mage of Zamorak]] (see map on the right)
+# Right-click the [[Mage of Zamorak]] and ''Teleport''.
+# Use the nearest shortcut to move into the inner ring of the Abyss. ("squeeze through gap", "mine rocks", "distract eyes", etc)
+# Run to the rift of your desired rune ([[#Abyssal portals|check the map]] for the optimal rune to craft).
+# Use altar to craft runes.
+# Repeat from step 1.
+
+===Quest requirements===
+*Players are required to complete the [[Enter the Abyss (miniquest)|Enter the Abyss]] miniquest before they can use the Abyss, which will level them to level 9 Runecrafting. 
+*Players additionally need to complete quests to gain access to higher tier runecrafting altars:
+**To create [[cosmic rune]]s at {{scm|Runecrafting|27}}, the quest [[Lost City]] is required
+**To create [[death rune]]s at {{scm|Runecrafting|65}}, the quest [[Mourning's End Part II]] is required
+**To create [[blood rune]]s at {{scm|Runecrafting|77}}, the quest [[Legacy of Seergaze]] is required
+**To create [[soul rune]]s at {{scm|Runecrafting|90}}, the quest [['Phite Club]] is required
+**To create [[time rune]]s at {{scm|Runecrafting|100}}, anchoring the [[Time altar#Entrance|time ruins]] by the [[Enchanted key (Making History)|enchanted key from Making History]] or the [[Enchanted key (Meeting History)|enchanted key from Meeting History]] is required
+
+===Setup===
+{{Equipment| align = right| weap = Wilderness sword 1}}
+{{Inventory|align=right
+|Small pouch|Medium pouch|Large pouch|Giant pouch|Massive pouch|Pure essence|Pure essence|Pure essence|Pure essence|Pure essence|Pure essence|Pure essence|Pure essence|Pure essence|Pure essence|Pure essence|Pure essence|Pure essence|Pure essence|Pure essence|Pure essence|Pure essence|Pure essence|Pure essence|Pure essence|Pure essence|Pure essence|Pure essence|}}
+*'''Bank preset:'''
+**It is recommended that players create a [[bank]] preset with the items shown on the right.
+**Presets can now take advantage of pre-filled pouches.
+**The preset should have the hotkey 3 assigned (see the action bar below)
+
+*'''[[Action_bar#Secondary_action_bar|Secondary action bar]]:'''
+**It is recommended that players create a secondary action bar with the teleports (simply drag these items on it)
+**This allows players to assign hotkeys to these abilities, speeding up their usage greatly
+**An example of a secondary action bar, along with hotkey assignments:
+{| class="wikitable" style="text-align:center;max-width:1000px;margin-left:40px"
+! 1 !! 2 !! 3 
+|-
+|{{plinkp|Wilderness sword 1}} || [[File:War's Retreat Teleport icon.png|30px]] || (None) 
+|}
+
+===Items===
+* {{plink|Wilderness sword 1}}
+** The Wilderness sword is the fastest free teleport to get to [[Edgeville]], close to the edge of the wilderness.
+** It is awarded for completion of the easy set of [[Wilderness Tasks]], which has no skill or quest requirements to obtain.
+** Furthermore, if the player has acquired the [[Wilderness Sword 3]], which is a reward for completing the [[Wilderness_achievements#Hard|hard set of Wildnerness achievements]], the [[Mage of Zamorak]] sometimes teleports the Player in the inner circle of the Abyss, 20% of the time. However, the sword has to be equipped or in the inventory for this effect to take place.
+* {{plink|Explorer's ring 2}} (or higher tier, optional)
+** If crafting elemental runes (air, earth, fire, or water), an equipped explorer's ring 2 (or higher tier) offers a 10% chance of crafting an additional rune per essence, granting additional experience.
+*[[Ring of imbuing]] (optional)
+**Alternatively, an equipped Ring of Imbuing provides 10% extra runes
+
+===Pouches===
+[[File:Large pouch detail.png|left|70px]]
+Runecrafting pouches can be used to store essence. Essence stored in pouches is automatically used to create runes upon clicking a runecrafting altar. Runecrafting pouches, with the exception of the small pouch, degrade after a certain number of uses. Once a pouch is degraded it will not be able to store as much essence.
+
+If a player continues to use a degraded pouch then it will be destroyed. [[Pouch Protector]] is the best way to ensure your pouches don't degrade. Players can repair pouches for free by speaking to the [[Dark Mage]], who is found at the centre of the Abyss. Other methods are using [[Repair Rune Pouch]] spell, [[Runecrafter's Catalyst fragment|runecrafter's catalyst fragment]] and the [[Combined Catalyst fragment|combined catalyst fragment]].
+
+{|class="wikitable"
+!width="150"|Type of pouch
+!Level required
+!Essence held
+!Obtained from
+|-
+|{{plink|Small pouch}}
+|{{scm|Runecrafting|1}}
+|3
+|Obtained upon completion of the Abyss miniquest.<br>Can be re-obtained for free from the [[Dark Mage]].
+|-
+|{{plink|Medium pouch}}
+|{{scm|Runecrafting|25}} (from monsters)<br>
+{{scm|Runecrafting|50}} (from Korvak)
+|6
+|Dropped by [[abyssal monsters]].
+Can be obtained from [[Wizard Korvak]] in the [[Runecrafting Guild]] for free.
+|-
+|{{plink|Large pouch}}
+|{{scm|Runecrafting|50}}
+|9
+|Dropped by abyssal monsters.<br>Can be purchased from Wizard Korvak for {{coins|25000}}.
+|-
+|{{plink|Giant pouch}}
+|{{scm|Runecrafting|75}}
+|12
+|Dropped by abyssal monsters.<br>Can be purchased from Wizard Korvak for {{coins|50000}}.
+|-
+|{{plink|Massive pouch}}
+|{{scm|Runecrafting|90}}
+|18
+|Can be purchased from [[Wizard Finix]] for 1000 [[Runespan points]]. 
+Massive pouches cannot be repaired and will be destroyed after it has been used 44 times. However, using the [[Pouch Protector]] relic will prevent it from degrading.
+
+You can own multiple massive pouches, but cannot fill more than one massive pouch with essence at a time.
+|-
+|{{plink|Expansive pouch}}
+|{{scm|Runecrafting|105}}
+|70
+|This pouch can only be made at level 105 runecrafting. <br>
+The pouch does not degrade and uses all previous pouches in its creation.
+|}
+
+===Abyssal portals===
+{{Map:Abyss|align=right}}
+The following table lists runes to create based on your level and the map on the right shows the abyssal portal to get to the altar.
+
+{| class="wikitable sortable sticky-header" style="text-align:center"
+!Level 
+!width="130"|Rune to craft
+!width="120"|Pouches used
+!Experience<br>per hour
+!Pure essence<br>required per hour
+!Profit/loss per hour
+|-
+|1-5
+|[[File:Air rune.png]] [[Air rune]]s
+|{{plinkp|Small pouch}}
+|{{formatnum: {{#expr:floor(30 * 87.5 * 5)}} }}
+|2,625
+|{{coins|{{GEP|Air rune|2625}} - {{GEP|Pure essence|2625}}}}
+|-
+|1-5
+|[[File:Mind rune.png]] [[Mind rune]]s
+|{{plinkp|Small pouch}}
+|{{formatnum: {{#expr:floor(30 * 84 * 5.5)}} }}
+|2,520
+|{{coins|{{GEP|Mind rune|2520}} - {{GEP|Pure essence|2520}}}}
+|-
+|5-9
+|[[File:Water rune.png]] [[Water rune]]s
+|{{plinkp|Small pouch}}
+|{{formatnum: {{#expr:floor(30 * 92.5 * 6)}} }}
+|2,775
+|{{coins|{{GEP|Water rune|2775}} - {{GEP|Pure essence|2775}}}}
+|-
+|9-14
+|[[File:Earth rune.png]] [[Earth rune]]s
+|{{plinkp|Small pouch}}
+|{{formatnum: {{#expr:floor(30 * 87.5 * 6.5)}} }}
+|2,625
+|{{coins|{{GEP|Earth rune|2625}} - {{GEP|Pure essence|2625}}}}
+|-
+|14-20
+|[[File:Fire rune.png]] [[Fire rune]]s
+|{{plinkp|Small pouch}}
+|{{formatnum: {{#expr:floor(30 * 92.5 * 7)}} }}
+|2,775
+|{{coins|{{GEP|Fire rune|2775}} - {{GEP|Pure essence|2775}}}}
+|-
+|20-25
+|rowspan="2"|[[File:Body rune.png]] [[Body rune]]s
+|{{plinkp|Small pouch}}
+|{{formatnum: {{#expr:floor(30 * 84 * 7.5)}} }}
+|2,520
+|{{coins|{{GEP|Body rune|2520}} - {{GEP|Pure essence|2520}}}}
+|-
+|25-27
+|{{plinkp|Small pouch}}{{plinkp|Medium pouch}}
+|{{formatnum: {{#expr:floor(35 * 84 * 7.5 * 1.75)}} }}
+|2,940
+|{{coins|{{GEP|Body rune|2940}} - {{GEP|Pure essence|2940}}}}
+|-
+|27-35
+|[[File:Cosmic rune.png]] [[Cosmic rune]]s
+|{{plinkp|Small pouch}}{{plinkp|Medium pouch}}
+|{{formatnum: {{#expr:floor(35 * 97.5 * 8 * 1.75)}} }}
+|3,412
+|{{coins|{{GEP|Cosmic rune|3412}} - {{GEP|Pure essence|3412}}}}
+|-
+|35-40
+|[[File:Chaos rune.png]] [[Chaos rune]]s
+|{{plinkp|Small pouch}}{{plinkp|Medium pouch}}
+|{{formatnum: {{#expr:floor(35 * 103 * 8.5 * 2.5)}} }}
+|3,605
+|{{coins|{{GEP|Chaos rune|3605}} - {{GEP|Pure essence|3605}}}}
+|-
+|40-44
+|[[File:Astral rune.png]] [[Astral rune]]s
+|{{plinkp|Small pouch}}{{plinkp|Medium pouch}}
+|{{formatnum: {{#expr:floor(35 * 103 * 8.7 * 2.5)}} }}
+|3,605
+|{{coins|{{GEP|Astral rune|3605}} - {{GEP|Pure essence|3605}}}}
+|-
+|44-50
+|rowspan="2"|[[File:Nature rune.png]] [[Nature rune]]s
+|{{plinkp|Small pouch}}{{plinkp|Medium pouch}}
+|{{formatnum: {{#expr:floor(35 * 103 * 9 * 2.5)}} }}
+|3,605
+|{{coins|{{GEP|Nature rune|3605}} - {{GEP|Pure essence|3605}}}}
+|-
+|50-54
+|{{plinkp|Small pouch}}{{plinkp|Medium pouch}}{{plinkp|Large pouch}}
+|{{formatnum: {{#expr:floor(43 * 103 * 9 * 2.5)}} }}
+|4,429
+|{{coins|{{GEP|Nature rune|4429}} - {{GEP|Pure essence|4429}}}}
+|-
+|54-60
+|rowspan="2"|[[File:Law rune.png]] [[Law rune]]s
+|{{plinkp|Small pouch}}{{plinkp|Medium pouch}}{{plinkp|Large pouch}}
+|{{formatnum: {{#expr:floor(43 * 103 * 9.5 * 2.5)}} }}
+|4,429
+|{{coins|{{GEP|Law rune|4429}} - {{GEP|Pure essence|4429}}}}
+|-
+|60-65
+|{{plinkp|Small pouch}}{{plinkp|Medium pouch}}{{plinkp|Large pouch}}
+|{{formatnum: {{#expr:floor(43 * 103 * 9.5 * 3)}} }}
+|4,429
+|{{coins|{{GEP|Law rune|4429}} - {{GEP|Pure essence|4429}}}}
+|-
+|65-70
+|rowspan="3"|[[File:Death rune.png]] [[Death rune]]s
+|{{plinkp|Small pouch}}{{plinkp|Medium pouch}}{{plinkp|Large pouch}}
+|{{formatnum: {{#expr:floor(43 * 97.5 * 10 * 3)}} }}
+|4,192
+|{{coins|{{GEP|Death rune|4192}} - {{GEP|Pure essence|4192}}}}
+|-
+|70-75
+|{{plinkp|Small pouch}}{{plinkp|Medium pouch}}{{plinkp|Large pouch}}
+|{{formatnum: {{#expr:floor(43 * 97.5 * 10 * 3.5)}} }}
+|4,192
+|{{coins|{{GEP|Death rune|4192}} - {{GEP|Pure essence|4192}}}}
+|-
+|75-77
+|{{plinkp|Small pouch}}{{plinkp|Medium pouch}}{{plinkp|Large pouch}}{{plinkp|Giant pouch}}
+|{{formatnum: {{#expr:floor(54 * 97.5 * 10 * 3.5)}} }}
+|5,265
+|{{coins|{{GEP|Death rune|5265}} - {{GEP|Pure essence|5265}}}}
+|-
+|77-90
+|[[File:Blood rune.png]] [[Blood rune]]s
+|{{plinkp|Small pouch}}{{plinkp|Medium pouch}}{{plinkp|Large pouch}}{{plinkp|Giant pouch}}
+|{{formatnum: {{#expr:floor(54 * 92.5 * 10.5 * 3.5)}} }}
+|3,240
+|{{coins|{{GEP|Blood rune|3240}} - {{GEP|Pure essence|3240}}}}
+|-
+|90-95
+|rowspan="2"|[[File:Soul rune.png]] [[Soul rune]]s
+|{{plinkp|Small pouch}}{{plinkp|Medium pouch}}{{plinkp|Large pouch}}{{plinkp|Giant pouch}}{{plinkp|Massive pouch}}
+|{{formatnum: {{#expr:floor(400 * 5 * (222.75+10)/4 * 3.5)}} }}
+|2,000 (5 essence/3 runes)
+|{{coins|{{GEP|Soul rune|1200}} - {{GEP|Pure essence|2000}}}}
+|-
+|95-100
+|{{plinkp|Small pouch}}{{plinkp|Medium pouch}}{{plinkp|Large pouch}}{{plinkp|Giant pouch}}{{plinkp|Massive pouch}}
+|{{formatnum: {{#expr:floor(400 * 5 * (222.75+10)/4 * 3.75)}} }}
+|2,000 (5 essence/3 runes)
+|{{coins|{{GEP|Soul rune|1200}} - {{GEP|Pure essence|2000}}}}
+|-
+|100-105
+|rowspan="2"|[[File:Time rune.png|frameless]] [[Time rune|Time runes]]
+|{{plinkp|Small pouch}}{{plinkp|Medium pouch}}{{plinkp|Large pouch}}{{plinkp|Giant pouch}}{{plinkp|Massive pouch}}
+|{{formatnum: {{#expr:floor(71 * 78 * 15.5 * 3.75)}} }}
+|5,538
+|{{coins|{{GEP|Time rune|5538}} - {{GEP|Pure essence|5538}}}}
+|-
+|105-110+
+|{{plinkp|Expansive pouch}}
+|{{formatnum: {{#expr:floor(97 * 78 * 15.5 * 4)}} }}
+|7,566
+|{{coins|{{GEP|Time rune|7566}} - {{GEP|Pure essence|7566}}}}
+|}
+
+===Recommended boosts===
+{| class="wikitable align-center-1"
+! colspan="2" | Name
+! Effect
+|-
+| [[File:Nexus Mod.png|30px]]
+| [[Nexus Mod]]
+| The relic power is highly recommended, as this causes the Mage of Zamorak to teleport you to the centre of the abyss 100% of the time, speeding up this method greatly. If Runecrafting only time runes this relic is not recommended.
+Requires level 60 [[Dungeoneering]] and 68 [[Archaeology]] to obtain the relic.
+|-
+| [[File:Pouch Protector.png|30px]]
+| [[Pouch Protector]]
+| The relic power will disable pouch degradation entirely while active.
+Requires 36 [[Archaeology]] to obtain the relic.
+|-
+| {{plinkt|Powerburst of sorcery}}
+| The potion significantly increases the runes produced and the profit per hour of the method, at the cost of a small amount of XP.
+|-
+| {{plinkt|Extreme runecrafting}}
+| The potion provides a Runecrafting level boost for 6 minutes, allowing for certain rune multiplier thresholds to be reached, some that would otherwise be impossible to reach (for example, 12x multiplier for [[air rune|air]] and [[spirit rune]]s at level 121). See [[Runecrafting#Crafting multiple runes]] for all rune multipliers and [[Extreme runecrafting#Uses]] for minimum benefit and maximum threshold levels.
+|-
+| {{plinkt|Infinity ethereal body}}
+| Infinity ethereal body can be used to store additional essence.
+|-
+| {{plinkt|Morytania legs 2}}
+| Morytania legs 2 or better can be worn to gain a 10% chance of crafting a second [[blood rune]], which grants twice as much experience, per essence that the player crafts into a rune. If the player is able to use Morytania legs 2 or better then they can also gain this benefit while wearing any ethereal outfit.
+|-
+| [[File:Hero's Welcome icon.png|30px]]
+| [[Hero's Welcome]]
+| Hero's Welcome quest allows the player to create 5% more runes, though this does not give additional Runecrafting experience.
+|-
+| [[File:Arcane apoterrasaur icon.png]]
+| [[Arcane apoterrasaur (player-owned farm)|Arcane apoterrasaur]]
+| On the [[Anachronia Dinosaur Farm]]; the [[farm totem]] tier 1 effects of the [[Arcane apoterrasaur (player-owned farm)|arcane apoterrasaur]] provides an increase of your 'runes per essence' multiplier by 1 while crafting [[elemental runes]]. The totem tier 2 effect provides a multiplier of 2.
+|}
+
+===Familiars===
+[[Summoning]] [[familiars]] can also be used store additional essence. There are 3 of these abyssal familiars available.
+
+{| class="wikitable"
+!Name
+!GE cost of a pouch
+!Summoning level required
+!Number of essence that can be stored
+!Familiar duration (minutes)
+|-
+|{{plink|Abyssal parasite|pic=Abyssal parasite pouch}}
+|{{coins|{{GEP|Abyssal parasite pouch}}}}
+|54
+|7
+|32
+|-
+|{{plink|Abyssal lurker|pic=Abyssal lurker pouch}}
+|{{coins|{{GEP|Abyssal lurker pouch}}}}
+|62
+|12
+|48
+|-
+|{{plink|Abyssal titan|pic=Abyssal titan pouch}}
+|{{coins|{{GEP|Abyssal titan pouch}}}}
+|93
+|20
+|48
+|}
+
+==Runecrafting at the soul altar==
+[[File:Soul Altar inside.png|right|300px]]
+At level 90 Runecrafting players can train at the [[soul altar]]. It is a very AFK method and players gain large amounts of XP. The mechanics of using the soul altar differ from the standard process of Runecrafting using the [[Abyss]]. Before use, the altar must first be 'charged' with pure essence. Players can then craft the [[soul rune]]s and gain 77,000 experience before boosts. 1 charge is created from each 4 pure essence used in the [[Charger (soul altar)|charger]]; the charger may hold up to 100 pure essence at once, and the altar may hold up to 100 charges at once. 
+
+Using all available boosts, up to 768 runes can be crafted per full trip.
+
+For the fastest experience rates, the soul altar should always be accessed via the [[fairy ring]] {{fairycode|CKQ}}, but if the player wishes to receive [[magical thread]], they should use the following method:
+
+===Steps===
+# Visit the [[soul altar]] multiple times at fairy ring {{fairycode|CKQ}} and charge the altar using a total of 400 {{plink|Pure essence}}
+# Teleport to Edgeville using the {{plink|Wilderness sword 1}}
+# Teleport to the Abyss using the [[Mage of Zamorak]]
+# Head to the inner ring of the Abyss and enter the Soul Altar
+# Use [[powerburst of sorcery]]
+# Craft soul runes at the soul altar
+
+===Quest requirements===
+To use the soul altar, players require:
+* Completion of the [['Phite Club]] quest
+
+===Item requirements===
+You need any method to teleport repeatedly to fairy rings:
+* [[Portable fairy ring]] created at {{skillreq|Invention|94}}
+* [[Grace of the elves]]
+* [[Skill portal]]s in the [[Max Guild]] tuned to the [[Zanaris]] fairy ring
+* [[Cape of legends]] to teleport to a nearby fairy ring
+* [[House Teleport]] to a [[Fairy ring (furniture)|fairy ring]] in the [[player-owned house]]
+
+==Runecrafting using a Runic attuner==
+
+The primary benefit of the [[runic attuner]] is the item's [[passive effect]] ''Runic Attunement'', which grants a 2,200% experience bonus on every 50th attunement to an altar. The strategy is to go through the first 49 attunements as quickly as possible and finish the 50th attunement on a fully charged [[soul altar]], as the altar's mechanics grant a large amount of experience in a single set of runes compared to other altars. Although the runic attuner requires 80 Runecrafting to use, for this method to be effective, the quest [['Phite Club]] and 90 Runecrafting are required. [[Temporary boost#Runecrafting|Temporary boosts]] work to use the soul altar, but not to use the runic attuner.
+
+At level 105, using a fully charged [[soul altar]] as the 50th attunement will result in a minimum of 550,000 experience in addition to any experience gained from the first 49 trips. This requires a minimum time of 10 minutes to fully charge the Soul Altar, plus any time necessary to reach the 50th attunement. It is theoretically possible to achieve 2 attunement cycles every hour (20 minutes charging, leaving 40 minutes to do ~60 trips) with perfect movement, [[Surge]], [[Dive]], [[Escape]], and [[Barge]] usage, leading to an XP rate well in excess of 1.5m XP/hour with an [[Abyssal titan]] and [[Infinity ethereal outfit]]. More realistic rates result in approximately 32 minutes per 50 attunements, leading to rates around 1m XP/hour.
+
+{{Equipment
+  |align = right
+  |helm = Infinity ethereal head
+  |pocket = Brooch of the Gods
+  |cape = Runecrafting cape
+  |neck = Necklace of Shadows
+  |ammo = Tirannwn quiver 3
+  |weap = Crystal binding rod
+  |shield = Runic attuner
+  |body = Infinity ethereal body
+  |legs = Infinity ethereal legs
+  |gloves = Infinity ethereal hands
+  |boots = Infinity ethereal feet
+  |ring = Ring of imbuing
+}}
+{{Inventory|align=right
+|Expansive pouch|Urn enhancer|Wilderness sword 4|Powerburst of sorcery (1)
+|Pure essence|Pure essence|Pure essence|Pure essence
+|Pure essence|Pure essence|Pure essence|Pure essence
+|Pure essence|Pure essence|Pure essence|Pure essence
+|Pure essence|Pure essence|Pure essence|Pure essence
+|Pure essence|Pure essence|Pure essence|Pure essence
+|Pure essence|Pure essence|Pure essence|Exalted essence
+}}
+
+===Abyss run===
+Most altar runs will be going through [[the Abyss]], so focus on making the abyss runs as efficient as possible.
+# Starting from the Wilderness sword teleport, Dive into the Edgeville bank and reload last used preset.
+# Go north out of the bank and run past the building north of the bank to get a max distance Surge to the wilderness ditch.
+# Surge immediately after crossing the ditch. It can be spammed to have it input as soon as possible.
+# Go around the tree to get a max distance Dive north towards the Mage of Zamorak. Optionally, stepping backwards for 1 tick and using Escape or using Barge on a skeleton can save around 1 second per trip.
+# [[Nexus Mod]] will place you directly in front of the altar rift, turn the camera and click 2 tiles in front to enter the rift immediately. The direction to change the camera depends on which altar is the current attunement, so memorising which direction each altar is placed in the abyss can speed up runs slightly.
+# Craft the runes and double press the wilderness sword keybind to teleport back to Edgeville to restart the run.
+Optimally, an abyss run can range from 22 to 33 seconds depending on teleport drop off locations. A 1 charge soul altar attunement will use approximately 10 seconds.
+
+===Preset===
+* [[Expansive pouch]] is the best pouch to use. If not owned, use all other runecrafting pouches owned.
+* [[Infinity ethereal outfit]] holds extra essence and can inherit the experience bonus of the [[Master runecrafter robes]].
+* [[Wilderness sword 4]] is used to teleport to Edgeville and must be in the inventory or worn for the increased magical thread chance. The wilderness sword must be unaugmented to have the teleport option be its first option when using a keybind. While holding the crystal binding rod, press the wilderness sword keybind twice to equip and teleport to Edgeville quickly.
+** Additionally, it can be used to [[Barge]] a skeleton, as the Crystal binding rod is not classified as a melee weapon.
+* [[Crystal binding rod]] can be perked with [[Wild Runes]] or [[Polishing]] depending on personal preference. Getting one of these perk activations on certain altars may be worse than if it did not activate, so the wilderness sword can be equipped before crafting to prevent the perk activation.
+* [[Brooch of the Gods]] and [[Urn enhancer]] if runecrafting urns are being used. Omit these if not using urns. Brooch of the Gods can still be used, but if going very fast, the blessing can be missed and teleported away from.
+* [[Powerburst of sorcery]] stored in 1 dose in the bank. Use on any altar to maximize profit or based on personal preference. Does not provide extra experience, can be omitted if desired.
+* [[Ring of imbuing]] and [[Runecrafting cape]] only provide extra runes but not experience. However, there are no notable replacements for these items.
+* [[Necklace of Shadows]] prevents summoning point drain to resummon abyssal familiars. However, [[War's Retreat Teleport]] is very close to an altar and bank and does not lose much time to resummon a new familiar. Alternatively, [[Grace of the elves]] can be used for a 0 step bank to [[Deep Sea Fishing hub]] when using the Runic attuner's 10th attunement teleport.
+* [[Tirannwn quiver 3]] and [[Tirannwn quiver 4|4]] provide 5 daily teleports to the death altar and can be used quickly after an abyss run at the bank while retaining the abyss runecrafting bonus.
+* [[Nexus Mod]] saves approximately 5 seconds per abyss run and should be used. [[Shadow's Grace]] must be used because the Crystal binding rod has no combination perks with [[Mobile]] and the Wilderness sword must be unaugmented. [[Pouch Protector]] can be used if not using the expansive pouch or use [[Inspire Genius]] for experience.
+* [[Elemental anima stone]]s and [[catalytic anima stone]]s should be withdrawn from the bank situationally, as they do not provide profit for every rune crafted.
+* [[Insatiable spirit necklace]] and corresponding anima stones can be used for minimal experience gain.
+
+===Strategy===
+* As the majority of the experience gained in a full attunement cycle is from the ''Runic Attunement'' experience bonus, reducing the time taken to complete an attunement cycle will boost experience gained. Using [[Nexus Mod]] or alternate teleport methods can increase runs per hour and allow for more attunement cycles.
+
+* Before runecrafting at the soul altar for the 50th attunement, make sure that:
+** The altar is fully charged
+** Fresh re-entry through the abyss for magical thread
+** The crystal binding rod is unequipped so that Wild Runes or Polishing do not activate
+** 3-4 empty inventory slots so that runecrafting urns can populate the spaces and multiple get filled
+** Powerburst of sorcery is used and catalytic anima stones are in the inventory
+
+* If the attuner attunes to the [[soul altar]] before the 50th attunement, only charge and craft one rune worth of essence at the soul altar. A large amount of time is needed to fully charge the altar, and the benefit of reaching the 50th attunement outweighs the immediate experience loss.
+
+* Take advantage of the "free choice" attunements at multiples of 7 energy absorbed. On the 7th, 14th, 21st, 28th, 35th, and 42nd set of runes crafted (attuner status shows 6, 13, 20, 27, 34, 41) a player can wait three ticks after crafting at the altar with pure essence to craft their [[exalted essence]] at the same altar (or utilize the drop trick). This method allows for two attunements in a single trip.
+** Do not use this for the 49th attunement to take advantage of the 50th attunement experience bonus, make sure to click away after using pure essence or drop your exalted essence first. The 14th attunement may also be skipped to utilise the bonus +50% runes crafted for the 15th attunement if profit over experience is desired.
+** [[Nexus Mod]] will put you at the north of the abyss centre, and no Nexus Mod will put you at the south outside of the centre. For speed, enter the nature or astral altar if using Nexus Mod or the time altar without Nexus Mod, based on personal preference.
+** The runic attuner has a passive that makes higher level altars more likely to be rerolled, so players can optionally delay teleporting away and hope for a same altar attunement at a high level altar like blood or time.
+
+* Use alternate methods to get to altars without needing to run through the Abyss. Several teleportation methods can bring the player to a Runecrafting altar faster than using the [[Abyss]] to speed up the attuner cycle, sacrificing the acquisition of [[magical thread]] and experience. The player will still gain magical thread every 25 energy absorbed. A full Abyss run optimally takes 25-30 seconds, so the teleportation method must beat this time to be used over going to the Abyss every time. This should also include the time to pull these teleports out of the bank compared to loading the previous preset. Some teleportation items can be saved in the preset over essence if desired. The teleportation methods include:
+** After every 10th attunement, the runic attuner gains a charge to directly teleport to the attuned altar. The charge does not carry over if it is not used, so remember to use it after banking to save the time of a full abyss run. It will not teleport anywhere if the current attunement is to any altar.
+** [[Runecrafting teleport tablets]] teleports directly to a specific Runecrafting altar, with the exception of the [[soul altar]] and [[time altar]].
+** [[Wicked hood]] teleport directly to altars but has a limited amount of charges. This speeds up the attunement cycle, but the [[Savvy runecrafting]] benefit is removed.
+** [[Skull sceptre]] to teleport to [[Barbarian Village]] near the [[body altar]].
+** [[Skills necklace]] to teleport to [[Cooks' Guild]] near the [[air altar]].
+** [[Home Teleport]] to teleport to [[Fort Forinthry lodestone]] near the [[earth altar]].
+** [[Ring of duelling]] to teleport to [[Het's Oasis]] near the [[fire altar]].
+** [[Moonclan Teleport]] spell or [[Moonclan teleport (item)|tablet]] to teleport near the [[astral altar]].
+** [[Tirannwn quiver 3]] or [[Tirannwn quiver 4|4]] for five daily teleports to the [[death altar]].
+** [[Fairy ring]] {{Fairycode|CKQ}} teleports to the [[Menaphos Imperial district]] near the [[soul altar]].
+** [[North-western Anachronia Teleport]] spell or [[North-western anachronia teleport (item)|tablet]] to teleport near the [[time altar]].
+
+==Runespan==
+[[File:Runespan lower level.png|right|300px]]
+Players wishing for a less intensive training method may train at [[Runespan]]. Runespan is a dimension composed of islands that are inhabited by nodes, creatures and [[floating essence]]. Runespan is split over 3 levels; the upper level, middle level and lower level. While at Runespan, players can siphon from creatures and nodes to receive runes and Runecrafting experience, until the creature or node is broken down. Creatures will always respawn on the same island that they were broken down on, while nodes spawn more randomly. Rune essence is required in order to siphon from creatures and nodes. Players can gain 50 essence upon successfully breaking down a creature and up to 25 essence from [[floating essence]], if they currently have less than 25 essence. The runes and rune essence used within Runespan are untradeable and cannot be taken out of the area. Runes can be used to use platforms to move between the dimension's islands. Upon leaving Runespan runes are converted into Runespan points, which can be used to purchase rewards. While in Runespan players can exchange Runespan points with [[Wizard Finix]] to receive 10 of each type of rune that they are able to create.
+
+To effectively train within Runespan, players should prioritise siphoning from nodes that give the best experience rates, using platforms to travel to islands where these nodes are present and obtaining more rune essence from floating essence when necessary. These nodes tend to spawn more frequently on the upper levels of Runespan, so players should train at the highest level that they are able to access. Use the tables below, which show a theoretical experience per hour that could be achieved if a player with 99 Runecrafting were able to constantly siphon from a particular type of node, to identify the nodes which give the best experience rates.
+
+===Levels 1-33: Low-level Runespan===
+[[File:Runespan lower level map numbered.png|thumb|300px|Numbered map of islands of the lower level of Runespan]]
+At level 1 Runecrafting players can enter the lower level of [[Runespan]] using the low-level Runespan portal located within the [[Wizards' Tower]]. With levels 1-9 Runecrafting players can gain experience rates equivalent to around 16,500 experience an hour siphoning from nodes on island 1 (see map). Players can gain between 26,000 experience an hour, with level 9 Runecrafting, and 28,500 experience an hour with level 33 Runecrafting siphoning from nodes on island 16.
+{| class="wikitable lighttable sortable"
+!Node
+!Image
+!Equivalent experience per hour
+!Required level
+!Rune received
+|-
+|[[Vine (Runespan)|Vine]]
+|[[File:Vine (Runespan).png|75px]]
+|83,000
+|17
+| style="text-align: centre;" |[[File:Water rune (Runespan).png|link=Water rune (Runespan)|Water rune]] or [[File:Earth rune (Runespan).png|link=Earth rune (Runespan)|Earth rune]]
+|-
+|[[Fireball]]
+|[[File:Fireball.png|75px]]
+|76,000
+|14
+| style="text-align: centre;" |[[File:Fire rune (Runespan).png|link=Fire rune (Runespan)|Fire rune]]
+|-
+|[[Rock fragment (Runespan)|Rock fragment]]
+|[[File:Rock fragment (Runespan).png|75px]]
+|68,500
+|9
+| style="text-align: centre;" |[[File:Earth rune (Runespan).png|link=Earth rune (Runespan)|Earth rune]]
+|-
+|[[Water pool]]
+|[[File:Water pool.png|75px]]
+|64,500
+|5
+| style="text-align: centre;" |[[File:Water rune (Runespan).png|link=Water rune (Runespan)|Water rune]]
+|-
+|[[Mind storm]]
+|[[File:Mind storm.png|75px]]
+|56,500
+|1
+| style="text-align: centre;" |[[File:Mind rune (Runespan).png|link=Mind rune (Runespan)|Mind rune]]
+|-
+|[[Cyclone]]
+|[[File:Cyclone.png|75px]]
+|56,000
+|1
+| style="text-align: centre;" |[[File:Air rune (Runespan).png|link=Air rune (Runespan)|Air rune]]
+|}
+
+===Levels 33-66: Mid-level Runespan===
+[[File:Runespan middle level map numbered.png|thumb|300px|Numbered map of islands of the middle level of Runespan]]
+At level 33 Runecrafting players can enter the middle level of [[Runespan]]. At level 50 Runecrafting players can use the mid-level Runespan portal to access the level from the Wizards' Tower. Players who are not able to use the portal must ascend to the middle level of Runespan by climbing the [[vine ladder]] located in the lower level. With levels 33-50 Runecrafting players can gain around 36,500 experience an hour from siphoning nodes on islands 5 and 6 (see map). Between 35,500 and 59,000 experience an hour can be gained with levels 50 to 66 Runecrafting, using islands 16, 18, 19, 20, 21, 22 and 23 to hunt for the best available nodes.
+{| class="wikitable lighttable sortable"
+!Node
+!Image
+!Equivalent experience per hour
+!Required level
+!Rune received
+|-
+|[[Jumper]]
+|[[File:Jumper.png|75px]]
+|117,000
+|54
+| style="text-align: centre;" |[[File:Law rune (Runespan).png|link=Law rune (Runespan)|Law rune]]
+|-
+|[[Shifter (Runespan)|Shifter]]
+|[[File:Shifter (Runespan).png|75px]]
+|116,000
+|44
+| style="text-align: centre;" |[[File:Nature rune (Runespan).png|link=Nature rune (Runespan)|Nature rune]]
+|-
+|[[Nebula]]
+|[[File:Nebula.png|75px]]
+|115,000
+|40
+| style="text-align: centre;" |[[File:Cosmic rune (Runespan).png|link=Cosmic rune (Runespan)|Cosmic rune]] or [[File:Astral rune (Runespan).png|link=Astral rune (Runespan)|Astral rune]]
+|-
+|[[Chaotic cloud]]
+|[[File:Chaotic cloud.png|75px]]
+|98,000
+|35
+| style="text-align: centre;" |[[File:Chaos rune (Runespan).png|link=Chaos rune (Runespan)|Chaos rune]]
+|-
+|[[Fleshy growth]]
+|[[File:Fleshy growth.png|75px]]
+|93,000
+|20
+| style="text-align: centre;" |[[File:Body rune (Runespan).png|link=Body rune (Runespan)|Body rune]]
+|-
+|[[Vine (Runespan)|Vine]]
+|[[File:Vine (Runespan).png|75px]]
+|83,000
+|17
+|[[File:Water rune (Runespan).png|link=Water rune (Runespan)|Water rune]] or [[File:Earth rune (Runespan).png|link=Earth rune (Runespan)|Earth rune]]
+|-
+|[[Fire storm]]
+|[[File:Fire storm.png|75px]]
+|80,000
+|27
+|[[File:Air rune (Runespan).png|link=Air rune (Runespan)|Air rune]] or [[File:Fire rune (Runespan).png|link=Fire rune (Runespan)|Fire rune]]
+|}
+
+===Levels 66-99+: High-level Runespan===
+[[File:Runespan upper level map numbered.png|thumb|300px|Numbered map of islands of the upper level of Runespan]]
+Players with level 66 Runecrafting can access the upper level of [[Runespan]]. With 1,000 [[Runespan point]]s it is possible to purchase a one time upgrade to change the mid-level Runespan portal into a portal to high level Runespan by speaking to [[Wizard Rinsit]]. If the player has at least one level 99 skill or has completed all quests then they may instead build a high-level Runespan portal in the garden of the [[Max Guild]] in [[Prifddinas]] to teleport to the upper level of Runespan. With neither of these portals available, players have to enter the upper level by climbing up the [[bone ladder]] found on the middle floor.
+
+With level 66 Runecrafting, players can gain around 63,000 XP/hour using islands 12, 13, 14, 15 and 16 (see map) to hunt for the best available nodes. Islands 20, 21, and 22 (need 77 Runecrafting) have a denser distribution of desirable nodes, but there are no [[essling]]s on these islands for fast essence (only [[esshound]]s and [[esswraith]]s) and, if below level 77 Runecrafting, need to reach them thorough right side of islands 1, 12, 11, 10, 9, 8, 7, 6, 5.
+
+From 90 Runecrafting, players can obtain around 93,000 XP/hour using platforms 32, 30, 29, 27 and 25 to look for the best available nodes – these islands have less of the lower nodes common to mid-level Runespan, in favour of the high-level exclusive normal/bloody skulls, blood pools, and living/undead souls. More approximate rates once undead souls (95 Runecrafting) are available without boosting are below, with gear listed.
+
+Players can gain 100,000-150,000 XP/hour (double this if using [[bonus XP]]) using the aforementioned islands (32-25) and/or visiting [[yellow wizard]]s whenever the opportunity arises:
+* [[Ethereal outfit]] (law, death, blood or infinity) and a full [[master runecrafter set]]
+* [[Decorated runecrafting urn]]s with [[urn enhancer]]
+* At least one [[Augmentation|augmented]] equipment piece with the [[Wise]] perk
+* [[Torstol incense sticks]]
+* [[Extreme runecrafting flask]]s
+
+{| class="wikitable lighttable sortable"
+!Node
+!Image
+!Equivalent experience per hour
+!Required level
+!Rune received
+|-
+|[[Undead soul]]
+|[[File:Undead soul.png|75px]]
+|136,000
+|95
+| style="text-align: centre;" |[[File:Death rune (Runespan).png|link=Death rune (Runespan)|Death rune]] or [[File:Soul rune (Runespan).png|link=Soul rune (Runespan)|Soul rune]]
+|-
+|[[Bloody skulls]]
+|[[File:Bloody skulls.png|75px]]
+|133,000
+|83
+| style="text-align: centre;" |[[File:Death rune (Runespan).png|link=Death rune (Runespan)|Death rune]] or [[File:Blood rune (Runespan).png|link=Blood rune (Runespan)|Blood]]
+|-
+|[[Living soul]]
+|[[File:Living soul.png|75px]]
+|129,000
+|90
+| style="text-align: centre;" |[[File:Soul rune (Runespan).png|link=Soul rune (Runespan)|Soul rune]]
+|-
+|[[Blood pool]]
+|[[File:Blood pool.png|75px]]
+|120,000
+|77
+| style="text-align: centre;" |[[File:Blood rune (Runespan).png|link=Blood rune (Runespan)|Blood]]
+|-
+|[[Skulls]]
+|[[File:Skulls.png|75px]]
+|118,000
+|65
+| style="text-align: centre;" |[[File:Death rune (Runespan).png|link=Death rune (Runespan)|Death rune]]
+|-
+|[[Jumper]]
+|[[File:Jumper.png|75px]]
+|117,000
+|54
+| style="text-align: centre;" |[[File:Law rune (Runespan).png|link=Law rune (Runespan)|Law rune]]
+|-
+|[[Shifter (Runespan)|Shifter]]
+|[[File:Shifter (Runespan).png|75px]]
+|116,000
+|44
+| style="text-align: centre;" |[[File:Nature rune (Runespan).png|link=Nature rune (Runespan)|Nature rune]]
+|-
+|[[Nebula]]
+|[[File:Nebula.png|75px]]
+|115,000
+|40
+| style="text-align: centre;" |[[File:Cosmic rune (Runespan).png|link=Cosmic rune (Runespan)|Cosmic rune]] or [[File:Astral rune (Runespan).png|link=Astral rune (Runespan)|Astral rune]]
+|-
+|[[Chaotic cloud]]
+|[[File:Chaotic cloud.png|75px]]
+|98,000
+|35
+| style="text-align: centre;" |[[File:Chaos rune (Runespan).png|link=Chaos rune (Runespan)|Chaos rune]]
+|-
+|[[Fleshy growth]]
+|[[File:Fleshy growth.png|75px]]
+|93,000
+|20
+| style="text-align: centre;" |[[File:Body rune (Runespan).png|link=Body rune (Runespan)|Body rune]]
+|-
+|[[Vine (Runespan)|Vine]]
+|[[File:Vine (Runespan).png|75px]]
+|83,000
+|17
+|[[File:Water rune (Runespan).png|link=Water rune (Runespan)|Water rune]] or [[File:Earth rune (Runespan).png|link=Earth rune (Runespan)|Earth rune]]
+|-
+|[[Fire storm]]
+|[[File:Fire storm.png|75px]]
+|80,000
+|27
+|[[File:Air rune (Runespan).png|link=Air rune (Runespan)|Air rune]] or [[File:Fire rune (Runespan).png|link=Fire rune (Runespan)|Fire rune]]
+|-
+|[[Cyclone]]
+|[[File:Cyclone.png|75px]]
+|56,000
+|1
+|[[File:Air rune (Runespan).png|link=Air rune (Runespan)|Air rune]]
+|}
+
+==Crafting necrotic runes==
+This method is quite profitable at high levels due to high demand for necrotic runes, while providing good xp rates. Table rates assume 220 trips per hour, and 126 essence crafted per trip.
+{| class="wikitable"
+|+
+!Rune
+!{{sc|Runecrafting}} level
+!Experience
+!XP/h
+|-
+|{{Plink|Spirit rune}}
+|1
+|11
+|304,920
+|-
+|{{Plink|Bone rune}}
+|20
+|15
+|415,800
+|-
+|{{Plink|Flesh rune}}
+|40
+|17.4
+|482,328
+|-
+|{{Plink|Miasma rune}}
+|60
+|20
+|554,400
+|}
+
+==Imbuing eternal magic weapons==
+{{Incomplete|Needs additional details and verification of XP rates.}}
+Unlocked at 100 Runecrafting, imbuing eternal magic weapons is a more AFK Runecrafting method than the Runespan, and can yield a profit if selling the final product instead of sacrificing it. By taking [[Eternal magic wand (inert)|eternal magic wands]], [[Eternal magic orb (inert)|orbs]], or [[Eternal magic staff (inert)|staves]] and imbuing them with rune essence at Runecrafting altars, one can create tier 85 or 90 weapons or sacrifice them for more xp. This is similar to Smithing's burial smithing and Fletching's martial fletching.
+
+At level 106 Runecrafting, up to 287,600 xp/hour can be gained by imbuing staves, and 245,600 xp/hour with wands and orbs (not counting time spent banking). The product can then be sold, or sacrificed at the [[Ourania Runecrafting Altar|Ourania Runecrafting altar]] for a significant chunk of experience. By stockpiling finished items and sacrificing them at level 109, up to 606,800 xp/hour can be gained with staves, and 519,600 xp/hour with wands and orbs (not counting time spent banking). Staves are recommended, because even though they require 20% more rune essence, they return 40% more xp per item. Wands and orbs have no difference in requirements or xp.
+
+Using presets, rune essence pouches, and essence familiars will reduce the time spent banking. It is also recommended to have an [[unfinished imbued weapon]] and an inert item in the backpack, to start when the first one finishes.
+
+==Alternative methods of gaining experience==
+===Creating rune pouches===
+This method is expensive but fast. Players should stock up on [[magical thread]]s (and potentially [[Croesus flakes]]) beforehand due to the buy limit, should they wish to train with this method, as it only has a purchase limit of 1,000.
+{{#vardefine:craftsperhour|{{#expr:3600/1.8*0.9}}}}{{#vardefine:graspingcraftsperhour|{{#expr:3600/2.4*0.9}}}}{{#vardefine:scratchgraspingcraftsperhour|{{#expr:3600/(1.8+1.8+2.4)*0.9}}}}
+{| class="wikitable sortable"
+|+
+!Product
+!{{sc|Runecrafting}} level
+!Crafts/h<ref>90% efficiency</ref>
+!XP/h
+!Coins/h
+!Coins/XP
+![[Magical thread]]s used/h<ref>Magical threads have a buy limit of 1,000</ref>
+![[Croesus flakes]] used/h<ref>Croesus flakes have a buy limit of 40,000</ref>
+|-
+|{{Plink|Sealed small rune pouch}}<ref>Product is untradeable</ref>
+| 50
+| rowspan="2" |{{formatnum:{{#var:craftsperhour}}}}
+|{{formatnum:{{#expr:1500*{{#var:craftsperhour}}}}}}
+|{{#vardefine:smallGp|{{#expr:-30*{{GEP|Magical thread}}+0}}}}{{NoCoins|{{#var:smallGp}}*{{#var:craftsperhour}}}}
+|{{NoCoins|{{#var:smallGp}}/1500}}
+|{{formatnum:{{#expr:30*{{#var:craftsperhour}}}}}}
+|{{NA}}
+|-
+|{{Plink|Sealed large rune pouch}}
+| rowspan="3" |90
+|{{formatnum:{{#expr:10000*{{#var:craftsperhour}}}}}}
+|{{#vardefine:largeGp|{{#expr:-100*{{GEP|Magical thread}}+{{GEP|Sealed large rune pouch}}}}}}{{NoCoins|{{#var:largeGp}}*{{#var:craftsperhour}}}}
+|{{NoCoins|{{#var:largeGp}}/10000}}
+|{{formatnum:{{#expr:100*{{#var:craftsperhour}}}}}}
+|{{NA}}
+|-
+|{{Plink|Grasping rune pouch}}<ref>[[Sealed large rune pouch]], as one of the ingredients, has a buy limit of 2.</ref>
+|{{formatnum:{{#var:graspingcraftsperhour}}}}
+|{{formatnum:{{#expr:10000*{{#var:graspingcraftsperhour}}}}}}
+|{{#vardefine:graspingGp|{{#expr:-15*{{GEP|Magical thread}}-2000*{{GEP|Croesus flakes}}-{{GEP|Sealed large rune pouch}}+{{GEP|Grasping rune pouch}}}}}}{{NoCoins|{{#var:graspingGp}}*{{#var:graspingcraftsperhour}}}}
+|{{NoCoins|{{#var:graspingGp}}/10000}}
+|{{formatnum:{{#expr:15*{{#var:graspingcraftsperhour}}}}}}
+|{{formatnum:{{#expr:2000*{{#var:graspingcraftsperhour}}}}}}
+|-
+|{{Plink|Grasping rune pouch|txt=Grasping rune pouch (from scratch)}}<ref>Creating [[sealed large rune pouch]] yourself.</ref>
+|{{formatnum:{{#var:scratchgraspingcraftsperhour}}}}
+|{{formatnum:{{#expr:10000*{{#var:scratchgraspingcraftsperhour}}}}}}
+|{{NoCoins|({{#var:largeGp}}/2+{{#var:graspingGp}}/2)*{{#var:scratchgraspingcraftsperhour}}}}
+|{{NoCoins|({{#var:largeGp}}/2+{{#var:graspingGp}}/2)/10000}}
+|{{formatnum:{{#expr:115/2*{{#var:scratchgraspingcraftsperhour}}}}}}
+|{{formatnum:{{#expr:2000*{{#var:scratchgraspingcraftsperhour}}/2}}}}
+|}
+{{Reflist}}
+
+===Ourania Runecrafting Altar===
+{{Incomplete|xp rates at 99 RC needed}}
+The [[Ourania Runecrafting Altar]] is a special [[Runecrafting altar]] located in the [[Ourania Cave]], which is west of the [[Battlefield]], and south of [[West Ardougne]].
+
+Players can get upwards of 66,000 XP/h{{fact}} at level 82 runecrafting when crafting at the Ourania altar by using the [[Mobile]] and [[Wise]] perks and banking through teleportation while returning to the altar via [[Ourania Teleport]].
+
+===Runespan Distractions and Diversions===
+Runespan has 2 [[Distractions and Diversions]] that can be participated in to gain additional Runecrafting experience.
+
+Wizards can be found throughout Runespan. Players can gain Runecrafting experience as a reward from finding the wizard wearing yellow robes. It is possible to teleport directly to a [[yellow wizard]] using a [[yellow wizard teleport]] tablet, which may be purchased for 1,000 Runespan points, or an [[infinity ethereal body]]. Alternatively, speak to any of the wizards wearing blue robes or [[Wizard Finix]] to be told what direction the yellow wizard is currently located and to display an arrow which will indicate the yellow wizard's location. After locating the yellow wizard players can use a maximum of 10 runes on him to receive an experience reward. With at least level 77 Runecrafting players should give the wizard the type of rune that he request that the player gives to him. Players with level 76 or less Runecrafting should give the yellow wizard the highest level rune that they are able to craft. Players can be awarded up to 7,524 experience, with level 99 Runecrafting. This Distraction and Diversion can be completed every 10 minutes and first occurs 10 minutes after the player enters Runespan. A message in the player's chatbox will notify them when they become able to give the yellow wizard runes again, unless the player chooses not to help the wizard. The location of the yellow wizard is unique to each player and all of the wizards teleport to different locations every 4 minutes 31.5 seconds.
+[[File:Runesphere (astral).png|right|150px]]
+The [[runesphere]] is a Distraction and Diversion that occurs within the Runespan approximately every 2.5 hours, it involves a runesphere spawning on 1 of the dimension's 3 levels. A message in the player's chatbox will notify them of which level the runesphere has spawned on. An icon ([[File:Runesphere icon.png]]) is also displayed in Runespan interface when a runesphere is present; this tells the player on which floor the runesphere is present when hovered over. [[Runesphere teleport]] tablets may be used to teleport directly to an active runesphere: these can be bought for 2,000 [[Runespan point]]s each. If the player does not have these teleports then they may speak to any wizard to get a hint about the direction in which the runesphere is located, though they must be on the same level as the runesphere. A runesphere is made up of layers of runic energy; each layer corresponds to a different type of rune that can be created within Runespan and has a particular level requirement to siphon. Players can siphon from the runesphere to receive Runecrafting experience and the runes of the type corresponding to the current layer of the runesphere. The runesphere's layers are destroyed over time, regardless of whether players are siphoning from the runesphere or not. Each layer of the runesphere takes between 2 and 3.5 minutes to break down. It takes around an hour to fully break down a runesphere. As the runesphere is broken down subsequent layers that require a lower Runecrafting level, but which award lower amounts of experience when siphoned from, are uncovered. The highest possible Runecrafting level that can be required to siphon from a runesphere is 92, in order to siphon from the initial soul. While siphoning from a runesphere players will also receive [[Rune dust (Runespan)|rune dust]], up to a maximum of 1,000 rune dust per day. Rune dust can be exchanged for Runecrafting experience once per day by using it on the [[pure energy]] that appears after a runesphere has been completely broken down. This can give up to 25,000 experience, if exchanging 1,000 dust.
+
+== Useful equipment ==
+{| class="wikitable sortable align-center-1 align-center-4 align-center-6"
+! colspan="2" style="min-width: 200px;" | Item
+! Effect
+! Slot
+! class="unsortable" | Description
+! Requirements
+|- class="sortbottom"
+! colspan="6" | High priority
+|-
+| data-sort-value="Master runecrafter robes" | {{nowrap|{{plinkp|Master runecrafter hat}}{{plinkp|Master runecrafter robe}}<br>{{plinkp|Master runecrafter skirt}}{{plinkp|Master runecrafter boots}}}}
+| [[Master runecrafter robes]]
+| +1 to 5% XP
+| {{nowrap|{{plinkp|Head slot|size=30}} {{plinkp|Torso slot|size=30}}<br>{{plinkp|Legs slot|size=30}} {{plinkp|Feet slot|size=30}}}}
+| Provides a 1% experience boost per worn piece of the outfit. Wearing the full set provides a 5% experience boost.
+| {{sc|Runecrafting|50}}
+|-
+| data-sort-value="Ethereal outfit" | {{plinkp|Death ethereal head}} {{plinkp|Law ethereal head}} {{plinkp|Blood ethereal head}}
+| [[Ethereal outfit]]s
+| Various
+| {{nowrap|{{plinkp|Head slot|size=30}} {{plinkp|Torso slot|size=30}}<br>{{plinkp|Legs slot|size=30}} {{plinkp|Gloves slot|size=30}}<br>{{plinkp|Feet slot|size=30}}}}
+| Wearing a full [[Death ethereal outfit|death]], [[Law ethereal outfit|law]], or [[blood ethereal outfit]] provides the following benefits:
+* Runes are not required or used up when using platforms to move between islands in [[Runespan]].
+* 5% chance to double your runes when siphoning in the Runespan, giving twice as much experience.
+* 6 [[rune essence]], [[pure essence]], or [[impure essence]] can be stored within the body piece.
+* A 25% chance that [[Runecrafting pouches]] will not degrade upon being filled.
+* Uses [[master runecrafter robes]] bonus experience if owned.
+
+Wearing the full [[Infinity ethereal outfit]] provides the additional benefits:
+* 2% additional chance to double your runes when siphoning in the Runespan.
+* An additional 6 essence can be stored within the body piece.
+* An additional 25% chance that [[Runecrafting pouches]] will not degrade upon being filled.
+| {{sc|Runecrafting|80}}<br>{{sc|Invention|20}}
+|-
+| data-sort-value="Runecrafting pouches" | {{nowrap|{{plinkp|Small pouch}} {{plinkp|Medium pouch}}<br>{{plinkp|Large pouch}} {{plinkp|Giant pouch}}<br>{{plinkp|Massive pouch}}}}
+| [[Runecrafting pouches]]
+| Store rune essence
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| Each pouch can hold from 3 to 18 [[rune essence]], [[pure essence]], or [[impure essence]], depending on the type of pouch. They allow players to craft more runes per trip, increasing the amount of experience earned when crafting runes on altars. They degrade after a number of uses but can be [[Runecrafting pouches#Degradation|repaired]].
+| 1 to 90 {{sc|Runecrafting}}
+|-
+| {{plinkp|Expansive pouch}}
+| [[Expansive pouch]]
+| Store rune essence
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| Can hold 70 [[rune essence]], [[pure essence]], or [[impure essence]], exceeding the amount held by the rest of the runecrafting pouches combined while preventing their use. Does not degrade.
+| {{sc|Runecrafting|105}}
+|-
+| {{plinkp|Abyssal parasite pouch}} {{Anchor|summoning}}
+| [[Abyssal parasite]]
+| Store rune essence
+| {{plinkp|Summoning|size=30}}
+| Acts as a [[beast of burden]] that can carry up to 7 [[rune essence]], [[pure essence]], or [[impure essence]].
+| {{sc|Summoning|54}}
+|-
+| {{plinkp|Abyssal lurker pouch}}
+| [[Abyssal lurker]]
+| Store rune essence
+| {{plinkp|Summoning|size=30}}
+| Acts as a [[beast of burden]] that can carry up to 12 [[rune essence]], [[pure essence]], or [[impure essence]].
+| {{sc|Summoning|62}}
+|-
+| {{plinkp|Abyssal titan pouch}}
+| [[Abyssal titan]]
+| Store rune essence
+| {{plinkp|Summoning|size=30}}
+| Acts as a [[beast of burden]] that can carry up to 20 [[rune essence]], [[pure essence]], or [[impure essence]].
+| {{sc|Summoning|93}}
+|-
+| data-sort-value="Runecrafting urns" | {{nowrap|{{plinkp|Cracked runecrafting urn}} {{plinkp|Fragile runecrafting urn}}<br>{{plinkp|Plain runecrafting urn}} {{plinkp|Strong runecrafting urn}}<br>{{plinkp|Decorated runecrafting urn}} {{plinkp|Exquisite runecrafting urn}}}}
+| [[Urns#Runecrafting|Runecrafting urns]]
+| +20% XP for urns up to decorated, and +25% for exquisite
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| When carried in the inventory, these will fill automatically by creating runes or siphoning in the [[Runespan]], providing a 20% bonus on the experience required to fill them, or 25% if exquisite. Urn fill rate increases proportionally to the increases granted by [[Savvy runecrafting]]. Cannot be used at the same time as effigies.
+| 4 to 107 {{sc|Crafting}}
+|-
+| {{plinkp|Runic attuner}} 
+| [[Runic attuner]]
+| Various
+| {{plinkp|Off-hand slot|size=30}}
+| While crafting runes, it will attune to a random runecrafting altar the player has the requirements to craft at.
+
+Runecrafting at the attuned altar provides +50% additional Runecrafting [[experience]] and 1 energy. Depending on the current amount of energy, the runic attuner provides additional benefits (see [[Runic attuner#Effects|this page]] for the full list).
+| 80 {{sc|Runecrafting}}
+
+|-
+|- class="sortbottom"
+! colspan="6" | Low priority
+|-
+| data-sort-value="Focused siphoning" | [[File:Yellow wizard icon.png|30px|link=Focused siphoning]]
+| [[Focused siphoning]]
+| +7.5% success rate when siphoning
+| {{NA}}
+| Grant 7.5% increased chance to successfully siphon from nodes and creatures within [[Runespan]].
+| None
+|-
+| {{plinkp|Runecrafting cape}}
+| [[Runecrafting cape]]
+| Chance for more runes
+| {{plinkp|Back slot|size=30}}
+| When worn, provides a chance to act as an anima stone while Runecrafting, giving extra runes.
+| {{sc|Runecrafting|99}}
+|-
+| {{plinkp|Powerburst of sorcery}}
+| [[Powerburst of sorcery]]
+| Doubles the runes per essence multiplier
+| {{plinkp|Herblore|size=30}}
+| May be sipped every 2 minutes to double the runes per essence multiplier (within 10 seconds).
+| None
+|-
+| {{plinkp|Runecrafting potion}} {{plinkp|Super runecrafting}} {{plinkp|Extreme runecrafting}}
+| [[Runecrafting potion|Regular]], [[Super runecrafting|super]], and [[Extreme runecrafting|extreme]] runecrafting potions
+| Boosts Runecrafting level to reach level thresholds for multiple runes
+| {{plinkp|Herblore|size=30}}
+| Used to reach level thresholds to craft multiple runes early, and reach levels above 110 to get rune multipliers that are otherwise unreachable.
+| {{sc|Herblore|91}} (for Extreme)
+|-
+| {{plinkp|Runecrafter's Catalyst fragment}}
+| [[Runecrafter's Catalyst fragment]]
+| Reduced pouch degradation
+| {{plinkp|Off-hand slot|size=30}}
+| Grants 50% chance that [[Runecrafting pouches]] will not degrade upon being filled. Can be combined into the [[combined Catalyst fragment]] to save space. The [[Pouch Protector]] relic power is a superior version of this effect, as it completely prevents pouch degradation.
+| [[Sliske's Endgame]]
+|-
+| {{plinkp|Crystal binding rod}}
+| [[Crystal binding rod]]
+| +5% runes
+| {{plinkp|Main hand slot|size=30}}
+| 5% additional runes crafted 
+| {{sc|Invention|82}}<br>{{sc|Crafting|80}}<br>{{sc|Runecrafting|81}}
+|-
+| {{plinkp|Ring of imbuing}}
+| [[Ring of imbuing]]
+| +10% runes
+| {{plinkp|Ring slot|size=30}}
+| Grants 10% additional runes when making runes at an altar. Additional runes don't grant extra experience.
+| None
+|-
+| {{plinkp|Explorer's ring 2}}{{plinkp|Explorer's ring 3}}{{plinkp|Explorer's ring 4}}
+| [[Explorer's ring 2]], [[Explorer's ring 3|3]] and [[Explorer's ring 4|4]] 
+| More elemental runes
+| {{plinkp|Ring slot|size=30}}
+| Grants 10% chance to craft an additional elemental rune ([[Air rune|air]], [[Water rune|water]], [[Earth rune|earth]], and [[fire rune]]s) per essence, granting additional experience.
+| [[Lumbridge achievements]]
+|-
+| {{plinkp|Wilderness sword 1}} {{plinkp|Wilderness sword 2}} {{plinkp|Wilderness sword 3}} {{plinkp|Wilderness sword 4}}
+| [[Wilderness sword]]
+| Magical thread chance improvement and chance to teleport at the centre of [[the Abyss]] 
+| {{plinkp|Main hand slot|size=30}}
+| Provides increased magical thread chance when using the Abyss by up to 33.3%, and works when worn or in the inventory. Wilderness sword 3 and 4 provides a chance to teleport players to the centre of the [[Abyss]] when equipped or in the inventory. The [[Nexus Mod]] relic power is a superior version of this effect, as it guarantees arrival in the centre.
+| [[Wilderness achievements]]
+|-
+| {{plinkp|Underworld Grimoire 1}} {{plinkp|Underworld Grimoire 2}} {{plinkp|Underworld Grimoire 3}} {{plinkp|Underworld Grimoire 4}}
+| [[Underworld Grimoire]]
+| +2.5 to 10% necrotic runes
+| {{plinkp|Pocket slot|size=30}}
+| Grants 2.5% to 10% chance per [[impure essence]] to craft an additional necrotic rune.
+| [[Underworld achievements]]
+|-
+| {{plinkp|Passing bracelet}}
+| [[Passing bracelet]]
+| Unlimited teleports close to the [[Necromantic Rune Temple]]
+| {{plinkp|Gloves slot|size=30}} {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| The [[Haunt on the Hill]] teleport is extremely close to the [[dark portal]] in the [[City of Um]], allowing for faster runs when crafting necrotic runes.
+| None
+|-
+| {{plinkp|Insatiable spirit necklace}}
+| [[Insatiable spirit necklace]]
+| Use additional anima stone per essence and grant extra experience
+| {{plinkp|Neck slot|size=30}}
+| Every time a rune is imbued, one additional anima stone of the corresponding type is consumed and 10% of the rune's original XP is granted. Has 50 charges.
+| None
+|-
+| {{plinkp|Amulet of the expert}}
+| [[Amulet of the expert]]
+| Extra progress per action while imbuing [[ascended equipment]]
+| {{plinkp|Neck slot|size=30}}
+| Each action generates 20% extra progress. Has 250 charges.
+| None
+|-
+| {{plinkt|Pouch Protector|size=32}}
+| Pouch protection
+| {{plinkp|Relic power|pic=Monolith energy icon|size=30}}
+| When using [[Runecrafting pouches]], they will never degrade.
+| {{sc|Archaeology|36}}
+|-
+| {{plinkt|Nexus Mod|size=32}}
+| Always teleport to the centre of [[the Abyss]]
+| {{plinkp|Relic power|pic=Monolith energy icon|size=30}}
+| When entering [[the Abyss]], you will arrive at the centre.
+| {{sc|Archaeology|68}}<br>{{sc|Dungeoneering|60}}
+|-
+| {{plinkt|Shadow's Grace|size=32}}
+| Improved mobility
+| {{plinkp|Relic power|pic=Monolith energy icon|size=30}}
+| Grants the [[Mobile]] perk, reducing the cooldown of [[Surge]], [[Escape]], [[Dive]], [[Bladed Dive]] and [[Barge]] by 50%. 
+| {{sc|Archaeology|67}}
+|-
+| {{plinkp|Mobile}}
+| [[Mobile]] perk
+| Improved mobility
+| {{plinkp|Invention|size=30}}
+| Reduces the cooldown of [[Surge]], [[Escape]], [[Dive]], [[Bladed Dive]] and [[Barge]] by 50%.
+| {{sc|Invention|1}}
+|-
+| data-sort-value="Double Surge codex" | {{plinkp|Double Surge codex}}
+| [[Double Surge codex]]
+| Improved mobility
+| {{N/A}}
+| Once consumed, permanently grants a second charge to [[Surge]], allowing for two consecutive uses of the ability. 
+| {{sc|Agility|5}}
+|-
+| {{plinkp|Wicked hood}} {{plinkp|Wicked robe top}} {{plinkp|Wicked legs}} {{plinkp|Wicked cape}} 
+| [[Wicked robe outfit]]
+| Various
+| {{plinkp|Head slot|size=30}} {{plinkp|Torso slot|size=30}}<br>{{plinkp|Legs slot|size=30}} {{plinkp|Back slot|size=30}}
+|
+The [[wicked hood]] provides unlimited teleports to the top floor of the [[Wizards' Tower]], providing quick access to the [[Runecrafting Guild]] or the [[Runespan]].
+
+The rest of the outfit acts as weight-reducing clothing, giving a negative weight bonus of up to -24 kg.
+| 1 to 80 {{sc|Runecrafting}}
+|-
+| data-sort-value="Effigies" | {{nowrap|{{plinkp|Unstable effigy}} {{plinkp|Erratic effigy}}}}
+| [[Effigy Incubator#Effigies|Effigies]]
+| Extra experience granted
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| Similar to urns, can be filled while gaining Runecrafting experience. Once filled, grant experience (erratic) or bonus experience (unstable) in a chosen skill, including Runecrafting. Cannot be used at the same time as urns. These will give more experience than using urns after level 90 and more experience than urns with an enhancer after level 95.
+| {{sc|Crafting|85}} or {{sc|Smithing|85}}<br>[[Sins of the Father]]
+|-
+| data-sort-value="Urn enhancer" | {{plinkp|Urn enhancer}}
+| [[Urn enhancer]]
+| +25% XP from urns
+| {{plinkp|Inventory|pic=Backpack icon|size=30}}
+| Increases experience urns give by 25%, consuming a small amount of [[charge pack|charges]] for each urn teleported.
+| {{sc|Invention|24}}<br>[[Nomad's Elegy]]
+|}
+
+===Binding rod perks===
+Players with at least 22 [[Invention]] can discover how to create [[binding rod]]s. A [[tool gizmo]] may be added to a binding rod to give it perks. The following perks may be useful to players training Runecrafting:
+
+{| class="wikitable"
+! Name
+! style="width:650px" |Effect
+! Maximum rank
+|-
+|{{perk link|Wild Runes}}
+|Has a 1% chance per rank to channel the Ourania Altar, providing a random assortment of elemental and catalytic runes in place of those that would be gained at the altar used. Useful at low level altars where lots of runes are received but possibly has a negative effect if it activates at a high level altar like blood, soul, or time.
+|5
+|-
+|{{perk link|Polishing}}
+|Has a 3% chance per rank of transmuting a gathered resource to a higher tier. Situationally useful if the rune of a higher tier is more useful, such as blood runes upgrading to soul runes or spirit runes upgrading to bone runes.
+|4
+|-
+|{{perk link|Prosper}}
+|Has a chance to award [[sealed clue scroll]]s while crafting runes. Does not work in Runespan.
+|{{na}}
+|}
+
+===Generic experience boosts===
+Most experience-boosting effects that apply to all skills also apply to Runecrafting. This includes but is not limited to the following boosts: 
+{{Generic experience boosts|inspire=genius}}
+
+==Quests for Runecrafting experience==
+{{Main|Quests/Experience rewards#Runecrafting}}
+<!-- Edit at Template:Runecrafting Experience Rewards table -->
+{{Runecrafting Experience Rewards table}}
+
+==Money-making using the Runecrafting skill==
+{{Mmgsection|Crafting air runes (free-to-play)|Crafting air runes through the Abyss|Crafting air runes with a wicked hood|Crafting water runes through the Abyss|Crafting cosmic runes|Crafting cosmic runes through the Abyss|Crafting astral runes|Crafting astral runes through the Abyss|Crafting nature runes through the Abyss|Crafting nature runes with spirit graahk|Crafting law runes through the Abyss|Crafting death runes through the Abyss|Crafting blood runes through the Abyss|Crafting soul runes|Crafting necrotic runes|Crafting mist runes|Crafting dust runes|Crafting mud runes|Crafting steam runes}}
+
+{{Training guides}}
+[[Category:Runecrafting]]

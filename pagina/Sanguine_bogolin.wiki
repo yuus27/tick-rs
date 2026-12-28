@@ -1,0 +1,176 @@
+{{Havenhythe content}}
+{{Infobox Monster
+|version1 = Level 81
+|version2 = Level 85
+|version3 = Level 89
+|name = Sanguine bogolin
+|image1 = [[File:Sanguine bogolin (level 81).png]]
+|image2 = [[File:Sanguine bogolin (level 85).png]]
+|image3 = [[File:Sanguine bogolin (level 89).png]]
+|release = [[28 September]] [[2026]]
+|update = Havenhythe Part II out now!
+|members = Yes
+|options = Attack, Examine
+|race = Bogolin
+|examine = Short, angry, oozing. Not three words you want to hear. 
+|level1 = 81
+|level2 = 85
+|level3 = 89
+|lifepoints1 = 8800
+|lifepoints2 = 9000
+|lifepoints3 = 9450
+|experience1 = 660
+|experience2 = 675
+|experience3 = 708.7
+|aggressive = Yes
+|poisonous = No
+|slaylvl = 
+|slayxp = 
+|slayercat = 
+|max_melee1 = 1240
+|max_melee2 = 1300
+|max_melee3 = 1360
+|max_ranged = 0
+|max_magic = 0
+|max_necromancy = 0
+|max_spec = 
+|style = Melee
+|primarystyle = Melee
+|speed = 4
+|attack1 = 58
+|attack2 = 61
+|attack3 = 64
+|ranged = 1
+|magic = 1
+|necromancy = 1
+|acc_melee1 = 970
+|acc_melee2 = 1064
+|acc_melee3 = 1164
+|acc_ranged = 0
+|acc_magic = 0
+|acc_necromancy = 0
+|abilities = 
+|armour1 = 1070
+|armour2 = 1164
+|armour3 = 1264
+|defence1 = 58
+|defence2 = 61
+|defence3 = 64
+|weakness = Fire
+|susceptibility = Havensilver
+|aff_weakness = 90
+|aff_melee = 60
+|aff_ranged = 50
+|aff_magic = 70
+|immune_to_poison = Yes
+|immune_to_deflect = No
+|immune_to_stun = No
+|immune_to_drain = No
+|restriction = No
+|id1 = 25189
+|id2 = 25536
+|id3 = 25188
+|leagueRegion = Havenhythe
+}}
+'''Sanguine bogolin''' can be found in [[Globin Village]]. Defeating sanguine bogolins awards 50% more [[Experience#Combat experience|combat experience]] than other monsters with the same number of [[life points]].
+
+Players are prevented from attempting to set up [[cannons]] around [[Fenmoor]], prompting a message stating {{RSFont|The bog mud is not steady enough to set up your cannon.|colour=#EB2F2F}}
+
+==Locations==
+{{LocTableHead}}
+{{LocLine
+|loc = [[Globin Village]]
+|lvls = 81, 85, 89
+|mem = yes
+|mapID = 28
+|requirements = {{QuestIcon|Heralds of Crimson}} (partial)
+|npcid:25537,x:4620,y:3153|npcid:25537,x:4622,y:3149|npcid:25189,x:4623,y:3155
+|npcid:25536,x:4625,y:3153|npcid:25537,x:4628,y:3155|npcid:25189,x:4628,y:3160
+|npcid:25536,x:4630,y:3158|npcid:25537,x:4632,y:3163|npcid:25537,x:4634,y:3153
+|npcid:25189,x:4634,y:3168|npcid:25189,x:4635,y:3150|npcid:25536,x:4638,y:3163
+|npcid:25537,x:4638,y:3152|npcid:25536,x:4638,y:3161|npcid:25536,x:4639,y:3150
+|npcid:25537,x:4640,y:3149|npcid:25189,x:4640,y:3163|npcid:25536,x:4640,y:3158
+|npcid:25189,x:4642,y:3149
+|leagueRegion = Havenhythe
+}}
+{{LocTableBottom}}
+
+==Drops==
+{{DropLogProject|kills=3,874}} 
+===100%===
+{{DropsTableHead}}
+{{DropsLine|name=Bones|quantity=1|rarity=Always}}
+{{DropsTableBottom}}
+
+===Pre-roll===
+{{DropsTableHead}}
+{{DropsLine|name=Fen-orb|quantity=1|rarity=1/500|citations={{CiteNews|author=The RuneScape Team|url=https://rs.runescape.com/news/19758-the-week-ahead-christmas-village-is-back|title=The Week Ahead: Christmas Village is Back!|newsdate=8 December 2026|name=bogging-goody}}}}
+{{DropsLine|name=Bogolin telepearl|quantity=1|rarity=1/200|citations={{NamedRef|bogging-goody}}}}
+{{DropsTableBottom}}
+
+===Coins===
+{{DropsTableHead}}
+{{DropsLine|name=Coins|quantity=5|rarity=1/11|gemw=No}}
+{{DropsTableBottom}}
+
+===Runes and ammunition===
+{{DropsTableHead}}
+{{DropsLine|name=Water rune|quantity=6|rarity=1/18|approx=y}}
+{{DropsLine|name=Body rune|quantity=7|rarity=1/11|approx=y}}
+{{DropsLine|name=Mind rune|quantity=15|rarity=1/18|approx=y}}
+{{DropsLine|name=Blood rune|quantity=5|rarity=1/18|approx=y}}
+{{DropsLine|name=Blood rune|quantity=50|rarity=1/128|approx=y}}
+{{DropsTableBottom}}
+
+===Supplies===
+{{DropsTableHead}}
+{{DropsLine|name=Congealed blood|quantity=1|rarity=1/19|approx=y}}
+{{DropsLine|name=Silver bar|quantity=1|rarity=1/19|approx=y}}
+{{DropsLine|name=Oak wood spirit|quantity=3|rarity=1/32|approx=y}}
+{{DropsLine|name=Willow wood spirit|quantity=3|rarity=1/34|approx=y}}
+{{DropsLine|name=Maple wood spirit|quantity=3|rarity=1/37|approx=y}}
+{{DropsLine|name=Grimy marrentill|quantity=1|rarity=1/11|approx=y}}
+{{DropsLine|name=Grimy ranarr|quantity=1|rarity=1/20|approx=y}}
+{{DropsLine|name=Bogwart spore|quantity=1|rarity=1/27|approx=y}}
+{{DropsLine|name=Bittercap mushroom spore|quantity=1|rarity=1/17|approx=y}}
+{{DropsLine|name=Morchella mushroom spore|quantity=1|rarity=1/17|approx=y}}
+{{DropsTableBottom}}
+
+===Consumables===
+{{DropsTableHead}}
+{{DropsLine|name=Bass|quantity=1|rarity=1/22|approx=y}}
+{{DropsLine|name=Prayer potion (1)|quantity=1|rarity=1/20|approx=y}}
+{{DropsTableBottom}}
+
+===Other===
+{{DropsTableHead}}
+{{DropsLine|name=Sanguine matter|quantity=1|rarity=1/21|gemw=no|approx=y}}
+{{DropsLine|name=Crimson ichor|quantity=3|rarity=1/200|citations={{NamedRef|bogging-goody}}}}
+{{DropsTableBottom}}
+
+===Tertiary===
+{{DropsTableHead}}
+{{DropsLine|name=Forgotten painting piece (1)|quantity=1|rarity=1/512|approx=y|raritynotes={{DropNote|name=forgotten|Forgotten painting pieces are always dropped in order.}}|gemw=no}}
+{{DropsLine|name=Forgotten painting piece (2)|quantity=1|rarity=1/512|approx=y|raritynotes={{DropNote|name=forgotten}}|gemw=no}}
+{{DropsLine|name=Forgotten painting piece (3)|quantity=1|rarity=1/512|approx=y|raritynotes={{DropNote|name=forgotten}}|gemw=no}}
+{{DropsLine|name=Forgotten painting piece (4)|quantity=1|rarity=1/512|approx=y|raritynotes={{DropNote|name=forgotten}}|gemw=no}}
+{{DropsLine|name=Forgotten painting piece (5)|quantity=1|rarity=1/512|approx=y|raritynotes={{DropNote|name=forgotten}}|gemw=no}}
+{{DropsLineSpiritGems|members=yes}}
+{{DropsLineEffigy|level=85|members=yes}}
+{{DropsLineMimic|level=85|members=yes}}
+{{DropsTableBottom}}
+
+====Charms====
+{{CharmDropTable
+|quantity = 1
+|gold = 1/25
+|green = 1/4
+}}
+
+==Update history==
+{{UH|
+* {{UL|type=update|update=Havenhythe Part II: Journey into the East!|date=28 September 2026}}
+** Added to game.
+}}
+
+{{Fenmoor}}

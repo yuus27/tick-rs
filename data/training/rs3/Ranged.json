@@ -1,16 +1,16 @@
 {
  "skill": "Ranged",
- "checked": "2026-12-21",
- "status": "te controleren",
+ "checked": "2026-12-28",
+ "status": "geverifieerd",
  "methods": [
   {
    "id": "shattered_r",
    "from": 1,
-   "to": 60,
+   "to": 45,
    "kind": "best",
    "title": "Shattered Worlds",
    "where": "Minigame (Shattered Worlds)",
-   "why": "Veilig en zonder kosten, voor mains én ironmen. De ironman-gids van de wiki gebruikt het tot ongeveer 66, dus vind je Mhekarnahz nog te zwaar, dan kun je hier gewoon mee doorgaan. Gebruik Revolution en vermijd de mutator Feeling Pumped.",
+   "why": "Veilig en zonder kosten: met de optie \"Equip me\" krijg je gratis gear en wapens die hun eigen munitie maken. De wiki raadt minstens combat level 40 aan. Gebruik Revolution en kies niet de mutator Feeling Pumped: wat je tijdens dat effect doodt, geeft bijna geen XP.",
    "effort": "gemiddeld",
    "iron": true,
    "gp": {
@@ -26,18 +26,37 @@
    ]
   },
   {
+   "id": "shattered_r_iron",
+   "from": 45,
+   "to": 76,
+   "kind": "iron",
+   "title": "Shattered Worlds",
+   "where": "Minigame (Shattered Worlds)",
+   "why": "Voor ironmen die nog geen chinchompa's hebben: de ironman-gids van de wiki traint Ranged hier eerst tot 67 (Ricochet) en later tot 76, met de gratis gear van \"Equip me\". Je verdient er ook anima voor Bladed Dive en Slayer-maskers.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Ironman Mode/Guide/Efficient Ironman Pathway Guide"
+    },
+    {
+     "wiki": "Shattered Worlds"
+    }
+   ]
+  },
+  {
    "id": "ivar",
    "from": 50,
-   "to": 66,
+   "to": 60,
    "kind": "alt",
    "title": "Ivar, King of Bones",
    "where": "Hollow Hill, Havenhythe (instance)",
-   "why": "Een boss (combat level 206) die goede XP geeft rond 50–60. Elke kill levert ook een colossal bone op voor Prayer-XP.",
+   "why": "Een vroege boss (combat 206) die altijd een colossal bone dropt voor Prayer-XP. Hij is zwak tegen air-spreuken, niet tegen Ranged: de 128K XP/u op de wiki geldt voor Magic, met Ranged gaat het langzamer.",
    "effort": "actief",
    "iron": true,
-   "xph": [
-    128000
-   ],
    "req": {
     "quests": [
      "Visions of Havenhythe"
@@ -56,11 +75,11 @@
    "id": "abyss_r",
    "from": 45,
    "to": 70,
-   "kind": "alt",
+   "kind": "best",
    "title": "Abyssal creatures met chinchompa's",
    "where": "Buitenste ring van de Abyss",
-   "why": "Chinchompa's raken hele groepen tegelijk. Aggressief en dichtbij elkaar, dus veel XP voor weinig moeite.",
-   "effort": "actief",
+   "why": "Vanaf 45 kun je chinchompa's gebruiken, die hele groepen tegelijk raken. In de hoeken van de buitenste ring vallen 15+ monsters je tegelijk aan. Volgens de wiki rond 350K XP/u op 60 en 425K op 70. Op lage levels is je health lastig vol te houden. Na 10 minuten even weglopen en terugkomen om de agressie te resetten.",
+   "effort": "gemiddeld",
    "iron": true,
    "req": {
     "quests": [
@@ -70,17 +89,28 @@
    "src": [
     {
      "wiki": "Pay-to-play Ranged training"
+    },
+    {
+     "wiki": "Abyss/Combat training"
     }
-   ]
+   ],
+   "xph": [
+    250000,
+    400000
+   ],
+   "gp": {
+    "type": "cost",
+    "note": "Je verbruikt chinchompa's, maar per XP is het goedkoop"
+   }
   },
   {
    "id": "mhek_r",
    "from": 60,
    "to": 70,
-   "kind": "best",
+   "kind": "alt",
    "title": "Flesh-hatcher Mhekarnahz",
    "where": "Eigen instance, ingang in de oostelijke Wilderness (level 30)",
-   "why": "Deze boss geeft, net als sanguine bogolins, 50% extra combat-XP. De dungeon zelf telt niet als Wilderness, dus je loopt daar geen PvP-risico. Een snelle route richting 70.",
+   "why": "Zwak tegen Ranged en hij geeft, net als sanguine bogolins, 50% extra combat-XP. De wiki raadt 50+ in je combatstijl en in Defence aan. Er staat geen XP/uur voor Ranged op de wiki; voor Magic rond 230K, minder dan de Abyss met chinchompa's. Zet PvP uit bij Vala: de ingang ligt in de Wilderness, de dungeon zelf niet.",
    "effort": "actief",
    "iron": true,
    "req": {
@@ -91,6 +121,12 @@
    "src": [
     {
      "wiki": "Flesh-hatcher Mhekarnahz"
+    },
+    {
+     "wiki": "Flesh-hatcher Mhekarnahz/Strategies"
+    },
+    {
+     "wiki": "Pay-to-play Magic training"
     }
    ]
   },
@@ -131,19 +167,22 @@
    ]
   },
   {
-   "id": "vyres_r",
+   "id": "ghouls_r",
    "from": 80,
    "to": 120,
    "kind": "afk",
-   "title": "Vyrelords en vyreladies",
-   "where": "Darkmeyer (River of Blood)",
-   "why": "Rustiger dan bogolins en goed vol te houden. Met de Sunspear erbij krijg je ook nog Prayer- en Firemaking-XP.",
+   "title": "Ravenous ghouls",
+   "where": "Mausoleum onder de Slayer Tower bij Canifis (met blood essence)",
+   "why": "Volgens de Ranged-pagina de snelste volledig AFK-optie vanaf 80: rond 660K XP per uur. Met blood essence blijven ze agressief; een demon horn necklace en bonecrusher houden je prayer op peil. Soul Split maakt het helemaal AFK. Wel druk en slechte drops.",
    "effort": "afk",
    "iron": true,
    "xph": [
-    470000,
-    490000
+    660000
    ],
+   "gp": {
+    "type": "none",
+    "note": "Slechte drops"
+   },
    "req": {
     "quests": [
      "River of Blood"
@@ -154,13 +193,41 @@
      "wiki": "Pay-to-play Ranged training"
     },
     {
-     "wiki": "Pay-to-play melee training"
+     "wiki": "Ravenous ghoul"
+    }
+   ]
+  },
+  {
+   "id": "vyres_r",
+   "from": 80,
+   "to": 120,
+   "kind": "afk",
+   "title": "Vyrelords en vyreladies",
+   "where": "Darkmeyer (River of Blood)",
+   "why": "Rustiger dan bogolins en goed vol te houden. Met de Sunspear erbij krijg je ook nog Prayer- en Firemaking-XP.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    470000
+   ],
+   "req": {
+    "quests": [
+     "River of Blood"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Ranged training"
     }
    ]
   }
  ],
  "notes": "Vanaf 45 zijn chinchompa's het snelste ranged-wapen tegen groepen. Gebruik overloads of extreme potions als je ze hebt.",
  "log": [
+  {
+   "date": "2026-12-28",
+   "text": "45–70: nu de Abyss met chinchompa's (250–400K XP/u), Shattered Worlds tot 45. Mhekarnahz is een alternatief, de wiki noemt er voor Ranged geen XP/uur. Ironmen kunnen tot 76 in Shattered Worlds blijven. Vanaf 80: ghouls als AFK-optie."
+  },
   {
    "date": "2026-12-21",
    "text": "Shattered Worlds is nu het advies tot 60, daarna Flesh-hatcher Mhekarnahz tot 70. Vind je die boss te zwaar, dan kun je Shattered Worlds tot ongeveer 66 blijven doen."

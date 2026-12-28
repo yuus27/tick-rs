@@ -1,6 +1,6 @@
 {
  "skill": "Magic",
- "checked": "2026-12-10",
+ "checked": "2026-12-28",
  "status": "geverifieerd",
  "methods": [
   {
@@ -27,9 +27,9 @@
    "from": 20,
    "to": 50,
    "kind": "best",
-   "title": "Combat op zombies, dan crocodiles",
-   "where": "Wilderness (zombies), woestijn ten zuidwesten van Pollnivneach (crocodiles)",
-   "why": "Zombies (30–40) zijn zwak tegen fire, crocodiles (40–50) tegen air. Fetid zombies ten noordwesten van Fort Forinthry zijn een alternatief rond 40–50. Big Top Bonanza blijft één keer per week de moeite waard.",
+   "title": "Combat op troll brutes, zombies en crocodiles",
+   "where": "Grot ten noorden van de Burthorpe-lodestone (troll brutes), Wilderness (zombies), woestijn ten zuidwesten van Pollnivneach (crocodiles)",
+   "why": "Troll brutes (20–30) en crocodiles (40–50) zijn zwak tegen air, zombies (30–40) tegen fire. Fetid zombies ten noordwesten van Fort Forinthry zijn een alternatief rond 40–50. Big Top Bonanza blijft één keer per week de moeite waard.",
    "effort": "actief",
    "iron": true,
    "gp": {
@@ -162,11 +162,76 @@
   {
    "id": "bogolins",
    "from": 70,
-   "to": 120,
+   "to": 99,
    "kind": "best",
    "title": "Sanguine bogolins",
    "where": "Globin Village, ten zuiden van Fenmoor (Havenhythe)",
    "why": "Ze geven 50% meer combat-XP, zijn altijd agressief en er staan er veel. Vanaf 70 de snelste magic-XP: 625–800K per uur. Ze slaan wel hard en raak, en in Fenmoor mag je geen cannon gebruiken.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    625000,
+    800000
+   ],
+   "gp": {
+    "type": "profit",
+    "note": "Crimson ichor is goed geld waard"
+   },
+   "req": {
+    "quests": [
+     "Heralds of Crimson"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Sanguine bogolin"
+    },
+    {
+     "wiki": "Pay-to-play Magic training"
+    }
+   ]
+  },
+  {
+   "id": "abyssal_beasts_m",
+   "from": 99,
+   "to": 120,
+   "kind": "best",
+   "title": "Abyssal beasts",
+   "where": "Wilderness (rond de Lava Maze) of Senntisten Asylum",
+   "why": "Een van de beste AFK-combatmethodes: 1–1,6M XP per uur. Je hebt 105 Slayer nodig (boosten mag, als het het hele gevecht blijft). In de Wilderness blijven ze altijd agressief, dus zet PvP uit. Voor de hoogste rates heb je topgear, perks en een cannon met Restocking Cannon nodig.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    1000000,
+    1600000
+   ],
+   "gp": {
+    "type": "profit",
+    "note": "Met een advanced gold accumulator dekt raw gold je kosten, soms met winst"
+   },
+   "req": {
+    "skills": {
+     "Slayer": 105
+    }
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Magic training"
+    },
+    {
+     "wiki": "Abyssal beast"
+    }
+   ]
+  },
+  {
+   "id": "bogolins_99",
+   "from": 99,
+   "to": 120,
+   "kind": "alt",
+   "title": "Sanguine bogolins",
+   "where": "Globin Village, ten zuiden van Fenmoor (Havenhythe)",
+   "why": "Heb je nog geen 105 Slayer voor abyssal beasts, dan blijven bogolins na 99 de snelste keuze: 625–800K XP per uur.",
    "effort": "actief",
    "iron": true,
    "xph": [
@@ -272,5 +337,11 @@
    ]
   }
  ],
- "notes": "De wiki-pagina staat als “moet bijgewerkt worden” gemarkeerd (combat-XP sinds 2023). Vanaf 80 zijn muspahs (rond 520K) en ravenous ghouls (rond 550K) ook goed; bogolins blijven sneller."
+ "notes": "Vanaf 80 zijn muspahs (rond 520K) en ravenous ghouls (rond 550K) ook goed; bogolins blijven sneller. Na 99 is The Magister (95 Slayer) een snelle maar dure optie: elke kill kost een Key to the Crossing.",
+ "log": [
+  {
+   "date": "2026-12-28",
+   "text": "Vanaf 99 zijn abyssal beasts het advies (1–1,6M XP/u, 105 Slayer nodig). Zonder dat Slayer-level blijven sanguine bogolins de beste keuze. Van 20 tot 30 staan nu troll brutes in het advies."
+  }
+ ]
 }

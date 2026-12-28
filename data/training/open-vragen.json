@@ -4,24 +4,30 @@
   "skill": "Farming",
   "vraag": "Kun je snape grass sinds de late-game rebalance vanaf 34 Farming planten? De trainingspagina noemt in de allotment-tabel nog level 80.",
   "sinds": "2026-12-14",
-  "status": "open",
-  "bronnen": [{ "wiki": "Farming training" }, { "wiki": "2026 late-game rebalance" }]
+  "status": "opgelost",
+  "bronnen": [{ "wiki": "Farming training" }, { "wiki": "2026 late-game rebalance" }, { "wiki": "Snape grass" }, { "wiki": "Snape grass seed" }],
+  "opgelost": "2026-12-28",
+  "uitkomst": "Ja. De pagina's Snape grass en Snape grass seed noemen nu level 34, met in de update history de late-game rebalance van 23 november 2026 (80 naar 34). Alleen de allotment-tabel op Farming training is nog niet bijgewerkt. De notes van Farming zijn aangepast; snape grass is geen aparte methode."
  },
  {
   "id": "exalted-essence-rc-level",
   "skill": "Runecrafting",
   "vraag": "Vanaf welk Runecrafting-level kun je exalted essence gebruiken? De pagina Runecrafting zegt 30, de pagina Exalted essence zegt 65. De data gebruikt nu 30.",
   "sinds": "2026-12-14",
-  "status": "open",
-  "bronnen": [{ "wiki": "Runecrafting" }, { "wiki": "Exalted essence" }]
+  "status": "opgelost",
+  "bronnen": [{ "wiki": "Runecrafting" }, { "wiki": "Exalted essence" }, { "wiki": "Fire altar" }, { "wiki": "Earth altar" }, { "wiki": "Runecrafting/Experience table" }],
+  "opgelost": "2026-12-28",
+  "uitkomst": "65 Runecrafting. De pagina Exalted essence noemt 65, en de receptdata op de altaarpagina's (Fire altar, Earth altar) en de Experience table geven bij elke exalted-rune minstens 65 (blood 77). De 30 op de pagina Runecrafting staat alleen in de lopende tekst en wordt door geen tabel ondersteund. Methode exalted_rc start nu op 65, met Runecrafting 65 als eis; 65 Mining blijft de eis om hem zelf te mijnen."
  },
  {
   "id": "raptor-eisen",
   "skill": "Slayer",
   "vraag": "Wat zijn de eisen voor The Raptor? De Slayer-pagina raadt hem aan vanaf zo'n 90 combat, maar de master-tabel noemt 110 combat, 75 Slayer en Unwelcome Guests.",
   "sinds": "2026-12-14",
-  "status": "open",
-  "bronnen": [{ "wiki": "Slayer training" }]
+  "status": "opgelost",
+  "opgelost": "2026-12-28",
+  "uitkomst": "The Raptor vraagt 110 combat, 75 Slayer en Unwelcome Guests (wiki-pagina The Raptor en de master-tabel). De zin over hem gebruiken rond 90 combat is op 15-12-2026 van de trainingspagina gehaald. Vannaka-tekst aangepast en een Raptor-alternatief (75–120) toegevoegd.",
+  "bronnen": [{ "wiki": "Slayer training" }, { "wiki": "The Raptor" }]
  },
  {
   "id": "gate-elidinis-rate",
@@ -36,8 +42,10 @@
   "skill": "Runecrafting",
   "vraag": "Kloppen de XP-rates voor necrotic runes? De wiki-gids markeert de necrotic-sectie als onvolledig, en de cijfers in die sectie wijken af van de overzichtstabel.",
   "sinds": "2026-12-10",
-  "status": "open",
-  "bronnen": [{ "wiki": "Pay-to-play Runecrafting training" }]
+  "status": "opgelost",
+  "bronnen": [{ "wiki": "Pay-to-play Runecrafting training" }, { "wiki": "Runecrafting" }],
+  "opgelost": "2026-12-28",
+  "uitkomst": "De data (overzichtstabel, kolom zonder titan/ethereal) klopt. De sectie rekent voor elk level met 220 trips en 126 essence per trip (11/15/17,4/20 XP), wat pas kan op 105+ met expansive pouch, titan en ethereal; 554K valt binnen de 105+-titankolom (464–681K). De overzichtsrates groeien precies mee met de pouches op 25/50/75/90/105. Data niet veranderd, alleen een zin in why."
  },
  {
   "id": "mining-exalted-crafting",
@@ -54,7 +62,9 @@
   "skill": "Ranged",
   "vraag": "Is Flesh-hatcher Mhekarnahz echt de beste Ranged-methode vanaf 60? De boss is combat 368 met 125.000 life points; zijn wiki-pagina noemt geen aanbevolen level of XP per uur, en de Ranged-trainingspagina noemt hem niet.",
   "sinds": "2026-12-21",
-  "status": "open",
-  "bronnen": [{ "wiki": "Flesh-hatcher Mhekarnahz" }, { "wiki": "Pay-to-play Ranged training" }]
+  "status": "opgelost",
+  "bronnen": [{ "wiki": "Flesh-hatcher Mhekarnahz" }, { "wiki": "Pay-to-play Ranged training" }, { "wiki": "Flesh-hatcher Mhekarnahz/Strategies" }, { "wiki": "Pay-to-play Magic training" }],
+  "opgelost": "2026-12-28",
+  "uitkomst": "Nee. Geen bron noemt een Ranged-XP/uur voor Mhekarnahz; de strategiepagina raadt alleen 50+ in je combatstijl en Defence aan, en de Magic-pagina geeft rond 230K XP/u (met Magic). De Ranged-trainingspagina adviseert voor 45–70 de Abyss met chinchompa's (250–400K XP/u, 350K op 60 en 425K op 70). Daarom is de Abyss nu \"best\" voor 45–70, Shattered Worlds \"best\" tot 45 (en voor ironmen tot 76), en Mhekarnahz een alternatief voor 60–70."
  }
 ]

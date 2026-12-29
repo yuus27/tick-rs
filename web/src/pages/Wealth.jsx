@@ -335,10 +335,10 @@ export default function Wealth() {
   const g = useMemo(() => (now ? growth(w, now, journal, game, key, settings, per) : null), [w, now, journal, game, key, settings, per]);
   useAskClaude(() => ({
     pagina: 'wealth', titel: 'Wealth',
-    vragen: ['Hoe laat ik mijn vermogen het snelst groeien met mijn account?', 'Welke van mijn bezittingen kan ik beter verkopen of houden?'],
-    context: { Cash: now?.cashNow, Bezittingen: now?.items, Vermogen: now?.total },
+    vragen: ['Hoe laat ik mijn wealth het snelst groeien met mijn account?', 'Welke van mijn bezittingen kan ik beter verkopen of houden?'],
+    context: { Cash: now?.cashNow, Bezittingen: now?.items, Wealth: now?.total },
     data: now ? [
-      `Vermogen ${roughGp(now.total)} (cash ${roughGp(now.cashNow)}, bezittingen ${roughGp(now.items + now.other)}${w?.count ? `, bank geteld op ${new Date(w.count.t).toLocaleDateString('nl-NL')}` : ''})`,
+      `Wealth ${roughGp(now.total)} (cash ${roughGp(now.cashNow)}, bezittingen ${roughGp(now.items + now.other)}${w?.count ? `, bank geteld op ${new Date(w.count.t).toLocaleDateString('nl-NL')}` : ''})`,
       (w?.holdings || []).length ? `Bezittingen: ${(w.holdings || []).slice(0, 15).map((h) => `${h.qty}x ${h.name}`).join(', ')}` : null,
       g ? `Verdiend laatste ${per} dagen: ${roughGp(g.earned)}${g.counted ? ` (daarnaast ${roughGp(g.counted)} zelf ingevuld)` : ''}` : null,
     ].filter(Boolean) : [],
@@ -422,7 +422,7 @@ export default function Wealth() {
   return (
     <div className="page col" style={{ gap: 18 }}>
       <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">{rsn ? `wealth van ${rsn}` : 'wealth'}</span></>} title={v3 && now ? `${short(now.total)} gp` : 'Wealth'} sub={v3 && now ? `${short(now.cashNow)} in cash en ${short(now.items)} in items.${g7 ? ` ${signed(g7.earned)} in de laatste 7 dagen.` : ''}` : 'Je cash, je bezittingen en je flips: waar je GP vandaan komt en waar het heen gaat'} />
-      {!rsn ? <Empty icon="info" title="Stel eerst je RSN in">Je vermogen hoort bij een account.</Empty> : !w || w.cash == null ? (
+      {!rsn ? <Empty icon="info" title="Stel eerst je RSN in">Je wealth hoort bij een account.</Empty> : !w || w.cash == null ? (
         <section className="card accent col" style={{ gap: 14, maxWidth: 720 }}>
           <span className="icon-tile" style={{ width: 52, height: 52 }}><Icon name="coins" size={24} /></span>
           <h2 className="title" style={{ fontSize: 28, margin: 0 }}>Hoeveel GP heb je nu?</h2>

@@ -79,7 +79,7 @@ export function useQuest(title) {
   const addGoal = () => {
     if (inGoals) return;
     update('goals', (g) => [...(g || []), { id: Date.now().toString(36), type: 'quest', game, title: view.title, skills: (view.d?.skills || []).map((s) => ({ skill: s.skill, level: s.level })), createdAt: Date.now() }]);
-    toast(`${view.title} toegevoegd aan je doelen`, 'ok');
+    toast(`${view.title} toegevoegd aan je goals`, 'ok');
   };
 
   const ask = () => {

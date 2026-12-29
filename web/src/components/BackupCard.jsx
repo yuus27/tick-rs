@@ -62,7 +62,7 @@ export default function BackupCard() {
         <div className="col" style={{ gap: 2 }}>
           <h2 className="h">Back-up en herstel</h2>
           <span className="small muted pf-long">{sqlite
-            ? 'Al je doelen, metingen, flips en vermogen staan in één bestand op deze PC. tick. maakt er elke dag automatisch een back-up van en bewaart de laatste ' + info.config.keep + '.'
+            ? 'Al je goals, metingen, flips en wealth staan in één bestand op deze PC. tick. maakt er elke dag automatisch een back-up van en bewaart de laatste ' + info.config.keep + '.'
             : 'Back-ups werken zodra tick. je data in de database (tick.db) bewaart. Dat gebeurt vanzelf in de desktop-app.'}</span>
         </div>
         {sqlite && <button type="button" className="btn sm" disabled={busy} onClick={() => run(() => call('/api/backup/now', { method: 'POST' }), 'Back-up gemaakt')}><Icon name="check" size={14} /> Nu een back-up maken</button>}

@@ -12,7 +12,7 @@ export function jsonImportOps(d) {
   if (d.watchlist && typeof d.watchlist === 'object') ops.push(['watchlist', () => d.watchlist]);
   if (Array.isArray(d.goals)) ops.push(['goals', (cur) => mergeById(cur, d.goals)]);
   if (d.settings && typeof d.settings === 'object' && !Array.isArray(d.settings)) ops.push(['settings', (s) => ({ ...s, ...d.settings })]);
-  if (!ops.length) throw new Error('Dit is geen tick.-back-up: er staan geen doelen, flips, watchlist, geschiedenis of instellingen in.');
+  if (!ops.length) throw new Error('Dit is geen tick.-back-up: er staan geen goals, flips, watchlist, geschiedenis of instellingen in.');
   return ops;
 }
 

@@ -98,9 +98,9 @@ export default function BuyVsGrind() {
 
       <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 10 }}>
         <div className="col" style={{ gap: 4, padding: 14, borderRadius: 14, background: 'var(--bg2)', border: '1px solid var(--line)' }}>
-          <span className="small muted">{skill} nu → doel</span>
+          <span className="small muted">{skill} nu → goal</span>
           <div className="row between"><span className="num" style={{ fontSize: 24 }}>{cur} → {target}</span>
-            <span className="row" style={{ gap: 4 }}><button className="btn sm icon" onClick={() => setTgt(Math.max(cur + 1, target - 1))} aria-label="Doel omlaag"><Icon name="minus" size={13} /></button><button className="btn sm icon" onClick={() => setTgt(Math.min(game === 'rs3' ? 120 : 99, target + 1))} aria-label="Doel omhoog"><Icon name="plus" size={13} /></button></span>
+            <span className="row" style={{ gap: 4 }}><button className="btn sm icon" onClick={() => setTgt(Math.max(cur + 1, target - 1))} aria-label="Goal omlaag"><Icon name="minus" size={13} /></button><button className="btn sm icon" onClick={() => setTgt(Math.min(game === 'rs3' ? 120 : 99, target + 1))} aria-label="Goal omhoog"><Icon name="plus" size={13} /></button></span>
           </div>
           <span className="mono small acc">{nl(xp)} XP</span>
         </div>
@@ -108,10 +108,10 @@ export default function BuyVsGrind() {
           <input className="input mono" type="number" value={rate} onChange={(e) => setPerHour(Number(e.target.value) || 1)} />
         </label>
         <div className="col" style={{ gap: 6, padding: 14, borderRadius: 14, background: 'var(--bg2)', border: '1px solid var(--line)' }}>
-          <span className="small muted">Jouw GP per uur</span>
+          <span className="small muted">Jouw gp per uur</span>
           <div className="seg" style={{ alignSelf: 'flex-start' }}><button style={{ padding: '0 9px', whiteSpace: 'nowrap' }} className={gpSrc === 'best' ? 'on' : ''} onClick={() => setGpSrc('best')}>Best method</button><button style={{ padding: '0 9px', whiteSpace: 'nowrap' }} className={gpSrc === 'manual' ? 'on' : ''} onClick={() => setGpSrc('manual')}>Zelf</button></div>
           {gpSrc === 'best' ? <span className="small" title={best?.name}>{best ? <><b className="acc">{short(best.profit)}</b> · {best.name}</> : money.loading ? 'laden…' : 'geen methode gevonden'}</span>
-            : <input className="input mono" style={{ height: 36 }} type="number" value={manualGp} onChange={(e) => setManualGp(e.target.value)} aria-label="GP per uur" />}
+            : <input className="input mono" style={{ height: 36 }} type="number" value={manualGp} onChange={(e) => setManualGp(e.target.value)} aria-label="gp per uur" />}
         </div>
         <label className="field" style={{ padding: 14, borderRadius: 14, background: 'var(--bg2)', border: '1px solid var(--line)' }}>XP/u van je gratis methode
           <input className="input mono" type="number" placeholder="bv. 40000" value={freeRate} onChange={(e) => setFreeRate(e.target.value)} />

@@ -51,7 +51,7 @@ export function AccountsCard({ g, lean }) {
     if (sessions?.active && sessions.active.game === g && sameName(sessions.active.rsn, name)) { toast('Stop eerst de lopende sessie van dit account', 'warn'); return; }
     removeAccount(g, name);
     setSure(null);
-    toast(`${name} verwijderd. Doelen en sessies blijven bewaard als je hem later weer toevoegt.`, 'info');
+    toast(`${name} verwijderd. Goals en sessies blijven bewaard als je hem later weer toevoegt.`, 'info');
   };
   return (
     <section className="card col" style={{ gap: 12, borderColor: `color-mix(in srgb, ${cfg.accent} 30%, var(--line))` }}>
@@ -98,7 +98,7 @@ export function AccountsCard({ g, lean }) {
           <button type="button" className="btn sm ghost" onClick={(e) => add(e, true)}>Toch toevoegen</button>
         </div>
       )}
-      <span className="small dim pf-long">Doelen, sessies, handmatige quests en je stappenplan horen bij een account. Je watchlist, flips en portfolio deel je tussen al je accounts. Quests en voortgang via {cfg.questSourceName}.{g === 'osrs' ? ' Installeer de WikiSync-plugin in RuneLite en log één keer in.' : " Voor RS3 haalt tick. je quests zelf uit de Adventurer's Log van Jagex; daar hoef je niets voor te installeren."}</span>
+      <span className="small dim pf-long">Goals, sessies, handmatige quests en je stappenplan horen bij een account. Je watchlist, flips en portfolio deel je tussen al je accounts. Quests en voortgang via {cfg.questSourceName}.{g === 'osrs' ? ' Installeer de WikiSync-plugin in RuneLite en log één keer in.' : " Voor RS3 haalt tick. je quests zelf uit de Adventurer's Log van Jagex; daar hoef je niets voor te installeren."}</span>
     </section>
   );
 }
@@ -402,7 +402,7 @@ export function ClaudeCard() {
         <span className="small">Openen in</span>
         {seg('openIn', [['auto', 'Automatisch', 'Op de pc met de AI-koppeling aan: de Claude-app (of de ChatGPT-app als je geen Claude hebt), anders claude.ai'], ['desktop', 'Claude-app', 'De Claude-desktopapp (claude://). Vult je vraag in; je verstuurt hem zelf.'], ['web', 'claude.ai', 'claude.ai in je browser (ook op je telefoon)'], ['chatgpt', 'ChatGPT-app', 'De ChatGPT-desktopapp met Codex (codex://new). Vult je vraag in; je verstuurt hem zelf. Gebruikt dezelfde AI-koppeling.'], ['chatgptweb', 'chatgpt.com', 'chatgpt.com in je browser (ook op je telefoon), zonder tick-tools']])}
       </div>
-      <span className="small dim">Sleutels, je koppelcode, paden en IP-adressen gaan nooit mee. Cash en bezittingen alleen vanaf Vermogen en de GE-terminal, en dan afgerond.</span>
+      <span className="small dim">Sleutels, je koppelcode, paden en IP-adressen gaan nooit mee. Cash en bezittingen alleen vanaf Wealth en de GE-terminal, en dan afgerond.</span>
     </section>
   );
 }

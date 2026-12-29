@@ -20,13 +20,19 @@ export function goalScene(g, questImg = null) {
 // Volgorde aan de muur: eerst wat je nu kunt afmaken, dan het dichtst bij de finish
 export const wallOrder = (rows) => [...rows].sort((a, b) => (b.ready ? 1 : 0) - (a.ready ? 1 : 0) || b.prog - a.prog || (a.createdAt || 0) - (b.createdAt || 0));
 
-export function wallTitle(rows, goalName) {
+// Het goal waar het nu om draait: de kop en het beeld horen altijd bij hetzelfde goal
+export function wallLead(rows, first = null) {
+  const top = [...rows].filter((r) => !r.ready && (r.type !== 'quest' || r.known)).sort((a, b) => b.prog - a.prog)[0];
+  if (top?.prog >= 0.75) return top;
+  return rows.find((r) => r.id === first) || rows.find((r) => r.ready) || (top?.prog > 0 ? top : null) || rows[0] || null;
+}
+export function wallTitle(rows, goalName, lead = wallLead(rows)) {
   const name = (r) => goalName(r).replace(/^(Versla|Defeat) /, '');
   if (!rows.length) return 'Waar wil je naartoe?';
-  const top = [...rows].filter((r) => !r.ready && (r.type !== 'quest' || r.known)).sort((a, b) => b.prog - a.prog)[0], ready = rows.find((r) => r.ready);
+  const top = lead && !lead.ready && (lead.type !== 'quest' || lead.known) ? lead : null, ready = lead?.ready ? lead : null;
   if (top?.prog >= 0.75) return `${name(top)} is bijna binnen`;
   if (ready) return `${name(ready)} kun je nu doen`;
-  if (top?.prog > 0) return `Je bent het dichtst bij ${name(top)}`;
+  if (top?.prog > 0 || (top && rows.length > 1 && top !== rows[0])) return rows.some((r) => !r.ready && r.prog > top.prog) ? `Werk nu aan ${name(top)}` : `Je bent het dichtst bij ${name(top)}`;
   return rows.length === 1 ? 'Je eerste stap' : `${rows.length} goals om aan te beginnen`;
 }
 
@@ -51,6 +57,9 @@ export function bossBlock(events, now = Date.now(), mins = 45) {
   const ms = last[0].t - first.t, rate = ms >= 20 * 60e3 ? (n - first.n) / (ms / H) : null;
   return { id: `boss:${key}`, kind: 'boss', boss: key, icon: 'sword', title: name, mins, last: n, at: last[0].t, exp: rate ? Math.max(1, Math.round((rate * mins) / 60)) : null, to: `#/bosses/${key}`, cta: 'Boss prep', reasons: [], alts: 0 };
 }
+
+// Je volgende boss als blok, met de reden van het brein
+export const nextBossBlock = (b, mins = 45) => ({ id: b.id, kind: 'boss', boss: b.boss.x.b.key, icon: 'sword', title: b.title, mins, last: null, first: true, exp: null, to: `#/bosses/${b.boss.x.b.key}`, cta: 'Boss prep', reasons: b.why, alts: 0 });
 
 export function blockScene(b, questImg = null) {
   if (b.kind === 'boss') return bossScene(b.boss);

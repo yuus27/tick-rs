@@ -75,7 +75,7 @@ export default function Radar() {
                     {r.unlocks.length > 6 && <span className="small dim" style={{ paddingLeft: 8 }}>+{r.unlocks.length - 6} meer</span>}
                   </div>
                   <div className="row wrap">
-                    <button className="btn sm primary" onClick={() => addGoal(r)}><Icon name="target" size={14} /> Maak doel</button>
+                    <button className="btn sm primary" onClick={() => addGoal(r)}><Icon name="target" size={14} /> Maak goal</button>
                     <a className="btn sm ghost" href={href('skills', r.skill)}><Icon name="skills" size={14} /> Training-route</a>
                   </div>
                 </div>

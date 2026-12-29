@@ -1,9 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useApp, acctKey } from '../../lib/store.jsx';
-import { useQuestPlan } from '../../lib/useQuestPlan.js';
 import { useSession } from '../../lib/useSession.js';
 import { lastDay } from '../../lib/focus.js';
-import { useBosses } from '../../lib/useBosses.js';
 import { useAch } from '../../lib/useAch.js';
 import { capeGoals, mainGoal, nearKills } from '../../lib/cape.js';
 import { bossName } from '../../lib/bosses.js';
@@ -12,7 +10,7 @@ import { useAsync } from '../../lib/api.js';
 import { rs3Data } from '../../lib/rs3cost.js';
 import { artUrl, fixedPlace } from '../../lib/places.js';
 import { skillScene, bossScene, questScene, placeScene } from '../../lib/world.js';
-import { useBossBoard } from '../../lib/usePrep.js';
+import { useBrain, homeKey, loadHome } from '../../lib/useBrain.js';
 import { useScene } from '../../lib/scene.js';
 import { timeline } from '../../lib/progress.js';
 import { diff, snapshot } from '../../lib/session.js';
@@ -49,8 +47,8 @@ function Playing({ since }) {
 export default function Home({ goalRows, allRows, skills, views, wnow, flips, updates, notice }) {
   const { game, cfg, rsn, player, sessions, settings, goals, wealth, xphist, advlog, sinceAt, toast, questMap, journal, levels, gear, update } = useApp();
   const { active, start } = useSession();
-  const { plan, data: questData } = useQuestPlan('zwak', !!rsn);
-  const bosses = useBosses(!!rsn), ladder = bosses.plan;
+  const [skip, setSkip] = useState(() => { const m = loadHome(homeKey(acctKey(game, rsn))).skip; return m?.d === dayKey() ? m.ids : []; });
+  const B = useBrain(!!rsn, { skip }), { plan, questData, bosses, prep, board, brain } = B, ladder = bosses.plan;
   const { skill: focus } = useFocus();
   const { judged } = useAch(!!player.data?.achIds?.length);
   const far = useMemo(() => {
@@ -66,19 +64,18 @@ export default function Home({ goalRows, allRows, skills, views, wnow, flips, up
   const news = useAsync(() => (rs3 ? rs3Data('updates') : Promise.resolve(null)), [rs3]);
   const list = useMemo(() => (rs3 ? news.data?.updates || [] : (updates.data || []).map((u) => ({ n: u.title.replace(/^Update:/, ''), t: Date.parse(u.date), text: '' }))), [rs3, news.data, updates.data]);
   // Zelfde oordeel als de bossladder: levels, gear, prayer en quests
-  const { prep, board, next: nextB } = useBossBoard(bosses, rs3 && !!rsn), judge = useMemo(() => (prep.full ? (x) => prep.full(x).a : null), [prep.full]);
+  const judge = useMemo(() => (prep.full ? (x) => prep.full(x).a : null), [prep.full]);
   const mem = useMemo(() => load(key), [key]);
-  const [skip, setSkip] = useState([]);
   useEffect(() => { setSkip(mem.skip?.d === dayKey() ? mem.skip.ids : []); }, [mem]);
 
   const all = useMemo(() => {
     if (!rsn || !skills.length) return [];
     const up = updateFor({ updates: list, since: sinceAt, goals: goals.filter((g) => g.game === game && !g.doneAt), items: wealth?.[owner]?.holdings || [], now });
-    return ideas({ game, now, views, day, goalRows: allRows, bosses: ladder?.list, judge, quest: rs3 ? plan?.route[0] : null, wealth: wnow, flip: flips[0], update: up ? { ...up, path: rs3 ? href('patch') : wikiHref(up.n.startsWith('Update:') ? up.n : `Update:${up.n}`) } : null, history: mem.top, cape: far.cape, near: far.near, skip });
-  }, [rsn, skills, list, sinceAt, goals, game, wealth, owner, now, views, day, allRows, ladder, judge, rs3, plan, wnow, flips, mem, skip, far]);
+    return ideas({ game, now, views, day, goalRows: allRows, bosses: ladder?.list, judge, quest: null, wealth: wnow, flip: flips[0], update: up ? { ...up, path: rs3 ? href('patch') : wikiHref(up.n.startsWith('Update:') ? up.n : `Update:${up.n}`) } : null, history: mem.top, cape: far.cape, near: far.near, skip, brain });
+  }, [rsn, skills, list, sinceAt, goals, game, wealth, owner, now, views, day, allRows, ladder, judge, rs3, wnow, flips, mem, skip, far, brain]);
   const four = useMemo(() => tiles(all), [all]);
   // Je quest en je boss staan al in het plan voor vandaag, dus hieronder iets anders
-  const more = useMemo(() => (rs3 && board ? tiles(all.filter((x) => x.kind !== 'quest' && x.kind !== 'boss')) : four), [all, four, rs3, board]);
+  const more = useMemo(() => (rs3 && board ? tiles(all.filter((x) => !['quest', 'boss', 'skill', 'money'].some((k) => brain?.of(k)?.id === x.id))) : four), [all, four, rs3, board, brain]);
 
   // Wat er bovenaan staat: je gekozen tegel, een lopende of net afgelopen sessie, of het belangrijkste idee
   const [pick, setPick] = useState(null);
@@ -98,7 +95,7 @@ export default function Home({ goalRows, allRows, skills, views, wnow, flips, up
   const done = !rs3 && !active && !pick ? justDone(hist, now) : null;
   const live = !!active && !pick;
   const lead = all.find((x) => x.id === pick) || four[0] || null;
-  const settled = !rs3 || (!!(news.data || news.error) && !!(prep.full || prep.error));
+  const settled = !rs3 || (!!(news.data || news.error) && (B.ready || !!player.error));
   // Onthouden wat vandaag bovenaan stond, zodat er na een paar dagen iets anders komt
   useEffect(() => { if (lead && !pick && settled) { const m = load(key); save(key, { ...m, top: rememberTop(m.top, lead.id) }); } }, [lead?.id, settled]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -177,7 +174,7 @@ export default function Home({ goalRows, allRows, skills, views, wnow, flips, up
       </section>}
       {bar && <div className="v3-line" key={`${view}:bar`}><div role="progressbar" aria-label={`Van ${bar.a} naar ${bar.b}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(bar.prog * 100)}><i style={{ width: `${Math.max(0.5, bar.prog * 100)}%` }} /></div><span>{bar.a}</span><span>{bar.b}</span></div>}
       {notice}
-      {rs3 && rsn && !live && !report && <DayPlan bosses={bosses} board={board} next={nextB} quest={plan?.route?.find((q) => q.now) || null} />}
+      {rs3 && rsn && !live && !report && <DayPlan B={B} />}
       {more.length > 1 && <section className="col" style={{ gap: 14, position: 'relative', zIndex: 1 }}>
         <div className="row between wrap" style={{ gap: 10 }}><h2 className="h">Ook interessant nu</h2><a className="btn sm" href={href('play')}>Wat zal ik doen?</a></div>
         <div className="v3-ideas">{more.map((x) => <button key={x.id} type="button" className={lead === x && !live && !done && !report ? 'on' : ''} aria-pressed={lead === x && !live && !done && !report} onClick={() => setPick(x.id)}><img className={!rs3 && x.scene.skill ? 'ico' : ''} {...pic(imgOf(x))} alt="" loading="lazy" referrerPolicy="no-referrer" onError={rs3 ? fallback : hideImg} /><span><b>{x.name}</b><small>{x.sub}</small></span></button>)}</div>
@@ -191,7 +188,7 @@ export default function Home({ goalRows, allRows, skills, views, wnow, flips, up
         {rs3 ? <Goals sorted={sorted} proposal={proposal} addGoal={addGoal} skipGoal={skipGoal} wnow={wnow} /> : <div><h2 className="h">Your goals</h2>
           {goalRows.map((r) => <a key={r.g.id} href={r.to} className="v3-goal"><span>{r.label}</span><span>{Math.round(r.prog * 100)}%</span><Bar value={r.prog} /></a>)}
           {wnow && <a className="v3-goal" href={href('wealth')}><span>Wealth</span><span>{short(wnow.total, 1)} gp</span></a>}
-          <a className="btn sm" href={href('goals')} style={{ alignSelf: 'flex-start' }}>{goalRows.length ? 'All goals' : 'Maak je eerste doel'}</a></div>}
+          <a className="btn sm" href={href('goals')} style={{ alignSelf: 'flex-start' }}>{goalRows.length ? 'All goals' : 'Maak je eerste goal'}</a></div>}
         <div>{rs3 && <Still list={sorted.active.length ? sorted.still : sorted.still.slice(3)} />}<h2 className="h">Game updates</h2>
           {(updates.data || []).map((u) => <a key={u.title} className="v3-upd" href={wikiHref(u.title)}><span>{u.title.replace(/^Update:/, '')}</span><span className="muted">{new Date(u.date).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' })}</span></a>)}</div>
       </section>

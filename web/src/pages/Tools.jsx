@@ -88,7 +88,7 @@ function XpCalc() {
   const follow = () => {
     const lvlGoal = chosen.k !== '200m' && !(chosen.k === 'typed' && !typedLvl) ? levelFor(targetXp, skill, vmax) : null;
     update('goals', (g) => [...(g || []), { id: Date.now().toString(36), type: 'skill', game, skill, level: lvlGoal ?? Math.min(cap, levelFor(targetXp, skill, cap)), ...(lvlGoal ? {} : { targetXp }), startXp: curXp, createdAt: Date.now() }]);
-    toast(`Doel toegevoegd: ${skill} → ${chosen.label}`, 'ok');
+    toast(`Goal toegevoegd: ${skill} → ${chosen.label}`, 'ok');
   };
 
   return (
@@ -118,14 +118,14 @@ function XpCalc() {
         <div className="card accent col" style={{ padding: 14, gap: 4 }}>
           <span className="small muted">XP needed</span>
           <span className="num acc" style={{ fontSize: 28 }}><CountUp value={need} ms={600} /></span>
-          <span className="small dim">{Math.round(prog * 1000) / 10}% van het doel</span>
+          <span className="small dim">{Math.round(prog * 1000) / 10}% van het goal</span>
         </div>
       </div>
 
       <div className="row wrap" style={{ gap: 8 }}>
         {presets.map((p) => <button key={p.k} type="button" className={`chip ${typedXp == null && chosen?.k === p.k ? 'on' : ''}`} onClick={() => { setPick(p.k); setTgtTxt(''); }}>{p.label}</button>)}
-        <input className="input mono" style={{ width: 200, height: 36 }} value={tgtTxt} onChange={(e) => setTgtTxt(e.target.value)} placeholder="Eigen doel: 105 of 50m" aria-label="Eigen doel: level of XP" />
-        <button type="button" className="btn sm" onClick={follow} disabled={!need}><Icon name="target" size={14} /> Volg als doel</button>
+        <input className="input mono" style={{ width: 200, height: 36 }} value={tgtTxt} onChange={(e) => setTgtTxt(e.target.value)} placeholder="Eigen goal: 105 of 50m" aria-label="Eigen goal: level of XP" />
+        <button type="button" className="btn sm" onClick={follow} disabled={!need}><Icon name="target" size={14} /> Volg als goal</button>
       </div>
       <Bar value={prog} label={`${short(curXp)} / ${short(targetXp)} XP`} />
 

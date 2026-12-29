@@ -4,7 +4,7 @@ import { useApp } from '../lib/store.jsx';
 import { navigate } from '../lib/router.js';
 import { Icon, Drawer } from './ui.jsx';
 
-const KIND = { level: ['star', 'Level'], goal: ['target', 'Doel'], drop: ['coins', 'Drop'], quest: ['quest', 'Quest'], kill: ['sword', 'Kill'], price: ['bell', 'Prijsalert'], update: ['spark', 'Update'], info: ['info', 'Melding'] };
+const KIND = { level: ['star', 'Level'], goal: ['target', 'Goal'], drop: ['coins', 'Drop'], quest: ['quest', 'Quest'], kill: ['sword', 'Kill'], price: ['bell', 'Prijsalert'], update: ['spark', 'Update'], info: ['info', 'Melding'] };
 const when = (t) => {
   const d = Date.now() - t;
   if (d < 60e3) return 'net';
@@ -44,7 +44,7 @@ export default function Notes() {
             </div>
           </div>
           <div className="col" style={{ gap: 6, overflow: 'auto', flex: 1 }}>
-            {!list.length && <span className="small dim" style={{ padding: 8 }}>Nog geen meldingen. Hier komen nieuwe levels, behaalde doelen, drops uit je Adventurer's Log, prijsalerts en updates van tick.</span>}
+            {!list.length && <span className="small dim" style={{ padding: 8 }}>Nog geen meldingen. Hier komen nieuwe levels, behaalde goals, drops uit je Adventurer's Log, prijsalerts en updates van tick.</span>}
             {list.map((n) => {
               const k = KIND[n.kind] || KIND.info;
               return (

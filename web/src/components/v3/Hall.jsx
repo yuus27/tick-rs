@@ -2,6 +2,7 @@
 import { useMemo } from 'react';
 import { useApp, acctKey } from '../../lib/store.jsx';
 import { useBosses } from '../../lib/useBosses.js';
+import { useBossBoard } from '../../lib/usePrep.js';
 import { usePriceBook, priceOf } from '../../lib/pricebook.js';
 import { mergeLog } from '../../lib/advlog.js';
 import { readLog } from '../../lib/logbook.js';
@@ -21,10 +22,10 @@ const dur = (ms) => { const m = Math.max(1, Math.round(ms / 60e3)); return m < 6
 
 export default function Hall({ children }) {
   const { player, rsn, advlog } = useApp();
-  const { plan } = useBosses(), book = usePriceBook('rs3');
+  const bosses = useBosses(), { plan } = bosses, { next } = useBossBoard(bosses), book = usePriceBook('rs3');
   const stored = advlog?.[acctKey('rs3', rsn)];
   const events = useMemo(() => readLog(mergeLog(stored, player.data?.activities) || stored), [stored, player.data]);
-  const h = useMemo(() => (plan ? hallOf(plan) : null), [plan]);
+  const h = useMemo(() => (plan ? { ...hallOf(plan), ...(next ? { next: next.x, why: next } : {}) } : null), [plan, next]);
   const run = useMemo(() => lastRun(events), [events]);
   const drops = useMemo(() => events.filter((e) => e.k === 'drop').reverse().slice(0, 6).map((e) => ({ ...e, p: priceOf(book.data, e.name) })), [events, book.data]);
   useScene(h ? bossScene((h.stand[0] || h.next)?.b.key) : placeScene('rs3', 'avontuur'));
@@ -36,7 +37,7 @@ export default function Hall({ children }) {
       <header className="nx-hd"><h1>{h.kills ? `${h.least ? 'Minstens ' : ''}${nl(h.kills)} keer gewonnen van een boss` : h.stand.length ? `${h.stand.length} ${h.stand.length === 1 ? 'boss' : 'bosses'} verslagen` : 'Je zaal is nog leeg'}</h1><p>{h.stand.length ? 'Hoe groter hij staat, hoe vaker je hem versloeg.' : 'Versla je eerste boss, dan komt hij hier te staan.'}</p></header>
       <div className="hl-hall">
         {h.stand.map((x) => <a key={x.b.key} href={href('bosses', x.b.key)} style={{ '--s': `${x.size}%`, '--g': x.size }}><span className="fig"><img src={`/api/art/rs3-boss-${x.b.key}`} alt="" onError={hideImg} /></span><span className="pl"><b>{x.kills ? `${nl(x.kills)}${x.least ? '+' : ''}×` : '✓'}</b>{bossName(x.b)}</span></a>)}
-        {h.next && <a className="no" href={href('bosses', h.next.b.key)} style={{ '--s': '76%', '--g': 90 }}><span className="fig"><img src={`/api/art/rs3-boss-${h.next.b.key}`} alt="" onError={hideImg} /></span><span className="pl"><b>Hierna</b>{bossName(h.next.b)}. {missingLine(h.next)}</span></a>}
+        {h.next && <a className="no" href={href('bosses', h.next.b.key)} style={{ '--s': '76%', '--g': 90 }}><span className="fig"><img src={`/api/art/rs3-boss-${h.next.b.key}`} alt="" onError={hideImg} /></span><span className="pl"><b>Hierna</b>{bossName(h.next.b)}. {missingLine(h.next, h.why)}</span></a>}
       </div>
       {h.more > 0 && <p className="wst-small">En nog {h.more} {h.more === 1 ? 'andere boss' : 'andere bosses'}. <a href="#/bosses">Alle bosses</a></p>}
       <div className="row wrap" style={{ gap: 10 }}>{h.next && <a className="btn primary" href={href('bosses', h.next.b.key)}>Ben ik klaar voor {bossName(h.next.b)}?</a>}<a className="btn" href="#/bosses/collection">Je boss collection</a></div>

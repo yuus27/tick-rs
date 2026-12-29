@@ -14,13 +14,13 @@ import { ErrorBox, Skel, SkillIcon } from '../ui.jsx';
 import { fallImg } from './GoalWall.jsx';
 
 const TIME = [['half', 'Half uur', 0.5], ['uur', 'Uurtje', 1.15], ['avond', 'Avond', 3.1], ['dag', 'Hele dag', 8]];
-const MODES = [['zwak', 'Zwakste skills'], ['kort', 'Korte quests'], ['qp', 'Quest points']];
+const MODES = [['slim', 'Beste voor jou'], ['zwak', 'Zwakste skills'], ['kort', 'Korte quests'], ['qp', 'Quest points']];
 const span = (h) => (h < 0.95 ? `${Math.max(5, Math.round(h * 12) * 5)} minuten` : h < 1.25 ? 'een uur' : `${String(Math.round(h * 2) / 2).replace('.', DEC)} uur`);
 const im = (q) => (q?.im ? wikiFile('rs3', q.im) : '/api/art/rs3-avontuur');
 
 export default function RouteWall() {
   const { rsn, player, settings, update } = useApp();
-  const time = TIME.find(([k]) => k === settings.questTime) || TIME[2], mode = settings.questRoute || 'zwak';
+  const time = TIME.find(([k]) => k === settings.questTime) || TIME[2], mode = settings.questRoute || 'slim';
   const set = (o) => { update('settings', (s) => ({ ...s, ...o })); setSel(null); };
   const [sel, setSel] = useBack('RouteWall.sel', null);
   const { plan, data } = useQuestPlan(mode, true, { hours: time[2], count: 14 }), { plan: whole } = useQuestPlan(mode, true, { count: 12 });

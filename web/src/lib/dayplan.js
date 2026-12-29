@@ -12,14 +12,17 @@ const and = (l) => (l.length < 2 ? l[0] || '' : `${l.slice(0, -1).join(', ')} en
 // Een methode die je met een gerust hart kunt voorstellen: hooguit de helft van je cash, en geen gok
 export const safeMoney = (m) => !m.hardBoss && worth(m.real) && (!m.real || (m.real.state !== 'luck' && !(m.real.share > 0.5)));
 
-export function dayPlan({ lodes = [], knownLodes = false, quest = null, money = [], next = null, board = null, better = null, cash = null }) {
+export function dayPlan({ lodes = [], knownLodes = false, quest = null, money = [], next = null, train = null, skill = null, order = [], board = null, better = null, cash = null }) {
   const steps = [];
+  if (!next && train && !skill) next = train; // kun je nog geen boss aan, dan waar je voor traint
   const l = knownLodes ? lodes.find((r) => !r.have && r.ok !== false && (r.near ? r.near.dist <= 350 : !!r.how && r.ok === true && r.l.id !== 'lode_anachronia' && r.l.id !== 'lode_wilderness_crater')) : null;
   if (l) steps.push({ id: 'lode', kind: 'lode', title: `${l.name} lodestone`, sub: 'Even ophalen', to: ['lodestones'], btn: 'Zie hem op de kaart', why: [[l.quest ? 'Quests' : 'Levels', l.quest ? `Je hebt ${l.quest} ervoor gedaan.` : 'Geen eis, dus dit kan meteen.'], ['Route', l.how ? `${l.how}.` : `${l.near.dist} tegels naar het ${direction(l.near.l, l.l)} vanaf ${l.near.name}.${l.note ? ` ${l.note}.` : ''}`], ['Daarna', 'Alle routes in tick. beginnen dan dichterbij.']] });
   if (quest) {
     const up = (quest.jumps || []).filter((j) => j.to > j.from).slice(0, 3);
     steps.push({ id: 'quest', kind: 'quest', quest: quest.n, im: quest.im, title: quest.n, sub: quest.len ? questTime(quest.len) : 'Je volgende quest', to: ['quests', quest.n], btn: 'Laat de stappen zien', why: [['Quests', 'Je hebt alle eisen, dus je kunt meteen beginnen.'], ...(up.length ? [['Levels', `${and(up.map((j) => `${j.skill} ${j.from} wordt ${j.to}`))}.`]] : []), ['Route', 'Hij staat bovenaan je quest route, omdat hij jou nu het meest oplevert.']] });
   }
+  if (skill) steps.push({ id: 'skill', kind: 'skill', skill: skill.skill, title: `Train ${skill.skill} naar ${skill.level}`, sub: `Nog ${short(skill.left)} XP`, to: ['skills', skill.skill], btn: 'Zo train je het', why: [['Levels', `Je bent nu ${skill.cur}, dus nog ${skill.level - skill.cur} ${skill.level - skill.cur === 1 ? 'level' : 'levels'}.`],
+    ...(skill.opens.length ? [['Dit opent', `${and([...skill.opens.slice(0, 3).map((x) => x.title), ...(skill.opens.length > 3 ? [`nog ${skill.opens.length - 3} andere dingen`] : [])])}.`]] : []), ...(skill.goal ? [['Goal', skill.why.at(-1)]] : [])] });
   const m = money.filter(safeMoney).sort((a, b) => gpOf(b) - gpOf(a))[0];
   if (m) {
     const r = m.real;
@@ -37,6 +40,9 @@ export function dayPlan({ lodes = [], knownLodes = false, quest = null, money = 
       ...(next.ok && a?.hit?.big && a.hit.big.v >= a.hit.lp * 0.7 ? [['Life points', `Zijn zwaarste klap raakt tot ${nl(a.hit.big.v)}, jij hebt ${nl(a.hit.lp)}.`]] : [])] });
     if (next.ok && a?.soft.length && a.verdict === 'almost') { const w = steps.at(-1).why[0]; if (a.soft.some((c) => c.id === 'combat' || String(c.id).startsWith('rec:'))) w[1] = 'Je zit net onder het advies van de wiki.'; }
   }
+  // Zelfde volgorde als de rest van tick.; een lodestone haal je onderweg op, dus die gaat voor
+  const at = (k) => (k === 'lode' ? -1 : order.includes(k) ? order.indexOf(k) : 99);
+  if (order.length) steps.sort((a, b) => at(a.kind) - at(b.kind));
   // Wat hij overslaat, met de reden
   const skip = [];
   const paper = money.filter((x) => !safeMoney(x) && x.real).sort((a, b) => b.profit - a.profit)[0];

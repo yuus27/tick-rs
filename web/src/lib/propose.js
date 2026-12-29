@@ -32,7 +32,7 @@ export function propose({ next = null, skills = [], training, ladder, route = []
   // Niet te klein en niet te groot; wat je al veel deed eerst
   soon.push(...tr.filter((x) => x.h >= 0.4 && x.h <= 14).sort((a, b) => b.level - a.level || a.h - b.h).slice(0, 5));
   // Weinig keuze: een rond level voor je hoogste skills die nog door kunnen
-  if (soon.length < 2) for (const s of [...skills].filter((x) => x.name !== 'Overall' && x.level < skillMax('rs3', x.name)).sort((a, b) => b.level - a.level).slice(0, 4)) { const to = Math.min(skillMax('rs3', s.name), Math.floor(s.level / 10) * 10 + 10); if (!soon.some((x) => x.skill === s.name)) soon.push({ key: `s:${s.name}`, type: 'skill', skill: s.name, level: to, name: `${s.name} ${to}`, when: 'Binnenkort', prog: s.xp ? s.xp / xpFor(to, s.name) : 0, why: `Je bent al ${s.level}. Een mooi rond doel.` }); }
+  if (soon.length < 2) for (const s of [...skills].filter((x) => x.name !== 'Overall' && x.level < skillMax('rs3', x.name)).sort((a, b) => b.level - a.level).slice(0, 4)) { const to = Math.min(skillMax('rs3', s.name), Math.floor(s.level / 10) * 10 + 10); if (!soon.some((x) => x.skill === s.name)) soon.push({ key: `s:${s.name}`, type: 'skill', skill: s.name, level: to, name: `${s.name} ${to}`, when: 'Binnenkort', prog: s.xp ? s.xp / xpFor(to, s.name) : 0, why: `Je bent al ${s.level}. Een mooi rond goal.` }); }
   // --- lange adem ---
   const g = cape ? mainGoal(cape) : null;
   const main = [...skills].filter((s) => s.name !== 'Overall' && s.level < 99).sort((a, b) => (b.xp || 0) - (a.xp || 0));

@@ -24,7 +24,7 @@ test('ideeën: elk idee heeft een titel, een reden en een plek; terug na dagen g
   assert.equal(l[0].id, 'skill:Prayer'); assert.match(l[0].title, /Verder waar je bleef/);
   assert.equal(l.filter((x) => x.id === 'skill:Prayer').length, 1); // skill-goal en laatste skill zijn samen één idee
   for (const x of l) { assert.ok(x.title && x.why && x.name && x.sub && x.btn && (x.to || x.path) && x.scene, x.id); assert.ok(!/undefined|NaN|null/.test(JSON.stringify(x)), x.id); }
-  assert.match(l.find((x) => x.kind === 'quest').title, /Nog 8 Magic levels tot Watchtower/);
+  assert.match(l.find((x) => x.kind === 'quest').title, /^Speel Watchtower$/);
   assert.ok(!ideas({ game: 'rs3', now: NOW, views, goalRows }).some((x) => x.id === 'goal:a')); // geen cash ingevuld: geen GP-idee
   assert.deepEqual(ideas({ game: 'rs3', now: NOW }), []);
   const t = tiles(l); assert.equal(t.length, 4); assert.equal(new Set(t.map((x) => x.id)).size, 4); assert.ok(t.filter((x) => x.kind === 'skill').length <= 2);
@@ -45,7 +45,9 @@ test('volgende boss: na je zwaarste kill, met het oordeel van Boss prep', () => 
   const pick = (levels, tally) => { const l = ladder({ levels, questDone: () => true, tally }); return nextBoss(l.list, (x) => P.quickJudge(x, F.prep[x.b.key], levels)); };
   const me = { ...base, Attack: 40, Strength: 31, Defence: 70, Constitution: 64, Ranged: 57, Necromancy: 74, Prayer: 73 };
   const h = pick(me, [{ name: 'Hermod', n: 1 }]);
-  assert.equal(h.x.b.key, 'jad'); assert.equal(h.ok, true); assert.equal(h.a.verdict, 'almost'); assert.ok(h.a.soft.some((r) => r.id === 'lp')); // één klap is genoeg, dus krap
+  assert.equal(h.x.b.t, 1); assert.equal(h.ok, true); assert.notEqual(h.a.verdict, 'almost'); // even zwaar als je zwaarste kill en ruim te doen gaat voor een krappe Jad
+  const jad = P.quickJudge(ladder({ levels: me, questDone: () => true, tally: [] }).list.find((x) => x.b.key === 'jad'), F.prep.jad, me);
+  assert.equal(jad.verdict, 'almost'); assert.ok(jad.soft.some((r) => r.id === 'lp')); // één klap is genoeg, dus krap
   const i = ideas({ game: 'rs3', now: NOW, bosses: ladder({ levels: me, questDone: () => true, tally: [{ name: 'Hermod', n: 1 }] }).list }).find((x) => x.kind === 'boss');
   assert.ok(i.title && i.why);
   const beg = pick(base, []); assert.equal(beg.ok, false); assert.ok((beg.x.b.t ?? 0) <= 1); // beginner: nog trainen, voor een lichte boss

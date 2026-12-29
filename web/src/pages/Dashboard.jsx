@@ -69,12 +69,12 @@ function NextStep({ goal, rsn }) {
         ) : (
           <>
             <span className="nextstep-title">{rsn ? 'Laat tick. kiezen wat nu het meeste oplevert' : `Koppel je ${cfg.short}-account om te beginnen`}</span>
-            <span className="small muted">{rsn ? 'Op basis van je levels, quests en geld. Of maak een doel, dan zie je hier je voortgang.' : 'Vul je RSN in; dan haalt tick. je levels en quests op.'}</span>
+            <span className="small muted">{rsn ? 'Op basis van je levels, quests en geld. Of maak een goal, dan zie je hier je voortgang.' : 'Vul je RSN in; dan haalt tick. je levels en quests op.'}</span>
           </>
         )}
         <div className="nextstep-actions">
           <a className="btn primary sm" href={href('play')}><Icon name="spark" size={15} /> Wat zal ik nu doen?</a>
-          {goal ? <a className="btn sm" href={href('radar')}><Icon name="route" size={15} /> Unlock-radar</a> : <a className="btn sm" href={href('goals')}><Icon name="target" size={15} /> Doel maken</a>}
+          {goal ? <a className="btn sm" href={href('radar')}><Icon name="route" size={15} /> Unlock-radar</a> : <a className="btn sm" href={href('goals')}><Icon name="target" size={15} /> Goal maken</a>}
           {goal && goal.g.type !== 'skill' && goal.g.type !== 'gp' && goal.g.type !== 'item' && <ShowOnMap page={goal.g.title} label={goal.label} />}
         </div>
       </div>
@@ -150,7 +150,7 @@ export default function Dashboard() {
     context: { Game: cfg.short, 'Total level': p?.total?.level, Combat: combat, 'Quests voltooid': qDone },
     data: [
       skills.length ? `Levels: ${skills.filter((x) => x.name !== 'Overall').map((x) => `${x.name} ${x.level}`).join(', ')}` : null,
-      goalRows.length ? `Doelen: ${goalRows.map((r) => `${r.label} (${Math.round(r.prog * 100)}%)`).join('; ')}` : null,
+      goalRows.length ? `Goals: ${goalRows.map((r) => `${r.label} (${Math.round(r.prog * 100)}%)`).join('; ')}` : null,
       closest.length ? `Bijna een level: ${closest.map((x) => x.name).join(', ')}` : null,
     ].filter(Boolean),
     tools: game === 'rs3' ? ['pathway_next', 'rs3_achievements', 'progress_compare', 'get_notifications'] : ['pathway_next', 'diary_tasks', 'progress_compare'],
@@ -209,7 +209,7 @@ export default function Dashboard() {
               </div>
             </div>
           </div>
-          <a className="btn primary" href={href('goals')}>Hervat je doelen <Icon name="arrow" size={15} /></a>
+          <a className="btn primary" href={href('goals')}>Hervat je goals <Icon name="arrow" size={15} /></a>
         </section>
       )}
 
@@ -251,9 +251,9 @@ export default function Dashboard() {
         <div className="card rise col" style={{ animationDelay: '.3s' }}>
           <div className="row between">
             <h2 className="h">Your goals</h2>
-            <a href={href('goals')} className="small" style={{ fontWeight: 600 }}>Alle doelen →</a>
+            <a href={href('goals')} className="small" style={{ fontWeight: 600 }}>Alle goals →</a>
           </div>
-          {!myGoals.length && <Empty icon="target" title="Nog geen doelen" action={<a className="btn sm primary" href={href('goals')}>Add goal</a>}>Maak van een quest of skill-level een doel; tick. knipt het op in stappen.</Empty>}
+          {!myGoals.length && <Empty icon="target" title="Nog geen goals" action={<a className="btn sm primary" href={href('goals')}>Add goal</a>}>Maak van een quest of skill-level een goal; tick. knipt het op in stappen.</Empty>}
           <div className="col" style={{ gap: 12 }}>
             {goalRows.map(({ g, prog, label, to }, i) => (
               <a key={g.id} href={to} className="list-row rise" style={{ ...delay(i, 0.35, 0.06), flexDirection: 'column', alignItems: 'stretch', gap: 8 }}>

@@ -48,7 +48,7 @@ function Tiles({ big, list, wait }) {
 
 export default function WikiDesk({ quick }) {
   const { player, questMap, history, rsn } = useApp();
-  const { plan, data } = useQuestPlan('zwak'), bosses = useBosses(), { next: nextB } = useBossBoard(bosses), { skill } = useFocus(), { map } = useProgress(acctOf(rsn));
+  const { plan, data } = useQuestPlan(), bosses = useBosses(), { next: nextB } = useBossBoard(bosses), { skill } = useFocus(), { map } = useProgress(acctOf(rsn));
   const [q, setQ] = useBack('WikiDesk.q', ''), [tab, setTab] = useBack('WikiDesk.tab', null);
   const im = (n) => data.data?.quests?.find((x) => x.n === n)?.im || null;
   const going = busy(map, (t) => questStatus(questMap, t) === 'done')[0]?.t, quest = going || plan?.route[0]?.n || null;

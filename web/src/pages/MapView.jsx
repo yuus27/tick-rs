@@ -531,7 +531,7 @@ export default function MapView({ query }) {
   // ---------- lenzen (nieuwe kaart) ----------
   const rs3 = game === 'rs3';
   const wantQ = v3 && (lens === 'you' || lens === 'quests');
-  const { plan, data: qd } = useQuestPlan('zwak', wantQ && rs3 && !!rsn);
+  const { plan, data: qd } = useQuestPlan(null, wantQ && rs3 && !!rsn);
   const wantB = v3 && rs3 && (lens === 'you' || lens === 'bosses');
   const mapBosses = useBosses(wantB && !!rsn), bossPlan = mapBosses.plan, { board: bossGroups, next: nextB } = useBossBoard(mapBosses, wantB);
   const { skill: focus } = useFocus();

@@ -196,7 +196,7 @@ export default function Rs3Gear() {
       </section>
 
       {data.error ? <ErrorBox error={data.error} onRetry={data.reload} /> : !plan ? (
-        <section className="card col" style={{ gap: 8 }}><span className="small dim">Uitrusting, drops, recepten en winkels laden van de wiki… (de eerste keer duurt dit even)</span><SkelRows n={6} h={64} /></section>
+        <section className="card col" style={{ gap: 8 }}><span className="small dim">Gear, drops, recepten en winkels laden van de wiki… (de eerste keer duurt dit even)</span><SkelRows n={6} h={64} /></section>
       ) : (
         <>
           {upkeep && <span className="small">Je huidige set kost ongeveer <Gp value={Math.round(upkeep.gp)} size={13} /> per uur aan onderhoud ({upkeep.parts.join(', ')}).</span>}
@@ -214,7 +214,7 @@ export default function Rs3Gear() {
               );
             })}
           </div>
-          <span className="small dim">Stats, recepten, drops, winkels, quest-beloningen en gebruikskosten van de RuneScape Wiki, prijzen van de GE. "Zelf maken" telt de grondstoffen tegen GE-prijs. Gebruikskosten per uur gaan uit van een gemiddeld gevecht, zoals de wiki rekent. Draag-eisen komen uit de infobox van de wiki (ook als het meer dan één skill is); quest-eisen staan er alleen als de wiki ze vermeldt, en dat doet hij bij RS3-uitrusting zelden.</span>
+          <span className="small dim">Stats, recepten, drops, winkels, quest-beloningen en gebruikskosten van de RuneScape Wiki, prijzen van de GE. "Zelf maken" telt de grondstoffen tegen GE-prijs. Gebruikskosten per uur gaan uit van een gemiddeld gevecht, zoals de wiki rekent. Draag-eisen komen uit de infobox van de wiki (ook als het meer dan één skill is); quest-eisen staan er alleen als de wiki ze vermeldt, en dat doet hij bij RS3-gear zelden.</span>
         </>
       )}
     </div>

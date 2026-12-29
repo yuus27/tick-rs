@@ -4,10 +4,11 @@ import { createPortal } from 'react-dom';
 import { useApp } from '../../lib/store.jsx';
 import { useBosses } from '../../lib/useBosses.js';
 import { useBossGoal } from '../../lib/useBossGoal.js';
+import { useBrain } from '../../lib/useBrain.js';
 import { useQuestPlan } from '../../lib/useQuestPlan.js';
 import { useTraining, advise, fmtXph, hoursTo, fmtHours } from '../../lib/training.js';
 import { goalTargetXp, parseXp } from '../../lib/xptrack.js';
-import { goalScene, wallOrder, wallTitle } from '../../lib/today.js';
+import { goalScene, wallOrder, wallTitle, wallLead } from '../../lib/today.js';
 import { missText } from '../../lib/titles.js';
 import { bossName } from '../../lib/bosses.js';
 import { stepDone } from '../../lib/goals.js';
@@ -60,7 +61,7 @@ function NewGoal({ close, levels, addSkill, addQuest, planForm, gpForm, quests, 
 
 export default function GoalWall({ active, achieved, goalName, levels, wnow, gpRate, addSkill, addQuest, gpForm, planForm, onDone, onDelete, onReopen, renderMore, askButton }) {
   const { player, questMap } = useApp();
-  const { plan, data } = useQuestPlan('zwak');
+  const { brain, plan, questData: data } = useBrain();
   const training = useTraining('rs3');
   const [sel, setSel] = useState(null), [add, setAdd] = useState(false), [on, setOn] = useState(false);
   useEffect(() => { const t = setTimeout(() => setOn(true), 60); return () => clearTimeout(t); }, []);
@@ -71,7 +72,7 @@ export default function GoalWall({ active, achieved, goalName, levels, wnow, gpR
     const ready = known && !!miss && !miss.levels.length && !miss.quests.length && !miss.qp;
     return { ...r, miss, known, ready, prog: ready ? 1 : r.prog };
   })), [active, plan]);
-  const cur = rows.find((r) => r.id === sel) || rows.find((r) => !r.ready && r.prog > 0) || rows[0] || null;
+  const lead = wallLead(rows, brain?.order.find((x) => x.goal)?.goal.id), cur = rows.find((r) => r.id === sel) || lead;
   const scenes = useMemo(() => new Map(rows.map((r) => [r.id, goalScene(r, r.type === 'quest' ? im(r.title) : null)])), [rows, data.data]); // eslint-disable-line react-hooks/exhaustive-deps
   useScene(cur ? scenes.get(cur.id) : placeScene('rs3', 'avontuur'));
 
@@ -91,7 +92,7 @@ export default function GoalWall({ active, achieved, goalName, levels, wnow, gpR
   const label = (r) => (r.ready ? 'Nu' : `${Math.floor(r.prog * 100)}%`);
   return (
     <div className="page gw">
-      <header className="nx-hd"><h1>{rows.length || !player.data ? wallTitle(rows, goalName) : 'Drie dingen die nu bij je passen'}</h1><p>{rows.length ? 'Hoe dichter je bij een goal komt, hoe meer kleur het beeld krijgt.' : player.data ? 'Kies er een, of bedenk zelf iets. tick. houdt bij hoe ver je bent.' : 'Kies een skill, boss, quest of bedrag. tick. houdt bij hoe ver je bent.'}</p></header>
+      <header className="nx-hd"><h1>{rows.length || !player.data ? wallTitle(rows, goalName, lead) : 'Drie dingen die nu bij je passen'}</h1><p>{rows.length ? 'Hoe dichter je bij een goal komt, hoe meer kleur het beeld krijgt.' : player.data ? 'Kies er een, of bedenk zelf iets. tick. houdt bij hoe ver je bent.' : 'Kies een skill, boss, quest of bedrag. tick. houdt bij hoe ver je bent.'}</p></header>
       {!rows.length && <Proposals {...{ plan, addSkill, addQuest }} quests={data.data?.quests} training={training.data} fall={fallImg} />}
       {rows.length > 0 && <div className="gw-wall" role="group" aria-label="Je goals">{rows.map((r) => { const s = scenes.get(r.id), x = info(r), n = goalName(r); return (
         <button key={r.id} type="button" aria-pressed={r === cur} aria-label={`${n}, ${label(r)}`} style={{ '--p': `${on ? Math.max(r.prog * 100, 0) : 0}%`, '--c': s.accent }} onClick={(e) => { setSel(r.id); e.currentTarget.scrollIntoView?.({ inline: 'nearest', block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' }); }}>

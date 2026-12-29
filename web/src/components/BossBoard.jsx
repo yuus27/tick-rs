@@ -78,7 +78,7 @@ export default function BossBoard({ bosses, addGoal }) {
   if (error && !board) return <ErrorBox error={error} onRetry={prep.retry} />;
   if (!board) return <><header className="bb-top"><div><h1>Even kijken wat jij aankunt</h1><p>tick. haalt je gear en het advies van de wiki op. De eerste keer duurt dat even.</p></div></header><Skel h={460} /></>;
   const all = Object.entries(board).flatMap(([g, l]) => l.map((y) => ({ g, y }))), can = [...board.now.map((y) => ({ g: 'now', y })), ...board.tight.map((y) => ({ g: 'tight', y }))];
-  const cur = all.find((r) => r.y.x.b.key === sel) || (next && (next.ok || !can.length) && all.find((r) => r.y.x === next.x)) || can[0] || all[0];
+  const cur = all.find((r) => r.y.x.b.key === sel) || (next && all.find((r) => r.y.x === next.x)) || can[0] || all[0];
   const pick = (y) => { setSel(y.x.b.key); if (window.innerWidth < 1100) requestAnimationFrame(() => document.querySelector('.bb-det')?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })); };
   const noGear = !prep.owned.size && !prep.gearError, cash = wealth?.[`rs3:${String(rsn || '').trim().toLowerCase()}`]?.cash;
   const Name = ({ y, sub }) => <button type="button" aria-pressed={cur.y === y} onClick={() => pick(y)}>{bossName(y.x.b)}{sub && <span> {sub}</span>}</button>;

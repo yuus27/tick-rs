@@ -234,7 +234,7 @@ function OsrsGear() {
       {!target ? <Empty icon="sword" title="Kies een doelwit">Zoek een boss of kies er een uit je kill counts. tick. rekent dan uit welke upgrade de meeste DPS per GP oplevert.</Empty> : (
         <div className="gear-grid">
           <section className="card col" style={{ gap: 8 }}>
-            <div className="row between"><h2 className="h">Je {STYLES[style].toLowerCase()}-uitrusting</h2>{Object.keys(setup).length > 0 && <button type="button" className="btn sm ghost" onClick={() => set((o) => ({ ...o, setups: { ...(o.setups || {}), [style]: {} } }))}>Leegmaken</button>}</div>
+            <div className="row between"><h2 className="h">Je {STYLES[style].toLowerCase()}-gear</h2>{Object.keys(setup).length > 0 && <button type="button" className="btn sm ghost" onClick={() => set((o) => ({ ...o, setups: { ...(o.setups || {}), [style]: {} } }))}>Leegmaken</button>}</div>
             <span className="small dim">Per stijl apart bewaard. Klik op een slot en typ.</span>
             <div className="col" style={{ gap: 6 }}>
               {SLOTS.map((s) => (
@@ -274,7 +274,7 @@ function OsrsGear() {
                   <label className="row" style={{ gap: 8 }}><Toggle on={onlyWearable} onChange={setOnlyWearable} label="Alleen wat ik kan dragen" /><span className="small">Alleen wat ik kan dragen</span></label>
                 </div>
               </div>
-              {book.loading ? <SkelRows n={4} /> : !buyable.length ? <Empty icon="check" title="Geen GE-upgrade gevonden">{maxBudget ? 'Binnen dit budget levert niets minstens 1% meer DPS op.' : 'Je uitrusting is voor deze stijl al het beste wat de GE te bieden heeft (of je hebt nog niets ingevuld).'}</Empty> : (
+              {book.loading ? <SkelRows n={4} /> : !buyable.length ? <Empty icon="check" title="Geen GE-upgrade gevonden">{maxBudget ? 'Binnen dit budget levert niets minstens 1% meer DPS op.' : 'Je gear is voor deze stijl al het beste wat de GE te bieden heeft (of je hebt nog niets ingevuld).'}</Empty> : (
                 <div style={{ overflowX: 'auto' }}>
                   <table className="dt">
                     <thead><tr><th>Upgrade</th><th className="r">DPS erbij</th><th className="r">Prijs</th><th className="r" title="Wat elke 0,1 DPS extra je kost">Per +0,1 DPS</th></tr></thead>
@@ -341,9 +341,9 @@ export default function Gear() {
   return (
     <div className="page col" style={{ gap: 18 }}>
       <PageHead
-        eyebrow={<><span>{cfg.label}</span><span className="dim">uitrusting</span></>}
-        title={tab === 'necro' ? 'Necromancy-uitrusting' : 'Gear-advisor'}
-        sub={game === 'osrs' ? 'Welke upgrade levert de meeste DPS per GP op' : tab === 'necro' ? 'Kili\'s uitrusting per tier: wat je hebt, wat de volgende stap kost en wat je nog mist' : 'Per slot het beste binnen je levels, de volgende stappen en waar je ze haalt'}
+        eyebrow={<><span>{cfg.label}</span><span className="dim">gear</span></>}
+        title={tab === 'necro' ? 'Necromancy-gear' : 'Gear-advisor'}
+        sub={game === 'osrs' ? 'Welke upgrade levert de meeste DPS per GP op' : tab === 'necro' ? 'Kili\'s gear per tier: wat je hebt, wat de volgende stap kost en wat je nog mist' : 'Per slot het beste binnen je levels, de volgende stappen en waar je ze haalt'}
         right={game === 'rs3' ? <div className="seg" role="tablist" aria-label="Weergave">{[['advisor', 'Gear-advisor'], ['necro', 'Necromancy']].map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}</div> : null}
       />
       {game === 'osrs' ? <OsrsGear /> : tab === 'necro' ? <NecroGear /> : <Rs3Gear />}

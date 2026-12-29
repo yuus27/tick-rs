@@ -37,7 +37,7 @@ function BulkPaste({ list, onDone }) {
 export default function Quests() {
   const { game, settings, questMap } = useApp();
   const on = game === 'rs3' && isV3(settings);
-  const { plan, data } = useQuestPlan('zwak', on);
+  const { plan, data } = useQuestPlan(null, on);
   const [asList, setAsList] = useBack('Quests.asList', false);
   if (on && plan && !asList) {
     const all = data.data.quests.filter((q) => !q.se && !q.n.includes('/'));

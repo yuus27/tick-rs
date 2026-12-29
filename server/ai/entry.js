@@ -633,10 +633,11 @@ const bossWay = (r, tr) => {
   };
 };
 
-async function questPlan(ctx, player, { mode = 'zwak', count = 10 } = {}) {
+async function questPlan(ctx, player, { mode = null, count = 10 } = {}) {
   if (!player?.quests && !Object.keys(ctx.questMap || {}).length) return null;
-  const d = await rs3Data('quests');
-  return questPlanFor({ player, questMap: ctx.questMap, quests: d.quests, mode, count });
+  // Zelfde volgorde als in de app: je eigen keuze op de Quest route, en anders wat het beste bij je past
+  const [d, goals] = await Promise.all([rs3Data('quests'), storeGet('goals').catch(() => null)]);
+  return questPlanFor({ player, questMap: ctx.questMap, quests: d.quests, mode: mode || ctx.settings?.questRoute || 'slim', count, goals: (goals || []).filter((g) => !g.owner || g.owner === ctx.akey) });
 }
 const QUESTS_UNKNOWN = "Quest progress is unknown: the Adventurer's Log is private and the user has not ticked off quests on tick.'s Quests page, so there is no route.";
 const missList = (m) => (!m ? null : [...m.levels.map(([s, l, h]) => `${s} ${l} (you: ${h})`), ...m.quests, ...(m.qp ? [`${m.qp} quest points`] : [])]);
@@ -734,7 +735,7 @@ export async function rs3Bosses(player, { boss = null, status = null, limit = 10
 }
 
 // ---------- quest route ----------
-const MODES = { best_xp: 'zwak', short: 'kort', quest_points: 'qp' };
+const MODES = { best_for_you: 'slim', best_xp: 'zwak', short: 'kort', quest_points: 'qp' };
 const minutesOf = (q) => (q.len ? Math.round(questHours(q.len) * 60) : null);
 async function questFormat(ctx) {
   const [tr, starts] = await Promise.all([travelCtx(ctx), getJSON('/api/rs3/queststarts', 6 * 3600e3).catch(() => null)]);
@@ -744,6 +745,7 @@ async function questFormat(ctx) {
     const up = (q.jumps || []).filter((j) => j.to > j.from).slice(0, 4);
     return {
       n: i + 1, quest: q.n, readyNow: q.now, length: q.len || undefined, estimatedMinutes: minutesOf(q) ?? undefined, questPoints: q.qp || undefined,
+      opensQuests: q.opens || undefined, neededForBosses: q.gates?.length ? q.gates : undefined,
       why: up.length ? up.map((j) => `${j.skill} ${j.from} → ${j.to}`) : Object.entries(q.xp || {}).slice(0, 4).map(([s, x]) => `${x} ${s} XP`),
       xpLampsOfChoice: q.ch?.length ? q.ch.map(([kind, x]) => `${x} XP (${kind})`) : undefined, checkYourself: q.m?.length ? q.m : undefined,
       startAt: p ? { x: p.x, y: p.y, plane: p.plane || 0 } : undefined, nearestTeleport: p ? fmtWay(wayTo(p, tr.teleports, tr.req)) : undefined,
@@ -751,12 +753,12 @@ async function questFormat(ctx) {
   };
   return { fmt, tr };
 }
-export async function rs3QuestRoute(player, { mode = 'best_xp', count = 5 } = {}) {
+export async function rs3QuestRoute(player, { mode = null, count = 5 } = {}) {
   const ctx = await ctxOf('rs3', player);
-  const [plan, f] = await Promise.all([questPlan(ctx, player, { mode: MODES[mode] || 'zwak' }), questFormat(ctx)]);
+  const [plan, f] = await Promise.all([questPlan(ctx, player, { mode: MODES[mode] || null }), questFormat(ctx)]);
   if (!plan) return { route: [], note: QUESTS_UNKNOWN };
   return {
-    mode: MODES[mode] ? mode : 'best_xp', readyNow: plan.ready, openQuests: plan.open, questPointsNow: plan.qp[0],
+    mode: MODES[mode] ? mode : Object.keys(MODES).find((k) => MODES[k] === (ctx.settings?.questRoute || 'slim')), readyNow: plan.ready, openQuests: plan.open, questPointsNow: plan.qp[0],
     route: plan.route.slice(0, clip(count, 1, 10, 5)).map(f.fmt),
     note: `Do them in this order: XP and quest points of earlier quests unlock later ones (readyNow: false = unlocks along the way). estimatedMinutes is a rough guess from the wiki's length label. Distance is a straight line, not a walking route. checkYourself = requirements tick. cannot check.${f.tr.lodestonesKnown ? '' : ` ${LODE_NOTE}`}`,
     source: 'RuneScape Wiki',

@@ -52,7 +52,7 @@ export default function Cape() {
   const part = g?.total ? g.done / g.total : 0, title = g?.kind === 'set' ? A[0].replace(/^(de|het) /, '') : null;
   useAskClaude(() => ({
     pagina: 'cape', titel: 'Comp cape', vragen: g ? [`Wat kan ik het beste eerst doen voor ${g.name}?`, 'Welke van deze achievements kan ik mooi combineren?'] : [],
-    context: g ? { Game: 'RS3', Doel: g.name, Gehaald: `${g.done} van ${g.total}` } : {}, data: g ? g.left.slice(0, 40).map((x) => `${x.n}: ${cleanText(x.d)}`) : [], tools: ['rs3_achievements'],
+    context: g ? { Game: 'RS3', Goal: g.name, Gehaald: `${g.done} van ${g.total}` } : {}, data: g ? g.left.slice(0, 40).map((x) => `${x.n}: ${cleanText(x.d)}`) : [], tools: ['rs3_achievements'],
   }));
   const goalName = a && `Achievement: ${a.n}`, inGoals = a && (goals || []).some((x) => x.game === 'rs3' && x.type === 'plan' && x.title === goalName && !x.doneAt);
   const addGoal = () => { update('goals', (l) => [...(l || []), { id: Date.now().toString(36), type: 'plan', game: 'rs3', title: goalName, steps: [...a.rq.filter((r) => r.t === 's' && r.ok === false).map((r) => ({ text: `${r.n} naar ${r.l}`, skill: r.n, level: r.l })), { text: capeTip(a.id) || cleanText(a.d) }], createdAt: Date.now() }]); toast(`${a.n} staat bij je Goals`, 'ok'); };

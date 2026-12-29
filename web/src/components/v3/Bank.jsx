@@ -95,7 +95,7 @@ function Earned({ g }) {
   const e = Math.max(0, g.earned), all = e + g.counted, days = Math.max(1, Math.round(g.span)), when = days === 1 ? 'sinds gisteren' : `in de laatste ${days} dagen`;
   return (
     <section className="cp-sec bk-earn"><h2 className={g.earned < 0 ? 'down' : ''}>{g.earned >= 0 ? '+' : '-'}{short(Math.abs(g.earned))} gp {g.earned >= 0 ? 'verdiend' : 'minder'} {when}</h2>
-      {g.counted > 0 ? <><div className="bk-split" aria-hidden="true"><i style={{ width: `${Math.max(1.5, (e / all) * 100)}%` }} /><u /></div><p>Je vermogen ging {short(g.delta)} omhoog, maar {short(g.counted)} daarvan is wat je zelf hebt ingevuld. Dat telt tick. niet als winst.</p></> : <p>Drops, flips, money making en prijzen van je items samen.</p>}
+      {g.counted > 0 ? <><div className="bk-split" aria-hidden="true"><i style={{ width: `${Math.max(1.5, (e / all) * 100)}%` }} /><u /></div><p>Je wealth ging {short(g.delta)} omhoog, maar {short(g.counted)} daarvan is wat je zelf hebt ingevuld. Dat telt tick. niet als winst.</p></> : <p>Drops, flips, money making en prijzen van je items samen.</p>}
     </section>
   );
 }

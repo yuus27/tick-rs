@@ -47,8 +47,9 @@ export function nextSteps(board, xpOf = () => null, n = 3) {
 export function nextOf(list, board, xpOf) {
   const top = (list || []).reduce((a, x, i) => (x.status === 'done' && onRoute(x.b) ? i : a), -1); // een kill met een groep zegt niet wat je alleen kunt
   const can = (list || []).map((x, i) => ({ i, y: board.now.find((y) => y.x === x) || board.tight.find((y) => y.x === x) })).filter((r) => r.y && onRoute(r.y.x.b));
-  // Eerst wat ruim kan, dan pas wat krap is. Een boss die je alleen met jouw stijl kunt aanvallen (Hermod) mag een tier hoger zijn.
-  const over = can.filter((r) => r.i > top), first = over.find((r) => board.now.includes(r.y)) || over[0];
+  // Eerst wat ruim kan, ook als het net onder je zwaarste kill staat, en dan pas wat krap is. Een boss die je alleen met jouw stijl kunt aanvallen (Hermod) mag een tier hoger zijn.
+  const from = top < 0 ? 0 : list[top].b.t ?? 0; // niet alleen wat ná je laatste kill staat: ook een boss van dezelfde zwaarte die je nog mist
+  const over = can.filter((r) => r.i > top), first = over.find((r) => board.now.includes(r.y)) || can.filter((r) => r.i < top && board.now.includes(r.y) && (r.y.x.b.t ?? 0) >= from).at(-1) || over[0];
   const up = first && (over.find((r) => r.y.x.b.only && r.y.x.b.only === r.y.r?.style && !board.tight.includes(r.y) && (r.y.x.b.t ?? 0) <= (first.y.x.b.t ?? 0) + 1) || first);
   if (up) return { ...up.y, ok: true };
   const step = nextSteps(board, xpOf, 1)[0];

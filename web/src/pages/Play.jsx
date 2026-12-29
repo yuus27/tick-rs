@@ -12,7 +12,9 @@ import { acctKey } from '../lib/store.jsx';
 import { isV3 } from '../lib/places.js';
 import { mergeLog } from '../lib/advlog.js';
 import { readLog } from '../lib/logbook.js';
-import { bossBlock } from '../lib/today.js';
+import { bossBlock, nextBossBlock } from '../lib/today.js';
+import { useBrain } from '../lib/useBrain.js';
+import { tuneAdvice } from '../lib/brain.js';
 import Film from '../components/v3/Film.jsx';
 
 const TIMES = [[30, '30 min'], [60, '1 uur'], [90, '1,5 uur'], [120, '2 uur'], [180, '3 uur'], [240, '4 uur+']];
@@ -79,10 +81,14 @@ export default function Play() {
   const reset = () => { setAlt({}); setRemoved([]); setExtras([]); setDone({}); };
 
   const flips = useMemo(() => buildItems(game, m.mapping, m.latest, m.hour, settings).filter((i) => i.margin > 0 && i.vol >= 50 && i.age < 1800 * (game === 'osrs' ? 1 : 6) && i.roi < 40).sort((a, b) => b.profit - a.profit).slice(0, 8), [game, m.mapping, m.latest, m.hour, settings]);
-  const adv = useAdvisor({ game, intel, levels, player, questMap, goals, flips, acct });
+  const { brain, weak } = useBrain(film);
+  const raw = useAdvisor({ game, intel, levels, player, questMap, goals, flips, acct });
+  const adv = useMemo(() => tuneAdvice(raw, brain, weak), [raw, brain, weak]);
   // Nieuw ontwerp: de boss die je de laatste tijd doet hoort ook bij een avond spelen
   const stored = advlog?.[acctKey('rs3', rsn)];
-  const boss = useMemo(() => (film && (mood === 'mix' || mood === 'actief') && time >= 60 ? bossBlock(readLog(mergeLog(stored, player.data?.activities) || stored), Date.now(), time >= 120 ? 45 : 30) : null), [film, mood, time, stored, player.data]);
+  const farm = useMemo(() => (film && (mood === 'mix' || mood === 'actief') && time >= 60 ? bossBlock(readLog(mergeLog(stored, player.data?.activities) || stored), Date.now(), time >= 120 ? 45 : 30) : null), [film, mood, time, stored, player.data]);
+  // Je volgende boss, dezelfde als op Overview en PvM. Bij "Ander plan" komt de boss die je al vaker deed.
+  const boss = useMemo(() => { const b = brain?.of('boss'); return b && film && (mood === 'mix' || mood === 'actief') && time >= 60 && !(farm && seed % 3 === 1) ? { ...nextBossBlock(b, time >= 120 ? 45 : 30) } : farm; }, [brain, film, mood, time, farm, seed]);
   const withBoss = boss && !removed.includes(boss.id) && seed % 3 !== 2 ? boss : null;
   const base = useMemo(() => [...(withBoss ? [withBoss] : []), ...makePlan(adv, { time: time - (withBoss?.mins || 0), mood, seed, alt, removed })], [adv, time, mood, seed, alt, removed, withBoss]);
   const blocks = useMemo(() => {

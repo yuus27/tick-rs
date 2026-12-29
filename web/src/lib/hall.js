@@ -10,10 +10,12 @@ export function hallOf(plan, max = 6) {
   const next = plan.next || [...plan.list].filter((x) => x.status === 'locked' && !x.immune && onRoute(x.b)).sort((a, b) => a.miss.length - b.miss.length)[0] || null;
   return { stand, more: done.length - stand.length, kills: Math.max(plan.total || 0, done.reduce((a, x) => a + x.kills, 0)), least: !!plan.total || done.some((x) => x.least), next };
 }
-export function missingLine(x) {
+// next = je volgende boss mét het oordeel over je gear en Prayer, dan zegt deze regel hetzelfde als Overview
+export function missingLine(x, next = null) {
   const l = x.skills.filter((s) => !s.ok).map((s) => `${s.s} ${s.l}, je hebt ${s.have}`), q = x.quests.filter((r) => r.ok === false).map((r) => r.q);
   if (l.length) return `Je mist ${l[0]}.`;
   if (q.length) return `Doe eerst ${q[0]}.`;
+  if (next?.a) return next.a.verdict === 'ready' ? 'Je kunt hem nu aan.' : next.a.verdict === 'almost' ? 'Het kan, maar het wordt krap.' : next.a.no.length ? 'Je mag naar binnen, maar je bent nog niet sterk genoeg.' : 'Je levels kloppen.';
   return 'Je voldoet aan de eisen.';
 }
 // Je laatste reeks kills: tot er meer dan drie uur tussen zit

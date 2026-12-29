@@ -153,26 +153,26 @@ export default function Goals() {
   const del = (id) => {
     let removed = null;
     update('goals', (g) => { const r = removeGoal(g, id); removed = r; return r.list; });
-    toast('Doel verwijderd', { kind: 'info', ms: 7000, action: { label: 'Ongedaan maken', run: () => removed?.goal && update('goals', (g) => restoreGoal(g, removed.goal, removed.index)) } });
+    toast('Goal verwijderd', { kind: 'info', ms: 7000, action: { label: 'Ongedaan maken', run: () => removed?.goal && update('goals', (g) => restoreGoal(g, removed.goal, removed.index)) } });
   };
   const complete = (id) => {
     update('goals', (g) => completeGoal(g, id).list);
-    toast('Doel afgevinkt', { kind: 'ok', ms: 7000, action: { label: 'Ongedaan maken', run: () => update('goals', (g) => reopenGoal(g, id)) } });
+    toast('Goal afgevinkt', { kind: 'ok', ms: 7000, action: { label: 'Ongedaan maken', run: () => update('goals', (g) => reopenGoal(g, id)) } });
   };
-  const reopen = (id) => { update('goals', (g) => reopenGoal(g, id)); toast('Doel staat weer open', 'ok'); };
+  const reopen = (id) => { update('goals', (g) => reopenGoal(g, id)); toast('Goal staat weer open', 'ok'); };
   const tick = (gid, stepId) => update('goals', (g) => toggleStep(g, gid, stepId));
   const [planTitle, setPlanTitle] = useState('');
   const [planText, setPlanText] = useState('');
   const addPlan = (e, after) => {
     e.preventDefault();
     const steps = parseSteps(planText, cfg.skills);
-    if (!planTitle.trim() || !steps.length) { toast('Geef je doel een naam en minstens één stap', 'warn'); return; }
+    if (!planTitle.trim() || !steps.length) { toast('Geef je goal een naam en minstens één stap', 'warn'); return; }
     update('goals', (g) => [...(g || []), { id: Date.now().toString(36), type: 'plan', game, title: planTitle.trim().slice(0, 80), steps, createdAt: Date.now() }]);
     setPlanTitle(''); setPlanText('');
-    toast('Doel met plan toegevoegd', 'ok');
+    toast('Goal met plan toegevoegd', 'ok');
     after?.();
   };
-  const addQuest = (title) => { if (active.some((r) => r.type === 'quest' && r.title === title)) { toast('Dit doel staat al bij je Goals', 'info'); return; } update('goals', (g) => [...(g || []), { id: Date.now().toString(36), type: 'quest', game, title, skills: [], createdAt: Date.now() }]); };
+  const addQuest = (title) => { if (active.some((r) => r.type === 'quest' && r.title === title)) { toast('Dit goal staat al bij je Goals', 'info'); return; } update('goals', (g) => [...(g || []), { id: Date.now().toString(36), type: 'quest', game, title, skills: [], createdAt: Date.now() }]); };
   const addGp = (e, after) => {
     e.preventDefault();
     if (gpKind === 'gp') {
@@ -202,14 +202,14 @@ export default function Goals() {
   const askGoal = (r) => ({
     pagina: 'goals', titel: `Goal: ${goalName(r)}`,
     vragen: r.type === 'plan' ? [`Wat is de slimste volgorde voor "${r.title}", en mis ik nog eisen?`] : r.type === 'quest' ? [`Wat heb ik nog nodig voor ${r.title} en wat is de snelste route daarheen?`] : r.type === 'skill' ? [`Wat is de snelste route naar ${goalName(r)}?`, `Wat is de goedkoopste route naar ${goalName(r)}?`] : [`Wat is de snelste manier om ${goalName(r)} te halen met mijn account?`],
-    context: { Game: cfg.short, Doel: goalName(r), Soort: r.type, Voortgang: `${Math.round(r.prog * 100)}%` },
+    context: { Game: cfg.short, Goal: goalName(r), Soort: r.type, Voortgang: `${Math.round(r.prog * 100)}%` },
     data: [goalLine(r)],
     tools: r.type === 'skill' && game === 'rs3' ? ['rs3_xp_cost', 'get_tick_data'] : r.type === 'quest' ? ['read_wiki_page', 'list_quests'] : ['money_making_for_me', 'get_tick_data'],
   });
   useAskClaude(() => ({
     pagina: 'goals', titel: 'Goals',
-    vragen: ['In welke volgorde pak ik mijn doelen het best aan?', 'Welk doel kan ik deze week het makkelijkst halen?'],
-    context: { Game: cfg.short, 'Open doelen': active.length },
+    vragen: ['In welke volgorde pak ik mijn goals het best aan?', 'Welk goal kan ik deze week het makkelijkst halen?'],
+    context: { Game: cfg.short, 'Open goals': active.length },
     data: active.slice(0, 12).map(goalLine),
     tools: ['get_tick_data'],
   }));
@@ -223,7 +223,7 @@ export default function Goals() {
 
   const gpForm = (after) => (
           <form onSubmit={(e) => addGp(e, after)} className="row wrap">
-            <div className="seg" role="group" aria-label="Soort GP-doel">
+            <div className="seg" role="group" aria-label="Soort GP-goal">
               <button type="button" className={gpKind === 'gp' ? 'on' : ''} onClick={() => { setGpKind('gp'); setGpVal(''); }}>Wealth</button>
               <button type="button" className={gpKind === 'item' ? 'on' : ''} onClick={() => { setGpKind('item'); setGpVal(''); }}>Buy an item</button>
             </div>
@@ -235,7 +235,7 @@ export default function Goals() {
   );
   const planForm = (after) => (
           <form onSubmit={(e) => addPlan(e, after)} className="col" style={{ gap: 8 }}>
-            <input className="input" value={planTitle} onChange={(e) => setPlanTitle(e.target.value)} placeholder="bv. Tier 60-deathwarden-robes" aria-label="Naam van je doel" />
+            <input className="input" value={planTitle} onChange={(e) => setPlanTitle(e.target.value)} placeholder="bv. Tier 60-deathwarden-robes" aria-label="Naam van je goal" />
             <textarea className="input" rows={4} value={planText} onChange={(e) => setPlanText(e.target.value)} style={{ resize: 'vertical', lineHeight: 1.5, paddingTop: 8 }} aria-label="Stappen, één per regel"
               placeholder={'Eén stap per regel, bijvoorbeeld:\n7x Ensouled cloth\n5x Ensouled thread\n125 Spirit rune\nCrafting 55\nDefence 60 om te dragen'} />
             <button className="btn primary" type="submit" style={{ alignSelf: 'flex-start' }}><Icon name="plus" size={16} /> Toevoegen</button>
@@ -250,7 +250,7 @@ export default function Goals() {
 
   return (
     <div className="page">
-      <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">voortgang uit hiscores &amp; {cfg.questSourceName}</span></>} title={v3 && lead ? lead.type === 'plan' ? `${goalName(lead)}: ${Math.round(lead.prog * 100)}% klaar` : `${Math.round(lead.prog * 100)}% op weg naar ${goalName(lead)}` : 'Goals'} sub={v3 && lead ? `${active.length} ${active.length === 1 ? 'doel' : 'doelen'} open, ${achieved.length} gehaald.` : 'Grote doelen, opgeknipt in stappen die je per sessie kunt afvinken'} />
+      <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">voortgang uit hiscores &amp; {cfg.questSourceName}</span></>} title={v3 && lead ? lead.type === 'plan' ? `${goalName(lead)}: ${Math.round(lead.prog * 100)}% klaar` : `${Math.round(lead.prog * 100)}% op weg naar ${goalName(lead)}` : 'Goals'} sub={v3 && lead ? `${active.length} ${active.length === 1 ? 'goal' : 'goals'} open, ${achieved.length} gehaald.` : 'Grote goals, opgeknipt in stappen die je per sessie kunt afvinken'} />
 
       <section className="row wrap v3-last" style={{ gap: 16, alignItems: 'stretch' }}>
         <div className="card accent rise col v3-hide" style={{ flex: '1 1 280px', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
@@ -261,13 +261,13 @@ export default function Goals() {
           <h2 className="h">New skill goal</h2>
           <form onSubmit={add} className="row wrap">
             <select className="input" style={{ flex: '1 1 180px' }} value={skill} onChange={(e) => setSkill(e.target.value)} aria-label="Skill">{cfg.skills.map((s) => <option key={s}>{s}</option>)}</select>
-            <input className="input mono" style={{ width: 130 }} type="text" inputMode="decimal" value={lvl} onChange={(e) => setLvl(e.target.value)} placeholder="85 of 200m" aria-label="Doel: level of XP" />
+            <input className="input mono" style={{ width: 130 }} type="text" inputMode="decimal" value={lvl} onChange={(e) => setLvl(e.target.value)} placeholder="85 of 200m" aria-label="Goal: level of XP" />
             <button className="btn primary" type="submit"><Icon name="plus" size={16} /> Toevoegen</button>
           </form>
-          <span className="small muted">Doel als level (tot {virtualMax(game, skill)}) of als XP, bijvoorbeeld <span className="mono">50m</span> of <span className="mono">200m</span>. Quest-doelen voeg je toe vanaf een questpagina (“Maak er een doel van”). De skill-requirements komen dan automatisch mee.</span>
+          <span className="small muted">Goal als level (tot {virtualMax(game, skill)}) of als XP, bijvoorbeeld <span className="mono">50m</span> of <span className="mono">200m</span>. Quest-goals voeg je toe vanaf een questpagina (“Maak er een goal van”). De skill-requirements komen dan automatisch mee.</span>
           <h2 className="h" style={{ marginTop: 4 }}>New GP goal</h2>
           {gpForm()}
-          <span className="small muted">Je voortgang komt uit je <a href={href('wealth')}>Wealth</a>{wnow ? ` (nu ${short(wnow.total)})` : ': vul daar eerst je cash in'}. Een item-doel loopt mee met de live GE-prijs.</span>
+          <span className="small muted">Je voortgang komt uit je <a href={href('wealth')}>Wealth</a>{wnow ? ` (nu ${short(wnow.total)})` : ': vul daar eerst je cash in'}. Een item-goal loopt mee met de live GE-prijs.</span>
           <h2 className="h" style={{ marginTop: 4 }}>Custom goal with a plan</h2>
           {planForm()}
           <span className="small muted">Regels met een aantal (<span className="mono">7x Ensouled cloth</span>) tellen mee in de kosten tegen GE-prijs. Regels met een skill en level (<span className="mono">Crafting 55</span>) vinkt tick. zelf af zodra je dat level hebt. De rest vink je zelf af.</span>
@@ -275,7 +275,7 @@ export default function Goals() {
         </div>
       </section>
 
-      {!rows.length && <div className="card"><Empty icon="target" title="Nog geen doelen" action={<a className="btn sm" href={href('quests')}>Kies een quest</a>}>Begin met een skill-doel hierboven of een quest uit de optimale route.</Empty></div>}
+      {!rows.length && <div className="card"><Empty icon="target" title="Nog geen goals" action={<a className="btn sm" href={href('quests')}>Kies een quest</a>}>Begin met een skill-goal hierboven of een quest uit de optimale route.</Empty></div>}
 
       <section className="grid g2 v3-goals">
         {active.map((r, i) => (
@@ -291,15 +291,15 @@ export default function Goals() {
               <div className="row" style={{ gap: 6 }}>
                 {r.done && <span className="tag ok">Gehaald</span>}
                 {!r.done && <AskButton ask={() => askGoal(r)} title="Vraag AI: wat is de snelste of goedkoopste route?" />}
-                <button className="btn sm icon ghost" onClick={() => complete(r.id)} aria-label="Afvinken" title="Afvinken: zet dit doel bij Behaald"><Icon name="check" size={14} /></button>
-                <button className="btn sm icon ghost" onClick={() => del(r.id)} aria-label="Verwijder doel"><Icon name="trash" size={14} /></button>
+                <button className="btn sm icon ghost" onClick={() => complete(r.id)} aria-label="Afvinken" title="Afvinken: zet dit goal bij Behaald"><Icon name="check" size={14} /></button>
+                <button className="btn sm icon ghost" onClick={() => del(r.id)} aria-label="Verwijder goal"><Icon name="trash" size={14} /></button>
               </div>
             </div>
             <div className="row between small"><span className="muted">{r.type === 'skill' ? (r.left != null ? `${nl(r.left)} XP te gaan` : 'stel je RSN in') : r.type === 'gp' || r.type === 'item' ? (r.left != null ? (r.left ? `nog ${short(r.left)} nodig` : 'je kunt het betalen') : '–') : r.type === 'plan' ? 'stappen' : 'requirements'}</span><span className="mono acc">{Math.round(r.prog * 100)}%</span></div>
             <Bar value={r.prog} />
             {(r.type === 'gp' || r.type === 'item') && !r.done && r.have != null && (
               <div className="row between wrap small" style={{ gap: 8 }}>
-                <span className="dim">{r.eta ? `Rond ${new Date(r.eta).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: new Date(r.eta).getFullYear() !== new Date().getFullYear() ? 'numeric' : undefined })} bij je huidige tempo` : gpRate != null && gpRate <= 0 ? 'Je vermogen groeit nu niet' : 'Verwachte datum volgt na een paar dagen meten'}</span>
+                <span className="dim">{r.eta ? `Rond ${new Date(r.eta).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: new Date(r.eta).getFullYear() !== new Date().getFullYear() ? 'numeric' : undefined })} bij je huidige tempo` : gpRate != null && gpRate <= 0 ? 'Je wealth groeit nu niet' : 'Verwachte datum volgt na een paar dagen meten'}</span>
                 {r.type === 'item' && <WeekTrend game={game} id={r.itemId} price={r.price} />}
               </div>
             )}
@@ -329,8 +329,8 @@ export default function Goals() {
                 <Icon name="check" size={14} style={{ color: 'var(--up)' }} />
                 <span className="grow trunc">{goalName(r)}</span>
                 <span className="dim">{new Date(r.doneAt).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', year: 'numeric' })}{r.manual ? ' · zelf afgevinkt' : ''}</span>
-                <button className="btn sm ghost" onClick={() => reopen(r.id)} title="Weer bij de open doelen zetten">Heropenen</button>
-                <button className="btn sm icon ghost" onClick={() => del(r.id)} aria-label="Verwijder doel"><Icon name="trash" size={14} /></button>
+                <button className="btn sm ghost" onClick={() => reopen(r.id)} title="Weer bij de open goals zetten">Heropenen</button>
+                <button className="btn sm icon ghost" onClick={() => del(r.id)} aria-label="Verwijder goal"><Icon name="trash" size={14} /></button>
               </div>
             ))}
           </div>

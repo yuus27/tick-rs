@@ -40,7 +40,7 @@ export default function PvmUpkeep() {
     <section className="card col" style={{ gap: 10 }}>
       <div className="row between wrap" style={{ gap: 8 }}>
         <div className="col" style={{ gap: 2 }}>
-          <h2 className="h">Onderhoud van je PvM-uitrusting</h2>
+          <h2 className="h">Onderhoud van je PvM-gear</h2>
           <span className="small muted">Kies wat je draagt bij het bossen. tick. rekent uit wat repareren, divine charges en runes per uur kosten.</span>
         </div>
         {total > 0 && <span className="col" style={{ alignItems: 'flex-end' }}><span className="small dim">per uur</span><Gp value={Math.round(total)} size={20} /></span>}
@@ -48,14 +48,14 @@ export default function PvmUpkeep() {
       {!withCost ? <Skel h={60} /> : (
         <>
           <div style={{ position: 'relative' }}>
-            <input className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Zoek uitrusting die degradeert, bv. torva, noxious…" aria-label="Uitrusting zoeken" />
+            <input className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Zoek gear die degradeert, bv. torva, noxious…" aria-label="Gear zoeken" />
             {sugg.length > 0 && (
               <div className="tk-results col" style={{ position: 'absolute', left: 0, right: 0, top: 'calc(100% + 4px)', zIndex: 5 }}>
                 {sugg.map((x) => <button key={x.n} onClick={() => { save([...set, x.n]); setQ(''); }}><span>{x.n}</span><em className="dim">+{Math.round(x.gp).toLocaleString('nl-NL')}/u</em></button>)}
               </div>
             )}
           </div>
-          {!chosen.length && <span className="small dim">Nog niets gekozen. Alleen uitrusting die degradeert of charges gebruikt kost iets per uur.</span>}
+          {!chosen.length && <span className="small dim">Nog niets gekozen. Alleen gear die degradeert of charges gebruikt kost iets per uur.</span>}
           {chosen.map((x) => (
             <div key={x.n} className="list-row row between" style={{ gap: 10, padding: '6px 4px' }}>
               <span className="col" style={{ gap: 0, minWidth: 0 }}><a href={href('wiki', x.n)} style={{ fontWeight: 600 }}>{x.n}</a><span className="small dim">{x.missing ? 'geen onderhoudsgegevens' : x.how}</span></span>

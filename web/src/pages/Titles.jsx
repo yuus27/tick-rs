@@ -32,7 +32,7 @@ function Classic() {
   const on = game === 'rs3';
   const key = acctKey('rs3', rsn);
   const data = useAsync(() => rs3Data('titles'), [on], { enabled: on });
-  const { plan, data: quests } = useQuestPlan('zwak', on && !!rsn);
+  const { plan, data: quests } = useQuestPlan(null, on && !!rsn);
   const synced = !!player.data?.achIds?.length;
   const ach = useAsync(() => rs3Data('ach'), [synced], { enabled: synced });
   const manual = rs3log?.[key]?.titles;

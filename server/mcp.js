@@ -1154,11 +1154,11 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
       name: 'rs3_quest_route',
       title: 'RS3 quest route',
       description: "RS3: the quests to do next, in order, for this account: why (levels gained), length, and the nearest teleport to the start.",
-      inputSchema: { type: 'object', properties: { mode: { type: 'string', enum: ['best_xp', 'short', 'quest_points'], default: 'best_xp' }, count: { type: 'integer', minimum: 1, maximum: 10, default: 5 } } },
+      inputSchema: { type: 'object', properties: { mode: { type: 'string', enum: ['best_for_you', 'best_xp', 'short', 'quest_points'], description: "Leave out to use the user's own order from the app." }, count: { type: 'integer', minimum: 1, maximum: 10, default: 5 } } },
       async run(a) {
         const { player } = await playerOf('rs3');
         const A = await loadAi();
-        return A.rs3QuestRoute(player, { mode: a.mode || 'best_xp', count: a.count });
+        return A.rs3QuestRoute(player, { mode: a.mode || null, count: a.count });
       },
     },
     {

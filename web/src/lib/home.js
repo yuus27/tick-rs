@@ -29,7 +29,8 @@ const kindBoss = ({ x, a }) => {
 };
 
 // Alle ideeën, het belangrijkste eerst. Wat ontbreekt (geen account, nog niet geladen) doet gewoon niet mee.
-export function ideas({ game, now = Date.now(), views = {}, day = null, goalRows = [], bosses = null, judge = null, quest = null, wealth = null, flip = null, update = null, history = {}, cape = null, near = [], skip = [] }) {
+export function ideas({ game, now = Date.now(), views = {}, day = null, goalRows = [], bosses = null, judge = null, quest = null, wealth = null, flip = null, update = null, history = {}, cape = null, near = [], skip = [], brain = null }) {
+  if (brain) quest = brain.of('quest')?.quest || null;
   const out = [];
   const add = (x) => { if (x) out.push(x); };
   const skillIdea = (v, o) => ({ id: `skill:${v.name}`, kind: 'skill', scene: { skill: v.name }, name: `${v.name} ${v.shown + 1}`, to: ['skills', v.name], btn: 'Bekijk training', prog: v.prog, a: `${v.name} ${v.shown}`, b: String(v.shown + 1), ...o });
@@ -53,17 +54,17 @@ export function ideas({ game, now = Date.now(), views = {}, day = null, goalRows
     add({ id: skill ? `skill:${skill.name}` : `goal:${r.g.id}`, kind: 'goal', scene: skill ? { skill: skill.name } : gp ? { place: 'geld' } : { place: 'avontuur' }, name: r.label.replace(' → ', ' '), path: r.to, btn: gp ? 'Open Wealth' : skill ? 'Bekijk training' : 'Bekijk goal', prog: r.prog, a: 'Start', b: r.label.replace(' → ', ' '),
       score: 50 + r.prog * 26, kick: 'Je goal', title: r.sub ? `${r.sub.replace(' GP', ' gp')} tot ${r.label.replace(' → ', ' ')}` : r.label, sub: `Je goal, ${Math.round(r.prog * 100)}% gehaald`, why: gp ? `Je wealth is nu ${short(wealth.total, 1)} gp. Je goal is voor ${Math.round(r.prog * 100)}% gehaald.` : `Je hebt dit zelf als goal gezet en bent op ${Math.round(r.prog * 100)}%.` });
   });
-  // Quest: kan hij nu, of welk level mist er nog
+  // Quest: de eerste van je quest route, die kan altijd meteen
   if (quest) {
-    const j = quest.jumps?.find((y) => y.to > y.from), d = j ? j.to - j.from : 0;
-    add({ id: `quest:${quest.n}`, kind: 'quest', scene: { quest: quest.n, im: quest.im }, name: quest.n, to: ['quests', quest.n], btn: 'Open quest', score: j ? 58 : 73, kick: j ? 'Je volgende quest' : 'Deze quest kun je nu doen',
-      title: j ? `Nog ${plural(d, `${j.skill} level`, `${j.skill} levels`)} tot ${quest.n}` : `Tijd voor een quest: ${quest.n}`, sub: j ? `${j.skill} van ${j.from} naar ${j.to}` : 'Je hebt alle levels', why: j ? `Dit is de slimste volgende quest in je quest route. ${j.skill} moet nog van ${j.from} naar ${j.to}.` : 'Dit is de slimste volgende quest in je quest route, en je hebt er alle levels voor.',
-      ...(j ? { prog: j.from / j.to, a: `${j.skill} ${j.from}`, b: String(j.to) } : {}) });
+    // jumps = de levels die je ervoor krijgt, niet levels die je nog mist
+    const up = (quest.jumps || []).filter((y) => y.to > y.from).slice(0, 2);
+    add({ id: `quest:${quest.n}`, kind: 'quest', scene: { quest: quest.n, im: quest.im }, name: quest.n, to: ['quests', quest.n], btn: 'Open quest', score: 73, kick: 'Deze quest kun je nu doen', title: `Speel ${quest.n}`,
+      sub: up.length ? up.map((y) => `${y.skill} ${y.from} wordt ${y.to}`).join(', ') : 'Je hebt alle levels', why: 'Deze quest past nu het best bij je account, en je hebt er alles voor.' });
   }
   const boss = nextBoss(bosses, judge);
   if (boss) add(kindBoss(boss));
   // De comp cape komt in zicht, of een boss achievement is dichtbij
-  if (cape?.left > 0) add({ id: `cape:${cape.id}`, kind: 'cape', scene: { quest: 'cape', im: 'Max Guild.png' }, name: cape.id === 'trim' ? 'Trimmed cape' : 'Comp cape', to: ['cape'], btn: 'Bekijk wat je mist', score: cape.left <= 25 ? 66 : 56, kick: 'Je volgende grote doel', title: `Nog ${plural(cape.left, 'achievement', 'achievements')} tot je ${cape.id === 'trim' ? 'trimmed cape' : 'comp cape'}`,
+  if (cape?.left > 0) add({ id: `cape:${cape.id}`, kind: 'cape', scene: { quest: 'cape', im: 'Max Guild.png' }, name: cape.id === 'trim' ? 'Trimmed cape' : 'Comp cape', to: ['cape'], btn: 'Bekijk wat je mist', score: cape.left <= 25 ? 66 : 56, kick: 'Je volgende grote goal', title: `Nog ${plural(cape.left, 'achievement', 'achievements')} tot je ${cape.id === 'trim' ? 'trimmed cape' : 'comp cape'}`,
     sub: `Je hebt er ${cape.done} van de ${cape.total}`, why: `Je hebt er ${cape.done} van de ${cape.total}.${cape.next ? ` ${cape.next} kun je nu doen.` : ''}`, prog: cape.done / cape.total, a: `${cape.done} gehaald`, b: String(cape.total) });
   for (const x of near.slice(0, 2)) add({ id: `kills:${x.key}`, kind: 'kills', scene: { boss: x.key }, name: x.name, to: ['bosses', x.key], btn: 'Open Boss prep', score: 54 - Math.min(12, x.left / 2), kick: 'Een boss waar je bijna bent', title: `Nog ${plural(x.left, 'kill', 'kills')} tot ${x.to} keer ${x.name}`, sub: `Goed voor ${x.ach}`, why: `Dan haal je de achievement ${x.ach}. Je hebt er zeker ${x.have}.`, prog: x.have / x.to, a: `${x.have}`, b: String(x.to) });
   if (update) {
@@ -76,10 +77,24 @@ export function ideas({ game, now = Date.now(), views = {}, day = null, goalRows
   const low = open.filter((v) => v.shown < 40).sort((a, b) => a.shown - b.shown || a.name.localeCompare(b.name)).find((v) => !out.some((x) => x.id === `skill:${v.name}`));
   if (low) add(skillIdea(low, { score: 36, kick: 'Iets nieuws', title: `${low.name} staat pas op ${low.shown}`, sub: 'Lage levels gaan snel', why: `Lage levels gaan snel: nog maar ${xpTxt(low.toNext)} XP tot ${low.shown + 1}.` }));
 
+  // Het brein beslist wat voorgaat, op elke pagina hetzelfde. Wat het niet kent (een update, je laatste sessie) schuift er netjes achter.
+  if (brain) {
+    const s = brain.of('skill'), m = brain.of('money');
+    if (s?.opens.length) add(skillIdea(views[s.skill] || { name: s.skill, shown: s.cur, toNext: 0, prog: s.cur / s.level }, { name: s.title, kick: 'Dit level opent het meeste', title: `Train ${s.skill} naar ${s.level}`, sub: `Nog ${xpTxt(s.left)} XP`, why: s.why.join(' '), prog: s.cur / s.level, a: `${s.skill} ${s.cur}`, b: String(s.level), btn: 'Zo train je het', score: 0, plan: true }));
+    if (m) add({ id: m.id, kind: 'money', scene: { place: 'geld' }, name: m.title, to: ['money'], btn: 'Bekijk Money making', score: 0, kick: 'Goed voor je cash', title: m.title, sub: m.money.real ? `${short(m.money.real.gp)} gp per uur` : `${short(m.money.profit)} gp per uur`, why: m.why.join(' ') });
+    const at = new Map(brain.order.map((x, i) => [x.id, { x, i }]));
+    for (const x of out) {
+      const h = at.get(x.id);
+      if (h && (x.kind !== 'skill' || x.plan)) { x.score = 90 - h.i * 2; if (x.kind !== 'boss') x.why = h.x.why.join(' '); else if (h.x.goal) x.why = `${x.why} ${h.x.why.at(-1)}`; }
+      else if (x.kind === 'boss') x.score = Math.min(x.score, 45);
+      else if (!(x.kind === 'update' && x.score > 90)) x.score = Math.min(74, x.score * 0.8);
+    }
+  }
+
   // Dubbele samenvoegen (een skill-goal die ook je laatste skill is), "niet vandaag" weglaten, en wat al dagen bovenaan staat zakt
   const seen = new Set();
   return out.sort((a, b) => b.score - a.score).filter((x) => !skip.includes(x.id) && !seen.has(x.id) && seen.add(x.id))
-    .map((x) => ({ ...x, score: x.score - 13 * Math.min(4, daysOnTop(history, x.id, now)) })).sort((a, b) => b.score - a.score);
+    .map((x) => (brain ? x : { ...x, score: x.score - 13 * Math.min(4, daysOnTop(history, x.id, now)) })).sort((a, b) => b.score - a.score);
 }
 
 // ---------- afwisseling ----------

@@ -322,7 +322,7 @@ export function computeAdvice({ game, intel, levels, skillsXp, questXp, prereq, 
       if (b) train.push(b);
     }
     for (const g of (goals || []).filter((x) => x.game === game && x.type === 'skill')) {
-      const b = trainBlock(g.skill, Math.min(g.level, lv(g.skill) + 10), ['Staat in je doelen'], 14);
+      const b = trainBlock(g.skill, Math.min(g.level, lv(g.skill) + 10), ['Staat in je goals'], 14);
       if (b) train.push({ ...b, id: b.id + ':goal' });
     }
     // bijna een level: snelle winst

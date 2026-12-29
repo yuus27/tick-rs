@@ -86,7 +86,7 @@ export default function XpCost() {
   const saveGoal = () => {
     if (!path) return;
     update('goals', (g) => [...(g || []), { id: Date.now().toString(36), type: 'skill', game, skill: sk, level: toLevel, startXp: curXp, createdAt: Date.now(), plan: { gp: Math.round(path.total), steps: path.steps.map((s) => ({ o: s.m.o, from: s.from, to: s.to, actions: s.actions, gp: Math.round(s.gp) })) }, steps: stepsFromPath(sk, path) }]);
-    toast(`Doel toegevoegd: ${toLevel} ${sk}, met plan`, 'ok');
+    toast(`Goal toegevoegd: ${toLevel} ${sk}, met plan`, 'ok');
   };
 
   return (
@@ -94,7 +94,7 @@ export default function XpCost() {
       <div className="row between wrap" style={{ gap: 10 }}>
         <div className="col" style={{ gap: 2 }}>
           <h2 className="h">Cost per XP</h2>
-          <span className="small muted">Alle recepten van de wiki met live GE-prijzen: wat elke XP je kost (of oplevert), en de goedkoopste route naar je doel.</span>
+          <span className="small muted">Alle recepten van de wiki met live GE-prijzen: wat elke XP je kost (of oplevert), en de goedkoopste route naar je goal.</span>
         </div>
         <div className="row wrap" style={{ gap: 8 }}>
           <select className="input" value={sk} onChange={(e) => { setSkill(e.target.value); setTarget(''); }} aria-label="Skill" style={{ width: 'auto' }}>
@@ -131,7 +131,7 @@ export default function XpCost() {
               ))}
             </ol>
             <div className="row" style={{ gap: 8, marginTop: 8 }}>
-              <button className="btn sm primary" onClick={saveGoal} disabled={!path.steps.length}><Icon name="target" size={13} /> Als doel opslaan</button>
+              <button className="btn sm primary" onClick={saveGoal} disabled={!path.steps.length}><Icon name="target" size={13} /> Als goal opslaan</button>
               <AskButton label="Vraag AI" title="Vraag AI: klopt deze route, en is er een betere?" ask={() => ({
                 pagina: 'tools', titel: `Kosten per XP: ${sk} ${curLvl}–${toLevel}`,
                 vragen: [`Wat is de snelste en de goedkoopste route van ${curLvl} naar ${toLevel} ${sk}?`, `Klopt deze route van tick., en is er een betere?`],
@@ -152,7 +152,7 @@ export default function XpCost() {
           </div>
           <div style={{ overflowX: 'auto' }}>
             <table className="dt tk-calc-table">
-              <thead><tr><th>Methode</th><th className="r">Level</th><th className="r">XP</th><th className="r">Grondstoffen</th><th className="r">Product</th><th className="r">Per XP</th><th className="r">Tot doel</th></tr></thead>
+              <thead><tr><th>Methode</th><th className="r">Level</th><th className="r">XP</th><th className="r">Grondstoffen</th><th className="r">Product</th><th className="r">Per XP</th><th className="r">Tot goal</th></tr></thead>
               <tbody>
                 {shown.map((m) => (
                   <tr key={m.o + m.level}>

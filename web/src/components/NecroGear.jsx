@@ -53,7 +53,7 @@ export default function NecroGear() {
 
   const lineAsk = (L) => ({
     pagina: 'gear', titel: `Necromancy: ${L.label}`,
-    vragen: [`Wat is mijn beste volgende stap voor mijn ${L.label}-uitrusting (Necromancy)?`, `Is zelf upgraden of kopen goedkoper voor ${L.label} tier ${L.next?.tier ?? ''}?`],
+    vragen: [`Wat is mijn beste volgende stap voor mijn ${L.label}-gear (Necromancy)?`, `Is zelf upgraden of kopen goedkoper voor ${L.label} tier ${L.next?.tier ?? ''}?`],
     context: { Lijn: `${L.label} (${L.sub})`, Nu: L.now ? `tier ${L.now.tier}` : 'nog niets', Volgende: L.next ? `tier ${L.next.tier}` : 'alles gehaald' },
     data: L.next ? [
       `Mist: ${L.next.missing.map(missingText).join('; ') || 'niets'}`,
@@ -64,7 +64,7 @@ export default function NecroGear() {
   });
 
   if (data.error) return <ErrorBox error={data.error} onRetry={data.reload} />;
-  if (!lines) return <section className="card col" style={{ gap: 8 }}><span className="small dim">Necromancy-uitrusting en recepten laden van de wiki…</span><SkelRows n={5} h={56} /></section>;
+  if (!lines) return <section className="card col" style={{ gap: 8 }}><span className="small dim">Necromancy-gear en recepten laden van de wiki…</span><SkelRows n={5} h={56} /></section>;
 
   return (
     <div className="col" style={{ gap: 16 }}>

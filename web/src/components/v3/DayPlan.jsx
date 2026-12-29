@@ -1,15 +1,8 @@
 // Je plan voor vandaag op het startscherm: een paar grote platen, en per stap waarom die bij jouw account past
 import { useMemo, useState } from 'react';
-import { useApp, acctKey } from '../../lib/store.jsx';
-import { useAsync } from '../../lib/api.js';
-import { loadMethods } from '../../lib/intel.js';
-import { useJudgedMethods } from '../../lib/mmg.js';
-import { methodsFor } from '../../lib/purse.js';
-import { useRealMethods } from '../../lib/realprofit.js';
 import { useTravel } from '../../lib/useTravel.js';
 import { useLodes } from '../../lib/useLodes.js';
 import { lodePlan } from '../../../../server/shared/lodestones.js';
-import { wealthNow } from '../../lib/wealth.js';
 import { dayPlan } from '../../lib/dayplan.js';
 import { blockScene } from '../../lib/today.js';
 import { bossScene, questScene, skillScene } from '../../lib/world.js';
@@ -17,17 +10,10 @@ import { wikiFile } from '../../lib/theme.js';
 import { href } from '../../lib/router.js';
 import { pic } from '../../lib/pic.js';
 
-const picOf = (s) => (s.kind === 'boss' ? bossScene(s.boss) : s.kind === 'quest' ? questScene(s.quest, s.im ? wikiFile('rs3', s.im) : null) : s.kind === 'money' ? blockScene({ kind: 'money', title: s.name, category: s.category }) : skillScene('Agility')) || {};
-export default function DayPlan({ bosses, board, next, quest }) {
-  const { cfg, rsn, levels, questMap, wealth, journal, settings } = useApp(), key = acctKey('rs3', rsn), w = wealth?.[key], book = bosses.book?.data;
-  const { teleports, ctx } = useTravel(), { mine } = useLodes(), [at, setAt] = useState(0);
-  const methods = useAsync(() => loadMethods('rs3', cfg), [rsn], { enabled: !!rsn });
-  const J = useJudgedMethods('rs3', methods.data?.methods, levels, questMap, { limit: 30 });
-  const cash = useMemo(() => (w?.cash != null && book ? Math.max(0, wealthNow(w, journal, 'rs3', key, settings, book).cashNow) : null), [w, book, journal, key, settings]);
-  const weak = useMemo(() => new Set(board ? [...board.later, ...board.locked].map((y) => y.x.b.key) : []), [board]);
-  const R = useRealMethods(J.judged, { book, cash, settings, weak });
-  const busy = (methods.loading && !methods.data) || R.loading;
-  const plan = useMemo(() => (board ? dayPlan({ lodes: lodePlan(teleports.filter((t) => t.kind === 'lodestone'), mine, ctx.questOf), knownLodes: !!mine, quest, money: busy ? [] : methodsFor(R.list), next, board, cash }) : null), [board, teleports, mine, ctx, quest, busy, R.list, next, cash]);
+const picOf = (s) => (s.kind === 'boss' ? bossScene(s.boss) : s.kind === 'quest' ? questScene(s.quest, s.im ? wikiFile('rs3', s.im) : null) : s.kind === 'money' ? blockScene({ kind: 'money', title: s.name, category: s.category }) : skillScene(s.kind === 'skill' ? s.skill : 'Agility')) || {};
+export default function DayPlan({ B }) {
+  const { teleports, ctx } = useTravel(), { mine } = useLodes(), [at, setAt] = useState(0), { busy, board, brain, money, cash } = B;
+  const plan = useMemo(() => (board && brain ? dayPlan({ lodes: lodePlan(teleports.filter((t) => t.kind === 'lodestone'), mine, ctx.questOf), knownLodes: !!mine, quest: brain.of('quest')?.quest || null, skill: brain.of('skill'), money, next: brain.of('boss')?.boss || null, train: B.nextBoss?.ok ? null : B.nextBoss, board, cash, order: brain.order.map((x) => x.kind) }) : null), [board, brain, teleports, mine, ctx, money, cash, B.nextBoss]);
   if (!plan || plan.steps.length < 2) return null;
   const cur = plan.steps[Math.min(at, plan.steps.length - 1)];
   return (

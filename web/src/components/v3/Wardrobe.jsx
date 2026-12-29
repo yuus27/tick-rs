@@ -25,7 +25,7 @@ export default function Wardrobe() {
   const { rsn, questMap, rs3log, update, player } = useApp();
   const key = acctKey('rs3', rsn);
   const data = useAsync(() => rs3Data('titles'), []);
-  const { plan, data: quests } = useQuestPlan('zwak', !!rsn);
+  const { plan, data: quests } = useQuestPlan(null, !!rsn);
   const synced = !!player.data?.achIds?.length;
   const ach = useAsync(() => rs3Data('ach'), [synced], { enabled: synced });
   const manual = rs3log?.[key]?.titles;

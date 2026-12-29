@@ -9,7 +9,7 @@ import { wikiFile } from '../lib/theme.js';
 import { href } from '../lib/router.js';
 import { nl, short } from '../lib/format.js';
 
-const MODES = [['zwak', 'Zwakste skills eerst'], ['kort', 'Kortste eerst'], ['qp', 'Meeste quest points']];
+const MODES = [['slim', 'Beste voor jou'], ['zwak', 'Zwakste skills eerst'], ['kort', 'Kortste eerst'], ['qp', 'Meeste quest points']];
 const pageArt = (q) => (q.im ? wikiFile('rs3', q.im) : null);
 
 function Jump({ j }) {
@@ -36,7 +36,7 @@ export default function QuestRoute() {
 }
 function QuestRouteOld() {
   const { game, player, rsn, settings, update } = useApp();
-  const [mode, setModeS] = useState(settings.questRoute || 'zwak');
+  const [mode, setModeS] = useState(settings.questRoute || 'slim');
   const setMode = (m) => { setModeS(m); update('settings', (s) => ({ ...s, questRoute: m })); };
   const { plan, data } = useQuestPlan(mode);
 

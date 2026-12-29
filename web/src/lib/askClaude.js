@@ -18,7 +18,7 @@ export const MONEY_PAGES = ['wealth', 'ge']; // alleen hier mogen cash en bezitt
 
 // Sleutels die nooit in een prompt horen, hoe een pagina ze ook noemt
 const SECRET_KEY = /token|secret|password|passwd|wachtwoord|sleutel|koppelcode|pairing|auth|cookie|bearer|api[-_ ]?key|\bkey\b|\bcode\b|\bip\b|host|port|path|pad|map\b|dir|file|bestand|url|link/i;
-const MONEY_KEY = /cash|bezitting|holding|vermogen|wealth|bank|net ?worth/i;
+const MONEY_KEY = /cash|bezitting|holding|wealth|wealth|bank|net ?worth/i;
 
 // Getal → "~40M": genoeg voor advies, niet je exacte saldo
 export function roughGp(n) {

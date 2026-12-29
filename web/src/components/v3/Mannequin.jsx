@@ -145,7 +145,7 @@ export default function Mannequin({ children }) {
   const clearSlot = () => { const names = new Set(data.data.items.filter((i) => i.s === cur && owned.has(i.n) && ['power', 'tank', 'hybrid'].some((a) => fits(i, style, a))).map((i) => i.n)); update('rs3log', (all) => { const c = (all || {})[key] || {}; return { ...(all || {}), [key]: { ...c, own: (c.own || []).filter((n) => !names.has(n)) } }; }); setChoose(false); };
   const setGoal = () => {
     const title = `Tier ${m.next.tier} gear voor ${STYLES.find(([k]) => k === style)[1]}`;
-    if ((goals || []).some((g) => g.game === 'rs3' && g.type === 'plan' && g.title === title && !g.doneAt)) { toast('Dit doel staat al bij je Goals', 'info'); return; }
+    if ((goals || []).some((g) => g.game === 'rs3' && g.type === 'plan' && g.title === title && !g.doneAt)) { toast('Dit goal staat al bij je Goals', 'info'); return; }
     const id = Date.now().toString(36);
     const steps = [...cost.need.map((r) => ({ skill: r.skill, level: r.level, text: `${r.skill} ${r.level}` })), ...cost.quests.map((q) => ({ text: `Quest: ${q}` })), ...list.map((i) => ({ text: i.n }))].map((s, i) => ({ id: `${id}${i}`, ...s }));
     update('goals', (g) => [...(g || []), { id, type: 'plan', game: 'rs3', title, steps, createdAt: Date.now() }]); toast(`${title} staat bij je Goals`, 'ok');

@@ -208,7 +208,7 @@ export default function SkillGuide({ skill, query }) {
     pagina: 'skills', titel: `Skill guide ${known}`,
     vragen: [TEMPLATES.skill_plan.vraag({ skill: known, level: target }), `Wat is nu de beste manier om ${known} te trainen op level ${lvl ?? '?'}, en wat heb ik daarvoor nodig?`],
     context: { Game: cfg.short, Skill: known, 'Huidig level': lvl, 'Goal level': target },
-    data: [`${known}: level ${lvl ?? '?'}${xp != null ? `, ${nl(xp)} XP` : ''}; doel ${target}${toTarget != null ? ` (nog ${nl(toTarget)} XP)` : ''}`],
+    data: [`${known}: level ${lvl ?? '?'}${xp != null ? `, ${nl(xp)} XP` : ''}; goal ${target}${toTarget != null ? ` (nog ${nl(toTarget)} XP)` : ''}`],
     tools: game === 'rs3' ? ['rs3_xp_cost', 'read_wiki_page'] : ['read_wiki_page'],
   });
   useAskClaude(ask);
@@ -253,13 +253,13 @@ export default function SkillGuide({ skill, query }) {
             <span className="small muted">XP tot level</span>
             <div className="row" style={{ gap: 8 }}>
               {/* Nooit onder je volgende level, en nooit boven de max (op 120 zou "omlaag" anders 121 geven) */}
-              <button className="btn sm icon" aria-label="Doel omlaag" disabled={target <= Math.min((lvl || 1) + 1, goalMax(game, known))} onClick={() => setTarget((t) => Math.min(goalMax(game, known), Math.max((lvl || 1) + 1, t - 1)))}><Icon name="minus" size={14} /></button>
+              <button className="btn sm icon" aria-label="Goal omlaag" disabled={target <= Math.min((lvl || 1) + 1, goalMax(game, known))} onClick={() => setTarget((t) => Math.min(goalMax(game, known), Math.max((lvl || 1) + 1, t - 1)))}><Icon name="minus" size={14} /></button>
               <span className="num" style={{ fontSize: 22, minWidth: 34, textAlign: 'center' }}>{target}</span>
-              <button className="btn sm icon" aria-label="Doel omhoog" disabled={target >= goalMax(game, known)} onClick={() => setTarget((t) => Math.min(goalMax(game, known), t + 1))}><Icon name="plus" size={14} /></button>
+              <button className="btn sm icon" aria-label="Goal omhoog" disabled={target >= goalMax(game, known)} onClick={() => setTarget((t) => Math.min(goalMax(game, known), t + 1))}><Icon name="plus" size={14} /></button>
             </div>
             <span className="mono small acc">{toTarget != null ? `${nl(toTarget)} XP` : `${nl(xpFor(target, known))} XP totaal`}</span>
           </div>
-          <button className={`btn ${inGoals ? '' : 'primary'}`} onClick={() => addGoal()} disabled={inGoals}><Icon name={inGoals ? 'check' : 'target'} size={16} /> {inGoals ? 'Staat in doelen' : `Goal: ${target}`}</button>
+          <button className={`btn ${inGoals ? '' : 'primary'}`} onClick={() => addGoal()} disabled={inGoals}><Icon name={inGoals ? 'check' : 'target'} size={16} /> {inGoals ? 'Staat in goals' : `Goal: ${target}`}</button>
           <AskButton ask={() => ({ ...ask(), vraag: TEMPLATES.skill_plan.vraag({ skill: known, level: target }) })} label={`Plan naar ${target}`} title={`Vraag AI: plan naar level ${target}`} />
         </div>
       </header>

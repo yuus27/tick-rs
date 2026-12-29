@@ -14,6 +14,7 @@ import { hideImg } from './TopNav.jsx';
 const hm = (t) => new Date(t).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
 // Eén zin per beeld: wat levert het op, en waarom nu
 function lines(b) {
+  if (b.kind === 'boss' && b.first) return ['Je volgende boss', b.reasons[0]];
   if (b.kind === 'boss') return [b.exp ? `Ongeveer ${nl(b.exp)} kills` : 'Kills en drops', `Je vorige reeks: ${nl(b.last)} ${b.last === 1 ? 'kill' : 'kills'}.`];
   if (b.kind === 'quest') { const u = b.ups || []; return [u.length ? u.slice(0, 2).map((x) => `${x.skill} ${x.from} → ${x.to}`).join(', ') : b.qp ? `${b.qp} ${b.qp === 1 ? 'quest point' : 'quest points'}` : 'Quest', b.part ? 'Een lange quest, je komt een flink eind.' : b.reasons.find((r) => /route|vrij/i.test(r)) || '']; }
   if (b.gp) return [`+${short(b.gp)} GP`, b.intensity ? `${short(b.profit)} per uur volgens de wiki. Intensiteit: ${b.intensity}.` : `${short(b.profit)} per uur volgens de wiki.`];
@@ -23,7 +24,7 @@ function lines(b) {
 
 export default function Film({ blocks, ready, done, setDone, time, setTime, times, mood, setMood, moods, swap, remove, again, gains, qp, gp, mapHref, children }) {
   const { active, start } = useSession();
-  const { data } = useQuestPlan('zwak');
+  const { data } = useQuestPlan();
   const now = useMemo(() => Date.now(), [blocks.length]); // eslint-disable-line react-hooks/exhaustive-deps
   const im = (t) => { const f = data.data?.quests?.find((x) => x.n === t)?.im; return f ? wikiFile('rs3', f) : null; };
   const scenes = blocks.map((b) => blockScene(b, b.kind === 'quest' ? im(b.questTitle || b.title) : null));

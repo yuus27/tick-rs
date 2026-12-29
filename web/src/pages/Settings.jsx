@@ -78,7 +78,7 @@ export default function Settings({ query }) {
       </section>
       <section className="card col" style={{ gap: 14 }}>
         <h3 className="h">Je data</h3>
-        <span className="muted small">{(journal || []).length} flips · {(goals || []).length} doelen · {Object.values(watchlist || {}).flat().length} watchlist-items · alles staat lokaal in <span className="mono">RSBuddy/data/*.json</span></span>
+        <span className="muted small">{(journal || []).length} flips · {(goals || []).length} goals · {Object.values(watchlist || {}).flat().length} watchlist-items · alles staat lokaal in <span className="mono">RSBuddy/data/*.json</span></span>
         <div className="row wrap">
           <button className="btn" onClick={exportAll}><Icon name="ext" size={15} /> Exporteer backup</button>
           <label className="btn ghost" style={{ cursor: 'pointer' }} title="Een .json-export of een .db-back-up. tick. maakt eerst een kopie van nu."><Icon name="refresh" size={15} /> Importeer backup<input type="file" accept=".json,.db,application/json" onChange={importAll} style={{ display: 'none' }} /></label>

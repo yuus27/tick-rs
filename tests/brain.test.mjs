@@ -51,6 +51,10 @@ test('je speelstijl duwt, en een nieuwe speler krijgt geen gok', () => {
   assert.equal(st.main, 'boss');
   assert.equal(rank({ ...base, style: st }).next.kind, 'boss');
 });
+test('de eerste quest is altijd de eerste van je quest route, ook als een goal bij een latere hoort', () => {
+  const later = base.route.filter((q) => q.now)[1]; assert.ok(later);
+  assert.equal(rank({ ...base, goals: [{ id: 'q', game: 'rs3', type: 'quest', title: later.n }] }).of('quest').title, base.route[0].n);
+});
 test('"niet vandaag" en dagen achter elkaar bovenaan tellen overal mee', () => {
   const top = rank(base).next.id;
   assert.notEqual(rank({ ...base, skip: [top] }).next.id, top);

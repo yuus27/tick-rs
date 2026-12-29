@@ -64,19 +64,20 @@ export const roughHours = (skill, from, to, have) => Math.max(0, xpFor(to, skill
 // ---------- de weging ----------
 export function rank({ route = [], quests = [], missing = {}, tracks = [], boss = null, money = [], goals = [], list = [], levels = {}, xp = {}, style = null, recent = null, history = {}, skip = [], onTop = () => 0, now = Date.now() }) {
   const need = goalNeeds(goals, { quests, missing, levels, list }), st = style || playstyle({ now }), out = [];
-  const add = (kind, id, base, x) => {
-    const goal = x.goal || null, score = (base + (goal ? 16 : 0)) * (st[kind] || 1) - 13 * Math.min(4, onTop(history, id, now));
-    out.push({ kind, id, score, ...x, goal, why: [...x.why, ...(goal ? [`Dit brengt je goal ${goalName(goal)} dichterbij.`] : [])] });
+  const add = (kind, id, base, x, cap = Infinity) => {
+    const goal = x.goal || null, score = Math.min(cap, (base + (goal ? 16 : 0)) * (st[kind] || 1) - 13 * Math.min(4, onTop(history, id, now)));
+    out.push({ kind, id, score, ...x, goal, why: [...x.why, ...(goal ? [goal.type === 'skill' && goal.skill === x.skill ? `Dit hoort bij je eigen goal, ${goalName(goal)}.` : `Dit brengt je goal ${goalName(goal)} dichterbij.`] : [])] });
   };
 
   // Quests in de volgorde van je quest route: die weegt al wat een quest oplevert en opent
+  // Die volgorde ligt vast (je goals tellen daar al in mee), anders zegt Overview iets anders dan Quest route
   route.filter((q) => q.now).slice(0, 4).forEach((q, i) => {
     const up = (q.jumps || []).filter((j) => j.to > j.from), n = up.reduce((a, j) => a + j.to - j.from, 0), why = [];
     if (up.length) why.push(`${and(up.slice(0, 2).map((j) => `${j.skill} gaat van ${j.from} naar ${j.to}`))}.`);
     if (q.gates?.length) why.push(`Je hebt hem nodig voor ${and(q.gates.slice(0, 2))}.`);
     if (q.opens > 0) why.push(q.opens === 1 ? 'Er wacht nog één andere quest op.' : `Er wachten nog ${q.opens} andere quests op.`);
     if (!why.length) why.push('Je hebt alles wat je nodig hebt om te beginnen.');
-    add('quest', `quest:${q.n}`, 56 + Math.min(16, n * 2.5) + Math.min(12, (q.opens || 0) * 1.5) + (q.gates?.length ? 8 : 0) - Math.min(12, Math.max(0, questHours(q.len) - 1) * 4) - i * 7, { quest: q, title: q.n, goal: need.quests.get(q.n), why });
+    add('quest', `quest:${q.n}`, 56 + Math.min(16, n * 2.5) + Math.min(12, (q.opens || 0) * 1.5) + (q.gates?.length ? 8 : 0) - Math.min(12, Math.max(0, questHours(q.len) - 1) * 4) - i * 7, { quest: q, title: q.n, goal: need.quests.get(q.n), why }, i ? out.at(-1).score - 1 : Infinity);
   });
 
   // Skills: het level dat per uur training het meeste opent

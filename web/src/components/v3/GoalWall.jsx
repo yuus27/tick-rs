@@ -72,7 +72,7 @@ export default function GoalWall({ active, achieved, goalName, levels, wnow, gpR
     const ready = known && !!miss && !miss.levels.length && !miss.quests.length && !miss.qp;
     return { ...r, miss, known, ready, prog: ready ? 1 : r.prog };
   })), [active, plan]);
-  const lead = wallLead(rows, brain?.order.find((x) => x.goal)?.goal.id), cur = rows.find((r) => r.id === sel) || lead;
+  const lead = wallLead(rows, brain?.order.find((x) => x.goal && brain.of(x.kind) === x)?.goal.id), cur = rows.find((r) => r.id === sel) || lead;
   const scenes = useMemo(() => new Map(rows.map((r) => [r.id, goalScene(r, r.type === 'quest' ? im(r.title) : null)])), [rows, data.data]); // eslint-disable-line react-hooks/exhaustive-deps
   useScene(cur ? scenes.get(cur.id) : placeScene('rs3', 'avontuur'));
 

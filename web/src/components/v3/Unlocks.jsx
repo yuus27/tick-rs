@@ -63,7 +63,7 @@ export default function Unlocks() {
   const { brain, busy, plan, questData: data, tracks: all } = useBrain();
   const xp = useMemo(() => Object.fromEntries((player.data?.skills || []).map((s) => [s.name, s.xp])), [player.data]);
   // De skill die tick. overal als eerste noemt staat ook hier vooraan
-  const tracks = useMemo(() => { const k = brain?.of('skill')?.skill, t = all.find((x) => x.skill === k); return t ? [t, ...all.filter((x) => x !== t)] : all; }, [all, brain]);
+  const tracks = useMemo(() => { const t = (brain?.order || []).filter((o) => o.kind === 'skill').map((o) => all.find((x) => x.skill === o.skill)).find(Boolean); return t ? [t, ...all.filter((x) => x !== t)] : all; }, [all, brain]);
   const [sel, setSel] = useBack('Unlocks.sel', null), [lv, setLv] = useBack('Unlocks.lv', null), [more, setMore] = useBack('Unlocks.more', false);
   const t = tracks.find((x) => x.skill === sel) || tracks[0] || null;
   // Tot je zelf kiest, houden we de eerste keuze vast: anders springt hij als de money-methodes binnenkomen

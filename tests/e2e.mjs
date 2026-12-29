@@ -208,14 +208,18 @@ async function pages(browser, game, mobile, look) {
     try {
       const until = async (ok, what) => { for (let k = 0; k < 40; k++) { if (ok(JSON.stringify(await api('/api/store/bars')))) return; await pg.waitForTimeout(150); } fail(`${where} #/bars`, what); };
       await pg.waitForSelector('.ab-pair:not(.busy) .ab-row li', { timeout: 20000 });
+      await pg.locator('.ab-more summary').first().click(); // de hele lijst staat ingeklapt
       if (await pg.locator('.ab-pair article').count() !== 2 || await pg.locator('.ab-grp button').count() < 40) fail(`${where} #/bars`, 'niet alle abilities of bars staan er');
       await until((x) => /"style":"Magic"/.test(x), 'style niet bewaard');
       // Aanklikken wat je hebt wordt bewaard en geeft nieuwe bars
       await pg.locator('.ab-grp button.no').first().click(); await until((x) => /"own":\["/.test(x), 'unlock niet bewaard');
       await pg.locator('.ab-grp button.have').first().click(); await until((x) => /"no":\["/.test(x), 'uitzetten niet bewaard'); await pg.waitForSelector('.ab-pair:not(.busy)', { timeout: 20000 });
+      // Standaard de sterkste bar met het moment per toets; niets drukken is één klik
+      await pg.goto(`${BASE}/#/bars?s=Necromancy`); await pg.locator('.ab-when li').first().waitFor({ timeout: 20000 }); if (!(await pg.locator('.ab-when .go').count())) fail(`${where} #/bars`, 'moment per toets ontbreekt');
+      await pg.locator('.ab-two .ab-seg .btn').first().click(); await pg.locator('.ab-when').waitFor({ state: 'detached', timeout: 8000 }); if (await pg.locator('.ab-board').count()) fail(`${where} #/bars`, 'toetsen staan er nog terwijl je niets drukt');
+      await pg.locator('.ab-two .ab-seg .btn').last().click(); await pg.locator('.ab-safe .btn').first().click(); await pg.locator('.ab-board').waitFor({ timeout: 8000 });
       if (await pg.locator('.ab-board').count()) { await pg.locator('.ab-board').scrollIntoViewIfNeeded(); await pg.waitForTimeout(500); await pg.keyboard.press('w'); for (let k = 0; k < 6; k++) { await pg.keyboard.press('g'); await pg.waitForTimeout(400); if (/:"G"/.test(JSON.stringify(await api('/api/store/bars')))) break; await pg.locator('.ab-board').scrollIntoViewIfNeeded(); } await until((x) => /:"G"/.test(x) && !/:"W"/.test(x), 'toets niet goed bewaard'); }
-      // Zelf spelen kan alleen als er een toets is die loont: bij Necromancy de special van je wapen
-      await pg.goto(`${BASE}/#/bars?s=Necromancy`); await pg.locator('.ab-go .primary').click({ timeout: 20000 }); await pg.waitForSelector('.ab-stage.play', { timeout: 4000 }); await pg.locator('.ab-go .primary').click();
+      await pg.locator('.ab-go .primary').click({ timeout: 20000 }); await pg.waitForSelector('.ab-stage.play', { timeout: 4000 }); await pg.locator('.ab-go .primary').click();
     } catch (e) { fail(`${where} #/bars`, String(e.message).slice(0, 160)); }
     try {
       await pg.locator('.ab-tip .btn.primary').click({ timeout: 15000 }); let ok = false; for (let k = 0; k < 40 && !ok; k++) { ok = /"keys"/.test(JSON.stringify(await api('/api/store/bars'))); if (!ok) await pg.waitForTimeout(150); }

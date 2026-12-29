@@ -6,7 +6,7 @@ import path from 'node:path';
 import omggif from 'omggif';
 import * as A from '../server/shared/actionbars.js';
 import { setupArt } from '../server/art.js';
-import { GIVES, NOTE, WHAT, WHEN } from '../web/src/lib/barwords.js';
+import { GIVES, moment, NOTE, WHAT, WHEN } from '../web/src/lib/barwords.js';
 
 const lv = (l) => ({ Constitution: l, Defence: l });
 const bar = (style, level, x = {}) => A.barFor(style, { level, lv: lv(level), ...x }), names = (b) => b.keys.map((k) => k.name);
@@ -15,7 +15,7 @@ const ALL = [...Object.keys(A.UNLOCKS), 'Conjure Undead Army', 'Smoke Tendrils',
 test('elke style, elk level: niets op de bar wat je niet hebt, en het gevecht loopt altijd door', () => {
   for (const style of A.STYLES) for (const hands of style === 'Melee' ? ['2h', 'dual'] : ['2h']) for (const group of [false, true]) for (const l of [1, 13, 41, 66, 99]) {
     const b = bar(style, l, { hands, group, own: l === 99 ? ALL : [] });
-    for (const n of [...b.full, ...b.build, ...names(b)]) { const a = A.ABILITIES[n]; assert.ok(a.l <= l && (a.k !== 'x' || n === A.SPEC) && (!a.hand || a.hand === hands), `${n} op ${l}`); }
+    for (const n of [...b.full, ...b.build, ...names(b)]) { const a = A.ABILITIES[n]; assert.ok(a.l <= l && (a.k !== 'x' || n === A.SPEC || (group && n === 'Threads of Fate')) && (!a.hand || a.hand === hands), `${n} op ${l}`); }
     assert.ok(names(b).every((n) => !b.build.includes(n) && (n === A.SPEC || WHAT[n])), 'eigen toets staat niet ook op Revolution, en heeft uitleg');
     assert.equal(new Set(b.full).size, b.full.length); assert.ok(b.full.length <= 14 && b.build.length <= 14);
     for (const m of ['auto', 'you']) { const s = A.simulate(b, m, 60); assert.ok(s.log.length >= 14 && s.dps > 0 && s.log.every((e) => e.ad >= 0 && e.ad <= 100 && e.d >= 0)); }
@@ -32,14 +32,18 @@ test('tick. vindt een sterkere bar dan de standaardbar van de wiki, voor single 
     if (b.keys.length) assert.ok(A.simulate(b, 'you', 210).dps >= wiki * 0.97, `${style}: zelf drukken`);
   }
 });
-test('Revolution doet het werk: hooguit twee toetsen, die ook bij laat drukken lonen en je niets kosten als je ze vergeet', () => {
-  for (const style of A.STYLES) for (const hands of style === 'Melee' ? ['2h', 'dual'] : ['2h']) for (const group of [false, true]) for (const l of [20, 60, 82]) {
-    const b = bar(style, l, { hands, group, own: l === 99 ? ALL : [] }), what = `${style} ${l} ${group ? 'AoE' : 'single'}`;
-    assert.ok(b.keys.length <= 2, what); if (!b.keys.length) { assert.deepEqual(b.build, b.full); assert.equal(b.gain, 0); continue; }
-    assert.ok(b.gain >= 0.02, `${what}: een toets zonder winst`); assert.ok(b.idle > -0.15, `${what}: niets drukken kost ${b.idle}`);
+test('per aantal toetsen een sterkere bar: hooguit drie, en elke toets loont ook als je wat laat bent', () => {
+  for (const style of A.STYLES) for (const group of [false, true]) for (const l of [20, 60, 82]) {
+    const b = bar(style, l, { group }), what = `${style} ${l} ${group ? 'AoE' : 'single'}`; assert.ok(b.keys.length <= 3, what); assert.deepEqual([b.steps[0].n, b.steps[0].gain], [0, 0]);
+    for (let i = 1; i < b.steps.length; i++) { assert.ok(b.steps[i].n > b.steps[i - 1].n && b.steps[i].gain >= b.steps[i - 1].gain + 0.015, what); assert.equal(b.steps[i].keys.length, b.steps[i].n); }
+    const none = A.withPress(b, 0); assert.deepEqual([none.keys, none.build], [[], none.full]);
+    for (const k of b.keys) { const m = moment(k, b); assert.ok(m.see && m.not, `${k.name} heeft een moment`); }
   }
-  const b = bar('Necromancy', 76); assert.deepEqual(names(b), [A.SPEC]); assert.ok(b.build.includes('Bloat') && b.bloat > 0.05 && b.idle > -0.03);
-  const p = A.simulate(bar('Necromancy', 75, { pin: ['Bloat'] }), 'perfect', 210).log.filter((e) => e.n === 'Bloat'); assert.ok(p.length > 5); for (let i = 1; i < p.length; i++) assert.ok(p[i].t - p[i - 1].t >= 17.9, 'zelf gedrukt gaat Bloat pas opnieuw als hij is uitgewerkt');
+  const b = bar('Necromancy', 76), g = bar('Necromancy', 76, { group: true }); assert.deepEqual(names(b).sort(), ['Bloat', A.SPEC]); assert.ok(b.gain > 0.08); assert.deepEqual(A.withPress(b, 1).keys.map((k) => k.name), [A.SPEC]);
+  assert.deepEqual(names(g).sort(), ['Threads of Fate', A.SPEC]); assert.ok(g.gain > 0.08);
+  // Threads of Fate en Death Grasp gaan altijd samen, met genoeg Necrosis
+  const log = A.simulate(g, 'you', 210).log, th = log.filter((e) => e.n === 'Threads of Fate'), gr = log.filter((e) => e.n === A.SPEC); assert.ok(th.length >= 2 && th.every((e) => e.st >= A.COMBO) && gr.every((e) => th.some((t) => e.t > t.t && e.t - t.t <= 6.6)));
+  const p = A.simulate(b, 'perfect', 210).log.filter((e) => e.n === 'Bloat'); assert.ok(p.length > 5); for (let i = 1; i < p.length; i++) assert.ok(p[i].t - p[i - 1].t >= 17.9, 'Bloat pas opnieuw als hij is uitgewerkt');
 });
 test('de special van je wapen, bescherming, en wat je er zelf op zet', () => {
   const b = bar('Necromancy', 75); assert.equal(b.spec.n, 'Death Grasp'); assert.ok(names(b).includes(A.SPEC)); assert.equal(b.keys.find((k) => k.name === A.SPEC).label, 'Death Grasp');
@@ -64,6 +68,10 @@ test('alle abilities van de wiki staan op de wand, met uitleg en zonder de verwi
   const at = (n, me) => A.wallOf('Magic', { level: 80, lv: lv(80), ...me }).find((w) => w.name === n).st;
   assert.equal(at('Greater Chain', {}), 'no'); assert.equal(at('Greater Chain', { own: ['Greater Chain'] }), 'have'); assert.equal(at('Magma Tempest', {}), 'lock'); assert.equal(at('Combust', {}), 'have'); assert.equal(at('Combust', { no: ['Combust'] }), 'no');
   assert.equal(at('Sunshine', { quests: { 'The World Wakes': false } }), 'no'); assert.equal(at('Sunshine', { quests: { 'The World Wakes': false }, own: ['Sunshine'] }), 'have', 'jouw klik gaat voor');
+});
+test('bescherming staat er alleen op als je erom vraagt, en incantations staan op de wand', () => {
+  const b = bar('Necromancy', 76); assert.equal(A.withSafe(b).safe.length, 0); assert.ok(A.withSafe(b).offer.length > 3); assert.deepEqual(A.withSafe(b, ['Devotion']).safe.map((k) => k.name), ['Devotion']);
+  assert.ok(A.wallOf('Necromancy', { level: 76, lv: lv(76) }).some((w) => w.name === 'Threads of Fate' && w.st === 'have')); assert.equal(A.iconFile('Threads of Fate'), 'Threads of Fate icon.png');
 });
 test('quests en codexes tellen mee', () => {
   const no = bar('Magic', 80, { quests: { 'The World Wakes': false } });

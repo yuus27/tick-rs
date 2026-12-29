@@ -3,6 +3,12 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.49.1', title: 'Precies weten wanneer je drukt', items: [
+    { icon: 'sword', text: 'Action bars zoekt nu de sterkste bar met hooguit drie toetsen. Je kiest zelf hoeveel je wilt drukken, en niets drukken kan ook.', to: '#/bars' },
+    { icon: 'clock', text: 'Per toets zie je het exacte moment: wat er op je scherm staat, wanneer je juist wacht, en hoe twee minuten eruitzien.', to: '#/bars' },
+    { icon: 'spark', text: 'Threads of Fate en zes andere incantations staan erin. Bij groepen werkt Threads of Fate samen met Death Grasp.', to: '#/bars' },
+    { icon: 'shield', text: 'Je bar is veel rustiger. Bescherming staat er alleen nog op als jij erom vraagt.', to: '#/bars' },
+  ] },
   { v: '0.49.0', title: 'Zie wat je gear doet', items: [
     { icon: 'sword', text: 'Gear laat de stats van elk stuk zien, met wat je volgende upgrade erbij geeft. Op je personage staat bij elk slot meteen wat het doet.', to: '#/gear' },
     { icon: 'chart', text: 'Onderaan staat je hele set opgeteld. Klik op de volgende tier en je ziet per stat het verschil.', to: '#/gear' },

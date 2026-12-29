@@ -8,7 +8,7 @@ import { bestStyle } from './bosses.js';
 import { rs3Data } from './rs3cost.js';
 import { reqOf } from './rs3gear.js';
 import { useBar } from './barcalc.js';
-import { cleanKeys, pickSpecial, styleSkill, wallOf, weaponsOf, LANTERN, QUESTS, STYLES } from '../../../server/shared/actionbars.js';
+import { cleanKeys, withPress, withSafe, pickSpecial, styleSkill, wallOf, weaponsOf, LANTERN, QUESTS, STYLES } from '../../../server/shared/actionbars.js';
 
 export { LANTERN };
 const NONE = [];
@@ -34,12 +34,14 @@ export function useBars(tryLevel = null, only = null) {
   const quests = useMemo(() => Object.fromEntries(QUESTS.map((q) => { const x = questStatus(questMap, q); return [q, x === 'done' ? true : x ? false : null]; })), [questMap]);
   const def = levels?.Defence ?? 1, me = useMemo(() => ({ level, lv: { Constitution: con, Defence: Math.max(def, tryLevel ? Math.min(99, tryLevel) : 0) }, own, no, hands, quests, special, weapon, pin, shield }), [level, con, def, own, no, hands, quests, tryLevel, special, weapon, pin, shield]);
   const on = game === 'rs3', aoeMe = useMemo(() => ({ ...me, group: true }), [me]);
-  const one = useBar(style, me, on), many = useBar(style, aoeMe, on && !only), bar = (group && !only ? many : one).bar;
+  const one = useBar(style, me, on), many = useBar(style, aoeMe, on && !only), chosen = saved.safe || NONE, count = pin.length ? null : saved.count?.[style] ?? null, single = useMemo(() => withSafe(withPress(one.bar, count), chosen), [one.bar, chosen, count]), aoe = useMemo(() => withSafe(withPress(many.bar, count), chosen), [many.bar, chosen, count]), bar = group && !only ? aoe : single;
   const wall = useMemo(() => wallOf(style, me), [style, me]);
   const set = (patch) => update('bars', (all) => { const cur = (all || {})[acct] || {}; return { ...(all || {}), [acct]: { ...cur, ...(typeof patch === 'function' ? patch(cur) : patch) } }; });
   // Aan of uit: onthoud allebei, zodat jouw keuze wint van wat tick. zelf ziet
   const put = (names, on) => set((c) => { const s = new Set(names), rest = (l) => (l || []).filter((x) => !s.has(x)); return { own: on ? [...rest(c.own), ...names] : rest(c.own), no: on ? rest(c.no) : [...rest(c.no), ...names] }; });
-  return { style, level, mine, own, no, wasd, keys, savedKeys: saved.keys || null, hands, group, bar, single: one.bar, aoe: many.bar, busy: one.busy || many.busy, me, wall, set, put, weapon: weapons[style] || null, shield, pin, spec: pickSpecial(style, me), special,
-    setSpecial: (n) => set((c) => ({ special: { ...(c.special || {}), [style]: n } })), setPin: (n, on) => set((c) => { const l = (c.pin?.[style] || []).filter((x) => x !== n); return { pin: { ...(c.pin || {}), [style]: on ? [...l, n] : l } }; }), lantern: style === 'Necromancy' && own.includes(LANTERN), seenLantern, saw: saved.saw, mode: saved.auto?.includes(style) ? 'auto' : 'you',
-    setMode: (m) => set((c) => ({ auto: m === 'auto' ? [...new Set([...(c.auto || []), style])] : (c.auto || []).filter((s) => s !== style) })) };
+  return { style, level, mine, own, no, wasd, keys, savedKeys: saved.keys || null, hands, group, bar, single, aoe, busy: one.busy || many.busy, me, wall, set, put, weapon: weapons[style] || null, shield, pin, spec: pickSpecial(style, me), special,
+    setSpecial: (n) => set((c) => ({ special: { ...(c.special || {}), [style]: n } })), setPin: (n, on) => set((c) => { const l = (c.pin?.[style] || []).filter((x) => x !== n); return { pin: { ...(c.pin || {}), [style]: on ? [...l, n] : l } }; }), lantern: style === 'Necromancy' && own.includes(LANTERN), seenLantern, saw: saved.saw, count,
+    toggleSafe: (n) => set((c) => { const l = c.safe || []; return { safe: l.includes(n) ? l.filter((x) => x !== n) : [...l, n] }; }),
+// Zoveel toetsen wil je zelf drukken, per style. null = het sterkste
+    setCount: (n) => set((c) => ({ count: { ...(c.count || {}), [style]: n }, pin: { ...(c.pin || {}), [style]: [] } })) };
 }

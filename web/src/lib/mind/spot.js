@@ -2,7 +2,7 @@
 import { skillMax } from '../games.js';
 import { plain } from './know.js';
 
-const hrs = (h) => (h < 0.75 ? `${Math.max(5, Math.round(h * 12) * 5)} minuten` : h < 10 ? `${(Math.round(h * 2) / 2).toLocaleString('nl-NL')} uur` : `${Math.round(h)} uur`), gp = (n) => (n >= 1e6 ? `${(n / 1e6).toLocaleString('nl-NL', { maximumFractionDigits: 1 })}M` : `${Math.round(n / 1e3)}K`);
+const hrs = (h) => (h < 0.75 ? `${Math.max(5, Math.round(h * 12) * 5)} minuten` : Math.round(h * 2) === 2 ? '1 uur' : h < 10 ? `${(Math.round(h * 2) / 2).toLocaleString('nl-NL')} uur` : `${Math.round(h)} uur`), gp = (n) => (n >= 1e6 ? `${(n / 1e6).toLocaleString('nl-NL', { maximumFractionDigits: 1 })}M` : `${Math.round(n / 1e3)}K`);
 const some = (l, n = 2) => (l.length > n + 1 ? `${l.slice(0, n).join(', ')} en nog ${l.length - n}` : l.length > 1 ? `${l.slice(0, -1).join(', ')} en ${l.at(-1)}` : l[0]);
 
 export function spot(K, me, { skills = false } = {}) {

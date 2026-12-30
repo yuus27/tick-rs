@@ -7,7 +7,7 @@ import fs from 'node:fs/promises';
 import { ACCOUNTS, DATA } from './fixtures/accounts.mjs';
 
 const BASE = process.env.TICK_URL || 'http://localhost:5177';
-const ROUTES = ['', 'cape', 'lodestones', 'bosses', 'bosses/hermod', 'bosses/kq', 'bosses/collection', 'patch', 'titles', 'map?x=3228&y=3148&t=Mijn', 'progress', 'play', 'path', 'radar', 'ge', 'market', 'wealth', 'quests', "quests/Cook's Assistant", 'skills', 'skills/Mining', 'skills/Attack', 'wiki', 'wiki/Abyssal whip', 'map', 'money', 'pvm', 'gear', 'diaries', 'goals', 'sessions', 'tools', 'settings', 'diag', 'invention', 'archaeology', 'clues', 'questroute', 'wrapped', 'bars', 'house'];
+const ROUTES = ['', 'cape', 'lodestones', 'bosses', 'bosses/hermod', 'bosses/kq', 'bosses/collection', 'patch', 'titles', 'map?x=3228&y=3148&t=Mijn', 'progress', 'play', 'path', 'radar', 'ge', 'market', 'wealth', 'quests', "quests/Cook's Assistant", 'skills', 'skills/Mining', 'skills/Attack', 'wiki', 'wiki/Abyssal whip', 'map', 'money', 'pvm', 'gear', 'diaries', 'goals', 'sessions', 'tools', 'settings', 'diag', 'invention', 'archaeology', 'clues', 'questroute', 'wrapped', 'bars', 'house', 'ask', 'ask?q=Kan%20ik%20Nex%20aan'];
 const SKIP = { rs3: ['diaries'], osrs: ['bars', 'house', 'cape', 'lodestones', 'questroute', 'bosses', 'bosses/hermod', 'bosses/kq', 'bosses/collection', 'patch', 'titles'] };
 const failures = [];
 const fail = (where, msg) => { failures.push(`${where}: ${msg}`); console.log(`  ✗ ${where}: ${msg}`); };
@@ -23,7 +23,7 @@ async function seed(game, look = {}) {
 }
 
 // Dezelfde pagina's voor elk soort account: van een nieuwe speler tot maxed. Vindt onzin die je alleen bij zo'n account ziet.
-const ACC_ROUTES = ['', 'quests', 'questroute', 'path', 'bosses', 'bosses/zuk', 'pvm', 'titles', 'play', 'goals', 'gear', 'skills', 'skills/Mining', 'progress', 'diaries', 'cape', 'archaeology', 'invention', 'bars', 'house'];
+const ACC_ROUTES = ['', 'quests', 'questroute', 'path', 'bosses', 'bosses/zuk', 'pvm', 'titles', 'play', 'goals', 'gear', 'skills', 'skills/Mining', 'progress', 'diaries', 'cape', 'archaeology', 'invention', 'bars', 'house', 'ask'];
 async function accountPages(browser) {
   for (const [name, make] of Object.entries(ACCOUNTS)) {
     console.log(`Account: ${name}`);
@@ -456,6 +456,7 @@ try {
     for (const g of ['Uiterlijk', 'Geluid en meldingen', 'Levels en GE-tax', 'AI', 'Telefoon', 'Back-ups en updates', 'Account']) { await up.locator('.pf-grid nav button', { has: up.locator(`b:text-is("${g}")`) }).click(); if (!(await up.locator('.pf-pane h2').first().textContent()).includes(g)) fail('settings v3', `groep ${g} opent niet`); }
     await up.locator('.pf-hd input').fill('seizoen'); await up.locator('.pf-pane [aria-label="Seizoenen"]').click(); await up.waitForTimeout(1200);
     const st = (await api('/api/store/settings')).body; if (JSON.stringify(st) === JSON.stringify({ ...keep.settings, game: 'rs3', ui: 'v3' })) fail('settings v3', 'een gevonden instelling wordt niet bewaard');
+    await up.goto(`${BASE}/#/ask`); await up.locator('.mind form input:enabled').waitFor({ timeout: 30000 }); await up.locator('.mind form input').fill('Kan ik Nex aan?'); await up.keyboard.press('Enter'); await up.locator('.mind .rest .nx').waitFor({ timeout: 15000 }).catch(() => fail('ask', 'geen antwoord op een vraag')); if (!/Nex/.test(await up.locator('.mind article h2').innerText())) fail('ask', 'het antwoord gaat niet over Nex');
     await up.goto(`${BASE}/#/radar`); await up.locator('.un-range').waitFor({ timeout: 30000 }); await up.locator('.un-route h2').first().waitFor({ timeout: 20000 });
     const t0 = await up.locator('.un-main h1').textContent(); await up.locator('.un-range').press('Home'); if (await up.locator('.un-main h1').textContent() === t0) fail('unlocks', 'de schuif doet niets');
     await up.locator('.un-range').press('End'); await up.locator('.un-main button', { hasText: 'als goal' }).click(); await up.waitForTimeout(1200); if (!(await api('/api/store/goals')).body?.length) fail('unlocks', 'goal niet opgeslagen');

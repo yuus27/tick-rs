@@ -7,8 +7,10 @@ import { MusicButton } from './Music.jsx';
 import Notes from './Notes.jsx';
 import { AskTopButton } from './AskClaude.jsx';
 import { href, navigate, wikiHref } from '../lib/router.js';
+import { isQuestion } from '../lib/mind/isq.js';
 
 const PAGES = [
+  ['Ask tick.', 'ask'],
   ['Dashboard', ''], ['Progress', 'progress'], ['Play now', 'play'], ['Pathway', 'path'], ['Map', 'map'], ['Diaries', 'diaries'], ['Achievements', 'diaries'], ['Sessions', 'sessions'], ['Unlock radar', 'radar'], ['GE-terminal', 'ge'], ['Market radar', 'market'], ['Wealth', 'wealth'], ['Quests', 'quests'], ['Skill guides', 'skills'], ['Wiki', 'wiki'], ['Money making', 'money'], ['PvM-tracker', 'pvm'], ['Gear-advisor', 'gear'], ['Goals', 'goals'], ['Boss ladder', 'bosses'], ['Patch impact', 'patch'], ['Titles', 'titles'], ['Calculators', 'tools'], ['Invention', 'invention'], ['Archaeology', 'archaeology'], ['Clue helper', 'clues'], ['Instellingen', 'settings'], ['Diagnose', 'diag'],
 ];
 
@@ -55,11 +57,14 @@ export default function Topbar() {
   const items = useMemo(() => {
     const term = q.trim().toLowerCase();
     const out = [];
+    const ask = { grp: 'Vraag het aan tick.', label: q.trim(), to: `#/ask?q=${encodeURIComponent(q.trim())}`, icon: 'spark' }, asks = game === 'rs3' && term.length > 2 && isQuestion(q);
+    if (asks) out.push(ask);
     if (term) {
       cfg.skills.filter((s) => s.toLowerCase().startsWith(term)).slice(0, 3).forEach((s) => out.push({ grp: 'Skill guides', label: `${s} skill guide`, to: href('skills', s), skill: s }));
       PAGES.filter(([l]) => l.toLowerCase().includes(term)).slice(0, 3).forEach(([l, k]) => out.push({ grp: 'Naar', label: l, to: '#/' + k, icon: 'arrow' }));
     }
     res.forEach((r) => out.push({ grp: `Wiki · ${cfg.short}`, label: r.title, to: wikiHref(r.title), icon: 'book' }));
+    if (game === 'rs3' && term.length > 2 && !asks) out.push(ask);
     if (term) out.push({ grp: 'Zoeken', label: `Zoek “${q.trim()}” in de hele wiki`, to: href('wiki') + `?q=${encodeURIComponent(q.trim())}`, icon: 'search' });
     return out;
   }, [q, res, cfg]);
@@ -83,7 +88,7 @@ export default function Topbar() {
           <Icon name="search" size={17} style={{ color: 'var(--mut)' }} />
           <span style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>Zoeken</span>
           <input ref={inp} value={q} onChange={(e) => { setQ(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)} onKeyDown={onKey}
-            placeholder={`Zoek in de ${cfg.short}-wiki: quest, item, boss, skill…`} aria-autocomplete="list" />
+            placeholder={game === 'rs3' ? 'Zoek of stel een vraag' : `Zoek in de ${cfg.short}-wiki: quest, item, boss, skill…`} aria-autocomplete="list" />
           <span className="kbd">Ctrl K</span>
         </label>
         {open && items.length > 0 && (

@@ -1,3 +1,4 @@
+import AskBar from './AskBar.jsx';
 import { useEffect, useMemo, useState } from 'react';
 import { useApp, acctKey } from '../../lib/store.jsx';
 import { useSession } from '../../lib/useSession.js';
@@ -176,6 +177,7 @@ export default function Home({ goalRows, allRows, skills, views, wnow, flips, up
       </section>}
       {bar && <div className="v3-line" key={`${view}:bar`}><div role="progressbar" aria-label={`Van ${bar.a} naar ${bar.b}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(bar.prog * 100)}><i style={{ width: `${Math.max(0.5, bar.prog * 100)}%` }} /></div><span>{bar.a}</span><span>{bar.b}</span></div>}
       {notice}
+      {rs3 && rsn && !live && !report && <AskBar />}
       {rs3 && rsn && !live && !report && <DayPlan B={B} />}
       {more.length > 1 && <section className="col" style={{ gap: 14, position: 'relative', zIndex: 1 }}>
         <div className="row between wrap" style={{ gap: 10 }}><h2 className="h">Ook interessant nu</h2><a className="btn sm" href={href('play')}>Wat zal ik doen?</a></div>

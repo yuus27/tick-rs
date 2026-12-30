@@ -71,6 +71,7 @@ const PAGES = {
   Titles: () => import('./pages/Titles.jsx').catch(reloadOnce),
   Unlocks: () => import('./components/v3/Unlocks.jsx').catch(reloadOnce),
   Cape: () => import('./components/v3/Cape.jsx').catch(reloadOnce),
+  Ask: () => import('./pages/Ask.jsx').catch(reloadOnce),
   Wrapped: () => import('./pages/Wrapped.jsx').catch(reloadOnce),
 };
 const GE = lazy(PAGES.GE);
@@ -109,6 +110,7 @@ const Patch = lazy(PAGES.Patch);
 const Titles = lazy(PAGES.Titles);
 const Cape = lazy(PAGES.Cape);
 const Wrapped = lazy(PAGES.Wrapped);
+const Ask = lazy(PAGES.Ask);
 
 function prefetchPages() {
   const run = () => Object.values(PAGES).forEach((load, i) => setTimeout(() => load().catch(() => {}), i * 120));
@@ -164,11 +166,12 @@ function View({ route }) {
     case 'titles': return <Titles />;
     case 'cape': return un ? <Cape /> : <Diaries />;
     case 'wrapped': return <Wrapped />;
+    case 'ask': return game === 'rs3' ? <Ask query={route.query} /> : <Dashboard />;
     default: return <div className="page"><div className="card"><ErrorBox error={new Error('Pagina bestaat niet')} /></div></div>;
   }
 }
 
-const WIDE = ['wrapped', 'sessions', 'titles', 'goals', 'play', 'progress', 'gear', 'pvm', 'quests', 'money', 'wealth', 'radar', 'path', 'clues', 'diaries', 'cape', 'lodestones', 'bars', 'house', 'questroute', 'archaeology', 'invention'];
+const WIDE = ['ask', 'wrapped', 'sessions', 'titles', 'goals', 'play', 'progress', 'gear', 'pvm', 'quests', 'money', 'wealth', 'radar', 'path', 'clues', 'diaries', 'cape', 'lodestones', 'bars', 'house', 'questroute', 'archaeology', 'invention'];
 
 export default function App() {
   const { ready, cfg, game, toasts, settings, dismissToast, update } = useApp();

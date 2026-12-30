@@ -1,0 +1,92 @@
+// Vraag het aan tick.: een gesprek over je account en de game. Alles wordt hier op je eigen pc uitgerekend, er komt geen AI aan te pas.
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useApp } from '../lib/store.jsx';
+import { useMind } from '../lib/mind/useMind.js';
+import { reducedMotion } from '../lib/motion.js';
+import { wikiFile } from '../lib/theme.js';
+import { href, navigate } from '../lib/router.js';
+import { mapHref } from '../lib/map.js';
+import { nl } from '../lib/format.js';
+import { Empty, ErrorBox, SkillIcon } from '../components/ui.jsx';
+import MindNet from '../components/v3/MindNet.jsx';
+
+const hideImg = (e) => { e.currentTarget.style.visibility = 'hidden'; };
+const wait = (ms) => new Promise((r) => { setTimeout(r, ms); });
+let talk = { who: null, log: [], ctx: null }; // blijft staan als je even naar een andere pagina gaat
+const linkTo = (l) => (l.map ? mapHref(l.map) : l.q ? `${href('wiki')}?q=${encodeURIComponent(l.q)}` : l.to[0] === '' ? '#/' : href(...l.to));
+function Pic({ k, mind }) {
+  const [n, setN] = useState(0), t = k?.[0], v = k?.slice(2); useEffect(() => setN(0), [k]);
+  if (t === 's') return <SkillIcon skill={v} size={36} />;
+  if (t === 'b') return <img src={`/api/art/rs3-boss-${v}`} alt="" onError={hideImg} />;
+  if (t === 'q') { const im = mind.K.Q.get(v)?.im; return im && !n ? <img className="q" src={wikiFile('rs3', im)} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setN(1)} /> : <i />; }
+  if (t === 'i') { const f = [`${v} detail.png`, `${v}.png`]; return n < 2 ? <img src={wikiFile('rs3', f[n])} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setN(n + 1)} /> : <i />; }
+  return <span />;
+}
+function Rows({ rows, mind, ask }) {
+  const [all, setAll] = useState(false), cut = rows.length > 7 ? 5 : 99;
+  return <><ol>{rows.slice(0, all ? 999 : cut).map((x, i) => <li key={i} className={x.end ? 'end' : ''}><Pic k={x.key} mind={mind} /><button type="button" disabled={!x.ask && !x.map} onClick={() => (x.map ? navigate(mapHref(x.map)) : ask(x.ask))}><b>{x.t}</b><span>{x.s}</span></button>{x.tag && <em>{x.tag}</em>}</li>)}</ol>{!all && cut < rows.length && <button type="button" className="btn" onClick={() => setAll(true)}>Toon alle {rows.length}</button>}</>;
+}
+// Het antwoord verschijnt woord voor woord; wie minder beweging wil, ziet het meteen
+function Words({ text, on, end }) {
+  const w = useMemo(() => text.split(' '), [text]), [n, setN] = useState(on ? 0 : 9999), fin = useRef(end); fin.current = end;
+  useEffect(() => { if (!on) return undefined; if (n >= w.length) { fin.current?.(); return undefined; } const t = setTimeout(() => setN((x) => x + 2), 24); return () => clearTimeout(t); }, [n, on, w]);
+  return <>{w.slice(0, n).join(' ')}</>;
+}
+function Turn({ x, mind, ask, fresh }) {
+  const r = x.r, [step, setStep] = useState(fresh ? 0 : 99);
+  if (!r) return <article><h3>{x.q}</h3><p className="busy">{x.n ? `${nl(x.n)} volgordes doorgerekend` : 'Even denken'}</p></article>;
+  return (
+    <article><h3>{x.q}</h3><h2><Words text={r.t} on={fresh} end={() => setStep((s) => Math.max(s, 1))} /></h2>
+      {r.p.map((p, i) => step > i && <p key={i} className="p"><Words text={p} on={fresh} end={() => setStep((s) => Math.max(s, i + 2))} /></p>)}
+      {step > r.p.length && <div className="rest">
+        {r.tries > 0 && <p className="sm">{nl(r.tries)} volgordes doorgerekend. Dit is de snelste die ik vond.</p>}
+        {r.facts && <dl>{r.facts.map(([n, l, w]) => <div key={l}><dt>{nl(n)}</dt><dd><b>{l}</b>{w}</dd></div>)}</dl>}
+        {r.rows.length > 0 && <Rows rows={r.rows} mind={mind} ask={ask} />}
+        <div className="nx">{r.link && <a className="btn primary" href={linkTo(r.link)}>{r.link.q ? r.link.label : `Open ${r.link.label}`}</a>}{r.next.map((n) => <button key={n} type="button" className="btn" onClick={() => ask(n)}>{n}</button>)}</div>
+      </div>}
+    </article>
+  );
+}
+export default function Ask({ query }) {
+  const { rsn } = useApp(), { mind, error } = useMind(), [log, setLog] = useState(() => (talk.who === rsn ? talk.log : [])), [q, setQ] = useState(''), [at, setAt] = useState(-1), [open, setOpen] = useState(false), [live, setLive] = useState(null), net = useRef(null), end = useRef(null), run = useRef(0), box = useRef(null);
+  const sug = useMemo(() => (mind && open && q.trim().length > 1 ? mind.suggest(q, 6) : []), [mind, open, q]), spots = useMemo(() => (mind ? mind.spot().slice(0, 4) : []), [mind]);
+  useEffect(() => { if (talk.who !== rsn) { talk = { who: rsn, log: [], ctx: null }; setLog([]); } }, [rsn]);
+  useEffect(() => { talk.log = log.filter((x) => x.r).slice(-20); }, [log]);
+  const down = () => requestAnimationFrame(() => { const el = end.current?.lastElementChild, l = box.current, behavior = reducedMotion() ? 'auto' : 'smooth'; if (!el || !l) return; if (getComputedStyle(l).overflowY === 'auto') l.scrollTo({ top: l.scrollTop + el.getBoundingClientRect().top - l.getBoundingClientRect().top, behavior }); else el.scrollIntoView({ block: 'start', behavior }); });
+  const ask = useCallback(async (text) => {
+    if (!mind || !text?.trim()) return; const id = ++run.current, key = `${Date.now()}${id}`, put = (y) => setLog((l) => l.map((x) => (x.key === key ? { ...x, ...y } : x)));
+    setQ(''); setOpen(false); setAt(-1); setLive(key); setLog((l) => [...l.filter((x) => x.r), { key, q: text }]); down();
+    const o = mind.open(text, talk.ctx);
+    if (o.search && (o.search.first?.steps.length || 0) > 2) {
+      const stop = performance.now() + (reducedMotion() ? 250 : 1400); let shown = 0;
+      while (performance.now() < stop) { o.search.step(10); net.current?.think(o.search.cur?.steps.map((x) => (x.t === 'quest' ? `q:${x.n}` : `s:${x.s}`)) || []); if (performance.now() - shown > 90) { shown = performance.now(); put({ n: o.search.tries }); } await new Promise((r) => { setTimeout(r, 0); }); if (id !== run.current) return; }
+    } else { o.search?.step(20); await wait(reducedMotion() ? 0 : 140); }
+    if (id !== run.current) return; const r = mind.close(o); talk.ctx = r.ctx || talk.ctx; net.current?.show(r); put({ r }); down();
+  }, [mind]);
+  useEffect(() => () => { run.current++; }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // Vraag uit de zoekbalk of van je Overview
+  const asked = useRef(null);
+  useEffect(() => { if (mind && query.q && asked.current !== query.q) { asked.current = query.q; ask(query.q); navigate('#/ask'); } if (!query.q) asked.current = null; }, [mind, query.q, ask]);
+  useEffect(() => { if (mind && !log.length) net.current?.show({ net: [], fan: spots.map((x) => x.key) }); }, [mind]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!rsn) return <div className="page"><Empty icon="info" title="Koppel eerst je account">Dan weet tick. wat je kunt en kun je er alles over vragen.</Empty></div>;
+  const send = (e) => { e.preventDefault(); ask(at >= 0 ? sug[at] : q); };
+  const key = (e) => { if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && sug.length) { e.preventDefault(); setAt((a) => (a + (e.key === 'ArrowDown' ? 1 : -1) + sug.length) % sug.length); } if (e.key === 'Escape') { setOpen(false); setAt(-1); } };
+  const point = (n) => ask(n.t === 's' ? `Hoe train ik ${n.n}?` : n.t === 'b' ? `Kan ik ${n.n} aan?` : `Hoe kom ik bij ${n.n}?`);
+  return (
+    <div className="page mind">
+      <div className="mind-l">
+        <div className="mind-log" ref={box}>
+          {error ? <ErrorBox error={error} /> : !mind ? <header><h1>Ik bekijk even je account</h1></header>
+            : <header><h1>Dit valt me op</h1><Rows rows={spots.map((x) => ({ ...x, tag: '' }))} mind={mind} ask={ask} /><div className="nx">{['Wat moet ik nu doen?', 'Ik heb 30 minuten', 'Hoe verdien ik geld?', 'Welke bosses kan ik aan?', 'Hoe word ik sterker?', 'Wat kun je?'].map((x) => <button key={x} type="button" className="btn" onClick={() => ask(x)}>{x}</button>)}</div></header>}
+          <div ref={end} aria-live="polite">{log.map((x) => <Turn key={x.key} x={x} mind={mind} ask={ask} fresh={x.key === live && !reducedMotion()} />)}</div>
+        </div>
+        <form onSubmit={send}>
+          {sug.length > 0 && <div className="mind-sug" role="listbox">{sug.map((x, i) => <button key={x} type="button" role="option" aria-selected={i === at} onMouseDown={(e) => { e.preventDefault(); ask(x); }}>{x}</button>)}</div>}
+          <input value={at >= 0 ? sug[at] : q} onChange={(e) => { setQ(e.target.value); setAt(-1); setOpen(true); }} onKeyDown={key} onFocus={() => setOpen(true)} onBlur={() => setOpen(false)} disabled={!mind} placeholder="Vraag me iets over je account of de game" aria-label="Vraag iets aan tick." autoComplete="off" />
+          <button type="submit" className="btn primary" disabled={!mind}>Vraag</button>
+        </form>
+      </div>
+      <div className="mind-r">{mind && <MindNet ref={net} mind={mind} onPick={point} />}<p><span className="d">Gedaan</span><span className="r">Quest die nu kan</span><span>Nog dicht</span><span className="b">Boss</span></p></div>
+    </div>
+  );
+}

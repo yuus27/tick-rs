@@ -14,6 +14,7 @@ export const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replac
 export const plain = (n) => String(n).replace(/ \(miniquest\)$/, '');
 const avg = (x) => (x?.length ? (x[0] + (x[1] ?? x[0])) / 2 : null);
 
+// me.order, me.route en me.next komen van useBrain: dan zegt het gesprek hetzelfde als je Overview, Quest route en Boss ladder
 // d: { quests, prep, bosses, gear, recipes, ach, titles, arch, training, dis }, me: { levels, xp, qp, status(naam), goals, owned, cash, list (ladder), methods, gearCfg }
 export function buildKnow(d, me, price = () => null) {
   const Q = new Map((d.quests || []).filter((q) => !q.se).map((q) => [q.n, { ...q, xp: q.xp || {}, lv: q.lv || {}, q: q.q || [], qp: q.qp || 0, rqp: q.rqp || 0, h: questHours(q.len) }]));
@@ -49,7 +50,7 @@ export function buildKnow(d, me, price = () => null) {
   const judge = (x, prefer = null) => { const p = d.prep?.[x.b.key] || null, o = Prep.styleOptions(x.b, p, me.levels), style = Prep.pickStyle(o, prefer), rec = Prep.recOf(x.b, p), items = g ? styleGear(style) : null, doll = items ? Prep.gearDoll({ items, owned: me.owned, rec, iron: !!me.iron, level: Prep.styleLevel(me.levels, style), style }) : null; return { style, rec, a: Prep.assess({ x, prep: p, levels: me.levels, style, doll: doll || { weaponTier: null, armourTier: null, canWeapon: Prep.styleLevel(me.levels, style), canArmour: me.levels.Defence ?? 1 }, owned: me.owned }) }; };
   const board = bossBoard(me.list || [], judge), next = nextOf(me.list || [], board, (s) => me.xp[s]);
   K.bosses = new Map(Object.entries(board).flatMap(([group, l]) => l.map((y) => { const n = needsOf(y); return [y.x.b.key, { key: y.x.b.key, n: bossName(y.x.b), b: y.x.b, group, a: y.a, style: y.r?.style, rec: y.r?.rec || {}, prep: d.prep?.[y.x.b.key] || {}, skills: n.skills, quests: [...new Set(n.quests)], gear: n.gear, drops: d.bosses?.[y.x.b.key]?.drops || [], kills: y.x.kills || 0 }]; })));
-  K.next = next?.x.b.key || null;
+  K.next = me.next || next?.x.b.key || null; // zelfde volgende boss als op de rest van tick.
   K.style = ['Necromancy', 'Magic', 'Ranged', 'Melee'].map((s) => [s, Prep.styleLevel(me.levels, s)]).sort((a, b) => b[1] - a[1])[0][0];
   K.gear = (style) => (gs[style] ||= g ? gearState({ data: g, book, style: style.toLowerCase(), armour: armourOf(me.gearCfg, style.toLowerCase()), levels: me.levels, questDone: qd, owned: me.owned, wear: me.gearCfg?.wear?.[style.toLowerCase()] || {}, cash: null }) : null);
   K.buys = (style, cash = null) => rankBuys(K.gear(style)?.better, style.toLowerCase(), cash);

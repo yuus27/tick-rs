@@ -9,7 +9,7 @@ const FAMILIES = [
   ['Support', '#86c8ff', ['Agility', 'Thieving', 'Dungeoneering', 'Sailing']],
 ];
 
-export default function Skyline({ rows, total }) {
+export default function Skyline({ rows, total, now = null, tip = null }) {
   const by = Object.fromEntries(rows.map((r) => [r.name, r]));
   const known = new Set(FAMILIES.flatMap((f) => f[2]));
   const fams = FAMILIES.map(([l, c, n]) => [l, c, [...n, ...(l === 'Support' ? rows.map((r) => r.name).filter((x) => !known.has(x)) : [])].map((x) => by[x]).filter(Boolean)]);
@@ -20,6 +20,7 @@ export default function Skyline({ rows, total }) {
     <section className="v3-sky">
       <div className="v3-skytop">
         <div><h1>{nl(total)}</h1><p>totaal level{best?.shown ? `, met ${best.name} ${best.shown} als sterkste skill` : ''}</p></div>
+        {now && <a className="v3-now29" href={href('skills', now.skill)}><small>Train nu</small><h2><SkillIcon skill={now.skill} size={36} />{now.skill} {now.cur} naar {now.level}</h2><p>{now.why.join(' ')}</p><p><b>Nog {nl(now.left)} XP.</b>{tip ? ` Zo doe je dat: ${tip}.` : ''}</p></a>}
         {near.length > 0 && <div className="v3-near"><h2>Almost a level</h2>{near.map((r) => <a key={r.name} href={href('skills', r.name)}><SkillIcon skill={r.name} size={22} /><b>{r.name} {r.shown + 1}</b><span>nog <b className="acc">{nl(r.toNext)}</b> XP</span></a>)}</div>}
       </div>
       <div className="v3-fams">

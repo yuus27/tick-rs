@@ -9,6 +9,9 @@ import { skillView, virtualOn } from '../lib/vlevels.js';
 import { SKILL_COLORS } from '../lib/games.js';
 import { wikiFile, skillCapeFile } from '../lib/theme.js';
 import Skyline from '../components/v3/Skyline.jsx';
+import BossChain from '../components/v3/BossChain.jsx';
+import { useBrain } from '../lib/useBrain.js';
+import { useChain } from '../lib/useChain.js';
 import { isV3 } from '../lib/places.js';
 import { useTraining, advise } from '../lib/training.js';
 
@@ -42,10 +45,11 @@ export default function Skills() {
   const remaining = rows.reduce((a, r) => a + (r.toCap || 0), 0);
   const capLabel = game === 'rs3' ? 'max' : '99';
 
-  const v3 = isV3(settings) && !!player.data;
+  const v3 = isV3(settings) && !!player.data, B = useBrain(v3), chain = useChain(B, v3);
   return (
     <div className="page">
-      {v3 && <Skyline rows={rows} total={player.data.total?.level} />}
+      {v3 && <Skyline rows={rows} total={player.data.total?.level} now={B.brain?.of('skill')} tip={tips[B.brain?.of('skill')?.skill]} />}
+      {v3 && <BossChain chain={chain} here="skill" />}
       <PageHead
         eyebrow={<><span>{cfg.label}</span><span className="tag">F2P · P2P · Ironman · Questing</span></>}
         title="Skill guides"

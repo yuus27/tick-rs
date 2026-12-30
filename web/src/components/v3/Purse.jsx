@@ -15,6 +15,9 @@ import { useBossBoard } from '../../lib/usePrep.js';
 import { bossName } from '../../lib/bosses.js';
 import { useRealMethods, worth, gpOf } from '../../lib/realprofit.js';
 import { ErrorBox, Skel, CountUp } from '../ui.jsx';
+import { useBrain } from '../../lib/useBrain.js';
+import { useChain } from '../../lib/useChain.js';
+import BossChain from './BossChain.jsx';
 import { AskButton } from '../AskClaude.jsx';
 
 const STATE = {
@@ -40,8 +43,8 @@ export default function Purse({ judged, loading, error, retry, children }) {
   // Wat er op papier goed uitziet, maar jou nu niets oplevert
   const off = useMemo(() => fit.filter((x) => x.hardBoss || !worth(x.real)).slice(0, 5), [fit]);
   useEffect(() => { setSel(null); setAll(false); }, [f]);
-  const total = now?.total ?? null;
-  const m = list.find((x) => x.name === sel) || list[0], mark = total != null ? gpMarks(total, goals || [])[0] : null;
+  const total = now?.total ?? null, B = useBrain(!!rsn), chain = useChain(B, !!rsn);
+  const first = B.brain?.of('money'), m = list.find((x) => x.name === sel) || (f === 'all' && list.find((x) => x.name === first?.title)) || list[0], mark = total != null ? gpMarks(total, goals || [])[0] : null;
   useScene(m ? blockScene({ kind: 'money', title: m.name, category: m.category }) : placeScene('rs3', 'geld'));
   const left = mark && m ? timeText((mark.v - total) / Math.max(1, m.real?.limit && m.real.limit.why !== 'cash' ? m.real.gp / Math.max(1, m.real.hours) : gpOf(m))) : null;
   const picks = <div className="wst-pick" role="group" aria-label="Hoeveel aandacht heb je?">{LEVELS.map(([k, l]) => <button key={k} type="button" aria-pressed={k === f} onClick={() => setF(k)}>{l}</button>)}</div>;
@@ -51,6 +54,7 @@ export default function Purse({ judged, loading, error, retry, children }) {
         <header className="pu-hd"><h2>{m.name}</h2><h1><CountUp value={gpOf(m)} format={big} /> {m.real ? work(m.real) : 'per uur'}</h1>
           <p>{m.real ? `${STATE[m.real.state][1](m.real.limit || {})}${m.real.cost > 0 ? ` Je legt ${short(m.real.cost)} gp in${m.real.share > 0.005 ? `, ${Math.round(m.real.share * 100)}% van je cash` : ''}.` : ''}` : left ? `Nog ${left} tot je ${big(mark.v)} hebt.` : m.category ? `${m.category}.` : ''}{m.status === 'stretch' ? ` Je zit iets onder de aanbevolen levels, reken dus op minder.` : ''}{m.members === false ? ' Kan ook zonder membership.' : ''}</p>
           <div className="row wrap" style={{ gap: 10 }}>{m.title && <a className="btn primary" href={wikiHref(m.title)}>Zo doe je het</a>}<AskButton ask={() => ({ pagina: 'money', titel: m.name, vraag: `Is ${m.name} nu een goede manier voor mij om GP te verdienen, en wat heb ik ervoor nodig?`, context: { Methode: m.name, 'gp per uur (wiki)': big(m.profit), ...(m.real ? { 'Echt te verdienen in een uur werk': big(m.real.gp), Inleg: big(m.real.cost) } : {}), Intensiteit: m.intensity }, tools: ['money_making_for_me', 'get_ge_prices'] })} label="Vraag AI" /></div></header>
+        <BossChain chain={chain} here="money" />
         {picks}
         <ul className="pu-real" aria-label="Methodes">{list.slice(0, all ? 40 : 7).map((x) => <Row key={x.name} x={x} on={x === m} pick={() => { setSel(x.name); window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }} icon={(n) => book.data?.byName?.[n.toLowerCase()]?.icon} />)}</ul>
         <div className="row wrap between" style={{ gap: 12 }}><p className="wst-small">Alleen methodes die jij nu kunt doen{loading || R.loading ? ', tick. controleert er nog een paar' : ''}. {cash == null ? 'Vul je cash in bij Wealth, dan houdt tick. daar ook rekening mee.' : 'tick. rekent met je cash, de buy limit en wat er het laatste uur op de GE is verhandeld.'}</p>{list.length > 7 && <button type="button" className="btn" onClick={() => setAll(!all)}>{all ? 'Toon minder' : `Toon er meer (${Math.min(40, list.length) - 7})`}</button>}</div></>}

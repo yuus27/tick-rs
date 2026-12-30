@@ -9,6 +9,7 @@ import { skillView, virtualOn } from '../lib/vlevels.js';
 import { SKILL_COLORS } from '../lib/games.js';
 import { wikiFile, skillCapeFile } from '../lib/theme.js';
 import Skyline from '../components/v3/Skyline.jsx';
+import SkillWall from '../components/v3/SkillWall.jsx';
 import BossChain from '../components/v3/BossChain.jsx';
 import { useBrain } from '../lib/useBrain.js';
 import { useChain } from '../lib/useChain.js';
@@ -50,7 +51,7 @@ export default function Skills() {
     <div className="page">
       {v3 && <Skyline rows={rows} total={player.data.total?.level} now={B.brain?.of('skill')} tip={tips[B.brain?.of('skill')?.skill]} />}
       {v3 && <BossChain chain={chain} here="skill" />}
-      <PageHead
+      {v3 ? <div className="sw-hd"><h2 className="h">Zo train je elke skill</h2><div className="row wrap" style={{ gap: '10px 18px' }}><div className="wst-pick" role="group" aria-label="Volgorde">{[['game', 'Standaard'], ['low', 'Laagste eerst'], ['close', 'Bijna een level']].map(([k, l]) => <button key={k} type="button" aria-pressed={sort === k} onClick={() => setSort(k)}>{l}</button>)}</div><label className="row" style={{ gap: 8, cursor: 'pointer' }} title={`Voorbij de echte max doortellen op XP, tot ${game === 'rs3' ? '120 (Invention 150)' : '126'}. Requirements gebruiken altijd je echte level.`}><Toggle on={virtual} onChange={setVirtual} label="Virtual levels" /> Virtual levels</label></div></div> : <PageHead
         eyebrow={<><span>{cfg.label}</span><span className="tag">F2P · P2P · Ironman · Questing</span></>}
         title="Skill guides"
         sub={game === 'rs3' ? 'Per skill de beste methode voor jouw level (tick.-advies), plus de volledige wiki-routes' : 'Voor elke skill de route naar 99 van de wiki, in meerdere varianten, afgezet tegen jouw level'}
@@ -58,7 +59,7 @@ export default function Skills() {
           <label className="row small" style={{ gap: 8, cursor: 'pointer' }} title={`Voorbij de echte max doortellen op XP, tot ${game === 'rs3' ? '120 (Invention 150)' : '126'}. Requirements gebruiken altijd je echte level.`}><Toggle on={virtual} onChange={setVirtual} label="Virtual levels" /> Virtual levels</label>
           <div className="seg">{[['game', 'Standaard'], ['low', 'Laagste eerst'], ['close', 'Bijna level-up']].map(([k, l]) => <button key={k} className={sort === k ? 'on' : ''} onClick={() => setSort(k)}>{l}</button>)}</div>
         </div>}
-      />
+      />}
 
       {!rsn && <div className="card accent rise row wrap between"><span>Vul je RSN in om je levels en voortgang te zien.</span><a className="btn primary sm" href="#/settings">Naar instellingen</a></div>}
 
@@ -71,7 +72,7 @@ export default function Skills() {
         </section>
       )}
 
-      <section className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: 12 }}>
+      {v3 ? <SkillWall rows={rows} tips={tips} game={game} now={B.brain?.of('skill')?.skill} /> : <section className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: 12 }}>
         {rows.map((r, i) => (
           <a key={r.name} href={href('skills', r.name)} className={`card hover rise ${r.realMaxed ? 'skill-maxed' : ''}`} style={{ ...delay(i, 0.05, 0.02), padding: 16, color: 'var(--tx)', display: 'flex', flexDirection: 'column', gap: 12 }}>
             <div className="row" style={{ gap: 12 }}>
@@ -91,7 +92,7 @@ export default function Skills() {
             </div>
           </a>
         ))}
-      </section>
+      </section>}
       {!cfg.skills.length && <Empty title="Geen skills" />}
     </div>
   );

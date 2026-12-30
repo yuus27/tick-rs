@@ -67,7 +67,7 @@ export default function Patch() {
       </div>
 
       <section className="col" style={{ gap: 10 }}>
-        <h2 className="h">Your items</h2>
+        <h2 className="h">Je items</h2>
         {!own.length ? <Empty icon="bank" title="tick. kent je items nog niet" action={<a className="btn primary" href={href('wealth')}>Naar Wealth</a>}>Vul bij Wealth in welke items je bewaart, of zet items op je watchlist. Dan zie je hier wat een update met ze doet.</Empty>
           : mv.loading ? <Skel h={280} /> : !mine.length ? <p className="muted">Voor deze items is er rond deze update niet genoeg gehandeld om te vergelijken.</p> : (
             <div className="pi-stage">
@@ -86,7 +86,7 @@ export default function Patch() {
       <section className="col" style={{ gap: 10 }}>
         <h2 className="h">Genoemd in deze update</h2>
         {mv.loading ? <Skel h={180} /> : !rest.length ? <p className="muted">{named.length ? 'Van de genoemde items is er te weinig handel om te vergelijken.' : 'Deze update noemt geen items die je op de GE kunt kopen.'}</p> : (
-          <div className="table-wrap"><table className="dt"><thead><tr><th>Item</th><th className="r">Before</th><th className="r">Now</th><th className="r">Change</th></tr></thead>
+          <div className="table-wrap"><table className="dt"><thead><tr><th>Item</th><th className="r">Voor</th><th className="r">Nu</th><th className="r">Verschil</th></tr></thead>
             <tbody>{rest.map((x) => <tr key={x.id}><td><a className="row" style={{ gap: 10, color: 'var(--tx)' }} href={`${href('ge')}?item=${x.id}`}><img src={wikiFile('rs3', iconOf(x.id) || `${x.name}.png`)} alt="" width="26" height="26" loading="lazy" referrerPolicy="no-referrer" style={{ objectFit: 'contain' }} onError={hide} />{x.name}</a></td><td className="r">{short(x.m.before)}</td><td className="r">{short(x.m.after)}</td><td className={`r ${x.m.pct > 0 ? 'up' : x.m.pct < 0 ? 'down' : ''}`}>{pc(x.m.pct)}</td></tr>)}</tbody></table></div>
         )}
         <p className="small dim" style={{ margin: 0 }}>Before is de middelste prijs van de drie dagen voor de update, Now die van de laatste 24 uur. Een verschil hoeft niet door de update te komen: prijzen bewegen ook vanzelf.</p>

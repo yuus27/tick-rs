@@ -44,7 +44,7 @@ test('pvm: zaal, volgende boss en laatste reeks', () => {
   assert.equal(r.n, 6); assert.deepEqual(r.names, ['A', 'B']); assert.equal(lastRun([]), null);
 });
 test('quests: winst en quests voor een boss', () => {
-  assert.equal(questGain({ jumps: [{ skill: 'Magic', from: 28, to: 36, xp: 1 }] }), 'Magic 28 → 36'); assert.equal(questGain({ qp: 1 }), '1 quest point');
+  assert.equal(questGain({ jumps: [{ skill: 'Magic', from: 28, to: 36, xp: 1 }] }), 'Magic 28 naar 36'); assert.equal(questGain({ qp: 1 }), '1 quest point');
   const none = { levels: [], quests: [], qp: 0 }, quests = [{ n: 'Eis', xp: {} }, { n: 'Voor', xp: {} }, { n: 'Str', xp: { Strength: 500 } }, { n: 'Los', xp: { Magic: 1 } }];
   const l = questsForBoss(B('d', 'locked', 0, { quests: [{ q: 'Eis', ok: false }], skills: [{ s: 'Strength', ok: false }] }), quests, { Eis: { ...none, quests: ['Voor'] }, Voor: none, Str: none, Los: none });
   assert.deepEqual(l.map((q) => q.n), ['Voor', 'Eis', 'Str']);

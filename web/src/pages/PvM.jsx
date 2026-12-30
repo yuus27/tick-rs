@@ -30,7 +30,7 @@ function BossImg({ game, boss, size = 56 }) {
   return <img src={wikiFile(game, `${pageOf(boss)}.png`)} alt="" referrerPolicy="no-referrer" onError={() => setOk(false)} style={{ width: size, height: size, objectFit: 'contain' }} />;
 }
 
-// Wat een boss oplevert: verwachte GP per kill en de zeldzame drops met hoe dry je bent
+// Wat een boss oplevert: verwachte gp per kill en de zeldzame drops met hoe dry je bent
 function BossDetail({ boss, kc, kills7, kph, onClose }) {
   const { game, player } = useApp();
   const drops = useAsync(() => getJSON(`/api/osrs/drops/${encodeURIComponent(pageOf(boss))}`, 12 * 3600e3), [boss]);
@@ -79,7 +79,7 @@ function BossDetail({ boss, kc, kills7, kph, onClose }) {
         <div className="card col" style={{ padding: 14, gap: 2, background: 'var(--bg2)' }}><span className="small muted">Kill count</span><span className="num acc" style={{ fontSize: 26 }}>{nl(kc)}</span></div>
         <div className="card col" style={{ padding: 14, gap: 2, background: 'var(--bg2)' }}><span className="small muted">Last 7 days</span><span className="num" style={{ fontSize: 26 }}>{kills7 != null ? `+${nl(kills7)}` : '–'}</span></div>
         <div className="card col" style={{ padding: 14, gap: 2, background: 'var(--bg2)' }}><span className="small muted">Kills per hour</span><span className="num" style={{ fontSize: 26 }}>{kph ? kph.perHour.toFixed(1) : '–'}</span><span className="small dim">{kph ? 'uit je sessies' : 'speel met een sessie erbij'}</span></div>
-        <div className="card col" style={{ padding: 14, gap: 2, background: 'var(--bg2)' }}><span className="small muted">GP per kill</span><span className="num" style={{ fontSize: 26 }}>{info ? <Gp value={info.ev} size={20} /> : '–'}</span>{info && kph && <span className="small dim"><Gp value={info.ev * kph.perHour} size={12} /> per uur</span>}</div>
+        <div className="card col" style={{ padding: 14, gap: 2, background: 'var(--bg2)' }}><span className="small muted">Gp per kill</span><span className="num" style={{ fontSize: 26 }}>{info ? <Gp value={info.ev} size={20} /> : '–'}</span>{info && kph && <span className="small dim"><Gp value={info.ev * kph.perHour} size={12} /> per uur</span>}</div>
       </div>
 
       {drops.loading && <Skel h={160} />}

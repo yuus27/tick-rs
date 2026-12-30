@@ -47,7 +47,7 @@ export default function QuestWall({ plan, quests, done, total, list }) {
         <a key={q.n} href={href('quests', q.n)} className={`${tileOf(i, rows.length)} ${ok ? '' : 'lk'}`}><img {...pic(q.im ? wikiFile('rs3', q.im) : '/api/art/rs3-avontuur')} alt="" loading={i ? 'lazy' : undefined} referrerPolicy="no-referrer" onError={fallImg} />
           <em>{questGain(q)}</em><b>{q.n}</b><span>{ok ? `${questTime(q.len)}${q.m?.length && !i ? `. Controleer zelf: ${q.m[0]}` : ''}` : f === 'route' ? 'Komt vrij door de quests hiervoor' : miss ? missText({ ready: false, miss }) : 'Controleer zelf de eisen'}</span></a>); })}</div>
         : <p className="fm-none">{plan.open === 0 || done >= total ? 'Meer quests zijn er niet. Komt er een nieuwe bij, dan staat hij hier.' : f === 'kort' ? 'Je hebt nu geen korte quest openstaan.' : 'Voor je open quests mis je nog levels of een eerdere quest. Bekijk de lijst om te zien wat.'}</p>}
-      {plan.open > 0 && <p className="wst-small">{f === 'route' ? 'Zwakste skills eerst: zo leveren de beloningen je de meeste levels op.' : f === 'boss' ? `Quests die ${bossName(target.x.b)} eist, en quests met XP in wat je nog mist.` : 'De tijden zijn een schatting op basis van de wiki.'} <a href="#/questroute">Bekijk de hele route</a></p>}
+      {plan.open > 0 && <p className="wst-small">{f === 'route' ? 'Voorop staat wat jou nu het verst brengt: levels, je volgende boss en je goals.' : f === 'boss' ? `Quests die ${bossName(target.x.b)} eist, en quests met XP in wat je nog mist.` : 'De tijden zijn een schatting op basis van de wiki.'} <a href="#/questroute">Bekijk de hele route</a></p>}
     </div>
   );
 }

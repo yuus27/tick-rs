@@ -45,7 +45,7 @@ export default function Hall({ children }) {
         {run && <section><h2 className="h">{day(run.end)}: {nl(run.n)} {run.n === 1 ? 'kill' : 'kills'}{run.end - run.start > 5 * 60e3 ? ` in ${dur(run.end - run.start)}` : ''}</h2>
           <div className="hl-run">{run.bars.map((b, i) => <div key={i} title={`${b.name}: ${b.n}`}><span>{b.n}</span><i style={{ height: `${Math.max(4, (b.n / mx) * 120)}px` }} /><small>{hm(b.t)}</small></div>)}</div>
           <p className="wst-small">{run.names.join(', ')}. Elke balk is een regel uit je Adventurer's Log.</p></section>}
-        {drops.length > 0 && <section><h2 className="h">Je laatste drops</h2><ul className="hl-drops">{drops.map((d, i) => <li key={i}><a href={href('wiki', d.name)}><span><ItemImg name={d.name} /></span><b>{d.name}</b></a>{d.p?.price ? `${short(d.p.price)} GP, ` : ''}{new Date(d.t).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' })}</li>)}</ul></section>}
+        {drops.length > 0 && <section><h2 className="h">Je laatste drops</h2><ul className="hl-drops">{drops.map((d, i) => <li key={i}><a href={href('wiki', d.name)}><span><ItemImg name={d.name} /></span><b>{d.name}</b></a>{d.p?.price ? `${short(d.p.price)} gp, ` : ''}{new Date(d.t).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' })}</li>)}</ul></section>}
       </div>
       {children}
     </div>

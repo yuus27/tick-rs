@@ -64,7 +64,7 @@ export default function InkCalc() {
                 <span><span className="small dim">Cost</span>{r.missing.length ? '–' : <Gp value={Math.round(r.cost)} size={13} />}</span>
                 <span><span className="small dim">Sell</span>{r.sell != null ? <Gp value={Math.round(r.sell)} size={13} /> : '–'}</span>
                 <span><span className="small dim">Per uur</span>{r.profitPerHour != null ? <Gp value={Math.round(r.profitPerHour)} size={13} sign /> : '–'}</span>
-                <span><span className="small dim">GP/XP</span>{r.gpPerXp != null ? <span className={r.gpPerXp <= 0 ? 'up' : 'down'}>{r.gpPerXp <= 0 ? '+' : '−'}{nl(Math.abs(Math.round(r.gpPerXp * 10) / 10))}</span> : '–'}</span>
+                <span><span className="small dim">gp/XP</span>{r.gpPerXp != null ? <span className={r.gpPerXp <= 0 ? 'up' : 'down'}>{r.gpPerXp <= 0 ? '+' : '−'}{nl(Math.abs(Math.round(r.gpPerXp * 10) / 10))}</span> : '–'}</span>
                 <span><span className="small dim">XP/u</span>{nl(r.xpPerHour)}</span>
                 <span><span className="small dim">Per 4 uur</span>{r.limitInks != null ? `${nl(r.limitInks)} (${Math.round(r.limitMinutes)} min)` : '–'}</span>
               </div>

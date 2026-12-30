@@ -568,9 +568,9 @@ export default function MapView({ query }) {
     if (lens !== 'you') return [];
     const out = [];
     const q = questList[0];
-    if (q) out.push({ key: 'q', title: q.title, sub: `Next quest. ${q.p ? wayText(q.way) : 'Geen startpunt op de kaart'}`, img: q.img, p: q.p });
+    if (q) out.push({ key: 'q', title: q.title, sub: `Je volgende quest. ${q.p ? wayText(q.way) : 'Geen startpunt op de kaart'}`, img: q.img, p: q.p });
     const b = bossList.find((x) => x.next);
-    if (b) out.push({ key: 'b', title: b.title, sub: `Next boss. ${b.sub}`, img: b.img, p: b.p });
+    if (b) out.push({ key: 'b', title: b.title, sub: `Je volgende boss. ${b.sub}`, img: b.img, p: b.p });
     const res = rs3 && bestResource(skill, levels?.[skill], spots.data?.skills);
     const sp = res && spotsOf(skill, res[0])?.[0];
     if (sp) out.push({ key: 's', title: spotLabel(res), skill, sub: `${skill} ${levels?.[skill] ?? ''}. ${wayText(sp.way)}`, p: sp.p });

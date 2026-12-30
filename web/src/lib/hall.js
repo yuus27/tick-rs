@@ -35,7 +35,7 @@ export function questTime(len) {
 }
 export function questGain(q) {
   const j = q.jumps?.[0];
-  if (j?.to > j?.from) return `${j.skill} ${j.from} → ${j.to}`;
+  if (j?.to > j?.from) return `${j.skill} ${j.from} naar ${j.to}`;
   if (j) return `${j.xp >= 1e4 ? `${Math.round(j.xp / 1e3)}K` : j.xp.toLocaleString('nl-NL')} ${j.skill}-XP`;
   if (q.ch?.length) return 'XP naar keuze';
   return q.qp ? `${q.qp} ${q.qp === 1 ? 'quest point' : 'quest points'}` : 'Quest';

@@ -116,7 +116,7 @@ export function tuneAdvice(adv, brain, weak = new Set()) {
   return {
     ...adv,
     quests: lift(adv.quests, (x) => low(x.questTitle) === low(q?.title), q, () => ({ id: `q:${q.title}`, kind: 'quest', icon: 'quest', title: q.title, questTitle: q.title, sub: 'Quest', mins: Math.round(questHours(q.quest.len) * 60), fixed: true, qp: q.quest.qp || 0, ups: (q.quest.jumps || []).filter((j) => j.to > j.from), rank: 0, checked: true, to: `#/quests/${encodeURIComponent(q.title)}`, cta: 'Open quest' })),
-    train: lift(adv.train, (x) => x.skill === s?.skill && !x.quick, s, () => ({ id: `t:${s.skill}:${s.level}`, kind: 'skill', skill: s.skill, title: `${s.skill} ${s.cur} → ${s.level}`, sub: '', need: s.left, est: null, method: null, xph: null, opens: s.opens, to: `#/skills/${encodeURIComponent(s.skill)}`, cta: 'Zo train je het' })),
+    train: lift(adv.train, (x) => x.skill === s?.skill && !x.quick, s, () => ({ id: `t:${s.skill}:${s.level}`, kind: 'skill', skill: s.skill, title: `${s.skill} ${s.cur} naar ${s.level}`, sub: '', need: s.left, est: null, method: null, xph: null, opens: s.opens, to: `#/skills/${encodeURIComponent(s.skill)}`, cta: 'Zo train je het' })),
     money: lift(adv.money.filter(okBoss), (x) => x.title === m?.title, m, () => ({ id: `m:${m.title}`, kind: 'money', icon: 'coins', title: m.title, sub: m.money.category || '', profit: gpOf(m.money), intensity: m.money.intensity || '', category: m.money.category || '', to: '#/money', cta: 'Bekijk Money making' })),
     runs: adv.runs.filter(okBoss),
   };

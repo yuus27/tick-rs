@@ -66,6 +66,8 @@ export default function Home({ goalRows, allRows, skills, views, wnow, flips, up
   // Zelfde oordeel als de bossladder: levels, gear, prayer en quests
   const judge = useMemo(() => (prep.full ? (x) => prep.full(x).a : null), [prep.full]);
   const mem = useMemo(() => load(key), [key]);
+  // Ook op de server: dan kiest een gekoppelde AI dezelfde volgorde als deze pagina
+  const share = (home) => { if (rs3 && rsn) update('rs3log', (l) => ({ ...(l || {}), [owner]: { ...(l?.[owner] || {}), home } })); };
   useEffect(() => { setSkip(mem.skip?.d === dayKey() ? mem.skip.ids : []); }, [mem]);
 
   const all = useMemo(() => {
@@ -97,7 +99,7 @@ export default function Home({ goalRows, allRows, skills, views, wnow, flips, up
   const lead = all.find((x) => x.id === pick) || four[0] || null;
   const settled = !rs3 || (!!(news.data || news.error) && (B.ready || !!player.error));
   // Onthouden wat vandaag bovenaan stond, zodat er na een paar dagen iets anders komt
-  useEffect(() => { if (lead && !pick && settled) { const m = load(key); save(key, { ...m, top: rememberTop(m.top, lead.id) }); } }, [lead?.id, settled]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (lead && !pick && settled) { const m = load(key); const next = { ...m, top: rememberTop(m.top, lead.id) }; save(key, next); share(next); } }, [lead?.id, settled]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const gain = useMemo(() => (active && player.data ? diff(game, active.snap || {}, snapshot(game, player.data, questMap, journal), questMap, journal, settings) : null), [active, player.data, game, questMap, journal, settings]);
   const top = gain?.skills?.[0] || null;
@@ -121,7 +123,7 @@ export default function Home({ goalRows, allRows, skills, views, wnow, flips, up
   const later = () => {
     const ids = [...skip, lead.id];
     setSkip(ids); setPick(null);
-    save(key, { ...load(key), skip: { d: dayKey(), ids } });
+    const next = { ...load(key), skip: { d: dayKey(), ids } }; save(key, next); share(next);
     toast(`${lead.name} zie je vandaag niet meer op je Overview`, 'info');
   };
   const changes = useMemo(() => {
@@ -185,10 +187,10 @@ export default function Home({ goalRows, allRows, skills, views, wnow, flips, up
       </section>}
       {skills.length > 0 && <nav className="v3-levels" aria-label="Je levels">{cfg.skills.map((n) => views[n]).filter(Boolean).map((s) => <a key={s.name} href={href('skills', s.name)} title={`${s.name}${s.toNext != null ? `: nog ${nl(s.toNext)} XP` : ''}`}><SkillIcon skill={s.name} size={24} /><span className="sr-only">{s.name}</span><b className={s.realMaxed ? 'acc' : s.shown <= 1 ? 'dim' : ''}>{s.shown ?? '–'}</b></a>)}</nav>}
       <section className="v3-two">
-        {rs3 ? <Goals sorted={sorted} proposal={proposal} addGoal={addGoal} skipGoal={skipGoal} wnow={wnow} /> : <div><h2 className="h">Your goals</h2>
+        {rs3 ? <Goals sorted={sorted} proposal={proposal} addGoal={addGoal} skipGoal={skipGoal} wnow={wnow} /> : <div><h2 className="h">Je goals</h2>
           {goalRows.map((r) => <a key={r.g.id} href={r.to} className="v3-goal"><span>{r.label}</span><span>{Math.round(r.prog * 100)}%</span><Bar value={r.prog} /></a>)}
           {wnow && <a className="v3-goal" href={href('wealth')}><span>Wealth</span><span>{short(wnow.total, 1)} gp</span></a>}
-          <a className="btn sm" href={href('goals')} style={{ alignSelf: 'flex-start' }}>{goalRows.length ? 'All goals' : 'Maak je eerste goal'}</a></div>}
+          <a className="btn sm" href={href('goals')} style={{ alignSelf: 'flex-start' }}>{goalRows.length ? 'Alle goals' : 'Maak je eerste goal'}</a></div>}
         <div>{rs3 && <Still list={sorted.active.length ? sorted.still : sorted.still.slice(3)} />}<h2 className="h">Game updates</h2>
           {(updates.data || []).map((u) => <a key={u.title} className="v3-upd" href={wikiHref(u.title)}><span>{u.title.replace(/^Update:/, '')}</span><span className="muted">{new Date(u.date).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' })}</span></a>)}</div>
       </section>

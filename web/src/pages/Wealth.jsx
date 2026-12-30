@@ -421,11 +421,11 @@ export default function Wealth() {
 
   return (
     <div className="page col" style={{ gap: 18 }}>
-      <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">{rsn ? `wealth van ${rsn}` : 'wealth'}</span></>} title={v3 && now ? `${short(now.total)} gp` : 'Wealth'} sub={v3 && now ? `${short(now.cashNow)} in cash en ${short(now.items)} in items.${g7 ? ` ${signed(g7.earned)} in de laatste 7 dagen.` : ''}` : 'Je cash, je bezittingen en je flips: waar je GP vandaan komt en waar het heen gaat'} />
+      <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">{rsn ? `wealth van ${rsn}` : 'wealth'}</span></>} title={v3 && now ? `${short(now.total)} gp` : 'Wealth'} sub={v3 && now ? `${short(now.cashNow)} in cash en ${short(now.items)} in items.${g7 ? ` ${signed(g7.earned)} in de laatste 7 dagen.` : ''}` : 'Je cash, je bezittingen en je flips: waar je gp vandaan komt en waar het heen gaat'} />
       {!rsn ? <Empty icon="info" title="Stel eerst je RSN in">Je wealth hoort bij een account.</Empty> : !w || w.cash == null ? (
         <section className="card accent col" style={{ gap: 14, maxWidth: 720 }}>
           <span className="icon-tile" style={{ width: 52, height: 52 }}><Icon name="coins" size={24} /></span>
-          <h2 className="title" style={{ fontSize: 28, margin: 0 }}>Hoeveel GP heb je nu?</h2>
+          <h2 className="title" style={{ fontSize: 28, margin: 0 }}>Hoeveel gp heb je nu?</h2>
           <span className="muted">Jagex geeft je bank niet vrij, dus vul je cash één keer in (bijv. wat je bank-waarde of je stack nu is). Daarna telt tick. elke flip uit je journaal er vanzelf bij, en bewaart elke dag een stand. Werk het bij wanneer je wilt.</span>
           <form onSubmit={setCash} className="row wrap" style={{ gap: 10 }}>
             <input className="input mono" style={{ width: 220, fontSize: 18 }} autoFocus value={val} onChange={(e) => setVal(e.target.value)} placeholder="bv. 412m of 1,2b" aria-label="Je cash" />

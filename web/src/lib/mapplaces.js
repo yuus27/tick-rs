@@ -3,7 +3,7 @@ import { SKILL_SPOTS, spotLabel } from '../../../server/shared/skillspots.js';
 import { howToGet, tiles } from './howto.js';
 
 export { SKILL_SPOTS, spotLabel };
-export const LENSES = [['you', 'For you'], ['quests', 'Quests'], ['bosses', 'Bosses', 'rs3'], ['skilling', 'Skilling'], ['travel', 'Travel'], ['all', 'Everything']];
+export const LENSES = [['you', 'Voor jou'], ['quests', 'Quests'], ['bosses', 'Bosses', 'rs3'], ['skilling', 'Skilling'], ['travel', 'Reizen'], ['all', 'Alles']];
 export const lensesOf = (game) => LENSES.filter(([, , only]) => !only || only === game);
 const NONE = { quest: false, tele: true, bank: false, altar: false, transport: false, skill: false, shop: false, dungeon: false, pins: true, icons: false, mini: false };
 // Welke lagen een lens laat zien. 'all' = je eigen keuze uit het paneel.

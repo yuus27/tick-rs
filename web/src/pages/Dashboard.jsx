@@ -250,7 +250,7 @@ export default function Dashboard() {
 
         <div className="card rise col" style={{ animationDelay: '.3s' }}>
           <div className="row between">
-            <h2 className="h">Your goals</h2>
+            <h2 className="h">Je goals</h2>
             <a href={href('goals')} className="small" style={{ fontWeight: 600 }}>Alle goals →</a>
           </div>
           {!myGoals.length && <Empty icon="target" title="Nog geen goals" action={<a className="btn sm primary" href={href('goals')}>Add goal</a>}>Maak van een quest of skill-level een goal; tick. knipt het op in stappen.</Empty>}

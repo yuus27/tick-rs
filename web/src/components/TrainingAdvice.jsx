@@ -7,7 +7,7 @@ import { Icon, Skel, Empty, ErrorBox, delay } from './ui.jsx';
 
 const MONTHS = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
 const date = (d) => { const x = new Date(d); return Number.isNaN(+x) ? d : `${x.getDate()} ${MONTHS[x.getMonth()]} ${x.getFullYear()}`; };
-const GP = { profit: ['Profit', 'ok'], cost: ['Kost GP', 'warn'], none: ['Geen kosten', ''] };
+const GP = { profit: ['Profit', 'ok'], cost: ['Kost gp', 'warn'], none: ['Geen kosten', ''] };
 
 function Missing({ list }) {
   const hard = list.filter((x) => !x.unknown);

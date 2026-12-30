@@ -127,13 +127,13 @@ export function Goals({ sorted, proposal, addGoal, skipGoal, wnow }) {
   // Vaste volgorde in de DOM, zodat een goal echt omhoog schuift in plaats van te verspringen
   const dom = [...list].sort((a, b) => String(a.g.id).localeCompare(String(b.g.id)));
   return (
-    <div className="lv-goals"><h2 className="h">Your goals</h2>
+    <div className="lv-goals"><h2 className="h">Je goals</h2>
       <ul style={{ height: n * ROW }}>
         {dom.map((r) => <li key={r.g.id} className={r.live ? 'nu' : ''} style={{ top: (list.indexOf(r) + (proposal ? 1 : 0)) * ROW, '--w': `${r.ready ? 100 : Math.max(0, r.prog * 100)}%` }}><a href={r.to}><i /><span><b>{r.label.replace(' → ', ' ')}</b><small>{r.ready ? 'Je kunt beginnen' : [r.need.length ? `Nog ${r.need.join(' en ')}` : r.sub, r.live && 'Hier werk je nu aan'].filter(Boolean).join('. ') || 'Open'}</small></span><em>{r.ready ? 'Klaar' : r.g.type === 'quest' && !r.prog ? '' : `${Math.floor(r.prog * 100)}%`}</em></a></li>)}
         {proposal && <li className="nw" style={{ top: 0, '--w': '0%' }}><div><span><b>{goalLabel(proposal).replace(' → ', ' ')}?</b><small>Je ging van {proposal.from} naar {proposal.to}{proposal.left ? `. Nog ${short(proposal.left)} XP` : ''}</small></span><span className="row" style={{ gap: 8 }}><button type="button" className="btn primary sm" onClick={addGoal}>Zet als goal</button><button type="button" className="btn sm" onClick={skipGoal}>Nee</button></span></div></li>}
       </ul>
       {!n && <p className="muted" style={{ margin: 0 }}>Nog geen goals. Ga je ergens hard in, dan stelt tick. er zelf een voor.</p>}
-      <div className="row wrap" style={{ gap: 10 }}><a className="btn sm" href={href('goals')}>{sorted.active.length + sorted.still.length ? 'All goals' : 'Maak je eerste goal'}</a>{wnow && <a className="btn sm" href={href('wealth')}>Wealth {short(wnow.total, 1)}</a>}</div>
+      <div className="row wrap" style={{ gap: 10 }}><a className="btn sm" href={href('goals')}>{sorted.active.length + sorted.still.length ? 'Alle goals' : 'Maak je eerste goal'}</a>{wnow && <a className="btn sm" href={href('wealth')}>Wealth {short(wnow.total, 1)}</a>}</div>
     </div>
   );
 }

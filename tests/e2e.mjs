@@ -208,21 +208,21 @@ async function pages(browser, game, mobile, look) {
     try {
       const until = async (ok, what) => { for (let k = 0; k < 40; k++) { if (ok(JSON.stringify(await api('/api/store/bars')))) return; await pg.waitForTimeout(150); } fail(`${where} #/bars`, what); };
       await pg.waitForSelector('.ab-pair:not(.busy) .ab-row li', { timeout: 20000 });
-      await pg.locator('.ab-more summary').first().click(); // de hele lijst staat ingeklapt
+      await pg.locator('[data-tab=own]').click(); 
       if (await pg.locator('.ab-pair article').count() !== 2 || await pg.locator('.ab-grp button').count() < 40) fail(`${where} #/bars`, 'niet alle abilities of bars staan er');
       await until((x) => /"style":"Magic"/.test(x), 'style niet bewaard');
       // Aanklikken wat je hebt wordt bewaard en geeft nieuwe bars
       await pg.locator('.ab-grp button.no').first().click(); await until((x) => /"own":\["/.test(x), 'unlock niet bewaard');
       await pg.locator('.ab-grp button.have').first().click(); await until((x) => /"no":\["/.test(x), 'uitzetten niet bewaard'); await pg.waitForSelector('.ab-pair:not(.busy)', { timeout: 20000 });
       // Standaard de sterkste bar met het moment per toets; niets drukken is één klik
-      await pg.goto(`${BASE}/#/bars?s=Necromancy`); await pg.locator('.ab-when li').first().waitFor({ timeout: 20000 }); if (!(await pg.locator('.ab-when .go').count())) fail(`${where} #/bars`, 'moment per toets ontbreekt');
+      await pg.goto(`${BASE}/#/bars?s=Necromancy`); await pg.locator('[data-tab=when]').click(); await pg.locator('.ab-when li').first().waitFor({ timeout: 20000 }); if (!(await pg.locator('.ab-when .go').count())) fail(`${where} #/bars`, 'moment per toets ontbreekt');
       await pg.locator('.ab-two .ab-seg .btn').first().click(); await pg.locator('.ab-when').waitFor({ state: 'detached', timeout: 8000 }); if (await pg.locator('.ab-board').count()) fail(`${where} #/bars`, 'toetsen staan er nog terwijl je niets drukt');
-      await pg.locator('.ab-two .ab-seg .btn').last().click(); await pg.locator('.ab-safe .btn').first().click(); await pg.locator('.ab-board').waitFor({ timeout: 8000 });
+      await pg.locator('.ab-two .ab-seg .btn').last().click(); await pg.locator('.ab-safe .btn').first().click(); await pg.locator('[data-tab=keys]').click(); await pg.locator('.ab-board').waitFor({ timeout: 8000 });
       if (await pg.locator('.ab-board').count()) { await pg.locator('.ab-board').scrollIntoViewIfNeeded(); await pg.waitForTimeout(500); await pg.keyboard.press('w'); for (let k = 0; k < 6; k++) { await pg.keyboard.press('g'); await pg.waitForTimeout(400); if (/:"G"/.test(JSON.stringify(await api('/api/store/bars')))) break; await pg.locator('.ab-board').scrollIntoViewIfNeeded(); } await until((x) => /:"G"/.test(x) && !/:"W"/.test(x), 'toets niet goed bewaard'); }
       await pg.locator('.ab-go .primary').click({ timeout: 20000 }); await pg.waitForSelector('.ab-stage.play', { timeout: 4000 }); await pg.locator('.ab-go .primary').click();
     } catch (e) { fail(`${where} #/bars`, String(e.message).slice(0, 160)); }
     try {
-      await pg.locator('.ab-tip .btn.primary').click({ timeout: 15000 }); let ok = false; for (let k = 0; k < 40 && !ok; k++) { ok = /"keys"/.test(JSON.stringify(await api('/api/store/bars'))); if (!ok) await pg.waitForTimeout(150); }
+      await pg.locator('[data-tab=keys]').click(); await pg.locator('.ab-tip .btn.primary').click({ timeout: 15000 }); let ok = false; for (let k = 0; k < 40 && !ok; k++) { ok = /"keys"/.test(JSON.stringify(await api('/api/store/bars'))); if (!ok) await pg.waitForTimeout(150); }
       if (!ok) fail(`${where} #/bars`, 'handige toetsen niet bewaard');
       await pg.locator('.ab-tip .btn').last().click(); for (let k = 0; k < 40 && ok; k++) { ok = /"keys"/.test(JSON.stringify(await api('/api/store/bars'))); if (ok) await pg.waitForTimeout(150); }
       if (ok) fail(`${where} #/bars`, 'reset van de toetsen werkt niet');
@@ -233,10 +233,10 @@ async function pages(browser, game, mobile, look) {
     await pg.goto(`${BASE}/#/house`);
     try {
       await pg.waitForSelector('.hp-top .hp-lv input', { timeout: 20000 }); await pg.locator('.hp-top .hp-lv input').fill('110');
-      await pg.waitForSelector('.hp-build input', { timeout: 8000 }); if (await pg.locator('.hp-map button').count() < 25) fail(`${where} #/house`, 'plattegrond mist meubels');
+      await pg.waitForSelector('.hp-map button', { timeout: 8000 }); if (await pg.locator('.hp-map button').count() < 25) fail(`${where} #/house`, 'plattegrond mist meubels'); await pg.locator('[data-tab=build]').click(); await pg.waitForSelector('.hp-build input', { timeout: 8000 });
       await pg.locator('.hp-build input').first().click(); let ok = false; for (let k = 0; k < 40 && !ok; k++) { ok = /Grandmaster portal nexus/.test(JSON.stringify(await api('/api/store/house'))); if (!ok) await pg.waitForTimeout(150); }
       if (!ok) fail(`${where} #/house`, 'vinkje niet bewaard');
-      await pg.locator('#hp-plan .hp-seg .btn').nth(1).click(); await pg.waitForSelector('.hp-map.big .zone', { timeout: 5000 }); await pg.waitForSelector('.hp-rooms details', { timeout: 5000 }); await pg.locator('.hp-steps input').first().click(); await pg.waitForSelector('.hp-steps input:checked', { timeout: 5000 });
+      await pg.locator('[data-tab=plan]').click(); await pg.locator('#hp-plan .hp-seg .btn').nth(1).click(); await pg.waitForSelector('.hp-map.big .zone', { timeout: 5000 }); await pg.locator('[data-tab=build]').click(); await pg.waitForSelector('.hp-rooms details', { timeout: 5000 }); await pg.locator('[data-tab=tele]').click(); await pg.locator('.hp-steps input').first().click(); await pg.waitForSelector('.hp-steps input:checked', { timeout: 5000 });
       if (mobile) { const sw = await pg.evaluate(() => document.documentElement.scrollWidth); if (sw > 392) fail(`${where} #/house (per skill)`, `horizontaal scrollen (${sw}px breed)`); }
     } catch (e) { fail(`${where} #/house`, String(e.message).slice(0, 160)); }
     await api('/api/store/house', { method: 'PUT', body: JSON.stringify({}) });
@@ -266,7 +266,7 @@ try {
     const mp = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     mp.on('pageerror', (e) => fail('kaart', `JS-fout: ${String(e.message || e).slice(0, 200)}`));
     await mp.goto(`${BASE}/#/map`);
-    for (const [l, sel] of [['Quests', '.ml[aria-label="Quests op de kaart"]'], ['Bosses', '.ml[aria-label="Bosses op de kaart"] .ml-row b'], ['Travel', '.ml[aria-label="Reizen"]'], ['Everything', '.tk-layer'], ['For you', '.ml[aria-label="Voor jou op de kaart"]'], ['Skilling', '.ml .ml-row']]) {
+    for (const [l, sel] of [['Quests', '.ml[aria-label="Quests op de kaart"]'], ['Bosses', '.ml[aria-label="Bosses op de kaart"] .ml-row b'], ['Reizen', '.ml[aria-label="Reizen"]'], ['Alles', '.tk-layer'], ['Voor jou', '.ml[aria-label="Voor jou op de kaart"]'], ['Skilling', '.ml .ml-row']]) {
       await mp.click(`.tk-lens button:text-is("${l}")`, { timeout: 15000 }).catch(() => fail('kaart', `lens ${l} ontbreekt`));
       if (await mp.waitForSelector(sel, { timeout: 15000 }).catch(() => null) == null) fail('kaart', `lens ${l} toont niets`);
     }
@@ -364,7 +364,7 @@ try {
     await gp.getByRole('button', { name: 'Vink af' }).click(); if (!(await goals()).some((g) => g.skill === 'Magic' && g.doneAt)) fail('goals v3', 'afvinken werkt niet');
     await gp.goto(`${BASE}/#/play`); await gp.locator('.fm-strip > div').first().waitFor({ timeout: 30000 }); const n = await gp.locator('.fm-strip > div').count();
     await gp.locator('.fm-strip .tp button', { hasText: 'Weg' }).first().click(); await gp.waitForTimeout(400); await gp.locator('.fm-strip input').first().check(); if (!n || !(await gp.locator('.fm-strip .done').count())) fail('play v3', 'weg of gedaan werkt niet');
-    for (const t of ['Questen', 'Bossen', 'Rustig', 'GP verdienen']) { await gp.locator('.fm .wst-pick button', { hasText: t }).first().click(); await gp.waitForTimeout(300); if (!(await gp.locator('.fm-strip > div').count()) && !(await gp.locator('.fm-none').count())) fail('play v3', `leeg bij ${t}`); }
+    for (const t of ['Questen', 'Bossen', 'Rustig', 'Geld verdienen']) { await gp.locator('.fm .wst-pick button', { hasText: t }).first().click(); await gp.waitForTimeout(300); if (!(await gp.locator('.fm-strip > div').count()) && !(await gp.locator('.fm-none').count())) fail('play v3', `leeg bij ${t}`); }
     // Zonder metingen: je laatste speeldag. Met metingen: hoe je dag, week of maand ging.
     const xh = (await api('/api/store/xphist')).body || {}; await gp.goto('about:blank'); await put('xphist', {});
     await gp.goto(`${BASE}/#/progress`); await gp.locator('.dw h1').waitFor({ timeout: 20000 }).catch(() => fail('progress v3', 'leeg zonder metingen')); if (!(await gp.locator('.dw-staat div').count())) fail('progress v3', 'je stand ontbreekt');

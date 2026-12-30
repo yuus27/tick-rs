@@ -8,6 +8,7 @@ import { wikiHref } from '../lib/router.js';
 import FUImport from '../components/FUImport.jsx';
 import { AskButton } from '../components/AskClaude.jsx';
 import { useAskClaude } from '../lib/askClaude.js';
+import GeDesk from '../components/v3/GeDesk.jsx';
 import { isV3 } from '../lib/places.js';
 import { wikiFile } from '../lib/theme.js';
 import { REL_LABEL } from '../lib/geprice.js';
@@ -222,6 +223,8 @@ export default function GE({ query }) {
   useAskClaude(() => (selItem ? geAsk(game, selItem) : { pagina: 'ge', titel: 'GE-terminal', vragen: ['Welke flips zijn nu het meest betrouwbaar met mijn budget?'], context: { Game: cfg.short }, tools: ['get_ge_prices', 'get_tick_data'] }));
   const loading = !m.mapping && !m.error;
   const roiHidden = sort === 'roi';
+  if (v3) return <GeDesk game={game} m={m} rows={rows} item={selItem || rows[0] || null} pick={setSel} presets={PRESETS.filter(([k]) => k !== 'alch' || items.some((i) => i.highalch))} preset={preset} setPreset={setPreset} q={q} setQ={setQ} budget={budget} setBudget={setBudget} sort={sort} setSort={setSort} natureLow={natureLow} ask={() => geAsk(game, selItem || rows[0])} loading={loading} watchIds={watchIds} counts={counts}
+    note={roiHidden ? `Bij ROI verbergt tick. items met minder dan ${ROI_MIN_MARGIN} gp marge of ${short(ROI_MIN_PROFIT)} winst: daar zegt een hoge ROI niets.` : null} journal={<Journal byId={byId} bare />} />;
   const head = (k, l) => <th className={`r sort ${sort === k ? 'on' : ''}`} onClick={() => setSort(k)}>{l}{sort === k ? ' ↓' : ''}</th>;
 
   return (
@@ -315,7 +318,7 @@ export default function GE({ query }) {
   );
 }
 
-function Journal({ byId }) {
+function Journal({ byId, bare = false }) {
   const { game, cfg, journal, update, settings } = useApp();
   const [form, setForm] = useState({ name: '', qty: '', buy: '', sell: '' });
   const [imp, setImp] = useState(false);
@@ -335,19 +338,19 @@ function Journal({ byId }) {
   return (
     <section className="card rise" style={{ animationDelay: '.2s' }}>
       <div className="row wrap between" style={{ marginBottom: 14 }}>
-        <div className="col" style={{ gap: 2 }}>
+        {!bare && <div className="col" style={{ gap: 2 }}>
           <h2 className="h">Flip journal</h2>
           <span className="small muted">Total {mine.length} flips · netto <span className={total >= 0 ? 'up' : 'down'}>{(total >= 0 ? '+' : '') + short(total)}</span></span>
-        </div>
+        </div>}
         {game === 'osrs' && <button className="btn sm" onClick={() => setImp(true)}><Icon name="refresh" size={14} /> Importeer uit Flipping Utilities</button>}
       </div>
       <FUImport open={imp} onClose={() => setImp(false)} />
       <form onSubmit={add} className="grid ge-logform" style={{ gridTemplateColumns: 'minmax(180px,2fr) repeat(3, minmax(100px,1fr)) auto', gap: 10, marginBottom: 14 }}>
         <input className="input" list="ge-items" placeholder="Item" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} aria-label="Item" />
         <datalist id="ge-items">{Object.values(byId).slice(0, 4000).map((i) => <option key={i.id} value={i.name} />)}</datalist>
-        <input className="input mono" type="number" placeholder="Amount" value={form.qty} onChange={(e) => setForm({ ...form, qty: e.target.value })} aria-label="Amount" />
-        <input className="input mono" type="number" placeholder="Buy price" value={form.buy} onChange={(e) => setForm({ ...form, buy: e.target.value })} aria-label="Buy price" />
-        <input className="input mono" type="number" placeholder="Sell price" value={form.sell} onChange={(e) => setForm({ ...form, sell: e.target.value })} aria-label="Sell price" />
+        <input className="input mono" type="number" placeholder="Aantal" value={form.qty} onChange={(e) => setForm({ ...form, qty: e.target.value })} aria-label="Amount" />
+        <input className="input mono" type="number" placeholder="Koopprijs" value={form.buy} onChange={(e) => setForm({ ...form, buy: e.target.value })} aria-label="Buy price" />
+        <input className="input mono" type="number" placeholder="Verkoopprijs" value={form.sell} onChange={(e) => setForm({ ...form, sell: e.target.value })} aria-label="Sell price" />
         <button className="btn primary" type="submit"><Icon name="plus" size={16} /> Log</button>
       </form>
       {mine.length > 0 && (

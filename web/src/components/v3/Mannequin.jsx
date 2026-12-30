@@ -40,7 +40,7 @@ export function ItemImg({ name }) {
 }
 // Hoe kom je eraan? Eén zin, de makkelijkste weg eerst.
 function how(x) {
-  if (x.price != null) return `Te koop op de GE voor ${short(x.price)} GP.`;
+  if (x.price != null) return `Te koop op de GE voor ${short(x.price)} gp.`;
   const mk = x.make.filter((r) => r.sk?.length)[0];
   if (mk) return `Zelf te maken met ${and(mk.sk.map(([s, l]) => `${s} ${l}`))}.`;
   if (x.shops[0]) return `Te koop bij ${x.shops[0].w}.`;
@@ -170,7 +170,7 @@ export default function Mannequin({ children }) {
           {!choose && extra && x && !ups.length && cur !== 'ammo' && cur !== 'sigil' && <p>Beter dan deze vindt tick. niet op damage bonus.</p>}
           {extra && !choose && ['neck', 'ring', 'pocket', 'back'].includes(cur) && ups.length > 0 && <p className="wst-small">tick. vergelijkt op damage bonus. Speciale effecten tellen hierin niet mee.</p>}
           {m.next && list.length > 0 && <div className="mq-set"><h2>De hele tier {m.next.tier} set</h2>
-            <p>{cost.buy != null ? <><strong>Kopen kost {short(cost.buy)} GP.</strong> </> : cost.make == null ? 'Niet van elk stuk is een prijs bekend. Een deel is een drop of beloning. ' : ''}{cost.make != null && <>Zelf maken kost {short(cost.make)} GP aan materialen{craft.length ? `, met ${and(craft.map((r) => `${r.skill} ${r.level}`))}` : ', en je hebt de levels'}. </>}{low.length || cost.quests.length ? `Om hem te dragen mis je ${and([...low.map((r) => `${r.skill} ${r.level} (nu ${r.have})`), ...cost.quests])}.` : 'Je kunt hem al dragen.'}</p>
+            <p>{cost.buy != null ? <><strong>Kopen kost {short(cost.buy)} gp.</strong> </> : cost.make == null ? 'Niet van elk stuk is een prijs bekend. Een deel is een drop of beloning. ' : ''}{cost.make != null && <>Zelf maken kost {short(cost.make)} gp aan materialen{craft.length ? `, met ${and(craft.map((r) => `${r.skill} ${r.level}`))}` : ', en je hebt de levels'}. </>}{low.length || cost.quests.length ? `Om hem te dragen mis je ${and([...low.map((r) => `${r.skill} ${r.level} (nu ${r.have})`), ...cost.quests])}.` : 'Je kunt hem al dragen.'}</p>
             <button type="button" className="btn primary" onClick={setGoal}>Zet tier {m.next.tier} als goal</button></div>}
         </div>
       </div>

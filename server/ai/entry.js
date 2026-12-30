@@ -43,6 +43,13 @@ import { titleFacts, collFacts } from '../../web/src/lib/bossproof.js';
 import { mentioned, ownItems, otherItems, priceMoves } from '../../web/src/lib/patch.js';
 import { timeseries } from '../../web/src/lib/market.js';
 import { SKILL_SPOTS, spotLabel, wayTo, spotsNear, bestResource, placeName, direction } from '../../web/src/lib/mapplaces.js';
+import { rank, playstyle } from '../../web/src/lib/brain.js';
+import { chainOf } from '../../web/src/lib/chain.js';
+import { gearState, armourOf } from '../../web/src/lib/gearstate.js';
+import { unlockTracks } from '../../web/src/lib/unlocks.js';
+import { methodsFor as purseMethods } from '../../web/src/lib/purse.js';
+import { readLog } from '../../web/src/lib/logbook.js';
+import { daysOnTop, dayKey } from '../../web/src/lib/home.js';
 import { focusSkill } from '../../web/src/lib/focus.js';
 import { skillView, virtualOn } from '../../web/src/lib/vlevels.js';
 import { stepDone } from '../../web/src/lib/goals.js';
@@ -80,7 +87,7 @@ async function realMethods(judged, player) {
   return { list, cash };
 }
 
-export async function moneyMaking(game, player, { members = null, limit = 10, includeStretch = true } = {}) {
+async function judgeMoney(game, player, members = null) {
   const cfg = GAMES[game];
   const levels = levelsOf(player);
   const questMap = player?.quests || {};
@@ -97,7 +104,10 @@ export async function moneyMaking(game, player, { members = null, limit = 10, in
     .filter((m) => members == null || m.members == null || m.members === members);
   // RS3: wat houd je echt over, met je cash, de buy limit en de handel van het laatste uur? En kun je de boss eigenlijk aan?
   const real = game === 'rs3' ? await realMethods(judged, player).catch(() => null) : null;
-  const all = real?.list || judged, gp = (m) => gpOf(m);
+  return { real, all: real?.list || judged };
+}
+export async function moneyMaking(game, player, { members = null, limit = 10, includeStretch = true } = {}) {
+  const cfg = GAMES[game], { real, all } = await judgeMoney(game, player, members), gp = (m) => gpOf(m);
   const pick = (st) => all.filter((m) => st.includes(m.status) && !m.hardBoss && worth(m.real)).sort((a, b) => gp(b) - gp(a));
   const fmt = (m) => ({
     method: m.name,
@@ -885,6 +895,19 @@ export function closestGoal(goals, { akey, player, questMap, levels, missing }) 
   return rows.sort((a, b) => b.p - a.p)[0] || null;
 }
 
+// Dezelfde volgorde en dezelfde weg naar je volgende boss als in de app (useBrain en useChain), voor elke AI die gekoppeld is
+async function brainFor(ctx, player) {
+  const [plan, bosses, qd, goals, book, logs, sessions, advlog, gearCfg, gearData] = await Promise.all([questPlan(ctx, player), bossPlan(ctx, player), rs3Data('quests').catch(() => null), storeGet('goals'), loadPriceBook('rs3').catch(() => null), storeGet('rs3log'), storeGet('sessions'), storeGet('advlog'), storeGet('gear'), rs3Data('gear').catch(() => null)]);
+  const [J, M, cash] = await Promise.all([bosses ? bossJudge(ctx, player, bosses, book).catch(() => null) : null, judgeMoney('rs3', player).catch(() => null), cashOf(ctx, book).catch(() => null)]);
+  const levels = ctx.levels, log = (logs || {})[ctx.akey] || {}, mem = log.home || {}, quests = qd?.quests || [], missing = plan?.missing || {}, list = bosses?.list || [], money = M ? purseMethods(M.all) : [];
+  const xp = Object.fromEntries((player?.skills || []).map((s) => [s.name, s.xp])), hist = (sessions?.history || []).filter((h) => h.game === 'rs3'), stored = (advlog || {})[ctx.akey] || [];
+  const mine = (goals || []).filter((g) => !g.owner || g.owner === ctx.akey), virtual = virtualOn(ctx.settings, 'rs3');
+  const recent = focusSkill({ game: 'rs3', goals: mine.filter((g) => !g.doneAt), hist: hist.filter((h) => !h.rsn || `rs3:${String(h.rsn).trim().toLowerCase()}` === ctx.akey), views: Object.fromEntries((player?.skills || []).filter((x) => x.name !== 'Overall').map((x) => [x.name, skillView('rs3', x, virtual)])) });
+  const brain = rank({ route: plan?.route || [], quests, missing, tracks: unlockTracks({ quests, missing, bosses: list, methods: M?.all || [], levels, xp }), boss: J?.next || null, money, goals: mine, list, levels, xp, recent, style: playstyle({ hist, kills: readLog(mergeLog(stored, player?.activities) || stored).filter((e) => e.boss) }), history: mem.top, skip: mem.skip?.d === dayKey() ? mem.skip.ids : [], onTop: daysOnTop });
+  const next = J?.next || null, style = String((next && J.judge(next.x, J.prefer)?.style) || 'necromancy').toLowerCase(), saved = (gearCfg || {}).rs3;
+  const gear = gearData && book ? gearState({ data: gearData, book, style, armour: armourOf(saved, style), levels, questDone: (q) => questStatus(ctx.questMap, q) === 'done', owned: new Set([...(log.own || []), ...(log.necroCrafted || [])]), wear: saved?.wear?.[style], cash }) : null;
+  return { brain, chain: gear ? chainOf({ next, gear, style, cash, money: brain.of('money')?.money || null, skill: brain.of('skill') || null, levels }) : null };
+}
 export async function rs3Today(player, { minutes = null, focus = 'any' } = {}) {
   const ctx = await ctxOf('rs3', player);
   const time = Number(minutes) > 0 ? Number(minutes) : null;
@@ -892,7 +915,11 @@ export async function rs3Today(player, { minutes = null, focus = 'any' } = {}) {
   plan.catch(() => {});
   const goalsP = storeGet('goals');
   goalsP.catch(() => {});
+  const B = brainFor(ctx, player);
+  B.catch(() => {});
   const parts = {
+    order: async () => (await B).brain.order.slice(0, 5).map((x) => ({ kind: x.kind, do: x.title, why: x.why.join(' ') })),
+    pathToNextBoss: async () => { const c = (await B).chain; return c ? { boss: c.boss, style: c.style, steps: c.steps.map((s) => ({ kind: s.kind, do: s.title, why: s.text })) } : { note: 'No next boss known.' }; },
     quests: async () => {
       const pl = await plan;
       if (!pl) return { note: QUESTS_UNKNOWN };
@@ -934,13 +961,13 @@ export async function rs3Today(player, { minutes = null, focus = 'any' } = {}) {
     },
   };
   const keys = Object.keys(parts);
-  const first = keys.includes(focus) ? [focus, ...keys.filter((k) => k !== focus)] : keys;
+  const first = keys.includes(focus) ? [focus, ...keys.filter((k) => k !== focus)] : keys; // zonder voorkeur staat de volgorde van tick. voorop
   const res = await Promise.allSettled(first.map((k) => timed(parts[k](), PART_MS)));
   const out = {}, unavailable = {};
   first.forEach((k, i) => { if (res[i].status === 'fulfilled') out[k] = res[i].value; else unavailable[k] = res[i].reason?.message === 'timeout' ? 'took too long; try the separate tool' : String(res[i].reason?.message || res[i].reason).slice(0, 160); });
   return {
     minutes: time ?? undefined, focus: keys.includes(focus) ? focus : 'any', ...out,
     unavailable: Object.keys(unavailable).length ? unavailable : undefined,
-    note: `One suggestion per kind, the user's focus first. Make a short plan from this; do not list everything. Only quests have a time estimate (rough, from the wiki's length label); say so if you guess other times. More detail: rs3_quest_route, rs3_bosses, rs3_where, money_making_for_me, rs3_achievements.`,
+    note: `"order" = what tick. itself puts first, second, … on every page: follow it and say so if you deviate. "pathToNextBoss" = what to buy, how to pay, what to train, then the boss; same as in the app. Their texts are Dutch: translate if needed. Below that one suggestion per kind, the user's focus first. Make a short plan from this; do not list everything. Only quests have a time estimate (rough, from the wiki's length label); say so if you guess other times. More detail: rs3_quest_route, rs3_bosses, rs3_where, money_making_for_me, rs3_achievements.`,
   };
 }

@@ -70,7 +70,7 @@ export default function BarWall({ b, auto }) {
   useEffect(() => { setDiff(null); before.current = null; }, [style, level, auto]);
   const change = (list, on) => { before.current = [one, many]; setDiff(null); put(list, on); };
   const best = nextUnlock(wall, { price, cash }), open = wall.filter((w) => w.st !== 'lock'), off = open.filter((w) => w.st === 'no'), onn = open.filter((w) => w.st === 'have');
-  const sub = (w) => (w.st === 'lock' ? `Vanaf ${w.skill} ${w.l}` : w.kind === 'quest' && w.st === 'no' ? w.quest : w.st === 'no' && price(UNLOCKS[w.name]?.item) != null ? `Codex, ${short(price(UNLOCKS[w.name].item))} GP` : info(w));
+  const sub = (w) => (w.st === 'lock' ? `Vanaf ${w.skill} ${w.l}` : w.kind === 'quest' && w.st === 'no' ? w.quest : w.st === 'no' && price(UNLOCKS[w.name]?.item) != null ? `Codex, ${short(price(UNLOCKS[w.name].item))} gp` : info(w));
   const saw = [...new Set([mine != null && `${styleSkill(style)} ${mine}`, weapon && weapon.n, ...wall.filter((w) => w.kind === 'quest' && w.sure).map((w) => w.quest)].filter(Boolean))];
   return (
     <section className="ab-wall" id="ab-wall">
@@ -85,7 +85,7 @@ export default function BarWall({ b, auto }) {
             <span><b>{w.name === LANTERN ? w.name : clean(w.name)}</b><small>{sub(w)}</small>{(s1 || s2) && <i>{s1 && s2 ? 'Op allebei' : s1 ? 'Single target' : 'AoE'}</i>}{w.st === 'have' && w.shield && <i className="sh">Met shield</i>}</span>
           </button></li>); })}</ul></div>); })}
       {best && <div className="ab-best"><Icon n={best.name} /><div><p>Slim om hierna te halen</p><h3>{best.name}</h3><p>{GIVES[best.name]}</p></div>
-        <div className="r">{best.price != null && <b>{`${short(best.price)} GP`}</b>}<span>{best.can ? 'Kun je nu betalen' : best.price != null && cash != null ? `Je hebt ${short(cash)} GP` : `Komt van ${best.from}`}</span>{best.item && <a className="btn" href={href('wiki', best.item)}>Bekijk de codex</a>}</div></div>}
+        <div className="r">{best.price != null && <b>{`${short(best.price)} gp`}</b>}<span>{best.can ? 'Kun je nu betalen' : best.price != null && cash != null ? `Je hebt ${short(cash)} gp` : `Komt van ${best.from}`}</span>{best.item && <a className="btn" href={href('wiki', best.item)}>Bekijk de codex</a>}</div></div>}
     </section>
   );
 }

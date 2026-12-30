@@ -307,7 +307,7 @@ export function computeAdvice({ game, intel, levels, skillsXp, questXp, prereq, 
       if (step?.xph) reasons.push(`~${short(step.xph)} XP/u`);
       if (est != null) reasons.push(est <= 90 ? `~${est} min` : `~${Math.round(est / 6) / 10} u totaal`);
       return {
-        id: `t:${skill}:${target}`, kind: 'skill', skill, title: `${skill} ${cur} → ${target}`,
+        id: `t:${skill}:${target}`, kind: 'skill', skill, title: `${skill} ${cur} naar ${target}`,
         sub: step ? `${step.method}${step.b < 120 && step.b < target ? ` (tot ${step.b}, daarna verder in de guide)` : ''}` : `${nl(need)} XP`,
         need, est, method: step?.method || null, xph,
         to: g ? `#/wiki/${encodeURIComponent(g.title)}${step?.anchor ? `?a=${encodeURIComponent(step.anchor)}` : ''}` : `#/skills/${encodeURIComponent(skill)}`,

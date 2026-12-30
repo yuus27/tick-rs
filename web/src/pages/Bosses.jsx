@@ -171,7 +171,7 @@ function Detail({ x, v, icon, ready, error, retry, bare }) {
         {error ? <ErrorBox error={error} onRetry={retry} /> : !ready ? <SkelRows n={6} /> : !rows.length ? <p className="muted">De wiki heeft voor deze boss geen losse droptabel met kansen.</p> : (
           <>
             <div className="table-wrap"><table className="dt">
-              <thead><tr><th>Item</th><th className="r">Chance</th><th className="r">Amount</th><th className="r">Price</th><th className="r">Per kill</th></tr></thead>
+              <thead><tr><th>Item</th><th className="r">Kans</th><th className="r">Aantal</th><th className="r">Prijs</th><th className="r">Per kill</th></tr></thead>
               <tbody>{sold.slice(0, 16).map((r) => (
                 <tr key={`${r.n}${r.p}`}><td><span className="row" style={{ gap: 10 }}><img src={wikiFile('rs3', icon(r.n) || `${r.n}.png`)} alt="" width="26" height="26" loading="lazy" referrerPolicy="no-referrer" style={{ objectFit: 'contain' }} onError={hide} />{r.n}</span></td><td className="r">{chance(r.p)}</td><td className="r">{qty(r)}</td><td className="r">{short(r.price)}</td><td className="r acc">{short(r.gp)}</td></tr>
               ))}</tbody>

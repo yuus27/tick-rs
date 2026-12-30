@@ -121,13 +121,14 @@ test('vandaag: één voorstel per soort, en een kapot onderdeel houdt de rest ni
   store.goals = [{ id: 'g1', game: 'rs3', owner: 'rs3:speler', type: 'plan', title: 'Robes', steps: [{ id: 's1', text: '7x Ensouled cloth', done: true }, { id: 's2', text: 'Crafting 55', skill: 'Crafting', level: 55 }] }];
   const d = await call('rs3_today', { minutes: 30, focus: 'bosses' });
   assert.equal(d.bosses.boss, 'Hermod');
+  assert.ok(d.order.length > 1 && d.order.every((x) => x.do && x.why), 'zelfde volgorde als de app');
   assert.equal(d.quests.quest, 'Fishing Contest');
   assert.equal(d.quests.fitsInTime, true);
   assert.equal(d.goal.progressPct, 50);
   assert.equal(d.skilling.gather, 'Runite');
   assert.ok(d.unavailable?.money, 'de money-making gids bestaat hier niet');
   assert.ok(Object.keys(d).indexOf('bosses') < Object.keys(d).indexOf('quests'), 'je voorkeur staat voorop');
-  assert.ok(JSON.stringify(d).length < 4000);
+  assert.ok(JSON.stringify(d).length < 6000);
 });
 
 test('zonder quests of RSN: uitleg in plaats van een gok', async () => {

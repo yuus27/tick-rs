@@ -143,7 +143,7 @@ function OsrsGear() {
   // Zelfde notatie als de rest van de app: "1,5m", "250k", "1.000.000"
   const maxBudget = parseGp(budget) || null;
 
-  // Alle kandidaten: wisselen per slot, DPS-winst per miljoen GP
+  // Alle kandidaten: wisselen per slot, DPS-winst per miljoen gp
   const ups = useMemo(() => {
     if (!cur || !items.length) return null;
     const out = [];
@@ -231,7 +231,7 @@ function OsrsGear() {
         </div>
       </section>
 
-      {!target ? <Empty icon="sword" title="Kies een doelwit">Zoek een boss of kies er een uit je kill counts. tick. rekent dan uit welke upgrade de meeste DPS per GP oplevert.</Empty> : (
+      {!target ? <Empty icon="sword" title="Kies een doelwit">Zoek een boss of kies er een uit je kill counts. tick. rekent dan uit welke upgrade de meeste DPS per gp oplevert.</Empty> : (
         <div className="gear-grid">
           <section className="card col" style={{ gap: 8 }}>
             <div className="row between"><h2 className="h">Je {STYLES[style].toLowerCase()}-gear</h2>{Object.keys(setup).length > 0 && <button type="button" className="btn sm ghost" onClick={() => set((o) => ({ ...o, setups: { ...(o.setups || {}), [style]: {} } }))}>Leegmaken</button>}</div>
@@ -268,7 +268,7 @@ function OsrsGear() {
 
             <section className="card col" style={{ gap: 10 }}>
               <div className="row between wrap" style={{ gap: 10 }}>
-                <h2 className="h">Best upgrade per GP</h2>
+                <h2 className="h">Best upgrade per gp</h2>
                 <div className="row wrap" style={{ gap: 10 }}>
                   <input className="input mono" style={{ width: 150, height: 36 }} placeholder="Budget, bv. 50m" value={budget} onChange={(e) => { setBudget(e.target.value); set((o) => ({ ...o, budget: e.target.value })); }} aria-label="Budget" />
                   <label className="row" style={{ gap: 8 }}><Toggle on={onlyWearable} onChange={setOnlyWearable} label="Alleen wat ik kan dragen" /><span className="small">Alleen wat ik kan dragen</span></label>
@@ -343,7 +343,7 @@ export default function Gear() {
       <PageHead
         eyebrow={<><span>{cfg.label}</span><span className="dim">gear</span></>}
         title={tab === 'necro' ? 'Necromancy-gear' : 'Gear-advisor'}
-        sub={game === 'osrs' ? 'Welke upgrade levert de meeste DPS per GP op' : tab === 'necro' ? 'Kili\'s gear per tier: wat je hebt, wat de volgende stap kost en wat je nog mist' : 'Per slot het beste binnen je levels, de volgende stappen en waar je ze haalt'}
+        sub={game === 'osrs' ? 'Welke upgrade levert de meeste DPS per gp op' : tab === 'necro' ? 'Kili\'s gear per tier: wat je hebt, wat de volgende stap kost en wat je nog mist' : 'Per slot het beste binnen je levels, de volgende stappen en waar je ze haalt'}
         right={game === 'rs3' ? <div className="seg" role="tablist" aria-label="Weergave">{[['advisor', 'Gear-advisor'], ['necro', 'Necromancy']].map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}</div> : null}
       />
       {game === 'osrs' ? <OsrsGear /> : tab === 'necro' ? <NecroGear /> : <Rs3Gear />}

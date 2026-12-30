@@ -265,7 +265,7 @@ export default function Goals() {
             <button className="btn primary" type="submit"><Icon name="plus" size={16} /> Toevoegen</button>
           </form>
           <span className="small muted">Goal als level (tot {virtualMax(game, skill)}) of als XP, bijvoorbeeld <span className="mono">50m</span> of <span className="mono">200m</span>. Quest-goals voeg je toe vanaf een questpagina (“Maak er een goal van”). De skill-requirements komen dan automatisch mee.</span>
-          <h2 className="h" style={{ marginTop: 4 }}>New GP goal</h2>
+          <h2 className="h" style={{ marginTop: 4 }}>Nieuwe geldgoal</h2>
           {gpForm()}
           <span className="small muted">Je voortgang komt uit je <a href={href('wealth')}>Wealth</a>{wnow ? ` (nu ${short(wnow.total)})` : ': vul daar eerst je cash in'}. Een item-goal loopt mee met de live GE-prijs.</span>
           <h2 className="h" style={{ marginTop: 4 }}>Custom goal with a plan</h2>

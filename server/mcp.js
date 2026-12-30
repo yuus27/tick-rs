@@ -1142,7 +1142,7 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
     {
       name: 'rs3_today',
       title: 'What should I do now? (RS3)',
-      description: "Start here for \"what should I do?\" in RS3. In one call: the next quest, next boss, closest goal, a skilling spot and money methods for this account, each with a reason.",
+      description: "Start here for \"what should I do?\" in RS3. In one call: tick.'s own order (what first and why), the path to the next boss, and next quest, boss, goal, skilling spot and money.",
       inputSchema: { type: 'object', properties: { minutes: { type: 'integer', minimum: 5, maximum: 1440, description: 'How long the user wants to play.' }, focus: { type: 'string', enum: ['any', 'quests', 'bosses', 'goal', 'skilling', 'money'], default: 'any' } } },
       async run(a) {
         const { player } = await playerOf('rs3');

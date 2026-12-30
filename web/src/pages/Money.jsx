@@ -116,7 +116,7 @@ export default function Money() {
               {!m.req.length && !m.rec.length && !m.reqQuests.length && !m.recQuests?.length && (m.reqText ? <span className="small dim trunc">{m.reqText}</span> : <span className="small dim">Geen vereisten</span>)}
               {m.variant && <span className="small dim">Requirements van variant: {m.variant.replace(/^Money making guide\//, '')}</span>}
               {hasLv && m.status === 'far' && <span className="small dim">Je zit {m.recGap} levels onder aanbevolen{m.missRec[0] ? ` (o.a. ${m.missRec[0].skill} ${m.missRec[0].cur}/${m.missRec[0].level})` : ''}. Zet hem als goal en kom later terug.</span>}
-              {hasLv && m.status === 'stretch' && <span className="small" style={{ color: 'var(--acc)' }}>Je kunt het, maar {m.recGap > 0 ? `zit ${m.recGap} level${m.recGap === 1 ? '' : 's'} onder aanbevolen` : 'mist een aanbevolen quest'}: reken op minder GP/u of meer risico.</span>}
+              {hasLv && m.status === 'stretch' && <span className="small" style={{ color: 'var(--acc)' }}>Je kunt het, maar {m.recGap > 0 ? `zit ${m.recGap} level${m.recGap === 1 ? '' : 's'} onder aanbevolen` : 'mist een aanbevolen quest'}: reken op minder gp/u of meer risico.</span>}
             </a>
           );
         })}

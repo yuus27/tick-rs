@@ -166,7 +166,7 @@ export default function Play() {
   );
   if (film) return (
     <Film blocks={blocks} ready={adv.ready} done={done} setDone={(id) => setDone((d) => ({ ...d, [id]: !d[id] }))} time={time} setTime={(v) => { setTime(v); reset(); }} times={[[30, '30 min'], [60, '1 uur'], [120, '2 uur'], [180, '3 uur']]} mood={mood} setMood={(k) => { setMood(k); reset(); }}
-      moods={[['mix', 'Verras me'], ['quest', 'Questen'], ['actief', 'Bossen'], ['afk', 'Rustig'], ['geld', 'GP verdienen']]} swap={swap} remove={remove} again={() => { setSeed((x) => x + 1); reset(); }} gains={levelGain} qp={qp} gp={gp}
+      moods={[['mix', 'Verras me'], ['quest', 'Questen'], ['actief', 'Bossen'], ['afk', 'Rustig'], ['geld', 'Geld verdienen']]} swap={swap} remove={remove} again={() => { setSeed((x) => x + 1); reset(); }} gains={levelGain} qp={qp} gp={gp}
       mapHref={blocks.some(stopPage) ? routeHref(blocks.filter(stopPage).map((b) => ({ page: stopPage(b), label: b.title }))) : null}>
       <details className="nx-more"><summary>Zelf iets toevoegen</summary><div className="col" style={{ gap: 16, paddingTop: 14 }}>
         <div className="row wrap" style={{ gap: 8 }}><div className="wst-pick" role="group" aria-label="Account"><button type="button" aria-pressed={acct.members} onClick={() => { setAcct({ members: true }); reset(); }}>Members</button><button type="button" aria-pressed={!acct.members} onClick={() => { setAcct({ members: false }); reset(); }}>F2P</button><button type="button" aria-pressed={!!acct.iron} onClick={() => { setAcct({ iron: !acct.iron }); reset(); }}>Ironman</button></div></div>
@@ -259,7 +259,7 @@ export default function Play() {
           <div className="card accent rise col" style={{ gap: 12, animationDelay: '.15s' }}>
             <h3 className="h">What this session gives you</h3>
             <div className="row between"><span className="muted">Quests</span><span className="num" style={{ fontSize: 22 }}><CountUp value={sessQuests.length} />{qp ? <span className="muted" style={{ fontSize: 14 }}> · {qp} QP</span> : null}</span></div>
-            <div className="row between"><span className="muted">Expected GP</span><span className="num up" style={{ fontSize: 22 }}>{gp ? '+' + short(gp) : '–'}</span></div>
+            <div className="row between"><span className="muted">Expected gp</span><span className="num up" style={{ fontSize: 22 }}>{gp ? '+' + short(gp) : '–'}</span></div>
             {levelGain.length > 0 && (
               <div className="col" style={{ gap: 6 }}>
                 <span className="muted small">Verwachte level-ups</span>

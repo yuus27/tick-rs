@@ -9,6 +9,8 @@ import { href } from '../lib/router.js';
 import { wikiFile } from '../lib/theme.js';
 import { moment, NOTE, WHEN, whenShort } from '../lib/barwords.js';
 import { ABILITIES, bestKeys, CAMERA, reachOf, STYLES, setKey, shown, simulate, styleSkill } from '../../../server/shared/actionbars.js';
+import { useBack } from '../lib/scroll.js';
+import PageTabs from '../components/v3/PageTabs.jsx';
 import BarStage, { Icon } from '../components/v3/BarStage.jsx';
 import BarWall, { TwoBars, Tune } from '../components/v3/BarWall.jsx';
 import { Empty, PageHead, Skel } from '../components/ui.jsx';
@@ -23,7 +25,7 @@ function Minute({ sim, bar, own, keys }) {
   return <figure className="ab-min"><figcaption><b>Zo ziet twee minuten eruit</b>{`Je drukt ongeveer ${list.length} keer. De rest doet Revolution.`}</figcaption><div aria-hidden="true">{[0, 30, 60, 90, 120].map((t) => <i key={t} style={{ left: `${t / 1.2}%` }}>{t ? `${t}s` : 'start'}</i>)}{list.map((e) => { const k = bar.keys.find((x) => x.name === e.n); return <span key={e.t} style={{ left: `${Math.min(97.5, Math.max(1.5, e.t / 1.2))}%`, top: `${order(bar).indexOf(k) * 58}px` }}><Icon n={e.n} own={own} /><kbd>{keys[k.role]}</kbd></span>; })}<u style={{ height: order(bar).length * 58 }} /></div></figure>;
 }
 export default function ActionBars({ query }) {
-  const { game, rsn } = useApp(), [look, setLook] = useState(null), b = useBars(look), { style, level, mine, own, wasd, keys, bar, set, lantern } = b, [pick, setPick] = useState('q'), [peek, setPeek] = useState(false), [undo, setUndo] = useState(null);
+  const { game, rsn } = useApp(), [look, setLook] = useState(null), b = useBars(look), { style, level, mine, own, wasd, keys, bar, set, lantern } = b, [pick, setPick] = useState('q'), [peek, setPeek] = useState(false), [undo, setUndo] = useState(null), [want, setTab] = useBack('ActionBars.tab', 'when');
   // Voor het spiekbriefje: wat tick. zelf zag, want dat venster laadt je gear en quests niet
   const saw = JSON.stringify({ hands: b.hands, weapons: { ...(b.saw?.weapons || {}), ...(b.weapon ? { [style]: b.weapon.n } : {}) }, lack: Object.keys(b.me.quests).filter((q) => b.me.quests[q] === false) }), kept = b.saw;
   useEffect(() => { if (game === 'rs3' && mine != null && look == null && saw !== JSON.stringify(kept)) set({ saw: JSON.parse(saw) }); }, [saw, mine != null, look]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -31,7 +33,7 @@ export default function ActionBars({ query }) {
   useEffect(() => { if (STYLES.includes(query?.s)) { setLook(null); set({ style: query.s }); } }, [query?.s]); // eslint-disable-line react-hooks/exhaustive-deps
   useScene(game === 'rs3' ? skillScene(style === 'Melee' ? 'Attack' : style) : null);
   const self = useMemo(() => bar && simulate(bar, 'you', 120), [bar, lantern]);
-  const n = bar?.keys.length || 0, isAuto = !n, bind = bar ? [...(isAuto ? [] : bar.keys), ...bar.safe] : [], sel = bind.some((k) => k.role === pick) ? pick : bind[0]?.role, board = useRef(null), seen = useRef(false);
+  const n = bar?.keys.length || 0, isAuto = !n, bind = bar ? [...(isAuto ? [] : bar.keys), ...bar.safe] : [], sel = bind.some((k) => k.role === pick) ? pick : bind[0]?.role, board = useRef(null), seen = useRef(false), tab = (want === 'when' && isAuto) || (want === 'keys' && !bind.length) ? 'set' : want;
   // De handigste plek hangt af van wat jij drukt, bij een enkel doelwit en bij groepen samen
   const tip = useMemo(() => (bar && b.single && b.aoe && b.single.style === style && b.aoe.style === style ? bestKeys([b.single, b.aoe], keys, wasd) : null), [bar, b.single, b.aoe, style, keys, wasd]);
   const show = peek && tip ? tip.keys : keys, lay = (next) => { setUndo({ keys: b.savedKeys }); setPeek(false); set({ keys: next }); };
@@ -40,11 +42,11 @@ export default function ActionBars({ query }) {
   const giveRef = useRef(null); giveRef.current = (c) => sel && give(sel, c);
   // Op je eigen toetsenbord kiezen kan zolang het getekende in beeld is
   useEffect(() => {
-    if (!board.current) return undefined;
+    seen.current = false; if (!board.current) return undefined;
     const o = new IntersectionObserver((e) => { seen.current = e[0].isIntersecting; }, { threshold: 0.6 }); o.observe(board.current);
     const f = (e) => { if (!seen.current || e.repeat || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName) || document.querySelector('[role="dialog"], .ab-stage.play')) return; const c = e.key.toUpperCase(); if (/^[A-Z0-9-]$/.test(c)) giveRef.current(c); };
     window.addEventListener('keydown', f); return () => { o.disconnect(); window.removeEventListener('keydown', f); };
-  }, [game, bind.length > 0]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [game, tab]); // eslint-disable-line react-hooks/exhaustive-deps
   if (game !== 'rs3') return <div className="page"><PageHead title="Action bars" /><Empty icon="bolt" title="Alleen voor RS3">OSRS heeft geen action bars.</Empty></div>;
   if (!bar) return <div className="page ab"><Skel h={620} /></div>;
   const skill = styleSkill(style);
@@ -64,12 +66,13 @@ export default function ActionBars({ query }) {
         <div><h1>{head}</h1><p>{sub}</p>{mine == null && <p>{rsn ? 'Je levels zijn er nog niet, dus dit is een voorbeeld.' : 'Stel je RSN in, dan klopt de bar met jouw levels.'}</p>}</div>
       </BarStage>
       <TwoBars b={b} keys={keys} play={(g, stay) => { set({ group: g }); if (stay) return; window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }} />
-      {!isAuto && <section className="ab-when"><h2 className="h">Wanneer druk je?</h2><p>{n > 1 && !(bar.keys.some((k) => k.name === 'Threads of Fate') && bar.keys.some((k) => k.role === 's')) ? `Kan er meer dan één tegelijk? Druk dan eerst ${order(bar)[0].label}.` : n > 1 ? 'Deze horen bij elkaar: eerst sparen, dan achter elkaar drukken.' : 'De rest van de tijd laat je Revolution zijn werk doen.'}</p>
+      <PageTabs label="Meer over je bar" cur={tab} set={setTab} tabs={[!isAuto && ['when', 'Wanneer druk je', 'Het moment per toets'], ['set', 'In je game', 'Zo zet je hem klaar'], bind.length > 0 && ['keys', 'Toetsen', tip ? tip.good ? 'Liggen handig' : 'Kunnen handiger' : 'Jouw toetsenbord'], ['own', 'Aanpassen', 'Wat je hebt en zelf sleutelen']]} />
+      {tab === 'when' && <section className="ab-when"><h2 className="h">Wanneer druk je?</h2><p>{n > 1 && !(bar.keys.some((k) => k.name === 'Threads of Fate') && bar.keys.some((k) => k.role === 's')) ? `Kan er meer dan één tegelijk? Druk dan eerst ${order(bar)[0].label}.` : n > 1 ? 'Deze horen bij elkaar: eerst sparen, dan achter elkaar drukken.' : 'De rest van de tijd laat je Revolution zijn werk doen.'}</p>
         <ol className={`n${n}`}>{order(bar).map((k) => { const m = moment(k, bar, lantern ? 5 : 3); return <li key={k.name}><div className="hd"><Icon n={k.name} own={own} /><kbd>{keys[k.role]}</kbd><h3>{k.label}</h3></div>
           {(m.pips || m.ad > 0) && <div className="cue">{m.pips && <span title={`${m.pips[1]}`}>{Array.from({ length: m.pips[1] }, (_, i) => <img key={i} src={wikiFile('rs3', m.pips[0])} alt="" referrerPolicy="no-referrer" />)}</span>}{(m.need || m.ad) > 0 && <span className="ad"><i style={{ width: `${m.need || m.ad}%` }} /><b>{`${m.need || m.ad}% adrenaline`}</b></span>}</div>}
           <p className="go"><b>Drukken</b>{m.see}</p><p className="no"><b>Wachten</b>{m.not}</p></li>; })}</ol>
         <Minute sim={self} bar={bar} own={own} keys={keys} /></section>}
-      <section><h2 className="h">Zet hem in je game</h2>
+      {tab === 'set' && <><section><h2 className="h">Zet hem in je game</h2>
         <ol className="ab-set">
           <li><h3>{isAuto ? `Zet Revolution op ${Math.max(1, bar.full.length)} slots` : `Zet Revolution op ${Math.max(1, bar.build.length)} slots`}</h3><p>Sleep de abilities in deze volgorde op je bar. Het aantal slots staat in Combat Settings.</p><p>Zet daar ook aan dat Revolution enhanced en ultimate abilities mag gebruiken. Staat dat uit, dan slaat hij je sterkste klappen over.</p><div className="ab-row">{(isAuto ? bar.full : bar.build).map((x) => <Icon key={x} n={x} own={own} title={shown(x, own)} />)}{!isAuto && <><u />{bar.keys.map((k) => <Icon key={k.name} n={k.name} own={own} title={k.label} />)}</>}{bar.safe.length > 0 && <><u className="sf" />{bar.safe.map((k) => <Icon key={k.name} n={k.name} title={k.name} />)}</>}</div></li>
           <li><h3>Koppel de bar aan je wapen</h3><p>Dat doe je in de Action Bar Settings. Pak je een ander wapen, dan wisselt je bar vanzelf mee.</p><p>Zet daarna het gouden slotje erop, dan sleep je er niets meer af.</p></li>
@@ -78,10 +81,10 @@ export default function ActionBars({ query }) {
       </section>
       {(bar.next || bar.quest.length > 0) && <ul className="ab-next">
         {bar.next && <li><Icon n={bar.next} own={own} /><span><b>{shown(bar.next, own)}</b> {`komt erbij op ${gift}.`}</span><a className="btn" href={href('skills', skill)}>Zo train je het</a></li>}
-        {bar.quest.map((q) => <li key={q.name}><Icon n={q.name} own={own} /><span><b>{shown(q.name, own)}</b> {`krijg je van de quest ${q.quest}.`}</span><a className="btn" href={href('quests', q.quest)}>Bekijk de quest</a></li>)}</ul>}
+        {bar.quest.map((q) => <li key={q.name}><Icon n={q.name} own={own} /><span><b>{shown(q.name, own)}</b> {`krijg je van de quest ${q.quest}.`}</span><a className="btn" href={href('quests', q.quest)}>Bekijk de quest</a></li>)}</ul>}</>}
 
 
-      {bind.length > 0 && <section className="ab-keys"><div><h2 className="h">{wasd ? 'Jouw toetsen, naast WASD' : 'Jouw toetsen'}</h2><p>Klik een ability aan en kies een toets, hier of op je eigen toetsenbord. Ze gelden voor al je styles.</p>
+      {tab === 'keys' && <section className="ab-keys"><div><h2 className="h">{wasd ? 'Jouw toetsen, naast WASD' : 'Jouw toetsen'}</h2><p>Klik een ability aan en kies een toets, hier of op je eigen toetsenbord. Ze gelden voor al je styles.</p>
         {tip && <div className="ab-tip"><p aria-live="polite"><b>{tip.good ? 'Je toetsen liggen handig.' : peek ? 'Zo ligt alles het handigst.' : tip.far.length === 1 ? 'Eén ability kan handiger liggen.' : tip.far.length ? `${tip.far.length} abilities kunnen handiger liggen.` : 'Een paar abilities kunnen beter wisselen.'}</b> {tip.good ? 'Wat je vaak drukt, zit dichtbij.' : 'Wat je vaak drukt of in nood nodig hebt, komt dichtbij. Wat je na elkaar drukt, zit onder een andere vinger.'}</p>
           <div>{!tip.good && <button type="button" className="btn primary" onClick={() => lay(tip.keys)}>Leg ze handig neer</button>}{!tip.good && <button type="button" className="btn" aria-pressed={peek} onClick={() => setPeek(!peek)}>Bekijk eerst</button>}
             {undo && <button type="button" className="btn" onClick={() => { set({ keys: undo.keys || undefined }); setUndo(null); }}>Ongedaan maken</button>}<button type="button" className="btn" disabled={!b.savedKeys} onClick={() => lay(undefined)}>Reset toetsen</button></div></div>}
@@ -92,8 +95,8 @@ export default function ActionBars({ query }) {
       </section>}
 
 
-      <details className="ab-more"><summary><h2 className="h">Alles wat je hebt aan- of uitzetten</h2><span>Klopt er iets niet, of heb je een codex vrijgespeeld?</span></summary><BarWall b={b} auto={isAuto} /></details>
-      <details className="ab-more"><summary><h2 className="h">Zelf sleutelen</h2><span>Voor als je meer wilt drukken. Hoeft niet.</span></summary><Tune b={b} /></details>
+      {tab === 'own' && <><section><h2 className="h">Alles wat je hebt aan- of uitzetten</h2><p>Klopt er iets niet, of heb je een codex vrijgespeeld?</p><BarWall b={b} auto={isAuto} /></section>
+        <section><h2 className="h">Zelf sleutelen</h2><p>Voor als je meer wilt drukken. Hoeft niet.</p><Tune b={b} /></section></>}
       <p className="muted">Levels, damage, kosten en opnames: RuneScape Wiki. De volgorde rekent tick. zelf uit, met gemiddelde damage. Bij AoE gaat hij uit van vijf monsters.</p>
     </div>
   );

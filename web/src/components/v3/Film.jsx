@@ -10,14 +10,15 @@ import { nl, short } from '../../lib/format.js';
 import { Skel } from '../ui.jsx';
 import { fallImg } from './GoalWall.jsx';
 import { hideImg } from './TopNav.jsx';
+const INT = { Low: 'Rustig, weinig klikken.', Moderate: 'Af en toe klikken.', High: 'Druk, je blijft erbij.' };
 
 const hm = (t) => new Date(t).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
 // Eén zin per beeld: wat levert het op, en waarom nu
 function lines(b) {
   if (b.kind === 'boss' && b.first) return ['Je volgende boss', b.reasons[0]];
   if (b.kind === 'boss') return [b.exp ? `Ongeveer ${nl(b.exp)} kills` : 'Kills en drops', `Je vorige reeks: ${nl(b.last)} ${b.last === 1 ? 'kill' : 'kills'}.`];
-  if (b.kind === 'quest') { const u = b.ups || []; return [u.length ? u.slice(0, 2).map((x) => `${x.skill} ${x.from} → ${x.to}`).join(', ') : b.qp ? `${b.qp} ${b.qp === 1 ? 'quest point' : 'quest points'}` : 'Quest', b.part ? 'Een lange quest, je komt een flink eind.' : b.reasons.find((r) => /route|vrij/i.test(r)) || '']; }
-  if (b.gp) return [`+${short(b.gp)} GP`, b.intensity ? `${short(b.profit)} per uur volgens de wiki. Intensiteit: ${b.intensity}.` : `${short(b.profit)} per uur volgens de wiki.`];
+  if (b.kind === 'quest') { const u = b.ups || []; return [u.length ? u.slice(0, 2).map((x) => `${x.skill} ${x.from} naar ${x.to}`).join(', ') : b.qp ? `${b.qp} ${b.qp === 1 ? 'quest point' : 'quest points'}` : 'Quest', b.part ? 'Een lange quest, je komt een flink eind.' : b.reasons.find((r) => /route|vrij/i.test(r)) || '']; }
+  if (b.gp) return [`+${short(b.gp)} gp`, b.intensity ? `${short(b.profit)} per uur volgens de wiki. ${INT[b.intensity] || ''}` : `${short(b.profit)} per uur volgens de wiki.`];
   if (b.kind === 'skill') return [b.method || b.sub || 'Trainen', b.reasons[0] || ''];
   return [b.sub, b.reasons[0] || ''];
 }
@@ -31,7 +32,7 @@ export default function Film({ blocks, ready, done, setDone, time, setTime, time
   const at = blocks.findIndex((b) => !done[b.id]);
   useScene(scenes[Math.max(0, at)] || placeScene('rs3', 'vandaag'));
   const total = blocks.reduce((a, b) => a + b.mins, 0), kills = blocks.find((b) => b.kind === 'boss' && b.exp);
-  const res = [...(kills ? [[`${nl(kills.exp)}`, `keer ${kills.title}, ongeveer`]] : []), ...gains.slice(0, 4).map((g) => [`+${g.to - g.from}`, `${g.skill}${g.to - g.from === 1 ? ' level' : ' levels'}`]), ...(qp ? [[`+${qp}`, qp === 1 ? 'quest point' : 'quest points']] : []), ...(gp >= 1000 ? [[`+${short(gp)}`, 'GP, volgens de wiki']] : [])];
+  const res = [...(kills ? [[`${nl(kills.exp)}`, `keer ${kills.title}, ongeveer`]] : []), ...gains.slice(0, 4).map((g) => [`+${g.to - g.from}`, `${g.skill}${g.to - g.from === 1 ? ' level' : ' levels'}`]), ...(qp ? [[`+${qp}`, qp === 1 ? 'quest point' : 'quest points']] : []), ...(gp >= 1000 ? [[`+${short(gp)}`, 'gp volgens de wiki']] : [])];
   return (
     <div className="page fm">
       <header className="nx-hd"><h1>{ready ? planTitle(blocks.length, now) : 'Even kijken wat bij je past'}</h1></header>

@@ -181,7 +181,7 @@ export default function Progress() {
   const ratio = !c || !c.cur ? null : beat ? c.cur / c.prev : c.prevSoFar > 0 ? c.cur / c.prevSoFar : null;
   const atLbl = c?.past ? 'Toen' : c?.P.kind === 'day' ? 'Gisteren rond nu' : `${c?.P.prevName} tot nu`;
   const ahead = c && c.prevSoFar != null && c.cur != null ? c.cur - c.prevSoFar : null;
-  // GP, gehaalde doelen en (RS3) drops in dezelfde periodes
+  // gp, gehaalde doelen en (RS3) drops in dezelfde periodes
   const extra = useMemo(() => {
     if (!c) return null;
     const now = c.past ? c.P.curEdges[c.P.curEdges.length - 1] - 1 : Date.now();
@@ -218,7 +218,7 @@ export default function Progress() {
               <Tile i={3} label="Play time" cur={c.play.cur} soFar={c.play.soFar} prev={c.play.prev} fmt={dur} at={atLbl} full={c.P.full} vs={c.P.prevName} note="uit je sessies" />
               {extra && <Tile i={4} label="GP gained" cur={extra.gp.cur} soFar={extra.gp.soFar} prev={extra.gp.prev} fmt={gpK} at={atLbl} full={c.P.full} vs={c.P.prevName} note={extra.hasW ? 'uit Wealth' : 'vul je cash in bij Wealth'} />}
               {extra && <Tile i={5} label="Goals reached" cur={extra.done.cur} soFar={extra.done.soFar} prev={extra.done.prev} at={atLbl} full={c.P.full} vs={c.P.prevName} />}
-              {extra?.drops && <Tile i={6} label="Drops" cur={extra.drops.cur.n} soFar={extra.drops.soFar.n} prev={extra.drops.prev.n} at={atLbl} full={c.P.full} vs={c.P.prevName} note={extra.drops.cur.value ? `samen ${K(extra.drops.cur.value)} GP` : "uit je Adventurer's Log"} />}
+              {extra?.drops && <Tile i={6} label="Drops" cur={extra.drops.cur.n} soFar={extra.drops.soFar.n} prev={extra.drops.prev.n} at={atLbl} full={c.P.full} vs={c.P.prevName} note={extra.drops.cur.value ? `samen ${K(extra.drops.cur.value)} gp` : "uit je Adventurer's Log"} />}
             </div>
             {(c.catchUp?.cur || c.catchUp?.prev) && <CatchUpNote c={c} />}
 

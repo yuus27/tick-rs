@@ -3,6 +3,12 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.51.0', title: 'Je weg naar je volgende boss', items: [
+    { icon: 'sword', text: 'Je weg naar je volgende boss staat nu op Gear, Money en Skills: wat je koopt, hoe je dat betaalt, wat je daarna traint en of je de boss aankunt.', to: '#/gear' },
+    { icon: 'shield', text: 'Gear zet vooraan wat je nu kunt kopen en laat per stuk zien hoeveel het oplevert.', to: '#/gear' },
+    { icon: 'coins', text: 'Money begint met dezelfde methode als je Overview, en zegt hoe snel je een upgrade hebt terugverdiend.', to: '#/money' },
+    { icon: 'chart', text: 'Skills zegt bovenaan wat je nu het beste kunt trainen, en waarom.', to: '#/skills' },
+  ] },
   { v: '0.50.0', title: 'Overal hetzelfde advies', items: [
     { icon: 'spark', text: 'tick. kiest nu op elke pagina dezelfde volgende stap. Hij weegt wat een stap opent, hoelang hij duurt, of hij bij je goals past en hoe jij speelt.', to: '#/' },
     { icon: 'quest', text: 'Quest route heeft een nieuwe volgorde: Beste voor jou. Die telt ook mee welke quests en bosses een quest opent.', to: '#/questroute' },

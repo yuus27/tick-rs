@@ -3,6 +3,14 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.52.0', title: 'Alles in dezelfde stijl', items: [
+    { icon: 'chart', text: 'GE-terminal is vernieuwd: één item groot in beeld met je winst, de grafiek en alle cijfers. Klik op een rij en dat item komt bovenaan.', to: '#/ge' },
+    { icon: 'star', text: 'Skills laat elke skill zien op zijn eigen plek in de game, met je level en hoe je hem nu het beste traint.', to: '#/skills' },
+    { icon: 'home', text: 'House planner en Action bars hebben tabbladen. Alles zit er nog in, maar je hoeft veel minder te scrollen.', to: '#/house' },
+    { icon: 'spark', text: 'Vraag je Claude of ChatGPT wat je moet doen, dan krijgt hij dezelfde volgorde en dezelfde weg naar je volgende boss als je in tick. ziet.', to: '#/settings' },
+    { icon: 'book', text: 'Teksten zijn duidelijker. Market radar legt nu in gewone taal uit wat er met een prijs gebeurt.', to: '#/market' },
+    { icon: 'check', text: 'Opgelost: PvM telde maar zes van je verslagen bosses, en Progress telde meer quests dan de Quests-pagina.', to: '#/pvm' },
+  ] },
   { v: '0.51.0', title: 'Je weg naar je volgende boss', items: [
     { icon: 'sword', text: 'Je weg naar je volgende boss staat nu op Gear, Money en Skills: wat je koopt, hoe je dat betaalt, wat je daarna traint en of je de boss aankunt.', to: '#/gear' },
     { icon: 'shield', text: 'Gear zet vooraan wat je nu kunt kopen en laat per stuk zien hoeveel het oplevert.', to: '#/gear' },

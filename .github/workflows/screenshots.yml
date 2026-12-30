@@ -31,6 +31,8 @@ jobs:
           node server/index.js > /tmp/server.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:5177/api/health && break; sleep 1; done
       - run: node docs/screenshots.mjs
+        env:
+          TICK_RSN: ${{ secrets.TICK_RSN }}
       - name: Server-log bij fouten
         if: failure()
         run: tail -50 /tmp/server.log

@@ -4,7 +4,9 @@ import { chromium } from 'playwright';
 import fs from 'node:fs/promises';
 
 const BASE = process.env.TICK_URL || 'http://127.0.0.1:5177';
-const RSN = process.env.TICK_RSN || 'YuuS_27';
+const RSN = process.env.TICK_RSN;
+// De naam staat bewust niet in de repo. Zonder TICK_RSN (repo-secret) blijven de huidige screenshots gewoon staan.
+if (!RSN) { console.log('Geen TICK_RSN ingesteld, screenshots overgeslagen.'); process.exit(0); }
 const OUT = 'docs/screenshots';
 const NAME_RE = new RegExp(RSN.replace(/[_ ]/g, '[ _]'), 'gi');
 

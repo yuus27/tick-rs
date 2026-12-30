@@ -3,6 +3,12 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.50.0', title: 'Overal hetzelfde advies', items: [
+    { icon: 'spark', text: 'tick. kiest nu op elke pagina dezelfde volgende stap. Hij weegt wat een stap opent, hoelang hij duurt, of hij bij je goals past en hoe jij speelt.', to: '#/' },
+    { icon: 'quest', text: 'Quest route heeft een nieuwe volgorde: Beste voor jou. Die telt ook mee welke quests en bosses een quest opent.', to: '#/questroute' },
+    { icon: 'sword', text: 'Je volgende boss is er nu een die je echt aankunt. Play now stelt ook geen bosses meer voor die nog te zwaar zijn.', to: '#/bosses' },
+    { icon: 'check', text: 'Opgelost: Overview zei soms dat je levels miste voor een quest, terwijl je die levels juist als beloning krijgt.', to: '#/' },
+  ] },
   { v: '0.49.1', title: 'Precies weten wanneer je drukt', items: [
     { icon: 'sword', text: 'Action bars zoekt nu de sterkste bar met hooguit drie toetsen. Je kiest zelf hoeveel je wilt drukken, en niets drukken kan ook.', to: '#/bars' },
     { icon: 'clock', text: 'Per toets zie je het exacte moment: wat er op je scherm staat, wanneer je juist wacht, en hoe twee minuten eruitzien.', to: '#/bars' },

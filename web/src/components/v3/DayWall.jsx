@@ -1,4 +1,5 @@
 // Progress zonder metingen (RS3): wat je op je laatste speeldag deed en hoe ver je in totaal bent. Komt uit je Adventurer's Log.
+import { countsAsQuest } from '../../lib/questroute.js';
 import { useMemo } from 'react';
 import { useApp, acctKey } from '../../lib/store.jsx';
 import { useAsync } from '../../lib/api.js';
@@ -24,7 +25,7 @@ export default function DayWall({ bare = false }) {
   const im = (n) => quests.data?.quests?.find((q) => q.n === n)?.im || null, q0 = d?.quests.find((n) => im(n));
   useScene(bare ? null : q0 ? questScene(q0, wikiFile('rs3', im(q0))) : d?.kills[0]?.boss ? bossScene(d.kills[0].boss) : d?.ups[0] ? skillScene(d.ups[0][0]) : placeScene('rs3', 'vandaag'));
   const tiles = d ? [...d.quests.map((n) => ({ k: `q${n}`, t: n, s: 'Quest uitgespeeld', img: im(n) ? wikiFile('rs3', im(n)) : '/api/art/rs3-avontuur', to: href('quests', n) })), ...d.kills.filter((x) => x.boss).slice(0, 4).map((x) => ({ k: `b${x.name}`, t: x.name, s: x.n > 1 ? `${x.n} keer verslagen` : 'Verslagen', img: bossScene(x.boss).img, fig: `/api/art/rs3-boss-${x.boss}`, to: href('bosses', x.boss) })), ...d.drops.slice(0, 4).map((n) => ({ k: `d${n}`, t: n, s: 'Als drop gekregen', item: n, to: href('wiki', n) }))].slice(0, 9) : [];
-  const sk = player.data?.skills || [], qs = quests.data?.quests || [], done = questMap && Object.keys(questMap).length ? qs.filter((q) => questStatus(questMap, q.n) === 'done').length : null;
+  const sk = player.data?.skills || [], qs = quests.data?.quests || [], done = questMap && Object.keys(questMap).length ? qs.filter(countsAsQuest).filter((q) => questStatus(questMap, q.n) === 'done').length : null;
   const now = d && new Date(d.t).toDateString() === new Date().toDateString(), day = d && new Date(d.t).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long' }), good = tiles.length + (d?.ups.length || 0) >= 4;
   const best = [...sk].filter((s) => s.name !== 'Overall').sort((a, b) => (b.xp || 0) - (a.xp || 0)).slice(0, 5);
   return (

@@ -95,3 +95,6 @@ export function planRoute(quests, { skills, qp, statusOf, mode = 'slim', count =
   const gains = Object.entries(st.lv).map(([skill, to]) => ({ skill, from: begin[skill] ?? 1, to })).filter((g) => g.to > g.from).sort((a, b) => (b.to - b.from) - (a.to - a.from));
   return { route, missing, gains, hours: route.reduce((a, q) => a + questHours(q.len), 0), levels: gains.reduce((a, g) => a + g.to - g.from, 0), xp: route.reduce((a, q) => a + Object.values(q.xp).reduce((x, y) => x + y, 0), 0), qp: [qp0, st.qp], ready: readyNow.length, open: open.length };
 }
+
+// Wat meetelt als losse quest. Elke pagina die telt gebruikt dit, dan zien ze allemaal hetzelfde getal.
+export const countsAsQuest = (q) => !q.se && !q.n.includes('/');

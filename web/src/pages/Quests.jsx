@@ -1,3 +1,4 @@
+import { countsAsQuest } from '../lib/questroute.js';
 import { useBack } from '../lib/scroll.js';
 import { useMemo, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
@@ -40,7 +41,7 @@ export default function Quests() {
   const { plan, data } = useQuestPlan(null, on);
   const [asList, setAsList] = useBack('Quests.asList', false);
   if (on && plan && !asList) {
-    const all = data.data.quests.filter((q) => !q.se && !q.n.includes('/'));
+    const all = data.data.quests.filter(countsAsQuest);
     return <QuestWall plan={plan} quests={data.data.quests} done={all.filter((q) => questStatus(questMap, q.n) === 'done').length} total={all.length} list={() => setAsList(true)} />;
   }
   return <QuestList back={on && plan ? () => setAsList(false) : null} />;

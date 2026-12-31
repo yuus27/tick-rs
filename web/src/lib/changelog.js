@@ -3,6 +3,14 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.57.0', title: 'Old School is nu net zo compleet als RS3', items: [
+    { icon: 'home', text: 'Speel je OSRS? Alles heeft nu hetzelfde ontwerp als RS3, met een quest helper, Quest route, trainingsadvies en calculators.', to: '#/' },
+    { icon: 'sword', text: 'Boss ladder en Boss prep voor 68 bosses: ben je er klaar voor, welke gear, wat neem je mee en je collection log.', to: '#/bosses' },
+    { icon: 'shield', text: 'Gear rekent je DPS uit tegen elke boss en zegt welke upgrade het meeste oplevert voor je geld.', to: '#/gear' },
+    { icon: 'star', text: 'Nieuw: Combat Achievements, met wat je nu kunt pakken. En Diaries laat zien welke beloning het dichtst bij is.', to: '#/combat' },
+    { icon: 'map', text: 'Plak een OSRS-clue in Clues en je krijgt de plek, het antwoord en de items. Ook het strange device werkt.', to: '#/clues' },
+    { icon: 'search', text: 'Ask tick. kent nu ook Old School: je bosses, quests, gear, Slayer masters en de OSRS-wiki.', to: '#/ask' },
+  ] },
   { v: '0.56.0', title: 'Sneller, en slimmer als hij het niet weet', items: [
     { icon: 'bolt', text: 'Money making, Play now, Goals, Gear, Overview en vier andere pagina\'s bevroren even bij elk bezoek. Dat is weg: ze openen nu tot 25 keer sneller.', to: '#/money' },
     { icon: 'search', text: 'Ask tick. merkt nu zelf dat zijn antwoord niet over jouw onderwerp gaat, en leest dan de wiki. Vraag maar eens waar je yew trees vindt.', to: '#/ask' },

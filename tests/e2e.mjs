@@ -5,10 +5,11 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs/promises';
 import { ACCOUNTS, DATA } from './fixtures/accounts.mjs';
+import { OSRS_DATA } from './fixtures/osrs.mjs';
 
 const BASE = process.env.TICK_URL || 'http://localhost:5177';
-const ROUTES = ['', 'cape', 'lodestones', 'bosses', 'bosses/hermod', 'bosses/kq', 'bosses/collection', 'patch', 'titles', 'map?x=3228&y=3148&t=Mijn', 'progress', 'play', 'path', 'radar', 'ge', 'market', 'wealth', 'quests', "quests/Cook's Assistant", 'skills', 'skills/Mining', 'skills/Attack', 'wiki', 'wiki/Abyssal whip', 'map', 'money', 'pvm', 'gear', 'diaries', 'goals', 'sessions', 'tools', 'settings', 'diag', 'invention', 'archaeology', 'clues', 'questroute', 'wrapped', 'bars', 'house', 'ask', 'ask?q=Kan%20ik%20Nex%20aan'];
-const SKIP = { rs3: ['diaries'], osrs: ['bars', 'house', 'cape', 'lodestones', 'questroute', 'bosses', 'bosses/hermod', 'bosses/kq', 'bosses/collection', 'patch', 'titles'] };
+const ROUTES = ['', 'cape', 'lodestones', 'bosses', 'bosses/hermod', 'bosses/kq', 'bosses/collection', 'patch', 'titles', 'map?x=3228&y=3148&t=Mijn', 'progress', 'play', 'path', 'radar', 'ge', 'market', 'wealth', 'quests', "quests/Cook's Assistant", 'skills', 'skills/Mining', 'skills/Attack', 'wiki', 'wiki/Abyssal whip', 'map', 'money', 'pvm', 'gear', 'diaries', 'goals', 'sessions', 'tools', 'settings', 'diag', 'invention', 'archaeology', 'clues', 'questroute', 'wrapped', 'bars', 'house', 'ask', 'ask?q=Kan%20ik%20Nex%20aan', 'combat', 'bosses/vorkath'];
+const SKIP = { rs3: ['diaries', 'combat', 'bosses/vorkath'], osrs: ['bars', 'house', 'cape', 'lodestones', 'bosses/hermod', 'patch', 'titles'] };
 const failures = [];
 const fail = (where, msg) => { failures.push(`${where}: ${msg}`); console.log(`  ✗ ${where}: ${msg}`); };
 
@@ -167,6 +168,7 @@ async function pages(browser, game, mobile, look) {
   // Geen echte afbeeldingen of externe verzoeken in de test
   await pg.route('**/*', (route) => {
     const u = route.request().url();
+    const data = u.match(/\/api\/osrs\/data\/(\w+)/)?.[1]; if (data && OSRS_DATA[data]) return route.fulfill({ json: OSRS_DATA[data] });
     if (u.includes('/images/') || !u.startsWith(BASE)) return route.fulfill({ status: 404, body: '' });
     return route.continue();
   });
@@ -192,6 +194,13 @@ async function pages(browser, game, mobile, look) {
       const sw = await pg.evaluate(() => document.documentElement.scrollWidth);
       if (sw > 392) fail(`${where} #/${r}`, `horizontaal scrollen (${sw}px breed)`);
     }
+  }
+  // OSRS: een clue plakken geeft het antwoord, en Ask tick. kent de bosses van Old School
+  if (game === 'osrs' && !look) {
+    current = 'clues'; await pg.goto(`${BASE}/#/clues`); await pg.fill('.cd textarea', 'TEST ANAGRAM');
+    await pg.waitForSelector('text=Antwoord: 7', { timeout: 8000 }).catch(() => fail(`${where} #/clues`, 'geeft geen antwoord op een clue'));
+    current = 'ask'; await pg.goto(`${BASE}/#/ask?q=${encodeURIComponent('Hoe versla ik Vorkath?')}`);
+    await pg.waitForSelector('text=Zo versla je Vorkath', { timeout: 15000 }).catch(() => fail(`${where} #/ask`, 'kent Vorkath niet'));
   }
   // RS3: ook het Necromancy-tabblad van de Gear-pagina
   if (game === 'rs3') {

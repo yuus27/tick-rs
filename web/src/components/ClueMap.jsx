@@ -1,4 +1,5 @@
 // Kleine wereldkaart binnen een pagina (clues, quests, bosses, skill guides): plekken, kompaslijnen, scan-cirkels, en klikken om aan te geven waar je staat.
+import { curGame } from '../lib/games.js';
 import { useEffect, useRef, useState } from 'react';
 import L from '../lib/leafletGlobal.js';
 import 'leaflet/dist/leaflet.css';
@@ -16,7 +17,7 @@ const dot = (color, size, ring) => L.divIcon({ className: '', iconSize: [size, s
 
 // points: [{ x, y, label, color, size, strong }] · rays: [{ x, y, angle, spread, color }] · rings: [{ x, y, r, color }]
 // me: [{ x, y, label }] (waar je stond) · onPick(x, y): klik op de kaart · fitKey: verandert → opnieuw inzoomen op de punten
-export default function ClueMap({ points = [], rays = [], rings = [], me = [], onPick, mapId = -1, plane = 0, height = 360, fitKey, focus, onPoint, game = 'rs3', links = [], bare = false, pad = 0.15 }) {
+export default function ClueMap({ points = [], rays = [], rings = [], me = [], onPick, mapId = -1, plane = 0, height = 360, fitKey, focus, onPoint, game = curGame(), links = [], bare = false, pad = 0.15 }) {
   const el = useRef(null);
   const mapRef = useRef(null);
   const layer = useRef(null);

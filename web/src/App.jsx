@@ -62,6 +62,7 @@ const PAGES = {
   Invention: () => import('./pages/Invention.jsx').catch(reloadOnce),
   Archaeology: () => import('./pages/Archaeology.jsx').catch(reloadOnce),
   Clues: () => import('./pages/Clues.jsx').catch(reloadOnce),
+  Combat: () => import('./components/v3/Combat.jsx').catch(reloadOnce),
   Lodestones: () => import('./pages/Lodestones.jsx').catch(reloadOnce),
   House: () => import('./pages/House.jsx').catch(reloadOnce),
   ActionBars: () => import('./pages/ActionBars.jsx').catch(reloadOnce),
@@ -101,6 +102,7 @@ const Pathway = lazy(PAGES.Pathway);
 const Invention = lazy(PAGES.Invention);
 const Archaeology = lazy(PAGES.Archaeology);
 const Clues = lazy(PAGES.Clues);
+const Combat = lazy(PAGES.Combat);
 const Lodestones = lazy(PAGES.Lodestones);
 const ActionBars = lazy(PAGES.ActionBars);
 const House = lazy(PAGES.House);
@@ -157,6 +159,7 @@ function View({ route }) {
     case 'invention': return <Invention />;
     case 'archaeology': return <Archaeology />;
     case 'clues': return <Clues />;
+    case 'combat': return <Combat />;
     case 'questroute': return <QuestRoute />;
     case 'lodestones': return <Lodestones />;
     case 'bosses': return <Bosses boss={b} />;
@@ -166,12 +169,12 @@ function View({ route }) {
     case 'titles': return <Titles />;
     case 'cape': return un ? <Cape /> : <Diaries />;
     case 'wrapped': return <Wrapped />;
-    case 'ask': return game === 'rs3' ? <Ask query={route.query} /> : <Dashboard />;
+    case 'ask': return <Ask query={route.query} />;
     default: return <div className="page"><div className="card"><ErrorBox error={new Error('Pagina bestaat niet')} /></div></div>;
   }
 }
 
-const WIDE = ['ask', 'wrapped', 'sessions', 'titles', 'goals', 'play', 'progress', 'gear', 'pvm', 'quests', 'money', 'wealth', 'radar', 'path', 'clues', 'diaries', 'cape', 'lodestones', 'bars', 'house', 'questroute', 'archaeology', 'invention'];
+const WIDE = ['ask', 'wrapped', 'sessions', 'titles', 'goals', 'play', 'progress', 'gear', 'pvm', 'quests', 'money', 'wealth', 'radar', 'path', 'clues', 'combat', 'diaries', 'cape', 'lodestones', 'bars', 'house', 'questroute', 'archaeology', 'invention'];
 
 export default function App() {
   const { ready, cfg, game, toasts, settings, dismissToast, update } = useApp();

@@ -450,6 +450,7 @@ app.get('/api/:game/player/:name', wrap(async (req, res) => {
       if (v.achievement_diaries && typeof v.achievement_diaries === 'object') out.diaries = v.achievement_diaries;
       // Collection log (item-ID's) als de speler dat in de WikiSync-plugin aan heeft staan
       if (Array.isArray(v.collection_log) && v.collection_log.length) out.collectionLog = v.collection_log;
+      if (Array.isArray(v.combat_achievements)) out.combatTasks = v.combat_achievements;
     }
   } else {
     const [hs, sync, rm, rq] = await Promise.all([

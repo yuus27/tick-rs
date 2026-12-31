@@ -1,11 +1,11 @@
 // Goals, Play now en Progress in het nieuwe ontwerp (RS3): welke plek hoort erbij, en wat is de conclusie? Puur rekenwerk.
 import { curGame } from './games.js';
-import { RS3_BOSSES, bossName } from './bosses.js';
+import { bossesOf, bossName } from './bosses.js';
 import { skillScene, bossScene, questScene, placeScene } from './world.js';
 import { SKILL_PLACES } from './places.js';
 
 const H = 36e5;
-export const bossFromTitle = (t) => { const s = String(t || '').toLowerCase(); return RS3_BOSSES.find((b) => s.includes(bossName(b).toLowerCase())) || null; };
+export const bossFromTitle = (t) => { const s = String(t || '').toLowerCase(); return bossesOf().find((b) => s.includes(bossName(b).toLowerCase())) || null; };
 
 // Beeld van een goal. questImg = de url van het quest-plaatje, als die er is
 export function goalScene(g, questImg = null) {

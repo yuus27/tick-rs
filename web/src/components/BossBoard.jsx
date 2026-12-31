@@ -1,5 +1,6 @@
 // De bossladder: alleen wat jij echt aankunt staat vooraan. Daarna de kortste weg naar een nieuwe boss, waar je nog te zwak voor bent
 // en (achter een klik) waar je nog niet in mag. Het oordeel komt uit lib/bossboard.js, hetzelfde als op de bosspagina.
+import { curGame } from '../lib/games.js';
 import { useMemo } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { useBack } from '../lib/scroll.js';
@@ -13,11 +14,11 @@ import { ErrorBox, Skel } from './ui.jsx';
 import { pic } from '../lib/pic.js';
 
 const hide = (e) => { e.currentTarget.style.visibility = 'hidden'; };
-const art = (b) => `/api/art/rs3-boss-${b.key}`;
+const art = (b) => `/api/art/${curGame()}-boss-${b.key}`;
 const LABEL = { now: 'Dit kun je aan', tight: 'Kan, maar krap', later: 'Nog niet sterk genoeg', locked: 'Je mag nog niet naar binnen', done: 'Verslagen' };
 const TONE = { now: 'up', tight: 'acc', later: 'down', locked: 'down', done: 'up' };
-const tierOf = (y) => y.r?.rec?.weapon || y.r?.rec?.armour || 0;
-const GROUPS = [['Tot tier 70', 0, 79], ['Vanaf tier 80', 80, 89], ['Vanaf tier 90', 90, 999]];
+const tierOf = (y) => (y.x.b.o ? y.x.b.t : y.r?.rec?.weapon || y.r?.rec?.armour || 0);
+const GROUPS = [['Tot tier 70', 0, 79], ['Vanaf tier 80', 80, 89], ['Vanaf tier 90', 90, 999]], OLD_GROUPS = [['Voor beginners', 0, 0], ['Mid game', 1, 1], ['Late game', 2, 2], ['Endgame', 3, 9]];
 
 function label(g, { x, a }) {
   if (x.b.need && a?.ask.some((r) => r.id === 'need')) return x.b.need;
@@ -63,7 +64,7 @@ function Detail({ y, g, levels, addGoal, value }) {
         {rec.weapon > 0 && w != null && <Meter label={d.weaponTier == null ? 'Weapon dat je kunt dragen' : 'Weapon'} have={w} need={rec.weapon} max={100} fmt={tier} />}
         {rec.armour > 0 && m != null && <Meter label={d.armourTier == null ? 'Armour die je kunt dragen' : 'Armour'} have={m} need={rec.armour} max={100} fmt={tier} />}
         {rec.prayer > 0 && <Meter label="Prayer" have={levels.Prayer ?? 1} need={rec.prayer} max={99} />}
-        {hit?.big && <Meter label="Zwaarste klap" have={hit.big.v} max={hit.lp} fmt={nl} tone={hit.big.v >= hit.lp ? 'down' : hit.big.v >= hit.lp * 0.7 ? 'acc' : 'up'} note={hit.big.v >= hit.lp ? `Zonder de juiste prayer ben je in één klap dood. Je hebt ${nl(hit.lp)} life points.` : `Je hebt ${nl(hit.lp)} life points.`} />}
+        {hit?.big && <Meter label="Zwaarste klap" have={hit.big.v} max={hit.lp} fmt={nl} tone={hit.big.v >= hit.lp ? 'down' : hit.big.v >= hit.lp * 0.7 ? 'acc' : 'up'} note={hit.big.v >= hit.lp ? `Zonder de juiste prayer ben je in één klap dood. Je hebt ${nl(hit.lp)} ${b.o ? 'hitpoints' : 'life points'}.` : `Je hebt ${nl(hit.lp)} ${b.o ? 'hitpoints' : 'life points'}.`} />}
       </div>}
       {ev != null && <p className="muted">Gemiddeld {short(ev)} gp per kill</p>}
       <div className="row wrap" style={{ gap: 8 }}><a className="btn primary" href={href('bosses', b.key)}>Open Boss prep</a>{g !== 'done' && <button type="button" className="btn" onClick={() => addGoal(x, a)}>Zet als goal</button>}</div>
@@ -80,15 +81,15 @@ export default function BossBoard({ bosses, addGoal }) {
   const all = Object.entries(board).flatMap(([g, l]) => l.map((y) => ({ g, y }))), can = [...board.now.map((y) => ({ g: 'now', y })), ...board.tight.map((y) => ({ g: 'tight', y }))];
   const cur = all.find((r) => r.y.x.b.key === sel) || (next && all.find((r) => r.y.x === next.x)) || can[0] || all[0];
   const pick = (y) => { setSel(y.x.b.key); if (window.innerWidth < 1100) requestAnimationFrame(() => document.querySelector('.bb-det')?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })); };
-  const noGear = !prep.owned.size && !prep.gearError, cash = wealth?.[`rs3:${String(rsn || '').trim().toLowerCase()}`]?.cash;
+  const old = curGame() === 'osrs', noGear = !prep.owned.size && !prep.gearError, cash = wealth?.[`${curGame()}:${String(rsn || '').trim().toLowerCase()}`]?.cash;
   const Name = ({ y, sub }) => <button type="button" aria-pressed={cur.y === y} onClick={() => pick(y)}>{bossName(y.x.b)}{sub && <span> {sub}</span>}</button>;
   return (
     <>
       <header className="bb-top">
         <div>
           <h1>{can.length ? board.now.length ? 'Deze bosses kun je echt aan' : 'Deze bosses kunnen, maar het wordt krap' : board.done.length ? 'Je volgende boss vraagt nog training' : 'Nog even trainen voor je eerste boss'}</h1>
-          <p>tick. vergelijkt je levels, gear, Prayer, quests en life points met wat de wiki aanraadt.{noGear ? ' Je hebt nog geen gear afgevinkt, dus tick. kijkt nu alleen of je hem kunt dragen.' : ''}</p>
-          <div className="row wrap" style={{ gap: 10, marginTop: 16 }}><a className="btn" href={href('bosses', 'collection')}>Je boss collection</a>{noGear && <a className="btn" href={href('gear')}>Vink je gear af</a>}</div>
+          <p>{old ? 'tick. vergelijkt je levels, Prayer, quests en hitpoints met wat een boss vraagt.' : 'tick. vergelijkt je levels, gear, Prayer, quests en life points met wat de wiki aanraadt.'}{noGear && !old ? ' Je hebt nog geen gear afgevinkt, dus tick. kijkt nu alleen of je hem kunt dragen.' : ''}</p>
+          <div className="row wrap" style={{ gap: 10, marginTop: 16 }}><a className="btn" href={href('bosses', 'collection')}>Je boss collection</a>{noGear && !old && <a className="btn" href={href('gear')}>Vink je gear af</a>}</div>
         </div>
         <p className="bb-count"><b>{board.done.length}</b> van {plan.list.length} verslagen</p>
       </header>
@@ -100,9 +101,9 @@ export default function BossBoard({ bosses, addGoal }) {
           {steps.length > 0 && <section className="col" style={{ gap: 12 }}><h2 className="h">Wat opent voor jou de volgende boss?</h2>
             <ol className="bb-steps">{steps.map((s) => { const y = s.list[0], gp = gearCost(y.r?.items, s.gear, y.r?.style || STYLES[0]), l = needText(y); return (
               <li key={s.key}><button type="button" aria-pressed={cur.y === y} onClick={() => pick(y)}><h3>{stepName(s)}</h3><p>{l.slice(0, 4).join(', ')}{l.length > 4 ? ` en ${l.length - 4} meer` : ''}</p>{s.xp > 0 && <p>Nog <b>{nl(Math.round(s.xp / 1000) * 1000 || Math.round(s.xp))} XP</b></p>}
-                {gp != null ? <p>Gear vanaf <b>{short(gp)} gp</b>{cash > 0 && gp > cash ? ', meer dan je cash' : ''}</p> : !s.gear.weapon && !s.gear.armour && !noGear && !y.x.b.skill && <p>Je gear is al goed</p>}<img src={art(y.x.b)} alt="" loading="lazy" onError={hide} /></button></li>); })}</ol></section>}
+                {gp != null ? <p>Gear vanaf <b>{short(gp)} gp</b>{cash > 0 && gp > cash ? ', meer dan je cash' : ''}</p> : !old && !s.gear.weapon && !s.gear.armour && !noGear && !y.x.b.skill && <p>Je gear is al goed</p>}<img src={art(y.x.b)} alt="" loading="lazy" onError={hide} /></button></li>); })}</ol></section>}
           {board.later.length > 0 && <section className="col" style={{ gap: 12 }}><h2 className="h">Hier ben je nog niet sterk genoeg voor</h2>
-            {GROUPS.map(([t, lo, hi]) => { const l = board.later.filter((y) => !y.x.b.skill && tierOf(y) >= lo && tierOf(y) <= hi); return l.length > 0 && <div key={t} className="bb-row"><h3>{t}</h3><div className="bb-names">{l.map((y) => <Name key={y.x.b.key} y={y} />)}</div></div>; })}
+            {(curGame() === 'osrs' ? OLD_GROUPS : GROUPS).map(([t, lo, hi]) => { const l = board.later.filter((y) => !y.x.b.skill && tierOf(y) >= lo && tierOf(y) <= hi); return l.length > 0 && <div key={t} className="bb-row"><h3>{t}</h3><div className="bb-names">{l.map((y) => <Name key={y.x.b.key} y={y} />)}</div></div>; })}
             {board.later.some((y) => y.x.b.skill) && <div className="bb-row"><h3>Skilling bosses</h3><div className="bb-names">{board.later.filter((y) => y.x.b.skill).map((y) => <Name key={y.x.b.key} y={y} />)}</div></div>}
           </section>}
           {board.locked.length > 0 && <details className="bb-more"><summary>{board.locked.length === 1 ? 'Toon ook de boss waar je nog niet in mag' : `Toon ook de ${board.locked.length} bosses waar je nog niet in mag`}</summary><div className="bb-names">{board.locked.map((y) => { const l = y.x.miss; return <Name key={y.x.b.key} y={y} sub={`${l.slice(0, 2).join(', ')}${l.length > 2 ? ' en meer' : ''}`} />; })}</div></details>}

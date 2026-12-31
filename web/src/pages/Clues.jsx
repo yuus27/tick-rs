@@ -8,15 +8,15 @@ import { isV3 } from '../lib/places.js';
 import { useAsync } from '../lib/api.js';
 import { showMap } from '../lib/minimap.js';
 import { teleportsOf } from '../lib/map.js';
-import { rs3Data } from '../lib/rs3cost.js';
+import { gameData } from '../lib/rs3cost.js';
 import {
   searchClues, parseCoords, coordToTile, fmtCoords, mapImage, compassSpots, rankCompass, decideCompass, nextLodestone, COMPASS_TOL, COMPASS_SETS, dirName,
   scanAreas, filterScan,
 } from '../lib/clues.js';
 import ClueMap from '../components/ClueMap.jsx';
-import { PageHead, SkelRows, ErrorBox, Empty, Icon } from '../components/ui.jsx';
+import { PageHead, SkelRows, ErrorBox, Icon } from '../components/ui.jsx';
 
-const TYPES = { anagram: 'Anagram', cryptic: 'Cryptic', emote: 'Emote', coordinate: 'Coördinaat', compass: 'Kompas', scan: 'Scan', map: 'Map', simple: 'Simpel' };
+const TYPES = { anagram: 'Anagram', cryptic: 'Cryptic', emote: 'Emote', coordinate: 'Coördinaat', compass: 'Kompas', scan: 'Scan', map: 'Map', simple: 'Simpel', cipher: 'Cipher', music: 'Music', hot: 'Hot Cold' };
 const TABS = [
   ['coord', 'Coördinaten', 'Graden en minuten'],
   ['map', 'Map', 'Een getekende kaart'],
@@ -24,7 +24,7 @@ const TABS = [
   ['scan', 'Scan', 'Elite en master'],
   ['text', 'Tekst', 'Anagram, cryptic, emote'],
 ];
-const DIFF_ORDER = ['easy', 'medium', 'hard', 'elite', 'master'];
+const DIFF_ORDER = ['beginner', 'easy', 'medium', 'hard', 'elite', 'master'];
 const loadTab = () => { try { return localStorage.getItem('tick.cluetab') || 'coord'; } catch { return 'coord'; } };
 
 // Eén oplossing: waar, wat, eisen, reizen en de knop naar de grote kaart
@@ -42,6 +42,8 @@ function ClueCard({ c, extra, best, title }) {
       {c.so && c.so !== c.lo && <span><span className="dim">Oplossing: </span>{c.so}</span>}
       {title && c.lo && c.lo !== title && <span className="small"><span className="dim">Waar: </span>{c.lo}</span>}
       {!title && c.lo && c.c && c.c !== c.lo && <span className="small dim">{c.c}</span>}
+      {c.an && <span><span className="dim">Antwoord: </span><b>{c.an}</b></span>}
+      {c.fi && <span className="small"><span className="dim">Je moet eerst verslaan: </span>{c.fi}</span>}
       {c.rq && c.rq !== 'None' && <span className="small"><span className="dim">Nodig: </span>{c.rq}</span>}
       {c.tv && <span className="small"><span className="dim">Zo kom je er: </span>{c.tv.replace(/^\*\s*/, '').replace(/\s*\*\s*/g, ' · ')}</span>}
       {c.x != null && <span className="small dim mono">x {c.x}, y {c.y}{c.p ? `, verdieping ${c.p}` : ''}</span>}
@@ -358,19 +360,18 @@ function TextTab({ clues }) {
 
 export default function Clues() {
   const { game, cfg, settings } = useApp();
-  const on = game === 'rs3';
-  const data = useAsync(() => (on ? rs3Data('clues') : Promise.resolve(null)), [on]);
-  const [tab, setTabState] = useState(loadTab);
+  const old = game === 'osrs', tabs = old ? TABS.filter(([k]) => ['coord', 'map', 'text'].includes(k)) : TABS;
+  const data = useAsync(() => gameData('clues', game), [game]);
+  const [saved, setTabState] = useState(loadTab), tab = tabs.some(([k]) => k === saved) ? saved : 'coord';
   const setTab = (t) => { setTabState(t); try { localStorage.setItem('tick.cluetab', t); } catch { /* geen opslag */ } };
 
-  if (!on) return <div className="page"><PageHead eyebrow={<span>{cfg.label}</span>} title="Clue helper" /><Empty icon="info" title="Nu alleen voor RS3">De clue-hulp gebruikt de clue-data van de RS3-wiki. Schakel bovenaan naar RS3.</Empty></div>;
   const clues = data.data?.clues || [];
   if (isV3(settings)) return data.error ? <div className="page"><ErrorBox error={data.error} onRetry={data.reload} /></div> : !data.data ? <div className="page"><SkelRows n={4} h={90} /></div> : <ClueDesk clues={clues} />;
   return (
     <div className="page col" style={{ gap: 18 }}>
       <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">{data.data ? `${clues.length} clue-stappen` : 'treasure trails'}</span></>} title="Clue helper" sub="Kies wat voor clue je hebt" />
       <div className="tk-cluetabs" role="tablist">
-        {TABS.map(([k, t, s]) => (
+        {tabs.map(([k, t, s]) => (
           <button key={k} role="tab" aria-selected={tab === k} className={`tk-cluetab ${tab === k ? 'on' : ''}`} onClick={() => setTab(k)}>
             <b>{t}</b><span>{s}</span>
           </button>

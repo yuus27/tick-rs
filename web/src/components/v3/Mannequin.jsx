@@ -1,4 +1,5 @@
 // Gear (RS3, nieuw ontwerp): je personage met je set aan. Klik op een stuk en zie de volgende stap.
+import { curGame } from '../../lib/games.js';
 import { useBack } from '../../lib/scroll.js';
 import { useEffect, useMemo, useState } from 'react';
 import { useApp, acctKey } from '../../lib/store.jsx';
@@ -34,9 +35,10 @@ const and = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} en ${l[l.length
 const STACK = [' detail', '', ' 5', ' 4', ' 1'], CHARGED = [' detail', '', ' 5', ' (10)', ' (40)', ' (70)', ' 100'], isStack = (n) => /\b(?:arrows?|bolts?|brutal|darts?|kni(?:fe|ves)|javelins?|thrownaxes?)\b/i.test(n);
 const found = new Map(); // wat al eens lukte (of niet), zodat een lijst niet opnieuw zoekt
 export function ItemImg({ name }) {
-  const [n, setN] = useState(found.get(name) || 0), ends = isStack(name) ? STACK : CHARGED;
-  useEffect(() => setN(found.get(name) || 0), [name]);
-  return n < ends.length ? <img src={wikiFile('rs3', `${name}${ends[n]}.png`)} alt="" loading="lazy" referrerPolicy="no-referrer" onLoad={() => found.set(name, n)} onError={() => { if (n + 1 < ends.length) found.set(name, n + 1); else found.delete(name); setN(n + 1); }} /> : <span className="noimg" aria-hidden="true">?</span>;
+  const id = `${curGame()}|${name}`;
+  const [n, setN] = useState(found.get(id) || 0), ends = isStack(name) ? STACK : CHARGED;
+  useEffect(() => setN(found.get(id) || 0), [id]);
+  return n < ends.length ? <img src={wikiFile(curGame(), `${name}${ends[n]}.png`)} alt="" loading="lazy" referrerPolicy="no-referrer" onLoad={() => found.set(id, n)} onError={() => { if (n + 1 < ends.length) found.set(id, n + 1); else found.delete(id); setN(n + 1); }} /> : <span className="noimg" aria-hidden="true">?</span>;
 }
 // Hoe kom je eraan? Eén zin, de makkelijkste weg eerst.
 function how(x) {

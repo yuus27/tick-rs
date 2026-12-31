@@ -48,7 +48,7 @@ function compactMonsters(list) {
 }
 
 // "[[Masori mask (f)|Masori mask (f)]] / [[Void ranger helm|...]]" -> ['Masori mask (f)', 'Void ranger helm']
-function linksOf(wt) {
+export function linksOf(wt) {
   const out = [];
   for (const m of String(wt || '').matchAll(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]/g)) {
     const t = m[1].trim();

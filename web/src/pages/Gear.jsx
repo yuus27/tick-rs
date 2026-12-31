@@ -8,6 +8,7 @@ import { wikiFile } from '../lib/theme.js';
 import { usePriceBook } from '../lib/pricebook.js';
 import { SLOTS, SLOT_NL, STYLES, calcDps, gearOf, swap, fitsStyle } from '../lib/dps.js';
 import Mannequin from '../components/v3/Mannequin.jsx';
+import OldGear from '../components/v3/OldGear.jsx';
 import { isV3 } from '../lib/places.js';
 import Rs3Gear from './Rs3Gear.jsx';
 import NecroGear from '../components/NecroGear.jsx';
@@ -338,6 +339,7 @@ export default function Gear() {
       <details className="nx-more"><summary>Alle opties per slot</summary><div style={{ paddingTop: 14 }}><Rs3Gear /></div></details>
     </>}</Mannequin>
   );
+  if (game === 'osrs' && isV3(settings)) return <OldGear><details className="nx-more"><summary>Alle upgrades in een tabel</summary><div style={{ paddingTop: 14 }}><OsrsGear /></div></details></OldGear>;
   return (
     <div className="page col" style={{ gap: 18 }}>
       <PageHead

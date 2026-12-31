@@ -366,7 +366,7 @@ globalThis.fetch = async (input, init) => {
   if (u.host === 'maps.runescape.wiki' && u.pathname.endsWith('basemaps.json') && process.env.MOCK_BM404 && !u.pathname.includes('2026-11-1')) return new Response('nf', { status: 404 });
   if (u.host === 'maps.runescape.wiki' && u.pathname.startsWith('/rs/') && u.pathname.endsWith('basemaps.json')) return json([{ mapId: -1, name: 'World', bounds: [[0, 0], [6400, 12800]], center: [3232, 3232] }, { mapId: 28, name: 'Gielinor', bounds: [[0, 0], [6400, 6400]], center: [3232, 3232] }]);
   if (u.host === 'maps.runescape.wiki' && u.pathname.endsWith('basemaps.json')) return json([{ mapId: -1, name: 'Full Map', bounds: [[896, 1152], [4288, 12672]], center: [2496, 3328] }, { mapId: 0, name: 'Gielinor Surface', bounds: [[896, 1984], [4096, 4288]], center: [2496, 3328] }, { mapId: 20, name: 'Taverley Underground', bounds: [[2560, 9536], [3072, 10112]], center: [2880, 9800] }, { mapId: 2, name: 'Ardougne Underground', bounds: [[2432, 9536], [2816, 9920]], center: [2575, 9694] }]);
-  if (u.host === 'raw.githubusercontent.com' && u.pathname.includes('osrs-dps-calc')) return new Response(__fs.readFileSync(new URL('dps-' + u.pathname.split('/').pop(), __FIX)), { status: 200 });
+  if (u.host === 'raw.githubusercontent.com' && u.pathname.includes('osrs-dps-calc')) return new Response(__fs.readFileSync(process.env.TICK_DPS_DIR ? `${process.env.TICK_DPS_DIR}/dps-${u.pathname.split('/').pop()}` : new URL('dps-' + u.pathname.split('/').pop(), __FIX)), { status: 200 });
   // Trainingsadvies: in tests altijd de versie uit de repo gebruiken
   if (u.host === 'raw.githubusercontent.com' && u.pathname.includes('/data/training/')) return new Response('nf', { status: 404 });
   if (u.host.endsWith('runescape.wiki') && u.pathname === '/api.php' && u.searchParams.get('action') === 'bucket') return json(__bucket(u));
@@ -390,6 +390,6 @@ globalThis.fetch = async (input, init) => {
     return json({ skills: s, activities: [{ id: 1, name: 'Zulrah', rank: 5000, score: 142 }, { id: 2, name: 'Vorkath', rank: 9000, score: 61 }, { id: 4, name: 'Clue Scrolls (all)', rank: 1, score: 87 }, { id: 5, name: 'Clue Scrolls (hard)', rank: 1, score: 40 }, { id: 3, name: 'Barrows Chests', rank: 30000, score: 210 }] });
   }
   if (u.host === 'sync.runescape.wiki' && u.pathname.startsWith('/runescape/')) return json({ username: 'Sensei', timestamp: new Date().toISOString(), quests: { 'Cook\'s Assistant': 2, 'Demon Slayer': 2, 'Waterfall Quest': 2, 'Flashback': 2, 'Plague\'s End': 0 }, levels: { Attack: 40, Strength: 30, Defence: 57, Constitution: 53, Ranged: 57, Prayer: 55, Magic: 5, Summoning: 1 }, ach: ['2','3'], league_tasks: [], im: false });
-  if (u.host === 'sync.runescape.wiki') return json({ username: 'Sensei', timestamp: new Date().toISOString(), quests: { "Cook's Assistant": 2, 'Dragon Slayer I': 2, "Heroes' Quest": 2, "Legends' Quest": 0, 'Recipe for Disaster - Another Cook\'s Quest': 2 }, levels: lv });
+  if (u.host === 'sync.runescape.wiki') return json({ username: 'Sensei', timestamp: new Date().toISOString(), quests: { "Cook's Assistant": 2, 'Dragon Slayer I': 2, "Heroes' Quest": 2, "Legends' Quest": 0, 'Recipe for Disaster - Another Cook\'s Quest': 2 }, levels: lv, combat_achievements: [0, 1, 574], collection_log: [11920, 12653, 7981] });
   return json({ error: 'not mocked' }, 404);
 };

@@ -1,5 +1,6 @@
 // Boss-ladder (RS3): alle bosses op een rij, welke je aankunt en wat een kill oplevert. #/bosses/<sleutel> opent er één
 // met de volledige voorbereiding (Boss prep), #/bosses/collection toont je collection logs.
+import { curGame } from '../lib/games.js';
 import { useBack } from '../lib/scroll.js';
 import { useMemo } from 'react';
 import { useApp } from '../lib/store.jsx';
@@ -20,14 +21,14 @@ import { Ready, Alternative, Fight, Loot, Collection, CollItem } from '../compon
 import { PageHead, Empty, ErrorBox, Icon, SkillIcon, Skel, SkelRows } from '../components/ui.jsx';
 
 const hide = (e) => { e.currentTarget.style.visibility = 'hidden'; };
-export const bossArt = (b) => `/api/art/rs3-boss-${b.key}`;
+export const bossArt = (b) => `/api/art/${curGame()}-boss-${b.key}`;
 const chance = (p) => (p >= 1 ? 'Altijd' : p > 0.5 ? `${Math.round(p * 100)}%` : `1 op ${nl(Math.round(1 / p))}`);
 const qty = (d) => (d.lo === d.hi ? nl(d.lo) : `${nl(d.lo)} tot ${nl(d.hi)}`);
 
 // Eén zin over waarom deze boss nu wel of niet past
 function why(x, plan) {
   const n = bossName(x.b);
-  if (x.status === 'done') return x.least ? `Minstens ${nl(x.kills)} kills, volgens je achievements.` : x.kills ? `${nl(x.kills)} ${x.kills === 1 ? 'kill' : 'kills'} in je Adventurer's Log.` : x.feat ? 'Verslagen, volgens je achievements.' : x.proof ? `${n} schrijft geen kills in je log, maar er staat wel een drop van hem in.` : 'Je hebt deze boss afgevinkt.';
+  if (x.status === 'done') return x.least ? `Minstens ${nl(x.kills)} kills, volgens je achievements.` : x.kills ? `${nl(x.kills)} ${x.kills === 1 ? 'kill' : 'kills'} ${x.b.o ? 'op je hiscores' : "in je Adventurer's Log"}.` : x.feat ? 'Verslagen, volgens je achievements.' : x.proof ? `${n} schrijft geen kills in je log, maar er staat wel een drop van hem in.` : 'Je hebt deze boss afgevinkt.';
   if (x.miss.length) return `Je mist nog ${x.miss.join(', ')}.`;
   if (x.immune) return `${n} is immuun voor ${plan.style}, jouw sterkste stijl. Neem een andere stijl mee.`;
   if (x.b.only === plan.style) return `Je kunt ${n} alleen met ${plan.style} aanvallen, en dat is met level ${plan.styleLevel} jouw sterkste stijl.`;
@@ -36,11 +37,10 @@ function why(x, plan) {
 }
 
 export default function Bosses({ boss }) {
-  const { game, rsn, player, settings } = useApp();
+  const { rsn, player, settings } = useApp();
   const bosses = useBosses();
   const { plan, data, book, value } = bosses;
   const addGoal = useBossGoal();
-  if (game !== 'rs3') return <div className="page"><PageHead title="Boss ladder" /><Empty icon="sword" title="Alleen voor RS3">Voor OSRS staan je bosses op de pagina PvM.</Empty></div>;
   if (!plan) {
     return (
       <div className="page"><PageHead title="Boss ladder" sub="Welke boss kun je nu aan, en wat levert hij op?" />
@@ -85,7 +85,7 @@ function BossPage({ x, bosses, addGoal, v3 }) {
           <dl className="bl-facts">
             <div><dt>Jouw kills</dt><dd>{x.kills ? `${nl(x.kills)}${x.least ? '+' : ''}` : x.status === 'done' ? 'Verslagen' : '0'}</dd></div>
             {x.b.lv && !x.b.skill && <div><dt>Combat level</dt><dd>{nl(x.b.lv)}</dd></div>}
-            {x.b.lp && <div><dt>Life points</dt><dd>{nl(x.b.lp)}</dd></div>}
+            {x.b.lp && <div><dt>{x.b.o ? 'Hitpoints' : 'Life points'}</dt><dd>{nl(x.b.lp)}</dd></div>}
             {c?.total > 0 && <div><dt>Collection</dt><dd>{c.found} van {c.total}</dd></div>}
             {v.ev != null && <div><dt>Gemiddeld per kill</dt><dd>{short(v.ev)} gp</dd></div>}
           </dl>
@@ -100,7 +100,7 @@ function BossPage({ x, bosses, addGoal, v3 }) {
       {prep.error && <ErrorBox error={prep.error} onRetry={prep.retry} />}
       {r ? (
         <>
-          <Ready x={x} r={r} prep={prep} />
+          <Ready x={x} r={r} prep={prep} levels={levels} />
           {vd === 'no' && !x.b.skill && <Alternative alt={alt} art={bossArt} />}
           <Fight x={x} r={r} levels={levels} prep={prep} book={book.data} />
           <Loot u={loot} r={r} prep={prep} x={x} />
@@ -113,6 +113,7 @@ function BossPage({ x, bosses, addGoal, v3 }) {
   );
 }
 
+const NOTE = () => (curGame() === 'osrs' ? 'Installeer de plugin WikiSync in RuneLite en open je collection log in de game. Dan vinkt tick. zelf af wat je hebt. Je kunt items ook aanklikken.' : "Open een boss en klik op de items die je al hebt. Drops uit je Adventurer's Log vinkt tick. zelf af.");
 // De wand met al je collection logs
 const FILTERS = [['all', 'Alle bosses'], ['near', 'Bijna compleet'], ['pets', 'Pets']];
 function CollectionPage({ bosses }) {
@@ -137,7 +138,7 @@ function CollectionPage({ bosses }) {
       </header>
       {prep.error ? <ErrorBox error={prep.error} onRetry={prep.retry} /> : !prep.ready ? <SkelRows n={6} h={90} /> : f === 'pets' ? (
         <div className="bp-colls">{pets.map(({ i, r }) => <div key={i.id} className="col" style={{ gap: 6 }}><CollItem i={i} toggle={prep.toggleColl} /><a className="small" href={href('bosses', r.x.b.key)}>{r.name}</a></div>)}</div>
-      ) : !list.length ? <Empty icon="star" title="Nog geen log waar je aan begonnen bent">Open een boss en klik op de items die je al hebt. Drops uit je Adventurer's Log vinkt tick. zelf af.</Empty> : (
+      ) : !list.length ? <Empty icon="star" title="Nog geen log waar je aan begonnen bent">{NOTE()}</Empty> : (
         <>
           {cur && <section id="bp-cur" className="col" style={{ gap: 14 }}>
             <div className="row between wrap" style={{ gap: 8 }}><h2 className="h bp-h2">{cur.name}</h2><span className="row wrap" style={{ gap: 14 }}><span className="muted">{cur.c.found} van {cur.c.total} gevonden</span>{(() => { const mine = cur.c.items.filter((i) => !i.auto).map((i) => i.id), left = cur.c.items.some((i) => !i.found); return mine.length > 0 && <button type="button" className="btn sm" onClick={() => prep.setColl(mine, left)}>{left ? 'Ik heb alles' : 'Toch niet alles'}</button>; })()}<a className="btn sm" href={href('bosses', cur.x.b.key)}>Naar deze boss</a></span></div>
@@ -150,7 +151,7 @@ function CollectionPage({ bosses }) {
               <span className="bp-prog"><i style={{ width: `${(r.c.found / r.c.total) * 100}%` }} /></span>
             </button>
           ))}</div>
-          <p className="small muted" style={{ margin: 0 }}>Drops uit je Adventurer's Log vinkt tick. zelf af, zolang je profiel openbaar is. Pets en volle logs leest hij uit je achievements. Wat je eerder al had, klik je aan.</p>
+          <p className="small muted" style={{ margin: 0 }}>{curGame() === 'osrs' ? NOTE() : "Drops uit je Adventurer's Log vinkt tick. zelf af, zolang je profiel openbaar is. Pets en volle logs leest hij uit je achievements. Wat je eerder al had, klik je aan."}</p>
         </>
       )}
     </div>
@@ -173,7 +174,7 @@ function Detail({ x, v, icon, ready, error, retry, bare }) {
             <div className="table-wrap"><table className="dt">
               <thead><tr><th>Item</th><th className="r">Kans</th><th className="r">Aantal</th><th className="r">Prijs</th><th className="r">Per kill</th></tr></thead>
               <tbody>{sold.slice(0, 16).map((r) => (
-                <tr key={`${r.n}${r.p}`}><td><span className="row" style={{ gap: 10 }}><img src={wikiFile('rs3', icon(r.n) || `${r.n}.png`)} alt="" width="26" height="26" loading="lazy" referrerPolicy="no-referrer" style={{ objectFit: 'contain' }} onError={hide} />{r.n}</span></td><td className="r">{chance(r.p)}</td><td className="r">{qty(r)}</td><td className="r">{short(r.price)}</td><td className="r acc">{short(r.gp)}</td></tr>
+                <tr key={`${r.n}${r.p}`}><td><span className="row" style={{ gap: 10 }}><img src={wikiFile(curGame(), icon(r.n) || `${r.n}.png`)} alt="" width="26" height="26" loading="lazy" referrerPolicy="no-referrer" style={{ objectFit: 'contain' }} onError={hide} />{r.n}</span></td><td className="r">{chance(r.p)}</td><td className="r">{qty(r)}</td><td className="r">{short(r.price)}</td><td className="r acc">{short(r.gp)}</td></tr>
               ))}</tbody>
             </table></div>
             <p className="small dim" style={{ margin: 0 }}>{v.ev == null ? 'De kansen van deze boss hangen af van enrage of hoe je de mechanics doet, dus een eerlijk gemiddelde is er niet. ' : 'Het gemiddelde is kans × hoeveelheid × GE-prijs, zonder je supplies. '}{!sold.length ? 'Geen van deze drops heeft nu een GE-prijs. ' : ''}{sold.length > 16 ? `Je ziet de 16 drops die het meest opleveren van de ${sold.length}. ` : ''}In een groep krijg je minder. Bron: RuneScape Wiki.</p>

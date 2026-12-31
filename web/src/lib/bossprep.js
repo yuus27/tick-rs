@@ -1,25 +1,34 @@
 // Boss prep (RS3): ben je klaar voor deze boss, wat trek je aan, wat neem je mee en wat levert hij jou op.
 // Werkt voor alle vier de stijlen en elk account. Puur rekenwerk (geen React), gedeeld door de app en de AI-koppeling.
-import { BOSS_PREP, logKey, LOG_NAMES } from '../../../server/shared/bossprep.js';
+import { BOSS_PREP, logKey as rs3Log, LOG_NAMES as RS3_LOG } from '../../../server/shared/bossprep.js';
+import { OSRS_BOSSES, OSRS_TIPS, osrsLog } from '../../../server/shared/osrsbosses.js';
+import { curGame } from './games.js';
 import { bossName, onRoute, skillText } from './bosses.js';
 import { enrichGear, WEAPON, EXTRA, NOT_HERE } from './rs3gear.js';
 import { necroPiece, unlockOf } from './rs3necro.js';
 import { kindOf, dropItem } from './advlog.js';
 
-export { BOSS_PREP, logKey, LOG_NAMES };
-export const guidePage = (b) => (BOSS_PREP[b.key]?.log ? BOSS_PREP[b.key].strat : b.n);
+export { BOSS_PREP };
+// OSRS: bosses die samen één hoofdstuk in de collection log hebben (de Dagannoth Kings, Callisto en Artio)
+const OLD = new Map(OSRS_BOSSES.map((b) => [b.key, b])), OLD_LOG = Object.fromEntries(OSRS_BOSSES.map((b) => [osrsLog(b), osrsLog(b)]));
+export const logKey = (key) => (curGame() === 'osrs' && OLD.has(key) ? osrsLog(OLD.get(key)) : rs3Log(key));
+export const LOG_NAMES = { ...RS3_LOG, ...OLD_LOG };
+// Wat tick. zelf over een boss weet: tips, welke prayer en waar de cijfers staan
+const infoOf = (b) => (b.o ? { tip: OSRS_TIPS[b.key], protect: b.protect, sp: b.sp, want: b.req } : BOSS_PREP[b.key] || {});
+export const guidePage = (b) => (b.o ? `${b.strat || b.n}/Strategies` : BOSS_PREP[b.key]?.log ? BOSS_PREP[b.key].strat : b.n);
 export const STYLES = ['Melee', 'Ranged', 'Magic', 'Necromancy'];
+const stylesOf = (b) => (b.o ? STYLES.slice(0, 3) : STYLES);
 const norm = (s) => String(s || '').toLowerCase().replace(/[’`]/g, "'").trim();
 export const styleLevel = (levels, s) => (s === 'Melee' ? Math.max(levels?.Attack ?? 1, levels?.Strength ?? 1) : levels?.[s] ?? 1);
 
 // ---------- stijl ----------
 const WEAK_STYLE = { fire: 'Magic', water: 'Magic', air: 'Magic', earth: 'Magic', magic: 'Magic', arrows: 'Ranged', bolts: 'Ranged', thrown: 'Ranged', ranged: 'Ranged', stab: 'Melee', slash: 'Melee', crush: 'Melee', melee: 'Melee', necromancy: 'Necromancy' };
-export const weakTo = (prep, style) => (prep?.mon?.weak || []).filter((w) => WEAK_STYLE[w] === style);
+export const weakTo = (prep, style, b = null) => (b?.o ? ((b.best || []).includes(style) ? [style] : []) : (prep?.mon?.weak || []).filter((w) => WEAK_STYLE[w] === style));
 
 // Per stijl: werkt hij op deze boss? off = immuun, split = je hebt er een tweede stijl bij nodig
 export function styleOptions(b, prep, levels) {
-  return STYLES.map((s) => ({
-    s, level: styleLevel(levels, s), weak: weakTo(prep, s),
+  return stylesOf(b).map((s) => ({
+    s, level: styleLevel(levels, s), weak: weakTo(prep, s, b),
     off: b.only ? b.only !== s : (b.imm || []).includes(s),
     split: (b.split || []).includes(s),
   }));
@@ -121,6 +130,8 @@ export function gearDoll({ items, owned = new Set(), rec = null, iron = false, l
 }
 
 // ---------- ben je er klaar voor ----------
+const OLD_PROTECT = { melee: ['Protect from Melee', 43], ranged: ['Protect from Missiles', 40], magic: ['Protect from Magic', 37], all: ['de protection prayers', 43] };
+export const protectOf = (b, key) => (b?.o ? OLD_PROTECT : PROTECT)[key];
 export const PROTECT = { melee: ['Protect from Melee', 43], ranged: ['Protect from Ranged', 40], magic: ['Protect from Magic', 37], necromancy: ['Protect from Necromancy', 46], all: ['de protection prayers', 43] };
 export const SALVE = 'Salve amulet';
 export const questKey = (q) => `quest:${q}`;
@@ -132,7 +143,7 @@ const n0 = (v) => Math.round(v).toLocaleString('nl-NL');
 export function assess({ x, prep, levels, style, doll = null, owned = new Set() }) {
   const { b } = x;
   const rec = recOf(b, prep);
-  const own = BOSS_PREP[b.key] || {};
+  const own = infoOf(b);
   const have = (s) => levels?.[s] ?? 1;
   const c = [];
   const add = (id, st, title, text, extra = {}) => c.push({ id, st, title, text, ...extra });
@@ -163,7 +174,7 @@ export function assess({ x, prep, levels, style, doll = null, owned = new Set() 
     add(`rec:${s}`, have(s) >= l - 10 ? 'soft' : 'no', `${s} ${have(s)}`, `De wiki raadt ${l} aan`, { skill: s, need: l, have: have(s) });
   }
   if (rec.prayer || rec.protect) {
-    const pr = PROTECT[rec.protect] || PROTECT.all;
+    const pr = (b.o ? OLD_PROTECT : PROTECT)[rec.protect] || PROTECT.all;
     const want = Math.max(rec.prayer || 0, pr[1]);
     const h = have('Prayer');
     add('prayer', h >= want ? 'ok' : h >= pr[1] ? 'soft' : 'no', `Prayer ${h}`, h >= want ? `Genoeg voor ${pr[0]}` : h >= pr[1] ? `Genoeg voor ${pr[0]}. De wiki raadt ${want} aan` : `Je hebt ${pr[1]} nodig voor ${pr[0]}`, { skill: 'Prayer', need: h >= pr[1] ? want : pr[1], have: h });
@@ -180,7 +191,7 @@ export function assess({ x, prep, levels, style, doll = null, owned = new Set() 
   }
   // Kan één klap je doden, dan is het nooit "je bent er klaar voor"
   const big = hitOf(b, prep, levels);
-  if (big.big && big.big.v >= big.lp) add('lp', 'soft', `${n0(big.lp)} life points`, `Zijn zwaarste klap raakt tot ${n0(big.big.v)}. Let je even niet op, dan ben je in één keer dood`, { hit: big.big.v });
+  if (big.big && big.big.v >= big.lp) add('lp', 'soft', `${n0(big.lp)} ${b.o ? 'hitpoints' : 'life points'}`, `Zijn zwaarste klap raakt tot ${n0(big.big.v)}. Let je even niet op, dan ben je in één keer dood`, { hit: big.big.v });
   if ((prep?.mon?.sus || []).includes('undead slayer')) { const ok = owned.has(SALVE); add('salve', ok ? 'ok' : 'ask', 'Salve amulet (e)', `20% meer schade en accuracy tegen undead${ok ? '' : ', maar het kan ook zonder'}`, { toggle: SALVE, optional: true }); }
   if (b.kc) add('kc', 'info', `${b.kc} killcount`, 'Versla eerst zoveel monsters van zijn leger, dan gaat de deur open');
   return verdictOf({ c, x, b, prep, levels, rec, own });
@@ -195,8 +206,9 @@ function verdictOf({ c, x, b, prep, levels, rec, own }) {
 const STYLE_TRAIN = { Melee: 'Attack', Ranged: 'Ranged', Magic: 'Magic', Necromancy: 'Necromancy' };
 const FIT = [50, 70, 85, 95];
 export function recOf(b, prep) {
-  const own = BOSS_PREP[b.key] || {};
-  const rec = { ...(prep?.rec || {}) };
+  const own = infoOf(b);
+  const rec = { ...(b.o ? b.rec || {} : prep?.rec || {}) };
+  if (b.o) return { ...rec, ...(own.protect ? { protect: own.protect } : {}) };
   if (own.gear) { rec.weapon ??= own.gear; rec.armour ??= own.gear; }
   // Geen enkel advies van de wiki? Dan schat tick. het level dat bij zijn plek op de ladder hoort, in plaats van te doen alsof het kan
   if (!b.skill && !rec.combat && !rec.weapon && !rec.armour) { rec.combat = FIT[b.t] ?? 95; rec.guess = true; }
@@ -232,8 +244,8 @@ export function whyText(a, x) {
 
 // Zijn klappen tegenover je life points (Constitution × 100, zonder armour)
 export function hitOf(b, prep, levels) {
-  const m = prep?.mon, own = BOSS_PREP[b.key] || {};
-  const lp = Math.max(10, levels?.Constitution ?? 10) * 100;
+  const m = prep?.mon, own = infoOf(b);
+  const lp = b.o ? Math.max(10, levels?.Hitpoints ?? 10) : Math.max(10, levels?.Constitution ?? 10) * 100;
   const normal = m?.hit ? { v: m.hit, label: 'Gewone aanval' } : null;
   const special = m?.sp ? { v: m.sp, label: own.sp || 'Zwaarste aanval' } : null;
   return { lp, normal, special, big: special || normal, kill: !!own.kill, styles: m?.at || [] };
@@ -366,12 +378,12 @@ export function collFromLog(stored, bosses, prep) {
 // others: [{ b, drops, kills }] van bosses met hetzelfde log (de drie Dagannoth Kings)
 export function collectionOf({ b, prep, drops, manual = new Set(), auto = new Set(), kills: own = 0, others = [] }) {
   const maps = [{ ch: chanceMap(drops), kills: own }, ...others.map((o) => ({ ch: chanceMap(o.drops), kills: o.kills || 0, from: bossName(o.b) }))];
-  const items = (prep?.log || []).map(([n, via]) => {
+  const items = (prep?.log || []).map(([n, via, , pet]) => {
     const id = collId(b.key, n);
     const hit = maps.map((m) => ({ ...m, c: m.ch.get(norm(via || n)) || m.ch.get(norm(n)) })).find((m) => m.c);
     const c = hit?.c || null, kills = hit?.kills || 0;
     const p = c?.p || null, k = p ? kills95(p) : null;
-    return { id, n, via: via || null, from: hit?.from || null, pet: !!via || /\(pet\)$/.test(n), p, k95: k, prog: k ? Math.min(1, kills / k) : null, found: manual.has(id) || auto.has(id), auto: auto.has(id) };
+    return { id, n, via: via || null, from: hit?.from || null, pet: b.o ? !!pet : !!via || /\(pet\)$/.test(n), p, k95: k, prog: k ? Math.min(1, kills / k) : null, found: manual.has(id) || auto.has(id), auto: auto.has(id) };
   });
   return { items, found: items.filter((i) => i.found).length, total: items.length };
 }

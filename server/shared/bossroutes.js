@@ -69,6 +69,6 @@ export const hasPortal = (key) => !NO_PORTAL.has(key);
 
 // Alles voor "Zo kom je er" bij elkaar. done: al eens verslagen, dan staat de portal vooraan
 export function bossRoute(b, done = false) {
-  const r = BOSS_ROUTES[b.key] || {}, portal = hasPortal(b.key) ? [["War's Retreat", done ? 'stem een boss portal af op deze boss' : 'stem na je eerste kill een boss portal af op deze boss']] : [];
+  const r = (!b.o && BOSS_ROUTES[b.key]) || {}, portal = !b.o && hasPortal(b.key) ? [["War's Retreat", done ? 'stem een boss portal af op deze boss' : 'stem na je eerste kill een boss portal af op deze boss']] : [];
   return { pin: r.pin || b.loc || null, inside: r.inside && b.loc ? b.loc : null, from: r.from ?? null, steps: r.steps || (b.way ? [b.way] : []), fast: done ? [...portal, ...(r.fast || [])] : [...(r.fast || []), ...portal], info: r.info || '' };
 }

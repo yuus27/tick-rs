@@ -78,7 +78,7 @@ export default function Home({ goalRows, allRows, skills, views, wnow, flips, up
   }, [rsn, skills, list, sinceAt, goals, game, wealth, owner, now, views, day, allRows, ladder, judge, rs3, wnow, flips, mem, skip, far, brain]);
   const four = useMemo(() => tiles(all), [all]);
   // Je quest en je boss staan al in het plan voor vandaag, dus hieronder iets anders
-  const more = useMemo(() => (B.ready && (board || !rs3) ? tiles(all.filter((x) => !['quest', 'boss', 'skill', 'money'].some((k) => brain?.of(k)?.id === x.id))) : four), [all, four, rs3, board, brain, B.ready]);
+  const more = useMemo(() => (board ? tiles(all.filter((x) => !['quest', 'boss', 'skill', 'money'].some((k) => brain?.of(k)?.id === x.id))) : four), [all, four, board, brain]);
 
   // Wat er bovenaan staat: je gekozen tegel, een lopende of net afgelopen sessie, of het belangrijkste idee
   const [pick, setPick] = useState(null);
@@ -173,7 +173,7 @@ export default function Home({ goalRows, allRows, skills, views, wnow, flips, up
       </section>}
       {bar && <div className="v3-line" key={`${view}:bar`}><div role="progressbar" aria-label={`Van ${bar.a} naar ${bar.b}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(bar.prog * 100)}><i style={{ width: `${Math.max(0.5, bar.prog * 100)}%` }} /></div><span>{bar.a}</span><span>{bar.b}</span></div>}
       {notice}
-      {rs3 && rsn && !live && !report && <AskBar />}
+      {rsn && !live && !report && <AskBar />}
       {rsn && !live && !report && <DayPlan B={B} />}
       {more.length > 1 && <section className="col" style={{ gap: 14, position: 'relative', zIndex: 1 }}>
         <div className="row between wrap" style={{ gap: 10 }}><h2 className="h">Ook interessant nu</h2><a className="btn sm" href={href('play')}>Wat zal ik doen?</a></div>

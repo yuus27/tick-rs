@@ -1,4 +1,6 @@
 // RS3-clue-hulp (wiki-data): zoeken op tekst, coördinaten omrekenen, kaarten, kompas-triangulatie en scans.
+import { wikiFile } from './theme.js';
+import { curGame } from './games.js';
 const fold = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 
 // Zoeken: alle woorden moeten voorkomen; bij anagrammen tellen ook dezelfde letters in een andere volgorde.
@@ -49,7 +51,7 @@ export const fmtCoords = (c) => `${String(c.ndeg).padStart(2, '0')}°${String(c.
 
 // ---------- kaarten ----------
 // Het kaartplaatje van een clue: "Clue scroll (hard) - X.png" → "Clue scroll (hard) - X map.png"
-export const mapImage = (c) => (c?.im ? `https://runescape.wiki/images/${encodeURI(c.im.replace(/\.png$/i, ' map.png').replace(/ /g, '_'))}` : null);
+export const mapImage = (c) => (c?.im && curGame() === 'osrs' ? wikiFile('osrs', c.im) : c?.im ? `https://runescape.wiki/images/${encodeURI(c.im.replace(/\.png$/i, ' map.png').replace(/ /g, '_'))}` : null);
 
 // ---------- kompas ----------
 // Richting in graden: 0 = noord, 90 = oost (wereld-y loopt naar het noorden)
@@ -119,3 +121,8 @@ export function filterScan(spots, readings, slack = 2) {
     return Math.abs(d1 - r.paces) <= slack || Math.abs(d2 - r.paces) <= slack;
   }));
 }
+
+// ---------- hot & cold (OSRS) ----------
+// Wat het strange device zegt en hoeveel tegels je dan van de plek af bent
+export const HEAT = [['Ice cold', 500, null], ['Very cold', 200, 499], ['Cold', 150, 199], ['Warm', 100, 149], ['Hot', 70, 99], ['Very hot', 30, 69], ['Incredibly hot', 4, 29], ['Visibly shaking', 0, 3]];
+export const heatFits = (spots, reads) => (spots || []).filter((s) => (reads || []).every((r) => { const [, lo, hi] = HEAT[r.heat], d = cheb(r, s); return d >= lo - 1 && (hi == null || d <= hi + 1); }));

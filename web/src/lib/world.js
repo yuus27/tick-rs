@@ -1,4 +1,5 @@
 // De wereld achter het nieuwe ontwerp: welke plek je ziet, hoe laat het er is en welk seizoen. Puur rekenwerk.
+import { bossesOf } from './bosses.js';
 import { artUrl, placeColors, placeOf, skillPlace } from './places.js';
 import { curGame } from './games.js';
 import { BOSS_PLACES } from '../../../server/shared/bossplaces.js';
@@ -14,6 +15,7 @@ export function skillScene(skill, game = curGame()) {
   return p ? { key: `skill:${skill}`, img: `/api/art/${game}-skill-${skill.toLowerCase()}`, accent: p.accent, ground: p.ground, name: p.place, fx: FX[skill] || 'dust', sun: INSIDE.has(skill) || REALM.has(skill) ? 0.3 : 1, sky: !INSIDE.has(skill), fig: p.fig ? `/api/art/${game}-figuur-${skill.toLowerCase()}` : null } : null;
 }
 export function bossScene(key) {
+  if (curGame() === 'osrs') { const b = bossesOf('osrs').find((x) => x.key === key); return { key: `boss:${key}`, img: b ? `/api/art/osrs-bossplek-${key}` : '/api/art/osrs-avontuur', ...(b ? { accent: b.place[1], ground: b.place[2] } : placeColors('osrs', 'avontuur')), name: null, fx: b?.place[3] || 'dust', sun: 0.3, sky: false, fig: b ? `/api/art/osrs-boss-${key}` : null }; }
   const p = BOSS_PLACES[key];
   const c = p ? { accent: p[1], ground: p[2] } : placeColors('rs3', 'avontuur');
   return { key: `boss:${key}`, img: p ? `/api/art/rs3-bossplek-${key}` : '/api/art/rs3-avontuur', ...c, name: null, fx: p?.[3] || 'dust', sun: 0.3, sky: false, fig: `/api/art/rs3-boss-${key}` };
@@ -30,7 +32,7 @@ export function placeScene(game, place, skill = null) {
 export function routeScene({ game, parts = [], skill = null, fixed = null }) {
   const [a, b] = [parts[0] || '', parts[1] ? decodeURIComponent(parts[1]) : null];
   if (!fixed) {
-    if (game === 'rs3' && a === 'bosses' && b && b !== 'collection') return bossScene(b);
+    if (a === 'bosses' && b && b !== 'collection') return bossScene(b);
     if (a === 'skills' && b && skillPlace(game, b)) return skillScene(b, game);
   }
   return placeScene(game, placeOf(a).key, fixed || skill);

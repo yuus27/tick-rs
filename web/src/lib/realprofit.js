@@ -3,7 +3,7 @@
 import { curGame } from './games.js';
 import { wikiApi, useAsync } from './api.js';
 import { useMemo } from 'react';
-import { RS3_BOSSES } from './bosses.js';
+import { bossesOf } from './bosses.js';
 
 // "2500*25/100 + 5000*15/100" of "{{#expr:(3600 / 122 * 28) round 0}}" → getal. Alleen rekentekens, anders null.
 export function sum(s) {
@@ -89,11 +89,10 @@ export const gpOf = (m) => (m.real ? m.real.gp : m.profit);
 
 // De boss die bij een methode hoort: "Killing Nex: Angel of Death" → aod. De langste naam wint.
 export function bossOfMethod(name) {
-  if (curGame() !== 'rs3') return null;
   const t = norm(name).replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ');
   if (!/\bkill|\bboss|\bfight|\bdefeat/.test(t)) return null;
   const clean = (n) => norm(n).replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').replace(/^the /, '');
-  return RS3_BOSSES.flatMap((b) => [b.n, b.s, ...(b.al || [])].filter(Boolean).map((n) => ({ b, n: clean(n) }))).filter((x) => x.n.length > 2 && new RegExp(`\\b${x.n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(t)).sort((a, b) => b.n.length - a.n.length)[0]?.b || null;
+  return bossesOf().flatMap((b) => [b.n, b.s, ...(b.al || [])].filter(Boolean).map((n) => ({ b, n: clean(n) }))).filter((x) => x.n.length > 2 && new RegExp(`\\b${x.n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(t)).sort((a, b) => b.n.length - a.n.length)[0]?.b || null;
 }
 
 // Wikitekst van veel pagina's tegelijk (hooguit 550 tekens aan titels per keer) → { titel: tabellen }

@@ -1,7 +1,7 @@
 // tick. beweegt met je mee (RS3): waar ben je nu mee bezig, wat opent je nieuwe level, en wat leverde je sessie op?
 // Alles komt uit je XP en je Adventurer's Log. Jagex werkt die met vertraging bij, dus de tijden in het log gaan voor.
 // Puur rekenwerk (geen React).
-import { bossName, RS3_BOSSES } from './bosses.js';
+import { bossName, bossesOf } from './bosses.js';
 import { skillScene, bossScene, questScene, placeScene } from './world.js';
 import { skillMax, curGame } from './games.js';
 import { goalTargetXp } from './xptrack.js';
@@ -51,7 +51,7 @@ export function activityOf({ events = [], active, focus = null, now = Date.now()
   if (quest && quest.t >= t - 5 * MIN && now - quest.t < 40 * MIN) return { kind: 'quest', name: quest.name, t: quest.t };
   if (boss) {
     const key = boss.boss || boss.from, kills = ev.filter((e) => e.boss === key), n = kills.reduce((a, e) => a + e.n, 0);
-    const b = RS3_BOSSES.find((x) => x.key === key);
+    const b = bossesOf().find((x) => x.key === key);
     return { kind: n ? 'boss' : 'drop', key, name: b ? bossName(b) : boss.name, n, t: boss.t, drops: ev.filter((e) => e.from === key) };
   }
   if (skill) return { kind: 'skill', name: skill.name, t: skill.t };
@@ -157,7 +157,7 @@ export function reportOf(list, events, { value = () => null, questImg = () => nu
   for (const b of bosses.slice(0, 2)) { const v = value(b.key); beats.push({ w: 2.4, kind: 'boss', scene: bossScene(b.key), fig: true, to: ['bosses', b.key], title: `${nl(b.n)}× ${b.name}`, text: v > 0 && b.n * v >= 1000 ? `Gemiddeld goed voor ${short(b.n * v)} aan drops` : b.n === 1 ? 'Verslagen' : 'Kills in je log' }); }
   for (const q of quests.slice(0, 2)) beats.push({ w: 1.9, kind: 'quest', scene: activityScene({ kind: 'quest', name: q }, questImg(q)), to: ['quests', q], title: q, text: 'Quest gehaald' });
   const seen = new Set();
-  for (const d of drops) { if (seen.has(d.name) || seen.size >= 2) continue; seen.add(d.name); const b = d.from && RS3_BOSSES.find((x) => x.key === d.from); beats.push({ w: 1.2, kind: 'drop', scene: d.from ? bossScene(d.from) : placeScene(curGame(), 'geld'), item: d.name, to: ['wiki', d.name], title: d.name, text: b ? `Drop van ${bossName(b)}` : 'Drop' }); }
+  for (const d of drops) { if (seen.has(d.name) || seen.size >= 2) continue; seen.add(d.name); const b = d.from && bossesOf().find((x) => x.key === d.from); beats.push({ w: 1.2, kind: 'drop', scene: d.from ? bossScene(d.from) : placeScene(curGame(), 'geld'), item: d.name, to: ['wiki', d.name], title: d.name, text: b ? `Drop van ${bossName(b)}` : 'Drop' }); }
   const jump = [...skills].sort((a, b) => (b.to - b.from) - (a.to - a.from) || b.xp - a.xp);
   const pick = [...new Set([skills[0], jump[0], ...skills.slice(1), ...jump.slice(1)].filter(Boolean))].filter((s) => s.to > s.from || s.xp >= Math.max(1000, xp * 0.08));
   for (const s of pick.slice(0, Math.max(1, 5 - beats.length))) beats.push({ w: 1.1 + 1.1 * (xp ? s.xp / xp : 0) + (s === jump[0] && s.to > s.from ? 0.4 : 0), kind: 'skill', scene: skillScene(s.skill), to: ['skills', s.skill], title: s.to > s.from ? `${s.skill} ${s.from} naar ${s.to}` : s.skill, text: s.xp ? `+${nl(s.xp)} XP` : 'Level erbij' });

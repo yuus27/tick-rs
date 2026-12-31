@@ -3,10 +3,11 @@
 import { useMemo } from 'react';
 import { useApp, acctKey } from './store.jsx';
 import { useAsync } from './api.js';
-import { rs3Data, gePrice, recipeCost } from './rs3cost.js';
+import { rs3Data, gameData, gePrice, recipeCost } from './rs3cost.js';
 import { questStatus } from './wiki.js';
 import { mergeLog } from './advlog.js';
-import { RS3_BOSSES } from './bosses.js';
+import { RS3_BOSSES, bossesOf } from './bosses.js';
+import { judgeOld, collFromIds } from './oldprep.js';
 import * as P from './bossprep.js';
 import { bossBoard, nextOf } from './bossboard.js';
 import { collFacts } from './bossproof.js';
@@ -24,7 +25,29 @@ export function useBossBoard(bosses, on = true) {
   return { prep, board, next, xp, error: prep.error };
 }
 
-export function usePrep({ plan, data, book, value, ach = null }, { gear = true } = {}) {
+export function usePrep(bosses, opt) {
+  const { game } = useApp(), old = game === 'osrs';
+  const a = useNewPrep(old ? { ...bosses, plan: null } : bosses, opt), b = useOldPrep(old ? bosses : { ...bosses, plan: null });
+  return old ? b : a;
+}
+// OSRS: geen tiers, maar de gear-lijst van de wiki per boss
+function useOldPrep({ plan, data, book }) {
+  const { rsn, levels, player, settings, rs3log, wealth, gear: gearCfg, update } = useApp();
+  const on = !!plan, key = acctKey('osrs', rsn), log = rs3log?.[key], iron = settings.acct?.osrs?.iron ?? player.data?.ironman ?? false, cash = wealth?.[key]?.cash ?? null;
+  const prep = useAsync(() => gameData('prep', 'osrs'), [on], { enabled: on });
+  const own = log?.own || EMPTY, coll = log?.coll || EMPTY, owned = useMemo(() => new Set(own), [own]), manual = useMemo(() => new Set(coll), [coll]);
+  const auto = useMemo(() => (prep.data ? collFromIds(player.data?.collectionLog, bossesOf('osrs'), prep.data.bosses) : new Set()), [prep.data, player.data]);
+  const price = useMemo(() => (n) => gePrice(book?.data, n), [book?.data]);
+  const judge = useMemo(() => (on && prep.data && (book?.data || book?.error) ? (x, chosen = null) => judgeOld(x, { prep: prep.data, levels, chosen, owned, price, cash, iron }) : null), [on, prep.data, book?.data, book?.error, levels, owned, price, cash, iron]);
+  const collection = (x) => {
+    const drops = (b) => (b.raid ? null : data.data?.bosses?.[b.key]), same = plan.list.filter((y) => y !== x && P.logKey(y.b.key) === P.logKey(x.b.key));
+    return P.collectionOf({ b: x.b, prep: prep.data?.bosses?.[x.b.key], drops: drops(x.b), manual, auto, kills: x.logged, others: same.map((y) => ({ b: y.b, drops: drops(y.b), kills: y.logged })) });
+  };
+  const flip = (field, names, force = null) => update('rs3log', (all) => { const cur = new Set(all?.[key]?.[field] || []); for (const n of names) { if (force ?? !cur.has(n)) cur.add(n); else cur.delete(n); } return { ...(all || {}), [key]: { ...((all || {})[key] || {}), [field]: [...cur] } }; });
+  const setStyle = (s) => update('gear', (g) => ({ ...(g || {}), osrs: { ...((g || {}).osrs || {}), bossStyle: s } }));
+  return { full: judge, ready: !!prep.data, error: prep.error, retry: prep.reload, gearLoading: false, gearError: null, judge, collection, loot: () => null, owned, crafted: new Set(), iron, prefer: gearCfg?.osrs?.bossStyle || null, setStyle, price, toggleOwn: (names, force) => flip('own', names, force), toggleColl: (id) => flip('coll', [].concat(id)) };
+}
+function useNewPrep({ plan, data, book, value, ach = null }, { gear = true } = {}) {
   const { game, rsn, levels, questMap, player, settings, advlog, rs3log, gear: gearCfg, update } = useApp();
   const on = game === 'rs3' && !!plan;
   const key = acctKey('rs3', rsn);

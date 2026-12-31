@@ -6,9 +6,9 @@ export { SKILL_PLACES };
 export const placesOf = (game) => (game === 'rs3' ? SKILL_PLACES : OSRS_SKILL_PLACES);
 export const skillPlace = (game, skill) => placesOf(game)[skill] || null;
 export const PLACES = [
-  { key: 'vandaag', label: 'Today', pages: [['', 'Overview'], ['ask', 'Ask tick.', 'rs3'], ['goals', 'Goals'], ['play', 'Play now'], ['radar', 'Unlocks'], ['progress', 'Progress'], ['sessions', 'Sessions'], ['wrapped', 'Wrapped']] },
+  { key: 'vandaag', label: 'Today', pages: [['', 'Overview'], ['ask', 'Ask tick.'], ['goals', 'Goals'], ['play', 'Play now'], ['radar', 'Unlocks'], ['progress', 'Progress'], ['sessions', 'Sessions'], ['wrapped', 'Wrapped']] },
   { key: 'geld', label: 'Money', pages: [['ge', 'GE-terminal'], ['market', 'Market radar'], ['patch', 'Patch impact', 'rs3'], ['wealth', 'Wealth'], ['money', 'Money making']] },
-  { key: 'avontuur', label: 'Adventure', pages: [['quests', 'Quests'], ['questroute', 'Quest route'], ['bosses', 'Boss ladder', 'rs3'], ['pvm', 'PvM'], ['gear', 'Gear'], ['bars', 'Action bars', 'rs3'], ['map', 'Map'], ['lodestones', 'Lodestones', 'rs3'], ['clues', 'Clues', 'rs3'], ['diaries', { rs3: 'Achievements', osrs: 'Diaries' }], ['cape', 'Comp cape', 'rs3'], ['titles', 'Titles', 'rs3'], ['wiki', 'Wiki']] },
+  { key: 'avontuur', label: 'Adventure', pages: [['quests', 'Quests'], ['questroute', 'Quest route'], ['bosses', 'Boss ladder'], ['pvm', 'PvM'], ['gear', 'Gear'], ['bars', 'Action bars', 'rs3'], ['map', 'Map'], ['lodestones', 'Lodestones', 'rs3'], ['clues', 'Clues'], ['combat', 'Combat Achievements', 'osrs'], ['diaries', { rs3: 'Achievements', osrs: 'Diaries' }], ['cape', 'Comp cape', 'rs3'], ['titles', 'Titles', 'rs3'], ['wiki', 'Wiki']] },
   { key: 'skills', label: 'Skills', pages: [['skills', 'All skills'], ['archaeology', 'Archaeology', 'rs3'], ['invention', 'Invention', 'rs3'], ['house', 'House planner', 'rs3'], ['tools', 'Calculators']] },
 ];
 const COLORS = {

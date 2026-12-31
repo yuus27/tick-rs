@@ -1,4 +1,5 @@
 // Vraag het aan tick.: een gesprek over je account en de game. Alles wordt hier op je eigen pc uitgerekend, er komt geen AI aan te pas.
+import { curGame } from '../lib/games.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
 import { iconFile } from '../../../server/shared/actionbars.js';
@@ -22,11 +23,11 @@ const linkTo = (l) => (l.map ? mapHref(l.map) : l.q ? `${href('wiki')}?q=${encod
 function Pic({ k, mind }) {
   const [n, setN] = useState(0), t = k?.[0], v = k?.slice(2); useEffect(() => setN(0), [k]);
   if (t === 's') return <SkillIcon skill={v} size={36} />;
-  if (t === 'b') return <img src={`/api/art/rs3-boss-${v}`} alt="" onError={hideImg} />;
-  if (t === 'q') { const im = mind?.K.Q.get(v)?.im; return im && !n ? <img className="q" src={wikiFile('rs3', im)} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setN(1)} /> : <i />; }
-  if (t === 'i') { const f = [`${v} detail.png`, `${v}.png`]; return n < 2 ? <img src={wikiFile('rs3', f[n])} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setN(n + 1)} /> : <i />; }
-  if (t === 'a') return n < 1 ? <img className="ab" src={wikiFile('rs3', iconFile(v))} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setN(1)} /> : <i />;
-  if (t === 'f') return n < 1 ? <img src={wikiFile('rs3', v)} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setN(1)} /> : <i />;
+  if (t === 'b') return <img src={`/api/art/${curGame()}-boss-${v}`} alt="" onError={hideImg} />;
+  if (t === 'q') { const im = mind?.K.Q.get(v)?.im; return im && !n ? <img className="q" src={wikiFile(curGame(), im)} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setN(1)} /> : <i />; }
+  if (t === 'i') { const f = [`${v} detail.png`, `${v}.png`]; return n < 2 ? <img src={wikiFile(curGame(), f[n])} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setN(n + 1)} /> : <i />; }
+  if (t === 'a') return n < 1 ? <img className="ab" src={wikiFile(curGame(), iconFile(v))} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setN(1)} /> : <i />;
+  if (t === 'f') return n < 1 ? <img src={wikiFile(curGame(), v)} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setN(1)} /> : <i />;
   return <span />;
 }
 function Rows({ rows, mind, ask, full }) {
@@ -68,8 +69,8 @@ function Missed() {
   return <div className="mind-ms"><span>{l.length === 1 ? '1 vraag kan beter' : `${l.length} vragen kunnen beter`}</span><button type="button" className="btn" onClick={copy}>Kopieer de lijst</button><button type="button" className="btn" onClick={() => update('askmiss', [])}>Wis</button></div>;
 }
 function AddGoal({ x }) {
-  const { goals, update, toast, player } = useApp(), has = (goals || []).some((g) => g.game === 'rs3' && !g.doneAt && g.type === x.type && (x.type === 'quest' ? g.title === x.title : g.skill === x.skill && g.level >= x.level));
-  const add = () => { update('goals', (l) => [...(l || []), { id: Date.now().toString(36), type: x.type, game: 'rs3', createdAt: Date.now(), ...(x.type === 'quest' ? { title: x.title } : { skill: x.skill, level: x.level, startXp: player.data?.skills?.find((s) => s.name === x.skill)?.xp ?? 0 }) }]); toast(`${x.type === 'quest' ? x.title : `${x.skill} ${x.level}`} staat bij je Goals`, 'ok'); };
+  const { goals, update, toast, player } = useApp(), has = (goals || []).some((g) => g.game === curGame() && !g.doneAt && g.type === x.type && (x.type === 'quest' ? g.title === x.title : g.skill === x.skill && g.level >= x.level));
+  const add = () => { update('goals', (l) => [...(l || []), { id: Date.now().toString(36), type: x.type, game: curGame(), createdAt: Date.now(), ...(x.type === 'quest' ? { title: x.title } : { skill: x.skill, level: x.level, startXp: player.data?.skills?.find((s) => s.name === x.skill)?.xp ?? 0 }) }]); toast(`${x.type === 'quest' ? x.title : `${x.skill} ${x.level}`} staat bij je Goals`, 'ok'); };
   return <button type="button" className="btn primary" onClick={add} disabled={has}>{has ? 'Staat bij je goals' : 'Zet bij mijn goals'}</button>;
 }
 // Het antwoord verschijnt woord voor woord; wie minder beweging wil, ziet het meteen

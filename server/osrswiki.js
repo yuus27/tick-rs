@@ -2,10 +2,16 @@
 //   /api/osrs/data/quests    quests met XP-beloning, eisen, vereiste quests, quest points en plaatje
 //   /api/osrs/data/recipes   recepten (skill, level, XP, grondstoffen, product)
 //   /api/osrs/data/updates   de laatste game-updates
+//   /api/osrs/data/bosses    drops per boss met kans en hoeveelheid
+//   /api/osrs/data/prep      kracht, aangeraden gear en collection log per boss, en de levels die je voor die gear nodig hebt
+//   /api/osrs/data/combat    alle Combat Achievements
 // tick. bewaart ze op schijf en ververst ze op de achtergrond (na 3 dagen).
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { compactUpdate } from './rs3wiki.js';
+import { linksOf, parseReqs as itemReqs } from './gear.js';
+import { compactOldClue, hotSpots } from './shared/osrsclues.js';
+import { OSRS_BOSSES, osrsLog } from './shared/osrsbosses.js';
 
 const TTL = 3 * 24 * 3600e3, PAGE = 5000;
 const num = (v) => { const n = Number(String(v ?? '').replace(/,/g, '')); return Number.isFinite(n) ? n : null; };
@@ -76,6 +82,60 @@ export function compactRecipe(row) {
   return { o, oq: num(p.output?.quantity) || 1, sk, m, ...(t ? { t } : {}), ...(p.facilities ? { f: plain(p.facilities) } : {}), ...(p.members ? { mem: 1 } : {}) };
 }
 
+// ---------- bosses ----------
+// "1/5,000", "2 × 1/128", "~1/300", "Always" → kans per kill
+export function chanceOf(r, rolls = 1) {
+  const t = String(r || '').replace(/,/g, '').trim(); if (/^always$/i.test(t)) return 1;
+  const m = t.match(/(?:(\d+)\s*[×x]\s*)?~?([\d.]+)\s*\/\s*([\d.]+)/); if (!m || !Number(m[3])) return null;
+  return Math.min(1, (Number(m[1]) || 1) * (Number(m[2]) / Number(m[3])) * (rolls || 1));
+}
+const OTHER = /quest|awakened|deadman|league|beta|entry|hard mode|challenge|christmas/i;
+// Een boss kan meer versies hebben (in de quest, awakened). De gewone versie met de meeste drops telt.
+export function compactDrops(rows) {
+  const by = new Map(); let unknown = 0;
+  for (const r of rows) { const d = parse(r.drop_json); if (!d) continue; const v = String(d['Dropped from'] || r.page_name_sub || '').split('#')[1] || ''; if (!by.has(v)) by.set(v, []); by.get(v).push(d); }
+  const vs = [...by].sort((a, b) => (OTHER.test(a[0]) && !/post-quest/i.test(a[0])) - (OTHER.test(b[0]) && !/post-quest/i.test(b[0])) || b[1].length - a[1].length), out = [];
+  for (const d of vs[0]?.[1] || []) {
+    const p = chanceOf(d.Rarity, num(d.Rolls) || 1), lo = num(d['Quantity Low']) || 1, hi = num(d['Quantity High']) || lo; if (p == null) { unknown++; continue; }
+    const n = plain(d['Dropped item']).replace(/#.*$/, ''); if (n && !out.some((x) => x.n === n && x.p === p && x.lo === lo)) out.push({ n, p, q: (lo + hi) / 2, lo, hi });
+  }
+  return { drops: out, ...(unknown ? { unknown } : {}) };
+}
+// Stats uit de monster-infobox: soorten aanval, de gewone klap en de zwaarste bijzondere aanval
+export function compactFoe(rows) {
+  const r = [...rows].sort((a, b) => (OTHER.test(a.version_anchor || '') && !/post-quest/i.test(a.version_anchor)) - (OTHER.test(b.version_anchor || '') && !/post-quest/i.test(b.version_anchor)) || (b.combat_level || 0) - (a.combat_level || 0))[0]; if (!r) return null;
+  const st = arr(r.attack_style).join(' ').toLowerCase(), at = [/melee|stab|slash|crush/.test(st) && 'melee', /rang/.test(st) && 'ranged', /magic/.test(st) && 'magic', /dragonfire/.test(st) && 'dragonfire'].filter(Boolean); let hit = 0, sp = 0;
+  for (const h of arr(r.max_hit)) { const t = plain(h).replace(/'"`UNIQ.*$/, ''), v = Math.max(0, ...[...t.replace(/x\d+/g, '').matchAll(/\d+/g)].map((m) => Number(m[0])).filter((x) => x < 400)); if (/special|bomb|explosion|dragonfire|rockfall|shockwave|gaze|stomp|dash|smash|siphon|screech|blast|sacrifice|charge|meteor|whirl|knock|icicle|empowered/i.test(t)) sp = Math.max(sp, v); else hit = Math.max(hit, v); }
+  return { at, ...(hit ? { hit } : {}), ...(sp > hit ? { sp } : {}), ...(arr(r.attribute).length ? { attr: arr(r.attribute) } : {}) };
+}
+// De collection log zoals hij in de game staat: { hoofdstuk: [items] }
+export function logSections(html) {
+  const out = {}; let cur = null;
+  for (const m of String(html || '').matchAll(/<h([234])[^>]*>([\s\S]*?)<\/h\1>|<td[^>]*>([\s\S]*?)<\/td>/g)) {
+    if (m[1]) { cur = plain(m[2]).replace(/\[.*$/, '').trim(); out[cur] = []; continue; }
+    const t = cur && m[3].match(/title="([^"]+)"/)?.[1]; if (t && !out[cur].includes(plain(t))) out[cur].push(plain(t));
+  }
+  return out;
+}
+const styleOf = (s) => (/melee|dharok|stab|slash|crush/i.test(s) ? 'Melee' : /rang|crossbow|bowfa|chinchompa/i.test(s) ? 'Ranged' : /mag/i.test(s) ? 'Magic' : null);
+// Een strategiepagina heeft vaak meer lijsten per stijl. De gewone gaat voor; een goedkope of lage lijst komt erachter als extra keuze.
+const LOW = /low|budget|entry|learner|free|early|standard/i, ODD = /switch|tail|flinch|smuggle|special|diary|tank|phase 2|swarm|spiderling|clone|vanguard|nyloc|stat drain|weapon$|solo cooking|mining|punish|larva|flare/i;
+export function compactSetups(rows) {
+  const by = {};
+  for (const r of rows) {
+    const j = parse(r.json); if (!j) continue; const slots = {}, name = String(j.style || '');
+    for (const [slot, tiers] of Object.entries(j['Recommended Equipment'] || {})) { const l = arr(tiers).map(linksOf).filter((t) => t.length); if (l.length) slots[slot === '2h' ? 'weapon' : slot] ||= l; }
+    if (Object.keys(slots).length > 3) (by[styleOf(name) || 'Alle'] ||= []).push({ slots, o: (ODD.test(name) ? 2 : 0) + (LOW.test(name) ? 1 : 0) });
+  }
+  const out = {};
+  for (const [s, l] of Object.entries(by)) {
+    l.sort((a, b) => a.o - b.o); const first = l[0].slots, low = l.find((x) => x.o === 1)?.slots || {}, m = {};
+    for (const k of new Set([...Object.keys(first), ...Object.keys(low)])) { const have = new Set((first[k] || []).flat()); m[k] = [...(first[k] || []), ...(low[k] || []).map((t) => t.filter((n) => !have.has(n))).filter((t) => t.length)]; }
+    out[s] = m;
+  }
+  return out;
+}
+
 export function setupOsrsWiki({ app, wrap, UpstreamError, api, dataDir, userAgent, fetchImpl = fetch }) {
   const dir = path.join(dataDir, 'wikicache'), mem = new Map(), file = (n) => path.join(dir, `osrs-${n}-v1.json`);
   const getJson = async (url) => {
@@ -85,6 +145,8 @@ export function setupOsrsWiki({ app, wrap, UpstreamError, api, dataDir, userAgen
   const bucket = async (q) => { const j = await getJson(`${api}?action=bucket&format=json&query=${encodeURIComponent(q)}`); if (j?.error) throw new UpstreamError(502, `Wiki-bucket: ${String(typeof j.error === 'string' ? j.error : JSON.stringify(j.error)).slice(0, 140)}`); return arr(j?.bucket); };
   const all = async (q) => { const rows = []; for (let off = 0; off < 400000; off += PAGE) { const b = await bucket(`${q}.limit(${PAGE}).offset(${off}).run()`); rows.push(...b); if (b.length < PAGE) break; } return rows; };
   const query = (extra) => getJson(`${api}?action=query&format=json&formatversion=2&${extra}`), html = async (p) => (await getJson(`${api}?action=parse&format=json&formatversion=2&prop=text&redirects=1&page=${encodeURIComponent(p)}`))?.parse?.text || '';
+
+  const orOf = (l) => { const e = (t) => `{'page_name','${String(t).replace(/'/g, "\\'")}'}`; return l.length > 1 ? `bucket.Or(${l.map(e).join(',')})` : e(l[0]).slice(1, -1); };
 
   const builders = {
     quests: async () => {
@@ -97,6 +159,36 @@ export function setupOsrsWiki({ app, wrap, UpstreamError, api, dataDir, userAgen
       const quests = compactQuests({ rows, listHtml, xpHtml, reqs, images }); if (quests.length < 100) throw new UpstreamError(502, 'De questlijst kon niet worden gelezen');
       return { quests, gone: [] };
     },
+    bosses: async () => {
+      const pages = [...new Set(OSRS_BOSSES.map((b) => b.page.split('#')[0]))], rows = [];
+      for (let i = 0; i < pages.length; i += 10) rows.push(...await all(`bucket('dropsline').select('page_name','page_name_sub','drop_json').where(${orOf(pages.slice(i, i + 10))})`));
+      return { bosses: Object.fromEntries(OSRS_BOSSES.map((b) => [b.key, compactDrops(rows.filter((r) => r.page_name === b.page.split('#')[0]))])) };
+    },
+    prep: async () => {
+      const mon = [...new Set(OSRS_BOSSES.flatMap((b) => [b.n, b.page]))].filter((p) => !p.includes('#')), foes = [], gear = [], strat = (b) => `${b.strat || b.n}/Strategies`;
+      for (let i = 0; i < mon.length; i += 20) foes.push(...await all(`bucket('infobox_monster').select('page_name','version_anchor','combat_level','max_hit','attack_style','attribute').where(${orOf(mon.slice(i, i + 20))})`));
+      const sp = [...new Set(OSRS_BOSSES.map(strat))];
+      for (let i = 0; i < sp.length; i += 20) gear.push(...await all(`bucket('recommended_equipment').select('page_name','json').where(${orOf(sp.slice(i, i + 20))})`));
+      const [src, page] = await Promise.all([all("bucket('collection_log_source').select('item_id','item_name')"), html('Collection log')]), ids = new Map(src.map((r) => [r.item_name, r.item_id])), log = logSections(page), pets = new Set(log['All Pets'] || []);
+      const bosses = Object.fromEntries(OSRS_BOSSES.map((b) => [b.key, { mon: compactFoe(foes.filter((r) => r.page_name === b.n || r.page_name === b.page)), setups: compactSetups(gear.filter((r) => r.page_name === strat(b))), log: (log[osrsLog(b)] || []).map((n) => [n, b.raid ? 'de kist' : null, ids.get(n) || null, pets.has(n) ? 1 : 0]) }]));
+      // Welke levels heb je nodig om het te dragen? Dat staat in de eerste zinnen van elke itempagina.
+      const items = [...new Set(Object.values(bosses).flatMap((x) => Object.values(x.setups)).flatMap((x) => Object.values(x)).flat(2))], reqs = {};
+      for (let i = 0; i < items.length; i += 40) {
+        const c = await query(`redirects=1&prop=revisions&rvprop=content&rvslots=main&rvsection=0&titles=${encodeURIComponent(items.slice(i, i + 40).join('|'))}`), step = new Map([...(c?.query?.normalized || []), ...(c?.query?.redirects || [])].map((r) => [r.from, r.to])), text = new Map((c?.query?.pages || []).map((p) => [p.title, p.revisions?.[0]?.slots?.main?.content]));
+        for (const n of items.slice(i, i + 40)) { let t = n; for (let k = 0; k < 4 && step.has(t); k++) t = step.get(t); const r = itemReqs(text.get(t)); if (Object.keys(r).length) reqs[n] = r; }
+      }
+      return { bosses, reqs };
+    },
+    clues: async () => {
+      const titles = [], out = [];
+      for (let next = '', i = 0; i < 12; i++) { const j = await query(`list=allpages&aplimit=500&apfilterredir=nonredirects&apprefix=${encodeURIComponent('Clue scroll (')}${next ? `&apcontinue=${encodeURIComponent(next)}` : ''}`); titles.push(...(j?.query?.allpages || []).map((p) => p.title)); next = j?.continue?.apcontinue; if (!next) break; }
+      const list = titles.filter((t) => t.includes(') - '));
+      for (let i = 0; i < list.length; i += 50) for (const p of (await query(`prop=revisions&rvprop=content&rvslots=main&titles=${encodeURIComponent(list.slice(i, i + 50).join('|'))}`))?.query?.pages || []) { const c = compactOldClue(p.title, p.revisions?.[0]?.slots?.main?.content); if (c) out.push(c); }
+      if (out.length < 300) throw new UpstreamError(502, 'De clues konden niet worden gelezen');
+      const hot = await query(`prop=revisions&rvprop=content&rvslots=main&titles=${encodeURIComponent('Treasure Trails/Guide/Hot Cold/Beginner')}`);
+      return { clues: [...out, ...hotSpots(hot?.query?.pages?.[0]?.revisions?.[0]?.slots?.main?.content)] };
+    },
+    combat: async () => ({ tasks: (await all("bucket('combat_achievement').select('id','name','monster','task','tier','type')")).filter((r) => r.name).map((r) => ({ id: r.id, n: plain(r.name), b: plain(r.monster) || null, t: plain(String(r.task || '').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1')), d: r.tier, k: r.type })) }),
     recipes: async () => ({ recipes: (await all("bucket('recipe').select('page_name','production_json')")).map(compactRecipe).filter(Boolean) }),
     updates: async () => {
       const rows = (await bucket("bucket('update').select('page_name','date').where('type','Game updates').orderBy('date','desc').limit(8).run()")).filter((r) => r.page_name); if (!rows.length) throw new UpstreamError(502, 'De game-updates konden niet worden gelezen');

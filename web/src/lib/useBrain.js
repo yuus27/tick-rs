@@ -4,7 +4,6 @@ import { useApp, acctKey } from './store.jsx';
 import { useAsync } from './api.js';
 import { useQuestPlan } from './useQuestPlan.js';
 import { useBosses } from './useBosses.js';
-import { usePriceBook } from './pricebook.js';
 import { useBossBoard } from './usePrep.js';
 import { useFocus } from './useFocus.js';
 import { loadMethods } from './intel.js';
@@ -24,11 +23,11 @@ export const loadHome = (k) => { try { return JSON.parse(localStorage.getItem(k)
 
 export function useBrain(enabled = true, { skip = null } = {}) {
   const { game, cfg, rsn, player, levels, questMap, goals, wealth, journal, settings, sessions, advlog } = useApp();
-  const on = enabled && !!rsn, rs3 = game === 'rs3', owner = acctKey(game, rsn), w = wealth?.[owner];
-  const { plan, data } = useQuestPlan(null, on), bosses = useBosses(on && rs3), B = useBossBoard(bosses, on && rs3), { skill: recent } = useFocus();
+  const on = enabled && !!rsn, owner = acctKey(game, rsn), w = wealth?.[owner];
+  const { plan, data } = useQuestPlan(null, on), bosses = useBosses(on), B = useBossBoard(bosses, on), { skill: recent } = useFocus();
   const methods = useAsync(() => loadMethods(game, cfg), [on, game], { enabled: on });
   const J = useJudgedMethods(game, on ? methods.data?.methods : null, levels, questMap, { limit: 30 });
-  const own = usePriceBook(on && !rs3 ? game : null), book = rs3 ? bosses.book?.data : own.data;
+  const book = bosses.book?.data;
   const cash = useMemo(() => (on && w?.cash != null && book ? Math.max(0, wealthNow(w, journal, game, owner, settings, book).cashNow) : null), [on, w, book, journal, owner, settings]);
   const weak = useMemo(() => new Set(B.board ? [...B.board.later, ...B.board.locked].map((y) => y.x.b.key) : []), [B.board]);
   const R = useRealMethods(J.judged, { on, book, cash, settings, weak });
@@ -39,7 +38,7 @@ export function useBrain(enabled = true, { skip = null } = {}) {
   const stored = advlog?.[owner];
   const style = useMemo(() => playstyle({ hist: (sessions?.history || []).filter((h) => h.game === game), kills: readLog(mergeLog(stored, player.data?.activities) || stored || []).filter((e) => e.boss) }), [sessions?.history, stored, player.data]);
   // Pas een oordeel als levels, quests en bosses er zijn (of niet te laden waren), zodat er niet eerst iets anders staat
-  const ready = on && !!player.data && (!rs3 || !!B.board || !!B.error) && (!!data.data || !!data.error) && !(methods.loading && !methods.data);
+  const ready = on && !!player.data && (!!B.board || !!B.error) && (!!data.data || !!data.error) && !(methods.loading && !methods.data);
   const brain = useMemo(() => {
     if (!ready) return null;
     const mem = loadHome(homeKey(owner)), gone = skip || (mem.skip?.d === dayKey() ? mem.skip.ids : []);

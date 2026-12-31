@@ -1,4 +1,5 @@
 // De achtergrond van het nieuwe ontwerp: plek, licht, seizoen en deeltjes (lib/world.js, lib/particles.js)
+import { curGame } from '../../lib/games.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../../lib/store.jsx';
 import { daylight, hourOf, isDark, particlesFor, seasonOf, seasonTint, SEASON_LOOK, worldSettings } from '../../lib/world.js';
@@ -33,7 +34,7 @@ export default function World({ scene, tall, full, alive, home }) {
     const done = () => { if (!off) setShown((l) => (l[l.length - 1]?.key === scene.key ? l : [...l.slice(-1), { key: scene.key, img, remote: scene.remote }])); };
     im.onload = done;
     // Lukt een quest-plaatje niet, dan de vaste plek van Adventure
-    im.onerror = () => { if (off) return; if (scene.remote) setShown((l) => [...l.slice(-1), { key: scene.key, img: wide('/api/art/rs3-avontuur') }]); else setShown([]); };
+    im.onerror = () => { if (off) return; if (scene.remote) setShown((l) => [...l.slice(-1), { key: scene.key, img: wide(`/api/art/${curGame()}-avontuur`) }]); else setShown([]); };
     im.src = img;
     const t = setTimeout(() => setShown((l) => l.slice(-1)), 2600); // het oude beeld weghalen na het overvloeien
     return () => { off = true; clearTimeout(t); };

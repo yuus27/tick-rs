@@ -1,8 +1,12 @@
 // Boss-ladder (RS3): wat kun je nu, wat mist er nog, en wat levert een kill gemiddeld op. Puur rekenwerk, zodat het te testen is.
+import { curGame } from './games.js';
 import { RS3_BOSSES, BOSS_TIERS } from '../../../server/shared/rs3bosses.js';
+import { OSRS_BOSSES } from '../../../server/shared/osrsbosses.js';
 import { dropFrom } from './advlog.js';
 
 export { RS3_BOSSES, BOSS_TIERS };
+export const bossesOf = (game = curGame()) => (game === 'osrs' ? OSRS_BOSSES : RS3_BOSSES);
+export const bossPic = (key) => `/api/art/${curGame()}-boss-${key}`;
 export const bossName = (b) => b.s || b.n;
 // Hoort hij op je route? Groepsbosses, skilling bosses en uitstapjes stelt tick. niet zelf voor als volgende.
 export const onRoute = (b) => !b.side && !b.team && !b.skill;
@@ -16,11 +20,11 @@ export function bestStyle(levels) {
 
 // Kills uit je Adventurer's Log ("Kree'arra", "Twin Furies", "Giant moles") bij de juiste boss
 export function killsOf(b, tally) {
-  const names = [b.n, b.s, b.page, ...(b.al || [])].filter(Boolean).map(norm);
+  const names = [b.n, b.s, b.o ? b.hs : b.page, ...(b.al || [])].filter(Boolean).map(norm);
   return (tally || []).reduce((a, k) => { const t = norm(k.name); return names.some((n) => t === n || t === `${n}s`) ? a + k.n : a; }, 0);
 }
 
-export const bossOf = (name) => RS3_BOSSES.find((b) => killsOf(b, [{ name, n: 1 }]) > 0) || null;
+export const bossOf = (name) => bossesOf().find((b) => killsOf(b, [{ name, n: 1 }]) > 0) || null;
 // Niet elke boss schrijft kills in je log (Ivar, de Barrows). Een drop is dan het bewijs dat je hem hebt verslagen.
 export function provenBy(list) {
   const out = new Set();
@@ -39,7 +43,7 @@ export function bossValue(b, data, price) {
 export const skillText = (x) => (x.or?.length ? `${[x.s, ...x.or].join(' of ')} ${x.l}` : `${x.s} ${x.l}`);
 
 // status: done (verslagen), open (alles wat tick. kan controleren is in orde), locked (level of quest mist)
-export function ladder({ levels, questDone = () => null, tally, manual = [], proof = new Set(), facts = null, bosses = RS3_BOSSES }) {
+export function ladder({ levels, questDone = () => null, tally, manual = [], proof = new Set(), facts = null, bosses = bossesOf() }) {
   const [style, lvl] = bestStyle(levels);
   const list = bosses.map((b) => {
     const skills = Object.entries(b.req || {}).map(([s, l]) => ({ s, l, have: levels?.[s] ?? 1, ok: (levels?.[s] ?? 1) >= l }));

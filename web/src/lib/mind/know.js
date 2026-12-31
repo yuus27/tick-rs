@@ -8,10 +8,11 @@ import { bossBoard, nextOf, needsOf } from '../bossboard.js';
 import * as Prep from '../bossprep.js';
 import { gearState, armourOf } from '../gearstate.js';
 import { rankBuys } from '../chain.js';
+import { judgeOld } from '../oldprep.js';
 import { recipeCost } from '../rs3cost.js';
 
 export const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').replace(/[^a-z0-9+]+/g, ' ').trim();
-export const plain = (n) => String(n).replace(/ \(miniquest\)$/, '');
+export const plain = (n) => String(n).replace(/ \(miniquest\)$/, '').replace(/^Recipe for Disaster\//, 'Recipe for Disaster: ');
 const avg = (x) => (x?.length ? (x[0] + (x[1] ?? x[0])) / 2 : null);
 
 // me.order, me.route en me.next komen van useBrain: dan zegt het gesprek hetzelfde als je Overview, Quest route en Boss ladder
@@ -47,13 +48,13 @@ export function buildKnow(d, me, price = () => null) {
   // ---------- gear, per stijl, en bosses: hetzelfde oordeel als de rest van tick. ----------
   const g = d.gear, qd = (q) => me.status(q) === 'done', book = { byName: new Proxy({}, { get: (_, k) => { const p = price(k); return p == null ? undefined : { price: p }; } }) }, cost = (r) => recipeCost(r, book), sg = {}, gs = {};
   const styleGear = (s) => (sg[s] ||= Prep.styleGear(g, s, { levels: me.levels, questDone: qd, price, cost, upkeep: () => null }));
-  const judge = (x, prefer = null) => { const p = d.prep?.[x.b.key] || null, o = Prep.styleOptions(x.b, p, me.levels), style = Prep.pickStyle(o, prefer), rec = Prep.recOf(x.b, p), items = g ? styleGear(style) : null, doll = items ? Prep.gearDoll({ items, owned: me.owned, rec, iron: !!me.iron, level: Prep.styleLevel(me.levels, style), style }) : null; return { style, rec, doll, a: Prep.assess({ x, prep: p, levels: me.levels, style, doll: doll || { weaponTier: null, armourTier: null, canWeapon: Prep.styleLevel(me.levels, style), canArmour: me.levels.Defence ?? 1 }, owned: me.owned }) }; };
+  const judge = (x, prefer = null) => { if (x.b.o) return judgeOld(x, { prep: { bosses: d.prep, reqs: d.reqs }, levels: me.levels, chosen: prefer, owned: me.owned, price, cash: me.cash, iron: !!me.iron }); const p = d.prep?.[x.b.key] || null, o = Prep.styleOptions(x.b, p, me.levels), style = Prep.pickStyle(o, prefer), rec = Prep.recOf(x.b, p), items = g ? styleGear(style) : null, doll = items ? Prep.gearDoll({ items, owned: me.owned, rec, iron: !!me.iron, level: Prep.styleLevel(me.levels, style), style }) : null; return { style, rec, doll, a: Prep.assess({ x, prep: p, levels: me.levels, style, doll: doll || { weaponTier: null, armourTier: null, canWeapon: Prep.styleLevel(me.levels, style), canArmour: me.levels.Defence ?? 1 }, owned: me.owned }) }; };
   const board = bossBoard(me.list || [], judge), next = nextOf(me.list || [], board, (s) => me.xp[s]);
   K.bosses = new Map(Object.entries(board).flatMap(([group, l]) => l.map((y) => { const n = needsOf(y); return [y.x.b.key, { key: y.x.b.key, n: bossName(y.x.b), b: y.x.b, group, a: y.a, style: y.r?.style, doll: y.r?.doll || null, rec: y.r?.rec || {}, prep: d.prep?.[y.x.b.key] || {}, skills: n.skills, quests: [...new Set(n.quests)], gear: n.gear, drops: d.bosses?.[y.x.b.key]?.drops || [], vary: d.bosses?.[y.x.b.key]?.vary || [], unknown: d.bosses?.[y.x.b.key]?.unknown || 0, kills: y.x.kills || 0 }]; })));
   K.next = me.next || next?.x.b.key || null; // zelfde volgende boss als op de rest van tick.
-  K.style = ['Necromancy', 'Magic', 'Ranged', 'Melee'].map((s) => [s, Prep.styleLevel(me.levels, s)]).sort((a, b) => b[1] - a[1])[0][0];
+  K.style = ['Necromancy', 'Magic', 'Ranged', 'Melee'].filter((s) => s !== 'Necromancy' || curGame() === 'rs3').map((s) => [s, Prep.styleLevel(me.levels, s)]).sort((a, b) => b[1] - a[1])[0][0];
   K.gear = (style) => (gs[style] ||= g ? gearState({ data: g, book, style: style.toLowerCase(), armour: armourOf(me.gearCfg, style.toLowerCase()), levels: me.levels, questDone: qd, owned: me.owned, wear: me.gearCfg?.wear?.[style.toLowerCase()] || {}, cash: null }) : null);
-  K.buys = (style, cash = null) => rankBuys(K.gear(style)?.better, style.toLowerCase(), cash);
+  K.buys = (style, cash = null) => rankBuys(K.gear(style)?.better || [], style.toLowerCase(), cash);
 
   // ---------- items: alles wat je kunt kopen, maken, dragen of als drop krijgt ----------
   const I = new Map(), it = (n) => { const k = norm(n); let x = I.get(k); if (!x) I.set(k, x = { n, gear: null, make: [], use: [], drop: [], shop: null, quest: null, dis: null }); return x; };
@@ -63,6 +64,7 @@ export function buildKnow(d, me, price = () => null) {
   for (const [n, l] of Object.entries(g?.shops || {})) it(n).shop = l;
   for (const [n, l] of Object.entries(g?.quests || {})) it(n).quest = l;
   for (const [k, b] of K.bosses) for (const x of b.drops) { const e = it(x.n); if (!e.drop.some((y) => y.boss === k)) e.drop.push({ who: b.n, boss: k, p: x.p, q: x.q }); }
+  for (const [k, b] of K.bosses) if (b.b.o) for (const [n] of b.prep?.log || []) { const e = it(n); if (!e.drop.some((y) => y.boss === k)) e.drop.push({ who: b.n, boss: k, log: true }); } // staat in zijn collection log, de kans is niet bekend
   for (const x of d.dis || []) { const e = it(x.n); e.dis = x; }
   for (const n of d.priced || []) it(n);
   K.items = I;

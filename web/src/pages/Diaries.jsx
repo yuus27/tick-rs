@@ -4,6 +4,8 @@ import { useAsync } from '../lib/api.js';
 import { loadAllDiaries, judgeDiaries, TIERS } from '../lib/diaries.js';
 import { questList, playerQuestPoints } from '../lib/wiki.js';
 import { osrsCombat } from '../lib/xp.js';
+import OldDiaries from '../components/v3/OldDiaries.jsx';
+import { isV3 } from '../lib/places.js';
 import Rs3Achievements from './Rs3Achievements.jsx';
 import { Icon, PageHead, Skel, SkillIcon, Empty, ErrorBox, Bar, delay } from '../components/ui.jsx';
 
@@ -119,6 +121,6 @@ function OsrsDiaries() {
 
 // RS3 heeft geen diaries zoals OSRS, maar wel achievements (met Area Tasks)
 export default function Diaries() {
-  const { game } = useApp();
-  return game === 'rs3' ? <Rs3Achievements /> : <OsrsDiaries />;
+  const { game, settings } = useApp();
+  return game === 'rs3' ? <Rs3Achievements /> : isV3(settings) ? <OldDiaries /> : <OsrsDiaries />;
 }

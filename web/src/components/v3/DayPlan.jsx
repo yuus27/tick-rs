@@ -14,7 +14,7 @@ import { pic } from '../../lib/pic.js';
 const picOf = (s) => (s.kind === 'boss' ? bossScene(s.boss) : s.kind === 'quest' ? questScene(s.quest, s.im ? wikiFile(curGame(), s.im) : null) : s.kind === 'money' ? blockScene({ kind: 'money', title: s.name, category: s.category }) : skillScene(s.kind === 'skill' ? s.skill : 'Agility')) || {};
 export default function DayPlan({ B }) {
   const { teleports, ctx } = useTravel(), { mine } = useLodes(), [at, setAt] = useState(0), { busy, board, brain, money, cash } = B;
-  const plan = useMemo(() => ((board || curGame() !== 'rs3') && brain ? dayPlan({ lodes: lodePlan(teleports.filter((t) => t.kind === 'lodestone'), mine, ctx.questOf), knownLodes: !!mine, quest: brain.of('quest')?.quest || null, skill: brain.of('skill'), money, next: brain.of('boss')?.boss || null, train: B.nextBoss?.ok ? null : B.nextBoss, board, cash, order: brain.order.map((x) => x.kind) }) : null), [board, brain, teleports, mine, ctx, money, cash, B.nextBoss]);
+  const plan = useMemo(() => (board && brain ? dayPlan({ lodes: lodePlan(teleports.filter((t) => t.kind === 'lodestone'), mine, ctx.questOf), knownLodes: !!mine, quest: brain.of('quest')?.quest || null, skill: brain.of('skill'), money, next: brain.of('boss')?.boss || null, train: B.nextBoss?.ok ? null : B.nextBoss, board, cash, order: brain.order.map((x) => x.kind) }) : null), [board, brain, teleports, mine, ctx, money, cash, B.nextBoss]);
   if (!plan || plan.steps.length < 2) return null;
   const cur = plan.steps[Math.min(at, plan.steps.length - 1)];
   return (

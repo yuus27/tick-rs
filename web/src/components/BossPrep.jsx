@@ -1,12 +1,14 @@
 // De onderdelen van Boss prep: de pop met je gear, de checklist, hoe hij vecht, wat je meeneemt, wat hij jou oplevert
 // en de collection log. Alles rekent met jouw account (lib/bossprep.js).
+import { curGame } from '../lib/games.js';
+import { KIT_SLOTS, KIT_LABEL, bagOld, missWear } from '../lib/oldprep.js';
 import BarLink from './v3/BarLink.jsx';
 import { useEffect, useMemo, useState } from 'react';
 import { wikiFile } from '../lib/theme.js';
 import { href, wikiHref } from '../lib/router.js';
 import { nl, short } from '../lib/format.js';
 import { bossName } from '../lib/bosses.js';
-import { STYLES, SLOT_LABEL, SALVE, bagFor, collName, guidePage } from '../lib/bossprep.js';
+import { SLOT_LABEL, SALVE, bagFor, collName, guidePage } from '../lib/bossprep.js';
 import { Icon, SkelRows } from './ui.jsx';
 
 // Grote itemplaatjes heten op de wiki "<item> detail.png"; pets en een paar losse items heten anders
@@ -17,7 +19,7 @@ export function ItemPic({ name, className = '' }) {
   const [i, setI] = useState(good.get(name) ?? 0);
   useEffect(() => { setI(good.get(name) ?? 0); }, [name]);
   if (i >= files.length) return <span className={`bp-nopic ${className}`}><Icon name="shield" size={30} /></span>;
-  return <img key={files[i]} className={className} src={wikiFile('rs3', files[i])} alt="" loading="lazy" referrerPolicy="no-referrer" onLoad={() => good.set(name, i)} onError={() => { good.set(name, i + 1); setI(i + 1); }} />;
+  return <img key={files[i]} className={className} src={wikiFile(curGame(), files[i])} alt="" loading="lazy" referrerPolicy="no-referrer" onLoad={() => good.set(name, i)} onError={() => { good.set(name, i + 1); setI(i + 1); }} />;
 }
 const andList = (l) => (l.length < 2 ? l[0] || '' : `${l.slice(0, -1).join(', ')} en ${l[l.length - 1]}`);
 const kills = (n) => `${nl(Math.max(1, Math.round(n)))} ${Math.round(n) <= 1 ? 'kill' : 'kills'}`;
@@ -75,26 +77,51 @@ function Picker({ slot, weapon, items, prep, close }) {
   );
 }
 
+// OSRS: je equipment-scherm. Per slot wat je hebt afgevinkt of een voorstel van de wiki dat je kunt dragen
+function KitDoll({ r, prep, levels }) {
+  const [open, setOpen] = useState(null), { kit, style } = r;
+  const spots = KIT_SLOTS.filter((k) => kit?.[k]?.it), guess = spots.filter((k) => !kit[k].owned), cur = open && kit?.[open] ? open : null;
+  if (!spots.length) return <div className="bp-dollwrap"><p className="muted">De wiki heeft voor deze boss geen {style}-gear op een rij staan. Kies een andere stijl of kijk op de wikipagina.</p></div>;
+  const list = cur ? kit[cur].list : [];
+  return (
+    <div className="bp-dollwrap">
+      <div className="bp-kit">{KIT_SLOTS.map((k) => { const x = kit[k]; if (!x) return <span key={k} className={`k-${k} none`} />; const n = x.it?.n; return (
+        <button key={k} type="button" className={`k-${k} ${x.owned ? '' : 'ask'} ${open === k ? 'on' : ''}`} aria-expanded={open === k} onClick={() => setOpen(open === k ? null : k)} aria-label={n ? `${KIT_LABEL[k]}: ${n}${x.owned ? '' : ', heb je dit?'}. Kies wat je draagt` : `${KIT_LABEL[k]}: nog niets dat je kunt dragen`}>
+          <span className="p">{n ? <ItemPic name={n} /> : <Icon name="lock" size={22} />}</span><small>{n || missWear(x.best.req, levels).join(', ')}</small></button>
+      ); })}</div>
+      {cur ? <div className="bp-pick">
+        <div className="row between" style={{ gap: 10 }}><b className="bp-h">{KIT_LABEL[cur]} voor {style}</b><button type="button" className="btn sm ghost" onClick={() => setOpen(null)}>Sluiten</button></div>
+        <div className="bp-picklist">{list.map((x) => { const miss = missWear(x.req, levels); return (
+          <label key={x.n}><input type="checkbox" checked={x.own} onChange={() => prep.toggleOwn([x.n])} /><span>{x.n}</span><small className={miss.length ? 'down' : ''}>{miss.length ? miss.join(', ') : x.price != null ? short(x.price) : 'Niet op de GE'}</small></label>); })}</div>
+        <p className="small muted" style={{ margin: 0 }}>Het beste staat bovenaan, volgens de wiki. Vink aan wat je hebt.</p>
+      </div> : <div className="bp-dollnote">{guess.length ? <><p>{guess.length === spots.length ? 'Dit is een voorstel dat je kunt dragen en dat betaalbaar blijft.' : `Van ${guess.length === 1 ? 'één stuk' : `${guess.length} stukken`} weet tick. nog niet of je het hebt.`} Klik op een stuk om te kiezen wat je zelf draagt.</p>
+        <button type="button" className="btn" onClick={() => prep.toggleOwn(guess.map((k) => kit[k].it.n), true)}>{guess.length === spots.length ? 'Dit heb ik allemaal' : 'De rest heb ik ook'}</button></> : <p>Klik op een stuk om iets anders te kiezen. tick. kan je bank niet zien, dus dit is wat jij hebt afgevinkt.</p>}
+        {kit.special?.it && <p className="small">Special attack: {kit.special.it.n}</p>}</div>}
+    </div>
+  );
+}
+
 // ---------- ben je er klaar voor ----------
 const MARK = { ok: '✓', no: '✕', soft: '!', ask: '?', info: 'i' };
 const SAY = { ok: 'Gehaald', no: 'Mist', soft: 'Krap', ask: 'Weet tick. niet', info: 'Om te onthouden' };
-export function Ready({ x, r, prep }) {
+export function Ready({ x, r, prep, levels }) {
   const undead = r.a.checks.some((c) => c.id === 'salve');
   const cur = r.options.find((o) => o.s === r.style);
   const offs = r.options.filter((o) => o.off);
   const n = bossName(x.b);
   const note = x.b.only ? `${n} kun je alleen met ${x.b.only} raken.`
+    : x.b.o ? (cur.weak.length ? `${cur.s} werkt hier het best.` : cur.off ? null : `De meeste spelers nemen hier ${andList(x.b.best || [])}.`)
     : cur.weak.length ? `${n} is zwak voor ${andList(cur.weak)}, dus ${cur.s} werkt hier goed.`
       : cur.split ? `Met alleen ${cur.s} red je het niet: een van de twee vormen is er immuun voor. Neem een tweede stijl mee, of gebruik Necromancy.`
         : offs.length ? `${andList(offs.map((o) => o.s))} ${offs.length > 1 ? 'doen' : 'doet'} hem ${x.b.almost ? 'bijna ' : ''}niets.` : null;
   const skill = !!x.b.skill;
   return (
     <section className={`bp-ready ${skill ? 'solo' : ''}`}>
-      {skill ? null : r.doll ? <Doll r={r} prep={prep} undead={undead} /> : prep.gearError ? <div className="bp-dollwrap"><p className="muted">De gear van de wiki laadt nu niet, dus dit deel rekent alleen met je levels.</p></div> : <div className="bp-dollwrap"><SkelRows n={5} h={70} /></div>}
+      {skill ? null : x.b.o ? <KitDoll r={r} prep={prep} levels={levels} /> : r.doll ? <Doll r={r} prep={prep} undead={undead} /> : prep.gearError ? <div className="bp-dollwrap"><p className="muted">De gear van de wiki laadt nu niet, dus dit deel rekent alleen met je levels.</p></div> : <div className="bp-dollwrap"><SkelRows n={5} h={70} /></div>}
       <div className="col" style={{ gap: 0, minWidth: 0 }}>
         <h2 className="h bp-h2">Ben je er klaar voor?</h2>
         {!skill && <div className="bp-styles" role="group" aria-label="Vechtstijl">
-          {STYLES.map((s) => { const o = r.options.find((y) => y.s === s); return <button key={s} type="button" className={s === r.style ? 'on' : ''} disabled={o.off} aria-pressed={s === r.style} title={o.off ? `${n} is hier ${x.b.almost ? 'bijna ' : ''}immuun voor` : `Level ${o.level}`} onClick={() => prep.setStyle(s)}>{s}</button>; })}
+          {r.options.map(({ s }) => { const o = r.options.find((y) => y.s === s); return <button key={s} type="button" className={s === r.style ? 'on' : ''} disabled={o.off} aria-pressed={s === r.style} title={o.off ? `${n} is hier ${x.b.almost ? 'bijna ' : ''}immuun voor` : `Level ${o.level}`} onClick={() => prep.setStyle(s)}>{s}</button>; })}
         </div>}
         {!skill && note && <p className="muted" style={{ margin: '0 0 6px' }}>{note}</p>}
         <ul className="bp-chk">{r.a.checks.map((c) => (
@@ -121,24 +148,25 @@ export function Alternative({ alt, art }) {
 }
 
 // ---------- zo vecht hij, neem mee ----------
+const LP = () => (curGame() === 'osrs' ? 'hitpoints' : 'life points');
 function HitBar({ h, lp }) {
   const over = h.v >= lp;
-  return <div className="bp-hit"><span>{h.label}</span><div className={`bp-bar ${over ? 'over' : ''}`}><i style={{ width: `${Math.min(100, (h.v / lp) * 100)}%` }} /></div><div className="row between muted"><span>{nl(h.v)} schade</span><span>{over ? 'Meer dan je life points' : `${nl(lp)} life points`}</span></div></div>;
+  return <div className="bp-hit"><span>{h.label}</span><div className={`bp-bar ${over ? 'over' : ''}`}><i style={{ width: `${Math.min(100, (h.v / lp) * 100)}%` }} /></div><div className="row between muted"><span>{nl(h.v)} schade</span><span>{over ? `Meer dan je ${LP()}` : `${nl(lp)} ${LP()}`}</span></div></div>;
 }
 const STYLE_NAME = { melee: 'melee', ranged: 'ranged', magic: 'magic', necromancy: 'Necromancy', dragonfire: 'dragonfire' };
 export function Fight({ x, r, levels, prep, book }) {
   const { hit, tip } = r.a;
-  const bag = bagFor({ rec: r.rec, prep: r.p, levels, style: r.style });
+  const bag = x.b.o ? bagOld({ b: x.b, rec: r.rec, prep: r.p, levels, style: r.style }) : bagFor({ rec: r.rec, prep: r.p, levels, style: r.style });
   if (x.b.skill) return tip ? <section className="col" style={{ gap: 12 }}><h2 className="h bp-h2">Zo werkt het</h2><p style={{ margin: 0 }}>{tip}</p><p className="small muted" style={{ margin: 0 }}><a href={wikiHref(guidePage(x.b))}>Alle mechanics op de wiki</a></p></section> : null;
   const how = hit.styles.map((s) => STYLE_NAME[s]).filter(Boolean);
   return (
     <section className="bp-fight">
       <div className="col" style={{ gap: 14, minWidth: 0 }}><h2 className="h bp-h2">Zo vecht hij</h2>
-        {how.length > 0 && <p>{how.length === 1 ? `Valt alleen aan met ${how[0]}.` : `Valt aan met ${andList(how)}.`} {(hit.normal || hit.special) && 'Zo hard kan dat aankomen tegenover jouw life points:'}</p>}
+        {how.length > 0 && <p>{how.length === 1 ? `Valt alleen aan met ${how[0]}.` : `Valt aan met ${andList(how)}.`} {(hit.normal || hit.special) && `Zo hard kan dat aankomen tegenover jouw ${LP()}:`}</p>}
         {hit.normal && <HitBar h={hit.normal} lp={hit.lp} />}{hit.special && <HitBar h={hit.special} lp={hit.lp} />}
-        {hit.kill && <p>Eén van de speciale aanvallen is altijd dodelijk, hoeveel life points je ook hebt.</p>}
+        {hit.kill && <p>Eén van de speciale aanvallen is altijd dodelijk, hoeveel {LP()} je ook hebt.</p>}
         {tip && <p>{tip}</p>}
-        <p className="small muted" style={{ margin: 0 }}>Dit is de hoogste schade zonder prayer. Je life points zijn {hit.lp / 100} Constitution × 100, je armour kan er nog wat bij doen. <a href={wikiHref(guidePage(x.b))}>Alle mechanics op de wiki</a></p>
+        <p className="small muted" style={{ margin: 0 }}>{x.b.o ? `Dit is de hoogste schade zonder prayer. Jij hebt ${hit.lp} hitpoints.` : `Dit is de hoogste schade zonder prayer. Je life points zijn ${hit.lp / 100} Constitution × 100, je armour kan er nog wat bij doen.`} <a href={wikiHref(guidePage(x.b))}>Alle mechanics op de wiki</a></p>
       </div>
       <div className="col" style={{ gap: 14, minWidth: 0 }}><h2 className="h bp-h2">Neem mee</h2>
         <ul className="bp-bag">{bag.map((b) => { const row = book?.byName?.[b.n.toLowerCase()]; const p = row?.price; return (
@@ -178,7 +206,7 @@ export const odds = (p) => (p >= 1 ? 'altijd' : p > 0.5 ? `${Math.round(p * 100)
 // ---------- collection log ----------
 export function CollItem({ i, toggle }) {
   return (
-    <button type="button" className={`bp-coll ${i.found ? 'found' : ''}`} aria-pressed={i.found} disabled={i.auto} onClick={() => toggle(i.id)} title={i.auto ? "Staat in je Adventurer's Log" : i.found ? 'Klik om dit weer uit te zetten' : 'Klik als je dit hebt'}>
+    <button type="button" className={`bp-coll ${i.found ? 'found' : ''}`} aria-pressed={i.found} disabled={i.auto} onClick={() => toggle(i.id)} title={i.auto ? (curGame() === 'osrs' ? 'Staat in je collection log' : "Staat in je Adventurer's Log") : i.found ? 'Klik om dit weer uit te zetten' : 'Klik als je dit hebt'}>
       <span className="p"><ItemPic name={i.n} /></span><b className="bp-h">{collName(i.n)}</b>
       <small>{i.found ? (i.auto ? 'Gevonden, gezien door tick.' : 'Gevonden') : i.p ? `${i.via ? `Via ${i.via}, ` : 'Kans '}${odds(i.p)}${i.from ? ` bij ${i.from.replace('Dagannoth ', '')}` : ''}` : i.via ? `Via ${i.via}` : 'Kans staat niet op de wiki'}</small>
       {!i.found && i.k95 != null && <><span className="bp-prog"><i style={{ width: `${i.prog * 100}%` }} /></span><small className="muted">95% kans na {nl(i.k95)} kills</small></>}
@@ -193,7 +221,7 @@ export function Collection({ c, toggle, all = false }) {
     <section className="col" style={{ gap: 16 }}>
       <div className="row between wrap" style={{ gap: 8 }}><h2 className="h bp-h2">Collection log</h2><span className="muted">{c.found} van {c.total} gevonden</span></div>
       <div className="bp-colls">{list.map((i) => <CollItem key={i.id} i={i} toggle={toggle} />)}</div>
-      <div className="row between wrap" style={{ gap: 10 }}><p className="small muted" style={{ margin: 0 }}>Klik op een item als je het hebt. Drops die in je Adventurer's Log staan vinkt tick. zelf af.</p>
+      <div className="row between wrap" style={{ gap: 10 }}><p className="small muted" style={{ margin: 0 }}>{curGame() === 'osrs' ? 'Klik op een item als je het hebt. Met de WikiSync-plugin in RuneLite vinkt tick. zelf af wat in je collection log staat.' : "Klik op een item als je het hebt. Drops die in je Adventurer's Log staan vinkt tick. zelf af."}</p>
         <span className="row wrap" style={{ gap: 10 }}>{c.total > 8 && !all && <button type="button" className="btn sm" onClick={() => setMore(!more)}>{more ? 'Toon minder' : `Toon alle ${c.total}`}</button>}<a className="btn sm" href={href('bosses', 'collection')}>Je hele collection</a></span></div>
     </section>
   );

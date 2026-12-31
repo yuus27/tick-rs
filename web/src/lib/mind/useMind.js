@@ -11,7 +11,9 @@ import { useLodes } from '../useLodes.js';
 import { useBars } from '../useBars.js';
 import { askBar, readyBar } from '../barcalc.js';
 import { STYLES } from '../../../../server/shared/actionbars.js';
-import { timeline, compare, records } from '../progress.js';
+import { loadHistory, detect } from '../radar.js';
+import { buildItems } from '../market.js';
+import { gainBetween, timeline, compare, records } from '../progress.js';
 import { wealthNow, growth, flipStats } from '../wealth.js';
 import { wrapped } from '../wrapped.js';
 import { readLog } from '../logbook.js';
@@ -29,10 +31,14 @@ const loadAll = async () => {
   const patches = await soft(rs3Data('updates'), 'updates', []);
   return { gear, prep, recipes, ach, titles, arch, dis, clues, training, points, teles, slayer, patches };
 };
+// De GE van de laatste 24 uur: op de achtergrond, en hooguit eens per tien minuten
+let ge = { at: 0, data: null };
+const loadGe = () => { if (Date.now() - ge.at < 6e5) return; ge = { at: Date.now(), data: ge.data }; loadHistory('rs3').then((d) => { ge = { at: Date.now(), data: d }; }, () => { ge = { at: 0, data: ge.data }; }); };
 const line = () => { const a = now.app; return timeline(a.xphist, 'rs3', a.rsn, a.skills, Date.now(), a.log); }, group = (s, g) => ({ ...now.app.barMe[s], ...(g ? { group: true } : {}) });
 const APP = {
   barMe: (s) => now.app.barMe[s], barOf: (s, g) => readyBar(s, group(s, g)), book: () => now.app.book, house: () => now.app.house, arch: () => now.app.arch, titles: () => now.app.titles, updates: () => now.app.patches,
   sessions: () => now.app.sessions, active: () => now.app.active, compare: (kind) => compare(kind, { tl: line(), game: 'rs3', log: now.app.log, sessions: now.app.sessions }), records: () => records(line()), log: () => readLog(now.app.log || []),
+  gain: (a, b) => gainBetween(line(), a, b), market: () => (ge.data ? { alerts: detect('rs3', ge.data, 5e6, now.app.settings), items: buildItems('rs3', ge.data.mapping, ge.data.latest, ge.data.hours[0], now.app.settings) } : null),
   growth: (days) => (now.app.worth ? growth(now.app.w, now.app.worth, now.app.journal, 'rs3', now.app.owner, now.app.settings, days) : null), flips: () => flipStats(now.app.journal, 'rs3', now.app.settings),
   wrapped: () => { const l = now.app.sessions, y = new Date().getFullYear(), W = wrapped(l, y); if (!W) return null; const m = l.filter((x) => new Date(x.start).getFullYear() === y), sk = {}; for (const x of m) for (const z of x.skills || []) sk[z.skill] = (sk[z.skill] || 0) + (z.xp || 0); const top = Object.entries(sk).sort((a, b) => b[1] - a[1])[0]; return { xp: m.reduce((a, x) => a + (x.xp || 0), 0), n: m.length, hours: m.reduce((a, x) => a + (x.end - x.start), 0) / 36e5, top: top ? { skill: top[0], xp: top[1] } : null }; },
   kills: () => { const o = {}; for (const e of readLog(now.app.log || [])) if (e.k === 'kill' && e.boss) o[e.boss] = (o[e.boss] || 0) + (e.n || 1); return o; },
@@ -45,6 +51,7 @@ export function useMind(on = true) {
   // Je action bars per style, met jouw eigen keuzes; de werker rekent ze alvast uit
   const B0 = useBars(null, 'Necromancy').me, B1 = useBars(null, 'Melee').me, B2 = useBars(null, 'Ranged').me, B3 = useBars(null, 'Magic').me, barMe = { Necromancy: B0, Melee: B1, Ranged: B2, Magic: B3 };
   useEffect(() => { if (ready) for (const s of STYLES) { askBar(s, barMe[s]); askBar(s, { ...barMe[s], group: true }); } }, [ready, B0, B1, B2, B3]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!ready) return undefined; const t = setTimeout(loadGe, 2500); return () => clearTimeout(t); }, [ready]);
   const worthNow = useMemo(() => (wealth?.[owner] && book ? wealthNow(wealth[owner], journal, 'rs3', owner, settings, book) : null), [wealth, book, journal, owner, settings]);
   now.app = { owner, barMe, book, house: house?.[owner], sessions: (sessions?.history || []).filter((x) => x.game === 'rs3'), active: sessions?.active?.game === 'rs3' ? sessions.active : null, log: Array.isArray(advlog?.[owner]) ? advlog[owner] : null, xphist, rsn, skills: player.data?.skills || [], w: wealth?.[owner], worth: worthNow, journal, settings, patches: all.data?.patches, arch: log?.arch, titles: log?.titles };
   const mind = useMemo(() => {

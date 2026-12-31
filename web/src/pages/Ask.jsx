@@ -29,7 +29,7 @@ function Pic({ k, mind }) {
   return <span />;
 }
 function Rows({ rows, mind, ask }) {
-  const [all, setAll] = useState(false), cut = rows.length > 7 && !rows.some((x) => x.key.startsWith('a:') && /^\d$/.test(x.tag)) ? 5 : 99;
+  const [all, setAll] = useState(false), cut = rows.length > 7 && !rows.some((x) => x.key.startsWith('a:') && /^\d$/.test(x.tag)) && !(rows.length < 15 && rows[0].tag === 'quest') ? 5 : 99;
   return <><ol>{rows.slice(0, all ? 999 : cut).map((x, i) => <li key={i} className={`${x.end ? 'end' : ''} ${x.key ? '' : 'nk'}`}>{x.key && <Pic k={x.key} mind={mind} />}<button type="button" disabled={!x.ask && !x.map} onClick={() => (x.map ? navigate(mapHref(x.map)) : ask(x.ask))}><b>{x.t}</b><span>{x.s}</span></button>{x.tag && <em>{x.tag}</em>}</li>)}</ol>{!all && cut < rows.length && <button type="button" className="btn" onClick={() => setAll(true)}>Toon alle {rows.length}</button>}</>;
 }
 // De stappen van een quest, uit dezelfde quick guide als de quest helper

@@ -24,6 +24,12 @@ test('vragen: "skills gebruiken" bij een style gaat over abilities, niet over tr
   const r = M.ask('welke skills moet ik gebruiken voor necromancy?'); assert.equal(r.by, 'bar'); assert.ok(r.rows.some((x) => x.t === 'Death Skulls'));
   assert.equal(M.ask('hoe train ik necromancy').by, 'train');
 });
+test('vragen: wat je vandaag deed noemt elke quest bij naam, ook uit je sessie, en telt niets dubbel', () => {
+  const now = Date.now(), app = { log: () => [{ k: 'quest', name: 'Nature Spirit', t: now - 1000 }, { k: 'level', name: 'Fishing', n: 27, t: now - 1000 }, { k: 'quest', name: 'Priest in Peril', t: now - 40 * 864e5 }], sessions: () => [{ start: now - 5000, end: now - 500, xp: 10, skills: [{ skill: 'Fishing', from: 25, to: 27, xp: 10 }], quests: ['Nature Spirit', 'The Dig Site', 'Priest in Peril'] }], gain: () => ({ total: 10, per: { Fishing: 10 } }) }, W = world({ me: { app } });
+  for (const q of ['welke questen heb ik vandaag gehaald', 'which quests did i finish today', 'hoeveel quests vandaag gedaan']) assert.deepEqual(W.ask(q).rows.map((x) => x.t).sort(), ['Nature Spirit', 'The Dig Site'], q);
+  assert.equal(W.ask('welke levels heb ik vandaag gehaald').rows[0].t, 'Fishing 25 naar 27');
+  assert.equal(W.ask('welke quests moet ik vandaag doen').by, 'questList');
+});
 test('vragen: nergens lege plekken in de tekst, ook niet zonder account of data', () => {
   const kaal = world({ me: { levels: {}, xp: {}, cash: null, worth: null, owned: new Set(), goals: [], list: [], combat: null, app: undefined, lodes: null }, d: { arch: null, dis: [], slayer: {}, titles: [], ach: [], gear: null, points: [], teles: [], training: null } });
   for (const B of [M, kaal]) for (const [q] of all) { const r = B.ask(q, null, 1); assert.doesNotMatch(JSON.stringify([r.t, r.p, r.rows.map((x) => `${x.t} ${x.s || ''}`)]), /undefined|NaN|\[object/, q); }

@@ -3,6 +3,12 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.53.0', title: 'Vraag het aan tick.', items: [
+    { icon: 'spark', text: 'Ask tick.: vraag alles over je account of RS3 en krijg meteen antwoord, zoals "Kan ik Nex aan?" of "Ik heb 30 minuten". Het werkt zonder AI, op je eigen pc.', to: '#/ask' },
+    { icon: 'book', text: 'Naast het antwoord licht een netwerk op van alle skills, quests en bosses. Klik op een punt om ernaar te vragen.', to: '#/ask' },
+    { icon: 'check', text: 'Vraag door met "waarom?" en zie waar een antwoord op gebaseerd is.', to: '#/ask' },
+    { icon: 'home', text: 'Je kunt ook een vraag stellen op je Overview en in de zoekbalk.', to: '#/' },
+  ] },
   { v: '0.52.0', title: 'Alles in dezelfde stijl', items: [
     { icon: 'chart', text: 'GE-terminal is vernieuwd: één item groot in beeld met je winst, de grafiek en alle cijfers. Klik op een rij en dat item komt bovenaan.', to: '#/ge' },
     { icon: 'star', text: 'Skills laat elke skill zien op zijn eigen plek in de game, met je level en hoe je hem nu het beste traint.', to: '#/skills' },

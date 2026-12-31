@@ -1,6 +1,6 @@
 // De wiki-lezer van Ask tick.: zoekt de pagina die bij je vraag past, leest hem en haalt er het stuk uit dat antwoord geeft.
 // Geen AI: titels, kopjes, tabellen en zinnen worden gewogen op de woorden van je vraag. De tekst zelf komt live van de RuneScape Wiki.
-const clean = (s) => String(s || '').replace(/\[\w{1,3}\]/g, '').replace(/\s+/g, ' ').trim();
+const clean = (s) => String(s || '').replace(/\[(?:\w{1,3}|[^\]]{0,30} needed)\]/g, '').replace(/\s+/g, ' ').trim();
 export const words = (s) => String(s || '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9+\- ]/g, ' ').split(/[\s-]+/).filter(Boolean);
 const stem = (w) => (w.length > 4 ? w.replace(/(ies)$/, 'y').replace(/(sses)$/, 'ss').replace(/([^s])s$/, '$1').replace(/(?<=\w{4})(ing|ed)$/, '') : w.replace(/([^s])s$/, '$1'));
 
@@ -35,7 +35,7 @@ export function rank(q, cands) {
   const T = new Set(q.topic.map(stem)), A = new Set(q.all.map(stem));
   return cands.filter((c) => c.title && !BAD.test(c.title)).map((c) => {
     const sub = c.title.split('/'), w = words(c.title).map(stem).filter((x) => !STOP.has(x)), on = w.filter((x) => T.has(x)).length, any = w.filter((x) => A.has(x)).length, cover = T.size ? on / T.size : 0, tight = w.length ? any / w.length : 0, snip = c.snippet ? words(c.snippet).map(stem).filter((x) => T.has(x)).length / Math.max(1, T.size) : 0;
-    let s = cover * 5 + tight * 2.5 + Math.min(1, snip) * 1.2 + (c.rank != null ? Math.max(0, 1.6 - c.rank * .3) : 0) + (c.hit ? 1.2 + c.hit * .6 : 0) + on * .5;
+    let s = cover * 5 + tight * 2.5 + Math.min(1, snip) * 1.2 + (c.rank != null ? Math.max(0, 1.6 - c.rank * .3) : 0) + (c.hit ? 1.2 + c.hit * .6 : 0) + on * .5 + (T.size && on === T.size && any === w.length ? 1.6 : 0);
     if (sub.length > 1) { const tail = words(sub.at(-1)).map(stem); s += tail.some((x) => A.has(x)) ? 1.5 : -1.5; } if (/^(Ironman Mode|Money making guide|Double XP)/.test(c.title) && !/iron|money|double/.test(q.all.join(' '))) s -= 2;
     const par = c.title.match(/\(([^)]+)\)$/)?.[1]; if (par && !words(par).map(stem).some((x) => A.has(x))) s -= 1.4;
     return { ...c, s, cover };
@@ -57,7 +57,7 @@ export function blocks(root) {
     for (const c of n.children) {
       const tag = c.tagName; if (/^(STYLE|SCRIPT|FIGURE|IMG|AUDIO|VIDEO|SUP)$/.test(tag)) continue;
       const h = /^H[1-6]$/.test(tag) ? c : c.classList.contains('mw-heading') ? c.querySelector('h1,h2,h3,h4,h5,h6') : null;
-      if (h) { sec = clean(h.textContent); if (/^H[12]$/.test(h.tagName)) { top = sec; skip = SKIP.test(sec); } else skip = SKIP.test(top) || SKIP.test(sec); continue; }
+      if (h) { sec = clean(h.textContent).replace(/:$/, ''); if (/^H[12]$/.test(h.tagName)) { top = sec; skip = SKIP.test(sec); } else skip = SKIP.test(top) || SKIP.test(sec); continue; }
       if (tag === 'P') add('p', text(c)); else if (tag === 'UL' || tag === 'OL') { for (const l of c.children) { add(tag === 'OL' ? 'step' : 'li', text(l)); for (const z of l.querySelectorAll(':scope > ul, :scope > ol')) walk(z.parentElement === l ? { children: [z] } : z); } } else if (tag === 'TABLE') table(c); else if (tag === 'DL') { for (const l of c.children) add('li', clean(l.textContent)); } else walk(c);
     }
   };
@@ -65,6 +65,10 @@ export function blocks(root) {
   walk(root); void images; return { out, facts };
 }
 const sentences = (s) => s.split(/(?<=[.!?]["')]?)\s+(?=[A-Z0-9"'(])|(?<=[a-z)][.!?])(?=[A-Z])/).map((x) => x.trim()).filter(Boolean);
+// Zinnen over de pagina zelf ("This section is designed to...") zeggen niets over de game
+const META = /\b(?:this|the following|these) (?:section|article|page|guide|table|list|sections|tables)\b|\b(?:sections?|tables?|lists?) (?:are|is|below|above|does not|do not)\b|\bsee (?:the|also|below)\b|\blisted (?:here|below|locations)\b|submit the form|being researched/i, solid = (s) => { const l = sentences(s), k = l.filter((x) => !META.test(x)); return k.join(' '); };
+// Kopjes die samen vertellen hoe iets werkt, in de volgorde waarin je ze nodig hebt
+const HOWTO = [/^(tutorial|getting started|starting|starting the \w+|how to (?:start|play|access).*|requirements|access|getting there)$/i, /^(basics|overview|gameplay|mechanics|how it works|playing|the basics|process|method|methods|usage|uses|use|effects?|activities)$/i, /^(growing|feeding|breeding|training|main objective|strategy|strategies|combat|locations?)$/i, /^(rewards?|earning .+|selling|benefits|products|experience)$/i];
 const cut = (s, n = 260) => (s.length <= n ? s : `${s.slice(0, n).replace(/\s+\S*$/, '')}...`);
 
 // Het antwoord uit één pagina
@@ -73,27 +77,34 @@ export function answer(q, page, root, want = null) {
   const soft = new Set([...WEAK].map(stem)), hard = terms.filter((w) => !soft.has(w)); if (!out.length) return null; const N = out.length, df = new Map(), toks = out.map((b) => { const s = new Set(words(`${b.x} ${b.sec}`).map(stem)); for (const w of s) df.set(w, (df.get(w) || 0) + 1); return s; }), idf = (w) => Math.log(1 + N / ((df.get(w) || 0) + .5));
   const score = out.map((b, i) => {
     let s = 0, hit = 0; for (const w of terms) if (toks[i].has(w)) { s += idf(w) * (soft.has(w) ? .4 : 1); hit++; } for (const [w, k] of extra) if (toks[i].has(w)) s += idf(w) * k;
-    const sw = words(b.sec).map(stem); if (terms.some((w) => sw.includes(w))) s += 2.2; if (heads.some((h) => h.test(b.sec))) s += 1.6; if (terms.length && hit === terms.length) s += 1.8; if (!b.sec && b.kind === 'p') s += out.filter((x) => !x.sec).indexOf(b) === 0 ? 1.6 : .7; if (b.x.length < 40) s -= .8; if (b.x.length > 700) s *= .85; if (/histor|update|develop|incident|controvers|glitch/i.test(b.sec) && !/ (history|release|removed) /.test(on)) s -= 3; if (/\b20[012]\d\b/.test(b.x) && !/ (when|release|history) /.test(on)) s -= 1.6; if (b.kind === 'row') s += / drops /.test(on) && /drop/i.test(`${b.sec} ${b.top}`) ? 5 : -.4; if (want && (b.sec.toLowerCase() === want || b.top.toLowerCase() === want)) s += 9; return { b, s, hit };
+    const sw = words(b.sec).map(stem); if (terms.some((w) => sw.includes(w))) s += 2.2; if (heads.some((h) => h.test(b.sec))) s += 1.6; if (terms.length && hit === terms.length) s += 1.8; if (!b.sec && b.kind === 'p') s += out.filter((x) => !x.sec).indexOf(b) === 0 ? 1.6 : .7; if (b.x.length < 40) s -= .8; if (b.kind === 'p' && !solid(b.x)) s -= 2; if (b.x.length > 700) s *= .85; if (/histor|update|develop|incident|controvers|glitch/i.test(b.sec) && !/ (history|release|removed) /.test(on)) s -= 3; if (/\b20[012]\d\b/.test(b.x) && !/ (when|release|history) /.test(on)) s -= 1.6; if (b.kind === 'row') s += / drops /.test(on) && /drop/i.test(`${b.sec} ${b.top}`) ? 5 : -.4; if (want && (b.sec.toLowerCase() === want || b.top.toLowerCase() === want)) s += 9; return { b, s, hit };
   });
   const fx = FACT.filter((f) => f[0].test(on)).flatMap((f) => facts.filter((x) => f[1].test(x[0]))).slice(0, 3);
   const generic = !want && !hard.length && !/ (location|obtain|use|requirements|reward|time|many|cost|price|making|unlock|release|open|buy|best) /.test(on);
-  const best = [...score].sort((a, b) => b.s - a.s || a.b.i - b.b.i)[0], lead = out.find((b) => !b.sec && b.kind === 'p') || out.find((b) => b.kind === 'p') || out[0], known = terms.filter((w) => df.has(w)), cover = terms.length ? known.length / terms.length : 1, main = generic || (fx.length && !want && !/ (best|where|location) /.test(on)) || best.s < 1.2 ? { b: lead, s: 1, hit: 0 } : best, B = main.b;
-  const pick = (s, n = 2) => { const l = sentences(s); if (l.length <= n) return cut(l.join(' '), 420); const sc = l.map((x, i) => { const w = new Set(words(x).map(stem)); let v = i === 0 ? .6 : 0; for (const t of terms) if (w.has(t)) v += 1.5; for (const [t, k] of extra) if (w.has(t)) v += k * 1.5; return { x, i, v }; }).sort((a, b) => b.v - a.v || a.i - b.i).slice(0, n).sort((a, b) => a.i - b.i); return cut(sc.map((y) => y.x).join(' '), 420); };
+  const best = [...score].sort((a, b) => b.s - a.s || a.b.i - b.b.i)[0], lead = out.find((b) => !b.sec && b.kind === 'p') || out.find((b) => b.kind === 'p') || out[0], known = terms.filter((w) => df.has(w)), cover = terms.length ? known.length / terms.length : 1, main = generic || (fx.length && !want && !/ best /.test(on) && !(/ (where|location) /.test(on) && out.some((b) => /location|getting there/i.test(b.sec)))) || best.s < 1.2 ? { b: lead, s: 1, hit: 0 } : best, B = main.b;
+  const pick = (s, n = 2) => { const l = sentences(solid(s) || s); if (l.length <= n) return cut(l.join(' '), 420); const sc = l.map((x, i) => { const w = new Set(words(x).map(stem)); let v = i === 0 ? .6 : 0; for (const t of terms) if (w.has(t)) v += 1.5; for (const [t, k] of extra) if (w.has(t)) v += k * 1.5; return { x, i, v }; }).sort((a, b) => b.v - a.v || a.i - b.i).slice(0, n).sort((a, b) => a.i - b.i); return cut(sc.map((y) => y.x).join(' '), 420); };
+  const cells = (x) => ({ t: cut(x.cells.v.find(Boolean), 90), s: cut(x.cells.v.map((v, i) => (v && v !== x.cells.v.find(Boolean) && !/^(n\/a|-|edit)$/i.test(v) ? `${x.cells.head[i] ? `${/^\d+ ?(?:[-–] ?\d+|\+)$/.test(x.cells.head[i]) ? 'level ' : ''}${x.cells.head[i]}: ` : ''}${v}` : '')).filter(Boolean).slice(0, 5).join(', '), 260) });
   const p = [], rows = [];
-  if (B.kind === 'p') { p.push(pick(B.x)); const after = out.slice(B.i + 1, B.i + 9).filter((x) => x.sec === B.sec); if (/:$/.test(B.x) || after[0]?.kind === 'li' || after[0]?.kind === 'step') for (const x of after.filter((y) => y.kind === 'li' || y.kind === 'step').slice(0, 7)) rows.push({ t: cut(x.x, 170), s: '' }); }
-  else { const same = score.filter((x) => x.b.sec === B.sec && x.b.kind === B.kind && x.s > 0), intro = out.find((x) => x.sec === B.sec && x.kind === 'p' && x.i < B.i), l = (want || same.filter((x) => x.hit).length < 2 ? (want ? out.filter((x) => x.sec === B.sec && x.kind === B.kind) : [B, ...out.slice(B.i + 1, B.i + 6).filter((x) => x.sec === B.sec && x.kind === B.kind)]) : same.filter((x) => x.hit === main.hit || x.s > main.s * .6).sort((a, b) => b.s - a.s).map((x) => x.b)).slice(0, 8); if (intro) p.push(pick(intro.x)); for (const x of l) rows.push(x.cells ? { t: cut(x.cells.v.find(Boolean), 90), s: cut(x.cells.v.map((v, i) => (v && v !== x.cells.v.find(Boolean) ? `${x.cells.head[i] ? `${x.cells.head[i]}: ` : ''}${v}` : '')).filter(Boolean).slice(0, 4).join(', '), 200) } : { t: cut(x.x, 200), s: '' }); }
+  if (B.kind === 'p') { p.push(pick(B.x)); const after = out.slice(B.i + 1, B.i + 9).filter((x) => x.sec === B.sec); if (/:$/.test(B.x) || after[0]?.kind === 'li' || after[0]?.kind === 'step') for (const x of after.filter((y) => y.kind === 'li' || y.kind === 'step').slice(0, 7)) rows.push({ t: cut(x.x, 170), s: '' }); else if (B !== lead && / (best|obtain|location|many|drops|reward) /.test(on)) rows.push(...out.slice(B.i + 1, B.i + 10).filter((x) => x.sec === B.sec && x.kind === 'row').slice(0, 7).map(cells)); }
+  else { const same = score.filter((x) => x.b.sec === B.sec && x.b.kind === B.kind && x.s > 0), intro = out.find((x) => x.sec === B.sec && x.kind === 'p' && x.i < B.i), l = (want || same.filter((x) => x.hit).length < 2 ? (want ? out.filter((x) => x.sec === B.sec && x.kind === B.kind) : [B, ...out.slice(B.i + 1, B.i + 6).filter((x) => x.sec === B.sec && x.kind === B.kind)]) : same.filter((x) => x.hit === main.hit || x.s > main.s * .6).sort((a, b) => b.s - a.s).map((x) => x.b)).slice(0, 8); if (intro) p.push(pick(intro.x)); for (const x of l) rows.push(x.cells ? cells(x) : { t: cut(x.x, 200), s: '' }); }
   const about = B !== lead && !want ? pick(lead.x, 1) : null; if (B === lead) { const nx = out[lead.i + 1]; if (nx && !nx.sec && nx.kind === 'p' && nx.x.length > 110 && !/:$/.test(nx.x)) p.push(pick(nx.x)); }
-  const secs = [...new Set(out.filter((x) => x.top && x.top !== B.top).map((x) => x.top))].slice(0, 12);
+  // "Hoe werkt ...": niet alleen wat het is, maar ook hoe je begint, wat je doet en wat het oplevert
+  const parts = []; if (B === lead && !want && !fx.length && / (how|mechanics) /.test(on)) {
+    const names = [...new Set(out.map((x) => x.sec).filter(Boolean))], has = (n) => out.some((x) => x.sec === n && x.kind === 'p' && solid(x.x).length > 40), chosen = HOWTO.map((re) => names.find((n) => re.test(n) && has(n))).filter(Boolean); for (const n of names) if (chosen.length < 3 && !chosen.includes(n) && has(n) && !/histor|update|develop|calculator/i.test(n)) chosen.push(n);
+    for (const n of names.filter((x) => chosen.includes(x)).slice(0, 5)) { const l = out.filter((x) => x.sec === n && x.kind === 'p').map((x) => sentences(solid(x.x))).filter((x) => x.length); let x = ''; for (const y of (l.length > 2 ? l.slice(0, 3).map((z) => z[0]) : l.flatMap((z) => z.slice(0, 2)).slice(0, 3))) if (!/:$/.test(y) && (!x || x.length + y.length < 340)) x += `${x ? ' ' : ''}${cut(y, 340)}`; if (x) parts.push({ sec: n, x }); }
+    if (parts.length) p.length = 1;
+  }
+  const secs = [...new Set(out.filter((x) => x.top && x.top !== B.top && !parts.some((y) => y.sec === x.top)).map((x) => x.top))].slice(0, 12);
   // Eisen uit de tekst, om naast jouw levels te leggen
   const need = new Map(); for (const m of `${p.join(' ')} ${rows.map((x) => `${x.t} ${x.s}`).join(' ')}`.matchAll(/(?:level )?(\d{1,3}) (Attack|Strength|Defence|Constitution|Ranged|Prayer|Magic|Cooking|Woodcutting|Fletching|Fishing|Firemaking|Crafting|Smithing|Mining|Herblore|Agility|Thieving|Slayer|Farming|Runecrafting|Hunter|Construction|Summoning|Dungeoneering|Divination|Invention|Archaeology|Necromancy)\b/g)) if (+m[1] <= 120) need.set(m[2], Math.max(need.get(m[2]) || 0, +m[1]));
-  return { p, rows, about, facts: fx, sec: B.sec, secs, need: need.size && need.size <= 6 ? [...need] : [], sure: /\b(may|can) (also )?refer to\b/i.test(lead.x) ? .1 : fx.length ? .95 : terms.length && !generic ? Math.max(hard.length ? 0 : .65, cover * .6 + Math.min(1, main.s / 9) * .4) : .8 };
+  return { p, rows, parts, about, facts: fx, sec: B.sec, secs, need: need.size && need.size <= 6 ? [...need] : [], sure: /\b(may|can) (also )?refer to\b/i.test(lead.x) ? .1 : fx.length ? .95 : terms.length && !generic ? Math.max(hard.length ? 0 : .65, cover * .6 + Math.min(1, main.s / 9) * .4) : .8 };
 }
 
 // Alles bij elkaar. io = { titles(list) → [{ title, from }], search(q) → [{ title, snippet }], page(title) → { title, root } }
 const VS = /\b(?:verschil tussen|difference between|verschil)\s+(?:de |het |een |the |a )?(.+?)\s+(?:en|and|of|or|vs\.?|versus)\s+(?:de |het |een |the |a )?(.+?)[?!.]*$/i;
 export async function readWiki(textIn, io, { subject = null, want = null, page = null } = {}) {
   const vs = !want && !page && String(textIn).match(VS);
-  if (vs) { const [a, b] = await Promise.all([readWiki(vs[1], io), readWiki(vs[2], io)]); if (a && b && a.title !== b.title) return { ...a, p: [], about: null, facts: [], need: [], secs: [], sec: '', rows: [a, b].map((x) => ({ t: x.title, s: x.p.join(' ') })), two: [a.title, b.title], other: [], full: true }; }
+  if (vs) { const [a, b] = await Promise.all([readWiki(vs[1], io), readWiki(vs[2], io)]); if (a && b && a.title !== b.title) return { ...a, p: [], about: null, facts: [], parts: [], need: [], secs: [], sec: '', rows: [a, b].map((x) => ({ t: x.title, s: x.p.join(' ') })), two: [a.title, b.title], other: [], full: true }; }
   const q = query(subject ? `${textIn} ${subject}` : textIn); let list;
   if (page) list = [{ title: page, s: 9, cover: 1 }];
   else {

@@ -43,6 +43,11 @@ test('meenemen, perks en voorwaarden', () => {
   for (const [q, b] of [['beste food', 'food'], ['beste familiar voor slayer', 'familiar'], ['welke perks voor melee', 'perks'], ['welke perks op mijn pickaxe', 'toolPerks'], ['welke aura moet ik', 'auras'], ['plan mijn avond', 'evening'], ['welke quests kan ik doen in 1 uur', 'questFit'], ['welke bosses droppen iets boven 10m', 'dropsAbove'], ['beste manier om charms te krijgen', 'miss']]) assert.equal(by(q), b, q);
   const e = M.ask('plan mijn avond').rows.map((x) => x.tag); assert.ok(e.every((x) => /^\d\d:\d\d$/.test(x))); assert.equal(e.length, new Set(e).size);
 });
+test('wiki-lezer: "hoe werkt" vertelt ook hoe je begint, en zinnen over de pagina zelf vallen weg', async () => {
+  P.Zoo = '<p>The zoo lets players keep animals.</p><h2>Tutorial</h2><p>Speak to the keeper at the gate to begin, which needs level 10 Hunter. It can be reached by:</p><h2>Basics</h2><p>Animals eat one unit of food every hour.[Verification needed] They grow while you are away.</p><h2>Rewards</h2><p>Players sell animals for tickets and buy clothes with them.</p><h2>Best animals</h2><p>This section is designed to help you choose. Feed them well for more tickets.</p><table><tr><th>Animal</th><th>1-20</th></tr><tr><td>Rabbit</td><td>Ten tickets</td></tr><tr><td>Bear</td><td>Forty tickets</td></tr></table>';
+  const r = await ask('hoe werkt zoo'); assert.deepEqual(r.parts.map((x) => x.sec), ['Tutorial', 'Basics', 'Rewards']); assert.doesNotMatch(JSON.stringify(r.parts), /needed\]|reached by/);
+  const b = await ask('beste animals zoo'); assert.doesNotMatch(b.p.join(' '), /This section/); assert.match(b.rows.map((x) => `${x.t} ${x.s}`).join(' '), /Rabbit level 1-20: Ten tickets/);
+});
 test('uitleg over de game komt eerst van de wiki, vragen over je account niet', () => {
   const M = world(), first = (q) => M.open(q, null).first;
   for (const q of ['wie is zaros', 'hoe werkt player owned farm', 'hoe werkt archaeology guild']) { const o = M.open(q, null); assert.ok(o.first || o.a.miss, q); }

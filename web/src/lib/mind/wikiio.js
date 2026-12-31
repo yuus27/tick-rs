@@ -27,6 +27,6 @@ export async function askWiki(text, { subject = null, want = null, page = null, 
   const short = lv && Object.keys(lv).length ? x.need.filter(([s, l]) => (lv[s] || 1) < l) : [], full = x.need.length && !short.length && lv && Object.keys(lv).length;
   return {
     t: x.two ? x.two.join(' / ') : x.title, p: [], rows: [], net: [], fan: [], by: 'wiki', miss: false, link: { to: ['wiki', x.two?.[0] || x.title], label: 'Lees de hele pagina' }, next: [],
-    wiki: { title: x.title, two: x.two || null, sec: x.sec, p: x.p, about: x.about, rows: x.rows, facts: x.facts, secs: x.secs, other: x.other, short: short.map(([s, l]) => [s, l, lv[s] || 1]), enough: !!full },
+    wiki: { title: x.title, two: x.two || null, sec: x.sec, p: x.p, about: x.about, rows: x.rows, parts: x.parts || [], facts: x.facts, secs: x.secs, other: x.other, short: short.map(([s, l]) => [s, l, lv[s] || 1]), enough: !!full },
   };
 }

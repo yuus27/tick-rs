@@ -52,6 +52,7 @@ function WikiBit({ w, q, ask }) {
     <p className="src">RuneScape Wiki{w.sec ? <>, <b>{w.sec}</b></> : null}</p>
     {w.facts.length > 0 && <ul className="fx">{w.facts.map(([k, v]) => <li key={k}><b lang="en">{v}</b><span lang="en">{k}</span></li>)}</ul>}
     {w.p.map((p, i) => <p key={i} lang="en">{p}</p>)}
+    {w.parts.map((x) => <div key={x.sec} className="pt" lang="en"><b>{x.sec}</b><p>{x.x}</p></div>)}
     {w.rows.length > 0 && <ul className={w.two ? 'two' : ''}>{w.rows.map((x, i) => <li key={i} lang="en">{x.s ? <b>{x.t}</b> : x.t}{x.s && <span>{x.s}</span>}</li>)}</ul>}
     {w.short.length > 0 && <p className="nt">{w.short.map(([s, l, h]) => `Hier staat ${s} ${l}, jij hebt ${h}.`).join(' ')}</p>}
     {w.enough && <p className="nt">Je levels zijn hoog genoeg voor wat hier staat.</p>}
@@ -75,10 +76,12 @@ function AddGoal({ x }) {
 function Words({ text, on, end }) {
   const w = useMemo(() => text.split(' '), [text]), [n, setN] = useState(on ? 0 : 9999), fin = useRef(end); fin.current = end;
   useEffect(() => { if (!on) return undefined; if (n >= w.length) { fin.current?.(); return undefined; } const t = setTimeout(() => setN((x) => x + 2), 24); return () => clearTimeout(t); }, [n, on, w]);
-  return <>{w.slice(0, n).join(' ')}</>;
+  return <>{on ? w.slice(0, n).join(' ') : text}</>;
 }
+const twoOf = (text) => { const t = String(text || ''), m = t.match(/^["“']?(.{6,}?)["”'?]*[,;]?\s+(?:en daarna|en dan|and then|en ook|en verder)[:,]?\s+["“']?((?:en |and )?(?:wie|wat|waar|hoe|hoeveel|hoelang|wanneer|welke|kan|moet|who|what|where|how|when|which|can|should)\b.{3,}?)["”']*$/i); return m ? [m[1], m[2]] : [t.replace(/^["“'](.*)["”']$/, '$1')]; };
 function Turn({ x, mind, ask, fresh }) {
   const { askmiss, update } = useApp(), r = x.r, [step, setStep] = useState(fresh ? 0 : 99), bad = (askmiss || []).some((m) => m.q === x.q);
+  useEffect(() => { if (!fresh) setStep(99); }, [fresh]); // een nieuwere vraag kwam ertussen: toon dit antwoord meteen helemaal
   const wrong = () => update('askmiss', (l) => (bad ? (l || []).filter((m) => m.q !== x.q) : [...(l || []), { q: x.q, a: r.t, at: Date.now() }].slice(-200)));
   if (!r) return <article><h3>{x.q}</h3><p className="busy">{x.wk ? 'Ik lees de wiki' : x.n ? `${nl(x.n)} volgordes doorgerekend` : 'Even denken'}</p></article>;
   return (
@@ -126,13 +129,15 @@ export default function Ask({ query }) {
     show(r);
   }, [mind]);
   const { update } = useApp(), mark = useRef(null); mark.current = (t, ok) => update('askmiss', (l) => (ok ? ((l || []).some((m) => m.q === t && !m.a) ? l.filter((m) => m.q !== t || m.a) : l) : (l || []).some((m) => m.q === t) ? l : [...(l || []), { q: t, at: Date.now() }].slice(-200)));
+  // Twee vragen in één zin ("wie is zaros, en daarna waar vind ik hem") beantwoord ik na elkaar
+  const askAll = useCallback(async (text, opt) => { const l = opt ? [text] : twoOf(text); for (const q of l) { await ask(q, opt || {}); } }, [ask]);
   useEffect(() => () => { run.current++; }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // Vraag uit de zoekbalk of van je Overview
   const asked = useRef(null);
   useEffect(() => { if (mind && query.q && asked.current !== query.q) { asked.current = query.q; ask(query.q); navigate('#/ask'); } if (!query.q) asked.current = null; }, [mind, query.q, ask]);
   useEffect(() => { if (mind && !log.length) net.current?.show({ net: [], fan: spots.map((x) => x.key) }); }, [mind]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!rsn) return <div className="page"><Empty icon="info" title="Koppel eerst je account">Dan weet tick. wat je kunt en kun je er alles over vragen.</Empty></div>;
-  const send = (e) => { e.preventDefault(); ask(at >= 0 ? sug[at] : q); };
+  const send = (e) => { e.preventDefault(); askAll(at >= 0 ? sug[at] : q); };
   const key = (e) => { if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && sug.length) { e.preventDefault(); setAt((a) => (a + (e.key === 'ArrowDown' ? 1 : -1) + sug.length) % sug.length); } if (e.key === 'Escape') { setOpen(false); setAt(-1); } };
   const point = (n) => ask(n.t === 's' ? `Hoe train ik ${n.n}?` : n.t === 'b' ? `Kan ik ${n.n} aan?` : `Hoe kom ik bij ${n.n}?`);
   return (

@@ -115,7 +115,7 @@ const pages = {
 const exists = new Set(Object.keys(pages));
 
 const ASKWIKI = {
-  'Double XP': '<p><b>Double XP</b> is an event in which players earn twice the experience from most skills. It runs a few times a year.</p><h2>How it works</h2><p>The event gives each player a timer of 48 hours. The timer only counts down while the player is logged in. It can be paused in a lobby.</p><h2>Excluded skills</h2><p>New skills do not count for the first months after release.</p>',
+  'Double XP': '<p><b>Double XP</b> is an event in which players earn twice the experience from most skills. It runs a few times a year.</p><h2>How it works</h2><p>The event gives each player a timer of 48 hours. The timer only counts down while the player is logged in. It can be paused in a lobby.</p><h2>Excluded skills</h2><p>New skills do not count for the first months after release.</p><h2>Lobby</h2><p>Players can check how much time is left in the lobby before they log in.</p><h2>Tips</h2><p>Save your best items for the event and pause the timer while you bank.</p>',
   Charms: '<table class="rsw-infobox"><tr><th>Release</th><td>15 January 2008</td></tr><tr><th>Members</th><td>Yes</td></tr></table><p><b>Charms</b> are used to train Summoning. Monsters drop them, and there are four colours.</p><h2>Obtaining charms</h2><p>Many monsters drop charms. A charming potion gives one extra charm per drop. The best places need level 80 Slayer.</p><table class="wikitable"><tr><th>Monster</th><th>Slayer level</th><th>Charms per hour</th></tr><tr><td>Waterfiend</td><td>1</td><td>200</td></tr><tr><td>Airut</td><td>92</td><td>150</td></tr></table>',
 };
 function wiki(u) {

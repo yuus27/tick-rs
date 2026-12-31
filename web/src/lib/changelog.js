@@ -3,6 +3,10 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.53.2', title: 'Vragen in de zoekbalk', items: [
+    { icon: 'search', text: 'Opgelost: de zoekbalk bovenin snapt nu ook korte vragen, zoals "xp farm necromancy" of "drop table nex". Druk op Enter en je krijgt antwoord in Ask tick.', to: '#/ask' },
+    { icon: 'book', text: 'Typ je de naam van een item, boss of quest, dan staat de wiki nog steeds bovenaan.', to: '#/wiki' },
+  ] },
   { v: '0.53.1', title: 'Ask tick. snapt je beter', items: [
     { icon: 'spark', text: 'Ask tick. snapt nu korte vragen, tikfouten en afkortingen, zoals "xp farm necromancy", "beste slayer master" of "wgs".', to: '#/ask' },
     { icon: 'map', text: 'Vraag welke lodestones of area tasks je nog mist, en je ziet meteen welke nu al kunnen.', to: '#/ask' },

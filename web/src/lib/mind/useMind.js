@@ -23,9 +23,10 @@ export function useMind(on = true) {
   const all = useAsync(loadAll, [go], { enabled: go }), book = B.bosses.book?.data, ready = go && B.ready && !B.busy && !!all.data && (!!book || !!B.bosses.book?.error) && !!B.questData.data;
   const { mine: lodes } = useLodes();
   const mind = useMemo(() => {
-    if (!ready) return null;
-    const p = player.data, sk = (p?.skills || []).filter((s) => s.name !== 'Overall'), mine = (goals || []).filter((g) => g.game === 'rs3' && !g.doneAt && (!g.owner || g.owner === owner)), w = wealth?.[owner];
-    const sig = JSON.stringify([owner, sk.map((s) => s.xp), questMap, mine.map((g) => [g.type, g.title, g.skill, g.level]), log?.own, log?.necroCrafted, log?.bosses, log?.achDone, lodes, p?.achIds?.length, B.cash, B.nextBoss?.x.b.key, B.brain?.order.map((x) => x.id), gearCfg?.rs3]);
+    // Tijdens het verversen blijft het vorige brein van dit account staan: anders valt het gesprek halverwege weg
+    if (!ready) return go && last?.owner === owner ? last.mind : null;
+    const p = player.data, sk = (p?.skills || []).filter((s) => s.name !== 'Overall'), mine = (goals || []).filter((g) => (g.game || 'rs3') === 'rs3' && !g.doneAt), w = wealth?.[owner];
+    const sig = JSON.stringify([owner, sk.map((s) => s.xp), questMap, mine.map((g) => [g.type, g.title, g.skill, g.level, g.targetXp, g.amount, g.name, g.steps]), log?.own, log?.necroCrafted, log?.bosses, log?.achDone, lodes, p?.achIds?.length, B.cash, B.nextBoss?.x.b.key, B.brain?.order.map((x) => x.id), gearCfg?.rs3]);
     if (last?.sig === sig) return last.mind;
     const now = w && book ? wealthNow(w, journal, 'rs3', owner, settings, book) : null, hold = new Map((w?.holdings || []).filter((h) => h.name).map((h) => [norm(h.name), h.qty || 1]));
     const m = mindOf({ ...all.data, quests: B.questData.data.quests, bosses: B.bosses.data.data?.bosses || {}, priced: Object.values(book?.byName || {}).map((x) => x.name).filter(Boolean) }, {
@@ -33,7 +34,7 @@ export function useMind(on = true) {
       owned: new Set([...(log?.own || []), ...(log?.necroCrafted || [])]), list: B.bosses.plan?.list || [], goals: mine, gearCfg: gearCfg?.rs3, next: B.nextBoss?.x.b.key, order: B.brain?.order, route: (B.plan?.route || []).filter((q) => q.now).map((q) => q.n),
       methods: B.money.map((x) => ({ name: x.name, gp: gpOf(x), skill: x.missReq?.[0]?.skill || x.category || null })).filter((x) => x.gp > 0), achDone: p?.achIds?.length ? new Set(p.achIds) : null, achIds: p?.achIds?.length ? p.achIds : null, achNames: log?.achDone || [], lodes,
     }, (n) => (/^coins$/i.test(n) ? 1 : gePrice(book, n)));
-    last = { sig, mind: m }; return m;
-  }, [ready, player.data, levels, questMap, goals, log, wealth, B, all.data, lodes]); // eslint-disable-line react-hooks/exhaustive-deps
+    last = { sig, owner, mind: m }; return m;
+  }, [ready, go, owner, player.data, levels, questMap, goals, log, wealth, B, all.data, lodes]); // eslint-disable-line react-hooks/exhaustive-deps
   return { mind, ready: !!mind, error: B.questData.error || (player.error && !player.data ? player.error : null) };
 }

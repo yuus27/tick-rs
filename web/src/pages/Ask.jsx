@@ -21,7 +21,7 @@ function Pic({ k, mind }) {
   const [n, setN] = useState(0), t = k?.[0], v = k?.slice(2); useEffect(() => setN(0), [k]);
   if (t === 's') return <SkillIcon skill={v} size={36} />;
   if (t === 'b') return <img src={`/api/art/rs3-boss-${v}`} alt="" onError={hideImg} />;
-  if (t === 'q') { const im = mind.K.Q.get(v)?.im; return im && !n ? <img className="q" src={wikiFile('rs3', im)} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setN(1)} /> : <i />; }
+  if (t === 'q') { const im = mind?.K.Q.get(v)?.im; return im && !n ? <img className="q" src={wikiFile('rs3', im)} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setN(1)} /> : <i />; }
   if (t === 'i') { const f = [`${v} detail.png`, `${v}.png`]; return n < 2 ? <img src={wikiFile('rs3', f[n])} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setN(n + 1)} /> : <i />; }
   return <span />;
 }
@@ -71,19 +71,21 @@ function Turn({ x, mind, ask, fresh }) {
 }
 export default function Ask({ query }) {
   const { rsn } = useApp(), { mind, error } = useMind(), [log, setLog] = useState(() => (talk.who === rsn ? talk.log : [])), [q, setQ] = useState(''), [at, setAt] = useState(-1), [open, setOpen] = useState(false), [live, setLive] = useState(null), net = useRef(null), end = useRef(null), run = useRef(0), box = useRef(null);
-  const sug = useMemo(() => (mind && open && q.trim().length > 1 ? mind.suggest(q, 6) : []), [mind, open, q]), spots = useMemo(() => (mind ? mind.spot().slice(0, 4) : []), [mind]);
+  const sug = useMemo(() => (mind && open && q.trim().length > 1 ? mind.suggest(q, 6) : []), [mind, open, q]), spots = useMemo(() => { try { return mind ? mind.spot().slice(0, 4) : []; } catch { return []; } }, [mind]);
   useEffect(() => { if (talk.who !== rsn) { talk = { who: rsn, log: [], ctx: null }; setLog([]); } }, [rsn]);
   useEffect(() => { talk.log = log.filter((x) => x.r).slice(-20); }, [log]);
   const down = () => requestAnimationFrame(() => { const el = end.current?.lastElementChild, l = box.current, behavior = reducedMotion() ? 'auto' : 'smooth'; if (!el || !l) return; if (getComputedStyle(l).overflowY === 'auto') l.scrollTo({ top: l.scrollTop + el.getBoundingClientRect().top - l.getBoundingClientRect().top, behavior }); else el.scrollIntoView({ block: 'start', behavior }); });
   const ask = useCallback(async (text) => {
     if (!mind || !text?.trim()) return; const id = ++run.current, key = `${Date.now()}${id}`, put = (y) => setLog((l) => l.map((x) => (x.key === key ? { ...x, ...y } : x)));
     setQ(''); setOpen(false); setAt(-1); setLive(key); setLog((l) => [...l.filter((x) => x.r), { key, q: text }]); down();
-    const o = mind.open(text, talk.ctx);
+    // Gaat er iets mis bij één vraag, dan blijft de pagina staan en zeg ik dat eerlijk
+    const oops = (e) => { console.error('[ask]', text, e); put({ r: { t: 'Bij deze vraag ging er iets mis', p: ['De rest werkt nog. Probeer het met andere woorden, of meld hem met de knop onderaan.'], rows: [], next: ['Wat moet ik nu doen?', 'Wat kun je?'], net: [], fan: [] } }); };
+    let o; try { o = mind.open(text, talk.ctx); } catch (e) { oops(e); return; }
     if (o.search && (o.search.first?.steps.length || 0) > 2) {
       const stop = performance.now() + (reducedMotion() ? 250 : 1400); let shown = 0;
       while (performance.now() < stop) { o.search.step(10); net.current?.think(o.search.cur?.steps.map((x) => (x.t === 'quest' ? `q:${x.n}` : `s:${x.s}`)) || []); if (performance.now() - shown > 90) { shown = performance.now(); put({ n: o.search.tries }); } await new Promise((r) => { setTimeout(r, 0); }); if (id !== run.current) return; }
     } else { o.search?.step(20); await wait(reducedMotion() ? 0 : 140); }
-    if (id !== run.current) return; const r = mind.close(o); talk.ctx = r.ctx || talk.ctx; net.current?.show(r); put({ r }); down();
+    if (id !== run.current) return; let r; try { r = mind.close(o); } catch (e) { oops(e); return; } talk.ctx = r.ctx || talk.ctx; net.current?.show(r); put({ r }); down();
   }, [mind]);
   useEffect(() => () => { run.current++; }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // Vraag uit de zoekbalk of van je Overview

@@ -47,6 +47,16 @@ test('brein: korte vragen, tikfouten en werkwoorden die ook een skill zijn', () 
   assert.equal(by('hoe kom ik in prif'), 'go'); assert.deepEqual(M.ask('zet necromancy 90 als doel').add, { type: 'skill', skill: 'Necromancy', level: 90 });
   assert.equal(by('99 slayer'), 'reach'); assert.equal(by('mijn mining level'), 'level'); assert.ok(M.ask('wanneer is double xp').miss); assert.ok(M.ask('beste familiar').miss);
 });
+test('brein: elk soort goal staat in de lijst, ook een vermogen, een item en een eigen plan', () => {
+  const goals = [{ type: 'gp', amount: 1e9, game: 'rs3' }, { type: 'item', name: 'Test potion', itemId: 1, game: 'rs3' }, { type: 'plan', title: 'Mijn robes', game: 'rs3', steps: [{ id: 'a', text: '7x cloth', done: true }, { id: 'b', text: 'Mining 70', skill: 'Mining', level: 70 }] }, { type: 'skill', skill: 'Slayer', targetXp: 1e6, level: 73, game: 'rs3' }, { type: 'quest', title: 'desert treasure' }, { type: 'gp', amount: 5, game: 'osrs' }];
+  for (const q of ['wat zijn mijn goals', 'mijn doelen', 'show my goals', 'heb ik goals', 'hoe staat het met mijn doelen']) { const r = make({ me: { goals } }).ask(q); assert.match(r.t, /4 goals/, q); assert.equal(r.rows.length, 5); assert.match(r.rows[1].s, /Mining 70/); assert.equal(r.rows[4].s, 'Gehaald'); }
+  for (const g of goals.slice(0, 5)) assert.doesNotMatch(make({ me: { goals: [g] } }).ask('mijn goals').t, /geen goals/, g.type);
+  assert.match(make({ me: { goals: [] } }).ask('mijn goals').t, /geen goals/);
+});
+test('brein: een account zonder gegevens laat geen enkele vraag omvallen', () => {
+  const M = make({ me: { levels: {}, xp: {}, list: [], goals: [], cash: null, combat: null, status: () => null }, d: { arch: null, training: null, gear: null } });
+  for (const q of ['mijn stats', 'wat vind je van mijn account', 'wat moet ik nu doen', 'mijn goals', 'laagste skill', 'kan ik nex', 'beste gear voor mij', 'welke skill moet ik trainen', 'geld verdienen', 'wanneer ben ik maxed', 'total 1500', 'beste slayer master', 'afk skills']) assert.ok(M.ask(q).t, q);
+});
 test('zoekbalk: een korte vraag gaat naar Ask tick., een naam naar de wiki', async () => {
   const { askFirst } = await import('../web/src/lib/mind/isq.js');
   for (const q of ['xp farm necromancy', 'welke lodestones moet ik nog', 'drop table arch-glacor', 'quest guide voor troll romance', 'beste slayer master', '99 slayer', 'kan ik nex?']) assert.ok(askFirst(q, ['Arch-Glacor', 'Troll Romance', 'Slayer master']), q);

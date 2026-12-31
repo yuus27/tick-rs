@@ -47,6 +47,11 @@ test('brein: korte vragen, tikfouten en werkwoorden die ook een skill zijn', () 
   assert.equal(by('hoe kom ik in prif'), 'go'); assert.deepEqual(M.ask('zet necromancy 90 als doel').add, { type: 'skill', skill: 'Necromancy', level: 90 });
   assert.equal(by('99 slayer'), 'reach'); assert.equal(by('mijn mining level'), 'level'); assert.ok(M.ask('wanneer is double xp').miss); assert.ok(M.ask('beste familiar').miss);
 });
+test('zoekbalk: een korte vraag gaat naar Ask tick., een naam naar de wiki', async () => {
+  const { askFirst } = await import('../web/src/lib/mind/isq.js');
+  for (const q of ['xp farm necromancy', 'welke lodestones moet ik nog', 'drop table arch-glacor', 'quest guide voor troll romance', 'beste slayer master', '99 slayer', 'kan ik nex?']) assert.ok(askFirst(q, ['Arch-Glacor', 'Troll Romance', 'Slayer master']), q);
+  assert.ok(!askFirst('abyssal whip', ['Abyssal whip'])); assert.ok(!askFirst('abyssal wh', ['Abyssal whip'])); assert.ok(!askFirst('nex', []));
+});
 test('brein: elke quest en master in de vaste lijstjes klopt met de namen in de game', async () => {
   const { MASTERS, UNLOCK } = await import('../web/src/lib/mind/more.js'), { SLAYER_MASTERS } = await import('../server/shared/rs3slayer.js');
   for (const m of MASTERS.slice(1)) assert.ok(SLAYER_MASTERS.includes(m[0]), m[0]); for (let i = 1; i < MASTERS.length; i++) assert.ok(MASTERS[i][5] >= MASTERS[i - 1][5]); for (const u of UNLOCK) assert.ok(u[2].length > 5);

@@ -7,7 +7,7 @@ import { MusicButton } from './Music.jsx';
 import Notes from './Notes.jsx';
 import { AskTopButton } from './AskClaude.jsx';
 import { href, navigate, wikiHref } from '../lib/router.js';
-import { isQuestion } from '../lib/mind/isq.js';
+import { askFirst } from '../lib/mind/isq.js';
 
 const PAGES = [
   ['Ask tick.', 'ask'],
@@ -57,7 +57,7 @@ export default function Topbar() {
   const items = useMemo(() => {
     const term = q.trim().toLowerCase();
     const out = [];
-    const ask = { grp: 'Vraag het aan tick.', label: q.trim(), to: `#/ask?q=${encodeURIComponent(q.trim())}`, icon: 'spark' }, asks = game === 'rs3' && term.length > 2 && isQuestion(q);
+    const ask = { grp: 'Vraag het aan tick.', label: q.trim(), to: `#/ask?q=${encodeURIComponent(q.trim())}`, icon: 'spark' }, asks = game === 'rs3' && term.length > 2 && askFirst(q, [...res.map((r) => r.title), ...PAGES.map((p) => p[0]), ...cfg.skills]);
     if (asks) out.push(ask);
     if (term) {
       cfg.skills.filter((s) => s.toLowerCase().startsWith(term)).slice(0, 3).forEach((s) => out.push({ grp: 'Skill guides', label: `${s} skill guide`, to: href('skills', s), skill: s }));
@@ -67,7 +67,7 @@ export default function Topbar() {
     if (game === 'rs3' && term.length > 2 && !asks) out.push(ask);
     if (term) out.push({ grp: 'Zoeken', label: `Zoek “${q.trim()}” in de hele wiki`, to: href('wiki') + `?q=${encodeURIComponent(q.trim())}`, icon: 'search' });
     return out;
-  }, [q, res, cfg]);
+  }, [q, res, cfg, game]);
 
   useEffect(() => setAct(0), [items.length]);
 

@@ -62,7 +62,7 @@ export function useMind(on = true) {
     if (last?.sig === sig) return last.mind;
     const hold = new Map((w?.holdings || []).filter((h) => h.name).map((h) => [norm(h.name), h.qty || 1]));
     const m = mindOf({ ...all.data, quests: B.questData.data.quests, bosses: B.bosses.data.data?.bosses || {}, priced: Object.values(book?.byName || {}).map((x) => x.name).filter(Boolean) }, {
-      levels: levels || {}, xp: Object.fromEntries(sk.map((s) => [s.name, s.xp])), qp: p?.questPoints ?? 0, combat: p?.combat || null, status: (n) => questStatus(questMap, n), cash: B.cash, worth: worthNow, hold, iron: settings.acct?.rs3?.iron ?? p?.ironman ?? false,
+      levels: levels || {}, xp: Object.fromEntries(sk.map((s) => [s.name, s.xp])), questsKnown: !!questMap && Object.keys(questMap).length > 0, qp: p?.questPoints ?? 0, combat: p?.combat || null, status: (n) => questStatus(questMap, n), cash: B.cash, worth: worthNow, hold, iron: settings.acct?.rs3?.iron ?? p?.ironman ?? false,
       owned: new Set([...(log?.own || []), ...(log?.necroCrafted || [])]), list: B.bosses.plan?.list || [], goals: mine, gearCfg: gearCfg?.rs3, next: B.nextBoss?.x.b.key, order: B.brain?.order, route: (B.plan?.route || []).filter((q) => q.now).map((q) => q.n),
       methods: B.money.map((x) => ({ name: x.name, gp: gpOf(x), skill: x.missReq?.[0]?.skill || x.category || null })).filter((x) => x.gp > 0), achDone: p?.achIds?.length ? new Set(p.achIds) : null, achIds: p?.achIds?.length ? p.achIds : null, achNames: log?.achDone || [], lodes, app: APP,
     }, (n) => (/^coins$/i.test(n) ? 1 : gePrice(book, n)));

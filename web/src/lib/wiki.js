@@ -59,8 +59,10 @@ const DROP = ['.mw-editsection', '#toc', '.toc', '.noprint.navigation-not-search
   // verborgen wiki-data (bucket/SMW-rijen, league-vlaggen, alch-kolommen) die de wiki zelf met CSS verbergt
   '.advanced-data', '.leagues-global-flag', '.rs-external-header-links', '.alch-column', '.navbox-group-title-hidden'];
 
-export function toDoc(game, html) {
-  const clean = DOMPurify.sanitize(html, {
+// read: je leest alleen tekst uit het document en zet er nooit iets van op het scherm. Dan is opschonen niet nodig: een document uit
+// DOMParser voert niets uit en laadt niets. Op grote pagina's scheelt dat het meeste rekenwerk.
+export function toDoc(game, html, { read = false } = {}) {
+  const clean = read ? html : DOMPurify.sanitize(html, {
     ADD_ATTR: ['data-skill', 'data-level', 'data-src', 'data-sort-value', 'colspan', 'rowspan', 'srcset'],
     FORBID_TAGS: ['style', 'script', 'iframe', 'form', 'input', 'button', 'object', 'embed'],
     FORBID_ATTR: ['style'],
@@ -71,7 +73,7 @@ export function toDoc(game, html) {
   const base = GAMES[game].wikiBase;
   root.querySelectorAll(DROP.join(',')).forEach((n) => n.remove());
 
-  root.querySelectorAll('img').forEach((img) => {
+  if (!read) root.querySelectorAll('img').forEach((img) => {
     const ds = img.getAttribute('data-src');
     if (ds) img.setAttribute('src', ds);
     const src = img.getAttribute('src') || '';
@@ -127,7 +129,7 @@ export function toDoc(game, html) {
     }
   });
 
-  root.querySelectorAll('table').forEach((t) => {
+  if (!read) root.querySelectorAll('table').forEach((t) => {
     if (t.parentElement?.classList.contains('tbl')) return;
     const wrap = doc.createElement('div');
     wrap.className = 'tbl';

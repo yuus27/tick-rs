@@ -25,6 +25,12 @@ const TOOL = [['Mining, Woodcutting en Hunter', 'Honed 2 + Refined 2', 'Honed 6 
 export const STYLE_RE = [['Necromancy', / (necromancy|necro|necr|necromancer) /], ['Melee', / (melee|attack|strength|str|att) /], ['Ranged', / (ranged|range|rng) /], ['Magic', / (magic|mage|magie) /]];
 const clock = (t) => { const d = new Date(t); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
 
+// Vaste plekken en rondes waar je vaak naar vraagt: [herkenning, titel, uitleg, rijen, vervolg, link]
+const KNOWN_WAYS = [
+  [/ (herb|kruiden) ?(run|runs|ronde|rondje|patch|patches) /, 'Een herb run gaat langs negen patches', ['Herbs groeien in 80 minuten. Loop langs alle patches, oogst, doe compost erin en plant opnieuw.', 'Ultracompost geeft je de meeste kruiden per patch.'], [['Falador', 'Ten zuiden van Falador'], ['Port Phasmatys', 'Ten westen, met je Ectophial'], ['Catherby', 'Ten noorden, met de lodestone'], ['Ardougne', 'Ten noorden, met de lodestone'], ['Marigold Farm', 'Bij Wendlewick, met de lodestone'], ['Garden of Kharid', 'Bij Het\'s Oasis'], ['Trollheim', 'Wordt nooit ziek, na My Arm\'s Big Adventure'], ['Prifddinas', 'In de Crwys-wijk, na Plague\'s End'], ['Wilderness', 'Ten noorden van de Crater, pas op voor andere spelers']], ['Hoe train ik Farming?', 'Hoe train ik Herblore?'], ['skills', 'Farming', 'Farming guide'], 'Grimy ranarr'],
+  [/ (waar|where|kopen|koop|buy|winkel|shop|shops) .*(?:^| )(runes|rune shops?|rune winkels?) /, 'Runes koop je op de GE of bij een Magic shop', ['Op de GE gaat het snelst. Elke shop heeft elke dag nieuwe voorraad, en die spaart tot een week op.', 'De shop in de Mage Training Arena raakt nooit leeg.'], [['Mage Training Arena', 'Ten noorden van Het\'s Oasis'], ['Magic Guild Store', 'In Yanille'], ['Baba Yaga\'s Magic Shop', 'Op Lunar Isle, ook astral runes'], ['Aubury\'s Rune Shop', 'In Varrock, bij de oostelijke bank'], ['Betty\'s Magic Emporium', 'In Port Sarim'], ['Carwen Essencebinder', 'In Burthorpe']], ['Hoe train ik Magic?', 'Hoe train ik Runecrafting?'], null, 'Rune essence'],
+  [/ (ritual site|ritual plek|ritual pedestal) | (?:waar|where) (?:.* )?rituals? /, 'De ritual site is in de City of Um', ['Neem de lodestone van Um. Heb je die nog niet, doe dan eerst de quest Necromancy!.', 'Daar zet je kaarsen en glyphs neer en start je het ritual bij het midden.'], [], ['Wat is een ritual?', 'Hoe train ik Necromancy?', 'Hoeveel necroplasm voor 1000 ink?'], ['skills', 'Necromancy', 'Necromancy guide'], null],
+];
 export function kitAnswers({ base, K, me, lv, price, time, gp, num, few, qRow, bRow, iRow, reach }) {
   const have = (n) => (me.hold?.get(norm(n)) || 0) + (me.owned?.has(n) ? 1 : 0), cost = (n) => price(n), tagOf = (n, q = 1) => (have(n) ? 'heb je' : cost(n) != null ? gp(cost(n) * q) : 'niet te koop');
   const skillOf = (S) => (S === 'Melee' ? (lv('Attack') < lv('Strength') ? 'Strength' : 'Attack') : S), sum = lv('Summoning');
@@ -84,11 +90,14 @@ export function kitAnswers({ base, K, me, lv, price, time, gp, num, few, qRow, b
     },
     tierSoon(t, S) { const s = skillOf(S); if (lv(s) >= t) return null; const x = reach(s, t); return { ...x, t: `Tier ${t} kun je dragen over ongeveer ${time(K.hours(s, lv(s), t, K.me.xp[s]))}`, p: [`Daar heb je ${s} ${t} voor nodig, jij hebt ${lv(s)}.`, ...(x.p || [])], next: [`Beste tier ${t} ${S} gear`, `Hoe train ik ${s}?`] }; },
   };
+  const ways = ([, t, p, rows, next, link, pic]) => ({ t, p, rows: rows.map(([n, s]) => ({ key: pic ? `i:${pic}` : '', t: n, s })), all: true, next, link: link ? { to: link.slice(0, 2), label: link[2] } : null });
+  A.way = (x) => ways(x);
   const TAKE = / (neem ik mee|meenemen|mee ?nemen|neem je mee|mee naar|nemen naar|take to|bring|bring to|inventory|loadout|uitrusting|inpakken|pak ik in|heb ik nodig bij|moet ik mee) /;
   function route(u) {
     const w = u.w, tt = ` ${u.t} `, real = u.thing.filter((x) => !x.guess), boss = real.find((x) => x.t === 'boss'), S = STYLE_RE.find((x) => x[1].test(tt))?.[0], long = real.some((x) => x.n > 1 && x.t !== 'boss'), s = u.skill;
     if (/ charms? /.test(tt) && !w.price && !real.some((x) => x.t === 'item' && x.n > 1)) return { none: true };
     if (/ bonds? /.test(tt) && !real.length && !w.buy && !w.spend && !/ (gp|geld|money|spaar|sparen|save|saving) /.test(tt)) return { none: true };
+    const wy = !real.some((x) => ['boss', 'quest'].includes(x.t)) && !w.price && !w.long && !w.make && KNOWN_WAYS.find((x) => x[0].test(tt)); if (wy) return A.way(wy);
     if (/ slayer (?:helm|helmet|helmets) /.test(tt)) return { none: true };
     if (/ auras? /.test(tt) && !long) return A.auras();
     if (/ (perk|perks|gizmos?) /.test(tt) && !/ (wat is|what is|wat zijn|what are|hoe maak|how do i make) /.test(tt) && !long) return / (tools?|gereedschap|pickaxe|hatchet|mattock|skilling|skillen|rod) /.test(tt) ? A.toolPerks() : S || w.best || w.list || w.gear || w.need || / (moet|should|mijn|my|zet) /.test(tt) ? A.perks(S || (boss && K.bosses.get(boss.id).style) || K.style) : null;
@@ -129,9 +138,13 @@ const PLAIN = new Set('de|het|een|the|a|an|of|or|in|op|van|voor|met|is|zijn|wat|
 // of herkende hij alleen een stuk van een langere naam ("memories" is niet de quest Rune Memories).
 const LOOSE = new Set(['title', 'ach', 'method', 'item', 'monster', 'train', 'point', 'spend', 'slot', 'gear', 'quest', 'whyNot', 'opens', 'potions']);
 const CHAT = new Set('account|profiel|char|character|stats|levels|skills|skill|quests|quest|boss|bosses|bossen|pvm|gear|items|item|upgrade|upgrades|upgraden|setup|methode|method|methods|methodes|afk|gp|xp|exp|efficient|efficiente|route|goal|goals|doel|doelen|maxen|maxed|lvl|combat|melee|trainen|train|training|grinden|grind|levelen|leveln|farmen|farm|noob|beginner|cash|budget|main|iron|ironman|f2p|p2p|bis|slot|style|dps|damage|weapon|weapons|armour|armor|outfit|set|tier|requirements|reqs|req|info|help|tips|tip|unlock|unlocks|drop|table|guide|quick|walkthrough|steps|stap|start|next|then|after|before|during|while|movie|film|serie|netflix|chill|relaxed|slim|smart|worth|waard|ready|sterk|sterker|strong|stronger|zwakste|grootste|bottleneck|ge|grand|exchange|bank|rich|rijk|broke|blut|seeds|seed|ore|ores|run|runs|pots|pot|potions|ammo|materials|materialen'.split('|'));
+const FIND = / (?:hoe krijg ik|hoe kom ik aan|hoe haal ik|waar vind ik|waar krijg ik|waar koop ik|waar haal ik|how do i get|how to get|where do i get|where can i (?:get|find|buy)|where to (?:get|find|buy)) /;
 export function stray(u, a, X) {
-  if (!X || !LOOSE.has(a.by) || u.thing.some((x) => !x.guess)) return false; const t = u.t.split(' '), said = norm([typeof a.t === 'string' ? a.t : '', ...(Array.isArray(a.p) ? a.p : []), ...(a.rows || []).flatMap((x) => [x.t, x.s])].join(' ')).split(' ');
-  const topic = t.filter((x) => isTopic(x) && !CHAT.has(x) && !COMMON.has(x) && (X.names.has(x) || X.names.has(x.replace(/s$/, '')) || X.names.has(`${x}s`))); if (!topic.length) return false;
+  const t = u.t.split(' '), sure = u.thing.filter((x) => !x.guess), one = sure[0]; if (!X || !LOOSE.has(a.by)) return false;
+  // "massive pouch" is niet het item Pouch: een woord dat er vlak voor staat hoort bij de naam
+  if (sure.length) { const b = t[one.i - 1]; return sure.length === 1 && a.by === 'item' && one.t === 'item' && one.n === 1 && !!b && isTopic(b) && !CHAT.has(b) && !COMMON.has(b) && X.names.has(b) && !u.ents.some((x) => x.i === one.i - 1) && !norm(String(a.t)).includes(b); }
+  const said = norm([typeof a.t === 'string' ? a.t : '', ...(Array.isArray(a.p) ? a.p : []), ...(a.rows || []).flatMap((x) => [x.t, x.s])].join(' ')).split(' ');
+  const topic = t.filter((x) => isTopic(x) && !CHAT.has(x) && !COMMON.has(x) && ((/^(train|gear|slot|spend)$/.test(a.by) && FIND.test(` ${u.t} `)) || X.names.has(x) || X.names.has(x.replace(/s$/, '')) || X.names.has(`${x}s`))); if (!topic.length) return false;
   const named = new Set(u.ents.filter((x) => !x.guess).flatMap((x) => Array.from({ length: x.n }, (_, i) => t[x.i + i]))), lost = topic.filter((x) => !named.has(x) && !said.some((y) => sameWord(x, y) || (x.length > 4 && y.includes(x))));
   if (lost.length) return true; const g = u.thing[0]; if (g && norm(String(g.id)).split(' ').every((y) => y.length < 3 || t.some((x) => sameWord(x, y)))) return false; return !!g?.guess && u.thing.length === 1 && topic.length === 1 && !['title', 'ach'].includes(a.by) && norm(String(g.id)).split(' ').filter((x) => x.length > 2 && !/^(the|of|and)$/.test(x)).length > 1 && /^(wat|waar|hoe|what|where|how) /.test(u.t);
 }
@@ -140,10 +153,10 @@ export function wikiFirst(u, a, X = null) {
   if (LORE.test(tt) && !['when', 'app', 'log', 'patch', 'record', 'rate', 'worn', 'myKills', 'next'].includes(by) && !/ (beste|best|my|mijn) /.test(tt)) return true;
   if (stray(u, a, X)) return 'stray';
   if (!ACCOUNT.has(by) || w.price || w.sell || w.make || w.best || w.money) return false; const names = u.ents.some((x) => ['ach', 'title'].includes(x.t));
-  if ((by === 'title' && !w.title) || (by === 'ach' && !w.ach && names)) return !(w.get || w.can || w.long || w.xp || / (haal|halen|gehaald|krijg|complete|finish|vertel|voltooi\w*) /.test(tt)) && u.t.split(' ').length > (by === 'title' ? 1 : 2);
+  if ((by === 'title' && !w.title) || (by === 'ach' && !w.ach && names)) return (WHAT.test(tt) || !(w.get || w.can || w.long || w.xp || / (haal|halen|gehaald|krijg|complete|finish|vertel|voltooi\w*) /.test(tt))) && u.t.split(' ').length > (by === 'title' ? 1 : 2);
   if (by === 'monster') return !w.drops && (w.weak || w.stat || / (level|lp|zwakte|weakness|waar|where|attack style|style) /.test(tt) || WHAT.test(tt));
   if (by === 'item' && w.long && / (duurt|lang|long|last|lasts) /.test(tt)) return true;
-  if (WHAT.test(tt) && (by === 'method' || by === 'unlock' || (by === 'item' && w.gear && !w.where && !w.drops && !/ (kom ik|krijg ik|get) /.test(tt)))) return true;
+  if (WHAT.test(tt) && (by === 'method' || by === 'unlock' || (by === 'item' && (w.gear || (w.drops && !/ (drop|drops|dropt|loot|rate|kans) /.test(tt))) && !w.where && !/ (kom ik|krijg ik|get) /.test(tt)))) return true;
   if (!WHAT.test(tt) || w.train || w.gear || w.where || w.get || w.drops) return false;
   if (by === 'train' || by === 'opens') { const used = new Set(u.ents.filter((x) => x.t === 'skill').flatMap((x) => Array.from({ length: x.n }, (_, i) => x.i + i))); return u.t.split(' ').some((x, i) => !used.has(i) && !PLAIN.has(x) && !/^(level|xp|skill|\d+)$/.test(x)); }
   return true;

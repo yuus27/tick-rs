@@ -3,6 +3,12 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.56.0', title: 'Sneller, en slimmer als hij het niet weet', items: [
+    { icon: 'bolt', text: 'Money making, Play now, Goals, Gear, Overview en vier andere pagina\'s bevroren even bij elk bezoek. Dat is weg: ze openen nu tot 25 keer sneller.', to: '#/money' },
+    { icon: 'search', text: 'Ask tick. merkt nu zelf dat zijn antwoord niet over jouw onderwerp gaat, en leest dan de wiki. Vraag maar eens waar je yew trees vindt.', to: '#/ask' },
+    { icon: 'star', text: 'Net begonnen? Dan krijg je haalbare stappen, geen flips die je niet kunt betalen, en Gear zegt wat je tot level 40 draagt.', to: '#/play' },
+    { icon: 'shield', text: 'Staat je profiel op privé, dan zegt Ask tick. dat hij je quests niet ziet en hoe je dat oplost.', to: '#/ask' },
+  ] },
   { v: '0.55.1', title: 'Betere uitleg van de wiki', items: [
     { icon: 'search', text: 'Vraag je hoe iets werkt, dan zie je nu ook hoe je begint, wat je doet en wat het oplevert.', to: '#/ask' },
     { icon: 'star', text: 'Bij vragen als "beste manier om charms te krijgen" krijg je de lijst zelf te zien, in plaats van een inleiding.', to: '#/ask' },

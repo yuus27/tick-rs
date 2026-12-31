@@ -130,6 +130,7 @@ export default function Mannequin({ children }) {
   const cost = setCost(list, levels), low = cost.need.filter((r) => r.have < r.level), craft = cost.craft.filter((r) => r.have < r.level);
   const top = topOf(data.data.items.filter((i) => (WEAPON.has(cur) ? i.s === cur : i.s === (x?.s || cur)) && ['power', 'tank', 'hybrid'].some((a) => fits(i, style, a)) && usableHere(i)), style);
   const tot = setTotals(show, slots, style), was = view === 'volgende' && m.next ? setTotals(m.at, [...weaponSlots(m.at, wear?.hand), ...DOLL], style) : null;
+  const start = Object.keys(levels || {}).length > 0 && (style === 'melee' ? Math.max(levels.Attack || 1, levels.Strength || 1) : levels[STYLES.find(([k]) => k === style)[1]] || 1) < 40;
   const img = setImage(show.torso?.n);
   const toggleOwn = (n) => update('rs3log', (all) => { const c = (all || {})[key] || {}, l = c.own || []; return { ...(all || {}), [key]: { ...c, own: l.includes(n) ? l.filter((y) => y !== n) : [...l, n] } }; });
   const pickWear = (it) => {
@@ -150,7 +151,8 @@ export default function Mannequin({ children }) {
     <div className="page mq">
       <BossChain chain={chain} here="gear" />
       {pickers}
-      {m.better && <section className="mq-now">{!m.better.length ? <><h2>Koop nu even niets</h2><p>Je draagt al het beste wat je met je levels en quests in deze stijl mag dragen.{m.next ? ` De volgende stap is tier ${m.next.tier}.` : ''}</p></>
+      {start && <section className="mq-now"><h2>Tot level 40 is goedkope gear genoeg</h2><p>{style === 'melee' ? 'Draag iron vanaf level 10, steel vanaf 20 en mithril vanaf 30. Je maakt het met Smithing of koopt het op de GE.' : style === 'necromancy' ? 'Na de quest Necromancy! krijg je je eerste set gratis in de City of Um. Koop verder nog niets.' : 'Koop op de GE wat past bij je level. Dat kost bijna niets.'} Hieronder zie je alvast je eerste echte set.</p></section>}
+      {!start && m.better && <section className="mq-now">{!m.better.length ? <><h2>Koop nu even niets</h2><p>Je draagt al het beste wat je met je levels en quests in deze stijl mag dragen.{m.next ? ` De volgende stap is tier ${m.next.tier}.` : ''}</p></>
         : <><h2>{m.better.length === 1 ? 'Eén stuk kan nu al beter' : `${m.better.length} stukken kunnen nu al beter`}</h2><ul>{rankBuys(m.better, style, cash).slice(0, 4).map(({ slot, it, cost: c, gain }) => { const pc = c != null && cash > 0 ? Math.round((c / cash) * 100) : null; return <li key={slot}><button type="button" onClick={() => { setView('nu'); setSel(slot); setChoose(false); }}><ItemImg name={it.n} /><b>{it.n}</b><em>{gain.text}</em><span className={pc != null && pc > 50 ? 'down' : ''}>{c == null ? how(it) : `${short(c)} gp${pc != null ? pc > 100 ? ', meer dan je cash' : `, ${pc}% van je cash` : ''}${pc != null && pc > 50 ? '. Wacht hiermee' : ''}`}</span></button></li>; })}</ul></>}</section>}
       <div className="mq-grid">
         <div className="mq-doll">

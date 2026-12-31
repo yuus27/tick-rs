@@ -57,3 +57,7 @@ test('uitleg over de game komt eerst van de wiki, vragen over je account niet', 
   for (const q of ['wie is zaros', 'hoe werkt player owned farm', 'hoe werkt archaeology guild']) { const o = M.open(q, null); assert.ok(o.first || o.a.miss, q); }
   for (const q of ['hoe train ik necromancy', 'wat kost vis wax', 'hoe werkt slayer', 'wat moet ik nu doen', 'kan ik nex aan', 'wat doet death skulls']) assert.ok(!first(q), q);
 });
+test('vaste rondes en winkels, en eerlijk zijn als je quests niet te zien zijn', () => {
+  const M = world(); assert.match(M.ask('hoe doe ik een herb run').t, /herb run/); assert.match(M.ask('waar koop ik runes').t, /Magic shop/); assert.equal(M.ask('hoe kom ik bij de ritual site').by, 'way');
+  const B = world({ me: { questsKnown: false } }); assert.equal(B.spot()[0].id, 'blind'); assert.ok(!B.spot().some((x) => /^(quest|gift|neck|lvl)/.test(x.id))); assert.match(B.ask('welke quests kan ik nu doen').p.join(' '), /niet zien/);
+});

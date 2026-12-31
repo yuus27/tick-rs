@@ -70,7 +70,7 @@ export function blocks(root) {
 }
 const sentences = (s) => s.split(/(?<=[.!?]["')]?)\s+(?=[A-Z0-9"'(])|(?<=[a-z)][.!?])(?=[A-Z])/).map((x) => x.trim()).filter(Boolean);
 // Zinnen over de pagina zelf ("This section is designed to...") zeggen niets over de game
-const META = /\b(?:this|the following|these) (?:section|article|page|guide|table|list|sections|tables)\b|\b(?:sections?|tables?|lists?) (?:are|is|below|above|does not|do not)\b|\bsee (?:the|also|below)\b|\blisted (?:here|below|locations)\b|submit the form|being researched/i, solid = (s) => { const l = sentences(s), k = l.filter((x) => !META.test(x)); return k.join(' '); };
+const META = /\b(?:this|the following|these) (?:section|article|page|guide|table|list|sections|tables)\b|\b(?:sections?|tables?|lists?) (?:are|is|below|above|does not|do not)\b|\bsee (?:the|also|below)\b|\blisted (?:here|below|locations)\b|submit the form|being researched|not currently available from regular|historical and non-permanent|\bdenotes\b/i, solid = (s) => { const l = sentences(s), k = l.filter((x) => !META.test(x)); return k.join(' '); };
 // Kopjes die samen vertellen hoe iets werkt, in de volgorde waarin je ze nodig hebt
 const HOWTO = [/^(tutorial|getting started|starting|starting the \w+|how to (?:start|play|access).*|requirements|access|getting there)$/i, /^(basics|overview|gameplay|mechanics|how it works|playing|the basics|process|method|methods|usage|uses|use|effects?|activities)$/i, /^(growing|feeding|breeding|training|main objective|strategy|strategies|combat|locations?)$/i, /^(rewards?|earning .+|selling|benefits|products|experience)$/i];
 const cut = (s, n = 260) => (s.length <= n ? s : `${s.slice(0, n).replace(/\s+\S*$/, '')}...`);
@@ -106,7 +106,9 @@ export function answer(q, page, root, want = null) {
 
 // Alles bij elkaar. io = { titles(list) → [{ title, from }], search(q) → [{ title, snippet }], page(title) → { title, root } }
 const VS = /\b(?:verschil tussen|difference between|verschil)\s+(?:de |het |een |the |a )?(.+?)\s+(?:en|and|of|or|vs\.?|versus)\s+(?:de |het |een |the |a )?(.+?)[?!.]*$/i;
-export async function readWiki(textIn, io, { subject = null, want = null, page = null } = {}) {
+export async function readWiki(asked, io, { subject = null, want = null, page = null } = {}) {
+  // "waar mine ik necrite" gaat over de rots, niet over een mijn
+  const textIn = String(asked).replace(/\b(?:mine|mijn|mijnen|minen) (?:ik|je|i) (?:de |het |een |the |a )?([\w ]+?)(?: ore)?\b(?=[?!. ]*$)/i, '$1 rock').replace(/\b(?:kan ik|can i) ([\w ]+?) (?:minen|mine|mijnen)\b/i, '$1 rock');
   const vs = !want && !page && String(textIn).match(VS);
   if (vs) { const [a, b] = await Promise.all([readWiki(vs[1], io), readWiki(vs[2], io)]); if (a && b && a.title !== b.title) return { ...a, p: [], about: null, facts: [], parts: [], need: [], secs: [], sec: '', rows: [a, b].map((x) => ({ t: x.title, s: x.p.join(' ') })), two: [a.title, b.title], other: [], full: true }; }
   const q = query(subject ? `${textIn} ${subject}` : textIn); let list;

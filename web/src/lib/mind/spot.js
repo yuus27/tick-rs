@@ -6,7 +6,9 @@ const hrs = (h) => (h < 0.75 ? `${Math.max(5, Math.round(h * 12) * 5)} minuten` 
 const some = (l, n = 2) => (l.length > n + 1 ? `${l.slice(0, n).join(', ')} en nog ${l.length - n}` : l.length > 1 ? `${l.slice(0, -1).join(', ')} en ${l.at(-1)}` : l[0]);
 
 export function spot(K, me, { skills = false } = {}) {
-  const P = K.me, lv = (s) => P.lv[s] || 1, out = [], add = (v, x) => out.push({ v, ...x });
+  // Zijn je quests niet te zien (privéprofiel), dan zeg ik dat eerst, en zeg ik niets over quests die je misschien al hebt gedaan
+  const blind = me.questsKnown === false, P = K.me, lv = (s) => P.lv[s] || 1, out = [], add = (v, x) => { if (!blind || !/^(quest|gift|neck|lvl)/.test(x.id)) out.push({ v, ...x }); };
+  if (blind) out.push({ v: 99, id: 'blind', key: '', t: 'Je quests kan ik niet zien', s: 'Zet je RuneMetrics-profiel op openbaar, dan kloppen mijn antwoorden pas echt', ask: 'Hoe zet ik mijn profiel op openbaar?' });
   // Welke skill houdt het meeste tegen, gerekend naar hoelang hij duurt
   const open = [...K.Q.values()].filter((q) => !P.done.has(q.n)), neck = [];
   for (const s of Object.keys(P.lv)) {

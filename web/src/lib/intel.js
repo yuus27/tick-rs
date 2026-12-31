@@ -31,11 +31,14 @@ const parseNum = (s = '') => {
   return Number.isFinite(v) ? v : null;
 };
 
+const lastMethods = new Map();
 export async function loadMethods(game, cfg) {
   const hit = await resolveTitle(game, cfg.pages.money);
   if (!hit) return { methods: [], title: null };
   const p = await parsePage(game, hit.title);
-  return { methods: methodsFromHtml(game, cfg, p.text), title: hit.title };
+  // Negen pagina's vragen hierom, en de tabel is enorm. Is de wiki-pagina niet veranderd, dan is het antwoord dat ook niet.
+  const old = lastMethods.get(game); if (old?.text === p.text) return old.out;
+  const out = { methods: methodsFromHtml(game, cfg, p.text), title: hit.title }; lastMethods.set(game, { text: p.text, out }); return out;
 }
 
 // De wiki is niet consequent met hoofdletters ("Combat/High" en "Combat/high"): één schrijfwijze per categorie
@@ -44,7 +47,7 @@ export const normCategory = (c) => String(c || '').replace(/\s+/g, ' ').trim().s
 const NO_REQ = /^(none|n\/a|nothing|-|–|—)$/i;
 
 export function methodsFromHtml(game, cfg, html) {
-  const root = toDoc(game, html);
+  const root = toDoc(game, html, { read: true });
   const out = [];
   const seen = new Set();
   for (const t of readTables(root, { headerMatch: /profit/ })) {

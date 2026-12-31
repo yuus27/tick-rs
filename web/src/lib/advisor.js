@@ -317,8 +317,10 @@ export function computeAdvice({ game, intel, levels, skillsXp, questXp, prereq, 
     };
     const train = [];
     for (const r of intel.radar.slice(0, 8)) {
-      const why = [`Opent ${[r.nq ? `${r.nq} quest${r.nq === 1 ? '' : 's'}` : null, r.nm ? `${r.nm} money-methode${r.nm === 1 ? '' : 's'}` : null].filter(Boolean).join(' + ')}`];
-      const b = trainBlock(r.skill, r.to, why, 10 + r.nq * 6 + r.nm * 4, r.unlocks);
+      // Ligt het level nog ver weg, dan is een stuk ervan genoeg voor vandaag: "1 naar 93" is geen blok van een half uur
+      const cur = lv(r.skill), far = r.to - cur > 15, to = far ? Math.min(r.to, cur < 20 ? 20 : Math.ceil((cur + 5) / 5) * 5) : r.to;
+      const why = [`${far ? `Op weg naar ${r.to}: opent` : 'Opent'} ${[r.nq ? `${r.nq} quest${r.nq === 1 ? '' : 's'}` : null, r.nm ? `${r.nm} money-methode${r.nm === 1 ? '' : 's'}` : null].filter(Boolean).join(' + ')}`];
+      const b = trainBlock(r.skill, to, why, far ? 4 : 10 + r.nq * 6 + r.nm * 4, far ? r.unlocks.filter((u) => u.level <= to) : r.unlocks);
       if (b) train.push(b);
     }
     for (const g of (goals || []).filter((x) => x.game === game && x.type === 'skill')) {
@@ -394,7 +396,9 @@ export function computeAdvice({ game, intel, levels, skillsXp, questXp, prereq, 
     const seenT = new Set();
     const trainU = train.sort((a, b) => b.score - a.score).filter((t) => { const key = t.quick ? t.id : 'skill:' + t.skill; return seenT.has(key) ? false : seenT.add(key); });
 
-    const ge = !acct.iron && flips.length ? [{
+    // Zonder account, of als je net begint, heb je het geld voor deze flips niet
+    const starter = Object.values(levels || {}).reduce((a, b) => a + b, 0) < 500;
+    const ge = !acct.iron && !starter && flips.length ? [{
       id: 'ge', kind: 'ge', icon: 'chart', title: 'Zet je GE-slots', sub: flips.slice(0, 4).map((f) => f.name).join(' · '),
       reasons: [`Samen tot +${short(flips.slice(0, 4).reduce((a, f) => a + f.profit, 0))} per 4 uur`, 'Loopt door terwijl je speelt'], mins: 5, fixed: true, to: '#/ge', cta: 'GE-terminal', score: 70,
     }] : [];

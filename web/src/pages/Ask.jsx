@@ -1,6 +1,7 @@
 // Vraag het aan tick.: een gesprek over je account en de game. Alles wordt hier op je eigen pc uitgerekend, er komt geen AI aan te pas.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../lib/store.jsx';
+import { iconFile } from '../../../server/shared/actionbars.js';
 import { useMind } from '../lib/mind/useMind.js';
 import { reducedMotion } from '../lib/motion.js';
 import { wikiFile } from '../lib/theme.js';
@@ -16,17 +17,19 @@ import MindNet from '../components/v3/MindNet.jsx';
 const hideImg = (e) => { e.currentTarget.style.visibility = 'hidden'; };
 const wait = (ms) => new Promise((r) => { setTimeout(r, ms); });
 let talk = { who: null, log: [], ctx: null }; // blijft staan als je even naar een andere pagina gaat
-const linkTo = (l) => (l.map ? mapHref(l.map) : l.q ? `${href('wiki')}?q=${encodeURIComponent(l.q)}` : l.to[0] === '' ? '#/' : href(...l.to));
+const linkTo = (l) => (l.map ? mapHref(l.map) : l.q ? `${href('wiki')}?q=${encodeURIComponent(l.q)}` : !l.to[0] ? '#/' : href(...l.to));
 function Pic({ k, mind }) {
   const [n, setN] = useState(0), t = k?.[0], v = k?.slice(2); useEffect(() => setN(0), [k]);
   if (t === 's') return <SkillIcon skill={v} size={36} />;
   if (t === 'b') return <img src={`/api/art/rs3-boss-${v}`} alt="" onError={hideImg} />;
   if (t === 'q') { const im = mind?.K.Q.get(v)?.im; return im && !n ? <img className="q" src={wikiFile('rs3', im)} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setN(1)} /> : <i />; }
   if (t === 'i') { const f = [`${v} detail.png`, `${v}.png`]; return n < 2 ? <img src={wikiFile('rs3', f[n])} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setN(n + 1)} /> : <i />; }
+  if (t === 'a') return n < 1 ? <img className="ab" src={wikiFile('rs3', iconFile(v))} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setN(1)} /> : <i />;
+  if (t === 'f') return n < 1 ? <img src={wikiFile('rs3', v)} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setN(1)} /> : <i />;
   return <span />;
 }
 function Rows({ rows, mind, ask }) {
-  const [all, setAll] = useState(false), cut = rows.length > 7 ? 5 : 99;
+  const [all, setAll] = useState(false), cut = rows.length > 7 && !rows.some((x) => x.key.startsWith('a:') && /^\d$/.test(x.tag)) ? 5 : 99;
   return <><ol>{rows.slice(0, all ? 999 : cut).map((x, i) => <li key={i} className={`${x.end ? 'end' : ''} ${x.key ? '' : 'nk'}`}>{x.key && <Pic k={x.key} mind={mind} />}<button type="button" disabled={!x.ask && !x.map} onClick={() => (x.map ? navigate(mapHref(x.map)) : ask(x.ask))}><b>{x.t}</b><span>{x.s}</span></button>{x.tag && <em>{x.tag}</em>}</li>)}</ol>{!all && cut < rows.length && <button type="button" className="btn" onClick={() => setAll(true)}>Toon alle {rows.length}</button>}</>;
 }
 // De stappen van een quest, uit dezelfde quick guide als de quest helper

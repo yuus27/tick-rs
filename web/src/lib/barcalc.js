@@ -24,6 +24,9 @@ const ask = (key, style, me) => {
   done.set(key, p);
   return p;
 };
+// Zonder scherm eromheen, voor het brein: vast laten uitrekenen, en later kijken of hij er is
+export const askBar = (style, me) => ask(JSON.stringify([style, me]), style, me);
+export const readyBar = (style, me) => done.get(JSON.stringify([style, me]))?.bar || null;
 // De bar bij wat je hebt. Tijdens het rekenen blijft de vorige staan; busy zegt dat er een nieuwe komt.
 export function useBar(style, me, on = true) {
   const key = on ? JSON.stringify([style, me]) : '', [got, setGot] = useState(null);

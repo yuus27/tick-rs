@@ -3,6 +3,7 @@ import { norm, plain, buildKnow } from './know.js';
 import { thinker } from './think.js';
 import { lexicon, understand, entities } from './words.js';
 import { spot } from './spot.js';
+import { appAnswers } from './app.js';
 import { moreAnswers, areaOf, SLOTS, UNLOCK } from './more.js';
 import { bossRoute } from '../../../../server/shared/bossroutes.js';
 import { gainOf } from '../chain.js';
@@ -174,6 +175,8 @@ export function mindOf(d, me, price) {
     help() { return { t: 'Vraag me alles over je account en de game', p: [`Ik ken ${nl(K.Q.size)} quests, ${K.bosses.size} bosses, ${nl(K.items.size)} items, ${nl((d.ach || []).length)} achievements en alle skills. Je mag gewoon typen zoals je praat.`], next: ['Wat moet ik nu doen?', 'Wat valt je op?', 'Ik heb 30 minuten', 'Kan ik Nex aan?', 'Wat is de beste gear voor mij?', 'Plague\'s End of Desert Treasure?'] }; },
   };
   Object.assign(A, moreAnswers({ moneyOf: (x) => moneyKey(x, me.levels), K, d, me, lv, price, time, gp, nl, num, few, and, cap, iRow, qRow, goalStyle: () => K.style }));
+  const more = appAnswers({ base: A, K, X, d, me, lv, price, time, gp, nl, num, few, and, cap, iRow, qRow });
+  for (const [k, f] of Object.entries(more.A)) more.A[k] = (...x) => { const r = f(...x); if (r) r.by = k; return r; };
   for (const [k, f] of Object.entries(A)) A[k] = (...x) => { const r = f(...x); if (r) r.by = k; return r; }; // welk soort antwoord het is, voor de tests
   const order = new Map((me.route || []).map((n, i) => [n, i])), pos = (n) => (order.has(n) ? order.get(n) : 999);
   const at0 = (x) => Object.values(K.gear(K.style)?.at || {}).some((y) => y?.n === x.gear.n);
@@ -192,6 +195,7 @@ export function mindOf(d, me, price) {
     const { w, skill: s, thing, num: n, amount } = u, e = thing[0], short = u.t.split(' ').length < 6;
     if (w.why && !u.ents.length && c?.why) return { t: 'Daarom', p: [c.why], net: c.net, fan: c.fan, next: c.next?.filter((x) => x !== 'Waarom?'), keep: true };
     if (w.why && !u.ents.length && c?.ent) { Object.assign(u, { ents: [c.ent], thing: c.ent.t === 'skill' ? [] : [c.ent], skill: c.ent.t === 'skill' ? c.ent.id : null }); return pick(u, null); }
+    if (!(short && !u.ents.length && c?.ent && / (die|dat|hem|het|deze|it|that|him) /.test(` ${u.t} `))) { const x = more.route(u, c); if (x) return x; }
     if (w.small) return / (ai|chatgpt|claude|gemini|robot|bot|gemaakt|made you) /.test(` ${u.t} `) ? { t: 'Nee, ik ben geen AI', p: ['Ik reken alles uit met wat ik van de game en jouw account weet. Daarom kan ik ook uitleggen waarom.'], next: ['Wat moet ik nu doen?', 'Wat kun je?'] } : { t: 'Prima, en ik heb al wat voor je klaarstaan', p: [`${spot(K, me)[0]?.t || 'Vraag maar raak'}.`], next: [spot(K, me)[0]?.ask, 'Wat moet ik nu doen?'].filter(Boolean) };
     const tt = ` ${u.t} `, best = u.ents.filter((x) => !x.guess), strongQB = best.some((x) => x.t === 'boss' || x.t === 'quest'), ar = areaOf(u.t);
     if (/ (zet|voeg|maak|add|set) /.test(tt) && w.goal) { if (s && num1(n)) return A.addGoal({ type: 'skill', skill: s, level: Math.min(n.at(-1), skillMax('rs3', s)) }); if (e?.t === 'quest') return A.addGoal({ type: 'quest', title: e.id }); return A.page(['', 'Welke goal?', 'Zeg bijvoorbeeld "zet Necromancy 90 als goal". Je kunt hem ook op de Goals-pagina maken.', 'goals', 'Goals']); }
@@ -322,7 +326,7 @@ export function mindOf(d, me, price) {
     if (search && !r?.steps.length) return { t: 'Daar heb je alles al voor', p: ['Er is niets meer dat je eerst moet doen.'], rows: [], net: [], fan: [], next: ['Wat moet ik nu doen?'], ctx: null };
     const steps = r ? r.steps : [], rows = r && !a.keepRows ? steps.map(stepRow) : a.rows || [], net = a.net || (r ? steps.map((x) => stepRow(x).key) : []);
     if (a.end) { rows.push({ ...bRow(a.end, a.end.gear.weapon ? `Dan kun je erheen, met een tier ${a.end.gear.weapon} weapon` : 'Dan kun je erheen'), end: true }); net.push(`b:${a.end.key}`); }
-    const out = { t: v(a.t), p: (v(a.p) || []).map((x) => String(x || '').trim()).filter(Boolean), rows, facts: a.facts || null, guide: a.guide || null, add: a.add || null, net, fan: a.fan || [], next: [...new Set(a.next || [])].filter((x) => norm(x) !== norm(u.text)).slice(0, 4), tries: search && steps.length > 2 ? search.tries : 0, hours: r?.hours ?? null, miss: !!a.miss, link: null, by: a.miss ? 'miss' : a.by || null };
+    const out = { t: v(a.t), p: (v(a.p) || []).map((x) => String(x || '').trim()).filter(Boolean), rows, facts: a.facts?.length ? a.facts : null, guide: a.guide || null, add: a.add || null, net, fan: a.fan || [], next: [...new Set(a.next || [])].filter((x) => norm(x) !== norm(u.text)).slice(0, 4), tries: search && steps.length > 2 ? search.tries : 0, hours: r?.hours ?? null, miss: !!a.miss, link: null, by: a.miss ? 'miss' : a.by || null };
     const e = u.thing[0] || (u.skill ? { t: 'skill', id: u.skill } : null); out.link = a.link || (e?.t === 'boss' ? { to: ['bosses', e.id], label: 'Boss prep' } : e?.t === 'quest' ? { to: ['quests', e.id], label: 'Quest' } : e?.t === 'skill' ? { to: ['skills', e.id], label: `${e.id} guide` } : e?.t === 'item' ? { to: ['wiki', K.items.get(e.id).n], label: 'Wiki' } : u.w.gear || u.w.spend ? { to: ['gear'], label: 'Gear' } : u.w.pvm ? { to: ['bosses'], label: 'Boss ladder' } : u.w.quest ? { to: ['quests'], label: 'Quests' } : u.w.money ? { to: ['money'], label: 'Money making' } : u.w.ach ? { to: ['diaries'], label: 'Achievements' } : null);
     if (a.keep) { out.ctx = null; return out; } out.ctx = { why: v(a.why) || null, steps, net: out.net, fan: out.fan, next: out.next, kind: e?.t || 'los', ent: e, w: u.w, num: u.num, q: u.text, t0: u.t, rows: rows.slice(0, 8) }; return out;
   }

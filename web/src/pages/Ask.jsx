@@ -124,7 +124,7 @@ export default function Ask({ query }) {
     if (id !== run.current) return; let r; try { r = mind.close(o); } catch (e) { oops(e); return; } 
     // Weet het brein het niet zelf, of vraag je door op een wiki-antwoord, dan leest hij de wiki
     const on = was && (!talk.ctx?.ent || r.miss) && !o.u.ents.some((e) => !e.guess) && /^(en|and|maar) | (die|dat|hem|deze|daar|er|it|that|them|there) /.test(`${o.u.t} `.replace(/^(?!en |and |maar )/, ' '));
-    if (o.first && !r.miss && !on) { const mine = r, x = await wiki(); if (id !== run.current) return; if (x?.wiki) r = { ...x, own: { t: mine.t, p: mine.p.slice(0, 2), link: mine.link }, ctx: mine.ctx && { ...mine.ctx, wiki: x.wiki.title }, next: mine.next, net: mine.net, fan: mine.fan }; }
+    if (o.first && !r.miss && !on) { const mine = r, x = await wiki(); if (id !== run.current) return; if (x?.wiki && o.first === 'stray') r = x; else if (x?.wiki) r = { ...x, own: { t: mine.t, p: mine.p.slice(0, 2), link: mine.link }, ctx: mine.ctx && { ...mine.ctx, wiki: x.wiki.title }, next: mine.next, net: mine.net, fan: mine.fan }; }
     else if (r.miss || on) { const w = await wiki({ subject: on ? was : null }); if (id !== run.current) return; if (w) { r = w; if (w.wiki) mark.current(text, true); } else if (r.miss) mark.current(text); }
     show(r);
   }, [mind]);

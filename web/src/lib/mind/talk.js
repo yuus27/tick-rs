@@ -325,7 +325,7 @@ export function mindOf(d, me, price) {
     // Een clue plak je er gewoon in; een korte vraag die toevallig past telt niet
     if ((!a || / clue /.test(` ${u.t} `) || (u.ents.every((e) => e.guess) && u.t.split(' ').length > 5 && !text.includes('?'))) && d.clues) { const q = text.replace(/^.*?\bclue\b\s*:?\s*/i, '').trim(), l = q.length > 7 ? searchClues(d.clues, q) : []; if (l.length && l.length < 12) a = A.clue(l); }
     if (!a) { const g = suggest(text, 4); return { u, a: { t: 'Daar kom ik niet uit', p: ['Ik weet alles van je account, quests, bosses, skills, items, gear en geld, maar deze vraag snap ik niet. Bedoel je een van deze?'], miss: true, link: { to: ['wiki'], q: text, label: 'Zoek op de wiki' }, next: g.length ? g : ['Wat moet ik nu doen?', 'Wat valt je op?', 'Wat kun je?'] } }; }
-    return { u, a, first: wikiFirst(u, a), search: a.goal ? T.search(a.goal) : null };
+    return { u, a, first: wikiFirst(u, a, X), search: a.goal ? T.search(a.goal) : null };
   }
   function close({ u, a, search }) {
     const r = search?.best || null, v = (f) => (typeof f === 'function' ? f(r || { steps: [], hours: 0 }) : f);

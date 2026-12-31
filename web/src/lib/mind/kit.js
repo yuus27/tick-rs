@@ -1,6 +1,8 @@
 // Wat je meeneemt en aanzet: een hele uitrusting voor een boss, eten, familiars, perks, en antwoorden met een extra voorwaarde
 // (binnen een uur, boven 10M, een hele avond). Getallen en advies gecontroleerd op de RuneScape Wiki, 31 december 2026; de tekst is van tick.
 import { norm, plain } from './know.js';
+import { isTopic, sameWord } from './read.js';
+import { COMMON } from './words.js';
 import { bagFor, PROTECT } from '../bossprep.js';
 
 const FOOD = [['Sailfish', 2400], ['Rocktail', 2300], ['Manta ray', 2275], ['Cavefish', 2200], ['Great white shark', 2100], ['Shark', 2000], ['Monkfish', 1600], ['Catfish', 1500], ['Swordfish', 1400], ['Lobster', 1200], ['Tuna', 750], ['Salmon', 625], ['Trout', 375]];
@@ -87,6 +89,7 @@ export function kitAnswers({ base, K, me, lv, price, time, gp, num, few, qRow, b
     const w = u.w, tt = ` ${u.t} `, real = u.thing.filter((x) => !x.guess), boss = real.find((x) => x.t === 'boss'), S = STYLE_RE.find((x) => x[1].test(tt))?.[0], long = real.some((x) => x.n > 1 && x.t !== 'boss'), s = u.skill;
     if (/ charms? /.test(tt) && !w.price && !real.some((x) => x.t === 'item' && x.n > 1)) return { none: true };
     if (/ bonds? /.test(tt) && !real.length && !w.buy && !w.spend && !/ (gp|geld|money|spaar|sparen|save|saving) /.test(tt)) return { none: true };
+    if (/ slayer (?:helm|helmet|helmets) /.test(tt)) return { none: true };
     if (/ auras? /.test(tt) && !long) return A.auras();
     if (/ (perk|perks|gizmos?) /.test(tt) && !/ (wat is|what is|wat zijn|what are|hoe maak|how do i make) /.test(tt) && !long) return / (tools?|gereedschap|pickaxe|hatchet|mattock|skilling|skillen|rod) /.test(tt) ? A.toolPerks() : S || w.best || w.list || w.gear || w.need || / (moet|should|mijn|my|zet) /.test(tt) ? A.perks(S || (boss && K.bosses.get(boss.id).style) || K.style) : null;
     if (/ (potions?|pots?|drankjes|overloads?) /.test(tt) && !/ (cauldrons?|huis|house|poh) /.test(tt) && !w.make && !w.price && !w.drops && !real.some((x) => x.t === 'item') && (boss || w.best || w.list || TAKE.test(tt) || w.use)) return A.potions(boss?.id);
@@ -122,9 +125,20 @@ export function followUps(t, c, names = []) {
 // Dan leest tick. eerst de wiki, met zijn eigen antwoord eronder (en als vangnet zonder internet).
 const LORE = / (verhaal|lore|storyline|geschiedenis|achtergrond|hoe oud|how old|sinds wanneer|since when|uitgekomen|uitgebracht|release date|came out|come out|wie is|wie was|wie zijn|who is|who was|who are|whos) /, WHAT = / (hoe werkt|hoe werken|(?:how|hoe) .*(?:works?|werkt)|wat is|wat zijn|wat was|wat waren|what is|what are|whats|wat doet|wat doen|what does|what do|leg .*uit|explain|uitleg over|waarvoor|waar dient|hoe gebruik|how to use|how do i use) /, ACCOUNT = new Set(['title', 'ach', 'method', 'item', 'monster', 'train', 'go', 'money', 'place', 'point', 'unlock', 'opens', 'skillFirst']);
 const PLAIN = new Set('de|het|een|the|a|an|of|or|in|op|van|voor|met|is|zijn|wat|hoe|werkt|werken|work|works|does|do|doet|doen|explain|leg|uit|over|about|ik|i|je|my|mijn|to|what|how|are|precies'.split('|'));
-export function wikiFirst(u, a) {
+// Gaat het antwoord langs je vraag heen? Dan staat er een onderwerp in je vraag ("yew trees", "slayer helm") dat het antwoord nergens noemt,
+// of herkende hij alleen een stuk van een langere naam ("memories" is niet de quest Rune Memories).
+const LOOSE = new Set(['title', 'ach', 'method', 'item', 'monster', 'train', 'point', 'spend', 'slot', 'gear', 'quest', 'whyNot', 'opens', 'potions']);
+const CHAT = new Set('account|profiel|char|character|stats|levels|skills|skill|quests|quest|boss|bosses|bossen|pvm|gear|items|item|upgrade|upgrades|upgraden|setup|methode|method|methods|methodes|afk|gp|xp|exp|efficient|efficiente|route|goal|goals|doel|doelen|maxen|maxed|lvl|combat|melee|trainen|train|training|grinden|grind|levelen|leveln|farmen|farm|noob|beginner|cash|budget|main|iron|ironman|f2p|p2p|bis|slot|style|dps|damage|weapon|weapons|armour|armor|outfit|set|tier|requirements|reqs|req|info|help|tips|tip|unlock|unlocks|drop|table|guide|quick|walkthrough|steps|stap|start|next|then|after|before|during|while|movie|film|serie|netflix|chill|relaxed|slim|smart|worth|waard|ready|sterk|sterker|strong|stronger|zwakste|grootste|bottleneck|ge|grand|exchange|bank|rich|rijk|broke|blut|seeds|seed|ore|ores|run|runs|pots|pot|potions|ammo|materials|materialen'.split('|'));
+export function stray(u, a, X) {
+  if (!X || !LOOSE.has(a.by) || u.thing.some((x) => !x.guess)) return false; const t = u.t.split(' '), said = norm([typeof a.t === 'string' ? a.t : '', ...(Array.isArray(a.p) ? a.p : []), ...(a.rows || []).flatMap((x) => [x.t, x.s])].join(' ')).split(' ');
+  const topic = t.filter((x) => isTopic(x) && !CHAT.has(x) && !COMMON.has(x) && (X.names.has(x) || X.names.has(x.replace(/s$/, '')) || X.names.has(`${x}s`))); if (!topic.length) return false;
+  const named = new Set(u.ents.filter((x) => !x.guess).flatMap((x) => Array.from({ length: x.n }, (_, i) => t[x.i + i]))), lost = topic.filter((x) => !named.has(x) && !said.some((y) => sameWord(x, y) || (x.length > 4 && y.includes(x))));
+  if (lost.length) return true; const g = u.thing[0]; if (g && norm(String(g.id)).split(' ').every((y) => y.length < 3 || t.some((x) => sameWord(x, y)))) return false; return !!g?.guess && u.thing.length === 1 && topic.length === 1 && !['title', 'ach'].includes(a.by) && norm(String(g.id)).split(' ').filter((x) => x.length > 2 && !/^(the|of|and)$/.test(x)).length > 1 && /^(wat|waar|hoe|what|where|how) /.test(u.t);
+}
+export function wikiFirst(u, a, X = null) {
   const by = a?.by, w = u.w, tt = ` ${u.t} `; if (!by || a.guide) return false;
   if (LORE.test(tt) && !['when', 'app', 'log', 'patch', 'record', 'rate', 'worn', 'myKills', 'next'].includes(by) && !/ (beste|best|my|mijn) /.test(tt)) return true;
+  if (stray(u, a, X)) return 'stray';
   if (!ACCOUNT.has(by) || w.price || w.sell || w.make || w.best || w.money) return false; const names = u.ents.some((x) => ['ach', 'title'].includes(x.t));
   if ((by === 'title' && !w.title) || (by === 'ach' && !w.ach && names)) return !(w.get || w.can || w.long || w.xp || / (haal|halen|gehaald|krijg|complete|finish|vertel|voltooi\w*) /.test(tt)) && u.t.split(' ').length > (by === 'title' ? 1 : 2);
   if (by === 'monster') return !w.drops && (w.weak || w.stat || / (level|lp|zwakte|weakness|waar|where|attack style|style) /.test(tt) || WHAT.test(tt));

@@ -48,6 +48,10 @@ test('wiki-lezer: "hoe werkt" vertelt ook hoe je begint, en zinnen over de pagin
   const r = await ask('hoe werkt zoo'); assert.deepEqual(r.parts.map((x) => x.sec), ['Tutorial', 'Basics', 'Rewards']); assert.doesNotMatch(JSON.stringify(r.parts), /needed\]|reached by/);
   const b = await ask('beste animals zoo'); assert.doesNotMatch(b.p.join(' '), /This section/); assert.match(b.rows.map((x) => `${x.t} ${x.s}`).join(' '), /Rabbit level 1-20: Ten tickets/);
 });
+test('wiki-lezer: een doorverwijzing telt als jouw woord, en een los woord uit een langere naam is geen antwoord', () => {
+  assert.equal(rank(query('hoe krijg ik een skillcape'), [{ title: 'Inverted skillcape shard', rank: 0 }, { title: 'Capes of Accomplishment', from: 'Skillcape', hit: 1 }])[0].title, 'Capes of Accomplishment');
+  assert.deepEqual(query('hoe duur is een instance').all, ['cost', 'instance']);
+});
 test('uitleg over de game komt eerst van de wiki, vragen over je account niet', () => {
   const M = world(), first = (q) => M.open(q, null).first;
   for (const q of ['wie is zaros', 'hoe werkt player owned farm', 'hoe werkt archaeology guild']) { const o = M.open(q, null); assert.ok(o.first || o.a.miss, q); }

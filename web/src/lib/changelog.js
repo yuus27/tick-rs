@@ -3,6 +3,11 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.55.1', title: 'Betere uitleg van de wiki', items: [
+    { icon: 'search', text: 'Vraag je hoe iets werkt, dan zie je nu ook hoe je begint, wat je doet en wat het oplevert.', to: '#/ask' },
+    { icon: 'star', text: 'Bij vragen als "beste manier om charms te krijgen" krijg je de lijst zelf te zien, in plaats van een inleiding.', to: '#/ask' },
+    { icon: 'check', text: 'Twee vragen in een zin beantwoordt Ask tick. nu na elkaar.', to: '#/ask' },
+  ] },
   { v: '0.55.0', title: 'Ask tick. leest de wiki', items: [
     { icon: 'search', text: 'Weet Ask tick. iets niet uit je account, dan zoekt hij de goede wiki-pagina, laat hij het stuk zien dat bij je vraag past en noemt hij de bron.', to: '#/ask' },
     { icon: 'spark', text: 'Je kunt doorvragen: "en voor melee?", "en deze week?" of "wanneer druk ik die?".', to: '#/ask' },

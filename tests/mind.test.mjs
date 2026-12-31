@@ -45,7 +45,7 @@ test('brein: korte vragen, tikfouten en werkwoorden die ook een skill zijn', () 
   const a = M.ask('welke achievements mis ik voor lumbridge easy'); assert.match(a.t, /1 van de 2/); assert.match(a.rows[1].s, /Mining 90/);
   assert.equal(by('beste slayer master'), 'slayer'); assert.match(M.ask('beste slayer master').t, /Mazchna/);
   assert.equal(by('hoe kom ik in prif'), 'go'); assert.deepEqual(M.ask('zet necromancy 90 als doel').add, { type: 'skill', skill: 'Necromancy', level: 90 });
-  assert.equal(by('99 slayer'), 'reach'); assert.equal(by('mijn mining level'), 'level'); assert.ok(M.ask('wanneer is double xp').miss); assert.ok(M.ask('beste familiar').miss);
+  assert.equal(by('99 slayer'), 'reach'); assert.equal(by('mijn mining level'), 'level'); assert.ok(M.ask('wanneer is double xp').miss); assert.equal(M.ask('beste familiar').by, 'familiar');
 });
 test('brein: elk soort goal staat in de lijst, ook een vermogen, een item en een eigen plan', () => {
   const goals = [{ type: 'gp', amount: 1e9, game: 'rs3' }, { type: 'item', name: 'Test potion', itemId: 1, game: 'rs3' }, { type: 'plan', title: 'Mijn robes', game: 'rs3', steps: [{ id: 'a', text: '7x cloth', done: true }, { id: 'b', text: 'Mining 70', skill: 'Mining', level: 70 }] }, { type: 'skill', skill: 'Slayer', targetXp: 1e6, level: 73, game: 'rs3' }, { type: 'quest', title: 'desert treasure' }, { type: 'gp', amount: 5, game: 'osrs' }];

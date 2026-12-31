@@ -69,6 +69,7 @@ const DEFAULTS = {
   house: {}, // house planner per account: wat er al staat en je goal
   rs3log: {},
   notes: [],
+  askmiss: [], // vragen waar Ask tick. nog geen goed antwoord op had
   paper: { osrs: { cash: 10000000, positions: [], trades: [] }, rs3: { cash: 100000000, positions: [], trades: [] } },
 };
 

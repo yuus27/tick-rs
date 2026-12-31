@@ -14,6 +14,7 @@ const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 const FIELDS = ['id', 'd', 't', 'name'];
 function idOf(x, path) {
   if (!isObj(x)) return JSON.stringify(x);
+  if (path === 'askmiss' && x.q) return `q:${x.q}`;
   if (path === 'notes' && x.key) return `key:${x.key}`; // dezelfde melding, op twee apparaten gemaakt
   if (path === 'sessions.history' && x.start) return `s:${x.game}|${x.rsn}|${x.start}`;
   if (path === 'history') return `h:${x.game}|${x.title}`;

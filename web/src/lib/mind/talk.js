@@ -4,6 +4,7 @@ import { thinker } from './think.js';
 import { lexicon, understand, entities } from './words.js';
 import { spot } from './spot.js';
 import { appAnswers } from './app.js';
+import { kitAnswers, followUps, wikiFirst } from './kit.js';
 import { moreAnswers, areaOf, SLOTS, UNLOCK } from './more.js';
 import { bossRoute } from '../../../../server/shared/bossroutes.js';
 import { gainOf } from '../chain.js';
@@ -34,7 +35,7 @@ const PAGE = [
   [/ (calculator|calculators|berekenen|uitrekenen) /, 'Dat reken je uit bij Calculators', 'Kies je skill, dan zie je hoeveel je nodig hebt en wat het kost.', 'tools', 'Calculators'],
 ];
 const NOUN = [[/ (ore|ores|erts|rock|rocks) /, 'Mining'], [/ (vis|vissen|fish) /, 'Fishing'], [/ (logs?|boom|bomen|trees?) /, 'Woodcutting'], [/ (seeds?|zaden|crops?|gewas|gewassen) /, 'Farming'], [/ (herbs?|kruiden) /, 'Herblore'], [/ (bones|botten|ashes) /, 'Prayer'], [/ (urns?|leather|gems?) /, 'Crafting']];
-const NOGO = / (treasure hunter|yak track|hero pass|battle pass|premier|membership|members|oddments?|mystery box|runecoins?|solomons?|reset|double xp|dxp|dxpw|warbands|vis wax rotation) /; // daar houdt tick. niets van bij
+const NOGO = / (treasure hunter|yak track|hero pass|battle pass|premier|membership|members|oddments?|mystery box|runecoins?|solomons?|reset|double xp|dxp|dxpw|warbands|vis wax rotation|reaper points?|bank space) /; // daar houdt tick. niets van bij
 const VERB = / (smithen|smeden|smith|craften|craft|koken|cook|kook|fletchen|fletch) /;
 export const nl = (n) => Math.round(n).toLocaleString('nl-NL');
 export const time = (h) => (h < 0.75 ? `${Math.max(5, Math.round(h * 12) * 5)} minuten` : Math.round(h * 2) === 2 ? '1 uur' : h < 10 ? `${(Math.round(h * 2) / 2).toLocaleString('nl-NL')} uur` : `${nl(h)} uur`);
@@ -176,7 +177,9 @@ export function mindOf(d, me, price) {
   };
   Object.assign(A, moreAnswers({ moneyOf: (x) => moneyKey(x, me.levels), K, d, me, lv, price, time, gp, nl, num, few, and, cap, iRow, qRow, goalStyle: () => K.style }));
   const more = appAnswers({ base: A, K, X, d, me, lv, price, time, gp, nl, num, few, and, cap, iRow, qRow });
-  for (const [k, f] of Object.entries(more.A)) more.A[k] = (...x) => { const r = f(...x); if (r) r.by = k; return r; };
+  const kit = kitAnswers({ base: A, K, me, lv, price, time, gp, num, few, qRow, bRow, iRow, reach: (s, l) => A.reach(s, l) });
+  for (const [k, f] of Object.entries(kit.A)) kit.A[k] = (...x) => { const r = f(...x); if (r) r.by = k; return r; };
+  for (const [k, f] of Object.entries(more.A)) more.A[k] = (...x) => { const r = f(...x); if (r) { r.by = k; if (k === 'abil') r.subj = norm(x[0]); if (k === 'furniture') r.subj = norm(x[0].f.t[x[0].i ?? 0].n); } return r; };
   for (const [k, f] of Object.entries(A)) A[k] = (...x) => { const r = f(...x); if (r) r.by = k; return r; }; // welk soort antwoord het is, voor de tests
   const order = new Map((me.route || []).map((n, i) => [n, i])), pos = (n) => (order.has(n) ? order.get(n) : 999);
   const at0 = (x) => Object.values(K.gear(K.style)?.at || {}).some((y) => y?.n === x.gear.n);
@@ -195,7 +198,7 @@ export function mindOf(d, me, price) {
     const { w, skill: s, thing, num: n, amount } = u, e = thing[0], short = u.t.split(' ').length < 6;
     if (w.why && !u.ents.length && c?.why) return { t: 'Daarom', p: [c.why], net: c.net, fan: c.fan, next: c.next?.filter((x) => x !== 'Waarom?'), keep: true };
     if (w.why && !u.ents.length && c?.ent) { Object.assign(u, { ents: [c.ent], thing: c.ent.t === 'skill' ? [] : [c.ent], skill: c.ent.t === 'skill' ? c.ent.id : null }); return pick(u, null); }
-    if (!(short && !u.ents.length && c?.ent && / (die|dat|hem|het|deze|it|that|him) /.test(` ${u.t} `))) { const x = more.route(u, c); if (x) return x; }
+    if (!(short && !u.ents.length && c?.ent && / (die|dat|hem|het|deze|it|that|him) /.test(` ${u.t} `))) { const y = kit.route(u); if (y) return y.none ? null : y; const x = more.route(u, c); if (x) return x; }
     if (w.small) return / (ai|chatgpt|claude|gemini|robot|bot|gemaakt|made you) /.test(` ${u.t} `) ? { t: 'Nee, ik ben geen AI', p: ['Ik reken alles uit met wat ik van de game en jouw account weet. Daarom kan ik ook uitleggen waarom.'], next: ['Wat moet ik nu doen?', 'Wat kun je?'] } : { t: 'Prima, en ik heb al wat voor je klaarstaan', p: [`${spot(K, me)[0]?.t || 'Vraag maar raak'}.`], next: [spot(K, me)[0]?.ask, 'Wat moet ik nu doen?'].filter(Boolean) };
     const tt = ` ${u.t} `, best = u.ents.filter((x) => !x.guess), strongQB = best.some((x) => x.t === 'boss' || x.t === 'quest'), ar = areaOf(u.t);
     if (/ (zet|voeg|maak|add|set) /.test(tt) && w.goal) { if (s && num1(n)) return A.addGoal({ type: 'skill', skill: s, level: Math.min(n.at(-1), skillMax('rs3', s)) }); if (e?.t === 'quest') return A.addGoal({ type: 'quest', title: e.id }); return A.page(['', 'Welke goal?', 'Zeg bijvoorbeeld "zet Necromancy 90 als goal". Je kunt hem ook op de Goals-pagina maken.', 'goals', 'Goals']); }
@@ -315,20 +318,23 @@ export function mindOf(d, me, price) {
 
   // Vraag erin, antwoord eruit. think(goal) mag van buiten komen (dan kun je het nadenken laten zien), anders rekent hij het hier meteen uit.
   function open(text, c = null) {
-    const u = understand(X, text); let a = pick(u, c);
+    let u = understand(X, text), a = null;
+    // Een vervolgvraag wordt eerst een hele vraag met wat je net vroeg; alleen als dat hetzelfde soort antwoord geeft, telt hij
+    if (c?.t0) for (const [q, how] of followUps(u.t, c, [norm(c.subj || '')].filter(Boolean))) { const v = understand(X, q), z = pick(v, null); if (z && !z.miss && (how === 'any' || z.by === c.by)) { u = v; a = z; break; } }
+    a ||= pick(u, c);
     // Een clue plak je er gewoon in; een korte vraag die toevallig past telt niet
     if ((!a || / clue /.test(` ${u.t} `) || (u.ents.every((e) => e.guess) && u.t.split(' ').length > 5 && !text.includes('?'))) && d.clues) { const q = text.replace(/^.*?\bclue\b\s*:?\s*/i, '').trim(), l = q.length > 7 ? searchClues(d.clues, q) : []; if (l.length && l.length < 12) a = A.clue(l); }
     if (!a) { const g = suggest(text, 4); return { u, a: { t: 'Daar kom ik niet uit', p: ['Ik weet alles van je account, quests, bosses, skills, items, gear en geld, maar deze vraag snap ik niet. Bedoel je een van deze?'], miss: true, link: { to: ['wiki'], q: text, label: 'Zoek op de wiki' }, next: g.length ? g : ['Wat moet ik nu doen?', 'Wat valt je op?', 'Wat kun je?'] } }; }
-    return { u, a, search: a.goal ? T.search(a.goal) : null };
+    return { u, a, first: wikiFirst(u, a), search: a.goal ? T.search(a.goal) : null };
   }
   function close({ u, a, search }) {
     const r = search?.best || null, v = (f) => (typeof f === 'function' ? f(r || { steps: [], hours: 0 }) : f);
     if (search && !r?.steps.length) return { t: 'Daar heb je alles al voor', p: ['Er is niets meer dat je eerst moet doen.'], rows: [], net: [], fan: [], next: ['Wat moet ik nu doen?'], ctx: null };
     const steps = r ? r.steps : [], rows = r && !a.keepRows ? steps.map(stepRow) : a.rows || [], net = a.net || (r ? steps.map((x) => stepRow(x).key) : []);
     if (a.end) { rows.push({ ...bRow(a.end, a.end.gear.weapon ? `Dan kun je erheen, met een tier ${a.end.gear.weapon} weapon` : 'Dan kun je erheen'), end: true }); net.push(`b:${a.end.key}`); }
-    const out = { t: v(a.t), p: (v(a.p) || []).map((x) => String(x || '').trim()).filter(Boolean), rows, facts: a.facts?.length ? a.facts : null, guide: a.guide || null, add: a.add || null, net, fan: a.fan || [], next: [...new Set(a.next || [])].filter((x) => norm(x) !== norm(u.text)).slice(0, 4), tries: search && steps.length > 2 ? search.tries : 0, hours: r?.hours ?? null, miss: !!a.miss, link: null, by: a.miss ? 'miss' : a.by || null };
+    const out = { t: v(a.t), p: (v(a.p) || []).map((x) => String(x || '').trim()).filter(Boolean), rows, facts: a.facts?.length ? a.facts : null, guide: a.guide || null, add: a.add || null, net, fan: a.fan || [], next: [...new Set(a.next || [])].filter((x) => norm(x) !== norm(u.text)).slice(0, 4), tries: search && steps.length > 2 ? search.tries : 0, hours: r?.hours ?? null, miss: !!a.miss, all: !!a.all, page: a.page || null, link: null, by: a.miss ? 'miss' : a.by || null };
     const e = u.thing[0] || (u.skill ? { t: 'skill', id: u.skill } : null); out.link = a.link || (e?.t === 'boss' ? { to: ['bosses', e.id], label: 'Boss prep' } : e?.t === 'quest' ? { to: ['quests', e.id], label: 'Quest' } : e?.t === 'skill' ? { to: ['skills', e.id], label: `${e.id} guide` } : e?.t === 'item' ? { to: ['wiki', K.items.get(e.id).n], label: 'Wiki' } : u.w.gear || u.w.spend ? { to: ['gear'], label: 'Gear' } : u.w.pvm ? { to: ['bosses'], label: 'Boss ladder' } : u.w.quest ? { to: ['quests'], label: 'Quests' } : u.w.money ? { to: ['money'], label: 'Money making' } : u.w.ach ? { to: ['diaries'], label: 'Achievements' } : null);
-    if (a.keep) { out.ctx = null; return out; } out.ctx = { why: v(a.why) || null, steps, net: out.net, fan: out.fan, next: out.next, kind: e?.t || 'los', ent: e, w: u.w, num: u.num, q: u.text, t0: u.t, rows: rows.slice(0, 8) }; return out;
+    if (a.keep) { out.ctx = null; return out; } out.ctx = { why: v(a.why) || null, steps, net: out.net, fan: out.fan, next: out.next, kind: e?.t || 'los', ent: e, w: u.w, num: u.num, q: u.text, t0: u.t, rows: rows.slice(0, 8), by: a.by || null, subj: a.subj || null }; return out;
   }
   const ask = (text, c, ms = 60) => { const o = open(text, c); if (o.search) o.search.step(ms); return close(o); };
 

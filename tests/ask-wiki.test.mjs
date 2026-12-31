@@ -1,0 +1,50 @@
+// De wiki-lezer van Ask tick.: de goede pagina, het goede stuk, en eerlijk zijn als er niets past.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Window } from 'happy-dom';
+import { readWiki, query, guesses, rank } from '../web/src/lib/mind/read.js';
+import { followUps } from '../web/src/lib/mind/kit.js';
+import { world } from './ask-world.mjs';
+
+const P = {
+  Bond: '<table class="rsw-infobox"><tr><th>Release</th><td>25 September 2013</td></tr><tr><th>Buy limit</th><td>150</td></tr></table><p>A <b>bond</b> is an item you can trade for membership. Players buy it on the Grand Exchange.</p><h2>Redeeming</h2><p>One bond gives 14 days of membership. It can also be used for other things:</p><ul><li>A bigger bank for your account</li><li>RuneCoins for the store</li></ul><h2>Update history</h2><p>This text about days of membership in 2016 must stay out.</p>',
+  'Bond (video)': '<p>A video about a bond.</p>', 'Evil tree': '<p>An evil tree is an event for Woodcutting and Firemaking.</p>', 'Shooting star': '<p>A shooting star is an event for Mining.</p>',
+  Food: '<p>Food heals your life points.</p><h2>Best food</h2><table><tr><th>Food</th><th>Heals</th></tr><tr><td>Rocktail</td><td>2300</td></tr><tr><td>Sailfish</td><td>2400</td></tr></table>',
+  Plasm: '<p>Plasm may refer to:</p><ul><li>One kind of plasm item</li></ul>', 'Greater plasm': '<p>Greater plasm is made in a ritual with a lot of plasm.</p>',
+};
+const io = { titles: async (l) => l.filter((x) => P[x]).map((x) => ({ title: x, from: x })), search: async (s) => Object.keys(P).filter((t) => t.toLowerCase().split(' ').some((w) => s.includes(w))).map((title) => ({ title, snippet: '' })), page: async (t) => { const w = new Window(); w.document.body.innerHTML = P[t]; return { title: t, root: w.document.body }; } };
+const ask = (q, o) => readWiki(q, io, o);
+
+test('wiki-lezer: Nederlandse vraag, goede pagina en goed stuk', async () => {
+  const r = await ask('hoeveel dagen membership geeft een bond'); assert.equal(r.title, 'Bond'); assert.equal(r.sec, 'Redeeming'); assert.match(r.p[0], /14 days/); assert.doesNotMatch(JSON.stringify(r), /must stay out/);
+  assert.deepEqual((await ask('wanneer is een bond uitgekomen')).facts, [['Release', '25 September 2013']]);
+  const f = await ask('beste food'); assert.equal(f.rows[1].t, 'Sailfish'); assert.match(f.rows[1].s, /Heals: 2400/);
+});
+test('wiki-lezer: twee dingen vergelijken, een kopje openen en doorvragen', async () => {
+  const v = await ask('wat is het verschil tussen een evil tree en een shooting star'); assert.deepEqual(v.two, ['Evil tree', 'Shooting star']); assert.equal(v.rows.length, 2);
+  assert.equal((await ask('x', { page: 'Bond', want: 'redeeming' })).sec, 'Redeeming');
+  assert.equal((await ask('hoeveel dagen membership geeft dat', { subject: 'Bond' })).title, 'Bond');
+});
+test('wiki-lezer: een doorverwijspagina is geen antwoord, en onzin geeft niets', async () => { assert.equal((await ask('greater plasm')).title, 'Greater plasm'); assert.equal(await ask('qwerty zxcv'), null); });
+test('wiki-lezer: afkortingen en lidwoorden blijven goed staan', () => {
+  assert.ok(guesses('hoe werkt double xp').includes('Double XP')); assert.ok(guesses('wat doet de ring of luck').includes('Ring of luck')); assert.deepEqual(query('hoe werkt vis wax').topic, ['vis', 'wax']);
+  assert.equal(rank(query('bond'), [{ title: 'Bond (video)', rank: 0 }, { title: 'Bond', rank: 1 }])[0].title, 'Bond');
+});
+test('doorvragen: de vorige vraag wordt aangevuld', () => {
+  assert.equal(followUps('en voor melee', { t0: 'welke abilities voor necromancy' })[0][0], 'welke abilities voor melee');
+  assert.equal(followUps('en deze week', { t0: 'welke quests heb ik vandaag gehaald' })[0][0], 'welke quests heb ik deze week gehaald');
+  const M = world(), go = (...l) => { let c = null, r; for (const q of l) { r = M.ask(q, c, 1); c = r.ctx || c; } return r; };
+  assert.equal(go('welke abilities moet ik gebruiken voor necromancy', 'en voor melee?').t, M.ask('welke abilities moet ik gebruiken voor melee').t);
+  assert.equal(go('wat doet death skulls', 'en living death?', 'wanneer druk ik die?').t, 'Living Death');
+  assert.equal(go('hoe bouw ik een portal nexus', 'en een fairy ring?').by, 'furniture');
+});
+test('meenemen, perks en voorwaarden', () => {
+  const M = world(), by = (q) => M.ask(q, null, 1).by;
+  for (const [q, b] of [['beste food', 'food'], ['beste familiar voor slayer', 'familiar'], ['welke perks voor melee', 'perks'], ['welke perks op mijn pickaxe', 'toolPerks'], ['welke aura moet ik', 'auras'], ['plan mijn avond', 'evening'], ['welke quests kan ik doen in 1 uur', 'questFit'], ['welke bosses droppen iets boven 10m', 'dropsAbove'], ['beste manier om charms te krijgen', 'miss']]) assert.equal(by(q), b, q);
+  const e = M.ask('plan mijn avond').rows.map((x) => x.tag); assert.ok(e.every((x) => /^\d\d:\d\d$/.test(x))); assert.equal(e.length, new Set(e).size);
+});
+test('uitleg over de game komt eerst van de wiki, vragen over je account niet', () => {
+  const M = world(), first = (q) => M.open(q, null).first;
+  for (const q of ['wie is zaros', 'hoe werkt player owned farm', 'hoe werkt archaeology guild']) { const o = M.open(q, null); assert.ok(o.first || o.a.miss, q); }
+  for (const q of ['hoe train ik necromancy', 'wat kost vis wax', 'hoe werkt slayer', 'wat moet ik nu doen', 'kan ik nex aan', 'wat doet death skulls']) assert.ok(!first(q), q);
+});

@@ -3,6 +3,12 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.54.0', title: 'Ask tick. kent de hele app', items: [
+    { icon: 'star', text: 'Vraag "welke skills moet ik gebruiken voor necromancy" en je krijgt je action bar op volgorde, met wat je zelf drukt. Elke ability heeft uitleg.', to: '#/ask' },
+    { icon: 'spark', text: 'Ask tick. kent nu elke pagina: je huis, Invention, Archaeology, Slayer-taken, titles, pets, flips, je laatste sessie en hoeveel XP je vandaag haalde.', to: '#/ask' },
+    { icon: 'info', text: 'Je kunt ook vragen hoe tick. zelf werkt, zoals "waar zet ik muziek uit", of wat een woord uit de game betekent.', to: '#/ask' },
+    { icon: 'check', text: 'Tikfouten, omgedraaide letters en "hey, weet jij ..." ervoor maken bijna niets meer uit.', to: '#/ask' },
+  ] },
   { v: '0.53.3', title: 'Vraag het op jouw manier', items: [
     { icon: 'spark', text: 'Ask tick. begrijpt veel meer gewone zinnen, zoals "raad me een quest aan", "ik ga steeds dood bij kerapac" of "wat vind je van mijn account".', to: '#/ask' },
     { icon: 'star', text: 'Vraag naar je goals en je ziet ze allemaal, ook een vermogen, een item om te kopen of je eigen plan.', to: '#/ask' },

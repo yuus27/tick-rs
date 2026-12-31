@@ -41,7 +41,8 @@ export const RS3_BOSSES = [
   boss('zilyana', 'Commander Zilyana', 596, 60000, { t: 1, req: { Agility: 70 }, kc: 40, noBoost: 1, ...GWD }),
   boss('kree', "Kree'arra", 580, 75000, { t: 1, req: { Ranged: 70 }, kc: 40, imm: ['Melee'], ...GWD, ...BOULDER }),
   boss('kril', "K'ril Tsutsaroth", 650, 55000, { t: 1, req: { Constitution: 70 }, kc: 40, ...GWD, ...BOULDER }),
-  boss('glacor', 'Arch-Glacor', 7000, 65000, { t: 1, ev: false, ...EGWD }),
+  // De unieke drops krijg je alleen met alle vijf mechanics aan
+  boss('glacor', 'Arch-Glacor', 7000, 65000, { t: 1, ev: false, grp: [...NORMAL, 'Normal mode (5 mechs.)'], ...EGWD }),
   // Mid tier
   boss('jad', 'TzTok-Jad', 702, 40000, { t: 2, s: 'Jad', solo: 1, ...at(4607, 5130, 'de TzHaar Fight Cave', '', { mapId: 12 }) }),
   boss('qbd', 'Queen Black Dragon', 900, 100000, { t: 2, req: { Summoning: 60 }, solo: 1, ...at(2993, 3238, 'de Grotworm Lair', 'Ga helemaal naar de onderste verdieping') }),

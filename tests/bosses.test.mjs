@@ -14,7 +14,7 @@ test('drops: kans, juiste versie en onbekende kansen', () => {
   assert.equal(dropChance('Varies'), null);
   const d = (n, r, from, lo = 1, hi = lo) => ({ item_name: n, drop_json: JSON.stringify({ 'Dropped item': n, Rarity: r, 'Dropped from': from, 'Quantity Low': lo, 'Quantity High': hi, Rolls: 2 }) });
   const c = compactBossDrops([d('Munt', 'Always', 'X#Normal', 10, 20), d('Helm', '1/100', 'X#Hard Mode'), d('Kap', 'Varies', 'X'), d('undefined', '1/5', 'X')], ['', 'Normal']);
-  assert.deepEqual(c, { drops: [{ n: 'Munt', p: 1, q: 30, lo: 10, hi: 20 }], unknown: 1 });
+  assert.deepEqual(c, { drops: [{ n: 'Munt', p: 1, q: 30, lo: 10, hi: 20 }], unknown: 1, vary: ['Kap'] });
   assert.equal(bossValue({}, c, () => 2).ev, 60);
   assert.equal(bossValue({ ev: false }, c, () => 2).ev, null);
   assert.equal(bossValue({}, c, () => null).ev, null);

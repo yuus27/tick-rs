@@ -8,6 +8,9 @@ import { href, navigate } from '../lib/router.js';
 import { mapHref } from '../lib/map.js';
 import { nl } from '../lib/format.js';
 import { Empty, ErrorBox, SkillIcon } from '../components/ui.jsx';
+import { loadGuide } from '../lib/questguide.js';
+import { useAsync } from '../lib/api.js';
+import { Tok, Notes, Chat } from '../components/v3/QuestBits.jsx';
 import MindNet from '../components/v3/MindNet.jsx';
 
 const hideImg = (e) => { e.currentTarget.style.visibility = 'hidden'; };
@@ -24,7 +27,24 @@ function Pic({ k, mind }) {
 }
 function Rows({ rows, mind, ask }) {
   const [all, setAll] = useState(false), cut = rows.length > 7 ? 5 : 99;
-  return <><ol>{rows.slice(0, all ? 999 : cut).map((x, i) => <li key={i} className={x.end ? 'end' : ''}><Pic k={x.key} mind={mind} /><button type="button" disabled={!x.ask && !x.map} onClick={() => (x.map ? navigate(mapHref(x.map)) : ask(x.ask))}><b>{x.t}</b><span>{x.s}</span></button>{x.tag && <em>{x.tag}</em>}</li>)}</ol>{!all && cut < rows.length && <button type="button" className="btn" onClick={() => setAll(true)}>Toon alle {rows.length}</button>}</>;
+  return <><ol>{rows.slice(0, all ? 999 : cut).map((x, i) => <li key={i} className={`${x.end ? 'end' : ''} ${x.key ? '' : 'nk'}`}>{x.key && <Pic k={x.key} mind={mind} />}<button type="button" disabled={!x.ask && !x.map} onClick={() => (x.map ? navigate(mapHref(x.map)) : ask(x.ask))}><b>{x.t}</b><span>{x.s}</span></button>{x.tag && <em>{x.tag}</em>}</li>)}</ol>{!all && cut < rows.length && <button type="button" className="btn" onClick={() => setAll(true)}>Toon alle {rows.length}</button>}</>;
+}
+// De stappen van een quest, uit dezelfde quick guide als de quest helper
+function Guide({ title }) {
+  const g = useAsync(() => loadGuide(title), [title]), [all, setAll] = useState(false), d = g.data?.g.details, steps = g.data?.steps || [];
+  if (g.loading) return <p className="sm">Stappen laden</p>;
+  if (g.error || !steps.length) return <p className="sm">Van deze quest vind ik geen losse stappen. Open de quest voor de volledige guide.</p>;
+  return <div className="mind-gd">
+    {d.items.length > 0 && <p><b>Pak mee</b> {d.items.map((r, i) => <span key={i}><Tok t={r.tok} plain /></span>)}</p>}
+    {d.start?.length > 0 && <p><b>Begin hier</b> <Tok t={d.start} /></p>}
+    <ol className="st">{steps.slice(0, all ? 999 : 6).map((s, i) => <li key={s.id}><i>{i + 1}</i><div><Tok t={s.t} /><Notes list={s.notes} /><Chat list={s.chat} compact /></div></li>)}</ol>
+    {!all && steps.length > 6 && <button type="button" className="btn" onClick={() => setAll(true)}>Toon alle {steps.length} stappen</button>}
+  </div>;
+}
+function AddGoal({ x }) {
+  const { goals, update, toast, player } = useApp(), has = (goals || []).some((g) => g.game === 'rs3' && !g.doneAt && g.type === x.type && (x.type === 'quest' ? g.title === x.title : g.skill === x.skill && g.level >= x.level));
+  const add = () => { update('goals', (l) => [...(l || []), { id: Date.now().toString(36), type: x.type, game: 'rs3', createdAt: Date.now(), ...(x.type === 'quest' ? { title: x.title } : { skill: x.skill, level: x.level, startXp: player.data?.skills?.find((s) => s.name === x.skill)?.xp ?? 0 }) }]); toast(`${x.type === 'quest' ? x.title : `${x.skill} ${x.level}`} staat bij je Goals`, 'ok'); };
+  return <button type="button" className="btn primary" onClick={add} disabled={has}>{has ? 'Staat bij je goals' : 'Zet bij mijn goals'}</button>;
 }
 // Het antwoord verschijnt woord voor woord; wie minder beweging wil, ziet het meteen
 function Words({ text, on, end }) {
@@ -41,6 +61,8 @@ function Turn({ x, mind, ask, fresh }) {
       {step > r.p.length && <div className="rest">
         {r.tries > 0 && <p className="sm">{nl(r.tries)} volgordes doorgerekend. Dit is de snelste die ik vond.</p>}
         {r.facts && <dl>{r.facts.map(([n, l, w]) => <div key={l}><dt>{nl(n)}</dt><dd><b>{l}</b>{w}</dd></div>)}</dl>}
+        {r.add && <AddGoal x={r.add} />}
+        {r.guide && <Guide title={r.guide} />}
         {r.rows.length > 0 && <Rows rows={r.rows} mind={mind} ask={ask} />}
         <div className="nx">{r.link && <a className="btn primary" href={linkTo(r.link)}>{r.link.q ? r.link.label : `Open ${r.link.label}`}</a>}{r.next.map((n) => <button key={n} type="button" className="btn" onClick={() => ask(n)}>{n}</button>)}</div>
       </div>}

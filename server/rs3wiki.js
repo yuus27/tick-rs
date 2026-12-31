@@ -316,9 +316,9 @@ export function dropChance(r) {
   if (!m || !Number(m[2])) return null;
   return Math.min(1, Number(m[1]) / Number(m[2]));
 }
-// Droptabel van één boss: [{ n: item, p: kans per rol, q: gemiddelde hoeveelheid × rollen, lo, hi }] en hoeveel rijen geen kans hebben
+// Droptabel van één boss: [{ n: item, p: kans per rol, q: gemiddelde hoeveelheid × rollen, lo, hi }] hoeveel rijen geen kans hebben, en hoe die items heten (vary)
 export function compactBossDrops(rows, groups) {
-  const by = new Map();
+  const by = new Map(), vary = new Set();
   let unknown = 0;
   for (const r of rows) {
     const d = parse(r.drop_json);
@@ -326,13 +326,13 @@ export function compactBossDrops(rows, groups) {
     if (!d || !n || n === 'undefined') continue;
     if (!groups.includes(String(d['Dropped from'] || '').split('#')[1] || '')) continue;
     const p = dropChance(d.Rarity);
-    if (p == null) { unknown++; continue; }
+    if (p == null) { unknown++; vary.add(n); continue; }
     const lo = num(d['Quantity Low']) || 1, hi = num(d['Quantity High']) || lo, rolls = num(d.Rolls) || 1;
     const k = `${n}|${p}`;
     const cur = by.get(k);
     if (cur) { cur.q += ((lo + hi) / 2) * rolls; cur.lo = Math.min(cur.lo, lo); cur.hi = Math.max(cur.hi, hi); } else by.set(k, { n, p, q: ((lo + hi) / 2) * rolls, lo, hi });
   }
-  return { drops: [...by.values()], unknown };
+  return { drops: [...by.values()], unknown, vary: [...vary] };
 }
 
 // Sommige pagina's hebben meer adviesblokken in tabbladen (Story mode, Duo, Solo, Hard mode). tick. gaat uit van jou alleen in de gewone modus.
@@ -613,7 +613,7 @@ export function setupRs3Wiki({ app, wrap, UpstreamError, api, dataDir, root = nu
   };
 
   // Versie per dataset: verandert de vorm, dan begint de cache opnieuw (clues v2: paginanaam en kaartplaatje erbij)
-  const VERSION = { ach: 2, quests: 2, clues: 2, bosses: 2, prep: 3, gear: 3 };
+  const VERSION = { ach: 2, quests: 2, clues: 2, bosses: 3, prep: 3, gear: 3 };
   // Updates verouderen snel: na een uur eerst ophalen, en alleen bij een storing de oude tonen
   const FRESH = { updates: 3600e3 };
   const file = (name) => path.join(dir, `rs3-${name}${VERSION[name] ? `-v${VERSION[name]}` : ''}.json`);

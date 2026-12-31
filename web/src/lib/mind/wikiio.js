@@ -1,4 +1,5 @@
 // Wat de wiki-lezer nodig heeft om bij de RuneScape Wiki te komen: titels opzoeken, zoeken en een pagina openen.
+import { curGame } from '../games.js';
 import { wikiApi } from '../api.js';
 import { fullSearch } from '../wiki.js';
 import { readWiki } from './read.js';
@@ -6,7 +7,7 @@ import { readWiki } from './read.js';
 // Een haperende verbinding krijgt een tweede kans
 const call = async (...a) => { try { return await wikiApi(...a); } catch { await new Promise((r) => { setTimeout(r, 500); }); return wikiApi(...a); } };
 const pages = new Map(); // de laatste paar pagina's blijven klaarliggen, zodat doorvragen meteen antwoord geeft
-export const wikiIo = (game = 'rs3') => ({
+export const wikiIo = (game = curGame()) => ({
   async titles(all) {
     // De server neemt maximaal 600 tekens aan
     const list = []; let size = 0; for (const x of all) { size += x.length + 1; if (size > 560) break; list.push(x); }

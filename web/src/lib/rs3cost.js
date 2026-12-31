@@ -1,8 +1,11 @@
 // Rekenwerk voor RS3: wat recepten, uitrusting en ontmantelen kosten, met GE-prijzen uit het prijsboek.
 // Puur rekenwerk (geen React), zodat het los te testen is.
 import { getJSON } from './api.js';
+import { curGame } from './games.js';
 
 export const rs3Data = (name) => getJSON(`/api/rs3/data/${name}`, 6 * 3600e3);
+// Dezelfde soort dataset voor de game die openstaat
+export const gameData = (name, game = curGame()) => getJSON(`/api/${game}/data/${name}`, 6 * 3600e3);
 
 const norm = (s) => String(s || '').toLowerCase().replace(/[’`]/g, "'").trim();
 // GE-prijs van een item (null = niet op de GE)

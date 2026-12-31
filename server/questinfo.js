@@ -1,5 +1,5 @@
 // Quest helper: per wiki-pagina uit een quest guide de plek, het plaatje, het soort (NPC, item, monster, plek) en bij monsters hun kracht.
-//  /api/rs3/questinfo?pages=A|B   (hooguit 50 pagina's per keer)
+//  /api/rs3/questinfo?pages=A|B en /api/osrs/questinfo   (hooguit 50 pagina's per keer)
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { compactMonster } from './rs3wiki.js';
@@ -23,8 +23,29 @@ export function spots(rows) {
   return out;
 }
 
-export function setupQuestInfo({ app, wrap, UpstreamError, fetchCached, api, dataDir }) {
-  const file = path.join(dataDir, 'wikicache', 'rs3-questinfo.json');
+// De OSRS-wiki heeft geen lijst met coördinaten. Daar staan de plekken en de kracht van monsters in de wikitekst van de pagina zelf.
+const field = (box, name) => [...box.matchAll(new RegExp(`\\|\\s*${name}\\d*\\s*=([^\\n]*)`, 'gi'))].map((m) => m[1].trim()).filter(Boolean);
+const nums = (l) => l.flatMap((s) => [...s.replace(/\[\[|\]\]/g, '').matchAll(/\d[\d,]*/g)].map((m) => Number(m[0].replace(/,/g, ''))));
+export function readOsrsPage(title, text) {
+  const w = String(text || ''), kind = w.match(/\{\{\s*Infobox (Monster|NPC|Item|Scenery|Location)\b/i)?.[1].toLowerCase() || null, rows = [];
+  for (const m of w.matchAll(/\{\{\s*(?:Map|ObjectLocLine|LocLine|NPCLocLine|Maplink)\b([\s\S]*?)\}\}/gi)) {
+    const b = m[1], g = (n) => b.match(new RegExp(`\\b${n}\\s*[=:]\\s*(-?\\d+)`, 'i'))?.[1], plane = g('plane') || 0, mapid = g('mapID') ?? -1, many = [...b.matchAll(/\bx\s*[:=]\s*(\d+)\s*[|,]\s*y\s*[:=]\s*(\d+)/gi)];
+    if (many.length) { for (const [, x, y] of many) rows.push({ x, y, plane, mapid }); continue; }
+    if (g('x') && g('y')) { rows.push({ x: g('x'), y: g('y'), plane, mapid }); continue; }
+    // Een omtrek (polygon): het midden ervan
+    const poly = [...b.matchAll(/\b(\d{4})\s*[:,]\s*(\d{4,5})\b/g)].map((q) => [Number(q[1]), Number(q[2])]);
+    if (poly.length) { const mid = (i) => Math.round((Math.min(...poly.map((q) => q[i])) + Math.max(...poly.map((q) => q[i]))) / 2); rows.push({ x: mid(0), y: mid(1), plane, mapid }); }
+  }
+  const k = { monster: 'mon', npc: 'npc', item: 'item', scenery: 'obj', location: 'loc' }[kind] || null, out = { n: title, k, at: k === 'item' ? [] : spots(rows) }, box = k === 'mon' || /\{\{\s*Infobox Monster\b/i.test(w) ? w.slice(w.search(/\{\{\s*Infobox Monster\b/i)) : '';
+  if (box) {
+    const b = box.slice(0, box.search(/\n\}\}/) + 1 || 3000), st = field(b, 'attack style').join(' ').toLowerCase(), at = [/melee|stab|slash|crush/.test(st) && 'melee', /rang/.test(st) && 'ranged', /magic/.test(st) && 'magic'].filter(Boolean), hit = Math.max(0, ...nums(field(b, 'max hit'))), weak = [...new Set(field(b, 'elementalweaknesstype').map((x) => x.replace(/\W/g, '').toLowerCase()).filter((x) => x && x !== 'none'))];
+    out.m = { lv: [...new Set(nums(field(b, 'combat')).filter(Boolean))].sort((x, y) => x - y), ...(at.length ? { at } : {}), ...(hit ? { hit } : {}), ...(weak.length ? { weak } : {}) };
+  }
+  return out;
+}
+
+export function setupQuestInfo({ app, wrap, UpstreamError, fetchCached, api, dataDir, game = 'rs3' }) {
+  const file = path.join(dataDir, 'wikicache', `${game}-questinfo.json`);
   let mem = null, timer = null;
   const load = async () => {
     if (mem) return mem;
@@ -44,12 +65,15 @@ export function setupQuestInfo({ app, wrap, UpstreamError, fetchCached, api, dat
   };
 
   async function fresh(names) {
-    const q = await get({ action: 'query', titles: names.join('|'), redirects: '1', prop: 'pageimages', piprop: 'original|name', pilimit: '50' });
+    const q = await get({ action: 'query', titles: names.join('|'), redirects: '1', prop: game === 'rs3' ? 'pageimages' : 'pageimages|revisions', piprop: 'original|name', pilimit: '50', ...(game === 'rs3' ? {} : { rvprop: 'content', rvslots: 'main' }) });
     const step = new Map([...(q?.query?.normalized || []), ...(q?.query?.redirects || [])].map((r) => [r.from, r.to]));
     const real = (t) => { let x = t; for (let i = 0; i < 4 && step.has(x); i++) x = step.get(x); return x; };
     const page = new Map((q?.query?.pages || []).filter((p) => !p.missing && !p.invalid).map((p) => [p.title, p]));
     const titles = [...page.keys()], out = {};
-    if (titles.length) {
+    if (game !== 'rs3') {
+      const img = (p) => { const f = p.pageimage?.replace(/_/g, ' '); return !f || / chathead\./i.test(f) ? { im: `${p.title}.png` } : { im: f, w: p.original?.width, h: p.original?.height }; };
+      for (const t of titles) { const p = page.get(t); out[t] = { ...readOsrsPage(t, p.revisions?.[0]?.slots?.main?.content), ...(p.pageimage ? img(p) : {}) }; }
+    } else if (titles.length) {
       const heads = titles.filter((t) => /_chathead\.\w+$/i.test(page.get(t).pageimage || ''));
       const [pts, full, ...kinds] = await Promise.all([
         bucket('coordinates', "'page_name','x','y','plane','mapid'", titles),
@@ -72,7 +96,7 @@ export function setupQuestInfo({ app, wrap, UpstreamError, fetchCached, api, dat
     save();
   }
 
-  app.get('/api/rs3/questinfo', wrap(async (req, res) => {
+  app.get(`/api/${game}/questinfo`, wrap(async (req, res) => {
     const names = [...new Set(String(req.query.pages || '').split('|').map((s) => cap(s.trim())).filter((s) => s && s.length <= 160 && !/[<>[\]{}#\n]/.test(s)))].slice(0, 50);
     if (!names.length) throw new UpstreamError(400, 'Geen pagina\'s');
     const m = await load(), now = Date.now();

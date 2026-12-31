@@ -1,9 +1,10 @@
 // Money making en Wealth in het nieuwe ontwerp (RS3). Puur rekenwerk.
+import { curGame } from './games.js';
 const M = 1e6, STEPS = [1, 2.5, 5, 10, 25, 50, 100, 250, 500, 1000, 2147, 5000, 10000, 25000, 50000, 100000].map((x) => x * M);
 
 // Waar werk je naartoe? Je eigen GP-goals eerst, anders ronde bedragen.
 export function gpMarks(total, goals = []) {
-  const own = goals.filter((g) => g.game === 'rs3' && g.type === 'gp' && !g.doneAt && g.amount > total).map((g) => g.amount).sort((a, b) => a - b);
+  const own = goals.filter((g) => g.game === curGame() && g.type === 'gp' && !g.doneAt && g.amount > total).map((g) => g.amount).sort((a, b) => a - b);
   const next = STEPS.filter((s) => s > total * 1.02);
   const first = own[0] ?? next[0];
   if (first == null) return [];

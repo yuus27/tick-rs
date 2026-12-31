@@ -13,7 +13,7 @@ const day = (t) => new Date(t).toLocaleDateString('nl-NL', { weekday: 'long', da
 // RS3 in het nieuwe ontwerp: het verhaal. OSRS en Legacy layout houden deze pagina.
 export default function Wrapped() {
   const { game, settings } = useApp();
-  return game === 'rs3' && isV3(settings) ? <Story /> : <Classic />;
+  return isV3(settings) ? <Story /> : <Classic />;
 }
 
 function Classic() {

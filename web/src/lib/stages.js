@@ -19,7 +19,7 @@ export function fine(skill, methods) {
   if (!st) return methods || [];
   return (methods || []).flatMap((m) => {
     const l = st[m.id];
-    if (!l) return [m];
+    if (!l || m.art) return [m];
     return l.map((x, i) => ({ ...m, ...x, id: `${m.id}:${x.from}`, base: m.id, to: l[i + 1]?.from ?? m.to, tip: skill === 'Mining' ? MINE : null }));
   });
 }
@@ -38,8 +38,25 @@ const BRING = {
   primal_h: [['Primal fruit pulp', 'Eén per keer'], ['Vial', 'Leeg, dus zonder water']],
   shards: [['Sharp shell shard', 'Om te verbranden']],
 };
+// OSRS: zelfde idee, met de spullen van Old School
+const PICK = [[61, 'Dragon'], [41, 'Rune'], [31, 'Adamant'], [21, 'Mithril'], [11, 'Black'], [6, 'Steel'], [1, 'Iron']];
+const BOX = [['Box trap', 'Neem er een paar extra mee']], KAR = [['Karambwan vessel', 'Hiermee vang je ze'], ['Raw karambwanji', 'Als aas']], HAMMER = [['Saw', 'Heb je altijd nodig'], ['Hammer', 'Heb je altijd nodig']], STAM = ['Stamina potion(4)', 'Dan kun je blijven rennen'];
+const BRING_OSRS = {
+  fly: [['Fly fishing rod', 'Hiermee vis je'], ['Feather', 'Eén per vis, neem er genoeg mee']], barb: [['Barbarian rod', 'Krijg je bij Otto'], ['Feather', 'Als aas']],
+  winter: [['Tinderbox', 'Voor de brazier'], ['Hammer', 'Om de brazier te repareren'], ['Knife', 'Fletch de roots voor meer punten']], glass: [['Glassblowing pipe', 'Hiermee blaas je'], ['Molten glass', 'Eén per keer']],
+  leather: [['Needle', 'Heb je altijd nodig'], ['Thread', 'Eén voor vijf stuks'], ['Leather', 'Eén per keer']], gems: [['Chisel', 'Heb je altijd nodig']], long: [['Knife', 'Heb je altijd nodig']], low: [['Knife', 'Heb je altijd nodig']],
+  arte: [['Lockpick', 'Eén per huis'], STAM], gold: [['Goldsmith gauntlets', 'Zonder deze is het half zo snel'], ['Ice gloves', 'Dan pak je de bars meteen'], STAM], lava: [['Binding necklace', 'Dan mislukt er niets'], STAM],
+  start: HAMMER, larder: HAMMER, mahog: HAMMER, homes: HAMMER, doors: HAMMER, razor: [['Noose wand', 'Hiermee vang je ze'], ['Ring of pursuit', 'Laat de sporen zien'], STAM], chins: BOX, jerboa: BOX, karam: KAR,
+};
+function bringOsrs(skill, level, m) {
+  const [need, name] = PICK.find(([n]) => (level || 1) >= n);
+  if (skill === 'Mining' && m.id !== 'quests') return [[`${name} pickaxe`, `De beste vanaf ${need} Mining`]];
+  if (skill === 'Woodcutting') return [[`${name} axe`, `De beste vanaf level ${need}`]];
+  return skill === 'Cooking' ? [] : BRING_OSRS[m.id] || [];
+}
 export function bring(skill, level, m) {
   if (!m) return [];
+  if (m.art) return bringOsrs(skill, level, m);
   const [need, name] = tier(level || 1);
   if (skill === 'Mining') return [[`${name} pickaxe`, `De beste vanaf ${need} Mining`], ...(m.gp?.type === 'profit' ? [[`${name} ore box`, 'Dan hoef je veel minder te banken']] : [])];
   if (skill === 'Woodcutting') return [[`${name} hatchet`, `De beste vanaf level ${need}`], ...(WOODBOX[m.title] ? [[WOODBOX[m.title], 'Bewaart je logs onderweg']] : [])];

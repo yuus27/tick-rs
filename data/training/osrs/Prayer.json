@@ -1,0 +1,120 @@
+{
+ "skill": "Prayer",
+ "checked": "2026-12-31",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "ghost",
+   "from": 1,
+   "to": 9,
+   "kind": "best",
+   "title": "The Restless Ghost",
+   "where": "Lumbridge",
+   "why": "Eén korte quest geeft 1.125 Prayer-XP. Dat is meteen level 9.",
+   "how": "Je hebt geen levels nodig.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Quest experience rewards"
+    }
+   ],
+   "art": [
+    "Bones detail.png",
+    "Lumbridge.png",
+    "Lumbridge"
+   ]
+  },
+  {
+   "id": "gilded",
+   "from": 9,
+   "to": 99,
+   "kind": "best",
+   "title": "Dragon bones op een gilded altar",
+   "where": "Een open huis in Rimmington, World 330",
+   "why": "Met beide burners aan krijg je 3,5 keer de XP van begraven. Je hebt zelf geen huis nodig.",
+   "how": "Koop noted bones, laat Phials ze uitpakken en gebruik ze op de altar van een ander.",
+   "effort": "gemiddeld",
+   "iron": false,
+   "xph": [
+    643000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Prayer training"
+    }
+   ],
+   "art": [
+    "Dragon bones detail.png",
+    "Rimmington.png",
+    "Rimmington"
+   ]
+  },
+  {
+   "id": "wine",
+   "from": 38,
+   "to": 99,
+   "kind": "afk",
+   "title": "Blessed bone shards en sunfire wine",
+   "where": "Ralos' Rise, Varlamore",
+   "why": "Rustiger dan de altar in je huis: breek je blessed bones automatisch en offer ze met wijn.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    286000,
+    438000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "req": {
+    "quests": [
+     "Children of the Sun"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Prayer training"
+    }
+   ],
+   "art": [
+    "Superior dragon bones detail.png",
+    "Civitas illa Fortis.png",
+    "Ralos' Rise"
+   ]
+  },
+  {
+   "id": "chaos",
+   "from": 9,
+   "to": 99,
+   "kind": "cheap",
+   "title": "Dragon bones bij de Chaos Temple",
+   "where": "Wilderness, level 38",
+   "why": "De helft van je bones blijft over, dus het kost de helft. Andere spelers kunnen je aanvallen: neem alleen mee wat je kwijt mag.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    860000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Prayer training"
+    }
+   ],
+   "art": [
+    "Dragon bones detail.png",
+    null,
+    null
+   ]
+  }
+ ]
+}

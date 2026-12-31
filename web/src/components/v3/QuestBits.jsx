@@ -1,4 +1,5 @@
 // Stukjes die de quest helper en het kleine venster delen
+import { curGame } from '../../lib/games.js';
 import { href } from '../../lib/router.js';
 import { wikiFile } from '../../lib/theme.js';
 import { stepText } from '../../lib/queststeps.js';
@@ -22,6 +23,6 @@ export function Notes({ list, plain }) {
     ? <div key={i} className="qh-warn"><Tok t={n.tok} plain={plain} /><Chat list={n.chat} compact /></div>
     : <div key={i} className={`qh-n ${n.d ? 'in' : ''}`}><Tok t={n.tok} plain={plain} /><Chat list={n.chat} compact /></div>));
 }
-export const Pic = ({ x, className, alt = '' }) => (x?.im ? <img key={x.im} className={className} src={wikiFile('rs3', x.im)} alt={alt} referrerPolicy="no-referrer" onError={drop} /> : null);
+export const Pic = ({ x, className, alt = '' }) => (x?.im ? <img key={x.im} className={className} src={wikiFile(curGame(), x.im)} alt={alt} referrerPolicy="no-referrer" onError={drop} /> : null);
 // Kopgrootte: een korte stap mag groot, een lange stap moet leesbaar blijven
 export const size = (t) => { const n = stepText(t).length; return n <= 42 ? 'l' : n <= 85 ? 'm' : n <= 140 ? 's' : 'xs'; };

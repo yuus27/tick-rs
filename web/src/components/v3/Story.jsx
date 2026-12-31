@@ -1,4 +1,6 @@
 // Wrapped (RS3, nieuw ontwerp): je jaar als verhaal in hoofdstukken, met een poster aan het eind.
+import { curGame } from '../../lib/games.js';
+import { artUrl } from '../../lib/places.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useApp, acctKey } from '../../lib/store.jsx';
 import { useScene } from '../../lib/scene.js';
@@ -51,7 +53,7 @@ function Clock({ c }) {
 function Slices({ slices }) {
   return <div className="wst-slices">{slices.map((s, i) => { const sc = s.skill ? skillScene(s.skill) : null; return (
     <a key={s.skill || 'rest'} href={s.skill ? `#/skills/${encodeURIComponent(s.skill)}` : '#/skills'} className={s.part < 0.1 ? 'sm' : ''} style={{ '--f': Math.max(2.4, s.part * 100), '--i': i, background: sc?.ground }}>
-      <img src={sc?.img || '/api/art/rs3-skills'} alt="" onError={hideImg} /><span>{s.skill || 'Al het andere'}<small>{short(s.xp)} XP</small></span></a>); })}</div>;
+      <img src={sc?.img || artUrl(curGame(), 'skills')} alt="" onError={hideImg} /><span>{s.skill || 'Al het andere'}<small>{short(s.xp)} XP</small></span></a>); })}</div>;
 }
 
 function Poster({ c, rsn, setScene, again, years, year, setYear }) {
@@ -81,7 +83,7 @@ function Poster({ c, rsn, setScene, again, years, year, setYear }) {
         {c.places.length > 1 && <div className="wst-pick" role="group" aria-label="Plek">{c.places.map((p) => <button key={p.skill} type="button" aria-pressed={p.skill === pl} onClick={() => setPl(p.skill)}>{p.skill}</button>)}</div>}
         <div className="wst-pick"><button type="button" aria-pressed={name} onClick={() => setName(!name)}>Mijn naam erop</button></div>
         <div className="row wrap" style={{ gap: 10, marginTop: 20 }}><button type="button" className="btn primary" onClick={save} disabled={busy}>{busy ? 'Bezig…' : 'Bewaar als afbeelding'}</button><button type="button" className="btn" onClick={again}>Opnieuw bekijken</button></div>
-        <p className="wst-small">Bijgehouden sinds {day(c.since, { day: 'numeric', month: 'long' })}, uit je sessies en je Adventurer's Log.</p>
+        <p className="wst-small">Bijgehouden sinds {day(c.since, { day: 'numeric', month: 'long' })}, {curGame() === 'rs3' ? "uit je sessies en je Adventurer's Log" : 'uit je sessies'}.</p>
         {years.length > 1 && <div className="wst-pick" role="group" aria-label="Jaar">{years.map((y) => <button key={y} type="button" aria-pressed={y === year} onClick={() => setYear(y)}>{y}</button>)}</div>}
       </div>
     </div>
@@ -104,8 +106,8 @@ function Chapter({ c }) {
 
 export default function Story() {
   const { rsn, sessions, advlog, player, settings } = useApp();
-  const key = acctKey('rs3', rsn);
-  const hist = useMemo(() => (sessions?.history || []).filter((h) => h.game === 'rs3' && (!h.rsn || !rsn || h.rsn.toLowerCase() === rsn.toLowerCase())), [sessions, rsn]);
+  const key = acctKey(curGame(), rsn);
+  const hist = useMemo(() => (sessions?.history || []).filter((h) => h.game === curGame() && (!h.rsn || !rsn || h.rsn.toLowerCase() === rsn.toLowerCase())), [sessions, rsn]);
   const stored = advlog?.[key];
   const events = useMemo(() => readLog(mergeLog(stored, player.data?.activities) || stored), [stored, player.data]);
   const years = useMemo(() => wrappedYears(hist), [hist]);
@@ -124,7 +126,7 @@ export default function Story() {
     const f = (e) => { if (!/^Arrow(Left|Right)$/.test(e.key) || e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName) || document.querySelector('[role="dialog"]')) return; st.current.go(st.current.at + (e.key === 'ArrowRight' ? 1 : -1)); };
     window.addEventListener('keydown', f); return () => window.removeEventListener('keydown', f);
   }, []);
-  if (!c) return <div className="page"><PageHead title="Wrapped" sub="Je jaar in RuneScape, gemaakt van je sessies en je Adventurer's Log" /><Empty icon="spark" title="Nog niets om te laten zien">Speel een sessie met tick. open, dan begint hier je verhaal.</Empty><div className="row" style={{ justifyContent: 'center' }}><a className="btn primary" href="#/sessions">Naar Sessions</a></div></div>;
+  if (!c) return <div className="page"><PageHead title="Wrapped" sub={curGame() === 'rs3' ? "Je jaar in RuneScape, gemaakt van je sessies en je Adventurer's Log" : 'Je jaar in Old School, gemaakt van je sessies'} /><Empty icon="spark" title="Nog niets om te laten zien">Speel een sessie met tick. open, dan begint hier je verhaal.</Empty><div className="row" style={{ justifyContent: 'center' }}><a className="btn primary" href="#/sessions">Naar Sessions</a></div></div>;
   return (
     <div className="page wst">
       <div className="wst-segs">{list.map((x, j) => <button key={x.id} type="button" aria-label={NAMES[x.id]} aria-current={j === at ? 'step' : undefined} onClick={() => go(j)}><i className={j < at || (j === at && !run) ? 'full' : j === at ? 'now' : ''} key={`${j === at}${run}`} style={{ '--d': `${DUR}ms` }} /></button>)}</div>

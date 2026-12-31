@@ -1,16 +1,17 @@
 // De wereld achter het nieuwe ontwerp: welke plek je ziet, hoe laat het er is en welk seizoen. Puur rekenwerk.
-import { SKILL_PLACES, artUrl, placeColors, placeOf } from './places.js';
+import { artUrl, placeColors, placeOf, skillPlace } from './places.js';
+import { curGame } from './games.js';
 import { BOSS_PLACES } from '../../../server/shared/bossplaces.js';
 
 // Plekken zonder open lucht: daar valt geen sneeuw en verandert het licht nauwelijks
 const INSIDE = new Set(['Mining', 'Firemaking', 'Divination', 'Invention']);
 // City of Um is een eigen rijk: geen daglicht, wel weer
 const REALM = new Set(['Necromancy']);
-const FX = { Necromancy: 'mist', Slayer: 'mist', Dungeoneering: 'mist', Smithing: 'ember', Firemaking: 'ember', Cooking: 'ember', Strength: 'ember', Woodcutting: 'leaf', Fletching: 'leaf', Farming: 'leaf', Herblore: 'leaf', Magic: 'spark', Runecrafting: 'spark', Divination: 'spark', Invention: 'spark', Summoning: 'spark', Fishing: 'spray', Prayer: 'light' };
+const FX = { Necromancy: 'mist', Slayer: 'mist', Dungeoneering: 'mist', Smithing: 'ember', Firemaking: 'ember', Cooking: 'ember', Strength: 'ember', Woodcutting: 'leaf', Fletching: 'leaf', Farming: 'leaf', Herblore: 'leaf', Magic: 'spark', Runecrafting: 'spark', Divination: 'spark', Invention: 'spark', Summoning: 'spark', Fishing: 'spray', Sailing: 'spray', Runecraft: 'spark', Hitpoints: 'ember', Prayer: 'light' };
 
-export function skillScene(skill) {
-  const p = SKILL_PLACES[skill];
-  return p ? { key: `skill:${skill}`, img: `/api/art/rs3-skill-${skill.toLowerCase()}`, accent: p.accent, ground: p.ground, name: p.place, fx: FX[skill] || 'dust', sun: INSIDE.has(skill) || REALM.has(skill) ? 0.3 : 1, sky: !INSIDE.has(skill), fig: p.fig ? `/api/art/rs3-figuur-${skill.toLowerCase()}` : null } : null;
+export function skillScene(skill, game = curGame()) {
+  const p = skillPlace(game, skill);
+  return p ? { key: `skill:${skill}`, img: `/api/art/${game}-skill-${skill.toLowerCase()}`, accent: p.accent, ground: p.ground, name: p.place, fx: FX[skill] || 'dust', sun: INSIDE.has(skill) || REALM.has(skill) ? 0.3 : 1, sky: !INSIDE.has(skill), fig: p.fig ? `/api/art/${game}-figuur-${skill.toLowerCase()}` : null } : null;
 }
 export function bossScene(key) {
   const p = BOSS_PLACES[key];
@@ -19,18 +20,18 @@ export function bossScene(key) {
 }
 // Een quest krijgt het plaatje van zijn wikipagina; de kleur blijft die van Adventure
 export function questScene(title, img) {
-  return img ? { key: `quest:${title}`, img, remote: true, ...placeColors('rs3', 'avontuur'), name: null, fx: 'dust', sun: 0.3, sky: false, fig: null } : null;
+  return img ? { key: `quest:${title}`, img, remote: true, ...placeColors(curGame(), 'avontuur'), name: null, fx: 'dust', sun: 0.3, sky: false, fig: null } : null;
 }
 export function placeScene(game, place, skill = null) {
-  if (game === 'rs3' && place === 'vandaag' && SKILL_PLACES[skill]) return skillScene(skill);
+  if (place === 'vandaag' && skillPlace(game, skill)) return skillScene(skill, game);
   return { key: `${game}:${place}`, img: artUrl(game, place), ...placeColors(game, place), name: null, fx: 'dust', sun: 1, sky: true, fig: null };
 }
 // Welke plek hoort bij een pagina? skill = waar je mee bezig bent (of je vaste plek)
 export function routeScene({ game, parts = [], skill = null, fixed = null }) {
   const [a, b] = [parts[0] || '', parts[1] ? decodeURIComponent(parts[1]) : null];
-  if (game === 'rs3' && !fixed) {
-    if (a === 'bosses' && b && b !== 'collection') return bossScene(b);
-    if (a === 'skills' && b && SKILL_PLACES[b]) return skillScene(b);
+  if (!fixed) {
+    if (game === 'rs3' && a === 'bosses' && b && b !== 'collection') return bossScene(b);
+    if (a === 'skills' && b && skillPlace(game, b)) return skillScene(b, game);
   }
   return placeScene(game, placeOf(a).key, fixed || skill);
 }

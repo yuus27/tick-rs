@@ -1,4 +1,5 @@
 // Money making (RS3, nieuw ontwerp): wat levert het op per uur, en hoe lang duurt het tot je GP-goal?
+import { curGame } from '../../lib/games.js';
 import { useEffect, useMemo, useState } from 'react';
 import { useApp, acctKey } from '../../lib/store.jsx';
 import { usePriceBook } from '../../lib/pricebook.js';
@@ -34,8 +35,8 @@ const big = (v) => (v >= 1e6 ? `${(v / 1e6).toLocaleString('nl-NL', { maximumFra
 export default function Purse({ judged, loading, error, retry, children }) {
   const { goals, wealth, rsn, journal, settings, levels } = useApp();
   const [f, setF] = useState('all'), [sel, setSel] = useState(null), [all, setAll] = useState(false);
-  const book = usePriceBook('rs3'), key = rsn ? acctKey('rs3', rsn) : null, w = key ? wealth?.[key] : null;
-  const now = useMemo(() => (w && w.cash != null && book.data ? wealthNow(w, journal, 'rs3', key, settings, book.data) : null), [w, book.data, journal, key, settings]), cash = now ? Math.max(0, now.cashNow) : null;
+  const book = usePriceBook(curGame()), key = rsn ? acctKey(curGame(), rsn) : null, w = key ? wealth?.[key] : null;
+  const now = useMemo(() => (w && w.cash != null && book.data ? wealthNow(w, journal, curGame(), key, settings, book.data) : null), [w, book.data, journal, key, settings]), cash = now ? Math.max(0, now.cashNow) : null;
   const bosses = useBosses(!!rsn), { board } = useBossBoard(bosses, !!rsn), weak = useMemo(() => new Set(board ? [...board.later, ...board.locked].map((y) => y.x.b.key) : []), [board]);
   const R = useRealMethods(judged, { book: book.data, cash, settings, weak });
   const fit = useMemo(() => methodsFor(R.list, f), [R.list, f]);
@@ -45,7 +46,7 @@ export default function Purse({ judged, loading, error, retry, children }) {
   useEffect(() => { setSel(null); setAll(false); }, [f]);
   const total = now?.total ?? null, B = useBrain(!!rsn), chain = useChain(B, !!rsn);
   const first = B.brain?.of('money'), m = list.find((x) => x.name === sel) || (f === 'all' && list.find((x) => x.name === first?.title)) || list[0], mark = total != null ? gpMarks(total, goals || [])[0] : null;
-  useScene(m ? blockScene({ kind: 'money', title: m.name, category: m.category }) : placeScene('rs3', 'geld'));
+  useScene(m ? blockScene({ kind: 'money', title: m.name, category: m.category }) : placeScene(curGame(), 'geld'));
   const left = mark && m ? timeText((mark.v - total) / Math.max(1, m.real?.limit && m.real.limit.why !== 'cash' ? m.real.gp / Math.max(1, m.real.hours) : gpOf(m))) : null;
   const picks = <div className="wst-pick" role="group" aria-label="Hoeveel aandacht heb je?">{LEVELS.map(([k, l]) => <button key={k} type="button" aria-pressed={k === f} onClick={() => setF(k)}>{l}</button>)}</div>;
   return (
@@ -68,7 +69,7 @@ function Row({ x, on, pick, icon }) {
   const r = x.real, out = r?.out, im = out && icon(out);
   return (
     <li><button type="button" aria-pressed={on} onClick={pick}>
-      <span className="im">{im && <img src={wikiFile('rs3', im)} alt="" loading="lazy" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />}</span>
+      <span className="im">{im && <img src={wikiFile(curGame(), im)} alt="" loading="lazy" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />}</span>
       <span className="t"><strong>{x.name}</strong><em className={r ? STATE[r.state][0] : 'muted'}>{r ? NAME[r.state] : 'Volgens de wiki'}</em></span>
       <span><b>{big(gpOf(x))}</b><small>{r ? work(r) : 'per uur'}{r && x.profit > r.gp * 1.15 ? <>, op papier <s>{big(x.profit)}</s></> : ''}</small></span>
       <span>{r ? <><b>{r.cost > 0 ? big(r.cost) : '0'}</b><small>inleg{r.share > 0.005 ? `, ${Math.round(r.share * 100)}% van je cash` : ''}</small></> : <small>Inleg onbekend</small>}</span>

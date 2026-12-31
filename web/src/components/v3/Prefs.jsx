@@ -1,8 +1,9 @@
 // Instellingen (nieuw ontwerp): zeven groepen met hun stand erbij, één zin uitleg per instelling, en zoeken.
+import { curGame } from '../../lib/games.js';
 import { useEffect, useState } from 'react';
 import { useApp } from '../../lib/store.jsx';
 import { useAsync } from '../../lib/api.js';
-import { SKILL_PLACES, fixedPlace } from '../../lib/places.js';
+import { placesOf, skillPlace, artUrl, fixedPlace } from '../../lib/places.js';
 import { useScene } from '../../lib/scene.js';
 import { skillScene } from '../../lib/world.js';
 import { virtualOn } from '../../lib/vlevels.js';
@@ -28,13 +29,13 @@ const Row = ({ r, q }) => <div className="pf-row"><div><b><Hit text={r.l} q={q} 
 function Places() {
   const { settings, update } = useApp();
   const [all, setAll] = useState(false);
-  const cur = fixedPlace(settings) || 'auto', list = Object.entries(SKILL_PLACES);
+  const cur = fixedPlace(settings) || 'auto', list = Object.entries(placesOf(curGame()));
   const set = (v) => update('settings', (s) => ({ ...s, place: v }));
   const first = ['Necromancy', 'Attack', 'Slayer', 'Prayer', 'Magic', 'Crafting', 'Mining'], shown = all ? list : list.filter(([s]) => first.includes(s) || s === cur);
   return (<>
     <p>Laat het beeld meebewegen met wat je doet, of kies een vaste plek.</p>
-    <div className="pf-places" role="group" aria-label="Jouw plek in RS3"><button type="button" aria-pressed={cur === 'auto'} onClick={() => set('auto')}><img src="/api/art/rs3-vandaag-start" alt="" onError={fallImg} />Automatisch</button>
-      {shown.map(([s, p]) => <button key={s} type="button" aria-pressed={cur === s} title={s} onClick={() => set(s)}><img {...pic(`/api/art/rs3-skill-${s.toLowerCase()}`)} alt="" loading="lazy" onError={fallImg} />{p.place}</button>)}</div>
+    <div className="pf-places" role="group" aria-label="Jouw plek"><button type="button" aria-pressed={cur === 'auto'} onClick={() => set('auto')}><img src={artUrl(curGame(), 'vandaag')} alt="" onError={fallImg} />Automatisch</button>
+      {shown.map(([s, p]) => <button key={s} type="button" aria-pressed={cur === s} title={s} onClick={() => set(s)}><img {...pic(`/api/art/${curGame()}-skill-${s.toLowerCase()}`)} alt="" loading="lazy" onError={fallImg} />{p.place}</button>)}</div>
     <button type="button" className="btn" onClick={() => setAll(!all)}>{all ? 'Toon minder' : `Toon alle ${list.length} plekken`}</button>
   </>);
 }
@@ -84,7 +85,7 @@ export default function Prefs({ part, askNotify, exportAll }) {
   const set = (patch) => update('settings', (s) => ({ ...s, ...patch }));
   const tg = (l, t, on, f) => ({ l, t, c: <Toggle on={on} onChange={f} label={l} /> });
   const place = fixedPlace(settings);
-  useScene(game === 'rs3' && place ? skillScene(place) : null);
+  useScene(place ? skillScene(place) : null);
   const acct = settings.acct?.[game] || {}, name = game === 'osrs' ? settings.osrsName : settings.rs3Name, G = game === 'osrs' ? 'OSRS' : 'RS3';
   const same = (a) => String(a.name || '').trim().toLowerCase() === String(name || '').trim().toLowerCase();
   const flag = (patch) => update('settings', (s) => ({ ...s, acct: { ...(s.acct || {}), [game]: { ...(s.acct?.[game] || {}), ...patch } }, accounts: { ...(s.accounts || {}), [game]: (s.accounts?.[game] || []).map((a) => (same(a) ? { ...a, ...patch } : a)) } }));
@@ -95,12 +96,12 @@ export default function Prefs({ part, askNotify, exportAll }) {
     account: { n: 'Account', st: name ? `${name}, ${acct.members === false ? 'F2P' : 'Members'}${acct.iron ? ', ironman' : ''}` : 'Nog geen account', rows: [
       ...(name ? [{ l: 'Lidmaatschap', t: `Voor ${name} in ${G}.`, c: <Pick label="Members of F2P" value={acct.members === false ? 'f2p' : 'mem'} options={[['mem', 'Members'], ['f2p', 'F2P']]} onChange={(x) => flag({ members: x === 'mem' })} /> }, tg('Ironman', 'Geen GE-flips of koopmethodes in je advies.', !!acct.iron, (on) => flag({ iron: on }))] : [])],
     top: <div className="pf-accts"><AccountsCard g={game} lean /><AccountsCard g={game === 'rs3' ? 'osrs' : 'rs3'} lean /></div>, find: [go('Account toevoegen of wisselen', 'RSN van RS3 of OSRS.', 'account')] },
-    look: { n: 'Uiterlijk', st: game === 'rs3' ? (place ? SKILL_PLACES[place].place : 'Beeld volgt wat je doet') : settings.motion === 'rust' ? 'Rustig' : 'Met beweging', top: game === 'rs3' ? <Places /> : null, rows: [
+    look: { n: 'Uiterlijk', st: place ? skillPlace(curGame(), place)?.place : 'Beeld volgt wat je doet', top: <Places />, rows: [
       { l: 'Taal', t: 'De app opent even opnieuw.', c: <Pick label="Taal" value={lang} options={[['nl', 'Nederlands'], ['en', 'English']]} onChange={(l) => l !== lang && setLang(l)} /> },
       tg('Beweging', 'Sneeuw, vonken en een groot moment bij een level-up.', settings.motion !== 'rust', (on) => set({ motion: on ? 'dyn' : 'rust' })),
       tg('Dag en nacht', 'Het licht volgt je eigen klok.', settings.daylight !== false, (on) => set({ daylight: on })),
       tg('Seizoenen', 'Van kerst tot zomer, op de datum.', settings.seasons !== false, (on) => set({ seasons: on })),
-      tg('Legacy layout', 'Het oude ontwerp, met menu links en je eigen kleuren.', false, () => set({ ui: 'v2' }))], find: game === 'rs3' ? [go('Achtergrond en plek', 'Kies een vaste plek in Gielinor.', 'look')] : [] },
+      tg('Legacy layout', 'Het oude ontwerp, met menu links en je eigen kleuren.', false, () => set({ ui: 'v2' }))], find: [go('Achtergrond en plek', 'Kies een vaste plek in Gielinor.', 'look')] },
     sound: { n: 'Geluid en meldingen', st: `Muziek ${settings.music?.on ? 'aan' : 'uit'}, meldingen ${settings.notify ? 'aan' : 'uit'}`, rows: [
       tg('RuneScape-muziek', 'Volume en nummer regel je bovenin.', !!settings.music?.on, (on) => update('settings', (s) => ({ ...s, music: { vol: 0.35, ...(s.music || {}), on } }))),
       tg('Windows-meldingen', 'Bij een prijsalert, zolang tick. open staat.', !!settings.notify, askNotify)] },

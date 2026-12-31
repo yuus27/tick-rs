@@ -32,7 +32,7 @@ function extra(q) {
 
 export default function QuestRoute() {
   const { settings, game } = useApp();
-  return isV3(settings) && game === 'rs3' ? <RouteWall /> : <QuestRouteOld />;
+  return isV3(settings) ? <RouteWall /> : <QuestRouteOld />;
 }
 function QuestRouteOld() {
   const { game, player, rsn, settings, update } = useApp();

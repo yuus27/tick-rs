@@ -1,4 +1,5 @@
 // Unlocks (RS3, nieuw ontwerp): schuif een level omhoog en zie wat er vrijkomt. Eronder je stappenplan (de vroegere Pathway).
+import { artUrl } from '../../lib/places.js';
 import { useBack } from '../../lib/scroll.js';
 import { useEffect, useMemo } from 'react';
 import { useApp } from '../../lib/store.jsx';
@@ -10,7 +11,7 @@ import { skillScene, bossScene, placeScene } from '../../lib/world.js';
 import { wikiFile } from '../../lib/theme.js';
 import { href, wikiHref } from '../../lib/router.js';
 import { xpFor } from '../../lib/xp.js';
-import { skillMax } from '../../lib/games.js';
+import { skillMax, curGame } from '../../lib/games.js';
 import { nl, short } from '../../lib/format.js';
 import Pathway, { StepRow, StepHtml, Chips } from '../../pages/Pathway.jsx';
 import { ErrorBox, Skel, Toggle } from '../ui.jsx';
@@ -18,11 +19,11 @@ import { fallImg } from './GoalWall.jsx';
 import { hideImg } from './TopNav.jsx';
 import { pic } from '../../lib/pic.js';
 
-const imgOf = (x) => (x.type === 'quest' ? (x.im ? wikiFile('rs3', x.im) : '/api/art/rs3-avontuur') : x.type === 'boss' ? bossScene(x.key).img : blockScene({ kind: 'money', title: x.title, category: x.category }).img);
+const imgOf = (x) => (x.type === 'quest' ? (x.im ? wikiFile(curGame(), x.im) : artUrl(curGame(), 'avontuur')) : x.type === 'boss' ? bossScene(x.key).img : blockScene({ kind: 'money', title: x.title, category: x.category }).img);
 const linkOf = (x) => (x.type === 'quest' ? href('quests', x.title) : x.type === 'boss' ? href('bosses', x.key) : x.page ? wikiHref(x.page) : '#/money');
 
 function Track({ track, level, setLevel }) {
-  const end = Math.min(skillMax('rs3', track.skill), Math.max(track.list[track.list.length - 1].level + 2, track.cur + 5));
+  const end = Math.min(skillMax(curGame(), track.skill), Math.max(track.list[track.list.length - 1].level + 2, track.cur + 5));
   // Loopt een skill heel lang door, dan tonen we wat er het eerst komt
   const list = track.list.slice(0, 16), top = Math.min(end, track.list.length > 16 ? list[15].level + 1 : end);
   const n = track.list.filter((x) => x.level > (list[list.length - 1]?.level ?? 0)).length;
@@ -68,16 +69,16 @@ export default function Unlocks() {
   const t = tracks.find((x) => x.skill === sel) || tracks[0] || null;
   // Tot je zelf kiest, houden we de eerste keuze vast: anders springt hij als de money-methodes binnenkomen
   useEffect(() => { if (!sel && tracks.length && brain) setSel(tracks[0].skill); }, [tracks, brain, sel]);
-  const level = t ? lv ?? t.start : 1, iron = settings.acct?.rs3?.iron ?? player.data?.ironman ?? false;
-  useScene(t ? skillScene(t.skill) : placeScene('rs3', 'vandaag'));
-  const nx = t?.list.find((x) => x.level > level), inGoals = t && (goals || []).some((g) => g.type === 'skill' && g.game === 'rs3' && g.skill === t.skill && g.level === level && !g.doneAt);
-  const addGoal = () => { update('goals', (g) => [...(g || []), { id: Date.now().toString(36), type: 'skill', game: 'rs3', skill: t.skill, level, startXp: xp[t.skill] ?? 0, createdAt: Date.now() }]); toast(`Goal: ${t.skill} ${level}`, 'ok'); };
+  const level = t ? lv ?? t.start : 1, iron = settings.acct?.[curGame()]?.iron ?? player.data?.ironman ?? false;
+  useScene(t ? skillScene(t.skill) : placeScene(curGame(), 'vandaag'));
+  const nx = t?.list.find((x) => x.level > level), inGoals = t && (goals || []).some((g) => g.type === 'skill' && g.game === curGame() && g.skill === t.skill && g.level === level && !g.doneAt);
+  const addGoal = () => { update('goals', (g) => [...(g || []), { id: Date.now().toString(36), type: 'skill', game: curGame(), skill: t.skill, level, startXp: xp[t.skill] ?? 0, createdAt: Date.now() }]); toast(`Goal: ${t.skill} ${level}`, 'ok'); };
   const wait = player.loading || data.loading || (!plan && !!player.data && !data.error && data.data == null);
   const open = (plan?.route || []).filter((q) => q.now).slice(0, 8);
   const full = !!plan && plan.open === 0 && !data.error;
   const shown = more ? tracks : tracks.slice(0, 9).concat(tracks.slice(9).filter((x) => x === t));
   const main = !rsn ? <header className="nx-hd"><h1>Wat wil je vrijspelen?</h1><p>Vul eerst je RSN in, dan ziet tick. wat er bij jouw levels vrijkomt.</p><a className="btn primary" href="#/settings">Naar Instellingen</a></header>
-    : !t ? (wait || busy ? <Skel h={460} /> : <section className="un-main"><header className="nx-hd"><h1>{full ? 'Je hebt alles vrijgespeeld' : 'Geen level houdt je nog tegen'}</h1><p>{full ? 'Alle quests gedaan, en geen enkele skill houdt nog iets dicht. Komt er een update met iets nieuws, dan zie je het hier.' : data.error ? 'De questlijst laadde niet. Probeer het straks opnieuw.' : 'Wat nu nog dicht zit, wacht op een andere quest of op meer dan één skill.'}</p></header>{open.length > 0 && <div className="un-row">{open.map((q) => <a key={q.n} href={href('quests', q.n)} className="ok"><img {...pic(q.im ? wikiFile('rs3', q.im) : '/api/art/rs3-avontuur')} alt="" loading="lazy" referrerPolicy="no-referrer" onError={fallImg} /><b>{q.n}</b></a>)}</div>}<div>{full ? <a className="btn primary" href="#/diaries">Wat er nog kan: achievements</a> : <a className="btn primary" href="#/quests">{plan?.ready > 0 ? `Alle ${plan.ready} quests die je nu kunt spelen` : 'Naar je quests'}</a>}</div></section>)
+    : !t ? (wait || busy ? <Skel h={460} /> : <section className="un-main"><header className="nx-hd"><h1>{full ? 'Je hebt alles vrijgespeeld' : 'Geen level houdt je nog tegen'}</h1><p>{full ? 'Alle quests gedaan, en geen enkele skill houdt nog iets dicht. Komt er een update met iets nieuws, dan zie je het hier.' : data.error ? 'De questlijst laadde niet. Probeer het straks opnieuw.' : 'Wat nu nog dicht zit, wacht op een andere quest of op meer dan één skill.'}</p></header>{open.length > 0 && <div className="un-row">{open.map((q) => <a key={q.n} href={href('quests', q.n)} className="ok"><img {...pic(q.im ? wikiFile(curGame(), q.im) : artUrl(curGame(), 'avontuur'))} alt="" loading="lazy" referrerPolicy="no-referrer" onError={fallImg} /><b>{q.n}</b></a>)}</div>}<div>{full ? <a className="btn primary" href="#/diaries">Wat er nog kan: achievements</a> : <a className="btn primary" href="#/quests">{plan?.ready > 0 ? `Alle ${plan.ready} quests die je nu kunt spelen` : 'Naar je quests'}</a>}</div></section>)
       : <section className="un-main">
         <header className="nx-hd"><h1>{unlockTitle(t, level)}</h1><p>{level <= t.cur ? 'Schuif naar rechts en zie wat er vrijkomt.' : <>Nog {nl(Math.max(0, xpFor(level, t.skill) - t.have))} XP.{nx ? ` De volgende komt bij level ${nx.level}: ${nx.title}.` : ''}</>}</p></header>
         <Track key={t.skill} track={t} level={level} setLevel={setLv} />

@@ -1,0 +1,225 @@
+{
+ "skill": "Ranged",
+ "checked": "2026-12-31",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "crab0",
+   "from": 1,
+   "to": 45,
+   "kind": "best",
+   "title": "Gemstone Crab met darts",
+   "where": "Tlati Rainforest, Varlamore",
+   "why": "De crab doet bijna geen schade en je hebt geen eten nodig. Neem de beste darts die je kunt gebruiken.",
+   "how": "Val hem aan en wacht. Eens per 10 minuten verhuist hij en klik je opnieuw.",
+   "effort": "afk",
+   "iron": true,
+   "gp": {
+    "type": "cost"
+   },
+   "req": {
+    "quests": [
+     "Children of the Sun"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Ranged training"
+    }
+   ],
+   "art": [
+    "Gemstone Crab.png",
+    "Tlati Rainforest.png",
+    "Gemstone Crab"
+   ]
+  },
+  {
+   "id": "chins",
+   "from": 45,
+   "to": 99,
+   "kind": "best",
+   "title": "Chinning maniacal monkeys",
+   "where": "Ape Atoll, onder de grond",
+   "why": "Veruit de snelste manier. Red chinchompas raken een hele stapel monkeys tegelijk.",
+   "effort": "actief",
+   "iron": false,
+   "xph": [
+    290000,
+    740000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "req": {
+    "skills": {
+     "Prayer": 43
+    },
+    "quests": [
+     "Monkey Madness II"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Ranged training"
+    }
+   ],
+   "art": [
+    "Maniacal monkey.png",
+    null,
+    "Ape Atoll"
+   ]
+  },
+  {
+   "id": "skel",
+   "from": 45,
+   "to": 99,
+   "kind": "alt",
+   "title": "Chinning skeleton monkeys",
+   "where": "Ape Atoll, onder de tempel",
+   "why": "Als je Monkey Madness II nog niet kunt spelen.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "cost"
+   },
+   "req": {
+    "skills": {
+     "Prayer": 43
+    },
+    "quests": [
+     "Monkey Madness I"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Ranged training"
+    }
+   ],
+   "art": [
+    null,
+    null,
+    "Ape Atoll"
+   ]
+  },
+  {
+   "id": "scurrius",
+   "from": 50,
+   "to": 75,
+   "kind": "alt",
+   "title": "Scurrius",
+   "where": "Varrock Sewers",
+   "why": "Een makkelijke boss om prayers te leren wisselen. De drops betalen je supplies.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "skills": {
+     "Prayer": 43
+    }
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Ranged training"
+    }
+   ],
+   "art": [
+    "Scurrius.png",
+    "Varrock Sewers.png",
+    "Scurrius"
+   ]
+  },
+  {
+   "id": "crab_a",
+   "from": 45,
+   "to": 99,
+   "kind": "afk",
+   "title": "Gemstone Crab met darts",
+   "where": "Tlati Rainforest, Varlamore",
+   "why": "De rustigste manier op elk level: twee klikken per 10 minuten.",
+   "effort": "afk",
+   "iron": true,
+   "gp": {
+    "type": "cost"
+   },
+   "req": {
+    "quests": [
+     "Children of the Sun"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Ranged training"
+    }
+   ],
+   "art": [
+    "Gemstone Crab.png",
+    "Tlati Rainforest.png",
+    "Gemstone Crab"
+   ]
+  },
+  {
+   "id": "cannon",
+   "from": 30,
+   "to": 75,
+   "kind": "cheap",
+   "title": "Cannon op ogres",
+   "where": "Ten oosten van Castle Wars",
+   "why": "De cannon alleen geeft al rond 40K per uur. Schiet zelf mee voor meer.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    40000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "req": {
+    "quests": [
+     "Dwarf Cannon"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Ranged training"
+    }
+   ],
+   "art": [
+    null,
+    null,
+    "Castle Wars"
+   ]
+  },
+  {
+   "id": "nmz",
+   "from": 80,
+   "to": 99,
+   "kind": "alt",
+   "title": "Nightmare Zone met de venator bow",
+   "where": "Ten noorden van Yanille",
+   "why": "Eens per 20 minuten klikken met absorption potions. Dit tempo haal je op level 99.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    140000,
+    150000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Ranged training"
+    }
+   ],
+   "art": [
+    null,
+    "Nightmare Zone.png",
+    "Nightmare Zone"
+   ]
+  }
+ ]
+}

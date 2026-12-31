@@ -1,0 +1,333 @@
+{
+ "skill": "Hunter",
+ "checked": "2026-12-31",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "museum",
+   "from": 1,
+   "to": 9,
+   "kind": "best",
+   "title": "Natural History Quiz",
+   "where": "Varrock Museum",
+   "why": "Beantwoord de vragen in de kelder. Zo sla je de eerste levels over.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Hunter training"
+    }
+   ],
+   "art": [
+    null,
+    "Varrock.png",
+    "Varrock Museum"
+   ]
+  },
+  {
+   "id": "ruby",
+   "from": 9,
+   "to": 21,
+   "kind": "best",
+   "title": "Feldip weasels en ruby harvests",
+   "where": "Feldip Hills, Piscatoris",
+   "why": "Kort stukje voor de red crabs.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    13000,
+    20000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Hunter training"
+    }
+   ],
+   "art": [
+    null,
+    null,
+    "Feldip Hunter area"
+   ]
+  },
+  {
+   "id": "crabs",
+   "from": 21,
+   "to": 39,
+   "kind": "best",
+   "title": "Red crabs",
+   "where": "The Pandemonium",
+   "why": "Twee vallen tegelijk. Tussendoor kun je fletchen of alchen.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    31000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "quests": [
+     "Pandemonium"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Hunter training"
+    }
+   ],
+   "art": [
+    null,
+    "The Pandemonium.png",
+    "The Pandemonium"
+   ]
+  },
+  {
+   "id": "jerboa",
+   "from": 39,
+   "to": 43,
+   "kind": "best",
+   "title": "Embertailed jerboas",
+   "where": "Varlamore",
+   "why": "Met drie vallen haal je dit tempo.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    50000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "quests": [
+     "Children of the Sun"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Hunter training"
+    }
+   ],
+   "art": [
+    null,
+    "Hunter Guild.png",
+    "Embertailed jerboa"
+   ]
+  },
+  {
+   "id": "falcon",
+   "from": 43,
+   "to": 49,
+   "kind": "best",
+   "title": "Falconry",
+   "where": "Piscatoris",
+   "why": "Stuur je valk op de kebbits af. Neem 500 coins mee en doe je wapen, schild en handschoenen uit.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Hunter training"
+    }
+   ],
+   "art": [
+    "Gyr Falcon.png",
+    null,
+    "Piscatoris falconry area"
+   ]
+  },
+  {
+   "id": "razor",
+   "from": 49,
+   "to": 73,
+   "kind": "best",
+   "title": "Razor-backed kebbits",
+   "where": "Piscatoris",
+   "why": "Volg de sporen met een ring of pursuit en een noose wand.",
+   "how": "Neem de fairy ring AKQ en loop naar het oosten.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    100000,
+    130000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Hunter training"
+    }
+   ],
+   "art": [
+    null,
+    null,
+    "Razor-backed kebbit"
+   ]
+  },
+  {
+   "id": "chins",
+   "from": 73,
+   "to": 99,
+   "kind": "best",
+   "title": "Black chinchompas",
+   "where": "Wilderness, level 32+",
+   "why": "Snel en rond 2M gp per uur. Andere spelers kunnen je aanvallen: neem alleen mee wat je kwijt mag.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    145000,
+    225000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Hunter training"
+    }
+   ],
+   "art": [
+    null,
+    null,
+    "Black chinchompa"
+   ]
+  },
+  {
+   "id": "birds",
+   "from": 9,
+   "to": 99,
+   "kind": "cheap",
+   "title": "Birdhouse runs",
+   "where": "Fossil Island",
+   "why": "Eens per 50 minuten een rondje van een minuut. Doe dit altijd ernaast.",
+   "effort": "afk",
+   "iron": true,
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "skills": {
+     "Crafting": 15
+    },
+    "quests": [
+     "Bone Voyage"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Hunter training"
+    }
+   ],
+   "art": [
+    null,
+    "Mushroom Forest.png",
+    "Fossil Island"
+   ]
+  },
+  {
+   "id": "sala",
+   "from": 60,
+   "to": 73,
+   "kind": "alt",
+   "title": "Red en black salamanders",
+   "where": "Ourania, Wilderness",
+   "why": "Rode vanaf 60 bij de Ourania Cave. Zwarte vanaf 67 in de Wilderness.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    80000,
+    125000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Hunter training"
+    }
+   ],
+   "art": [
+    null,
+    null,
+    "Red salamander"
+   ]
+  },
+  {
+   "id": "rumours",
+   "from": 72,
+   "to": 99,
+   "kind": "alt",
+   "title": "Hunters' Rumours",
+   "where": "Hunter Guild, Varlamore",
+   "why": "Afwisselende opdrachten met goede beloningen en geen Wilderness.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    160000,
+    250000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "quests": [
+     "Children of the Sun"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Hunter training"
+    }
+   ],
+   "art": [
+    null,
+    "Hunter Guild.png",
+    "Hunter Guild"
+   ]
+  },
+  {
+   "id": "herbi",
+   "from": 80,
+   "to": 99,
+   "kind": "afk",
+   "title": "Herbiboar",
+   "where": "Fossil Island",
+   "why": "Volg de sporen en je krijgt herbs.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    137000,
+    171000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "skills": {
+     "Herblore": 31
+    },
+    "quests": [
+     "Bone Voyage"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Hunter training"
+    }
+   ],
+   "art": [
+    "Herbiboar.png",
+    "Mushroom Forest.png",
+    "Fossil Island"
+   ]
+  }
+ ]
+}

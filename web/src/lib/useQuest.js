@@ -6,7 +6,7 @@ import { useAskClaude } from './askClaude.js';
 import { normTitle } from './format.js';
 import { questStarts } from './map.js';
 import { isV3 } from './places.js';
-import { rs3Data } from './rs3cost.js';
+import { gameData } from './rs3cost.js';
 
 // Alles over één quest: eisen, voorwaarden, status, doelen en de vraag aan je AI
 export function useQuest(title) {
@@ -14,7 +14,7 @@ export function useQuest(title) {
   const v3 = isV3(settings);
   const starts = useAsync(() => questStarts(game), [game], { enabled: v3 });
   const pq = questMap;
-  const shots = useAsync(() => rs3Data('quests'), [game], { enabled: v3 && game === 'rs3' });
+  const shots = useAsync(() => gameData('quests', game), [game], { enabled: v3 });
   const row = (shots.data?.quests || []).find((q) => q.n.toLowerCase() === String(title).toLowerCase()) || null;
   const gone = (shots.data?.gone || []).some((n) => n.toLowerCase() === String(title).toLowerCase());
 
@@ -25,7 +25,7 @@ export function useQuest(title) {
   }, [game, title]);
 
   const [tab, setTab] = useState(null);
-  const quickPage = useAsync(() => parsePage(game, page.data.quick.title), [game, page.data?.quick?.title], { enabled: !!page.data?.quick && tab !== 'full' && !(v3 && game === 'rs3') });
+  const quickPage = useAsync(() => parsePage(game, page.data.quick.title), [game, page.data?.quick?.title], { enabled: !!page.data?.quick && tab !== 'full' && !v3 });
 
   const list = useAsync(() => questList(game), [game]);
   const route = useAsync(() => optimalRoute(game, (list.data || []).map((q) => q.title)), [game, list.data?.length], { enabled: !!list.data?.length });

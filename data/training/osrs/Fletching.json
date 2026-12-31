@@ -1,0 +1,145 @@
+{
+ "skill": "Fletching",
+ "checked": "2026-12-31",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "shafts",
+   "from": 1,
+   "to": 10,
+   "kind": "best",
+   "title": "Arrow shafts",
+   "where": "Bij elke bank",
+   "why": "Een paar inventories gewone logs is genoeg.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Fletching training"
+    }
+   ],
+   "art": [
+    "Maple longbow detail.png",
+    null,
+    null
+   ]
+  },
+  {
+   "id": "low",
+   "from": 10,
+   "to": 40,
+   "kind": "best",
+   "title": "Longbows van gewone logs en oak",
+   "where": "Bij elke bank",
+   "why": "Snij steeds de beste longbow voor je level.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    18000,
+    45000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Fletching training"
+    }
+   ],
+   "art": [
+    "Maple longbow detail.png",
+    null,
+    null
+   ]
+  },
+  {
+   "id": "long",
+   "from": 40,
+   "to": 99,
+   "kind": "best",
+   "title": "Longbows",
+   "where": "Bij elke bank",
+   "why": "Willow op 40, maple op 55, yew op 70 en magic op 85. Met een fletching knife gaat het de helft sneller.",
+   "how": "Klik op je mes en een log en maak de hele inventory.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    74700,
+    164700
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Fletching training"
+    }
+   ],
+   "art": [
+    "Magic longbow (u) detail.png",
+    null,
+    null
+   ]
+  },
+  {
+   "id": "arrows",
+   "from": 52,
+   "to": 99,
+   "kind": "alt",
+   "title": "Broad, rune en dragon arrows",
+   "where": "Overal",
+   "why": "Veel sneller, maar je klikt de hele tijd en het kost geld. Broad arrows speel je vrij met Slayer-punten.",
+   "effort": "actief",
+   "iron": false,
+   "xph": [
+    450000,
+    675000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Fletching training"
+    }
+   ],
+   "art": [
+    "Rune dart detail.png",
+    null,
+    null
+   ]
+  },
+  {
+   "id": "darts",
+   "from": 52,
+   "to": 99,
+   "kind": "cheap",
+   "title": "Darts",
+   "where": "Overal",
+   "why": "Kan tijdens Agility of een andere skill.",
+   "effort": "actief",
+   "iron": false,
+   "gp": {
+    "type": "cost"
+   },
+   "req": {
+    "quests": [
+     "The Tourist Trap"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Fletching training"
+    }
+   ],
+   "art": [
+    "Rune dart detail.png",
+    null,
+    null
+   ]
+  }
+ ]
+}

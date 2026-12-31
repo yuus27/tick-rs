@@ -70,7 +70,7 @@ function Gains({ d, ms }) {
 // RS3 in het nieuwe ontwerp: het logboek. OSRS en Legacy layout houden deze pagina.
 export default function Sessions() {
   const { game, settings } = useApp();
-  return game === 'rs3' && isV3(settings) ? <Logbook /> : <Classic />;
+  return isV3(settings) ? <Logbook /> : <Classic />;
 }
 
 function Classic() {

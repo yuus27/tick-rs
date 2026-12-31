@@ -1,4 +1,6 @@
 // Quest route (RS3, nieuw ontwerp): zeg hoeveel tijd je hebt, en je ziet welke quests erin passen en wat dat oplevert.
+import { curGame } from '../../lib/games.js';
+import { artUrl } from '../../lib/places.js';
 import { useBack } from '../../lib/scroll.js';
 import { DEC } from '../../lib/lang.js';
 import { useMemo } from 'react';
@@ -16,7 +18,7 @@ import { fallImg } from './GoalWall.jsx';
 const TIME = [['half', 'Half uur', 0.5], ['uur', 'Uurtje', 1.15], ['avond', 'Avond', 3.1], ['dag', 'Hele dag', 8]];
 const MODES = [['slim', 'Beste voor jou'], ['zwak', 'Zwakste skills'], ['kort', 'Korte quests'], ['qp', 'Quest points']];
 const span = (h) => (h < 0.95 ? `${Math.max(5, Math.round(h * 12) * 5)} minuten` : h < 1.25 ? 'een uur' : `${String(Math.round(h * 2) / 2).replace('.', DEC)} uur`);
-const im = (q) => (q?.im ? wikiFile('rs3', q.im) : '/api/art/rs3-avontuur');
+const im = (q) => (q?.im ? wikiFile(curGame(), q.im) : artUrl(curGame(), 'avontuur'));
 
 export default function RouteWall() {
   const { rsn, player, settings, update } = useApp();
@@ -26,7 +28,7 @@ export default function RouteWall() {
   const { plan, data } = useQuestPlan(mode, true, { hours: time[2], count: 14 }), { plan: whole } = useQuestPlan(mode, true, { count: 12 });
   const film = useMemo(() => (plan && whole ? [...plan.route.map((q) => ({ ...q, in: true })), ...whole.route.filter((q) => !plan.route.some((x) => x.n === q.n)).map((q) => ({ ...q, in: false }))].slice(0, Math.max(9, plan.route.length)) : []), [plan, whole]);
   const q = film.find((x) => x.n === sel) || film[0] || null;
-  useScene((q && questScene(q.n, q.im ? wikiFile('rs3', q.im) : null)) || placeScene('rs3', 'avontuur'));
+  useScene((q && questScene(q.n, q.im ? wikiFile(curGame(), q.im) : null)) || placeScene(curGame(), 'avontuur'));
 
   if (!plan || !whole) {
     if (data.error) return <div className="page"><div className="card"><ErrorBox error={data.error} onRetry={data.reload} /></div></div>;

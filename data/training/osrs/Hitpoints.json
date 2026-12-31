@@ -1,0 +1,216 @@
+{
+ "skill": "Hitpoints",
+ "checked": "2026-12-31",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "crab0",
+   "from": 1,
+   "to": 30,
+   "kind": "best",
+   "title": "Gemstone Crab",
+   "where": "Tlati Rainforest, Varlamore",
+   "why": "De crab doet bijna geen schade, dus je hebt geen eten nodig. Kies wel de juiste attack style.",
+   "how": "Val hem aan en wacht. Eens per 10 minuten verhuist hij en klik je opnieuw.",
+   "effort": "afk",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "quests": [
+     "Children of the Sun"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Melee training"
+    }
+   ],
+   "art": [
+    "Gemstone Crab.png",
+    "Tlati Rainforest.png",
+    "Gemstone Crab"
+   ]
+  },
+  {
+   "id": "crab",
+   "from": 30,
+   "to": 50,
+   "kind": "best",
+   "title": "Gemstone Crab",
+   "where": "Tlati Rainforest, Varlamore",
+   "why": "Oneindig hitpoints en bijna geen schade. Je hebt geen eten nodig.",
+   "how": "Val hem aan en wacht. Eens per 10 minuten verhuist hij en klik je opnieuw.",
+   "effort": "afk",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "quests": [
+     "Children of the Sun"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Melee training"
+    }
+   ],
+   "art": [
+    "Gemstone Crab.png",
+    "Tlati Rainforest.png",
+    "Gemstone Crab"
+   ]
+  },
+  {
+   "id": "nagua",
+   "from": 55,
+   "to": 75,
+   "kind": "best",
+   "title": "Sulphur Naguas",
+   "where": "Neypotzli, onder Cam Torum",
+   "why": "Snelle XP met wapens die twee keer slaan. Eten en potions maak je ter plekke.",
+   "how": "Zet Protect from Melee aan en drink de Moonlight potion die je daar maakt.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "skills": {
+     "Slayer": 48
+    },
+    "quests": [
+     "Perilous Moons"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Melee training"
+    }
+   ],
+   "art": [
+    "Sulphur Nagua.png",
+    "Neypotzli.png",
+    "Neypotzli"
+   ]
+  },
+  {
+   "id": "scurrius",
+   "from": 50,
+   "to": 55,
+   "kind": "best",
+   "title": "Scurrius",
+   "where": "Varrock Sewers",
+   "why": "Een makkelijke boss om prayers te leren wisselen. De drops betalen je supplies.",
+   "how": "Verdedig met de juiste prayer en ontwijk de vallende stenen. Zijn spine wordt een bone mace.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "skills": {
+     "Prayer": 43
+    }
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Melee training"
+    }
+   ],
+   "art": [
+    "Scurrius.png",
+    "Varrock Sewers.png",
+    "Scurrius"
+   ]
+  },
+  {
+   "id": "scurrius2",
+   "from": 55,
+   "to": 75,
+   "kind": "alt",
+   "title": "Scurrius",
+   "where": "Varrock Sewers",
+   "why": "Met een bone mace en base 70 stats meer dan 100K per uur.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "skills": {
+     "Prayer": 43
+    }
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Melee training"
+    }
+   ],
+   "art": [
+    "Scurrius.png",
+    "Varrock Sewers.png",
+    "Scurrius"
+   ]
+  },
+  {
+   "id": "nmz_b",
+   "from": 75,
+   "to": 99,
+   "kind": "best",
+   "title": "Nightmare Zone",
+   "where": "Ten noorden van Yanille",
+   "why": "Met absorption potions hoef je maar eens per 20 minuten te klikken.",
+   "effort": "afk",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "skills": {}
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Melee training"
+    }
+   ],
+   "art": [
+    null,
+    "Nightmare Zone.png",
+    "Nightmare Zone"
+   ]
+  },
+  {
+   "id": "crab_a",
+   "from": 50,
+   "to": 99,
+   "kind": "afk",
+   "title": "Gemstone Crab",
+   "where": "Tlati Rainforest, Varlamore",
+   "why": "De rustigste manier op elk level: twee klikken per 10 minuten.",
+   "effort": "afk",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "quests": [
+     "Children of the Sun"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Melee training"
+    }
+   ],
+   "art": [
+    "Gemstone Crab.png",
+    "Tlati Rainforest.png",
+    "Gemstone Crab"
+   ]
+  }
+ ]
+}

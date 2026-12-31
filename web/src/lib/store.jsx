@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { withTransition } from './motion.js';
 import { storeLoad, playerApi } from './api.js';
 import { makeSync, storeRevs } from './sync.js';
-import { GAMES, skillMax } from './games.js';
+import { GAMES, skillMax, setCurGame } from './games.js';
 import { levelFor } from './xp.js';
 
 const AppCtx = createContext(null);
@@ -164,6 +164,7 @@ export function AppProvider({ children }) {
   const dismissToast = useCallback((id) => setToasts((t) => t.filter((x) => x.id !== id)), []);
 
   const game = data.settings.game in GAMES ? data.settings.game : 'osrs';
+  setCurGame(game);
   const cfg = GAMES[game];
   const rsn = nameOf(data.settings, game);
   const akey = acctKey(game, rsn);

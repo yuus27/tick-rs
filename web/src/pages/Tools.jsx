@@ -310,7 +310,7 @@ function CombatCalc() {
 
 export default function Tools({ query }) {
   const { cfg, game, settings } = useApp();
-  if (game === 'rs3' && isV3(settings)) return <CalcDesk query={query}><XpCost /><XpCalc /><XpOverview /><BuyVsGrind /></CalcDesk>;
+  if (isV3(settings)) return <CalcDesk query={query}><XpCost /><XpCalc /><XpOverview /><BuyVsGrind /></CalcDesk>;
   return (
     <div className="page">
       <PageHead eyebrow={<><span>{cfg.label}</span><span className="dim">officiële XP-tabel</span></>} title="Calculators" sub="Je XP-tempo en hoe lang je nog nodig hebt (tot 200M), kopen of grinden, hoe dry je bent en wat je overhoudt na tax" />

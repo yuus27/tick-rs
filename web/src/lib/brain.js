@@ -1,5 +1,6 @@
 // Het brein van tick.: één volgorde voor alle pagina's. Elke stap krijgt een waarde uit wat hij opent, wat hij oplevert, hoelang hij
 // duurt, of hij bij een goal hoort en hoe je zelf speelt. Puur rekenwerk, zonder AI: dezelfde invoer geeft altijd hetzelfde antwoord.
+import { curGame } from './games.js';
 import { bossName } from './bosses.js';
 import { xpFor } from './xp.js';
 import { questHours } from './questroute.js';
@@ -12,7 +13,7 @@ const and = (l) => (l.length < 2 ? l[0] || '' : `${l.slice(0, -1).join(', ')} en
 
 // ---------- hoe speel jij ----------
 // Waar je sessies van de laatste 30 dagen uit bestonden. Te weinig gegevens = neutraal (alles 1), dus een nieuwe speler krijgt geen gok.
-const FIGHT = new Set(['Attack', 'Strength', 'Defence', 'Ranged', 'Magic', 'Necromancy', 'Constitution', 'Slayer']);
+const FIGHT = new Set(['Attack', 'Strength', 'Defence', 'Ranged', 'Magic', 'Necromancy', 'Constitution', 'Hitpoints', 'Slayer']);
 export function playstyle({ hist = [], kills = [], now = Date.now() } = {}) {
   const l = hist.filter((h) => h.end > now - 30 * DAY), n = l.length;
   const flat = { quest: 1, skill: 1, boss: 1, money: 1, n, main: null };
@@ -43,7 +44,7 @@ export function goalNeeds(goals = [], { quests = [], missing = {}, levels = {}, 
     for (const p of missing[q.n]?.quests || []) quest(p, g, seen);
   };
   for (const g of goals) {
-    if (g.game !== 'rs3' || g.doneAt) continue;
+    if (g.game !== curGame() || g.doneAt) continue;
     if (g.type === 'skill') skill(g.skill, g.level || 0, g);
     else if (g.type === 'quest') quest(g.title, g);
     else if (g.type === 'gp' || g.type === 'item') out.gp ||= g;

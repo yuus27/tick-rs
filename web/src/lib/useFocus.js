@@ -15,5 +15,5 @@ export function useFocus() {
     const a = sessions?.active?.game === game && player.data ? diff(game, sessions.active.snap || {}, snapshot(game, player.data, {}, []), {}, [], settings).skills[0] : null;
     return focusSkill({ game, goals, hist: (sessions?.history || []).filter((h) => h.game === game), views, live: a?.xp > 0 ? a.skill : null });
   }, [game, goals, sessions?.history, sessions?.active, player.data, settings.virtualLevels]);
-  return { skill, place: (game === 'rs3' && fixedPlace(settings)) || skill };
+  return { skill, place: fixedPlace(settings) || skill };
 }

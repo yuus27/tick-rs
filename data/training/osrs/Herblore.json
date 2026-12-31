@@ -1,0 +1,222 @@
+{
+ "skill": "Herblore",
+ "checked": "2026-12-31",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "druid",
+   "from": 1,
+   "to": 3,
+   "kind": "best",
+   "title": "Druidic Ritual",
+   "where": "Taverley",
+   "why": "Zonder deze quest kun je niets met Herblore. Hij duurt een paar minuten.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Herblore training"
+    }
+   ],
+   "art": [
+    "Guam leaf detail.png",
+    "Taverley.png",
+    "Taverley"
+   ]
+  },
+  {
+   "id": "quests",
+   "from": 3,
+   "to": 26,
+   "kind": "best",
+   "title": "Jungle Potion, The Dig Site en Recruitment Drive",
+   "where": "Karamja, Varrock, Falador",
+   "why": "Potions op lage levels zijn duur per XP. Met quests kom je een heel eind.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Herblore training"
+    }
+   ],
+   "art": [
+    "Guam leaf detail.png",
+    "Digsite.png",
+    "Digsite"
+   ]
+  },
+  {
+   "id": "mid",
+   "from": 26,
+   "to": 38,
+   "kind": "best",
+   "title": "Energy en agility potions",
+   "where": "Bij elke bank",
+   "why": "Energy potions vanaf 26, agility potions vanaf 34.",
+   "effort": "gemiddeld",
+   "iron": false,
+   "xph": [
+    200000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Herblore training"
+    }
+   ],
+   "art": [
+    "Stamina potion(4) detail.png",
+    null,
+    null
+   ]
+  },
+  {
+   "id": "prayer",
+   "from": 38,
+   "to": 63,
+   "kind": "best",
+   "title": "Prayer potions en super strength",
+   "where": "Bij elke bank",
+   "why": "Prayer potions vanaf 38. Super strength vanaf 55 is sneller.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    218000,
+    312000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Herblore training"
+    }
+   ],
+   "art": [
+    "Prayer potion(4) detail.png",
+    null,
+    null
+   ]
+  },
+  {
+   "id": "high",
+   "from": 63,
+   "to": 90,
+   "kind": "best",
+   "title": "Super restores en Saradomin brews",
+   "where": "Bij elke bank",
+   "why": "Super restores vanaf 63, Saradomin brews vanaf 81. Altijd goed te verkopen.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    356000,
+    450000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Herblore training"
+    }
+   ],
+   "art": [
+    "Super restore(4) detail.png",
+    null,
+    null
+   ]
+  },
+  {
+   "id": "scb",
+   "from": 90,
+   "to": 99,
+   "kind": "best",
+   "title": "Super combat potions",
+   "where": "Bij elke bank",
+   "why": "Kost vaak bijna niets en is het rustigst op dit level.",
+   "effort": "gemiddeld",
+   "iron": false,
+   "xph": [
+    324900
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Herblore training"
+    }
+   ],
+   "art": [
+    "Super combat potion(4) detail.png",
+    null,
+    null
+   ]
+  },
+  {
+   "id": "mix",
+   "from": 60,
+   "to": 99,
+   "kind": "alt",
+   "title": "Mastering Mixology",
+   "where": "Aldarin, Varlamore",
+   "why": "Veel meer XP per herb. Je wint er de Prescription goggles en de Alchemist's amulet.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    60000,
+    105000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "req": {
+    "quests": [
+     "Children of the Sun"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Herblore training"
+    }
+   ],
+   "art": [
+    null,
+    "Mastering Mixology room.png",
+    "Mastering Mixology"
+   ]
+  },
+  {
+   "id": "tar",
+   "from": 19,
+   "to": 99,
+   "kind": "cheap",
+   "title": "Herb tar",
+   "where": "Overal",
+   "why": "Goedkoop, en tegelijk een manier om 3-tick te doen bij Fishing of Mining.",
+   "effort": "actief",
+   "iron": true,
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Herblore training"
+    }
+   ],
+   "art": [
+    "Swamp tar detail.png",
+    null,
+    null
+   ]
+  }
+ ]
+}

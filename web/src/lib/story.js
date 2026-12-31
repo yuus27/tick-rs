@@ -1,11 +1,12 @@
 // Wrapped als verhaal (RS3): welke hoofdstukken heeft jouw jaar? Alleen wat we echt weten; puur rekenwerk.
+import { curGame } from './games.js';
 import { wrapped } from './wrapped.js';
 import { levelsOf } from './logbook.js';
 import { skillScene, bossScene, placeScene } from './world.js';
 
 const H = 36e5;
 const pad = (n) => String(n).padStart(2, '0');
-const NOUN = { Attack: 'zwaardvechter', Strength: 'krachtpatser', Defence: 'schildwacht', Constitution: 'overlever', Ranged: 'scherpschutter', Prayer: 'priester', Magic: 'Mage', Necromancy: 'Necromancer', Slayer: 'Slayer', Summoning: 'bezweerder', Mining: 'mijnwerker', Fishing: 'visser', Woodcutting: 'houthakker', Farming: 'boer', Hunter: 'jager', Divination: 'ziener', Archaeology: 'archeoloog', Smithing: 'smid', Crafting: 'vakman', Fletching: 'bogenmaker', Construction: 'bouwer', Cooking: 'kok', Firemaking: 'vuurmaker', Herblore: 'alchemist', Runecrafting: 'runenmaker', Invention: 'uitvinder', Agility: 'acrobaat', Thieving: 'meesterdief', Dungeoneering: 'kerkerverkenner' };
+const NOUN = { Attack: 'zwaardvechter', Strength: 'krachtpatser', Defence: 'schildwacht', Constitution: 'overlever', Hitpoints: 'overlever', Ranged: 'scherpschutter', Prayer: 'priester', Magic: 'Mage', Necromancy: 'Necromancer', Slayer: 'Slayer', Summoning: 'bezweerder', Mining: 'mijnwerker', Fishing: 'visser', Woodcutting: 'houthakker', Farming: 'boer', Hunter: 'jager', Divination: 'ziener', Archaeology: 'archeoloog', Smithing: 'smid', Crafting: 'vakman', Fletching: 'bogenmaker', Construction: 'bouwer', Cooking: 'kok', Firemaking: 'vuurmaker', Herblore: 'alchemist', Runecrafting: 'runenmaker', Runecraft: 'runenmaker', Sailing: 'schipper', Invention: 'uitvinder', Agility: 'acrobaat', Thieving: 'meesterdief', Dungeoneering: 'kerkerverkenner' };
 // Uur waarop je drukste vier uur beginnen → [bijvoeglijk naamwoord, titel]
 const partOf = (h) => (h >= 20 || h < 4 ? ['nachtelijke', 'Je bent een nachtuil'] : h < 10 ? ['vroege', 'Je bent een vroege vogel'] : h < 16 ? ['zonnige', 'Overdag ben jij op je best'] : ['avondlijke', 'De avond is van jou']);
 
@@ -35,7 +36,7 @@ export function story({ hist, events = [], year, total = null, now = Date.now() 
   for (const s of list) for (const x of s.skills || []) if (x.xp > 0) by.set(x.skill, (by.get(x.skill) || 0) + x.xp);
   const skills = [...by].map(([skill, xp]) => ({ skill, xp, part: xp / w.xp })).sort((a, b) => b.xp - a.xp);
   if (!skills.length) return null;
-  const sum = skills.reduce((a, s) => a + s.xp, 0), main = skills[0], home = skillScene(main.skill) || placeScene('rs3', 'vandaag');
+  const sum = skills.reduce((a, s) => a + s.xp, 0), main = skills[0], home = skillScene(main.skill) || placeScene(curGame(), 'vandaag');
   const second = skillScene(skills[1]?.skill) || home, third = skillScene(skills[2]?.skill) || second;
   const levels = list.reduce((a, s) => a + levelsOf(s), 0), hours = w.ms / H, clock = clockOf(list);
   const quests = [...new Set([...ev.filter((e) => e.k === 'quest').map((e) => e.name), ...list.flatMap((s) => s.quests || [])])];
@@ -63,7 +64,7 @@ export function story({ hist, events = [], year, total = null, now = Date.now() 
     const late = ev.filter((e) => e.k === 'level' && new Date(e.t).getHours() < 6).sort((a, b) => { const m = (t) => new Date(t).getHours() * 60 + new Date(t).getMinutes(); return m(b.t) - m(a.t); })[0];
     out.push({ id: 'clock', scene: third, title: clockTitle, ...clock, total: hours, late: late || null });
   }
-  if (quests.length >= 3) out.push({ id: 'quests', scene: placeScene('rs3', 'avontuur'), names: quests, sinceLog: ev[0]?.t || null });
+  if (quests.length >= 3) out.push({ id: 'quests', scene: placeScene(curGame(), 'avontuur'), names: quests, sinceLog: ev[0]?.t || null });
   if (bosses.length) out.push({ id: 'bosses', scene: bossScene(bosses[0].key), list: bosses.slice(0, 3), n: killed, more: bosses.length - 3 });
   const why = [{ v: `${Math.round(main.part * 100)}%`, t: `van je XP was ${main.skill}` }, ...(hours >= 3 ? [spread ? { v: `${Math.round(hours)} uur`, t: 'gespeeld, op elk moment van de dag' } : { v: `${pad(clock.from)}–${pad(clock.to)} uur`, t: 'zijn jouw drukste uren' }] : []), ...(killed >= 25 ? [{ v: `${killed} kills`, t: 'op bosses' }] : quests.length >= 3 ? [{ v: `${quests.length} quests`, t: 'uitgespeeld' }] : levels ? [{ v: `${levels} levels`, t: 'erbij' }] : [])];
   out.push({ id: 'type', scene: home, type, why });

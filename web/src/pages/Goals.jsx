@@ -242,7 +242,7 @@ export default function Goals() {
           </form>
   );
 
-  if (v3 && game === 'rs3') return (
+  if (v3) return (
     <GoalWall active={active} achieved={achieved} goalName={goalName} levels={levels} wnow={wnow} gpRate={gpRate} addSkill={addSkill} addQuest={addQuest} gpForm={gpForm} planForm={planForm} onDone={complete} onDelete={del} onReopen={reopen}
       askButton={(r) => <AskButton ask={() => askGoal(r)} label="Vraag AI" />}
       renderMore={(r) => (r.steps?.length ? <section className="gw-steps"><Steps goal={r} levels={levels} book={book.data} onToggle={(sid) => tick(r.id, sid)} /></section> : null)} />

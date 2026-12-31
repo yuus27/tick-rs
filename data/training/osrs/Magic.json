@@ -1,0 +1,299 @@
+{
+ "skill": "Magic",
+ "checked": "2026-12-31",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "quests",
+   "from": 1,
+   "to": 10,
+   "kind": "best",
+   "title": "Witch's Potion en Imp Catcher",
+   "where": "Rimmington, Wizards' Tower",
+   "why": "Twee korte quests zonder eisen. Samen meteen level 10.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Magic training"
+    }
+   ],
+   "art": [
+    null,
+    "Witch's Potion.png",
+    "Rimmington"
+   ]
+  },
+  {
+   "id": "strike",
+   "from": 10,
+   "to": 21,
+   "kind": "best",
+   "title": "Strike spells",
+   "where": "Lumbridge of de Gemstone Crab",
+   "why": "Gebruik de hoogste strike die je hebt. Het duurt maar even.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Magic training"
+    }
+   ],
+   "art": [
+    "Staff of air detail.png",
+    "Lumbridge.png",
+    "Lumbridge"
+   ]
+  },
+  {
+   "id": "low",
+   "from": 21,
+   "to": 55,
+   "kind": "best",
+   "title": "Low Level Alchemy",
+   "where": "Overal",
+   "why": "Kan tijdens bijna alles wat je doet, bijvoorbeeld op een rooftop.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    55000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Magic training"
+    }
+   ],
+   "art": [
+    "Nature rune detail.png",
+    "Grand Exchange.png",
+    "Grand Exchange"
+   ]
+  },
+  {
+   "id": "bolts",
+   "from": 27,
+   "to": 55,
+   "kind": "alt",
+   "title": "Bolts enchanten",
+   "where": "Bij elke bank",
+   "why": "Het snelst op lage levels, maar duur en je blijft klikken.",
+   "effort": "actief",
+   "iron": false,
+   "xph": [
+    220000,
+    325000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Magic training"
+    }
+   ],
+   "art": [
+    "Ruby detail.png",
+    null,
+    null
+   ]
+  },
+  {
+   "id": "alch",
+   "from": 55,
+   "to": 70,
+   "kind": "best",
+   "title": "High Level Alchemy",
+   "where": "Overal",
+   "why": "Combineer het met iets anders. Kies items die je met kleine winst alcht.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    78000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Magic training"
+    }
+   ],
+   "art": [
+    "Nature rune detail.png",
+    "Grand Exchange.png",
+    "Grand Exchange"
+   ]
+  },
+  {
+   "id": "alch_a",
+   "from": 70,
+   "to": 99,
+   "kind": "afk",
+   "title": "High Level Alchemy",
+   "where": "Overal",
+   "why": "Kan tijdens Agility of een quest, en levert vaak een beetje op.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    78000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Magic training"
+    }
+   ],
+   "art": [
+    "Nature rune detail.png",
+    "Grand Exchange.png",
+    "Grand Exchange"
+   ]
+  },
+  {
+   "id": "burst",
+   "from": 70,
+   "to": 94,
+   "kind": "best",
+   "title": "Ice Burst op maniacal monkeys",
+   "where": "Ape Atoll, onder de grond",
+   "why": "Je raakt negen monkeys tegelijk en krijgt er Hitpoints-XP bij.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    250000,
+    310000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "req": {
+    "quests": [
+     "Desert Treasure I",
+     "Monkey Madness II"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Magic training"
+    }
+   ],
+   "art": [
+    "Maniacal monkey.png",
+    null,
+    "Ape Atoll"
+   ]
+  },
+  {
+   "id": "barrage",
+   "from": 94,
+   "to": 99,
+   "kind": "best",
+   "title": "Ice Barrage op maniacal monkeys",
+   "where": "Ape Atoll, onder de grond",
+   "why": "De snelste gewone manier naar 99.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    320000,
+    400000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "req": {
+    "quests": [
+     "Desert Treasure I",
+     "Monkey Madness II"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Magic training"
+    }
+   ],
+   "art": [
+    "Maniacal monkey.png",
+    null,
+    "Ape Atoll"
+   ]
+  },
+  {
+   "id": "jewel",
+   "from": 80,
+   "to": 99,
+   "kind": "alt",
+   "title": "String Jewellery",
+   "where": "Bij elke bank",
+   "why": "Lunar spell die je rustig bij de bank doet, voor weinig geld.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    140000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "req": {
+    "quests": [
+     "Lunar Diplomacy"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Magic training"
+    }
+   ],
+   "art": [
+    "Unpowered orb detail.png",
+    null,
+    null
+   ]
+  },
+  {
+   "id": "plank",
+   "from": 86,
+   "to": 99,
+   "kind": "alt",
+   "title": "Plank Make",
+   "where": "Bij elke bank",
+   "why": "Maak je eigen planks voor Construction. Automatisch is het bijna AFK.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    86000,
+    144000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "req": {
+    "quests": [
+     "Dream Mentor"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Magic training"
+    }
+   ],
+   "art": [
+    "Mahogany plank detail.png",
+    null,
+    null
+   ]
+  }
+ ]
+}

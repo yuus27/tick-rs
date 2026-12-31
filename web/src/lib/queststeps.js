@@ -125,7 +125,7 @@ function listUnder(doc, re) {
 
 export function readSteps(root) {
   const doc = root.cloneNode(true);
-  doc.querySelectorAll('.floornumber-us, .floornumber-help, sup.reference, .mw-editsection, style, script, .navbox').forEach((n) => n.remove());
+  doc.querySelectorAll('.floornumber-us, .floornumber-help, sup.reference, .mw-editsection, .leagues-global-flag, .league-region, style, script, .navbox').forEach((n) => n.remove());
   const sections = [], seen = {};
   let sec = null;
   const open = (name) => { sec = { name, need: [], text: [], maps: [], steps: [] }; sections.push(sec); };

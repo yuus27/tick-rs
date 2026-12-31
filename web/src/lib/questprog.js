@@ -1,4 +1,5 @@
 // Voortgang per quest, per account. Los van de grote store: het kleine venster (een eigen venster) leest en schrijft hetzelfde.
+import { curGame } from './games.js';
 import { useMemo, useSyncExternalStore } from 'react';
 import { storeGet } from './api.js';
 import { storeChange } from './sync.js';
@@ -28,7 +29,7 @@ const load = () => { loading ||= storeGet(KEY).catch(() => null).then((v) => { d
 if (typeof window !== 'undefined') window.addEventListener?.('tick:store', (e) => { if (data && ['*', KEY].includes(e.detail?.key)) storeGet(KEY).then((v) => { data = merge(data, v); emit(); }, () => {}); });
 const sub = (f) => { subs.add(f); load(); return () => subs.delete(f); };
 
-export const acctOf = (rsn) => `rs3:${String(rsn || '').trim().toLowerCase()}`;
+export const acctOf = (rsn) => `${curGame()}:${String(rsn || '').trim().toLowerCase()}`;
 export function setProg(acct, title, patch) {
   const q = normTitle(title), old = data?.[acct]?.[q] || { t: title, d: [], p: [] };
   const v = { ...old, ...(typeof patch === 'function' ? patch(old) : patch), t: title, at: Date.now() };

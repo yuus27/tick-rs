@@ -1,4 +1,5 @@
 // PvM (RS3, nieuw ontwerp): de bosses die je versloeg staan in je zaal. Hoe groter, hoe vaker.
+import { curGame } from '../../lib/games.js';
 import { useMemo } from 'react';
 import { useApp, acctKey } from '../../lib/store.jsx';
 import { useBosses } from '../../lib/useBosses.js';
@@ -22,13 +23,13 @@ const dur = (ms) => { const m = Math.max(1, Math.round(ms / 60e3)); return m < 6
 
 export default function Hall({ children }) {
   const { player, rsn, advlog } = useApp();
-  const bosses = useBosses(), { plan } = bosses, { next } = useBossBoard(bosses), book = usePriceBook('rs3');
-  const stored = advlog?.[acctKey('rs3', rsn)];
+  const bosses = useBosses(), { plan } = bosses, { next } = useBossBoard(bosses), book = usePriceBook(curGame());
+  const stored = advlog?.[acctKey(curGame(), rsn)];
   const events = useMemo(() => readLog(mergeLog(stored, player.data?.activities) || stored), [stored, player.data]);
   const h = useMemo(() => (plan ? { ...hallOf(plan), ...(next ? { next: next.x, why: next } : {}) } : null), [plan, next]);
   const run = useMemo(() => lastRun(events), [events]);
   const drops = useMemo(() => events.filter((e) => e.k === 'drop').reverse().slice(0, 6).map((e) => ({ ...e, p: priceOf(book.data, e.name) })), [events, book.data]);
-  useScene(h ? bossScene((h.stand[0] || h.next)?.b.key) : placeScene('rs3', 'avontuur'));
+  useScene(h ? bossScene((h.stand[0] || h.next)?.b.key) : placeScene(curGame(), 'avontuur'));
   if (!rsn) return <div className="page"><Empty icon="info" title="Stel je RSN in">Dan haalt tick. je kills en drops uit je Adventurer's Log.</Empty></div>;
   if (!h) return <div className="page">{player.loading ? <Skel h={480} /> : <Empty icon="sword" title="Je account is nog niet geladen">Klik rechtsboven op vernieuwen.</Empty>}{children}</div>;
   const mx = run ? Math.max(...run.bars.map((b) => b.n)) : 1;

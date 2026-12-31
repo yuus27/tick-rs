@@ -131,7 +131,7 @@ class Boundary extends Component {
 function View({ route }) {
   const [a, b] = route.parts;
   const { game, settings } = useApp();
-  const un = game === 'rs3' && isV3(settings); // Unlock radar en Pathway zijn daar één pagina
+  const un = isV3(settings); // Unlock radar en Pathway zijn daar één pagina
   switch (a) {
     case undefined: return <Dashboard />;
     case 'play': return <Play />;
@@ -248,7 +248,7 @@ export default function App() {
       <MusicEngine section={route.parts[0] || ''} />
       {!v3 && <div className="ambient" aria-hidden="true"><div className="orb a" /><div className="orb b" /><div className="grain" /></div>}
       <div className="shell">
-        {v3 && !['map', 'patch', ...(game === 'rs3' ? [] : ['questroute']), ...(game === 'rs3' ? [] : ['wrapped'])].includes(section) && <World scene={scene} tall={['', 'skills', 'bosses', ...WIDE].includes(section)} full={game === 'rs3' && (section === 'wrapped' || (section === 'quests' && !!route.parts[1]))} alive={section === '' || (game === 'rs3' && WIDE.includes(section)) || (!!route.parts[1] && ['skills', 'bosses', 'quests'].includes(section))} home={section === ''} />}
+        {v3 && !['map', 'patch'].includes(section) && <World scene={scene} tall={['', 'skills', 'bosses', ...WIDE].includes(section)} full={section === 'wrapped' || (section === 'quests' && !!route.parts[1])} alive={section === '' || WIDE.includes(section) || (!!route.parts[1] && ['skills', 'bosses', 'quests'].includes(section))} home={section === ''} />}
         {!v3 && <Sidebar section={section} />}
         <div className="content">
           {v3 ? <TopNav section={section} /> : <Topbar />}

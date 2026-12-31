@@ -28,6 +28,7 @@ export const METHOD_ART = {
 // Een paar namen komen bij meer skills voor
 const OWN = { 'Thieving:bandits': ['Menaphite marketeer.png'], 'Construction:teak': [] };
 export function methodArt(skill, m) {
+  if (m?.art) return { fig: m.art[0] || null, bg: m.art[1] || null, page: m.art[2] || null }; // OSRS: staat bij de methode zelf
   const [fig, bg, page] = OWN[`${skill}:${m?.id}`] || METHOD_ART[m?.id] || [];
   return { fig: fig || null, bg: bg || null, page: page || null };
 }

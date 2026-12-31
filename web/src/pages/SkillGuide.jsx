@@ -191,8 +191,7 @@ export default function SkillGuide({ skill, query }) {
   const known = cfg.skills.find((s) => s.toLowerCase() === skill.toLowerCase()) || skill;
   const s = (player.data?.skills || []).find((x) => x.name === known);
   const isF2P = cfg.f2p.includes(known);
-  // tick.-advies bestaat (nog) alleen voor RS3
-  const modes = MODES.filter(([k]) => (k !== 'f2p' || isF2P) && (k !== 'advies' || game === 'rs3'));
+  const modes = MODES.filter(([k]) => (k !== 'f2p' || isF2P) );
   const [mode, setMode] = useState(query.mode && modes.some(([k]) => k === query.mode) ? query.mode : modes[0][0]);
   useEffect(() => { if (!modes.some(([k]) => k === mode)) setMode(modes[0][0]); }, [game]); // eslint-disable-line react-hooks/exhaustive-deps
   const cap = skillMax(game, known);
@@ -223,7 +222,7 @@ export default function SkillGuide({ skill, query }) {
 
   const guide = (
     <>
-      {isV3(settings) && game === 'rs3' && <SkillSpot skill={known} />}
+      {isV3(settings) && <SkillSpot skill={known} />}
 
       <section className="card rise" style={{ padding: 0, animationDelay: '.08s' }}>
         <div className="tabs" style={{ padding: '0 14px' }} role="tablist">
@@ -267,8 +266,8 @@ export default function SkillGuide({ skill, query }) {
       {guide}
     </div>
   );
-  // RS3, nieuw ontwerp: eerst de keuze van nu, de volledige gids zit eronder
-  if (game === 'rs3' && isV3(settings)) return (
+  // Nieuw ontwerp: eerst de keuze van nu, de volledige gids zit eronder
+  if (isV3(settings)) return (
     <SkillPath skill={known} level={lvl} xp={xp} target={near} fallback={classic}
       actions={<><button type="button" className="btn" onClick={() => addGoal(near)} disabled={nearIn || lvl >= near}>{nearIn ? 'Staat bij je Goals' : lvl >= near ? 'Je bent er al' : `Zet level ${near} als goal`}</button><AskButton ask={() => ({ ...ask(), vraag: TEMPLATES.skill_plan.vraag({ skill: known, level: near }) })} label="Vraag AI" /></>}>
       <details className="nx-more" open={!!query.mode}><summary>Volledige gids, quests en details</summary><div className="col" style={{ gap: 18, paddingTop: 14 }}>{guide}</div></details>

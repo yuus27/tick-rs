@@ -1,0 +1,221 @@
+{
+ "skill": "Fishing",
+ "checked": "2026-12-31",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "quests",
+   "from": 1,
+   "to": 20,
+   "kind": "best",
+   "title": "Sea Slug en Fishing Contest",
+   "where": "Ardougne, Hemenster",
+   "why": "Samen geven ze genoeg XP om de langzaamste levels over te slaan.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Fishing training"
+    }
+   ],
+   "art": [
+    "Fish shoal.png",
+    "Fishing Contest.png",
+    "Ardougne"
+   ]
+  },
+  {
+   "id": "fly",
+   "from": 20,
+   "to": 58,
+   "kind": "best",
+   "title": "Fly fishing",
+   "where": "Barbarian Village",
+   "why": "Trout en salmon. Drop alles, dat is het snelst.",
+   "how": "Neem een fly fishing rod en veel feathers mee.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    13000,
+    37000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Fishing training"
+    }
+   ],
+   "art": [
+    "Raw trout detail.png",
+    "Barbarian Village.png",
+    "Barbarian Village"
+   ]
+  },
+  {
+   "id": "barb",
+   "from": 58,
+   "to": 99,
+   "kind": "best",
+   "title": "Barbarian Fishing",
+   "where": "Otto's Grotto",
+   "why": "Je krijgt er Strength- en Agility-XP bij. Met 3-tick haal je op 99 rond 108K.",
+   "how": "Praat eerst met Otto voor de barbarian rod.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    37000,
+    57000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "skills": {
+     "Agility": 30,
+     "Strength": 30
+    }
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Fishing training"
+    }
+   ],
+   "art": [
+    "Raw salmon detail.png",
+    "Barbarian Outpost.png",
+    "Otto's Grotto"
+   ]
+  },
+  {
+   "id": "drift",
+   "from": 47,
+   "to": 99,
+   "kind": "alt",
+   "title": "Drift net fishing",
+   "where": "Onder water bij Fossil Island",
+   "why": "Traint Fishing en Hunter tegelijk. Voor beide samen is dit het snelst.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    53000,
+    88000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "req": {
+    "skills": {
+     "Hunter": 44
+    },
+    "quests": [
+     "Bone Voyage"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Fishing training"
+    }
+   ],
+   "art": [
+    null,
+    "Drift net fishing.png",
+    "Fossil Island"
+   ]
+  },
+  {
+   "id": "temp",
+   "from": 35,
+   "to": 99,
+   "kind": "alt",
+   "title": "Tempoross",
+   "where": "Ruins of Unkah",
+   "why": "Een rustige boss die je met een groep doet. Je wint er de tome of water en de Spirit angler's outfit.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    30000,
+    70000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Fishing training"
+    }
+   ],
+   "art": [
+    "Tempoross.png",
+    "Tempoross Cove.png",
+    "Tempoross Cove"
+   ]
+  },
+  {
+   "id": "karam",
+   "from": 65,
+   "to": 99,
+   "kind": "afk",
+   "title": "Karambwan",
+   "where": "Fairy ring DKP, Karamja",
+   "why": "Rustig en je verdient eraan.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    29000,
+    42000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "quests": [
+     "Tai Bwo Wannai Trio"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Fishing training"
+    }
+   ],
+   "art": [
+    "Raw karambwan detail.png",
+    null,
+    "Tai Bwo Wannai"
+   ]
+  },
+  {
+   "id": "minnow",
+   "from": 82,
+   "to": 99,
+   "kind": "alt",
+   "title": "Minnows",
+   "where": "Fishing Guild",
+   "why": "Ruil ze in voor sharks. Goed geld voor weinig werk.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    40000,
+    56000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Fishing training"
+    }
+   ],
+   "art": [
+    "Raw shark detail.png",
+    "Fishing Guild.png",
+    "Fishing Guild"
+   ]
+  }
+ ]
+}

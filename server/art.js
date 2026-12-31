@@ -6,7 +6,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { Worker } from 'node:worker_threads';
 import { CLIPS } from './shared/actionbars.js';
-import { SKILL_PLACES } from './shared/skillplaces.js';
+import { SKILL_PLACES, OSRS_SKILL_PLACES } from './shared/skillplaces.js';
 import { RS3_BOSSES } from './shared/rs3bosses.js';
 import { BOSS_PLACES } from './shared/bossplaces.js';
 
@@ -19,6 +19,7 @@ export const ART = {
   'osrs-held': [OSRS, 'TzKal-Zuk.png'],
   ...Object.fromEntries(RS3_BOSSES.map((b) => [`rs3-boss-${b.key}`, [RS3, b.img]])),
   ...Object.fromEntries(Object.entries(BOSS_PLACES).map(([k, [img]]) => [`rs3-bossplek-${k}`, [RS3, img]])),
+  ...Object.fromEntries(Object.entries(OSRS_SKILL_PLACES).flatMap(([s, p]) => [[`osrs-skill-${s.toLowerCase()}`, [OSRS, p.img]], ...(p.fig ? [[`osrs-figuur-${s.toLowerCase()}`, [OSRS, p.fig]]] : [])])),
   ...Object.fromEntries(Object.entries(SKILL_PLACES).flatMap(([s, p]) => [[`rs3-skill-${s.toLowerCase()}`, [RS3, p.img]], ...(p.fig ? [[`rs3-figuur-${s.toLowerCase()}`, [RS3, p.fig]]] : [])])),
 };
 const MAX = 12 * 1024 * 1024;

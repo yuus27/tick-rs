@@ -16,6 +16,11 @@ export const goalMax = (game, skill) => (game === 'rs3' ? (skill === 'Invention'
 
 const MELEE = ['Attack', 'Strength', 'Defence', 'Hitpoints', 'Constitution'];
 
+// De game die nu openstaat. De app toont er altijd maar één; de store zet hem bij elke wissel.
+let current = 'rs3';
+export const curGame = () => current;
+export const setCurGame = (g) => { current = g === 'osrs' ? 'osrs' : 'rs3'; };
+
 export const GAMES = {
   osrs: {
     id: 'osrs',

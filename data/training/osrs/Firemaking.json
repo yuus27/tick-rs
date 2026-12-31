@@ -1,0 +1,148 @@
+{
+ "skill": "Firemaking",
+ "checked": "2026-12-31",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "low",
+   "from": 1,
+   "to": 30,
+   "kind": "best",
+   "title": "Gewone logs en oak logs",
+   "where": "Grand Exchange",
+   "why": "Steek steeds een rij logs aan. Je bent hier zo doorheen.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    59000,
+    89000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Firemaking training"
+    }
+   ],
+   "art": [
+    null,
+    "Grand Exchange.png",
+    "Grand Exchange"
+   ]
+  },
+  {
+   "id": "mid",
+   "from": 30,
+   "to": 50,
+   "kind": "best",
+   "title": "Willow en maple logs",
+   "where": "Grand Exchange",
+   "why": "Willow vanaf 30 en maple vanaf 45. Allebei bijna gratis.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    133000,
+    200000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Firemaking training"
+    }
+   ],
+   "art": [
+    "Yew logs detail.png",
+    "Grand Exchange.png",
+    "Grand Exchange"
+   ]
+  },
+  {
+   "id": "winter",
+   "from": 50,
+   "to": 99,
+   "kind": "best",
+   "title": "Wintertodt",
+   "where": "Noord-Kourend",
+   "why": "Je verdient geld in plaats van dat het kost, en je wint de Pyromancer outfit en de tome of fire.",
+   "how": "Neem warme kleding, eten, een bijl en een tinderbox mee. Ga naar een drukke world.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    161000,
+    320000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Firemaking training"
+    }
+   ],
+   "art": [
+    "Bruma torch detail.png",
+    "Wintertodt Camp.png",
+    "Wintertodt Camp"
+   ]
+  },
+  {
+   "id": "burn",
+   "from": 60,
+   "to": 99,
+   "kind": "alt",
+   "title": "Yew, magic en redwood logs",
+   "where": "Grand Exchange",
+   "why": "Sneller dan Wintertodt, maar je betaalt de logs.",
+   "effort": "actief",
+   "iron": false,
+   "xph": [
+    300000,
+    519000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Firemaking training"
+    }
+   ],
+   "art": [
+    "Redwood logs detail.png",
+    "Grand Exchange.png",
+    "Grand Exchange"
+   ]
+  },
+  {
+   "id": "fire",
+   "from": 30,
+   "to": 99,
+   "kind": "afk",
+   "title": "Campfire",
+   "where": "Bij elke bank",
+   "why": "Gooi een inventory logs op een kampvuur en kijk een film.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    59000,
+    232000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Firemaking training"
+    }
+   ],
+   "art": [
+    "Yew logs detail.png",
+    null,
+    null
+   ]
+  }
+ ]
+}

@@ -1,0 +1,187 @@
+{
+ "skill": "Runecraft",
+ "checked": "2026-12-31",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "quests",
+   "from": 1,
+   "to": 27,
+   "kind": "best",
+   "title": "Rune Mysteries, Enter the Abyss en Temple of the Eye",
+   "where": "Lumbridge, Varrock, Wizards' Tower",
+   "why": "Drie quests en je bent klaar voor Guardians of the Rift.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Runecraft training"
+    }
+   ],
+   "art": [
+    null,
+    "Temple of the Eye.png",
+    "Wizards' Tower"
+   ]
+  },
+  {
+   "id": "gotr",
+   "from": 27,
+   "to": 99,
+   "kind": "afk",
+   "title": "Guardians of the Rift",
+   "where": "Temple of the Eye",
+   "why": "Leuke minigame met Mining- en Crafting-XP erbij. Je wint er de Raiments of the Eye en de colossal pouch.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    25000,
+    70000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "quests": [
+     "Temple of the Eye"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Runecraft training"
+    }
+   ],
+   "art": [
+    null,
+    "Guardians of the Rift.png",
+    "Guardians of the Rift"
+   ]
+  },
+  {
+   "id": "gotr_b",
+   "from": 27,
+   "to": 50,
+   "kind": "best",
+   "title": "Guardians of the Rift",
+   "where": "Temple of the Eye",
+   "why": "Begin hier: je spaart meteen de outfit, waar je later veel aan hebt.",
+   "how": "Maak de runes die op dat moment de meeste punten geven en repareer je pouches op tijd.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    25000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "quests": [
+     "Temple of the Eye"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Runecraft training"
+    }
+   ],
+   "art": [
+    null,
+    "Guardians of the Rift.png",
+    "Guardians of the Rift"
+   ]
+  },
+  {
+   "id": "lava",
+   "from": 50,
+   "to": 99,
+   "kind": "best",
+   "title": "Lava runes",
+   "where": "Fire Altar, Al Kharid",
+   "why": "De snelste manier in je eentje. Neem binding necklaces en stamina potions mee.",
+   "effort": "actief",
+   "iron": false,
+   "xph": [
+    61000,
+    102000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Runecraft training"
+    }
+   ],
+   "art": [
+    "Lava rune detail.png",
+    "Al Kharid.png",
+    "Fire Altar"
+   ]
+  },
+  {
+   "id": "blood",
+   "from": 77,
+   "to": 99,
+   "kind": "alt",
+   "title": "Blood runes",
+   "where": "Arceuus",
+   "why": "Rustig en je verdient goed. Vanaf 90 zijn soul runes sneller.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    36000,
+    44000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "skills": {
+     "Mining": 38,
+     "Crafting": 38
+    }
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Runecraft training"
+    }
+   ],
+   "art": [
+    null,
+    "Arceuus.png",
+    "Arceuus"
+   ]
+  },
+  {
+   "id": "zmi",
+   "from": 40,
+   "to": 99,
+   "kind": "cheap",
+   "title": "Ourania Altar",
+   "where": "Ourania Cave",
+   "why": "Goedkoop zonder minigame. Met daeyalt essence haal je anderhalf keer zoveel XP.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    32700,
+    77000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Runecraft training"
+    }
+   ],
+   "art": [
+    null,
+    null,
+    "Ourania Cave"
+   ]
+  }
+ ]
+}

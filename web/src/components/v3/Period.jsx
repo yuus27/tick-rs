@@ -1,4 +1,5 @@
 // Progress (RS3, nieuw ontwerp): eerst de conclusie, dan je dagen, dan waar je tijd in ging. De rest staat achter "Meer cijfers".
+import { curGame } from '../../lib/games.js';
 import { useMemo } from 'react';
 import { useScene } from '../../lib/scene.js';
 import { skillScene, bossScene, placeScene } from '../../lib/world.js';
@@ -14,7 +15,7 @@ export default function Period({ c, rec, kind, setKind, hist, log, note, actions
   const ups = useMemo(() => upsIn(hist.filter((h) => h.skills), events, from, to), [hist, events, from, to]);
   const v = verdict(c, rec, { ups, kills });
   const top = c.perSkill.filter((r) => r.cur > 0), boss = kills?.n >= 5 ? bossScene(kills.key) : null;
-  const scene = boss || skillScene(top[0]?.skill) || placeScene('rs3', 'vandaag');
+  const scene = boss || skillScene(top[0]?.skill) || placeScene(curGame(), 'vandaag');
   useScene(scene);
   const n = c.curB.length, mx = Math.max(1, ...c.curB.map((x) => x || 0), ...c.prevB.map((x) => x || 0)), h = (x) => `${(x || 0) > 0 ? Math.max(1.2, (x / mx) * 84) : 0}%`;
   return (

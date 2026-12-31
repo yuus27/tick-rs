@@ -1,0 +1,154 @@
+{
+ "skill": "Cooking",
+ "checked": "2026-12-31",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "fish1",
+   "from": 1,
+   "to": 30,
+   "kind": "best",
+   "title": "Trout, pike en salmon",
+   "where": "Rogues' Den of Hosidius",
+   "why": "Kook steeds de beste vis voor je level. Dit is zo voorbij.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Cooking training"
+    }
+   ],
+   "art": [
+    "Raw trout detail.png",
+    "Rogues' Den.png",
+    "Rogues' Den"
+   ]
+  },
+  {
+   "id": "karam",
+   "from": 30,
+   "to": 99,
+   "kind": "best",
+   "title": "Karambwan, 1-tick",
+   "where": "Hosidius of Rogues' Den",
+   "why": "De snelste XP in Cooking. Hou de knop ingedrukt en klik steeds een nieuwe.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    464000,
+    950000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "quests": [
+     "Tai Bwo Wannai Trio"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Cooking training"
+    }
+   ],
+   "art": [
+    "Raw karambwan detail.png",
+    "Hosidius Kitchen.png",
+    "Hosidius Kitchen"
+   ]
+  },
+  {
+   "id": "karam_a",
+   "from": 30,
+   "to": 99,
+   "kind": "afk",
+   "title": "Karambwan",
+   "where": "Hosidius Kitchen",
+   "why": "Een hele inventory per klik. Meestal hou je er iets aan over. De ranges in Hosidius Kitchen speel je vrij met de Easy Kourend Diary.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    141000,
+    273000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "quests": [
+     "Tai Bwo Wannai Trio"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Cooking training"
+    }
+   ],
+   "art": [
+    "Cooked karambwan detail.png",
+    "Hosidius Kitchen.png",
+    "Hosidius Kitchen"
+   ]
+  },
+  {
+   "id": "wine",
+   "from": 35,
+   "to": 99,
+   "kind": "cheap",
+   "title": "Jug of wine",
+   "where": "Bij elke bank",
+   "why": "Vanaf 68 mislukt er niets meer en haal je dit tempo.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    490000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Cooking training"
+    }
+   ],
+   "art": [
+    "Jug of wine detail.png",
+    null,
+    null
+   ]
+  },
+  {
+   "id": "fish2",
+   "from": 40,
+   "to": 99,
+   "kind": "alt",
+   "title": "Lobster, shark en anglerfish",
+   "where": "Hosidius Kitchen, Myths' Guild",
+   "why": "Geen quest nodig. Hoger dan 84 zijn anglerfish het beste.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    120000,
+    335000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Cooking training"
+    }
+   ],
+   "art": [
+    "Raw anglerfish detail.png",
+    "Hosidius Kitchen.png",
+    "Hosidius Kitchen"
+   ]
+  }
+ ]
+}

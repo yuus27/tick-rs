@@ -1,0 +1,194 @@
+{
+ "skill": "Smithing",
+ "checked": "2026-12-31",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "knight",
+   "from": 1,
+   "to": 29,
+   "kind": "best",
+   "title": "The Knight's Sword",
+   "where": "Falador en Port Sarim",
+   "why": "Eén quest geeft 12.725 XP: van level 1 naar 29. Je hebt wel 10 Mining nodig.",
+   "how": "Koop de iron bars en blurite haal je zelf. Pas op voor de ice warriors.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "skills": {
+     "Mining": 10
+    }
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Smithing training"
+    }
+   ],
+   "art": [
+    null,
+    "The Knight's Sword.png",
+    "Falador"
+   ]
+  },
+  {
+   "id": "anvil",
+   "from": 29,
+   "to": 40,
+   "kind": "best",
+   "title": "Iron en steel items",
+   "where": "Varrock west",
+   "why": "Maak het duurste item dat je kunt. Dit duurt minder dan een uur.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Smithing training"
+    }
+   ],
+   "art": [
+    null,
+    "Varrock.png",
+    "Varrock"
+   ]
+  },
+  {
+   "id": "gold",
+   "from": 40,
+   "to": 99,
+   "kind": "best",
+   "title": "Gold bars bij de Blast Furnace",
+   "where": "Keldagrim",
+   "why": "Met goldsmith gauntlets veruit de snelste manier. Zonder is het maar 164K per uur.",
+   "how": "Ga naar een Blast Furnace-world en neem ice gloves en stamina potions mee.",
+   "effort": "actief",
+   "iron": false,
+   "xph": [
+    380000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "req": {
+    "quests": [
+     "Family Crest"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Smithing training"
+    }
+   ],
+   "art": [
+    "Gold bar detail.png",
+    "Blast Furnace.png",
+    "Blast Furnace"
+   ]
+  },
+  {
+   "id": "foundry",
+   "from": 15,
+   "to": 99,
+   "kind": "alt",
+   "title": "Giants' Foundry",
+   "where": "Ten oosten van Al Kharid",
+   "why": "Leuke minigame die zichzelf terugbetaalt. Met de punten koop je het Smiths' Uniform en de double ammo mould.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    97000,
+    253000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "quests": [
+     "Sleeping Giants"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Smithing training"
+    }
+   ],
+   "art": [
+    null,
+    "Giants' Foundry.png",
+    "Giants' Foundry"
+   ]
+  },
+  {
+   "id": "bf",
+   "from": 30,
+   "to": 99,
+   "kind": "cheap",
+   "title": "Steel, mithril en adamant bars",
+   "where": "Blast Furnace, Keldagrim",
+   "why": "Je verdient meer dan een miljoen per uur terwijl je traint.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    94000,
+    108000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "quests": [
+     "The Giant Dwarf"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Smithing training"
+    }
+   ],
+   "art": [
+    "Gold bar detail.png",
+    "Blast Furnace.png",
+    "Blast Furnace"
+   ]
+  },
+  {
+   "id": "balls",
+   "from": 35,
+   "to": 99,
+   "kind": "afk",
+   "title": "Cannonballs",
+   "where": "Edgeville of Prifddinas",
+   "why": "Bijna nooit klikken en je maakt winst. Met een double ammo mould gaat het twee keer zo snel.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    13800,
+    27600
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "quests": [
+     "Dwarf Cannon"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Smithing training"
+    }
+   ],
+   "art": [
+    "Steel cannonball detail.png",
+    null,
+    "Edgeville"
+   ]
+  }
+ ]
+}

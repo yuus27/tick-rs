@@ -1,11 +1,11 @@
 // Nadenken: speelt duizenden volgordes van quests en training na op jouw account en houdt de snelste.
 import { xpFor, levelFor } from '../xp.js';
-import { skillMax } from '../games.js';
+import { skillMax, curGame } from '../games.js';
 
 export function thinker(K) {
   const { Q, me } = K, ok = (r, done) => K.met(r, done), roughHours = K.hours;
   const closure = (names) => { const out = new Set(), go = (n) => { const q = Q.get(n); if (!q || out.has(n) || me.done.has(n)) return; out.add(n); q.q.forEach((r) => ok(r, me.done) || go(r.n)); }; names.forEach(go); return out; };
-  const gain = (st, q) => { for (const [s, x] of Object.entries(q.xp)) { st.xp[s] = (st.xp[s] || 0) + x; st.lv[s] = Math.max(st.lv[s] || 1, levelFor(st.xp[s], s, skillMax('rs3', s))); } st.qp += q.qp; st.done.add(q.n); };
+  const gain = (st, q) => { for (const [s, x] of Object.entries(q.xp)) { st.xp[s] = (st.xp[s] || 0) + x; st.lv[s] = Math.max(st.lv[s] || 1, levelFor(st.xp[s], s, skillMax(curGame(), s))); } st.qp += q.qp; st.done.add(q.n); };
   const train = (st, s, l, why, steps) => { const h = roughHours(s, st.lv[s] || 1, l, st.xp[s]), from = st.lv[s] || 1, last = steps.findLast((x) => x.t === 'skill' && x.s === s); st.xp[s] = Math.max(st.xp[s] || 0, xpFor(l, s)); st.lv[s] = l; if (last && steps.at(-1) === last) { last.to = l; last.h += h; } else steps.push({ t: 'skill', s, from, to: l, h, why }); return h; };
   // Speelt één volgorde helemaal na: XP van een quest telt mee voor wat erna komt
   function play(goal, need, w, extra) {

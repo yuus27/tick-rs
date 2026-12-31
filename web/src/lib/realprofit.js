@@ -1,5 +1,6 @@
 // Winst die je ook echt krijgt (RS3): de rekensom van de wiki, maar dan met jouw cash, de buy limit en wat er het laatste uur
 // echt op de GE werd verhandeld. Rekent met één uur werk: de meeste buy limits gelden per vier uur, dus daarna is het vaak wachten.
+import { curGame } from './games.js';
 import { wikiApi, useAsync } from './api.js';
 import { useMemo } from 'react';
 import { RS3_BOSSES } from './bosses.js';
@@ -88,6 +89,7 @@ export const gpOf = (m) => (m.real ? m.real.gp : m.profit);
 
 // De boss die bij een methode hoort: "Killing Nex: Angel of Death" → aod. De langste naam wint.
 export function bossOfMethod(name) {
+  if (curGame() !== 'rs3') return null;
   const t = norm(name).replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ');
   if (!/\bkill|\bboss|\bfight|\bdefeat/.test(t)) return null;
   const clean = (n) => norm(n).replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').replace(/^the /, '');
@@ -115,7 +117,9 @@ export function addReal(judged, { tables, book, cash, taxPct, weak = new Set() }
     return { ...m, real, hardBoss: hard };
   });
 }
-export function useRealMethods(judged, { on = true, book, cash = null, settings, weak }) {
+// Alleen voor RS3: op de OSRS-wiki rekent tick. al met gestructureerde gegevens
+export function useRealMethods(judged, { on: want = true, book, cash = null, settings, weak }) {
+  const on = want && curGame() === 'rs3';
   const titles = useMemo(() => (on ? [...new Set(judged.filter((m) => methodOk(m) && m.title).sort((a, b) => b.profit - a.profit).slice(0, 80).map((m) => m.title))] : []), [on, judged]);
   const t = useAsync(() => loadTables(titles), [titles.join('|')], { enabled: titles.length > 0 });
   const list = useMemo(() => (on ? addReal(judged, { tables: t.data, book, cash, taxPct: Number(settings?.rs3TaxPct ?? 2), weak }) : judged), [on, judged, t.data, book, cash, settings, weak]);

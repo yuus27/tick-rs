@@ -2,7 +2,7 @@
 // Tijd komt uit de trainingsmethodes (XP per uur van de wiki), kosten uit recepten en GE-prijzen.
 import { missingFor } from './training.js';
 import { fine } from './stages.js';
-import { skillMax } from './games.js';
+import { skillMax, curGame } from './games.js';
 import { xpFor } from './xp.js';
 import { gePrice, methodsFor, cheapestPath } from './rs3cost.js';
 import { forgingPlan } from './rs3smith.js';
@@ -18,7 +18,7 @@ const EFF = { afk: 0, gemiddeld: 1, actief: 2 };
 
 // mode: 'now' (snelst dat je kunt), 'calm' (rustigst), 'all' (snelst als je alle quests had)
 export function route(methods, { skill, xp, target, levels = {}, quests, iron = false, mode = 'now' }) {
-  const cap = skillMax('rs3', skill), list = fine(skill, methods).filter((m) => (iron ? m.iron !== false : m.kind !== 'iron'));
+  const cap = skillMax(curGame(), skill), list = fine(skill, methods).filter((m) => (iron ? m.iron !== false : m.kind !== 'iron'));
   const out = [], miss = new Map();
   let l = 1;
   while (l < target && xpFor(l + 1, skill) <= xp) l++;
@@ -53,8 +53,22 @@ export const ASHES = [['Impious ashes', 4], ['Accursed ashes', 12.5], ['Infernal
 const BURY = 5800, OFFER = 1800, HOUR = 2e6; // per uur met powder of burials, per uur bij een altar, en wat een uur van je tijd waard is
 export const altarOf = (con) => (con >= 75 ? { key: 'gilded', name: 'Gilded altar in je huis', x: 3.5, save: 0 } : con >= 55 ? { key: 'chapel', name: 'Chapel in Fort Forinthry, tier 2', x: 2.5, save: 0.06 } : con >= 15 ? { key: 'chapel', name: 'Chapel in Fort Forinthry, tier 1', x: 2, save: 0.03 } : { key: 'none', name: 'Gewoon begraven', x: 1, save: 0 });
 const okRow = (book, n) => { const r = book?.byName?.[n.toLowerCase()]; return r?.price && r.rel !== 'onbetrouwbaar' ? r : null; };
+// OSRS: bones op een gilded altar (3,5x) of bij de Chaos Temple (3,5x en de helft blijft over). Aantallen per uur van de wiki.
+const BONES_OSRS = [['Bones', 4.5], ['Big bones', 15], ['Babydragon bones', 30], ['Wyrm bones', 50], ['Dragon bones', 72], ['Wyvern bones', 72], ['Drake bones', 80], ['Lava dragon bones', 85], ['Hydra bones', 110], ['Dagannoth bones', 125], ['Superior dragon bones', 150]];
+function prayerOsrs({ need, book, iron }) {
+  const row = (n) => { const r = book.byName?.[n.toLowerCase()]; return r?.price ? r : null; };
+  const calc = (rate, x) => BONES_OSRS.map(([n, b]) => { const r = row(n); if (!r) return null; const q = Math.ceil(need / (b * x)); return { n, x: b, q, h: q / rate, gp: q * r.price, limit: r.limit || null }; }).filter(Boolean);
+  const home = calc(2550, 3.5), wild = calc(1700, 7), value = (p) => p.gp + p.h * HOUR, top = Math.max(0, ...home.map((b) => b.x)), out = [];
+  const mk = (b, key, title, how) => ({ key, title, how, hours: b.h, gp: iron ? null : b.gp, bone: b.n, shop: [{ n: b.n, q: b.q, gp: iron ? null : b.gp, limit: b.limit }] });
+  const smart = [...home].sort((a, b) => value(a) - value(b))[0], fast = home.filter((b) => b.x >= top * 0.88).sort((a, b) => a.gp - b.gp)[0], cheap = [...wild].filter((b) => b.h <= 400).sort((a, b) => value(a) - value(b))[0];
+  if (cheap) out.push(mk(cheap, 'goedkoop', 'Goedkoopst, met risico', 'wild'));
+  if (smart && smart.n !== fast?.n) out.push(mk(smart, 'slim', 'Slimste keuze', 'open'));
+  if (fast) out.push(mk(fast, 'snel', 'Snelst en veilig', 'open'));
+  return out;
+}
 export function prayerPlans({ need, con = 1, book, iron = false }) {
   if (!(need > 0) || !book) return [];
+  if (curGame() === 'osrs') return prayerOsrs({ need, book, iron });
   // Even nergens een betrouwbare prijs (rustig moment op de GE)? Dan liever de laatst bekende prijs dan een lege pagina
   const any = !BONES.some(([n]) => okRow(book, n)), at = (n) => (any ? book.byName?.[n.toLowerCase()] : okRow(book, n))?.price ?? null;
   const altar = altarOf(con), powder = okRow(book, 'Powder of burials') || book.byName?.['powder of burials'] || null, all = [...BONES, ...ASHES];
@@ -86,8 +100,15 @@ export const REAL = {
   Herblore: [[(m) => /^(attack|strength|defence|energy|prayer|restore|combat|ranging|magic|super (attack|strength|defence|energy|restore|ranging|magic|prayer|necromancy)( potion)?|saradomin brew|zamorak brew|extreme \w+|overload)( potion)? \(\d\)$/i.test(m.o), null], [(m) => /^harralander tar$/i.test(m.o), null]],
   Construction: [[(m) => /^(oak larder|teak long table|mahogany long table|eternal long table|teak larder|oak long table)$/i.test(m.o), null]],
 };
+// OSRS, met de aantallen per uur uit de gidsen van de OSRS Wiki
+const REAL_OSRS = {
+  Cooking: [[(m) => raw(m, 'raw', m.o), 1400]],
+  Crafting: [[(m) => /^(sapphire|emerald|ruby|diamond)$/i.test(m.o) && raw(m, 'uncut', m.o), 2780], [(m) => /^(water|earth|fire|air) battlestaff$/i.test(m.o), 2450], [(m) => /^(green|blue|red|black) d'hide body$/i.test(m.o), 1705]],
+  Fletching: [[(m) => /longbow$/i.test(m.o) && m.m.some(([n]) => /^bowstring$/i.test(n)), 2450], [(m) => /longbow \(u\)$/i.test(m.o) && m.m.length === 1, 1800]],
+  Herblore: [[(m) => /^(attack|strength|defence|energy|prayer|agility|super (attack|strength|defence|energy|restore)|ranging|magic|saradomin brew|super combat)( potion)?\s?\(\d\)$/i.test(m.o) && m.m.length <= 4, 2500]],
+};
 export function realMethods(recipes, skill, book) {
-  const rules = REAL[skill];
+  const rules = (curGame() === 'osrs' ? REAL_OSRS : REAL)[skill];
   return rules ? methodsFor(recipes, skill, book).map((m) => { const r = rules.find(([f]) => f(m)); return r && m.cost > 0 ? { ...m, perHour: r[1] } : null; }).filter(Boolean) : [];
 }
 // Boodschappen bij een goedkoopste route: alles bij elkaar opgeteld, duurste eerst
@@ -112,7 +133,7 @@ export function plansFor({ data, recipes, book, skill, xp, target, levels = {}, 
   else { out.push({ key: 'rustig', title: 'Rustigst', r: calm }); out.push({ key: 'nu', title: 'Snelst voor jou', r: now }); }
   if (recipes && book && !iron) {
     let l = 1; while (l < target && xpFor(l + 1, skill) <= xp) l++;
-    if (skill === 'Smithing') {
+    if (skill === 'Smithing' && curGame() === 'rs3') {
       const f = forgingPlan({ fromXp: xp, fromLevel: l, toLevel: target, book, recipes, xpFor: (x) => xpFor(x, skill) });
       if (f?.segments?.length && f.net != null) out.push({ key: 'goedkoop', title: 'Smeden uit bars', forge: f, note: f.note, gp: f.net, hours: f.hours, shop: { list: f.segments.map((g) => ({ n: g.bar, q: g.bars, gp: g.barCost, limit: book.byName?.[g.bar.toLowerCase()]?.limit || null })), more: 0 } });
     } else {

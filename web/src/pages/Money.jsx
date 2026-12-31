@@ -40,7 +40,7 @@ const STATUS = {
 
 export default function Money() {
   const { game, cfg, levels, questMap, rsn, settings } = useApp();
-  const v3 = game === 'rs3' && isV3(settings);
+  const v3 = isV3(settings);
   const d = useAsync(() => loadMethods(game, cfg), [game]);
   const J = useJudgedMethods(game, d.data?.methods, levels, questMap, { limit: 60 });
   const [mode, setMode] = useBack('Money.mode', 'comfort');

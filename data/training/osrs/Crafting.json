@@ -1,0 +1,179 @@
+{
+ "skill": "Crafting",
+ "checked": "2026-12-31",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "leather",
+   "from": 1,
+   "to": 20,
+   "kind": "best",
+   "title": "Leather",
+   "where": "Bij elke bank",
+   "why": "Maak steeds het beste stuk voor je level. Neem een naald en thread mee.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Crafting training"
+    }
+   ],
+   "art": [
+    "Green d'hide body detail.png",
+    "Crafting Guild.png",
+    null
+   ]
+  },
+  {
+   "id": "gems",
+   "from": 20,
+   "to": 54,
+   "kind": "best",
+   "title": "Gems slijpen",
+   "where": "Bij elke bank",
+   "why": "Sapphire vanaf 20, emerald vanaf 27, ruby vanaf 34 en diamond vanaf 43. Rustig en snel.",
+   "effort": "afk",
+   "iron": false,
+   "xph": [
+    139000,
+    298000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Crafting training"
+    }
+   ],
+   "art": [
+    "Ruby detail.png",
+    null,
+    null
+   ]
+  },
+  {
+   "id": "staves",
+   "from": 54,
+   "to": 77,
+   "kind": "best",
+   "title": "Battlestaves",
+   "where": "Bij elke bank",
+   "why": "Zet orbs op battlestaves. High alchen haalt een deel van de kosten terug.",
+   "effort": "afk",
+   "iron": false,
+   "xph": [
+    245000,
+    336000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Crafting training"
+    }
+   ],
+   "art": [
+    "Water battlestaff detail.png",
+    null,
+    null
+   ]
+  },
+  {
+   "id": "dhide",
+   "from": 77,
+   "to": 99,
+   "kind": "best",
+   "title": "Red en black d'hide bodies",
+   "where": "Bij elke bank",
+   "why": "De snelste gewone manier. Rode zijn een stuk goedkoper dan zwarte.",
+   "effort": "gemiddeld",
+   "iron": false,
+   "xph": [
+    394000,
+    460000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Crafting training"
+    }
+   ],
+   "art": [
+    "Green d'hide body detail.png",
+    null,
+    null
+   ]
+  },
+  {
+   "id": "glass",
+   "from": 1,
+   "to": 99,
+   "kind": "cheap",
+   "title": "Glas blazen",
+   "where": "Bij elke bank",
+   "why": "Kost bijna niets. Vanaf 46 maak je unpowered orbs.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    33000,
+    122000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Crafting training"
+    }
+   ],
+   "art": [
+    "Unpowered orb detail.png",
+    null,
+    null
+   ]
+  },
+  {
+   "id": "super",
+   "from": 61,
+   "to": 99,
+   "kind": "iron",
+   "title": "Superglass Make",
+   "where": "Bij elke bank",
+   "why": "Maak glas van je eigen giant seaweed. Voor ironmen de beste route.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    108000,
+    153000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "skills": {
+     "Magic": 77
+    },
+    "quests": [
+     "Lunar Diplomacy"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Crafting training"
+    }
+   ],
+   "art": [
+    "Unpowered orb detail.png",
+    null,
+    null
+   ]
+  }
+ ]
+}

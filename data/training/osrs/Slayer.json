@@ -1,0 +1,144 @@
+{
+ "skill": "Slayer",
+ "checked": "2026-12-31",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "turael",
+   "from": 1,
+   "to": 20,
+   "kind": "best",
+   "title": "Turael",
+   "where": "Burthorpe",
+   "why": "Makkelijke en korte tasks. Er zijn geen eisen.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Slayer training"
+    }
+   ],
+   "art": [
+    "Turael.png",
+    null,
+    "Burthorpe"
+   ]
+  },
+  {
+   "id": "vannaka",
+   "from": 20,
+   "to": 50,
+   "kind": "best",
+   "title": "Vannaka",
+   "where": "Edgeville Dungeon",
+   "why": "Vanaf 40 combat. Doe elke task, daar komt je Slayer-XP vandaan.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Slayer training"
+    },
+    {
+     "wiki": "Vannaka"
+    }
+   ],
+   "art": [
+    "Vannaka.png",
+    null,
+    "Edgeville Dungeon"
+   ]
+  },
+  {
+   "id": "nieve",
+   "from": 50,
+   "to": 99,
+   "kind": "best",
+   "title": "Nieve",
+   "where": "Gnome Stronghold",
+   "why": "Vanaf 85 combat. Goede tasks en je kunt vervelende blokkeren met je punten.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Slayer training"
+    },
+    {
+     "wiki": "Nieve"
+    }
+   ],
+   "art": [
+    "Nieve.png",
+    null,
+    "Tree Gnome Stronghold"
+   ]
+  },
+  {
+   "id": "duradel",
+   "from": 50,
+   "to": 99,
+   "kind": "alt",
+   "title": "Duradel",
+   "where": "Shilo Village",
+   "why": "De snelste XP. Je hebt 100 combat en 50 Slayer nodig.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "quests": [
+     "Shilo Village"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Slayer training"
+    },
+    {
+     "wiki": "Duradel"
+    }
+   ],
+   "art": [
+    "Duradel.png",
+    null,
+    "Shilo Village"
+   ]
+  },
+  {
+   "id": "konar",
+   "from": 75,
+   "to": 99,
+   "kind": "alt",
+   "title": "Konar quo Maten",
+   "where": "Mount Karuulm",
+   "why": "Je moet op een vaste plek vechten, maar je krijgt meer punten en kans op een brimstone key.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Slayer training"
+    },
+    {
+     "wiki": "Konar quo Maten"
+    }
+   ],
+   "art": [
+    "Konar quo Maten.png",
+    null,
+    "Mount Karuulm"
+   ]
+  }
+ ]
+}

@@ -1,4 +1,5 @@
 // Je startscherm beweegt met je mee (RS3): wat je nu doet, wat een level opent, het verslag na afloop en goals die zichzelf ordenen.
+import { curGame } from '../../lib/games.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../../lib/store.jsx';
 import { useAsync, getJSON } from '../../lib/api.js';
@@ -76,7 +77,7 @@ export function Moment({ m, quests, missing, bosses, live }) {
   if (!m || off === id || (slayer && tasks.loading)) return null;
   const from = m.from && RS3_BOSSES.find((b) => b.key === m.from);
   const scene = m.kind === 'drop' ? (from ? bossScene(from.key) : skillScene('Slayer')) : band.type === 'boss' ? bossScene(band.key) : skillScene(m.name);
-  const src = band?.type === 'quest' && band.im ? wikiFile('rs3', band.im) : scene?.img;
+  const src = band?.type === 'quest' && band.im ? wikiFile(curGame(), band.im) : scene?.img;
   const to = m.kind === 'drop' ? href('wiki', m.name) : band.type === 'quest' ? href('quests', band.key) : band.type === 'boss' ? href('bosses', band.key) : band.type === 'gear' ? href('gear') : href('skills', m.name);
   return (
     <section className="lv-band" key={id} data-kind={m.kind} aria-live="polite">
@@ -92,7 +93,7 @@ export function Moment({ m, quests, missing, bosses, live }) {
 // ---------- het verslag ----------
 export function Report({ r, questIm, value, events, mode, setMode, close, next }) {
   const { toast } = useApp();
-  const qi = (q) => { const f = questIm(q); return f ? wikiFile('rs3', f) : null; };
+  const qi = (q) => { const f = questIm(q); return f ? wikiFile(curGame(), f) : null; };
   const one = useMemo(() => reportOf([r.last], events, { value, questImg: qi }), [r.last, events, value]); // eslint-disable-line react-hooks/exhaustive-deps
   const all = useMemo(() => (r.list.length > 1 ? reportOf(r.list, events, { value, questImg: qi }) : null), [r.list, events, value]); // eslint-disable-line react-hooks/exhaustive-deps
   const cur = (mode !== 'one' && all) || one || all;

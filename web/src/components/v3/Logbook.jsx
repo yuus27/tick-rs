@@ -1,4 +1,5 @@
 // Sessions (RS3, nieuw ontwerp): elke sessie een naam, een plek en een tijdlijn, en daaronder wanneer je speelde.
+import { curGame } from '../../lib/games.js';
 import { useBack } from '../../lib/scroll.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp, acctKey } from '../../lib/store.jsx';
@@ -27,7 +28,7 @@ function Timeline({ s, ev }) {
   return (
     <div className="lb-line" ref={box} style={{ height: ev.length ? 60 + 32 * Math.max(1, p.rows) : 78 }}><div className="rail" />
       {p.items.map((e) => <div key={`${e.t}${e.text}`} className={`ev ${e.right ? 'rt' : ''} ${e.k !== 'level' ? 'star' : ''}`} style={{ ...(e.right ? { right: w - e.x } : { left: e.x }), height: 50 + e.lane * 32 }}>{e.text}<small>{time(e.t)}</small></div>)}
-      {!ev.length && <p>Geen level-ups, quests of kills in je Adventurer's Log.</p>}</div>
+      {!ev.length && <p>{curGame() === 'rs3' ? "Geen level-ups, quests of kills in je Adventurer's Log." : 'Geen level-ups of quests in deze sessie.'}</p>}</div>
   );
 }
 
@@ -41,9 +42,9 @@ export default function Logbook() {
   const { rsn, player, questMap, journal, sessions, advlog, settings, update, toast } = useApp();
   const { active, start, stop, refresh } = useSession();
   const { skill: focus } = useFocus();
-  const stored = advlog?.[acctKey('rs3', rsn)];
+  const stored = advlog?.[acctKey(curGame(), rsn)];
   const events = useMemo(() => readLog(mergeLog(stored, player.data?.activities) || stored), [stored, player.data]);
-  const list = useMemo(() => (sessions?.history || []).filter((h) => h.game === 'rs3' && (!h.rsn || !rsn || h.rsn.toLowerCase() === rsn.toLowerCase())).sort((a, b) => b.start - a.start).map((s) => { const ev = eventsIn(s, events); return { s, ev, title: sessionTitle(s, ev), scene: sessionScene(s, ev) }; }), [sessions, events, rsn]);
+  const list = useMemo(() => (sessions?.history || []).filter((h) => h.game === curGame() && (!h.rsn || !rsn || h.rsn.toLowerCase() === rsn.toLowerCase())).sort((a, b) => b.start - a.start).map((s) => { const ev = eventsIn(s, events); return { s, ev, title: sessionTitle(s, ev), scene: sessionScene(s, ev) }; }), [sessions, events, rsn]);
   const byId = useMemo(() => new Map(list.map((x) => [x.s.id, x])), [list]);
   const [pick, setPick] = useBack('Logbook.pick', null), [filter, setFilter] = useBack('Logbook.filter', 'alles'), [days, setDays] = useBack('Logbook.days', 12), [sure, setSure] = useState(null);
   const [now, setNow] = useState(Date.now());
@@ -51,7 +52,7 @@ export default function Logbook() {
   // Loopt er een sessie, dan staat die bovenaan tot je zelf een oude kiest
   const live = active && !pick;
   const cur = live ? null : byId.get(pick) || list[0] || null, i = cur ? list.indexOf(cur) : -1;
-  const gain = useMemo(() => (active && player.data ? diff('rs3', active.snap, snapshot('rs3', player.data, questMap, journal), questMap, journal, settings) : null), [active, player.data, questMap, journal, settings]);
+  const gain = useMemo(() => (active && player.data ? diff(curGame(), active.snap, snapshot(curGame(), player.data, questMap, journal), questMap, journal, settings) : null), [active, player.data, questMap, journal, settings]);
   const liveSkill = gain?.skills?.find((x) => x.xp > 0)?.skill || focus;
   const scene = live ? skillScene(liveSkill) : cur?.scene || null;
   useScene(scene);

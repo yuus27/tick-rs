@@ -1,0 +1,310 @@
+{
+ "skill": "Thieving",
+ "checked": "2026-12-31",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "men",
+   "from": 1,
+   "to": 5,
+   "kind": "best",
+   "title": "Men en women",
+   "where": "Lumbridge",
+   "why": "Rond 49 keer pickpocketen en je bent level 5.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Thieving training"
+    }
+   ],
+   "art": [
+    null,
+    "Lumbridge.png",
+    "Lumbridge"
+   ]
+  },
+  {
+   "id": "cake",
+   "from": 5,
+   "to": 25,
+   "kind": "best",
+   "title": "Bakery stall",
+   "where": "Ardougne Market",
+   "why": "Je steelt meteen eten. Ga zo staan dat de guards je niet zien.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    19200
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Thieving training"
+    }
+   ],
+   "art": [
+    null,
+    "East Ardougne.png",
+    "East Ardougne"
+   ]
+  },
+  {
+   "id": "fruit",
+   "from": 25,
+   "to": 45,
+   "kind": "best",
+   "title": "Fruit stalls",
+   "where": "Hosidius",
+   "why": "Twee kramen in één huis en niemand die je pakt.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    34200,
+    42750
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Thieving training"
+    }
+   ],
+   "art": [
+    null,
+    "Hosidius.png",
+    "Hosidius"
+   ]
+  },
+  {
+   "id": "black1",
+   "from": 45,
+   "to": 49,
+   "kind": "best",
+   "title": "Blackjacking",
+   "where": "Pollnivneach",
+   "why": "Kort stukje tot je artefacts kunt stelen.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    86000,
+    99000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "quests": [
+     "The Feud"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Thieving training"
+    }
+   ],
+   "art": [
+    "Menaphite Thug.png",
+    "Pollnivneach.png",
+    "Pollnivneach"
+   ]
+  },
+  {
+   "id": "arte",
+   "from": 49,
+   "to": 65,
+   "kind": "best",
+   "title": "Stealing artefacts",
+   "where": "Port Piscarilius",
+   "why": "Steeds hetzelfde rondje door de haven. Neem lockpicks mee.",
+   "how": "Praat met Captain Khaled, breek in bij het huis dat hij noemt en ontwijk de guards.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    150000,
+    185000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Thieving training"
+    }
+   ],
+   "art": [
+    "Captain Khaled.png",
+    "Port Piscarilius.png",
+    "Port Piscarilius"
+   ]
+  },
+  {
+   "id": "black",
+   "from": 65,
+   "to": 91,
+   "kind": "best",
+   "title": "Blackjacking Menaphite Thugs",
+   "where": "Pollnivneach",
+   "why": "De snelste manier op dit level. Neem jugs of wine mee als eten.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    209000,
+    250000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "quests": [
+     "The Feud"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Thieving training"
+    }
+   ],
+   "art": [
+    "Menaphite Thug.png",
+    "Pollnivneach.png",
+    "Pollnivneach"
+   ]
+  },
+  {
+   "id": "plunder",
+   "from": 91,
+   "to": 99,
+   "kind": "best",
+   "title": "Pyramid Plunder",
+   "where": "Sophanem",
+   "why": "Ren door naar de laatste kamers en plunder daar de urns en de chest.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    270000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "quests": [
+     "Icthlarin's Little Helper"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Thieving training"
+    }
+   ],
+   "art": [
+    null,
+    "Pyramid Plunder.png",
+    "Pyramid Plunder"
+   ]
+  },
+  {
+   "id": "knight",
+   "from": 55,
+   "to": 99,
+   "kind": "cheap",
+   "title": "Ardougne Knights",
+   "where": "Ardougne Market",
+   "why": "Weinig nadenken en je verdient gp. Met de Medium Ardougne Diary mislukt het minder.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    86000,
+    240000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Thieving training"
+    }
+   ],
+   "art": [
+    "Knight of Ardougne.png",
+    "East Ardougne.png",
+    "East Ardougne"
+   ]
+  },
+  {
+   "id": "valu",
+   "from": 50,
+   "to": 99,
+   "kind": "afk",
+   "title": "Stealing valuables",
+   "where": "Civitas illa Fortis",
+   "why": "Lange stukken zonder klikken. Goed voor naast een film.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    65000,
+    95000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "quests": [
+     "Children of the Sun"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Thieving training"
+    }
+   ],
+   "art": [
+    null,
+    "Civitas illa Fortis.png",
+    "Civitas illa Fortis"
+   ]
+  },
+  {
+   "id": "vyre",
+   "from": 82,
+   "to": 99,
+   "kind": "alt",
+   "title": "Vyres",
+   "where": "Darkmeyer",
+   "why": "Rond 2,7M gp per uur en kans op een blood shard.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    120000,
+    180000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "quests": [
+     "Sins of the Father"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Thieving training"
+    }
+   ],
+   "art": [
+    null,
+    "Darkmeyer.png",
+    "Darkmeyer"
+   ]
+  }
+ ]
+}

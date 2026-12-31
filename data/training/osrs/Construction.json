@@ -1,0 +1,168 @@
+{
+ "skill": "Construction",
+ "checked": "2026-12-31",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "daddy",
+   "from": 1,
+   "to": 8,
+   "kind": "best",
+   "title": "Daddy's Home",
+   "where": "Varrock",
+   "why": "Een korte miniquest die je meteen op level 8 zet en planks geeft.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Construction training"
+    }
+   ],
+   "art": [
+    "Estate agent.png",
+    "Varrock.png",
+    "Varrock"
+   ]
+  },
+  {
+   "id": "start",
+   "from": 8,
+   "to": 33,
+   "kind": "best",
+   "title": "Chairs, bookcases en oak dining tables",
+   "where": "Je eigen huis",
+   "why": "Begin met gewone planks. Vanaf 15 zijn oak planks sneller en heb je geen nails meer nodig.",
+   "how": "Koop een huis bij een estate agent en neem een saw en hammer mee.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Construction training"
+    }
+   ],
+   "art": [
+    "Estate agent.png",
+    "Rimmington.png",
+    "Rimmington"
+   ]
+  },
+  {
+   "id": "larder",
+   "from": 33,
+   "to": 52,
+   "kind": "best",
+   "title": "Oak larders",
+   "where": "Je eigen huis",
+   "why": "Bouw en verwijder steeds dezelfde larder. Laat een butler je planks halen.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    450000,
+    500000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Construction training"
+    }
+   ],
+   "art": [
+    "Estate agent.png",
+    "Rimmington.png",
+    "Rimmington"
+   ]
+  },
+  {
+   "id": "mahog",
+   "from": 52,
+   "to": 99,
+   "kind": "best",
+   "title": "Mahogany tables en gnome benches",
+   "where": "Je eigen huis",
+   "why": "De snelste en duurste manier. Vanaf 77 zijn gnome benches nog iets beter.",
+   "effort": "actief",
+   "iron": false,
+   "xph": [
+    900000,
+    1100000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Construction training"
+    }
+   ],
+   "art": [
+    "Estate agent.png",
+    "Rimmington.png",
+    "Rimmington"
+   ]
+  },
+  {
+   "id": "homes",
+   "from": 1,
+   "to": 99,
+   "kind": "cheap",
+   "title": "Mahogany Homes",
+   "where": "Falador, Varrock, Ardougne, Hosidius",
+   "why": "Repareer meubels bij mensen thuis. Veel minder planks per XP.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    35000,
+    210000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Construction training"
+    }
+   ],
+   "art": [
+    "Estate agent.png",
+    "Falador.png",
+    "Falador"
+   ]
+  },
+  {
+   "id": "doors",
+   "from": 74,
+   "to": 99,
+   "kind": "alt",
+   "title": "Oak dungeon doors",
+   "where": "Je eigen huis",
+   "why": "Goedkoper dan mahogany en nog steeds snel.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    500000,
+    550000
+   ],
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Construction training"
+    }
+   ],
+   "art": [
+    "Estate agent.png",
+    "Rimmington.png",
+    "Rimmington"
+   ]
+  }
+ ]
+}

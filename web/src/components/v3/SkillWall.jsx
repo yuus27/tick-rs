@@ -10,7 +10,7 @@ import { MAX_XP } from '../../lib/xp.js';
 export default function SkillWall({ rows, tips, game, now = null }) {
   return (
     <ul className="sw">{rows.map((r) => {
-      const s = game === 'rs3' ? skillScene(r.name) : null, end = r.maxed ? (r.xp >= MAX_XP ? 'Helemaal vol, 200M XP' : r.xp != null ? `Gemaxt, ${short(r.xp)} van 200M XP` : 'Gemaxt') : r.realMaxed ? `Nog ${short(r.toTop)} XP tot virtueel ${r.top}` : r.toCap != null ? `Nog ${short(r.toCap)} XP tot ${r.cap}` : `Bekijk de route naar ${r.cap}`;
+      const s = skillScene(r.name, game), end = r.maxed ? (r.xp >= MAX_XP ? 'Helemaal vol, 200M XP' : r.xp != null ? `Gemaxt, ${short(r.xp)} van 200M XP` : 'Gemaxt') : r.realMaxed ? `Nog ${short(r.toTop)} XP tot virtueel ${r.top}` : r.toCap != null ? `Nog ${short(r.toCap)} XP tot ${r.cap}` : `Bekijk de route naar ${r.cap}`;
       return <li key={r.name}><a href={href('skills', r.name)} className={now === r.name ? 'nu' : ''}>
         {s?.img && <img className="bg" {...pic(s.img)} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />}
         <span className="hd"><SkillIcon skill={r.name} size={34} /><strong>{r.name}</strong>{r.realMaxed && <img className="cp" src={wikiFile(game, skillCapeFile(game, r.name))} alt="" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.style.display = 'none'; }} />}<b title={r.virt ? `Echt level ${r.level}` : undefined}>{r.shown ?? '–'}</b></span>

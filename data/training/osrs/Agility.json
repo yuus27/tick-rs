@@ -1,0 +1,356 @@
+{
+ "skill": "Agility",
+ "checked": "2026-12-31",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "draynor",
+   "from": 1,
+   "to": 20,
+   "kind": "best",
+   "title": "Draynor Village Rooftop",
+   "where": "Draynor Village",
+   "why": "De eerste rooftop. Pak onderweg elke Mark of Grace.",
+   "how": "Voor Marks of Grace koop je de graceful outfit, waarmee je veel langer kunt rennen.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    9000,
+    10000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Agility training"
+    }
+   ],
+   "art": [
+    null,
+    "Draynor Village.png",
+    "Draynor Village Rooftop Course"
+   ]
+  },
+  {
+   "id": "alkharid",
+   "from": 20,
+   "to": 30,
+   "kind": "best",
+   "title": "Al Kharid Rooftop",
+   "where": "Al Kharid",
+   "why": "Vlak bij een bank en je kunt er rustig alchen.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    11000,
+    12000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Agility training"
+    }
+   ],
+   "art": [
+    null,
+    "Al Kharid.png",
+    "Al Kharid Rooftop Course"
+   ]
+  },
+  {
+   "id": "varrock",
+   "from": 30,
+   "to": 40,
+   "kind": "best",
+   "title": "Varrock Rooftop",
+   "where": "Varrock",
+   "why": "Kort stuk. Vanaf 40 kun je naar Canifis.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    11000,
+    14000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Agility training"
+    }
+   ],
+   "art": [
+    null,
+    "Varrock.png",
+    "Varrock Rooftop Course"
+   ]
+  },
+  {
+   "id": "canifis",
+   "from": 40,
+   "to": 50,
+   "kind": "best",
+   "title": "Canifis Rooftop",
+   "where": "Canifis",
+   "why": "De beste plek voor Marks of Grace. Spaar hier je graceful outfit.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    14000,
+    17000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "quests": [
+     "Priest in Peril"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Agility training"
+    }
+   ],
+   "art": [
+    null,
+    "Canifis.png",
+    "Canifis Rooftop Course"
+   ]
+  },
+  {
+   "id": "falador",
+   "from": 50,
+   "to": 60,
+   "kind": "best",
+   "title": "Falador Rooftop",
+   "where": "Falador",
+   "why": "Twee keer zo snel als Canifis.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    29000,
+    34000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Agility training"
+    }
+   ],
+   "art": [
+    null,
+    "Falador.png",
+    "Falador Rooftop Course"
+   ]
+  },
+  {
+   "id": "seers",
+   "from": 60,
+   "to": 70,
+   "kind": "best",
+   "title": "Seers' Village Rooftop",
+   "where": "Seers' Village",
+   "why": "Met de Hard Kandarin Diary teleporteer je na elke ronde naar de bank en haal je 56K.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    40000,
+    56000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Agility training"
+    }
+   ],
+   "art": [
+    null,
+    "Seers Village.png",
+    "Seers' Village Rooftop Course"
+   ]
+  },
+  {
+   "id": "polli",
+   "from": 70,
+   "to": 72,
+   "kind": "best",
+   "title": "Pollnivneach Rooftop",
+   "where": "Pollnivneach",
+   "why": "Een klein beetje beter, en over twee levels kun je naar de Sepulchre.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    47000,
+    58000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Agility training"
+    }
+   ],
+   "art": [
+    null,
+    "Pollnivneach.png",
+    "Pollnivneach Rooftop Course"
+   ]
+  },
+  {
+   "id": "sep",
+   "from": 72,
+   "to": 99,
+   "kind": "best",
+   "title": "Hallowed Sepulchre",
+   "where": "Darkmeyer",
+   "why": "De snelste manier, en je verdient er goed aan. Je moet wel opletten.",
+   "how": "Loop alleen de verdiepingen die je kunt. Vanaf 92 is de vijfde de beste.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    68000,
+    105000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "quests": [
+     "Sins of the Father"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Agility training"
+    }
+   ],
+   "art": [
+    null,
+    "Hallowed Sepulchre lobby.png",
+    "Hallowed Sepulchre"
+   ]
+  },
+  {
+   "id": "wildy",
+   "from": 47,
+   "to": 64,
+   "kind": "alt",
+   "title": "Wilderness Agility Course",
+   "where": "Wilderness, level 50+",
+   "why": "Snel en veel gp, maar andere spelers kunnen je aanvallen. Neem alleen mee wat je kwijt mag.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    50000,
+    60000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Agility training"
+    }
+   ],
+   "art": [
+    null,
+    "Wilderness Agility Course.png",
+    "Wilderness Agility Course"
+   ]
+  },
+  {
+   "id": "polli2",
+   "from": 72,
+   "to": 80,
+   "kind": "afk",
+   "title": "Pollnivneach Rooftop",
+   "where": "Pollnivneach",
+   "why": "Rustig alternatief voor de Sepulchre.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    47000,
+    58000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Agility training"
+    }
+   ],
+   "art": [
+    null,
+    "Pollnivneach.png",
+    "Pollnivneach Rooftop Course"
+   ]
+  },
+  {
+   "id": "relleka",
+   "from": 80,
+   "to": 90,
+   "kind": "afk",
+   "title": "Rellekka Rooftop",
+   "where": "Rellekka",
+   "why": "Rustig rondjes lopen, met Marks of Grace.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    50000,
+    63000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Agility training"
+    }
+   ],
+   "art": [
+    null,
+    "Rellekka.png",
+    "Rellekka Rooftop Course"
+   ]
+  },
+  {
+   "id": "ardy",
+   "from": 90,
+   "to": 99,
+   "kind": "afk",
+   "title": "Ardougne Rooftop",
+   "where": "Ardougne",
+   "why": "De beste rooftop: korte ronde en alle Marks liggen op één plek.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    66000,
+    70000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Agility training"
+    }
+   ],
+   "art": [
+    null,
+    "East Ardougne.png",
+    "Ardougne Rooftop Course"
+   ]
+  }
+ ]
+}

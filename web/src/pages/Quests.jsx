@@ -5,7 +5,7 @@ import { useApp } from '../lib/store.jsx';
 import { useAsync } from '../lib/api.js';
 import { playerQuestPoints, questList, optimalRoute, questStatus } from '../lib/wiki.js';
 import { Icon, PageHead, Skel, SkelRows, Empty, ErrorBox, Ring, Bar, delay, CountUp } from '../components/ui.jsx';
-import { rs3Data } from '../lib/rs3cost.js';
+import { gameData } from '../lib/rs3cost.js';
 import QuickDone from '../components/v3/QuickDone.jsx';
 import QuestWall from '../components/v3/QuestWall.jsx';
 import { useQuestPlan } from '../lib/useQuestPlan.js';
@@ -34,10 +34,10 @@ function BulkPaste({ list, onDone }) {
   );
 }
 
-// RS3 in het nieuwe ontwerp: eerst de beelden, de lijst zit achter een knop. Zonder bekende voortgang meteen de lijst.
+// Het nieuwe ontwerp: eerst de beelden, de lijst zit achter een knop. Zonder bekende voortgang meteen de lijst.
 export default function Quests() {
   const { game, settings, questMap } = useApp();
-  const on = game === 'rs3' && isV3(settings);
+  const on = isV3(settings);
   const { plan, data } = useQuestPlan(null, on);
   const [asList, setAsList] = useBack('Quests.asList', false);
   if (on && plan && !asList) {
@@ -49,7 +49,7 @@ export default function Quests() {
 
 function QuestList({ back }) {
   const { game, cfg, player, rsn, questMap, questSource, manualQuests, setQuest, setQuestsBulk, toast, settings } = useApp();
-  const rs3Quests = useAsync(() => rs3Data('quests'), [game], { enabled: game === 'rs3' && isV3(settings) && manualQuests });
+  const rs3Quests = useAsync(() => gameData('quests', game), [game], { enabled: isV3(settings) && manualQuests });
   const list = useAsync(() => questList(game), [game]);
   const pq = questMap;
   const known = useMemo(() => [...(list.data || []).map((q) => q.title), ...(manualQuests ? [] : Object.keys(pq || {}))], [list.data, pq, manualQuests]);

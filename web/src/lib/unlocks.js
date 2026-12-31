@@ -1,11 +1,11 @@
 // Unlocks (RS3): wat komt er vrij als je alleen déze skill traint? Quests, bosses en money-methodes. Puur rekenwerk.
 import { xpFor } from './xp.js';
-import { skillMax } from './games.js';
+import { skillMax, curGame } from './games.js';
 import { bossName } from './bosses.js';
 
 export function unlockTracks({ quests = [], missing = {}, bosses = [], methods = [], levels = {}, xp = {} }) {
   const by = {};
-  const add = (skill, level, item) => { if (skill in levels && level <= skillMax('rs3', skill)) (by[skill] ||= []).push({ level, ...item }); };
+  const add = (skill, level, item) => { if (skill in levels && level <= skillMax(curGame(), skill)) (by[skill] ||= []).push({ level, ...item }); };
   for (const q of quests) {
     const m = missing[q.n];
     if (!m || q.se || m.quests.length || m.qp || m.levels.length !== 1) continue;

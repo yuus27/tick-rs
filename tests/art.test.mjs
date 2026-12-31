@@ -29,5 +29,5 @@ test('game-art: alleen sleutels uit de lijst en alleen echte plaatjes', async ()
 test('plekken: elke pagina hoort ergens en elke plek heeft beeld en kleur', () => {
   for (const g of ['rs3', 'osrs']) for (const p of PLACES) { assert.ok(ART[artUrl(g, p.key).slice(9)]); assert.match(placeColors(g, p.key).ground, /^#/); assert.ok(pagesOf(p, g).every(([, l]) => typeof l === 'string')); }
   assert.equal(placeOf('ge').key, 'geld'); assert.equal(placeOf(undefined).key, 'vandaag');
-  assert.ok(!pagesOf(PLACES[2], 'osrs').some(([k]) => k === 'questroute'));
+  assert.ok(pagesOf(PLACES[2], 'osrs').some(([k]) => k === 'questroute')); assert.ok(!pagesOf(PLACES[2], 'osrs').some(([k]) => k === 'lodestones'));
 });

@@ -21,8 +21,8 @@ function annotate(el, pq, isQuest) {
 
 export default function QuestDetail({ title }) {
   const q = useQuest(title);
-  // RS3 in het nieuwe ontwerp: de quest helper. OSRS en Legacy houden deze pagina.
-  return q.v3 && q.game === 'rs3' ? <QuestHelper key={title} q={q} title={title} /> : <Classic q={q} title={title} />;
+  // In het nieuwe ontwerp de quest helper; Legacy houdt deze pagina.
+  return q.v3 ? <QuestHelper key={title} q={q} title={title} /> : <Classic q={q} title={title} />;
 }
 
 function Classic({ q, title }) {

@@ -1,4 +1,5 @@
 // Goals, Play now en Progress in het nieuwe ontwerp (RS3): welke plek hoort erbij, en wat is de conclusie? Puur rekenwerk.
+import { curGame } from './games.js';
 import { RS3_BOSSES, bossName } from './bosses.js';
 import { skillScene, bossScene, questScene, placeScene } from './world.js';
 import { SKILL_PLACES } from './places.js';
@@ -8,13 +9,13 @@ export const bossFromTitle = (t) => { const s = String(t || '').toLowerCase(); r
 
 // Beeld van een goal. questImg = de url van het quest-plaatje, als die er is
 export function goalScene(g, questImg = null) {
-  if (g.type === 'skill') return skillScene(g.skill) || placeScene('rs3', 'skills');
-  if (g.type === 'gp' || g.type === 'item') return placeScene('rs3', 'geld');
-  if (g.type === 'quest') return questScene(g.title, questImg) || placeScene('rs3', 'avontuur');
+  if (g.type === 'skill') return skillScene(g.skill) || placeScene(curGame(), 'skills');
+  if (g.type === 'gp' || g.type === 'item') return placeScene(curGame(), 'geld');
+  if (g.type === 'quest') return questScene(g.title, questImg) || placeScene(curGame(), 'avontuur');
   const b = bossFromTitle(g.title);
   if (b) return bossScene(b.key);
   const st = (g.steps || []).find((s) => s.skill && SKILL_PLACES[s.skill]);
-  return st ? skillScene(st.skill) : placeScene('rs3', 'avontuur');
+  return st ? skillScene(st.skill) : placeScene(curGame(), 'avontuur');
 }
 
 // Volgorde aan de muur: eerst wat je nu kunt afmaken, dan het dichtst bij de finish
@@ -63,11 +64,11 @@ export const nextBossBlock = (b, mins = 45) => ({ id: b.id, kind: 'boss', boss: 
 
 export function blockScene(b, questImg = null) {
   if (b.kind === 'boss') return bossScene(b.boss);
-  if (b.kind === 'quest') return questScene(b.questTitle || b.title, questImg) || placeScene('rs3', 'avontuur');
-  if (b.skill) return skillScene(b.skill) || placeScene('rs3', 'skills');
+  if (b.kind === 'quest') return questScene(b.questTitle || b.title, questImg) || placeScene(curGame(), 'avontuur');
+  if (b.skill) return skillScene(b.skill) || placeScene(curGame(), 'skills');
   const s = `${b.title} ${b.category || ''}`, w = Object.keys(SKILL_PLACES).find((k) => new RegExp(`\\b${k}\\b`, 'i').test(s))
     || [[/kill|combat|slay|boss/i, 'Slayer'], [/ghostly|ritual|necropl/i, 'Necromancy'], [/urn|craft|leather|glass|battlestaff/i, 'Crafting'], [/frame|plank/i, 'Construction'], [/smith|smelt|bar\b|plate/i, 'Smithing'], [/\bore|mining|granite|sandstone/i, 'Mining'], [/log|\btree/i, 'Woodcutting'], [/fish|shark/i, 'Fishing'], [/potion|herb|clean/i, 'Herblore'], [/arrow|bolt|bow/i, 'Fletching'], [/cook/i, 'Cooking'], [/rune\b|runes\b/i, 'Runecrafting']].find(([re]) => re.test(s))?.[1];
-  return (w && skillScene(w)) || placeScene('rs3', 'geld');
+  return (w && skillScene(w)) || placeScene(curGame(), 'geld');
 }
 
 // ---------- Progress ----------

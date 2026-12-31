@@ -1,0 +1,111 @@
+{
+ "skill": "Farming",
+ "checked": "2026-12-31",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "quests",
+   "from": 1,
+   "to": 15,
+   "kind": "best",
+   "title": "Fairytale I en de eerste quests",
+   "where": "Lumbridge",
+   "why": "De eerste levels zijn traag. Met quests kom je zelfs tot level 38.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Farming training"
+    }
+   ],
+   "art": [
+    null,
+    "Fairytale I - Growing Pains.png",
+    null
+   ]
+  },
+  {
+   "id": "trees",
+   "from": 15,
+   "to": 99,
+   "kind": "best",
+   "title": "Tree runs",
+   "where": "Alle tree patches",
+   "why": "Eén rondje van vijf minuten per dag geeft de meeste XP. De bomen groeien door als je niet speelt.",
+   "how": "Plant de beste boom en fruitboom die je kunt en betaal de gardener, dan gaan ze niet dood.",
+   "effort": "afk",
+   "iron": true,
+   "gp": {
+    "type": "cost"
+   },
+   "src": [
+    {
+     "wiki": "Farming training"
+    }
+   ],
+   "art": [
+    null,
+    "Farming Guild.png",
+    "Farming Guild"
+   ]
+  },
+  {
+   "id": "tithe",
+   "from": 34,
+   "to": 99,
+   "kind": "alt",
+   "title": "Tithe Farm",
+   "where": "Hosidius",
+   "why": "Vanaf 74 dit tempo, zonder zaden te kopen. Je wint er de farmer's outfit en de seed box.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    90000,
+    100000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Farming training"
+    }
+   ],
+   "art": [
+    null,
+    "Tithe Farm.png",
+    "Tithe Farm"
+   ]
+  },
+  {
+   "id": "herbs",
+   "from": 32,
+   "to": 99,
+   "kind": "cheap",
+   "title": "Herb runs",
+   "where": "Alle herb patches",
+   "why": "Weinig XP, maar het beste geld per minuut. Elke 80 minuten kun je weer.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Farming training"
+    },
+    {
+     "wiki": "Herb run"
+    }
+   ],
+   "art": [
+    "Guam leaf detail.png",
+    "Farming Guild.png",
+    "Catherby"
+   ]
+  }
+ ]
+}

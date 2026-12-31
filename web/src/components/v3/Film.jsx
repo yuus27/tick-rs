@@ -1,4 +1,5 @@
 // Play now (RS3, nieuw ontwerp): je speeltijd als filmstrook. Hoe breder het beeld, hoe langer het duurt.
+import { curGame } from '../../lib/games.js';
 import { useMemo } from 'react';
 import { useSession } from '../../lib/useSession.js';
 import { useQuestPlan } from '../../lib/useQuestPlan.js';
@@ -27,10 +28,10 @@ export default function Film({ blocks, ready, done, setDone, time, setTime, time
   const { active, start } = useSession();
   const { data } = useQuestPlan();
   const now = useMemo(() => Date.now(), [blocks.length]); // eslint-disable-line react-hooks/exhaustive-deps
-  const im = (t) => { const f = data.data?.quests?.find((x) => x.n === t)?.im; return f ? wikiFile('rs3', f) : null; };
+  const im = (t) => { const f = data.data?.quests?.find((x) => x.n === t)?.im; return f ? wikiFile(curGame(), f) : null; };
   const scenes = blocks.map((b) => blockScene(b, b.kind === 'quest' ? im(b.questTitle || b.title) : null));
   const at = blocks.findIndex((b) => !done[b.id]);
-  useScene(scenes[Math.max(0, at)] || placeScene('rs3', 'vandaag'));
+  useScene(scenes[Math.max(0, at)] || placeScene(curGame(), 'vandaag'));
   const total = blocks.reduce((a, b) => a + b.mins, 0), kills = blocks.find((b) => b.kind === 'boss' && b.exp);
   const res = [...(kills ? [[`${nl(kills.exp)}`, `keer ${kills.title}, ongeveer`]] : []), ...gains.slice(0, 4).map((g) => [`+${g.to - g.from}`, `${g.skill}${g.to - g.from === 1 ? ' level' : ' levels'}`]), ...(qp ? [[`+${qp}`, qp === 1 ? 'quest point' : 'quest points']] : []), ...(gp >= 1000 ? [[`+${short(gp)}`, 'gp volgens de wiki']] : [])];
   return (

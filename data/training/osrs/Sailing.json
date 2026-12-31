@@ -1,0 +1,229 @@
+{
+ "skill": "Sailing",
+ "checked": "2026-12-31",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "pand",
+   "from": 1,
+   "to": 4,
+   "kind": "best",
+   "title": "Pandemonium",
+   "where": "Port Sarim",
+   "why": "De quest waarmee je Sailing vrijspeelt. Je krijgt meteen je eerste boot.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Sailing training"
+    }
+   ],
+   "art": [
+    null,
+    "Port Sarim.png",
+    "Port Sarim"
+   ]
+  },
+  {
+   "id": "courier",
+   "from": 4,
+   "to": 30,
+   "kind": "best",
+   "title": "Port tasks en sea charting",
+   "where": "Van haven naar haven",
+   "why": "Breng pakjes weg en vul onderweg je zeekaart in. Doe Prying Times op 12 en Current Affairs op 22.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    10000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "quests": [
+     "Pandemonium"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Sailing training"
+    }
+   ],
+   "art": [
+    "Skiff.png",
+    "The Pandemonium.png",
+    "The Pandemonium"
+   ]
+  },
+  {
+   "id": "tantrum",
+   "from": 30,
+   "to": 55,
+   "kind": "best",
+   "title": "The Tempor Tantrum",
+   "where": "Barracuda trial",
+   "why": "Vaar het parcours op tijd. Een betere rang geeft meer XP.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    19000,
+    24500
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "quests": [
+     "Pandemonium"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Sailing training"
+    }
+   ],
+   "art": [
+    "Skiff.png",
+    "The Tempor Tantrum.png",
+    "The Tempor Tantrum"
+   ]
+  },
+  {
+   "id": "jive",
+   "from": 55,
+   "to": 72,
+   "kind": "best",
+   "title": "The Jubbly Jive",
+   "where": "Barracuda trial",
+   "why": "Het tweede parcours, bijna vier keer zo snel als het eerste.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    64000,
+    88000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "quests": [
+     "Pandemonium"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Sailing training"
+    }
+   ],
+   "art": [
+    "Skiff.png",
+    "The Jubbly Jive.png",
+    "The Jubbly Jive"
+   ]
+  },
+  {
+   "id": "glide",
+   "from": 72,
+   "to": 99,
+   "kind": "best",
+   "title": "The Gwenith Glide",
+   "where": "Barracuda trial",
+   "why": "De snelste manier naar 99. Met een crystal extractor haal je 200K.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    113000,
+    184000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "quests": [
+     "Pandemonium"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Sailing training"
+    }
+   ],
+   "art": [
+    "Skiff.png",
+    "The Gwenith Glide.png",
+    "The Gwenith Glide"
+   ]
+  },
+  {
+   "id": "salvage",
+   "from": 53,
+   "to": 99,
+   "kind": "afk",
+   "title": "Salvaging",
+   "where": "Bij scheepswrakken",
+   "why": "Haal spullen uit wrakken en laat je bemanning helpen. Betere hooks geven meer XP.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    25000,
+    95000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "quests": [
+     "Pandemonium"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Sailing training"
+    }
+   ],
+   "art": [
+    "Skiff.png",
+    "The Pandemonium.png",
+    null
+   ]
+  },
+  {
+   "id": "rel",
+   "from": 62,
+   "to": 99,
+   "kind": "alt",
+   "title": "Port tasks bij Rellekka",
+   "where": "Rellekka en Etceteria",
+   "why": "Rustiger dan de trials. Vanaf 65 doe je Etceteria erbij.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    66000,
+    99000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "quests": [
+     "Pandemonium",
+     "The Fremennik Trials"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Sailing training"
+    }
+   ],
+   "art": [
+    "Skiff.png",
+    "Rellekka.png",
+    "Rellekka"
+   ]
+  }
+ ]
+}

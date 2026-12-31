@@ -1,4 +1,5 @@
 // Logboek (RS3): je sessies en je Adventurer's Log samen. Wat gebeurde er wanneer? Puur rekenwerk.
+import { curGame } from './games.js';
 import { bossName, bossOf } from './bosses.js';
 import { skillScene, bossScene, placeScene } from './world.js';
 import { kindOf, dropItem, dropFrom } from './advlog.js';
@@ -40,7 +41,7 @@ export function sessionTitle(s, ev = []) {
 export function sessionScene(s, ev = []) {
   const b = ev.find((e) => e.boss);
   if (b) return bossScene(b.boss);
-  return skillScene(s.skills?.find((x) => x.xp > 0)?.skill) || placeScene('rs3', s.quests?.length ? 'avontuur' : 'vandaag');
+  return skillScene(s.skills?.find((x) => x.xp > 0)?.skill) || placeScene(curGame(), s.quests?.length ? 'avontuur' : 'vandaag');
 }
 
 // Labels op de tijdlijn: het belangrijkste eerst, en nooit over elkaar heen. x en breedte in pixels.

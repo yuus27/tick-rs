@@ -416,8 +416,8 @@ export default function Wealth() {
           <Holdings w={w} book={book.data} save={save} />
         </>
   );
-  if (v3 && game === 'rs3' && rsn && (!w || w.cash == null) && book.data) return <BankStart book={book.data} save={save} toast={toast} />;
-  if (v3 && game === 'rs3' && now && w.cash != null) return <Bank w={w} now={now} g7={g7} goals={goals || []} book={book.data} settings={settings} save={save} iron={settings.acct?.rs3?.iron ?? player.data?.ironman ?? false}>{manage}<FlipDashboard /></Bank>;
+  if (v3 && rsn && (!w || w.cash == null) && book.data) return <BankStart book={book.data} save={save} toast={toast} />;
+  if (v3 && now && w.cash != null) return <Bank w={w} now={now} g7={g7} goals={goals || []} book={book.data} settings={settings} save={save} iron={settings.acct?.[game]?.iron ?? player.data?.ironman ?? false}>{manage}<FlipDashboard /></Bank>;
 
   return (
     <div className="page col" style={{ gap: 18 }}>

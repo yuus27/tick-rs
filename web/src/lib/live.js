@@ -3,12 +3,12 @@
 // Puur rekenwerk (geen React).
 import { bossName, RS3_BOSSES } from './bosses.js';
 import { skillScene, bossScene, questScene, placeScene } from './world.js';
-import { skillMax } from './games.js';
+import { skillMax, curGame } from './games.js';
 import { goalTargetXp } from './xptrack.js';
 import { nl, short } from './format.js';
 
 const MIN = 60e3, H = 3600e3, DAY = 24 * H;
-export const COMBAT = new Set(['Attack', 'Strength', 'Defence', 'Constitution', 'Ranged', 'Magic', 'Prayer', 'Necromancy', 'Slayer', 'Summoning']);
+export const COMBAT = new Set(['Attack', 'Strength', 'Defence', 'Constitution', 'Hitpoints', 'Ranged', 'Magic', 'Prayer', 'Necromancy', 'Slayer', 'Summoning']);
 const and = (l) => (l.length < 2 ? l[0] || '' : `${l.slice(0, -1).join(', ')} en ${l[l.length - 1]}`);
 const plural = (n, one, many) => `${nl(n)} ${n === 1 ? one : many}`;
 
@@ -60,8 +60,8 @@ export function activityOf({ events = [], active, focus = null, now = Date.now()
 export function activityScene(a, questImg = null) {
   if (!a) return null;
   if (a.kind === 'boss' || a.kind === 'drop') return bossScene(a.key);
-  if (a.kind === 'quest') return (questImg && questScene(a.name, questImg)) || placeScene('rs3', 'avontuur');
-  return skillScene(a.name) || placeScene('rs3', 'vandaag');
+  if (a.kind === 'quest') return (questImg && questScene(a.name, questImg)) || placeScene(curGame(), 'avontuur');
+  return skillScene(a.name) || placeScene(curGame(), 'vandaag');
 }
 
 // De strook met levels: van waar je begon tot net voorbij waar je bent. gain = regels uit session.diff
@@ -100,12 +100,12 @@ export function opensAt(skill, level, { quests = [], missing = {}, bosses = [], 
 }
 // De band na een level-up: het belangrijkste dat vrijkomt, of eerlijk dat er niets is
 export function levelBand(skill, level, ctx) {
-  const l = opensAt(skill, level, ctx), hp = skill === 'Constitution';
+  const l = opensAt(skill, level, ctx), hp = skill === 'Constitution' || skill === 'Hitpoints';
   if (l.length) return { skill, level, ...l[0], more: l.length - 1 };
   let next = null;
-  for (let n = level + 1; n <= Math.min(level + 15, skillMax('rs3', skill)) && !next; n++) { const o = opensAt(skill, n, ctx)[0]; if (o) next = { n, o }; }
+  for (let n = level + 1; n <= Math.min(level + 15, skillMax(curGame(), skill)) && !next; n++) { const o = opensAt(skill, n, ctx)[0]; if (o) next = { n, o }; }
   return { skill, level, type: null, title: hp ? `${nl(level * 100)} life points` : 'Nog niets nieuws', more: 0,
-    text: next ? `Op ${next.n} ${next.o.soon}.` : hp ? 'Je kunt weer iets meer hebben.' : level >= skillMax('rs3', skill) ? 'Dit is de max van deze skill.' : 'In de levels hierna zit ook geen quest- of boss-eis.' };
+    text: next ? `Op ${next.n} ${next.o.soon}.` : hp ? 'Je kunt weer iets meer hebben.' : level >= skillMax(curGame(), skill) ? 'Dit is de max van deze skill.' : 'In de levels hierna zit ook geen quest- of boss-eis.' };
 }
 // Wat net gebeurde: je nieuwste level of drop, zolang hij vers is
 export function freshMoment({ events = [], active, now = Date.now(), ttl = 30 * MIN }) {
@@ -157,7 +157,7 @@ export function reportOf(list, events, { value = () => null, questImg = () => nu
   for (const b of bosses.slice(0, 2)) { const v = value(b.key); beats.push({ w: 2.4, kind: 'boss', scene: bossScene(b.key), fig: true, to: ['bosses', b.key], title: `${nl(b.n)}× ${b.name}`, text: v > 0 && b.n * v >= 1000 ? `Gemiddeld goed voor ${short(b.n * v)} aan drops` : b.n === 1 ? 'Verslagen' : 'Kills in je log' }); }
   for (const q of quests.slice(0, 2)) beats.push({ w: 1.9, kind: 'quest', scene: activityScene({ kind: 'quest', name: q }, questImg(q)), to: ['quests', q], title: q, text: 'Quest gehaald' });
   const seen = new Set();
-  for (const d of drops) { if (seen.has(d.name) || seen.size >= 2) continue; seen.add(d.name); const b = d.from && RS3_BOSSES.find((x) => x.key === d.from); beats.push({ w: 1.2, kind: 'drop', scene: d.from ? bossScene(d.from) : placeScene('rs3', 'geld'), item: d.name, to: ['wiki', d.name], title: d.name, text: b ? `Drop van ${bossName(b)}` : 'Drop' }); }
+  for (const d of drops) { if (seen.has(d.name) || seen.size >= 2) continue; seen.add(d.name); const b = d.from && RS3_BOSSES.find((x) => x.key === d.from); beats.push({ w: 1.2, kind: 'drop', scene: d.from ? bossScene(d.from) : placeScene(curGame(), 'geld'), item: d.name, to: ['wiki', d.name], title: d.name, text: b ? `Drop van ${bossName(b)}` : 'Drop' }); }
   const jump = [...skills].sort((a, b) => (b.to - b.from) - (a.to - a.from) || b.xp - a.xp);
   const pick = [...new Set([skills[0], jump[0], ...skills.slice(1), ...jump.slice(1)].filter(Boolean))].filter((s) => s.to > s.from || s.xp >= Math.max(1000, xp * 0.08));
   for (const s of pick.slice(0, Math.max(1, 5 - beats.length))) beats.push({ w: 1.1 + 1.1 * (xp ? s.xp / xp : 0) + (s === jump[0] && s.to > s.from ? 0.4 : 0), kind: 'skill', scene: skillScene(s.skill), to: ['skills', s.skill], title: s.to > s.from ? `${s.skill} ${s.from} naar ${s.to}` : s.skill, text: s.xp ? `+${nl(s.xp)} XP` : 'Level erbij' });
@@ -208,7 +208,7 @@ export function proposeGoal({ skills = [], goals = [], levels = {}, skip = [] })
   const has = (s) => goals.some((g) => g.type === 'skill' && g.skill === s && !g.doneAt);
   const s = [...skills].filter((x) => x.to - x.from >= 2 && !has(x.skill)).sort((a, b) => (b.to - b.from) - (a.to - a.from) || (b.xp || 0) - (a.xp || 0))[0];
   if (!s) return null;
-  const cur = Math.max(levels[s.skill] ?? 1, s.to), max = skillMax('rs3', s.skill), level = Math.min(cur < 99 ? 99 : max, Math.ceil((cur + 2) / 5) * 5);
+  const cur = Math.max(levels[s.skill] ?? 1, s.to), max = skillMax(curGame(), s.skill), level = Math.min(cur < 99 ? 99 : max, Math.ceil((cur + 2) / 5) * 5);
   if (level <= cur || skip.includes(`${s.skill}:${level}`)) return null;
   return { skill: s.skill, level, from: s.from, to: s.to, target: goalTargetXp({ skill: s.skill, level }) };
 }

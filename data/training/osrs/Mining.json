@@ -1,0 +1,266 @@
+{
+ "skill": "Mining",
+ "checked": "2026-12-31",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "quests",
+   "from": 1,
+   "to": 37,
+   "kind": "best",
+   "title": "Doric's Quest, The Dig Site en Plague City",
+   "where": "Falador, Varrock, Ardougne",
+   "why": "Met The Giant Dwarf, The Lost Tribe en Another Slice of H.A.M. erbij kom je op level 37.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Mining training"
+    }
+   ],
+   "art": [
+    "Pay-dirt detail.png",
+    "Digsite.png",
+    "Digsite"
+   ]
+  },
+  {
+   "id": "iron",
+   "from": 15,
+   "to": 45,
+   "kind": "cheap",
+   "title": "Iron",
+   "where": "Al Kharid of de Mining Guild",
+   "why": "Drie rotsen naast elkaar en alles droppen. Handig als je geen quests wilt doen.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    45000,
+    55000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Mining training"
+    }
+   ],
+   "art": [
+    "Iron rocks.png",
+    "Al Kharid.png",
+    "Al Kharid mine"
+   ]
+  },
+  {
+   "id": "iron_b",
+   "from": 37,
+   "to": 45,
+   "kind": "best",
+   "title": "Iron",
+   "where": "Al Kharid of de Mining Guild",
+   "why": "Drie rotsen naast elkaar en alles droppen.",
+   "how": "Ga tussen de drie rotsen staan, dan hoef je niet te lopen.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    45000,
+    55000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Mining training"
+    }
+   ],
+   "art": [
+    "Iron rocks.png",
+    "Al Kharid.png",
+    "Al Kharid mine"
+   ]
+  },
+  {
+   "id": "granite",
+   "from": 45,
+   "to": 99,
+   "kind": "best",
+   "title": "Granite",
+   "where": "Quarry, Kharidian Desert",
+   "why": "De snelste manier, met 3-tick mining. Neem water mee, of vraag de Desert Diary-beloning.",
+   "effort": "actief",
+   "iron": true,
+   "xph": [
+    87000,
+    126000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Mining training"
+    }
+   ],
+   "art": [
+    "Granite (5kg) detail.png",
+    null,
+    "Quarry"
+   ]
+  },
+  {
+   "id": "mlm",
+   "from": 30,
+   "to": 99,
+   "kind": "afk",
+   "title": "Motherlode Mine",
+   "where": "Dwarven Mine, Falador",
+   "why": "Rustig en je verdient eraan. Spaar voor de prospector outfit en de coal bag.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    17000,
+    52000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Mining training"
+    }
+   ],
+   "art": [
+    "Pay-dirt detail.png",
+    "Motherlode Mine.png",
+    "Motherlode Mine"
+   ]
+  },
+  {
+   "id": "gem",
+   "from": 40,
+   "to": 99,
+   "kind": "alt",
+   "title": "Gem rocks",
+   "where": "Shilo Village",
+   "why": "Elke gem is geld waard en de bank staat vlakbij.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    40000,
+    75000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "quests": [
+     "Shilo Village"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Mining training"
+    }
+   ],
+   "art": [
+    "Ruby detail.png",
+    null,
+    "Shilo Village"
+   ]
+  },
+  {
+   "id": "star",
+   "from": 60,
+   "to": 99,
+   "kind": "afk",
+   "title": "Crashed stars",
+   "where": "Steeds een andere plek",
+   "why": "Eén klik per paar minuten. Voor stardust koop je de celestial ring.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    23500,
+    30800
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Mining training"
+    }
+   ],
+   "art": [
+    "Crashed Star (size 9).png",
+    null,
+    null
+   ]
+  },
+  {
+   "id": "volcanic",
+   "from": 70,
+   "to": 99,
+   "kind": "alt",
+   "title": "Volcanic Mine",
+   "where": "Fossil Island",
+   "why": "Samenwerken in een groep. Zonder tick manipulation een van de snelste manieren.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    64000,
+    79000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "quests": [
+     "Bone Voyage"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Mining training"
+    }
+   ],
+   "art": [
+    null,
+    "Volcanic Mine.png",
+    "Volcanic Mine"
+   ]
+  },
+  {
+   "id": "amethyst",
+   "from": 92,
+   "to": 99,
+   "kind": "alt",
+   "title": "Amethyst",
+   "where": "Mining Guild",
+   "why": "Langzaam, maar bijna AFK en rond 250K gp per uur.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    20000,
+    25000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Mining training"
+    }
+   ],
+   "art": [
+    "Amethyst detail.png",
+    "Mining Guild upstairs.png",
+    "Mining Guild"
+   ]
+  }
+ ]
+}

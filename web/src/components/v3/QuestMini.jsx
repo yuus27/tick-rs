@@ -1,5 +1,6 @@
 // Klein venster boven je game: alleen de stap waar je bent. Draait los van de rest van tick. (geen store, geen meldingen),
 // en deelt alleen de voortgang van de quest.
+import { curGame, setCurGame } from '../../lib/games.js';
 import { useEffect, useMemo, useState } from 'react';
 import { storeGet, useAsync } from '../../lib/api.js';
 import { loadGuide, loadInfo, pagesOf, enrich } from '../../lib/questguide.js';
@@ -14,7 +15,9 @@ const desk = () => window.tick?.questMini;
 const big = (title) => bigWindow('quests', title);
 export default function QuestMini({ title }) {
   const st = useAsync(() => storeGet('settings'), []);
-  return st.loading ? null : <Card title={title} rsn={st.data?.rs3Name || ''} />;
+  if (st.loading) return null;
+  setCurGame(st.data?.game); // dit venster draait los van de rest
+  return <Card title={title} rsn={st.data?.[`${curGame()}Name`] || ''} />;
 }
 function Card({ title, rsn }) {
   const guide = useAsync(() => loadGuide(title), [title]);
@@ -51,7 +54,7 @@ function Card({ title, rsn }) {
 
 // Onderaan: achievements die op je route liggen, of die je quest net heeft vrijgespeeld. Niets te halen? Dan staat hier niets.
 function Slip({ town, quest, rsn }) {
-  const { judged, toggle } = useMiniAch(rsn, quest), [open, setOpen] = useState(true), [won, setWon] = useState({});
+  const { judged, toggle } = useMiniAch(curGame() === 'rs3' ? rsn : '', quest), [open, setOpen] = useState(true), [won, setWon] = useState({});
   const list = useMemo(() => (quest ? openedBy(judged, quest, 3) : nearbyAch(judged, town)), [judged, town, quest]);
   const keep = useMemo(() => new Map(), []);
   for (const a of list) keep.set(a.n, a);

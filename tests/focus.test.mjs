@@ -18,9 +18,9 @@ test('elke RS3-skill heeft een eigen plek, een bereikbaar plaatje en een leesbar
     assert.ok((lum(p.accent) + 0.05) / (lum(p.ground) + 0.05) >= 7, `${s}: te weinig contrast`);
   }
 });
-test('beeld volgt alleen op Vandaag en alleen in RS3 je skill', () => {
+test('beeld volgt alleen op Vandaag je skill, met de plek uit je eigen game', () => {
   assert.equal(artUrl('rs3', 'geld', 'Mining'), '/api/art/rs3-geld');
-  assert.equal(artUrl('osrs', 'vandaag', 'Mining'), '/api/art/osrs-vandaag');
+  assert.equal(artUrl('osrs', 'vandaag', 'Mining'), '/api/art/osrs-skill-mining'); assert.equal(artUrl('osrs', 'vandaag', 'Necromancy'), '/api/art/osrs-vandaag');
   assert.ok(ART[artUrl('rs3', 'vandaag', null).slice(9)]);
   assert.notDeepEqual(placeColors('rs3', 'vandaag', 'Fishing'), placeColors('rs3', 'vandaag', 'Mining'));
   assert.equal(figureUrl('rs3', 'Fishing'), null);

@@ -18,7 +18,7 @@ import { useTraining, advise } from '../lib/training.js';
 
 export default function Skills() {
   const { cfg, player, rsn, game, settings, update, questMap } = useApp();
-  const training = useTraining(game === 'rs3' ? game : null);
+  const training = useTraining(game);
   const [sort, setSort] = useBack('Skills.sort', 'game');
   const by = useMemo(() => Object.fromEntries((player.data?.skills || []).map((s) => [s.name, s])), [player.data]);
 
@@ -34,9 +34,9 @@ export default function Skills() {
     return r;
   }, [cfg, by, sort, game, virtual]);
 
-  // Per skill de beste methode voor je level (tick.-advies, RS3)
+  // Per skill de beste methode voor je level (tick.-advies)
   const tips = useMemo(() => {
-    if (game !== 'rs3' || !training.data) return {};
+    if (!training.data) return {};
     const levels = Object.fromEntries((player.data?.skills || []).map((s) => [s.name, s.level]));
     const iron = settings.acct?.[game]?.iron ?? player.data?.ironman ?? false;
     return Object.fromEntries(cfg.skills.map((n) => [n, advise(training.data, { game, skill: n, level: by[n]?.level, xp: by[n]?.xp, levels, quests: questMap, iron })?.main?.title]).filter(([, v]) => v));

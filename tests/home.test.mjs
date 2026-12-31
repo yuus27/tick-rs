@@ -94,7 +94,7 @@ test('plekken: elke skill en boss heeft een beeld dat de server kent; binnen sne
   assert.ok(!particlesFor(bossScene('graardor'), 'winter').some(([t]) => t === 'snow')); assert.ok(particlesFor(skillScene('Woodcutting'), 'winter').some(([t]) => t === 'snow')); assert.ok(particlesFor(skillScene('Mining'), 'kerst').every(([t]) => t !== 'snow'));
   assert.equal(routeScene({ game: 'rs3', parts: ['bosses', 'kril'], skill: 'Prayer' }).key, 'boss:kril'); assert.equal(routeScene({ game: 'rs3', parts: ['skills', 'Magic'] }).key, 'skill:Magic');
   assert.equal(routeScene({ game: 'rs3', parts: ['bosses', 'kril'], skill: 'Prayer', fixed: 'Magic' }).key, 'rs3:avontuur'); assert.equal(routeScene({ game: 'rs3', parts: [''], skill: 'Prayer', fixed: 'Magic' }).key, 'skill:Magic');
-  assert.equal(routeScene({ game: 'osrs', parts: ['skills', 'Magic'] }).key, 'osrs:skills'); assert.equal(questScene('x', null), null);
+  assert.equal(routeScene({ game: 'osrs', parts: ['skills', 'Magic'] }).img, '/api/art/osrs-skill-magic'); assert.equal(routeScene({ game: 'osrs', parts: ['skills', 'Necromancy'] }).key, 'osrs:skills'); assert.equal(questScene('x', null), null);
   // Licht: loopt vloeiend door middernacht, en uit is neutraal
   assert.equal(daylight(0).bright, daylight(24).bright); assert.ok(daylight(2).bright < daylight(12).bright); assert.equal(daylight(null).bright, 1);
   assert.deepEqual(worldSettings({}), { motion: true, seasons: true, daylight: true }); assert.equal(worldSettings({ motion: 'rust' }).motion, false);

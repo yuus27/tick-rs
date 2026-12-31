@@ -33,3 +33,32 @@ const P = {
   Dungeoneering: ['Daemonheim', 'Daemonheim_entrance.png', '#a7c6ff', '#0b1020'],
 };
 export const SKILL_PLACES = Object.fromEntries(Object.entries(P).map(([s, [place, img, accent, ground, fig]]) => [s, { place, img, accent, ground, ...(fig ? { fig } : {}) }]));
+
+// Hetzelfde voor OSRS, met plekken en monsters uit Old School
+const O = {
+  Attack: ["Warriors' Guild", 'Combat_Training_Camp.png', '#ffcf7a', '#0f131b', 'Vardorvis.png'],
+  Strength: ['Barbarian Village', 'Barbarian_Village.png', '#ffb271', '#17100a', 'General_Graardor.png'],
+  Defence: ["White Knights' Castle", "White_Knights'_Castle.png", '#a9cbff', '#0b1524', 'Commander_Zilyana.png'],
+  Hitpoints: ["Heroes' Guild", "Heroes'_Guild.png", '#ff9f98', '#190e10', 'Corporeal_Beast.png'],
+  Ranged: ['Ranging Guild', 'Ranging_Guild.png', '#8fe0ff', '#06181f', "Kree'arra.png"],
+  Prayer: ['Edgeville Monastery', 'Edgeville_Monastery.png', '#ffe59a', '#12141c', 'Cerberus.png'],
+  Magic: ["Wizards' Guild", "Wizards'_Guild_exterior.png", '#a9bbff', '#0a1026', 'Zulrah_(serpentine).png'],
+  Slayer: ['Slayer Tower', 'Slayer_Tower_entrance.png', '#c4e07a', '#10140a', 'Abyssal_demon.png'],
+  Mining: ['Motherlode Mine', 'Motherlode_Mine.png', '#e6ba83', '#150f08'],
+  Fishing: ['Fishing Guild', 'Fishing_Guild.png', '#7fd4ff', '#061626'],
+  Woodcutting: ['Woodcutting Guild', 'Woodcutting_Guild.png', '#b6dd7c', '#0f1609'],
+  Farming: ['Farming Guild', 'Farming_Guild.png', '#c6e36f', '#10160a'],
+  Hunter: ['Hunter Guild', 'Hunter_Guild.png', '#ffc08a', '#1a0f0b'],
+  Smithing: ["Giants' Foundry", "Giants'_Foundry.png", '#ffb074', '#190e08'],
+  Crafting: ['Crafting Guild', 'Crafting_Guild.png', '#f0c793', '#14110d'],
+  Fletching: ['Rellekka', 'Rellekka.png', '#d9d584', '#11140a'],
+  Construction: ['Rimmington', 'Rimmington.png', '#e2c4a4', '#13110f'],
+  Cooking: ["Cooks' Guild", "Cooks'_Guild.png", '#ffcb79', '#181008'],
+  Firemaking: ['Wintertodt Camp', 'Wintertodt_Camp.png', '#ff9c62', '#1a0804'],
+  Herblore: ['Mastering Mixology', 'Mastering_Mixology_room.png', '#9be08a', '#0b160c'],
+  Runecraft: ['Guardians of the Rift', 'Guardians_of_the_Rift.png', '#ffbd98', '#161016'],
+  Agility: ['Hallowed Sepulchre', 'Hallowed_Sepulchre_lobby.png', '#9ff0dc', '#0a1820'],
+  Thieving: ['Pyramid Plunder', 'Pyramid_Plunder.png', '#e8c196', '#120c08'],
+  Sailing: ['Port Sarim', 'Port_Sarim.png', '#7fd4ff', '#061626'],
+};
+export const OSRS_SKILL_PLACES = Object.fromEntries(Object.entries(O).map(([s, [place, img, accent, ground, fig]]) => [s, { place, img, accent, ground, ...(fig ? { fig } : {}) }]));

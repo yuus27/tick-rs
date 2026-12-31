@@ -9,7 +9,7 @@ import { href } from '../../lib/router.js';
 import { nl } from '../../lib/format.js';
 import { toDoc, questStatus } from '../../lib/wiki.js';
 import { levelFor } from '../../lib/xp.js';
-import { skillMax } from '../../lib/games.js';
+import { skillMax, curGame } from '../../lib/games.js';
 import { mapHref } from '../../lib/map.js';
 import { wayTo } from '../../lib/mapplaces.js';
 import { useTravel } from '../../lib/useTravel.js';
@@ -48,7 +48,7 @@ export default function QuestHelper({ q, title }) {
   const info = useAsync(() => loadInfo(pages), [pages], { enabled: pages.length > 0 });
   const steps = useMemo(() => (gd ? enrich(gd.steps, info.data || {}, gd.g) : []), [gd, info.data]);
   // Zonder quick guide: spullen en beloning uit de gewone questpagina
-  const meta = useMemo(() => gd?.g || (view && page.data ? readSteps(toDoc('rs3', page.data.p.text)) : null), [gd, view, page.data]);
+  const meta = useMemo(() => gd?.g || (view && page.data ? readSteps(toDoc(curGame(), page.data.p.text)) : null), [gd, view, page.data]);
   const prog = useQuestProg(acctOf(rsn), name);
   const { done, set, v } = prog;
   const total = steps.length;
@@ -89,7 +89,7 @@ export default function QuestHelper({ q, title }) {
 
   // De achtergrond gaat mee naar de plek van de stap
   const spot = useMemo(() => { if (m !== 'stap') return null; for (let i = at; i >= 0 && i > at - 12; i--) { const x = steps[i]?.w; if (x?.k === 'loc' && x.w >= 900 && x.w > x.h * 1.3 && !/map|icon/i.test(x.im)) return x; } return null; }, [m, at, steps]);
-  useScene(spot ? questScene(spot.n, wikiFile('rs3', spot.im)) : row?.im ? questScene(name, wikiFile('rs3', row.im)) : null);
+  useScene(spot ? questScene(spot.n, wikiFile(curGame(), spot.im)) : row?.im ? questScene(name, wikiFile(curGame(), row.im)) : null);
 
   if (page.error) return <div className="page"><div className="card"><ErrorBox error={page.error} onRetry={page.reload} /></div></div>;
   const tabs = [['start', 'Voorbereiden'], ...(total ? [['stap', 'Stap voor stap'], ['alles', 'Hele quest']] : []), ['guide', 'Volledige guide']];
@@ -116,7 +116,7 @@ function Start({ q, name, gd, meta, info, steps, total, done, at, begin, again, 
   const fights = new Set(steps.filter((s) => s.fight && s.foe).map((s) => s.foe.n)).size, isDone = myStatus === 'done';
   const d = meta?.details || { items: [], recommended: [], enemies: [] };
   const xpOf = Object.fromEntries((player.data?.skills || []).map((x) => [x.name, x]));
-  const gains = Object.entries(row?.xp || {}).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([sk, xp]) => { const c = xpOf[sk], from = c?.level; return { sk, xp, from, to: c ? Math.max(from, levelFor((c.xp || 0) + xp, sk, skillMax('rs3', sk))) : null }; });
+  const gains = Object.entries(row?.xp || {}).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([sk, xp]) => { const c = xpOf[sk], from = c?.level; return { sk, xp, from, to: c ? Math.max(from, levelFor((c.xp || 0) + xp, sk, skillMax(curGame(), sk))) : null }; });
   const other = (meta?.rewards || []).filter((r) => { const t = stepText(r.tok); return !/experience|quest points?\b|\bxp\b|kudos|treasure hunter|\bmusic\b/i.test(t) && t.length > 6; }).slice(0, 6);
   const part = gd?.g.parts.filter((p) => p.startsWith(`${name}: `)) || [], loose = part.length > 0 && total < 4;
   const enemies = d.enemies.map((e) => ({ e, x: e.tok.filter((t) => typeof t !== 'string').map((t) => info[t.to.charAt(0).toUpperCase() + t.to.slice(1)]).find((x) => x?.im) || null })).slice(0, 8);
@@ -208,7 +208,7 @@ function Step({ s, at, steps, total, done, gd, go, finish, upTo, seen, end }) {
         </div>{p && s.sure !== 'laatst' && !seen && <Near p={p} />}</div>
         <div className="qh-rt" key={`r${fig?.im || ''}${p ? `${p.x},${p.y}` : ''}`}>
           {fig && (tall ? <Pic x={fig} className="fig" alt={fig.n} /> : !p || fig.k !== 'loc' ? <Pic x={fig} className="shot" alt={fig.n} /> : null)}
-          {p && <div className="qh-map"><div><ClueMap bare game="rs3" points={pts} mapId={p.mapId ?? -1} plane={p.mapId > 0 ? p.plane || 0 : 0} fitKey={`${p.x},${p.y}`} /></div>
+          {p && <div className="qh-map"><div><ClueMap bare game={curGame()} points={pts} mapId={p.mapId ?? -1} plane={p.mapId > 0 ? p.plane || 0 : 0} fitKey={`${p.x},${p.y}`} /></div>
             <p>{s.sure === 'op' ? s.place || 'Hier moet je zijn' : s.sure === 'bij' ? `In de buurt van ${s.place.replace(/^(Bij|At) /, '')}` : `Laatst bekende plek${s.place ? `: ${s.place}` : ''}`}{s.sure === 'op' && p.plane > 0 && [-1, 0, 28].includes(p.mapId ?? -1) ? `, verdieping ${p.plane}` : ''}{way && way.dist <= 400 && <small>{way.t.kind === 'lodestone' ? `${way.t.name.replace(/ lodestone$/i, '')} lodestone` : way.t.name}{way.dist > 5 ? `, dan ${way.dist} tegels naar het ${way.dir}` : ''}</small>} <a href={mapHref({ ...p, zoom: 2, label: s.place || undefined })}>Grote kaart</a></p></div>}
         </div>
       </main>

@@ -17,6 +17,7 @@ const LINT_JSON = process.argv.includes('--lint-json');
 
 const SKILLS = {
   rs3: ['Attack', 'Strength', 'Defence', 'Constitution', 'Ranged', 'Prayer', 'Magic', 'Cooking', 'Woodcutting', 'Fletching', 'Fishing', 'Firemaking', 'Crafting', 'Smithing', 'Mining', 'Herblore', 'Agility', 'Thieving', 'Slayer', 'Farming', 'Runecrafting', 'Hunter', 'Construction', 'Summoning', 'Dungeoneering', 'Divination', 'Invention', 'Archaeology', 'Necromancy'],
+  osrs: ['Attack', 'Strength', 'Defence', 'Hitpoints', 'Ranged', 'Prayer', 'Magic', 'Cooking', 'Woodcutting', 'Fletching', 'Fishing', 'Firemaking', 'Crafting', 'Smithing', 'Mining', 'Herblore', 'Agility', 'Thieving', 'Slayer', 'Farming', 'Runecraft', 'Hunter', 'Construction', 'Sailing'],
 };
 const KINDS = ['best', 'afk', 'cheap', 'iron', 'alt'];
 const EFFORT = ['actief', 'gemiddeld', 'afk'];
@@ -50,6 +51,8 @@ function validate(game, s, file) {
     if (m.req?.skills) for (const [k, v] of Object.entries(m.req.skills)) if (!SKILLS[game].includes(k) || !Number.isInteger(v)) err(w, `req.skills.${k} ongeldig`);
     if (m.req?.quests && !Array.isArray(m.req.quests)) err(w, 'req.quests moet een lijst zijn');
     if (!Array.isArray(m.src) || !m.src.length) err(w, 'src (bron) ontbreekt');
+    // art: [figuur, foto van de plek, pagina voor de kaart]; alleen OSRS (RS3 heeft methodart.js)
+    if (m.art && !(Array.isArray(m.art) && m.art.length === 3)) err(w, 'art moet [figuur, plek, pagina] zijn');
   }
   if (!s.methods.some((m) => m.kind === 'best' && m.from <= 1)) err(at, 'geen "best"-methode vanaf level 1');
   // Tijdelijke content (events, Double XP): de app toont alleen wat nog niet verlopen is

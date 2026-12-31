@@ -1,7 +1,7 @@
 // Quest-route: welke quests je nu kunt doen en in welke volgorde, op basis van je levels, quests en quest points.
 // De route wordt gesimuleerd: XP en quest points van een quest tellen mee voor de volgende, dus er spelen quests vrij.
 import { levelFor, xpFor } from './xp.js';
-import { skillMax } from './games.js';
+import { skillMax, curGame } from './games.js';
 import { RS3_BOSSES } from '../../../server/shared/rs3bosses.js';
 
 const HOURS = [[/very, very/i, 6], [/long to very long/i, 2.5], [/very long/i, 3.5], [/medium to long/i, 1.25], [/long/i, 1.75], [/short to medium/i, 0.6], [/medium/i, 0.9], [/very short/i, 0.2], [/short/i, 0.35]];
@@ -36,7 +36,7 @@ export function opensOf(quests, statusOf) {
     const seen = new Set([n]), todo = [n];
     while (todo.length) for (const x of by.get(todo.pop()) || []) if (!seen.has(x)) { seen.add(x); todo.push(x); }
     seen.delete(n);
-    const asks = (b) => [...(b.quests || []), ...(b.part || [])], all = RS3_BOSSES.filter((b) => !b.team && asks(b).some((x) => x === n || seen.has(x)));
+    const asks = (b) => [...(b.quests || []), ...(b.part || [])], all = (curGame() === 'rs3' ? RS3_BOSSES : []).filter((b) => !b.team && asks(b).some((x) => x === n || seen.has(x)));
     const direct = all.filter((b) => asks(b).includes(n)), list = [...direct, ...all.filter((b) => !direct.includes(b))];
     if (seen.size || list.length) out.set(n, { opens: seen.size, on: list, gates: list.map((b) => b.s || b.n), direct: direct.length });
   }
@@ -56,7 +56,7 @@ function apply(q, st) {
   for (const [s, x] of Object.entries(q.xp || {})) {
     const from = st.lv[s] ?? 1;
     st.xp[s] = (st.xp[s] || 0) + x;
-    st.lv[s] = Math.max(from, levelFor(st.xp[s], s, skillMax('rs3', s)));
+    st.lv[s] = Math.max(from, levelFor(st.xp[s], s, skillMax(curGame(), s)));
     jumps.push({ skill: s, xp: x, from, to: st.lv[s] });
   }
   st.qp += q.qp || 0;

@@ -1,6 +1,6 @@
 // Het geheugen van het brein: alles wat tick. van de game weet plus jouw account, in één netwerk. Puur rekenwerk, zonder AI.
 import { xpFor, levelFor } from '../xp.js';
-import { skillMax } from '../games.js';
+import { skillMax, curGame } from '../games.js';
 import { questHours } from '../questroute.js';
 import { roughHours } from '../brain.js';
 import { bossName } from '../bosses.js';
@@ -26,7 +26,7 @@ export function buildKnow(d, me, price = () => null) {
   // ---------- hoelang duurt een level: tick.'s eigen trainingsmethodes, en anders een ruwe schatting ----------
   const perLevel = {}, paceOf = (m, l) => { const [a, b = a] = m.xph; return a + (b - a) * Math.min(1, (l - m.from) / Math.max(1, m.to - m.from)); }; // onderaan een methode ga je langzamer dan bovenaan
   const table = (s) => (perLevel[s] ||= (() => {
-    const cap = skillMax('rs3', s), t = [0, 0], ms = (d.training?.skills?.[s]?.methods || []).filter((m) => (m.kind === 'best' || m.kind === 'afk') && m.xph && !(m.req?.quests || []).some((q) => me.status(q) !== 'done'));
+    const cap = skillMax(curGame(), s), t = [0, 0], ms = (d.training?.skills?.[s]?.methods || []).filter((m) => (m.kind === 'best' || m.kind === 'afk') && m.xph && !(m.req?.quests || []).some((q) => me.status(q) !== 'done'));
     for (let l = 1; l < cap; l++) {
       const m = ms.filter((x) => l >= x.from && l < x.to).sort((a, b) => (b.kind === 'best') - (a.kind === 'best') || avg(b.xph) - avg(a.xph))[0], x = xpFor(l + 1, s) - xpFor(l, s);
       t[l + 1] = t[l] + (m ? x / paceOf(m, l) : roughHours(s, l, l + 1, xpFor(l, s)));
@@ -41,7 +41,7 @@ export function buildKnow(d, me, price = () => null) {
   K.can = (q) => { const m = K.missing(q); return !m.levels.length && !m.quests.length && !m.qp; };
   const after = new Map(); for (const q of Q.values()) for (const r of q.q) { if (!after.has(r.n)) after.set(r.n, []); after.get(r.n).push(q.n); }
   K.opens = (n) => { const seen = new Set([n]), todo = [n]; while (todo.length) for (const x of after.get(todo.pop()) || []) if (!K.me.done.has(x) && !seen.has(x)) { seen.add(x); todo.push(x); } seen.delete(n); return [...seen]; };
-  K.gain = (n) => { const q = Q.get(n), m = K.me; for (const [s, x] of Object.entries(q.xp)) { m.xp[s] = (m.xp[s] || 0) + x; m.lv[s] = Math.max(m.lv[s] || 1, levelFor(m.xp[s], s, skillMax('rs3', s))); } m.qp += q.qp; m.done.add(n); };
+  K.gain = (n) => { const q = Q.get(n), m = K.me; for (const [s, x] of Object.entries(q.xp)) { m.xp[s] = (m.xp[s] || 0) + x; m.lv[s] = Math.max(m.lv[s] || 1, levelFor(m.xp[s], s, skillMax(curGame(), s))); } m.qp += q.qp; m.done.add(n); };
   K.setLevel = (s, l) => { K.me.lv[s] = Math.max(l, K.me.lv[s] || 1); K.me.xp[s] = Math.max(K.me.xp[s] || 0, xpFor(l, s)); };
 
   // ---------- gear, per stijl, en bosses: hetzelfde oordeel als de rest van tick. ----------

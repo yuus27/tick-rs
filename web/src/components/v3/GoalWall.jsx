@@ -1,4 +1,5 @@
 // Goals (RS3, nieuw ontwerp): elk goal is een beeld dat van onder naar boven inkleurt.
+import { artUrl } from '../../lib/places.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useApp } from '../../lib/store.jsx';
@@ -17,14 +18,13 @@ import { skillScene, bossScene, placeScene } from '../../lib/world.js';
 import { wikiFile } from '../../lib/theme.js';
 import { href } from '../../lib/router.js';
 import { nl, short } from '../../lib/format.js';
-import { skillMax } from '../../lib/games.js';
+import { skillMax, curGame } from '../../lib/games.js';
 import { reducedMotion } from '../../lib/motion.js';
 import { hideImg } from './TopNav.jsx';
 import Proposals from './Proposals.jsx';
 import { pic, swapImg } from '../../lib/pic.js';
 
-const FALL = '/api/art/rs3-avontuur';
-export const fallImg = (e) => { const im = e.currentTarget; if (im.dataset.f) im.style.visibility = 'hidden'; else { im.dataset.f = '1'; swapImg(im, FALL); } };
+export const fallImg = (e) => { const im = e.currentTarget; if (im.dataset.f) im.style.visibility = 'hidden'; else { im.dataset.f = '1'; swapImg(im, artUrl(curGame(), 'avontuur')); } };
 const date = (t) => new Date(t).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' });
 
 function NewGoal({ close, levels, addSkill, addQuest, planForm, gpForm, quests, plan }) {
@@ -35,7 +35,7 @@ function NewGoal({ close, levels, addSkill, addQuest, planForm, gpForm, quests, 
   const box = useRef(null);
   useEffect(() => { const back = document.activeElement, f = (e) => e.key === 'Escape' && close(); box.current?.focus(); window.addEventListener('keydown', f); return () => { window.removeEventListener('keydown', f); back?.focus?.(); }; }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const cur = skill ? levels[skill] || 1 : 1;
-  const top = skill ? skillMax('rs3', skill) : 99;
+  const top = skill ? skillMax(curGame(), skill) : 99;
   const sugg = [...new Set([Math.ceil((cur + 1) / 10) * 10, Math.ceil((cur + 11) / 10) * 10, 99, top])].filter((x) => x > cur && x <= top).sort((a, b) => a - b);
   const find = q.trim().toLowerCase();
   const ql = (quests || []).filter((x) => plan?.missing && x.n in plan.missing && x.im && (!find || x.n.toLowerCase().includes(find)));
@@ -46,13 +46,13 @@ function NewGoal({ close, levels, addSkill, addQuest, planForm, gpForm, quests, 
     <div className="gw-dlg" onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
       <div role="dialog" aria-modal="true" aria-label="Nieuw goal" tabIndex={-1} ref={box}>
         <div className="row between"><h2>Waar wil je naartoe?</h2><button type="button" className="btn" onClick={close}>Sluiten</button></div>
-        <div className="wst-pick" role="group" aria-label="Soort goal">{['Skill', 'Boss', 'Quest', 'GP of item', 'Eigen plan'].map((k) => <button key={k} type="button" aria-pressed={k === tab} onClick={() => { setTab(k); setSkill(null); }}>{k}</button>)}</div>
-        {tab === 'Skill' && !skill && <div className="gw-new">{cfg.skills.map((s) => <button key={s} type="button" onClick={() => { setSkill(s); const c = levels[s] || 1; setTo(String(Math.min(skillMax('rs3', s), Math.ceil((c + 1) / 10) * 10))); }}><img {...pic(skillScene(s)?.img)} alt="" loading="lazy" onError={fallImg} /><span>{s}<small>nu {levels[s] ?? 1}</small></span></button>)}</div>}
+        <div className="wst-pick" role="group" aria-label="Soort goal">{['Skill', ...(curGame() === 'rs3' ? ['Boss'] : []), 'Quest', 'GP of item', 'Eigen plan'].map((k) => <button key={k} type="button" aria-pressed={k === tab} onClick={() => { setTab(k); setSkill(null); }}>{k}</button>)}</div>
+        {tab === 'Skill' && !skill && <div className="gw-new">{cfg.skills.map((s) => <button key={s} type="button" onClick={() => { setSkill(s); const c = levels[s] || 1; setTo(String(Math.min(skillMax(curGame(), s), Math.ceil((c + 1) / 10) * 10))); }}><img {...pic(skillScene(s)?.img)} alt="" loading="lazy" onError={fallImg} /><span>{s}<small>nu {levels[s] ?? 1}</small></span></button>)}</div>}
         {tab === 'Skill' && skill && <form className="gw-lvl" onSubmit={submit}><img src={skillScene(skill)?.img} alt="" onError={fallImg} /><div><h3>{skill}, tot welk level?</h3><div className="wst-pick">{sugg.map((n) => <button key={n} type="button" aria-pressed={String(n) === to} onClick={() => setTo(String(n))}>{n}</button>)}</div>
           <label>Of zelf: level of XP<input className="input" value={to} onChange={(e) => setTo(e.target.value)} placeholder="85 of 50m" inputMode="decimal" /></label>
           <div className="row" style={{ gap: 10 }}><button type="submit" className="btn primary" disabled={!parseXp(to)}>Zet dit goal</button><button type="button" className="btn" onClick={() => setSkill(null)}>Andere skill</button></div></div></form>}
         {tab === 'Boss' && <div className="gw-new">{(ladder?.list || []).filter((x) => x.status !== 'done').slice(0, 16).map((x) => <button key={x.b.key} type="button" onClick={() => { bossGoal(x); close(); }}><img {...pic(bossScene(x.b.key).img)} alt="" loading="lazy" onError={fallImg} /><img className="fg" {...pic(`/api/art/rs3-boss-${x.b.key}`)} alt="" loading="lazy" onError={hideImg} /><span>{bossName(x.b)}</span></button>)}</div>}
-        {tab === 'Quest' && <><input className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Zoek een quest" aria-label="Zoek een quest" /><div className="gw-new">{list.map((x) => <button key={x.n} type="button" onClick={() => { addQuest(x.n); close(); }}><img {...pic(wikiFile('rs3', x.im))} alt="" loading="lazy" referrerPolicy="no-referrer" onError={fallImg} /><span>{x.n}</span></button>)}{!list.length && <p>{quests ? 'Geen open quest gevonden.' : 'Quests ophalen…'}</p>}</div></>}
+        {tab === 'Quest' && <><input className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Zoek een quest" aria-label="Zoek een quest" /><div className="gw-new">{list.map((x) => <button key={x.n} type="button" onClick={() => { addQuest(x.n); close(); }}><img {...pic(wikiFile(curGame(), x.im))} alt="" loading="lazy" referrerPolicy="no-referrer" onError={fallImg} /><span>{x.n}</span></button>)}{!list.length && <p>{quests ? 'Geen open quest gevonden.' : 'Quests ophalen…'}</p>}</div></>}
         {tab === 'GP of item' && <div className="gw-form">{gpForm(close)}</div>}
         {tab === 'Eigen plan' && <div className="gw-form">{planForm(close)}</div>}
       </div>
@@ -62,10 +62,10 @@ function NewGoal({ close, levels, addSkill, addQuest, planForm, gpForm, quests, 
 export default function GoalWall({ active, achieved, goalName, levels, wnow, gpRate, addSkill, addQuest, gpForm, planForm, onDone, onDelete, onReopen, renderMore, askButton }) {
   const { player, questMap } = useApp();
   const { brain, plan, questData: data } = useBrain();
-  const training = useTraining('rs3');
+  const training = useTraining(curGame());
   const [sel, setSel] = useState(null), [add, setAdd] = useState(false), [on, setOn] = useState(false);
   useEffect(() => { const t = setTimeout(() => setOn(true), 60); return () => clearTimeout(t); }, []);
-  const im = (t) => { const f = data.data?.quests?.find((x) => x.n === t)?.im; return f ? wikiFile('rs3', f) : null; };
+  const im = (t) => { const f = data.data?.quests?.find((x) => x.n === t)?.im; return f ? wikiFile(curGame(), f) : null; };
   const rows = useMemo(() => wallOrder(active.map((r) => {
     if (r.type !== 'quest') return r;
     const known = plan?.missing && r.title in plan.missing, miss = known ? plan.missing[r.title] : null;
@@ -74,12 +74,12 @@ export default function GoalWall({ active, achieved, goalName, levels, wnow, gpR
   })), [active, plan]);
   const lead = wallLead(rows, brain?.order.find((x) => x.goal && brain.of(x.kind) === x)?.goal.id), cur = rows.find((r) => r.id === sel) || lead;
   const scenes = useMemo(() => new Map(rows.map((r) => [r.id, goalScene(r, r.type === 'quest' ? im(r.title) : null)])), [rows, data.data]); // eslint-disable-line react-hooks/exhaustive-deps
-  useScene(cur ? scenes.get(cur.id) : placeScene('rs3', 'avontuur'));
+  useScene(cur ? scenes.get(cur.id) : placeScene(curGame(), 'avontuur'));
 
   // Wat is er nog nodig, en wat is de volgende stap?
   const info = (r) => {
     if (r.type === 'skill') {
-      const xp = player.data?.skills?.find((x) => x.name === r.skill)?.xp, a = r.cur ? advise(training.data, { game: 'rs3', skill: r.skill, level: r.cur, xp, levels, quests: questMap, iron: false })?.main : null;
+      const xp = player.data?.skills?.find((x) => x.name === r.skill)?.xp, a = r.cur ? advise(training.data, { game: curGame(), skill: r.skill, level: r.cur, xp, levels, quests: questMap, iron: false })?.main : null;
       const h = a && xp != null ? hoursTo(a, xp, goalTargetXp(r)) : null;
       return { left: r.left == null ? 'Vul je RSN in' : r.left ? `Nog ${short(r.left)} XP` : 'Gehaald', text: `Nu level ${r.cur ?? '?'}.${a ? ` Nu het best: ${a.title}${a.xph ? `, ${fmtXph(a.xph, short)} XP per uur` : ''}.${h && a.to >= r.level ? ` Dat is ongeveer ${fmtHours(h)}.` : ''}` : ''}`, cta: 'Bekijk de route', to: href('skills', r.skill) };
     }

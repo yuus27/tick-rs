@@ -1,4 +1,5 @@
 // Quest helper: gids ophalen, en per stap uitzoeken wie of wat je nodig hebt en waar dat is.
+import { curGame } from './games.js';
 import { getJSON } from './api.js';
 import { parsePage, resolveTitle, toDoc } from './wiki.js';
 import { readSteps, allSteps, stepText } from './queststeps.js';
@@ -6,18 +7,19 @@ import { readSteps, allSteps, stepText } from './queststeps.js';
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const memo = new Map();
 // { title, g, steps } of null als de wiki geen quick guide met stappen heeft
-export function loadGuide(title) {
-  if (memo.has(title)) return memo.get(title);
+export function loadGuide(title, game = curGame()) {
+  const key = `${game}|${title}`;
+  if (memo.has(key)) return memo.get(key);
   const p = (async () => {
-    const hit = await resolveTitle('rs3', [`${title}/Quick guide`]);
+    const hit = await resolveTitle(game, [`${title}/Quick guide`]);
     if (!hit) return null;
-    const page = await parsePage('rs3', hit.title);
-    const g = readSteps(toDoc('rs3', page.text));
+    const page = await parsePage(game, hit.title);
+    const g = readSteps(toDoc(game, page.text));
     if (!g.total && !g.parts.some((t) => t.startsWith(`${title}: `))) return null;
     return { title: hit.title.replace(/\/Quick guide$/, ''), g, steps: allSteps(g) };
   })();
-  memo.set(title, p);
-  p.catch(() => memo.delete(title));
+  memo.set(key, p);
+  p.catch(() => memo.delete(key));
   if (memo.size > 30) memo.delete(memo.keys().next().value);
   return p;
 }
@@ -31,7 +33,7 @@ export function pagesOf({ g, steps }) {
 export async function loadInfo(pages) {
   const parts = []; for (let i = 0; i < pages.length; i += 40) parts.push(pages.slice(i, i + 40));
   const out = {}; let bad = 0;
-  await Promise.all(parts.map(async (c) => { try { Object.assign(out, (await getJSON(`/api/rs3/questinfo?pages=${encodeURIComponent(c.join('|'))}`, 6 * 3600e3)).pages); } catch { bad++; } }));
+  await Promise.all(parts.map(async (c) => { try { Object.assign(out, (await getJSON(`/api/${curGame()}/questinfo?pages=${encodeURIComponent(c.join('|'))}`, 6 * 3600e3)).pages); } catch { bad++; } }));
   if (bad && bad === parts.length) throw new Error('De plekken en plaatjes konden niet worden geladen');
   return out;
 }

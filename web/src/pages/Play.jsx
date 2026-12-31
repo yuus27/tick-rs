@@ -61,7 +61,7 @@ function IdeaCard({ title, icon, items, onAdd, inPlan, empty, render }) {
 
 export default function Play() {
   const { game, cfg, goals, player, settings, update, rsn, toast, levels, questMap, advlog } = useApp();
-  const film = game === 'rs3' && isV3(settings);
+  const film = isV3(settings);
   const intel = useIntel();
   const m = useMarket(game);
   const acct = useMemo(() => {
@@ -70,7 +70,7 @@ export default function Play() {
   }, [settings.acct, game, player.data]);
   const setAcct = (patch) => update('settings', (s) => ({ ...s, acct: { ...(s.acct || {}), [game]: { ...acct, ...patch } } }));
 
-  const [time, setTime] = useBack('Play.time', game === 'rs3' && isV3(settings) ? 120 : 90);
+  const [time, setTime] = useBack('Play.time', isV3(settings) ? 120 : 90);
   const [mood, setMood] = useBack('Play.mood', 'mix');
   const [seed, setSeed] = useBack('Play.seed', 0);
   const [alt, setAlt] = useBack('Play.alt', {});

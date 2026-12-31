@@ -29,7 +29,7 @@ export default function Wiki({ query }) {
   const { data, error, loading, reload } = useAsync(() => fullSearch(game, term, 25), [game, term], { enabled: !!term });
   const recent = (history || []).filter((h) => h.game === game).slice(0, 12);
 
-  const v3 = game === 'rs3' && isV3(settings);
+  const v3 = isV3(settings);
   const submit = (e) => { e.preventDefault(); if (q.trim()) navigate(href('wiki') + `?q=${encodeURIComponent(q.trim())}`); };
 
   if (v3 && !term) return <WikiDesk quick={QUICK.rs3} />;

@@ -5,7 +5,7 @@ import { route, rateAt } from './calcplan.js';
 import { bring, fine } from './stages.js';
 import { methodArt } from './methodart.js';
 import { xpFor } from './xp.js';
-import { skillMax } from './games.js';
+import { skillMax, curGame } from './games.js';
 
 export const artOf = (skill, m) => { if (!m) return { fig: null, bg: null, page: null }; const a = methodArt(skill, m.base ? { id: m.base } : m); return m.base ? { fig: m.fig || null, bg: m.bg || null, page: m.page || a.page } : a; };
 const KEY = 'tick.train';
@@ -25,7 +25,7 @@ export function useChoice(acct, skill) {
 
 // chosen = het id dat je volgt. Is er op jouw level iets beters, dan staat dat in better.
 export function trainNow(methods, { skill, level, xp, levels, quests, iron = false, chosen = null }) {
-  const cap = skillMax('rs3', skill), lvl = level || 1, x = xp ?? xpFor(lvl, skill);
+  const cap = skillMax(curGame(), skill), lvl = level || 1, x = xp ?? xpFor(lvl, skill);
   if (!methods?.length) return null;
   const top = lvl >= cap, o = { skill, xp: top ? xpFor(cap - 1, skill) : x, levels, quests, iron };
   const plan = route(methods, { ...o, target: cap }), best = plan.steps[0]?.m || null;

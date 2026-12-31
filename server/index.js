@@ -20,6 +20,7 @@ import { setupGear } from './gear.js';
 import { setupGeSync } from './gesync.js';
 import { setupRoute } from './route.js';
 import { setupRs3Wiki, mergeQuests } from './rs3wiki.js';
+import { setupOsrsWiki } from './osrswiki.js';
 import { setupQuestInfo } from './questinfo.js';
 import { setupArt } from './art.js';
 import { setupMapLayers } from './maplayers.js';
@@ -318,7 +319,8 @@ app.get('/api/:game/map', wrap(async (req, res) => {
 setupMapLayers({ app, wrap, UpstreamError, ROOT, fetchCached, wikiApi: { osrs: GAMES.osrs.wiki, rs3: GAMES.rs3.wiki } });
 setupRoute({ app, wrap, UpstreamError, ROOT });
 setupArt({ app, wrap, UpstreamError, dataDir: DATA_DIR, userAgent: USER_AGENT });
-setupQuestInfo({ app, wrap, UpstreamError, fetchCached, api: GAMES.rs3.wiki, dataDir: DATA_DIR });
+for (const game of ['rs3', 'osrs']) setupQuestInfo({ app, wrap, UpstreamError, fetchCached, api: GAMES[game].wiki, dataDir: DATA_DIR, game });
+setupOsrsWiki({ app, wrap, UpstreamError, api: GAMES.osrs.wiki, dataDir: DATA_DIR, userAgent: USER_AGENT });
 setupRs3Wiki({ app, wrap, UpstreamError, api: GAMES.rs3.wiki, dataDir: DATA_DIR, root: ROOT, userAgent: USER_AGENT });
 
 // ---------- quest-startpunten voor de kaart ----------

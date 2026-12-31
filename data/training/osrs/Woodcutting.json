@@ -1,0 +1,236 @@
+{
+ "skill": "Woodcutting",
+ "checked": "2026-12-31",
+ "status": "geverifieerd",
+ "methods": [
+  {
+   "id": "trees",
+   "from": 1,
+   "to": 15,
+   "kind": "best",
+   "title": "Gewone bomen",
+   "where": "Lumbridge of Draynor Village",
+   "why": "Even doorhakken tot je oaks kunt doen.",
+   "how": "Drop je logs, bewaren loont nog niet.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Woodcutting training"
+    }
+   ],
+   "art": [
+    null,
+    "Lumbridge.png",
+    "Lumbridge"
+   ]
+  },
+  {
+   "id": "oak",
+   "from": 15,
+   "to": 35,
+   "kind": "best",
+   "title": "Oak trees",
+   "where": "Draynor Village of Seers' Village",
+   "why": "Een oak gaat langer mee dan een gewone boom.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Woodcutting training"
+    }
+   ],
+   "art": [
+    "Oak tree.png",
+    "Draynor Village.png",
+    "Draynor Village"
+   ]
+  },
+  {
+   "id": "teak",
+   "from": 35,
+   "to": 99,
+   "kind": "best",
+   "title": "Teak trees",
+   "where": "Fossil Island of Tai Bwo Wannai",
+   "why": "De snelste bomen. Met tick manipulation haal je op 99 zelfs 235K per uur.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    34000,
+    93000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "quests": [
+     "Bone Voyage"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Woodcutting training"
+    }
+   ],
+   "art": [
+    "Teak tree.png",
+    "Mushroom Forest.png",
+    "Fossil Island"
+   ]
+  },
+  {
+   "id": "willow",
+   "from": 35,
+   "to": 60,
+   "kind": "afk",
+   "title": "Willow trees",
+   "where": "Draynor Village",
+   "why": "Geen eisen en vlak bij een bank. In een groep krijg je Forestry-events erbij.",
+   "effort": "afk",
+   "iron": true,
+   "gp": {
+    "type": "none"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Woodcutting training"
+    }
+   ],
+   "art": [
+    "Willow tree.png",
+    "Draynor Village.png",
+    "Draynor Village"
+   ]
+  },
+  {
+   "id": "blister",
+   "from": 62,
+   "to": 90,
+   "kind": "afk",
+   "title": "Blisterwood tree",
+   "where": "Darkmeyer",
+   "why": "De boom raakt nooit op. Je hoort een geluid als je opnieuw moet klikken.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    69000,
+    86000
+   ],
+   "gp": {
+    "type": "none"
+   },
+   "req": {
+    "quests": [
+     "Sins of the Father"
+    ],
+    "partial": true
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Woodcutting training"
+    }
+   ],
+   "art": [
+    "Blisterwood tree.png",
+    "Darkmeyer.png",
+    "Darkmeyer"
+   ]
+  },
+  {
+   "id": "yew",
+   "from": 60,
+   "to": 99,
+   "kind": "alt",
+   "title": "Yews met Forestry",
+   "where": "Woodcutting Guild of Seers' Village",
+   "why": "Met events erbij haal je dit op level 99. Ga naar een drukke world.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    80000,
+    90000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Woodcutting training"
+    }
+   ],
+   "art": [
+    "Yew tree.png",
+    "Seers Village.png",
+    "Seers' Village"
+   ]
+  },
+  {
+   "id": "sulli",
+   "from": 65,
+   "to": 99,
+   "kind": "alt",
+   "title": "Sulliuscep",
+   "where": "Tar Swamp, Fossil Island",
+   "why": "Goede XP zonder tick manipulation, en fossils erbij.",
+   "effort": "gemiddeld",
+   "iron": true,
+   "xph": [
+    82700,
+    101900
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "req": {
+    "quests": [
+     "Bone Voyage"
+    ]
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Woodcutting training"
+    }
+   ],
+   "art": [
+    "Sulliuscep.png",
+    "Tar Swamp.png",
+    "Tar Swamp"
+   ]
+  },
+  {
+   "id": "redwood",
+   "from": 90,
+   "to": 99,
+   "kind": "afk",
+   "title": "Redwood trees",
+   "where": "Woodcutting Guild",
+   "why": "Je hoeft minutenlang niets te doen.",
+   "effort": "afk",
+   "iron": true,
+   "xph": [
+    55000,
+    75000
+   ],
+   "gp": {
+    "type": "profit"
+   },
+   "src": [
+    {
+     "wiki": "Pay-to-play Woodcutting training"
+    }
+   ],
+   "art": [
+    "Redwood tree.png",
+    "Woodcutting Guild.png",
+    "Woodcutting Guild"
+   ]
+  }
+ ]
+}

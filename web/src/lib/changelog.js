@@ -3,6 +3,13 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.55.0', title: 'Ask tick. leest de wiki', items: [
+    { icon: 'search', text: 'Weet Ask tick. iets niet uit je account, dan zoekt hij de goede wiki-pagina, laat hij het stuk zien dat bij je vraag past en noemt hij de bron.', to: '#/ask' },
+    { icon: 'spark', text: 'Je kunt doorvragen: "en voor melee?", "en deze week?" of "wanneer druk ik die?".', to: '#/ask' },
+    { icon: 'star', text: 'Vraag wat je meeneemt naar een boss, wat je beste food of familiar is, of welke perks je zet.', to: '#/ask' },
+    { icon: 'check', text: '"Plan mijn avond" geeft een schema met tijden. En vraag je wat je vandaag haalde, dan noemt hij elke quest bij naam.', to: '#/ask' },
+    { icon: 'info', text: 'Klopt een antwoord niet? Klik op "Dit klopt niet". Je vragen blijven op je eigen pc en je kopieert de lijst met een knop.', to: '#/ask' },
+  ] },
   { v: '0.54.0', title: 'Ask tick. kent de hele app', items: [
     { icon: 'star', text: 'Vraag "welke skills moet ik gebruiken voor necromancy" en je krijgt je action bar op volgorde, met wat je zelf drukt. Elke ability heeft uitleg.', to: '#/ask' },
     { icon: 'spark', text: 'Ask tick. kent nu elke pagina: je huis, Invention, Archaeology, Slayer-taken, titles, pets, flips, je laatste sessie en hoeveel XP je vandaag haalde.', to: '#/ask' },

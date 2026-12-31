@@ -3,6 +3,13 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.53.1', title: 'Ask tick. snapt je beter', items: [
+    { icon: 'spark', text: 'Ask tick. snapt nu korte vragen, tikfouten en afkortingen, zoals "xp farm necromancy", "beste slayer master" of "wgs".', to: '#/ask' },
+    { icon: 'map', text: 'Vraag welke lodestones of area tasks je nog mist, en je ziet meteen welke nu al kunnen.', to: '#/ask' },
+    { icon: 'book', text: 'Vraag om een quest guide en de stappen staan in het antwoord, met wat je meeneemt.', to: '#/ask' },
+    { icon: 'star', text: 'Zeg "zet Necromancy 90 als goal" en je krijgt een knop die dat doet.', to: '#/ask' },
+    { icon: 'check', text: 'Opgelost: de droptabel van Arch-Glacor miste de unieke drops en noemde een gemiddelde dat niet klopte.', to: '#/pvm' },
+  ] },
   { v: '0.53.0', title: 'Vraag het aan tick.', items: [
     { icon: 'spark', text: 'Ask tick.: vraag alles over je account of RS3 en krijg meteen antwoord, zoals "Kan ik Nex aan?" of "Ik heb 30 minuten". Het werkt zonder AI, op je eigen pc.', to: '#/ask' },
     { icon: 'book', text: 'Naast het antwoord licht een netwerk op van alle skills, quests en bosses. Klik op een punt om ernaar te vragen.', to: '#/ask' },

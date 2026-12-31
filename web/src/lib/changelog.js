@@ -3,6 +3,11 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.53.3', title: 'Vraag het op jouw manier', items: [
+    { icon: 'spark', text: 'Ask tick. begrijpt veel meer gewone zinnen, zoals "raad me een quest aan", "ik ga steeds dood bij kerapac" of "wat vind je van mijn account".', to: '#/ask' },
+    { icon: 'star', text: 'Vraag naar je goals en je ziet ze allemaal, ook een vermogen, een item om te kopen of je eigen plan.', to: '#/ask' },
+    { icon: 'check', text: 'Opgelost: Ask tick. gaf een foutmelding als je wegging en terugkwam terwijl er nog een antwoord stond.', to: '#/ask' },
+  ] },
   { v: '0.53.2', title: 'Vragen in de zoekbalk', items: [
     { icon: 'search', text: 'Opgelost: de zoekbalk bovenin snapt nu ook korte vragen, zoals "xp farm necromancy" of "drop table nex". Druk op Enter en je krijgt antwoord in Ask tick.', to: '#/ask' },
     { icon: 'book', text: 'Typ je de naam van een item, boss of quest, dan staat de wiki nog steeds bovenaan.', to: '#/wiki' },

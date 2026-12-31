@@ -57,6 +57,10 @@ test('brein: een account zonder gegevens laat geen enkele vraag omvallen', () =>
   const M = make({ me: { levels: {}, xp: {}, list: [], goals: [], cash: null, combat: null, status: () => null }, d: { arch: null, training: null, gear: null } });
   for (const q of ['mijn stats', 'wat vind je van mijn account', 'wat moet ik nu doen', 'mijn goals', 'laagste skill', 'kan ik nex', 'beste gear voor mij', 'welke skill moet ik trainen', 'geld verdienen', 'wanneer ben ik maxed', 'total 1500', 'beste slayer master', 'afk skills']) assert.ok(M.ask(q).t, q);
 });
+test('brein: "of" in een naam is geen vergelijking', () => {
+  const q = ['Priest in Peril', 'Myths of the White Lands'].map((n) => ({ n, len: 'Short', qp: 1, xp: {}, lv: {} })), M = make({ d: { quests: q } });
+  assert.equal(M.ask('Hoe kom ik bij Myths of the White Lands?').by, 'quest');
+});
 test('zoekbalk: een korte vraag gaat naar Ask tick., een naam naar de wiki', async () => {
   const { askFirst } = await import('../web/src/lib/mind/isq.js');
   for (const q of ['xp farm necromancy', 'welke lodestones moet ik nog', 'drop table arch-glacor', 'quest guide voor troll romance', 'beste slayer master', '99 slayer', 'kan ik nex?']) assert.ok(askFirst(q, ['Arch-Glacor', 'Troll Romance', 'Slayer master']), q);

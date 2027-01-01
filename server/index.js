@@ -518,7 +518,7 @@ app.get('/api/:game/player/:name', wrap(async (req, res) => {
 }));
 
 // ---------- lokale opslag ----------
-const STORE_KEYS = new Set(['settings', 'watchlist', 'journal', 'goals', 'history', 'quests', 'sessions', 'portfolio', 'paper', 'pathway', 'xphist', 'gear', 'advlog', 'ailog', 'wealth', 'pins', 'lodestones', 'rs3log', 'notes', 'questprog', 'bars', 'house', 'askmiss']);
+const STORE_KEYS = new Set(['settings', 'watchlist', 'journal', 'goals', 'history', 'quests', 'sessions', 'portfolio', 'paper', 'pathway', 'xphist', 'gear', 'advlog', 'ailog', 'wealth', 'pins', 'lodestones', 'rs3log', 'notes', 'questprog', 'bars', 'house', 'seen', 'askmiss']);
 let writeChain = Promise.resolve();
 // Opslag: SQLite (tick.db) als het kan, anders JSON-bestanden. Wordt bij het starten geopend en zet oude data over.
 let STORE = null;

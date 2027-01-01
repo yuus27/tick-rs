@@ -1,5 +1,5 @@
 // Het brein voor het actieve account: haalt alle kennis van tick. bij elkaar en houdt het gesprek vast zolang de app open is.
-import { curGame } from '../games.js';
+import { curGame, skillMax } from '../games.js';
 import { useEffect, useMemo } from 'react';
 import { useApp, acctKey } from '../store.jsx';
 import { useAsync, getJSON } from '../api.js';
@@ -16,6 +16,9 @@ import { loadHistory, detect } from '../radar.js';
 import { buildItems } from '../market.js';
 import { gainBetween, timeline, compare, records } from '../progress.js';
 import { wealthNow, growth, flipStats } from '../wealth.js';
+import { flipProfit } from '../session.js';
+import { pastEvents } from '../pastlog.js';
+import { xpMap } from '../xptrack.js';
 import { wrapped } from '../wrapped.js';
 import { readLog } from '../logbook.js';
 import { MASTERS } from './more.js';
@@ -45,6 +48,8 @@ const line = () => { const a = now.app; return timeline(a.xphist, curGame(), a.r
 const APP = {
   barMe: (s) => now.app.barMe[s], barOf: (s, g) => readyBar(s, group(s, g)), book: () => now.app.book, house: () => now.app.house, arch: () => now.app.arch, titles: () => now.app.titles, updates: () => now.app.patches,
   sessions: () => now.app.sessions, active: () => now.app.active, compare: (kind) => compare(kind, { tl: line(), game: curGame(), log: now.app.log, sessions: now.app.sessions }), records: () => records(line()), log: () => readLog(now.app.log || []),
+  past: () => { const a = now.app, h = a.xphist?.[a.owner]; return pastEvents({ log: readLog(a.log || []), raw: a.log, sessions: a.sessions, seen: a.seen, snaps: [...(h?.daily || []), ...(h?.hourly || []), ...(a.skills.length ? [{ t: Date.now(), xp: xpMap(a.skills) }] : [])], cap: (s) => skillMax(curGame(), s) }); },
+  goalsDone: () => now.app.done, flipList: () => (now.app.journal || []).filter((j) => j.game === curGame()).map((j) => ({ name: j.name || '?', t: j.at || 0, qty: j.qty || 1, profit: flipProfit(curGame(), j, now.app.settings) })).sort((a, b) => b.t - a.t),
   gain: (a, b) => gainBetween(line(), a, b), market: () => (ge.data ? { alerts: detect(curGame(), ge.data, 5e6, now.app.settings), items: buildItems(curGame(), ge.data.mapping, ge.data.latest, ge.data.hours[0], now.app.settings) } : null),
   growth: (days) => (now.app.worth ? growth(now.app.w, now.app.worth, now.app.journal, curGame(), now.app.owner, now.app.settings, days) : null), flips: () => flipStats(now.app.journal, curGame(), now.app.settings),
   wrapped: () => { const l = now.app.sessions, y = new Date().getFullYear(), W = wrapped(l, y); if (!W) return null; const m = l.filter((x) => new Date(x.start).getFullYear() === y), sk = {}; for (const x of m) for (const z of x.skills || []) sk[z.skill] = (sk[z.skill] || 0) + (z.xp || 0); const top = Object.entries(sk).sort((a, b) => b[1] - a[1])[0]; return { xp: m.reduce((a, x) => a + (x.xp || 0), 0), n: m.length, hours: m.reduce((a, x) => a + (x.end - x.start), 0) / 36e5, top: top ? { skill: top[0], xp: top[1] } : null }; },
@@ -52,7 +57,7 @@ const APP = {
   get taxPct() { return now.app?.settings?.rs3TaxPct ?? 2; },
 };
 export function useMind(on = true) {
-  const { game, rsn, player, levels, questMap, goals, settings, rs3log, wealth, journal, gear: gearCfg, xphist, advlog, sessions, house, bars: barCfg } = useApp(), go = on && !!game && !!rsn, old = game === 'osrs', B = useBrain(go), owner = acctKey(curGame(), rsn), log = rs3log?.[owner];
+  const { game, rsn, player, levels, questMap, goals, settings, rs3log, wealth, journal, gear: gearCfg, xphist, advlog, sessions, house, bars: barCfg, seen } = useApp(), go = on && !!game && !!rsn, old = game === 'osrs', B = useBrain(go), owner = acctKey(curGame(), rsn), log = rs3log?.[owner];
   const all = useAsync(loadAll, [go, game], { enabled: go }), book = B.bosses.book?.data, ready = go && B.ready && !B.busy && !!all.data && (!!book || !!B.bosses.book?.error) && !!B.questData.data;
   const { mine: lodes } = useLodes();
   // Je action bars per style, met jouw eigen keuzes; de werker rekent ze alvast uit
@@ -60,7 +65,7 @@ export function useMind(on = true) {
   useEffect(() => { if (ready && !old) for (const s of STYLES) { askBar(s, barMe[s]); askBar(s, { ...barMe[s], group: true }); } }, [ready, B0, B1, B2, B3]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!ready) return undefined; const t = setTimeout(loadGe, 2500); return () => clearTimeout(t); }, [ready]);
   const worthNow = useMemo(() => (wealth?.[owner] && book ? wealthNow(wealth[owner], journal, curGame(), owner, settings, book) : null), [wealth, book, journal, owner, settings]);
-  now.app = { owner, barMe, book, house: house?.[owner], sessions: (sessions?.history || []).filter((x) => x.game === game), active: sessions?.active?.game === game ? sessions.active : null, log: Array.isArray(advlog?.[owner]) ? advlog[owner] : null, xphist, rsn, skills: player.data?.skills || [], w: wealth?.[owner], worth: worthNow, journal, settings, patches: all.data?.patches, arch: log?.arch, titles: log?.titles };
+  now.app = { owner, barMe, book, house: house?.[owner], sessions: (sessions?.history || []).filter((x) => x.game === game), active: sessions?.active?.game === game ? sessions.active : null, log: Array.isArray(advlog?.[owner]) ? advlog[owner] : null, xphist, rsn, skills: player.data?.skills || [], seen: seen?.[owner], done: (goals || []).filter((g) => (g.game || curGame()) === game && g.doneAt && (!g.owner || g.owner === owner)), w: wealth?.[owner], worth: worthNow, journal, settings, patches: all.data?.patches, arch: log?.arch, titles: log?.titles };
   const mind = useMemo(() => {
     // Tijdens het verversen blijft het vorige brein van dit account staan: anders valt het gesprek halverwege weg
     if (!ready) return go && last?.owner === owner ? last.mind : null;

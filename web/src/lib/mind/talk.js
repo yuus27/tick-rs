@@ -14,6 +14,7 @@ import { goalTargetXp } from '../xptrack.js';
 import { stepDone } from '../goals.js';
 import { skillMax, curGame } from '../games.js';
 import { searchClues } from '../clues.js';
+import { pastAnswers } from './past.js';
 import { oldAnswers, oldPage, RS3_ONLY } from './old.js';
 
 // Waar tick. een hele pagina voor heeft: [herkenning, titel, uitleg, pagina, naam]
@@ -182,6 +183,10 @@ export function mindOf(d, me, price) {
   for (const [k, f] of Object.entries(kit.A)) kit.A[k] = (...x) => { const r = f(...x); if (r) r.by = k; return r; };
   for (const [k, f] of Object.entries(more.A)) more.A[k] = (...x) => { const r = f(...x); if (r) { r.by = k; if (k === 'abil') r.subj = norm(x[0]); if (k === 'furniture') r.subj = norm(x[0].f.t[x[0].i ?? 0].n); } return r; };
   for (const [k, f] of Object.entries(A)) A[k] = (...x) => { const r = f(...x); if (r) r.by = k; return r; }; // welk soort antwoord het is, voor de tests
+  // Wat deed je wanneer: voor beide games hetzelfde
+  const past = pastAnswers({ K, d, me, lv, price, gp, nl, num, and, cap, session: () => more.A.session(), inPeriod: (P, kind) => more.A.when(P, kind) });
+  for (const [k, f] of Object.entries(past.A)) past.A[k] = (...x) => { const r = f(...x); if (r) r.by = k === 'sessions' ? 'session' : k === 'flips' ? 'flips' : 'log'; return r; };
+  more.A.log = past.A.log;
   // OSRS: RS3-antwoorden uit, eigen antwoorden ervoor in de plaats
   const own = curGame() === 'osrs' ? oldAnswers({ base: A, K, d, me, lv, price, gp, num, few, qRow, bRow, iRow }) : null;
   if (own) {
@@ -206,7 +211,7 @@ export function mindOf(d, me, price) {
     const { w, skill: s, thing, num: n, amount } = u, e = thing[0], short = u.t.split(' ').length < 6;
     if (w.why && !u.ents.length && c?.why) return { t: 'Daarom', p: [c.why], net: c.net, fan: c.fan, next: c.next?.filter((x) => x !== 'Waarom?'), keep: true };
     if (w.why && !u.ents.length && c?.ent) { Object.assign(u, { ents: [c.ent], thing: c.ent.t === 'skill' ? [] : [c.ent], skill: c.ent.t === 'skill' ? c.ent.id : null }); return pick(u, null); }
-    if (!(short && !u.ents.length && c?.ent && / (die|dat|hem|het|deze|it|that|him) /.test(` ${u.t} `))) { const o = own?.route(u); if (o) return o; const y = kit.route(u); if (y) return y.none ? null : y; const x = more.route(u, c); if (x) return x; }
+    if (!(short && !u.ents.length && c?.ent && / (die|dat|hem|het|deze|it|that|him) /.test(` ${u.t} `))) { const z = past.route(u, c); if (z) return z; const o = own?.route(u); if (o) return o; const y = kit.route(u); if (y) return y.none ? null : y; const x = more.route(u, c); if (x) return x; }
     if (w.small) return / (ai|chatgpt|claude|gemini|robot|bot|gemaakt|made you) /.test(` ${u.t} `) ? { t: 'Nee, ik ben geen AI', p: ['Ik reken alles uit met wat ik van de game en jouw account weet. Daarom kan ik ook uitleggen waarom.'], next: ['Wat moet ik nu doen?', 'Wat kun je?'] } : { t: 'Prima, en ik heb al wat voor je klaarstaan', p: [`${spot(K, me)[0]?.t || 'Vraag maar raak'}.`], next: [spot(K, me)[0]?.ask, 'Wat moet ik nu doen?'].filter(Boolean) };
     const tt = ` ${u.t} `, best = u.ents.filter((x) => !x.guess), strongQB = best.some((x) => x.t === 'boss' || x.t === 'quest'), ar = areaOf(u.t);
     if (/ (zet|voeg|maak|add|set) /.test(tt) && w.goal) { if (s && num1(n)) return A.addGoal({ type: 'skill', skill: s, level: Math.min(n.at(-1), skillMax(curGame(), s)) }); if (e?.t === 'quest') return A.addGoal({ type: 'quest', title: e.id }); return A.page(['', 'Welke goal?', 'Zeg bijvoorbeeld "zet Necromancy 90 als goal". Je kunt hem ook op de Goals-pagina maken.', 'goals', 'Goals']); }

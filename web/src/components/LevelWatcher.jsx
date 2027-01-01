@@ -5,12 +5,13 @@ import { wikiFile, skillCapeFile } from '../lib/theme.js';
 import { playJingle } from './Music.jsx';
 import { recordSnapshot } from '../lib/xptrack.js';
 import { mergeLog, kindOf, dropItem } from '../lib/advlog.js';
+import { noteSeen } from '../lib/pastlog.js';
 import { href } from '../lib/router.js';
 import { acctKey } from '../lib/store.jsx';
 
 // Ziet level-ups tussen twee keer ophalen van je stats en viert ze. Een nieuwe max (99/110/120) krijgt de skillcape.
 export default function LevelWatcher() {
-  const { player, game, rsn, cfg, toast, settings, update, xphist, advlog, notify } = useApp();
+  const { player, game, rsn, cfg, toast, settings, update, xphist, advlog, seen, notify } = useApp();
   const p = player.data;
 
   // RS3: Adventurer's Log-events bewaren (de API geeft er maar 20), zodat je PvM-log langer wordt
@@ -30,6 +31,14 @@ export default function LevelWatcher() {
         notify({ key: `log:${k}:${e.date}|${e.text}`, kind, game, title: e.text, text: e.details && e.details !== e.text ? e.details : '', href: kind === 'drop' && dropItem(e) ? href('wiki', dropItem(e)) : kind === 'quest' ? href('quests') : href('pvm') });
       });
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [p, game, rsn]);
+
+  // Quests en achievements hebben geen datum: onthoud wanneer ze er voor het eerst bij stonden
+  useEffect(() => {
+    if (!rsn || !p?.skills?.length || !p.skills.every((s) => s.name === 'Overall' || cfg.skills.includes(s.name))) return;
+    const k = acctKey(game, rsn), lists = { quest: Object.entries(p.quests || {}).filter(([, v]) => v === 'done').map(([n]) => n), ach: p.achIds || [], ca: p.combatTasks || [] };
+    if (noteSeen(seen?.[k], lists)) update('seen', (all) => { const next = noteSeen(all?.[k], lists); return next ? { ...(all || {}), [k]: next } : all; });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [p, game, rsn]);
 

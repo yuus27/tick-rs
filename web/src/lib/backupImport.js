@@ -10,6 +10,7 @@ export function jsonImportOps(d) {
   const ops = [];
   for (const k of ['journal', 'history']) if (Array.isArray(d[k])) ops.push([k, () => d[k]]);
   if (d.watchlist && typeof d.watchlist === 'object') ops.push(['watchlist', () => d.watchlist]);
+  if (d.watchgroups && typeof d.watchgroups === 'object') ops.push(['watchgroups', () => d.watchgroups]);
   if (Array.isArray(d.goals)) ops.push(['goals', (cur) => mergeById(cur, d.goals)]);
   if (d.settings && typeof d.settings === 'object' && !Array.isArray(d.settings)) ops.push(['settings', (s) => ({ ...s, ...d.settings })]);
   if (!ops.length) throw new Error('Dit is geen tick.-back-up: er staan geen goals, flips, watchlist, geschiedenis of instellingen in.');

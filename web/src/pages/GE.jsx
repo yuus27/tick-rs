@@ -5,7 +5,10 @@ import { useMarket, buildItems, timeseries, RANGES } from '../lib/market.js';
 import { Icon, PageHead, SkelRows, ErrorBox, Empty, ItemIcon, Drawer, AreaChart, CountUp, Gp, delay } from '../components/ui.jsx';
 import { nl, short, pct, ago } from '../lib/format.js';
 import { wikiHref } from '../lib/router.js';
-import FUImport from '../components/FUImport.jsx';
+import { BOND } from '../lib/flips.js';
+import { flipStats } from '../lib/wealth.js';
+import FlipLog, { planned } from '../components/FlipLog.jsx';
+import { GroupBar, GroupPick, useGroups } from '../components/WatchGroups.jsx';
 import { AskButton } from '../components/AskClaude.jsx';
 import { useAskClaude } from '../lib/askClaude.js';
 import GeDesk from '../components/v3/GeDesk.jsx';
@@ -66,7 +69,7 @@ export function ItemDrawer({ item, onClose, natureLow, inline = false }) {
   useEffect(() => setRange(ranges[1][0]), [item?.id, game]);
   const ts = useAsync(() => timeseries(game, item.id, range), [game, item?.id, range], { enabled: !!item });
   const guide = useAsync(() => getJSON(`/api/${game}/guide/${item.id}`, 30 * 60e3), [game, item?.id], { enabled: !!item });
-  const list = watchlist?.[game] || [];
+  const G = useGroups(), list = watchlist?.[game] || [];
   const watched = item && list.some((w) => w.id === item.id);
   const w = item && list.find((x) => x.id === item.id);
 
@@ -80,8 +83,8 @@ export function ItemDrawer({ item, onClose, natureLow, inline = false }) {
   };
   const setAlert = (k, v) => update('watchlist', (wl) => ({ ...(wl || {}), [game]: (wl?.[game] || []).map((x) => (x.id === item.id ? { ...x, [k]: v ? Number(v) : null } : x)) }));
   const logFlip = () => {
-    update('journal', (j) => [{ id: Date.now().toString(36), game, itemId: item.id, name: item.name, qty: item.limit || 1, buy: item.low, sell: item.high, at: Date.now() }, ...(j || [])]);
-    toast('Flip gelogd in je journaal', 'ok');
+    update('journal', (j) => [planned(item, game), ...(j || [])]);
+    toast('Flip staat gepland', 'ok');
   };
 
   if (!item) return null;
@@ -90,7 +93,7 @@ export function ItemDrawer({ item, onClose, natureLow, inline = false }) {
   const askItem = () => geAsk(game, item);
   const fmtT = (t) => { const d = new Date(t * 1000); return d.toLocaleString('nl-NL', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); };
   const alchProfit = game === 'osrs' && item.highalch && item.low != null ? item.highalch - item.low - (natureLow || 0) : null;
-  const breakeven = item.low != null ? Math.ceil(item.low / (1 - (game === 'osrs' ? 0.02 : (settings.rs3TaxPct || 0) / 100))) : null;
+  const breakeven = item.low == null ? null : item.bond ? item.low + item.fee : Math.ceil(item.low / (1 - (game === 'osrs' ? 0.02 : (settings.rs3TaxPct || 0) / 100)));
 
   return (
     <Wrap open={!!item} onClose={onClose} item={item} game={game}>
@@ -127,7 +130,7 @@ export function ItemDrawer({ item, onClose, natureLow, inline = false }) {
       <div className="grid" style={{ gridTemplateColumns: 'repeat(2, minmax(0,1fr))', gap: 10 }}>
         {[
           ['Margin after tax', item.margin != null ? (item.margin > 0 ? '+' : '') + nl(item.margin) : '–', item.margin > 0 ? 'var(--up)' : 'var(--down)'],
-          ['Tax per stuk', nl(item.tax), 'var(--acc)'],
+          item.bond ? ['Tradeable maken', nl(item.fee), 'var(--acc)'] : ['Tax per stuk', nl(item.tax), 'var(--acc)'],
           ['ROI', pct(item.roi, 2)],
           ['Break-even sell price', nl(breakeven)],
           ['Buy limit / 4h', item.limit ? nl(item.limit) : 'onbekend'],
@@ -146,7 +149,7 @@ export function ItemDrawer({ item, onClose, natureLow, inline = false }) {
 
       <div className="row wrap">
         <button className={`btn ${watched ? '' : 'primary'}`} onClick={toggleWatch}><Icon name="star" size={16} fill={watched ? 'currentColor' : 'none'} /> {watched ? 'Op watchlist' : 'Watch'}</button>
-        <button className="btn" onClick={logFlip}><Icon name="book" size={16} /> Log flip</button>
+        <button className="btn" onClick={logFlip}><Icon name="book" size={16} /> Plan als flip</button>
         <a className="btn ghost" href={wikiHref(item.name)} onClick={onClose}><Icon name="book" size={16} /> Wiki</a>
         <AskButton ask={askItem} label="Goede koop of flip?" title="Vraag AI: is dit een goede koop of flip?" />
       </div>
@@ -158,6 +161,7 @@ export function ItemDrawer({ item, onClose, natureLow, inline = false }) {
             <label className="field">Melding als koopprijs onder<input className="input mono" type="number" placeholder="bv. 1200000" defaultValue={w?.below ?? ''} onBlur={(e) => setAlert('below', e.target.value)} /></label>
             <label className="field">Melding als verkoopprijs boven<input className="input mono" type="number" placeholder="bv. 1400000" defaultValue={w?.above ?? ''} onBlur={(e) => setAlert('above', e.target.value)} /></label>
           </div>
+          <GroupPick id={item.id} name={item.name} G={G} label />
           <span className="small dim">Alerts werken zolang tick. open staat. Je krijgt een melding in de app en (als je dat toestaat) van Windows.</span>
         </div>
       )}
@@ -166,7 +170,8 @@ export function ItemDrawer({ item, onClose, natureLow, inline = false }) {
 }
 
 export default function GE({ query }) {
-  const { game, cfg, settings, watchlist, journal, update } = useApp();
+  const { game, cfg, settings, watchlist, watchgroups, journal } = useApp(), G = useGroups(), [grp, setGrp] = useState(null);
+  useEffect(() => setGrp(null), [game]);
   const m = useMarket(game);
   const [preset, setPreset] = useState('flips');
   const [sort, setSort] = useState('profit');
@@ -174,7 +179,8 @@ export default function GE({ query }) {
   const [budget, setBudget] = useState('');
   const [sel, setSel] = useState(null);
 
-  const items = useMemo(() => buildItems(game, m.mapping, m.latest, m.hour, settings), [game, m.mapping, m.latest, m.hour, settings]);
+  const bondGuide = useAsync(() => getJSON(`/api/${game}/guide/${BOND[game]}`, 30 * 60e3).catch(() => null), [game]).data?.price || null;
+  const items = useMemo(() => buildItems(game, m.mapping, m.latest, m.hour, settings, bondGuide), [game, m.mapping, m.latest, m.hour, settings, bondGuide]);
   const byId = useMemo(() => Object.fromEntries(items.map((i) => [i.id, i])), [items]);
   const natureLow = byId[561]?.low;
   // Een item uit de link (?item=) één keer openen; niet opnieuw bij elke prijsupdate (byId verandert elke minuut)
@@ -197,24 +203,16 @@ export default function GE({ query }) {
       if (preset === 'cheap') r = r.filter((i) => i.low != null && i.low <= 50_000 && i.margin > 0 && i.vol >= 50 && fresh(i) && i.rel !== 'onbetrouwbaar');
       if (preset === 'high') r = r.filter((i) => i.low >= 10_000_000 && i.margin != null);
       if (preset === 'alch') r = r.filter((i) => i.highalch && i.low && i.vol >= 10).map((i) => ({ ...i, alch: i.highalch - i.low - (natureLow || 0) })).filter((i) => i.alch > 0);
-      if (preset === 'watch') r = r.filter((i) => watchIds.has(i.id));
+      if (preset === 'watch') r = r.filter((i) => watchIds.has(i.id) && (grp === null || G.of(i.id) === grp));
     }
     if (maxIn) r = r.filter((i) => i.low != null && i.low <= maxIn);
     // ROI zegt niets bij items van een paar gp (1 gp marge op 1 gp = 100%): bij sorteren op ROI alleen items met echte winst
     if (sort === 'roi') r = r.filter((i) => i.margin >= ROI_MIN_MARGIN && i.profit >= ROI_MIN_PROFIT);
     const key = preset === 'alch' && !term && sort === 'profit' ? 'alch' : sort;
     return [...r].sort((a, b) => (b[key] ?? -Infinity) - (a[key] ?? -Infinity)).slice(0, 150);
-  }, [items, q, preset, sort, budget, watchIds.size, natureLow, game]);
+  }, [items, q, preset, sort, budget, watchIds.size, natureLow, game, grp, watchlist, watchgroups]);
 
-  const counts = useMemo(() => {
-    const myJ = (journal || []).filter((j) => j.game === game);
-    const tax = cfg.tax;
-    const prof = myJ.reduce((a, j) => a + ((j.sell - tax(j.sell, settings)) - j.buy) * j.qty, 0);
-    const weekAgo = Date.now() - 7 * 864e5;
-    const prof7 = myJ.filter((j) => j.at > weekAgo).reduce((a, j) => a + ((j.sell - tax(j.sell, settings)) - j.buy) * j.qty, 0);
-    const taxPaid = myJ.reduce((a, j) => a + tax(j.sell, settings) * j.qty, 0);
-    return { flips: myJ.length, prof, prof7, taxPaid };
-  }, [journal, game, cfg, settings]);
+  const counts = useMemo(() => { const f = flipStats(journal, game, settings); return { flips: f.count, prof: f.total, prof7: f.week, taxPaid: f.taxPaid }; }, [journal, game, settings]);
 
   const v3 = isV3(settings);
   const wide = useWide(v3);
@@ -223,8 +221,8 @@ export default function GE({ query }) {
   useAskClaude(() => (selItem ? geAsk(game, selItem) : { pagina: 'ge', titel: 'GE-terminal', vragen: ['Welke flips zijn nu het meest betrouwbaar met mijn budget?'], context: { Game: cfg.short }, tools: ['get_ge_prices', 'get_tick_data'] }));
   const loading = !m.mapping && !m.error;
   const roiHidden = sort === 'roi';
-  if (v3) return <GeDesk game={game} m={m} rows={rows} item={selItem || rows[0] || null} pick={setSel} presets={PRESETS.filter(([k]) => k !== 'alch' || items.some((i) => i.highalch))} preset={preset} setPreset={setPreset} q={q} setQ={setQ} budget={budget} setBudget={setBudget} sort={sort} setSort={setSort} natureLow={natureLow} ask={() => geAsk(game, selItem || rows[0])} loading={loading} watchIds={watchIds} counts={counts}
-    note={roiHidden ? `Bij ROI verbergt tick. items met minder dan ${ROI_MIN_MARGIN} gp marge of ${short(ROI_MIN_PROFIT)} winst: daar zegt een hoge ROI niets.` : null} journal={<Journal byId={byId} bare />} />;
+  if (v3) return <GeDesk G={G} grp={grp} setGrp={setGrp} game={game} m={m} rows={rows} item={selItem || rows[0] || null} pick={setSel} presets={PRESETS.filter(([k]) => k !== 'alch' || items.some((i) => i.highalch))} preset={preset} setPreset={setPreset} q={q} setQ={setQ} budget={budget} setBudget={setBudget} sort={sort} setSort={setSort} natureLow={natureLow} ask={() => geAsk(game, selItem || rows[0])} loading={loading} watchIds={watchIds} counts={counts}
+    note={roiHidden ? `Bij ROI verbergt tick. items met minder dan ${ROI_MIN_MARGIN} gp marge of ${short(ROI_MIN_PROFIT)} winst: daar zegt een hoge ROI niets.` : null} journal={<FlipLog byId={byId} bare />} />;
   const head = (k, l) => <th className={`r sort ${sort === k ? 'on' : ''}`} onClick={() => setSort(k)}>{l}{sort === k ? ' ↓' : ''}</th>;
 
   return (
@@ -262,6 +260,7 @@ export default function GE({ query }) {
             <input className="input mono" style={{ width: 150, height: 38 }} placeholder="Max prijs" type="number" value={budget} onChange={(e) => setBudget(e.target.value)} aria-label="Maximale prijs per item" />
           </div>
         </div>
+        {preset === 'watch' && !q && <div style={{ padding: '0 16px 12px' }}><GroupBar G={G} cur={grp} setCur={setGrp} /></div>}
         {m.error && <ErrorBox error={m.error} />}
         {roiHidden && !loading && <div className="small dim" style={{ padding: '10px 16px 0' }}>Bij sorteren op ROI verbergt tick. items met minder dan {ROI_MIN_MARGIN} gp marge of {short(ROI_MIN_PROFIT)} winst per limiet: daar is een hoge ROI misleidend.</div>}
         {loading && <div style={{ padding: 16 }}><SkelRows n={10} h={42} /></div>}
@@ -291,7 +290,7 @@ export default function GE({ query }) {
                     </td>
                     <td className={`r ${m.flash[i.id] === 'up' ? 'flash-up' : m.flash[i.id] === 'down' ? 'flash-down' : ''}`}>{short(i.low)}</td>
                     <td className={`r ${m.flash[i.id] === 'up' ? 'flash-up' : m.flash[i.id] === 'down' ? 'flash-down' : ''}`}>{short(i.high)}</td>
-                    <td className="r dim">{short(i.tax)}</td>
+                    <td className="r dim" title={i.bond ? 'Tradeable maken, geen GE-tax' : undefined}>{short(i.bond ? i.fee : i.tax)}</td>
                     <td className="r" style={{ color: i.margin > 0 ? 'var(--tx)' : 'var(--down)', fontWeight: 600 }}>{i.margin != null ? (i.margin > 0 ? '+' : '') + short(i.margin) : '–'}</td>
                     <td className="r">{pct(i.roi, 2)}</td>
                     <td className="r dim">{i.limit ? nl(i.limit) : '–'}</td>
@@ -309,90 +308,11 @@ export default function GE({ query }) {
         </div>
       </section>
 
-      <Journal byId={byId} />
+      <FlipLog byId={byId} />
 
       </div>
       <ItemDrawer item={shownItem} onClose={() => setSel(null)} natureLow={natureLow} inline={wide} />
       </div>
     </div>
-  );
-}
-
-function Journal({ byId, bare = false }) {
-  const { game, cfg, journal, update, settings } = useApp();
-  const [form, setForm] = useState({ name: '', qty: '', buy: '', sell: '' });
-  const [imp, setImp] = useState(false);
-  const mine = (journal || []).filter((j) => j.game === game);
-  const tax = (p) => cfg.tax(p, settings);
-  const add = (e) => {
-    e.preventDefault();
-    const qty = Number(form.qty), buy = Number(form.buy), sell = Number(form.sell);
-    if (!form.name || !qty || !buy || !sell) return;
-    update('journal', (j) => [{ id: Date.now().toString(36), game, name: form.name, qty, buy, sell, at: Date.now() }, ...(j || [])]);
-    setForm({ name: '', qty: '', buy: '', sell: '' });
-  };
-  const del = (id) => update('journal', (j) => (j || []).filter((x) => x.id !== id));
-  const total = mine.reduce((a, j) => a + (j.sell - tax(j.sell) - j.buy) * j.qty, 0);
-  const byName = useMemo(() => Object.fromEntries(Object.values(byId || {}).map((i) => [i.name.toLowerCase(), i])), [byId]);
-
-  return (
-    <section className="card rise" style={{ animationDelay: '.2s' }}>
-      <div className="row wrap between" style={{ marginBottom: 14 }}>
-        {!bare && <div className="col" style={{ gap: 2 }}>
-          <h2 className="h">Flip journal</h2>
-          <span className="small muted">Total {mine.length} flips · netto <span className={total >= 0 ? 'up' : 'down'}>{(total >= 0 ? '+' : '') + short(total)}</span></span>
-        </div>}
-        {game === 'osrs' && <button className="btn sm" onClick={() => setImp(true)}><Icon name="refresh" size={14} /> Importeer uit Flipping Utilities</button>}
-      </div>
-      <FUImport open={imp} onClose={() => setImp(false)} />
-      <form onSubmit={add} className="grid ge-logform" style={{ gridTemplateColumns: 'minmax(180px,2fr) repeat(3, minmax(100px,1fr)) auto', gap: 10, marginBottom: 14 }}>
-        <input className="input" list="ge-items" placeholder="Item" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} aria-label="Item" />
-        <datalist id="ge-items">{Object.values(byId).slice(0, 4000).map((i) => <option key={i.id} value={i.name} />)}</datalist>
-        <input className="input mono" type="number" placeholder="Aantal" value={form.qty} onChange={(e) => setForm({ ...form, qty: e.target.value })} aria-label="Amount" />
-        <input className="input mono" type="number" placeholder="Koopprijs" value={form.buy} onChange={(e) => setForm({ ...form, buy: e.target.value })} aria-label="Buy price" />
-        <input className="input mono" type="number" placeholder="Verkoopprijs" value={form.sell} onChange={(e) => setForm({ ...form, sell: e.target.value })} aria-label="Sell price" />
-        <button className="btn primary" type="submit"><Icon name="plus" size={16} /> Log</button>
-      </form>
-      {mine.length > 0 && (
-        <div className="ge-slots">
-          {mine.slice(0, 4).map((j) => {
-            const it = byName[j.name.toLowerCase()];
-            const p = (j.sell - tax(j.sell) - j.buy) * j.qty;
-            return (
-              <div key={j.id} className="ge-slot">
-                <span className="ge-slot-ico"><ItemIcon item={it || { name: j.name }} size={30} /></span>
-                <div className="grow col" style={{ gap: 4, minWidth: 0 }}>
-                  <div className="row between" style={{ gap: 8 }}><span className="trunc" style={{ fontWeight: 600 }}>{j.name}</span><span className="small up" style={{ fontWeight: 700 }}>KLAAR</span></div>
-                  <div className="ge-slot-bar"><i style={{ width: '100%' }} /></div>
-                  <div className="row between small"><span className="muted">{nl(j.qty)} × {short(j.buy)} → {short(j.sell)}</span><Gp value={p} sign size={14} /></div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
-      {!mine.length ? <Empty icon="book" title="Nog geen flips">Log je trades om te zien welke items en strategieën echt geld opleveren.</Empty> : (
-        <div className="scroll-x">
-          <table className="dt">
-            <thead><tr><th>Item</th><th className="r">Amount</th><th className="r">Buy</th><th className="r">Sell</th><th className="r">Tax</th><th className="r">Profit</th><th>Wanneer</th><th /></tr></thead>
-            <tbody>
-              {mine.slice(0, 80).map((j) => {
-                const p = (j.sell - tax(j.sell) - j.buy) * j.qty;
-                return (
-                  <tr key={j.id}>
-                    <td style={{ fontWeight: 600 }}>{j.name}{j.source && <span className="tag" style={{ marginLeft: 8, fontSize: 10 }}>FU</span>}</td>
-                    <td className="r">{nl(j.qty)}</td><td className="r">{nl(j.buy)}</td><td className="r">{nl(j.sell)}</td>
-                    <td className="r dim">{short(tax(j.sell) * j.qty)}</td>
-                    <td className={`r ${p >= 0 ? 'up' : 'down'}`} style={{ fontWeight: 600 }}>{(p >= 0 ? '+' : '') + short(p)}</td>
-                    <td className="small muted">{ago(j.at)} geleden</td>
-                    <td><button className="btn sm icon ghost" onClick={() => del(j.id)} aria-label="Verwijder flip"><Icon name="trash" size={14} /></button></td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </section>
   );
 }

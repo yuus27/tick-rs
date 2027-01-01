@@ -4,7 +4,7 @@ import { prices } from '../lib/api.js';
 import { offersFromJson, offersFromCsv, flipsFromOffers } from '../lib/fu.js';
 import { Icon, Drawer, Empty } from './ui.jsx';
 import { nl, short } from '../lib/format.js';
-import { GAMES } from '../lib/games.js';
+import { flipProfit } from '../lib/flips.js';
 
 export default function FUImport({ open, onClose }) {
   const { journal, update, toast, settings } = useApp();
@@ -54,9 +54,8 @@ export default function FUImport({ open, onClose }) {
     onClose();
   };
 
-  const tax = GAMES.osrs.tax;
   const sel = state ? state.accounts.filter((a) => state.selected[a.name]).flatMap((a) => a.flips) : [];
-  const profit = sel.reduce((a, f) => a + (f.sell - tax(f.sell, settings) - f.buy) * f.qty, 0);
+  const profit = sel.reduce((a, f) => a + flipProfit('osrs', f, settings), 0);
   const range = sel.length ? [Math.min(...sel.map((f) => f.at)), Math.max(...sel.map((f) => f.at))] : null;
 
   return (

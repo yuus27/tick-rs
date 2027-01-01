@@ -1,5 +1,5 @@
 // Sessie-rapport: momentopname bij start, vergelijking met nu.
-import { GAMES } from './games.js';
+import { flipDone, flipProfit } from './flips.js';
 
 export function snapshot(game, player, questMap, journal) {
   const skills = {};
@@ -8,13 +8,10 @@ export function snapshot(game, player, questMap, journal) {
   // Boss- en clue-tellers (OSRS-hiscores) voor kills per sessie
   const kc = {};
   if (game === 'osrs') for (const x of player?.activities || []) if (x.name && Number(x.score) > 0) kc[x.name] = Number(x.score);
-  return { skills, done, kc, totalXp: player?.total?.xp ?? null, totalLevel: player?.total?.level ?? null, journalIds: (journal || []).filter((j) => j.game === game).map((j) => j.id) };
+  return { skills, done, kc, totalXp: player?.total?.xp ?? null, totalLevel: player?.total?.level ?? null, journalIds: (journal || []).filter((j) => j.game === game && flipDone(j)).map((j) => j.id) };
 }
 
-export function flipProfit(game, j, settings) {
-  const tax = GAMES[game].tax;
-  return ((j.sell || 0) - (j.buy || 0) - (tax(j.sell || 0, settings) || 0)) * (j.qty || 1);
-}
+export { flipProfit };
 
 export function diff(game, start, now, questMap, journal, settings) {
   const skills = [];
@@ -33,7 +30,7 @@ export function diff(game, start, now, questMap, journal, settings) {
   const before = new Set(start.done || []);
   const quests = Object.entries(questMap || {}).filter(([k, v]) => v === 'done' && !before.has(k)).map(([k]) => k);
   const seen = new Set(start.journalIds || []);
-  const flips = (journal || []).filter((j) => j.game === game && !seen.has(j.id));
+  const flips = (journal || []).filter((j) => j.game === game && flipDone(j) && !seen.has(j.id));
   const gp = flips.reduce((a, j) => a + flipProfit(game, j, settings), 0);
   const levels = skills.reduce((a, s) => a + Math.max(0, (s.to || 0) - (s.from || 0)), 0);
   const kills = [];

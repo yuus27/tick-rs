@@ -52,6 +52,7 @@ function migrateAccounts(next) {
 const DEFAULTS = {
   settings: { game: 'osrs', osrsName: '', rs3Name: '', rs3TaxPct: 2, notify: true, lastVisit: null },
   watchlist: { osrs: [], rs3: [] },
+  watchgroups: { osrs: [], rs3: [] }, // je eigen groepen, op volgorde; een item op je watchlist wijst ernaar met g
   journal: [],
   goals: [],
   history: [],

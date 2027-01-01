@@ -7,9 +7,10 @@ const items = [
   { id: 561, name: 'Nature rune', limit: 18000, members: false, highalch: 108, value: 180, icon: 'Nature rune.png', examine: 'Used for alchemy spells.' },
   { id: 20997, name: 'Twisted bow', limit: 8, members: true, highalch: 720000, value: 1200000, icon: 'Twisted bow.png', examine: 'A mystical bow.' },
   { id: 2434, name: 'Prayer potion(4)', limit: 2000, members: true, highalch: 228, value: 380, icon: 'Prayer potion(4).png', examine: '4 doses.' },
+  { id: 29492, name: 'Bond', limit: 150, members: false, highalch: 0, value: 15000000, icon: 'Bond.png', examine: 'Helps your friends.' },
 ];
-const latest = { 4151: { high: 1352000, highTime: now - 60, low: 1310000, lowTime: now - 120 }, 536: { high: 2498, highTime: now - 30, low: 2410, lowTime: now - 40 }, 561: { high: 112, highTime: now - 10, low: 109, lowTime: now - 12 }, 20997: { high: 1418000000, highTime: now - 600, low: 1402000000, lowTime: now - 30000 }, 2434: { high: 10180, highTime: now - 50, low: 9880, lowTime: now - 70 } };
-const hour = { 4151: { avgHighPrice: 1350000, highPriceVolume: 220, avgLowPrice: 1312000, lowPriceVolume: 200 }, 536: { highPriceVolume: 11000, lowPriceVolume: 10000 }, 561: { highPriceVolume: 90000, lowPriceVolume: 80000 }, 20997: { highPriceVolume: 3, lowPriceVolume: 2 }, 2434: { highPriceVolume: 3000, lowPriceVolume: 3400 } };
+const latest = { 29492: { high: 134000000, highTime: now - 50, low: 128700000, lowTime: now - 55 }, 4151: { high: 1352000, highTime: now - 60, low: 1310000, lowTime: now - 120 }, 536: { high: 2498, highTime: now - 30, low: 2410, lowTime: now - 40 }, 561: { high: 112, highTime: now - 10, low: 109, lowTime: now - 12 }, 20997: { high: 1418000000, highTime: now - 600, low: 1402000000, lowTime: now - 30000 }, 2434: { high: 10180, highTime: now - 50, low: 9880, lowTime: now - 70 } };
+const hour = { 29492: { highPriceVolume: 80, lowPriceVolume: 87 }, 4151: { avgHighPrice: 1350000, highPriceVolume: 220, avgLowPrice: 1312000, lowPriceVolume: 200 }, 536: { highPriceVolume: 11000, lowPriceVolume: 10000 }, 561: { highPriceVolume: 90000, lowPriceVolume: 80000 }, 20997: { highPriceVolume: 3, lowPriceVolume: 2 }, 2434: { highPriceVolume: 3000, lowPriceVolume: 3400 } };
 const ts = Array.from({ length: 120 }, (_, i) => ({ timestamp: now - (120 - i) * 3600, avgHighPrice: 1340000 + Math.round(Math.sin(i / 7) * 15000 + i * 80), avgLowPrice: 1300000 + Math.round(Math.sin(i / 7) * 14000 + i * 70), highPriceVolume: 20, lowPriceVolume: 18 }));
 
 const questHtml = `<div class="mw-parser-output"><p><b>Recipe for Disaster/Freeing Sir Amik Varze</b> is a quest.</p>
@@ -341,7 +342,7 @@ globalThis.fetch = async (input, init) => {
   }
   if (u.host === 'secure.runescape.com' && /itemdb_(oldschool|rs)\/api\/graph\/(\d+)\.json/.test(u.pathname)) {
     const id = Number(u.pathname.match(/graph\/(\d+)/)[1]);
-    const base = { 4151: 1295000, 20997: 1395000000, 536: 2390 }[id] || 1000;
+    const base = { 4151: 1295000, 20997: 1395000000, 536: 2390, 29492: 131000000 }[id] || 1000;
     const daily = {}; for (let i = 5; i >= 0; i--) daily[String(Math.floor(Date.now() / 864e5 - i) * 864e5)] = base + i * 1000;
     return json({ daily, average: daily });
   }

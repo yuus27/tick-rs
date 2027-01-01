@@ -1,12 +1,12 @@
 // Vermogen per account: cash (zelf ingevuld; flips, GE-sync en losse cash-wijzigingen daarna tellen mee) +
 // bezittingen tegen wat ze nu opleveren op de GE. Elke dag één stand, zodat we groei kunnen laten zien en uitsplitsen.
 import { countedBetween } from './progress.js';
-import { flipProfit } from './session.js';
+import { flipDone, flipProfit, flipTax } from './flips.js';
 import { sellValue } from './pricebook.js';
 
 const DAY = 864e5;
 export const dayKey = (t = Date.now()) => new Date(t).toLocaleDateString('sv-SE'); // JJJJ-MM-DD, lokale tijd
-const owns = (j, game, owner) => j.game === game && (!j.owner || j.owner === owner);
+const owns = (j, game, owner) => j.game === game && flipDone(j) && (!j.owner || j.owner === owner);
 
 // "412m", "1,2b", "350k", "12.500.000" → getal
 export function parseGp(s) {
@@ -102,7 +102,7 @@ export function ratePerDay(w, now, journal, game, owner, settings) {
 
 // Flip-statistieken uit het journaal
 export function flipStats(journal, game, settings, t = Date.now()) {
-  const mine = (journal || []).filter((j) => j.game === game);
+  const mine = (journal || []).filter((j) => j.game === game && flipDone(j));
   const prof = (j) => flipProfit(game, j, settings);
   const sum = (list) => list.reduce((a, j) => a + prof(j), 0);
   const inDays = (n) => mine.filter((j) => (j.at || 0) > t - n * DAY);
@@ -115,7 +115,7 @@ export function flipStats(journal, game, settings, t = Date.now()) {
     const cur = byItem.get(k) || { name: k, itemId: j.itemId, n: 0, qty: 0, profit: 0 };
     cur.n++; cur.qty += j.qty || 1; cur.profit += p;
     byItem.set(k, cur);
-    taxPaid += ((j.sell || 0) - (j.buy || 0)) * (j.qty || 1) - p; // brutomarge min netto winst = betaalde tax
+    taxPaid += flipTax(game, j, settings) * (j.qty || 1);
     if (p > 0) wins++;
   }
   const items = [...byItem.values()].sort((a, b) => b.profit - a.profit);

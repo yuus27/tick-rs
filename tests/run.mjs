@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 // Langste eerst, dan loopt het netjes tegelijk af
-const ALL = ['accounts', 'money', 'rs3', 'rs3-mobiel', 'oud-rs3', 'oud-rs3-mobiel', 'osrs', 'osrs-mobiel', 'oud-osrs', 'oud-osrs-mobiel', 'beweegt', 'settings', 'goals', 'logboek', 'gear', 'start', 'overzicht', 'questhelper', 'bossprep', 'kaart', 'apparaten', 'minikaart', 'api', 'schakelaar'];
+const ALL = ['accounts', 'money', 'rs3', 'rs3-mobiel', 'oud-rs3', 'oud-rs3-mobiel', 'osrs', 'osrs-mobiel', 'oud-osrs', 'oud-osrs-mobiel', 'beweegt', 'settings', 'goals', 'logboek', 'flips', 'gear', 'start', 'overzicht', 'questhelper', 'bossprep', 'kaart', 'apparaten', 'minikaart', 'api', 'schakelaar'];
 const todo = process.argv.length > 2 ? process.argv.slice(2) : [...ALL], lanes = Math.min(todo.length, Number(process.env.E2E_LANES) || Math.max(3, Math.min(5, os.cpus().length)));
 for (const p of todo) if (!ALL.includes(p)) { console.error(`Onbekend deel: ${p}. Kies uit ${ALL.join(', ')}`); process.exit(2); }
 const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'tick-e2e-')), t0 = Date.now(), bad = [];

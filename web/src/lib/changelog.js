@@ -3,6 +3,12 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.58.0', title: 'Flips in stappen en je watchlist in groepen', items: [
+    { icon: 'coins', text: 'Zet een flip klaar en klik hem zelf door: gepland, kopen, verkopen, klaar. Je winst telt pas mee als hij klaar is, en je ziet hoeveel gp er vastzit.', to: '#/ge' },
+    { icon: 'star', text: 'Maak eigen groepen voor je watchlist, zoals Snel flippen of Lang vasthouden.', to: '#/ge' },
+    { icon: 'check', text: 'Bonds rekenen nu met de 10% die het kost om ze weer tradeable te maken, en zonder GE-tax.', to: '#/ge' },
+    { icon: 'sword', text: 'De collection log laat meteen alle drops zien. Wat je van een bodyguard in God Wars krijgt, telt nu ook mee.', to: '#/bosses' },
+  ] },
   { v: '0.57.1', title: 'Wat deed ik het laatst?', items: [
     { icon: 'search', text: 'Vraag Ask tick. naar je laatste, eerste of vorige quest, level, boss of drop. Je krijgt ze op volgorde, met de datum erbij.', to: '#/ask' },
     { icon: 'clock', text: 'Ook "wanneer haalde ik 70 Slayer?", "waar was ik gebleven?" en "en daarvoor?" werken nu, in RS3 en OSRS.', to: '#/ask' },

@@ -1,5 +1,6 @@
 import { prices, useAsync } from './api.js';
 import { GAMES } from './games.js';
+import { isBond } from './flips.js';
 import { priceReliability, realisticSellPrice } from './geprice.js';
 
 const unwrap = (x) => (x && x.data !== undefined ? x.data : x);
@@ -26,7 +27,7 @@ export async function loadPriceBook(game) {
     const ageS = Math.max(p?.highTime ? now - p.highTime : 1e9, p?.lowTime ? now - p.lowTime : 1e9);
     const vol = hour ? vol1h(hour[it.id]) : null;
     const rel = priceReliability({ instantBuy: p?.high ?? null, instantSell: p?.low ?? null, volumeLastHour: vol, lastTradeMinutesAgo: ageS < 1e8 ? ageS / 60 : null });
-    const row = { id: it.id, name: it.name, price, buy: p?.high ?? p?.low ?? null, sell: p?.low != null && p?.high != null ? Math.min(p.low, p.high) : p?.low ?? p?.high ?? null, sellT: toMs(p?.lowTime ?? p?.highTime), buyT: toMs(p?.highTime ?? p?.lowTime), icon: it.icon, limit: it.limit ?? null, highalch: it.highalch ?? null, vol, rel: rel.reliability, relWhy: rel.reasons, realSell: realisticSellPrice(p?.high ?? null, p?.low ?? null, tax) };
+    const row = { id: it.id, name: it.name, price, buy: p?.high ?? p?.low ?? null, sell: p?.low != null && p?.high != null ? Math.min(p.low, p.high) : p?.low ?? p?.high ?? null, sellT: toMs(p?.lowTime ?? p?.highTime), buyT: toMs(p?.highTime ?? p?.lowTime), icon: it.icon, limit: it.limit ?? null, highalch: it.highalch ?? null, vol, rel: rel.reliability, relWhy: rel.reasons, realSell: realisticSellPrice(p?.high ?? null, p?.low ?? null, isBond(it) ? undefined : tax) };
     byName[it.name.toLowerCase()] = row;
     byId[it.id] = row;
   }
@@ -48,7 +49,7 @@ export function priceOf(book, name) {
 // Wat een item je nu oplevert als je het meteen verkoopt: instant sell min GE-tax
 export function sellValue(row, game, settings) {
   if (!row || row.sell == null) return null;
-  return row.sell - (GAMES[game]?.tax(row.sell, settings) || 0);
+  return row.sell - (isBond(row) ? 0 : GAMES[game]?.tax(row.sell, settings) || 0);
 }
 
 // Hoe oud de laatste verkoop is, en of dat te oud is om op te vertrouwen

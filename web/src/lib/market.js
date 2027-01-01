@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { prices } from './api.js';
 import { GAMES } from './games.js';
+import { bondFee, isBond } from './flips.js';
 import { priceReliability, realisticSellPrice } from './geprice.js';
 
 const unwrap = (r) => (r && typeof r === 'object' && 'data' in r ? r.data : r);
@@ -54,9 +55,8 @@ export function useMarket(game, { poll = 60_000 } = {}) {
   return { ...state, flash };
 }
 
-export function buildItems(game, mapping, latest, hour, settings) {
+export function buildItems(game, mapping, latest, hour, settings, guide = null) {
   if (!mapping || !latest) return [];
-  const tax = GAMES[game].tax;
   const now = Date.now() / 1000;
   const out = [];
   for (const m of mapping) {
@@ -64,10 +64,13 @@ export function buildItems(game, mapping, latest, hour, settings) {
     const hi = l?.high ?? null;
     const lo = l?.low ?? null;
     const v = vol1h(hour?.[m.id]);
+    const bond = isBond(m), tax = bond ? () => 0 : GAMES[game].tax;
+    // Een gekochte bond moet je eerst weer tradeable maken: 10% van de guide price (anders het midden van koop en verkoop)
+    const fee = bond && hi != null && lo != null ? bondFee(guide || (hi + lo) / 2) : 0;
     let margin = null, roi = null, profit = null, t = null;
     if (hi != null && lo != null) {
       t = tax(hi, settings);
-      margin = hi - t - lo;
+      margin = hi - t - fee - lo;
       roi = lo > 0 ? (margin / lo) * 100 : null;
       const cap = Math.min(m.limit || Infinity, Math.max(0, Math.round(v)));
       profit = margin * (Number.isFinite(cap) ? cap : 0);
@@ -75,7 +78,7 @@ export function buildItems(game, mapping, latest, hour, settings) {
     const age = Math.max(l?.highTime ? now - l.highTime : 1e9, l?.lowTime ? now - l.lowTime : 1e9);
     const rel = priceReliability({ instantBuy: hi, instantSell: lo, volumeLastHour: hour ? v : null, lastTradeMinutesAgo: age < 1e8 ? age / 60 : null });
     const realSell = realisticSellPrice(hi, lo, (p) => tax(p, settings));
-    out.push({ id: m.id, name: m.name, icon: m.icon, limit: m.limit ?? null, members: m.members, highalch: m.highalch ?? null, value: m.value ?? null, examine: m.examine, high: hi, low: lo, highTime: l?.highTime, lowTime: l?.lowTime, tax: t, margin, roi, vol: v, profit, age, rel: rel.reliability, relWhy: rel.reasons, realSell });
+    out.push({ id: m.id, name: m.name, icon: m.icon, limit: m.limit ?? null, members: m.members, highalch: m.highalch ?? null, value: m.value ?? null, examine: m.examine, high: hi, low: lo, highTime: l?.highTime, lowTime: l?.lowTime, tax: t, ...(bond ? { bond, fee } : {}), margin, roi, vol: v, profit, age, rel: rel.reliability, relWhy: rel.reasons, realSell });
   }
   return out;
 }

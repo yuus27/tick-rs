@@ -553,7 +553,7 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
       write: true,
       name: 'add_watchlist_item',
       title: 'Add an item to the GE watchlist',
-      description: "Put a GE item on the watchlist, optionally with a price alert (below and/or above). Only when the user asks.",
+      description: "Put a GE item on the watchlist, optionally with a price alert. Only when asked.",
       inputSchema: { type: 'object', properties: { game: GAME_ENUM, item: { type: 'string' }, below: { type: 'integer', minimum: 1 }, above: { type: 'integer', minimum: 1 } }, required: ['item'] },
       async run(a) {
         canWrite(TOOL_TOPIC.add_watchlist_item);
@@ -578,7 +578,7 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
       destructive: true,
       name: 'remove_watchlist_item',
       title: 'Remove an item from the GE watchlist',
-      description: "Take an item and its price alert off the watchlist. The user can undo it in tick. Only when the user asks.",
+      description: "Take an item and its alert off the watchlist. Only when asked.",
       inputSchema: { type: 'object', properties: { game: GAME_ENUM, item: { type: 'string', minLength: 1 } }, required: ['item'] },
       async run(a) {
         canWrite(TOOL_TOPIC.remove_watchlist_item);
@@ -607,17 +607,17 @@ export function setupMcp({ app, DATA_DIR, ROOT, version, storeRead, storeMutate,
       write: true,
       name: 'log_flip',
       title: 'Log a GE flip',
-      description: "Add a finished flip to the flip journal, prices per item. Only when the user tells you about it.",
-      inputSchema: { type: 'object', properties: { game: GAME_ENUM, item: { type: 'string' }, qty: { type: 'integer', minimum: 1 }, buy: { type: 'integer', minimum: 1 }, sell: { type: 'integer', minimum: 1 } }, required: ['item', 'qty', 'buy', 'sell'] },
+      description: "Add a flip, prices per item. step defaults to done. Only when the user tells you.",
+      inputSchema: { type: 'object', properties: { game: GAME_ENUM, item: { type: 'string' }, qty: { type: 'integer', minimum: 1 }, buy: { type: 'integer', minimum: 1 }, sell: { type: 'integer', minimum: 1 }, step: { type: 'string', enum: ['planned', 'buying', 'selling', 'done'] } }, required: ['item', 'qty', 'buy', 'sell'] },
       async run(a) {
         canWrite(TOOL_TOPIC.log_flip);
         const game = await gameOf(a);
         const it = await findItem(game, a.item);
-        const value = { id: newId(), game, itemId: it.id, name: it.name, qty: clampInt(a.qty, 1, 1e9, 1), buy: clampInt(a.buy, 1, 2147483647, 1), sell: clampInt(a.sell, 1, 2147483647, 1), at: Date.now(), by: 'ai' };
+        const value = { id: newId(), game, itemId: it.id, name: it.name, qty: clampInt(a.qty, 1, 1e9, 1), buy: clampInt(a.buy, 1, 2147483647, 1), sell: clampInt(a.sell, 1, 2147483647, 1), step: { planned: 'plan', buying: 'buy', selling: 'sell' }[a.step] || 'done', at: Date.now(), by: 'ai' };
         await storeMutate('journal', (j) => [value, ...(Array.isArray(j) ? j : [])]);
         const summary = `flip ${value.qty}× ${it.name} (${gp(value.buy)} → ${gp(value.sell)})`;
         await announce({ key: 'journal', game, summary, value });
-        return { ok: true, added: summary, note: 'tick. calculates the GE tax and profit itself.' };
+        return { ok: true, added: summary, note: 'tick. calculates the GE tax and profit itself. Profit counts once the flip is done.' };
       },
     },
     {

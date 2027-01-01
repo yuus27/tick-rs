@@ -13,7 +13,7 @@ import { openWhatsNew } from '../components/WhatsNew.jsx';
 import { importBackupFile } from '../lib/backupImport.js';
 
 export default function Settings({ query }) {
-  const { settings, update, toast, journal, goals, allGoals, watchlist, history } = useApp();
+  const { settings, update, toast, journal, goals, allGoals, watchlist, watchgroups, history } = useApp();
   const askNotify = async (on) => {
     if (on && 'Notification' in window && Notification.permission !== 'granted') {
       const r = await Notification.requestPermission();
@@ -23,7 +23,7 @@ export default function Settings({ query }) {
   };
   const exportAll = () => {
     // Alle doelen, van al je accounts (goals uit de context zijn alleen die van het actieve account)
-    const blob = new Blob([JSON.stringify({ settings, journal, goals: allGoals, watchlist, history, exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify({ settings, journal, goals: allGoals, watchlist, watchgroups, history, exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = `tick-backup-${new Date().toISOString().slice(0, 10)}.json`;

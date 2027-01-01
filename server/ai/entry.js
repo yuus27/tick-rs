@@ -239,7 +239,7 @@ export async function gePrices(game, names = []) {
       query: q, item: it.name, id: it.id, members: it.members,
       ...(via && norm(via) !== norm(q) ? { matchedVia: `wiki: "${q}" is "${via}"` } : norm(it.name) !== norm(q) ? { matchedVia: `name contains "${q}"` } : {}),
       instantBuy: it.high, instantSell: it.low,
-      geTax: it.tax, marginAfterTax: it.margin, roiPct: it.roi != null ? Math.round(it.roi * 100) / 100 : null,
+      geTax: it.tax, ...(it.bond ? { convertFee: it.fee, feeNote: 'A bought bond is untradeable: making it tradeable again costs 10% of its GE value (estimated here). Bonds have no GE tax. marginAfterTax includes the fee.' } : {}), marginAfterTax: it.margin, roiPct: it.roi != null ? Math.round(it.roi * 100) / 100 : null,
       buyLimit: it.limit, volumeLastHour: it.vol,
       maxProfitPerBuyLimit: it.margin != null && Number.isFinite(cap) ? it.margin * cap : null,
       highAlch: it.highalch,

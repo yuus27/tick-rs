@@ -324,6 +324,24 @@ try {
     await hp.close(); await put('sessions', saved.body || { active: null, history: [] });
   }
   // Wrapped als verhaal, Sessions als logboek, Titles als kleedkamer
+  // Flips in stappen, watchlist in groepen en de echte kosten van een bond
+  if (part('flips')) {
+    await seed('rs3'); await put('journal', []); await put('watchgroups', { osrs: [], rs3: [] }); await put('watchlist', { osrs: [], rs3: [{ id: 4151, name: 'Abyssal whip', below: 5 }, { id: 536, name: 'Dragon bones' }] });
+    const fp = await browser.newPage({ viewport: { width: 1440, height: 900 } }); fp.on('pageerror', (e) => fail('flips', `JS-fout: ${String(e.message || e).slice(0, 200)}`));
+    const see = (sel, what) => fp.locator(sel).first().waitFor({ timeout: 15000 }).catch(() => fail('flips', what)), click = (name, exact = true) => fp.getByRole('button', { name, exact }).first().click({ timeout: 15000 }), store = async (k) => { await fp.waitForTimeout(900); return (await api(`/api/store/${k}`)).body; };
+    await fp.goto(`${BASE}/#/ge?item=29492`); await see('.gd-facts dt:text-is("Tradeable maken")', 'bond: de 10% staat er niet'); const fx = await fp.locator('.gd-top').innerText(); if (!/13\.100\.000/.test(fx) || !/141\.800\.000/.test(fx) || !/geen GE-tax/.test(fx)) fail('flips', `bond rekent verkeerd: ${fx.slice(0, 300)}`);
+    await click('Plan als flip'); await see('.fl-card .on:text-is("Gepland")', 'flip begint niet bij Gepland');
+    await fp.getByLabel('Koop voor', { exact: true }).fill('120000000'); await fp.keyboard.press('Enter');
+    for (const [b, on] of [['Koopbod geplaatst', 'Kopen'], ['Gekocht, nu verkopen', 'Verkopen']]) { await click(b); await see(`.fl-card .on:text-is("${on}")`, `stap ${on} komt niet`); }
+    await click('Stap terug'); await see('.fl-card .on:text-is("Kopen")', 'stap terug werkt niet'); await click('Gekocht, nu verkopen'); await click('Verkocht'); await see('.fl table td:text-is("Bond")', 'klare flip staat niet in de lijst');
+    { const j = (await store('journal'))?.[0]; if (j?.step !== 'done' || j.buy !== 120000000 || j.guide !== 131000000) fail('flips', `opgeslagen flip klopt niet: ${JSON.stringify(j)}`); }
+    await fp.getByRole('button', { name: /^Watchlist/ }).first().click(); await click('+ Nieuwe groep'); await fp.locator('.wg form input').fill('Nachtflips'); await click('Maak groep'); await fp.getByRole('button', { name: /^Alles/ }).first().click();
+    await fp.getByLabel('Groep van Abyssal whip').last().selectOption('Nachtflips'); await see('.wg-sec h3:has-text("Nachtflips")', 'groep staat niet in de lijst');
+    { const w = (await store('watchlist'))?.rs3; if (w?.find((x) => x.id === 4151)?.g !== 'Nachtflips' || w.find((x) => x.id === 4151).below !== 5) fail('flips', `groep niet bewaard: ${JSON.stringify(w)}`); }
+    await fp.getByRole('button', { name: /^Nachtflips/ }).first().click(); await click('Hernoem groep'); await fp.locator('.wg form input').fill('Dagflips'); await click('Hernoem'); await fp.waitForTimeout(300); if (await fp.locator('.gd-list > li').count() !== 1) fail('flips', 'hernoemde groep is leeg');
+    await click('Verwijder groep'); { const w = (await store('watchlist'))?.rs3, g = (await api('/api/store/watchgroups')).body?.rs3; if (w?.length !== 2 || w.some((x) => x.g) || g?.length) fail('flips', `groep weghalen: ${JSON.stringify([w, g])}`); }
+    await put('journal', []); await put('watchlist', { osrs: [], rs3: [] }); await fp.close();
+  }
   if (part('logboek')) {
     await seed('rs3'); await put('rs3log', {});
     const F = JSON.parse(await fs.readFile(new URL('./fixtures/logbook.json', import.meta.url), 'utf8'));

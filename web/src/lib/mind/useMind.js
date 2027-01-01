@@ -16,7 +16,7 @@ import { loadHistory, detect } from '../radar.js';
 import { buildItems } from '../market.js';
 import { gainBetween, timeline, compare, records } from '../progress.js';
 import { wealthNow, growth, flipStats } from '../wealth.js';
-import { flipProfit } from '../session.js';
+import { flipDone, flipProfit } from '../flips.js';
 import { pastEvents } from '../pastlog.js';
 import { xpMap } from '../xptrack.js';
 import { wrapped } from '../wrapped.js';
@@ -49,7 +49,7 @@ const APP = {
   barMe: (s) => now.app.barMe[s], barOf: (s, g) => readyBar(s, group(s, g)), book: () => now.app.book, house: () => now.app.house, arch: () => now.app.arch, titles: () => now.app.titles, updates: () => now.app.patches,
   sessions: () => now.app.sessions, active: () => now.app.active, compare: (kind) => compare(kind, { tl: line(), game: curGame(), log: now.app.log, sessions: now.app.sessions }), records: () => records(line()), log: () => readLog(now.app.log || []),
   past: () => { const a = now.app, h = a.xphist?.[a.owner]; return pastEvents({ log: readLog(a.log || []), raw: a.log, sessions: a.sessions, seen: a.seen, snaps: [...(h?.daily || []), ...(h?.hourly || []), ...(a.skills.length ? [{ t: Date.now(), xp: xpMap(a.skills) }] : [])], cap: (s) => skillMax(curGame(), s) }); },
-  goalsDone: () => now.app.done, flipList: () => (now.app.journal || []).filter((j) => j.game === curGame()).map((j) => ({ name: j.name || '?', t: j.at || 0, qty: j.qty || 1, profit: flipProfit(curGame(), j, now.app.settings) })).sort((a, b) => b.t - a.t),
+  goalsDone: () => now.app.done, flipList: () => (now.app.journal || []).filter((j) => j.game === curGame() && flipDone(j)).map((j) => ({ name: j.name || '?', t: j.at || 0, qty: j.qty || 1, profit: flipProfit(curGame(), j, now.app.settings) })).sort((a, b) => b.t - a.t),
   gain: (a, b) => gainBetween(line(), a, b), market: () => (ge.data ? { alerts: detect(curGame(), ge.data, 5e6, now.app.settings), items: buildItems(curGame(), ge.data.mapping, ge.data.latest, ge.data.hours[0], now.app.settings) } : null),
   growth: (days) => (now.app.worth ? growth(now.app.w, now.app.worth, now.app.journal, curGame(), now.app.owner, now.app.settings, days) : null), flips: () => flipStats(now.app.journal, curGame(), now.app.settings),
   wrapped: () => { const l = now.app.sessions, y = new Date().getFullYear(), W = wrapped(l, y); if (!W) return null; const m = l.filter((x) => new Date(x.start).getFullYear() === y), sk = {}; for (const x of m) for (const z of x.skills || []) sk[z.skill] = (sk[z.skill] || 0) + (z.xp || 0); const top = Object.entries(sk).sort((a, b) => b[1] - a[1])[0]; return { xp: m.reduce((a, x) => a + (x.xp || 0), 0), n: m.length, hours: m.reduce((a, x) => a + (x.end - x.start), 0) / 36e5, top: top ? { skill: top[0], xp: top[1] } : null }; },

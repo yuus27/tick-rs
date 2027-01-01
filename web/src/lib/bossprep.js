@@ -1,6 +1,6 @@
 // Boss prep (RS3): ben je klaar voor deze boss, wat trek je aan, wat neem je mee en wat levert hij jou op.
 // Werkt voor alle vier de stijlen en elk account. Puur rekenwerk (geen React), gedeeld door de app en de AI-koppeling.
-import { BOSS_PREP, logKey as rs3Log, LOG_NAMES as RS3_LOG } from '../../../server/shared/bossprep.js';
+import { BOSS_PREP, MINIONS, logKey as rs3Log, LOG_NAMES as RS3_LOG } from '../../../server/shared/bossprep.js';
 import { OSRS_BOSSES, OSRS_TIPS, osrsLog } from '../../../server/shared/osrsbosses.js';
 import { curGame } from './games.js';
 import { bossName, onRoute, skillText } from './bosses.js';
@@ -369,7 +369,7 @@ export function collFromLog(stored, bosses, prep) {
     const hits = it ? by.get(bare(it)) : null;
     if (!hits) continue;
     const t = norm(`${e.details}`);
-    const named = hits.filter(({ b }) => [b.n, b.s, b.page, ...(b.al || []), ...(BOSS_PREP[b.key]?.mon || [])].filter(Boolean).some((n) => t.includes(norm(n))));
+    const named = hits.filter(({ b }) => [b.n, b.s, b.page, ...(b.al || []), ...(BOSS_PREP[b.key]?.mon || []), ...(MINIONS[b.key] || [])].filter(Boolean).some((n) => t.includes(norm(n))));
     const logs = new Set(hits.map(({ b }) => logKey(b.key)));
     for (const h of named.length ? named : logs.size === 1 ? hits : []) found.add(collId(h.b.key, h.n));
   }

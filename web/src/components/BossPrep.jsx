@@ -216,13 +216,13 @@ export function CollItem({ i, toggle }) {
 export function Collection({ c, toggle, all = false }) {
   const [more, setMore] = useState(all);
   if (!c.total) return null;
-  const list = more ? c.items : c.items.slice(0, 8);
+  const big = c.total > 24, list = more || !big ? c.items : c.items.slice(0, 24); // alleen de heel lange logs inkorten
   return (
     <section className="col" style={{ gap: 16 }}>
       <div className="row between wrap" style={{ gap: 8 }}><h2 className="h bp-h2">Collection log</h2><span className="muted">{c.found} van {c.total} gevonden</span></div>
       <div className="bp-colls">{list.map((i) => <CollItem key={i.id} i={i} toggle={toggle} />)}</div>
       <div className="row between wrap" style={{ gap: 10 }}><p className="small muted" style={{ margin: 0 }}>{curGame() === 'osrs' ? 'Klik op een item als je het hebt. Met de WikiSync-plugin in RuneLite vinkt tick. zelf af wat in je collection log staat.' : "Klik op een item als je het hebt. Drops die in je Adventurer's Log staan vinkt tick. zelf af."}</p>
-        <span className="row wrap" style={{ gap: 10 }}>{c.total > 8 && !all && <button type="button" className="btn sm" onClick={() => setMore(!more)}>{more ? 'Toon minder' : `Toon alle ${c.total}`}</button>}<a className="btn sm" href={href('bosses', 'collection')}>Je hele collection</a></span></div>
+        <span className="row wrap" style={{ gap: 10 }}>{big && !all && <button type="button" className="btn sm" onClick={() => setMore(!more)}>{more ? 'Toon minder' : `Toon alle ${c.total}`}</button>}<a className="btn sm" href={href('bosses', 'collection')}>Je hele collection</a></span></div>
     </section>
   );
 }

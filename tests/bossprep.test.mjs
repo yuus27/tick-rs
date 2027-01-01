@@ -126,8 +126,9 @@ test('collection: kansen, afvinken, Adventurer\'s Log en de gedeelde kings', () 
     ev('I found a Dragon chainbody.', 'After killing a Kalphite Queen, it dropped a Dragon chainbody.'),
     ev('I found a Dragon 2h sword.', 'I found it somewhere.'), // zit in meer logs: niet gokken
     ev("I found a Hermod's armour spike.", ''),
+    ev('I found a godsword shard 3', 'After killing a Flockleader Geerin, it dropped a godsword shard 3.'), // van een bodyguard
   ], RS3_BOSSES, F.prep);
-  assert.deepEqual([...auto].sort(), ['graardor:Bandos boots', 'hermod:Herman', 'kq:Dragon chainbody']);
+  assert.deepEqual([...auto].sort(), ['graardor:Bandos boots', 'hermod:Herman', 'kq:Dragon chainbody', 'kree:Godsword shard 3']);
   const c = P.collectionOf({ b: by('hermod'), prep: F.prep.hermod, drops: F.drops.hermod, manual: new Set(['hermod:Hermodic plate']), auto, kills: 32 });
   assert.equal(c.found, 2); assert.equal(c.total, 3); assert.equal(c.items[2].pet, true); assert.ok(c.items[1].prog > 0.1);
   const k = P.collectionOf({ b: by('rex'), prep: F.prep.rex, drops: F.drops.rex, others: [{ b: by('prime'), drops: F.drops.prime, kills: 4 }, { b: by('supreme'), drops: F.drops.supreme }] });

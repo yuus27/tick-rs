@@ -6,6 +6,13 @@
 //   skip: advies dat hier in de praktijk niet helpt, protect: ander prayer-advies (bij de kings valt er meer dan één tegelijk aan)
 const p = (mon, log, tip, x = {}) => ({ mon: [mon], strat: `${x.strat || mon}/Strategies`, log, tip, ...x, ...(x.strat ? { strat: `${x.strat}/Strategies` } : {}) });
 const KINGS = "Bukalla's Heir";
+// Bodyguards droppen ook stukken uit het collection log van hun baas (armour en godsword shards)
+export const MINIONS = {
+  graardor: ['Sergeant Strongstack', 'Sergeant Steelwill', 'Sergeant Grimspike'],
+  zilyana: ['Starlight', 'Growler', 'Bree'],
+  kree: ['Wingman Skree', 'Flockleader Geerin', 'Flight Kilisa'],
+  kril: ['Tstanon Karlak', "Zakl'n Gritch", 'Balfrug Kreeyath'],
+};
 export const BOSS_PREP = {
   mole: p('Giant mole', 'Of the Underground', 'Na ongeveer 8.000 schade graaft ze zich in en duikt ze op in een van de vier kamers. Volg het stofspoor.'),
   kbd: p('King Black Dragon', 'The Last Rider', 'Houd je bescherming tegen dragonfire de hele tijd aan. Een Anti-dragon shield, Antifire of Protect from Magic is genoeg.', { sp: 'Dragonfire zonder bescherming' }),

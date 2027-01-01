@@ -3,6 +3,11 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.57.1', title: 'Wat deed ik het laatst?', items: [
+    { icon: 'search', text: 'Vraag Ask tick. naar je laatste, eerste of vorige quest, level, boss of drop. Je krijgt ze op volgorde, met de datum erbij.', to: '#/ask' },
+    { icon: 'clock', text: 'Ook "wanneer haalde ik 70 Slayer?", "waar was ik gebleven?" en "en daarvoor?" werken nu, in RS3 en OSRS.', to: '#/ask' },
+    { icon: 'check', text: 'tick. onthoudt vanaf nu wanneer je een quest of achievement haalt. Jagex geeft die datum niet door.', to: '#/quests' },
+  ] },
   { v: '0.57.0', title: 'Old School is nu net zo compleet als RS3', items: [
     { icon: 'home', text: 'Speel je OSRS? Alles heeft nu hetzelfde ontwerp als RS3, met een quest helper, Quest route, trainingsadvies en calculators.', to: '#/' },
     { icon: 'sword', text: 'Boss ladder en Boss prep voor 68 bosses: ben je er klaar voor, welke gear, wat neem je mee en je collection log.', to: '#/bosses' },

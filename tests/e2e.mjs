@@ -421,7 +421,12 @@ try {
     await ap.goto(`${BASE}/#/pvm`); await ap.locator('.hl-hall a').first().waitFor({ timeout: 20000 }); if (!(await ap.locator('.hl-run > div').count())) fail('pvm v3', 'geen laatste kills'); if (!(await ap.locator('.nx-more').count())) fail('pvm v3', 'log ontbreekt');
     await ap.goto(`${BASE}/#/quests`); await ap.locator('.qw-wall a').first().waitFor({ timeout: 20000 });
     for (const t of ['Binnen een half uur', 'Beste volgorde']) { await ap.locator('.qw .wst-pick button', { hasText: t }).click(); await ap.waitForTimeout(250); }
-    await ap.getByRole('button', { name: 'Alle quests als lijst' }).click(); await ap.getByRole('button', { name: 'Terug naar de beelden' }).click(); if (!(await ap.locator('.qw-wall a').count())) fail('quests v3', 'terug werkt niet');
+    await ap.getByRole('button', { name: 'Alle quests als lijst' }).click(); await ap.locator('.ql-row').first().waitFor({ timeout: 20000 });
+    if ((await ap.locator('.ql-bar button').count()) !== 4) fail('questlijst', 'balk mist een vak');
+    await ap.locator('.ql-row').first().click(); if (!(await ap.locator('.ql-open .btn.primary').count())) fail('questlijst', 'openklappen werkt niet');
+    await ap.locator('.ql-sk button').first().click(); if (!(await ap.locator('.ql-say').count())) fail('questlijst', 'filter op skill werkt niet'); await ap.locator('.ql-say button').click();
+    await ap.getByLabel('Volgorde').selectOption('kort'); await ap.getByLabel('Zoek een quest of serie').fill('zzzz'); if (await ap.locator('.ql-row').count()) fail('questlijst', 'zoeken werkt niet'); await ap.getByLabel('Zoek een quest of serie').fill('');
+    await ap.getByRole('button', { name: 'Terug naar de beelden' }).click(); if (!(await ap.locator('.qw-wall a').count())) fail('quests v3', 'terug werkt niet');
     if (errs.length) fail('adventure v3', errs[0]);
     await ap.close(); for (const k of Object.keys(keep)) await put(k, keep[k] ?? (k === 'goals' ? [] : {}));
   }

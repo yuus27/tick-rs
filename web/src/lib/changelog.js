@@ -3,6 +3,12 @@
 export const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 export const CHANGELOG = [
+  { v: '0.59.0', title: 'Eén questlijst die met je meedenkt', items: [
+    { icon: 'quest', text: 'Alle quests staan nu in één lijst: wat je nu kunt doen, wat nog één stap weg is, later en gedaan. In RS3 en OSRS.', to: '#/quests' },
+    { icon: 'bolt', text: 'Klik op een skill en je ziet alleen quests die daar XP in geven, met de levels die je eraan overhoudt.', to: '#/quests' },
+    { icon: 'search', text: 'Klik een quest open: wat je nodig hebt, wat je krijgt en wat hij opent. Zo klik je door naar de quest die je eerst moet doen.', to: '#/quests' },
+    { icon: 'route', text: 'Sorteer op beste voor jou, kortste, quest points of de optimal route van de wiki.', to: '#/quests' },
+  ] },
   { v: '0.58.0', title: 'Flips in stappen en je watchlist in groepen', items: [
     { icon: 'coins', text: 'Zet een flip klaar en klik hem zelf door: gepland, kopen, verkopen, klaar. Je winst telt pas mee als hij klaar is, en je ziet hoeveel gp er vastzit.', to: '#/ge' },
     { icon: 'star', text: 'Maak eigen groepen voor je watchlist, zoals Snel flippen of Lang vasthouden.', to: '#/ge' },

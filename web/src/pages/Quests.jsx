@@ -8,6 +8,7 @@ import { Icon, PageHead, Skel, SkelRows, Empty, ErrorBox, Ring, Bar, delay, Coun
 import { gameData } from '../lib/rs3cost.js';
 import QuickDone from '../components/v3/QuickDone.jsx';
 import QuestWall from '../components/v3/QuestWall.jsx';
+import QuestBook from '../components/v3/QuestBook.jsx';
 import { useQuestPlan } from '../lib/useQuestPlan.js';
 import { isV3 } from '../lib/places.js';
 import { href } from '../lib/router.js';
@@ -44,7 +45,28 @@ export default function Quests() {
     const all = data.data.quests.filter(countsAsQuest);
     return <QuestWall plan={plan} quests={data.data.quests} done={all.filter((q) => questStatus(questMap, q.n) === 'done').length} total={all.length} list={() => setAsList(true)} />;
   }
+  if (on && data.data?.quests) return <Book quests={data.data.quests} back={plan ? () => setAsList(false) : null} />;
+  if (on && !data.error) return <div className="page"><Skel h={420} /></div>;
   return <QuestList back={on && plan ? () => setAsList(false) : null} />;
+}
+
+const BULK_NL = (game) => (game === 'rs3' ? "tick. kon je quests niet uit de Adventurer's Log halen (klopt je RSN?), dus tick. houdt je RS3-quests lokaal bij." : 'Geen WikiSync-data, dus tick. houdt je quests lokaal bij.');
+// De volledige lijst in het nieuwe ontwerp. Kent tick. je quests niet, dan vink je ze hier af.
+function Book({ quests, back }) {
+  const { game, questMap, manualQuests, setQuestsBulk, toast } = useApp();
+  const [bulk, setBulk] = useState(false);
+  const names = useMemo(() => quests.map((q) => ({ title: q.n })), [quests]);
+  return (
+    <QuestBook quests={quests} back={back}
+      tools={manualQuests && <button type="button" className={`btn ${bulk ? '' : 'primary'}`} onClick={() => setBulk((b) => !b)}><Icon name={bulk ? 'x' : 'plus'} size={15} /> {bulk ? 'Sluiten' : 'Snel invullen'}</button>}
+      panel={manualQuests && bulk && (
+        <section className="card accent col" style={{ gap: 12 }}>
+          <h2 className="h">Questvoortgang invullen</h2>
+          <QuickDone quests={quests} questMap={questMap || {}} onDone={(l) => { setQuestsBulk(l, 'done'); toast(`${l.length} ${l.length === 1 ? 'quest' : 'quests'} op gedaan gezet`, 'ok'); }} />
+          <span className="small muted">{BULK_NL(game)}</span>
+          <BulkPaste list={names} onDone={() => setBulk(false)} />
+        </section>)} />
+  );
 }
 
 function QuestList({ back }) {
